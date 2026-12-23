@@ -1,0 +1,18 @@
+[
+  (build_scriptlet)
+  (changelog)
+  (check_scriptlet)
+  (clean_scriptlet)
+  (conf_scriptlet)
+  (description)
+  (files)
+  (if_statement)
+  (ifarch_statement)
+  (ifos_statement)
+  (install_scriptlet)
+  (package)
+  (prep_scriptlet)
+  (runtime_scriptlet)
+  (runtime_scriptlet_interpreter)
+  (trigger)
+] @fold
