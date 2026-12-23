@@ -1,121 +1,177 @@
-; From Helix (MPL-2.0).
-
 (identifier) @variable
+
+((identifier) @type
+  (#match? @type "^_*[A-Z]"))
 
 ((identifier) @constant
   (#match? @constant "^[A-Z][A-Z\\d_]+$"))
 
 ; Types
-(type_name) @type
-
 (type
-  type_name: (identifier) @type)
+  name: (identifier) @type)
 
-(type
-  built_in: (identifier) @type.builtin)
-
-(function_arg
-  (type
-    (identifier) @type))
-
-(function_arg
-  (type
-    built_in: (identifier) @type.builtin))
+((type
+  name: (identifier) @type.builtin)
+  (#any-of? @type.builtin "Any" "Array" "Bool" "Class" "Dynamic" "Enum" "Float" "Int" "Map" "Null" "Single" "String" "UInt" "Void"))
 
 [
+  (abstract_declaration
+    name: (identifier) @type)
   (class_declaration
+    name: (identifier) @type)
+  (enum_declaration
     name: (identifier) @type)
   (interface_declaration
     name: (identifier) @type)
+  (type_constraint
+    name: (identifier) @type.parameter)
   (typedef_declaration
-    name: (identifier) @type)
-  (enum_abstract_declaration
     name: (identifier) @type)
 ]
 
-(enum_declaration
-  name: (identifier) @type)
+; The names a declaration has are written as types
+(abstract_declaration
+  name: (_)
+  .
+  (type_params
+    (type
+      name: (identifier) @type.parameter)))
+
+(class_declaration
+  name: (_)
+  .
+  (type_params
+    (type
+      name: (identifier) @type.parameter)))
+
+(function_declaration
+  (type_params
+    (type
+      name: (identifier) @type.parameter)))
+
+(typedef_declaration
+  name: (_)
+  .
+  (type_params
+    (type
+      name: (identifier) @type.parameter)))
 
 (package_name) @namespace
 
-; Functions
+(path
+  (identifier) @namespace)
+
+((path
+  (identifier) @type)
+  (#match? @type "^_*[A-Z]"))
+
+(import_statement
+  alias: (identifier) @type)
+
+; Members
 (member_expression
   member: (identifier) @variable.other.member)
 
-(function_declaration
-  name: (identifier) @function)
+((member_expression
+  member: (identifier) @type)
+  (#match? @type "^[A-Z][a-zA-Z\\d]*[a-z]"))
 
-(class_declaration
-  body: (block
-    (function_declaration
-      name: (identifier) @function.method)))
+((member_expression
+  member: (identifier) @constant)
+  (#match? @constant "^[A-Z][A-Z\\d_]+$"))
 
-(interface_declaration
-  body: (block
-    (function_declaration
-      name: (identifier) @function.method)))
+; `haxe.macro.Expr`
+((member_expression
+  object: (identifier) @namespace
+  member: (identifier) @_type)
+  (#eq? @namespace "haxe"))
 
-(function_declaration
-  name: "new" @constructor)
+(class_body
+  (variable_declaration
+    (variable
+      name: (identifier) @variable.other.member)))
 
-(function_arg
+(structure_type
+  (variable_declaration
+    (variable
+      name: (identifier) @variable.other.member)))
+
+(structure_field
+  name: (identifier) @variable.other.member)
+
+(object_field
+  name: (identifier) @variable.other.member)
+
+(object_field
+  name: (string) @variable.other.member)
+
+(abstract_declaration
+  "enum"
+  body: (class_body
+    (variable_declaration
+      (variable
+        name: (identifier) @type.enum.variant))))
+
+(enum_constructor
+  name: (identifier) @type.enum.variant)
+
+; Parameters
+(parameter
   name: (identifier) @variable.parameter)
+
+(type_argument
+  name: (identifier) @variable.parameter)
+
+(arrow_function
+  parameter: (identifier) @variable.parameter)
 
 (catch_clause
   name: (identifier) @variable.parameter)
 
+; Functions
+(function_declaration
+  name: (identifier) @function)
+
+(class_body
+  (function_declaration
+    name: (identifier) @function.method))
+
+(structure_type
+  (function_declaration
+    name: (identifier) @function.method))
+
+(function_expression
+  name: (identifier) @function)
+
+(function_declaration
+  name: "new" @constructor)
+
 (call_expression
-  object: (identifier) @function)
+  function: (identifier) @function)
 
 ((call_expression
-  object: (identifier) @constructor)
+  function: (identifier) @constructor)
   (#match? @constructor "^[A-Z]"))
 
-(call_expression
-  object: (member_expression
-    member: (identifier) @function.method))
-
 ((call_expression
-  object: (identifier) @function.builtin)
+  function: (identifier) @function.builtin)
   (#eq? @function.builtin "trace"))
 
 (call_expression
-  constructor: (type_name) @type)
+  function: (member_expression
+    member: (identifier) @function.method))
 
-; Fields
-[
-  (enum_declaration
-    body: (block
-      (identifier) @type.enum.variant))
-  (enum_declaration
-    body: (block
-      (call_expression
-        object: (identifier) @type.enum.variant)))
-]
+((call_expression
+  function: (member_expression
+    member: (identifier) @constructor))
+  (#match? @constructor "^[A-Z]"))
 
-[
-  (class_declaration
-    body: (block
-      (variable_declaration
-        name: (identifier) @variable.other.member)))
-  (enum_abstract_declaration
-    body: (block
-      (variable_declaration
-        name: (identifier) @type.enum.variant)))
-]
-
-(structure_type
-  (pair
-    .
-    (identifier) @variable.other.member))
-
-(object
-  (pair
-    .
-    (identifier) @variable.other.member))
+(new_expression
+  type: (type
+    name: (identifier) @constructor))
 
 (metadata
-  name: (_) @attribute)
+  name: (identifier) @attribute)
 
 (metadata
   [
@@ -128,31 +184,25 @@
   "abstract"
   "class"
   "enum"
+  "final"
   "interface"
   "typedef"
-] @keyword.storage.type
-
-[
-  "final"
   "var"
 ] @keyword.storage.type
 
-[
-  "dynamic"
-  "extern"
-  "inline"
-  "macro"
-  "overload"
-  "override"
-  "private"
-  "public"
-  "static"
-] @keyword.storage.modifier
+(modifier) @keyword.storage.modifier
+
+(local_declaration
+  "static" @keyword.storage.modifier)
+
+(function_expression
+  "inline" @keyword.storage.modifier)
 
 [
   "extends"
-  "implements"
   "from"
+  "implements"
+  "macro"
   "to"
 ] @keyword
 
@@ -174,25 +224,22 @@
   "*" @operator)
 
 [
+  "case"
+  "default"
   "else"
   "if"
   "switch"
-  "case"
-  "default"
 ] @keyword.control.conditional
 
 [
-  "break"
-  "continue"
   "do"
   "for"
   "while"
+  (break)
+  (continue)
 ] @keyword.control.repeat
 
-(for_statement
-  "in" @keyword.control.repeat)
-
-(comprehension_for
+(for_expression
   "in" @keyword.control.repeat)
 
 "return" @keyword.control.return
@@ -205,22 +252,23 @@
 
 [
   "cast"
+  "is"
+  "new"
   "untyped"
-  "$type"
 ] @keyword.operator
 
-(call_expression
-  "new" @keyword.operator)
+(binary_expression
+  "in" @keyword.operator)
+
+(function_declaration
+  name: "new" @constructor)
 
 [
-  "this"
-  (reserved_keyword)
+  (super)
+  (this)
 ] @variable.builtin
 
-((identifier) @variable.builtin
-  (#eq? @variable.builtin "super"))
-
-(access_identifiers
+(access
   [
     "default"
     "dynamic"
@@ -230,27 +278,22 @@
     "set"
   ] @keyword.storage.modifier)
 
-(preprocessor_statement
-  [
-    "#"
-    "if"
-    "elseif"
-    "else"
-    "end"
-  ] @keyword.directive)
+[
+  "#else"
+  "#elseif"
+  "#if"
+  (preprocessor_end)
+  (preprocessor_message)
+] @keyword.directive
 
-(preprocessor_statement
-  condition: (identifier) @constant)
-
-; Literals
-(string) @string
-
-(escape_sequence) @constant.character.escape
+(preprocessor_condition) @constant
 
 [
   ","
   "."
   ":"
+  ";"
+  "?."
 ] @punctuation.delimiter
 
 [
@@ -262,21 +305,10 @@
   "}"
 ] @punctuation.bracket
 
-(type_params
-  [
-    "<"
-    ">"
-  ] @punctuation.bracket)
+; Literals
+(string) @string
 
-(interpolation
-  [
-    "$"
-    "${"
-    "}"
-  ] @punctuation.special)
-
-(interpolation
-  (_) @variable)
+(escape_sequence) @constant.character.escape
 
 (integer) @constant.numeric.integer
 
@@ -286,15 +318,79 @@
 
 (null) @constant.builtin
 
-; Signs
+(regex) @string.regexp
+
+(regex_flags) @constant.character
+
+(interpolation) @string.special
+
+(interpolation
+  (identifier) @variable)
+
+(interpolation
+  [
+    "$"
+    "${"
+    "}"
+  ] @punctuation.special)
+
+(reification
+  [
+    "${"
+    "}"
+  ] @punctuation.special)
+
 [
-  (operator)
-  "="
+  "!"
+  "!="
+  "%"
+  "%="
+  "&"
+  "&&"
+  "&&="
+  "&="
+  "*"
+  "*="
+  "+"
+  "++"
+  "+="
+  "-"
+  "--"
+  "-="
   "->"
   "..."
-  "?"
+  "/"
+  "/="
+  "<"
+  "<<"
+  "<<="
+  "<="
+  "="
+  "=="
   "=>"
+  ">"
+  ">="
+  ">>"
+  ">>="
+  ">>>"
+  ">>>="
+  "?"
+  "??"
+  "??="
+  "^"
+  "^="
+  "|"
+  "|="
+  "||"
+  "||="
+  "~"
 ] @operator
+
+(type_params
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 (ternary_expression
   ":" @operator)

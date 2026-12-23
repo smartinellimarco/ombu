@@ -1,12 +1,13 @@
-; From Helix (MPL-2.0).
-
 [
   (array)
   (block)
+  (class_body)
   (comment)
+  (enum_body)
   (map)
   (object)
   (structure_type)
+  (switch_body)
 ] @fold
 
 [

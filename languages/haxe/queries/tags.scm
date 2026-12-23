@@ -1,5 +1,3 @@
-; From Helix (MPL-2.0).
-
 (class_declaration
   name: (identifier) @name) @definition.class
 
@@ -9,8 +7,8 @@
 (enum_declaration
   name: (identifier) @name) @definition.enum
 
-(enum_abstract_declaration
-  name: (identifier) @name) @definition.enum
+(abstract_declaration
+  name: (identifier) @name) @definition.type
 
 (typedef_declaration
   name: (identifier) @name) @definition.type
@@ -19,14 +17,14 @@
   (function_declaration
     name: (identifier) @name) @definition.function)
 
-(block
+(class_body
   (function_declaration
     name: (identifier) @name) @definition.method)
 
 (function_declaration
   name: "new" @name) @definition.constructor
 
-(class_declaration
-  body: (block
-    (variable_declaration
-      name: (identifier) @name) @definition.field))
+(class_body
+  (variable_declaration
+    (variable
+      name: (identifier) @name)) @definition.field)

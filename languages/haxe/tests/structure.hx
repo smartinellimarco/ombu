@@ -25,6 +25,10 @@ class E {
                            ^ @fold +2
                            ^ @function.inside +2
     j(h, [1, 2]);
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^^^^^^ @parameter.around
+         ^^^^^^ @parameter.inside
           ^ @entry.inside
           ^^ @entry.around
              ^ @entry.around

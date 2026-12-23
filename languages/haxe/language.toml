@@ -7,6 +7,4 @@ servers = ["haxe-language-server"]
 
 [grammar]
 name = "haxe"
-git = "https://github.com/vantreeseba/tree-sitter-haxe"
-rev = "a25faf5efa842502a326ec803cfbe5a442a11e7c"
 license = "MIT"

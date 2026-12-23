@@ -1,12 +1,16 @@
 [
+  (access)
+  (arguments)
   (array)
   (block)
-  (call_expression)
-  (case_statement)
-  (function_declaration)
+  (class_body)
+  (enum_body)
   (map)
   (object)
+  (parameters)
+  (parenthesized_expression)
   (structure_type)
+  (switch_body)
 ] @indent
 
 [
@@ -17,21 +21,32 @@
 
 (comment) @opaque
 
-; What comes after a case, or below its `:`, is still in it
-(case_statement) @extend
-
-(case_statement
-  ":" @indent @extend)
+(case) @indent @extend
 
 ; Bodies without braces
-((conditional_statement
+((if_expression
+  consequence: (_) @_body) @indent
+  (#not-kind-eq? @_body "block")
+  (#not-kind-eq? @_body "object"))
+
+((if_expression
+  "else" @indent
+  .
+  alternative: (_) @_body)
+  (#not-kind-eq? @_body "block")
+  (#not-kind-eq? @_body "if_expression"))
+
+(if_expression
+  "else" @outdent)
+
+((for_expression
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "block"))
 
-((for_statement
+((while_expression
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "block"))
 
-((while_statement
+((function_declaration
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "block"))

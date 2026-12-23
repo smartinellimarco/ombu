@@ -642,6 +642,10 @@ config = { check = { command = "clippy" }, inlayHints = { bindingModeHints = { e
 [serve-d]
 command = "serve-d"
 
+[shopify-theme-language-server]
+command = "shopify"
+args = ["theme", "language-server"]
+
 [slangd]
 command = "slangd"
 
