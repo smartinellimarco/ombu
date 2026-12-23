@@ -229,6 +229,9 @@
 
 (symbol_literal) @string.special.symbol
 
+(symbol_literal
+  (identifier) @string.special.symbol)
+
 [
   (decimal_integer_literal)
   (hex_integer_literal)
