@@ -1,0 +1,39 @@
+[
+  (bound_op)
+  (except)
+  (except_update_fn_appl)
+  (fairness)
+  (finite_set_literal)
+  (function_definition)
+  (function_evaluation)
+  (function_literal)
+  (operator_declaration)
+  (operator_definition)
+  (parentheses)
+  (pcal_macro_call)
+  (pcal_macro_decl)
+  (pcal_proc_call)
+  (pcal_proc_decl)
+  (record_literal)
+  (set_filter)
+  (set_map)
+  (set_of_functions)
+  (set_of_records)
+  (step_expr_no_stutter)
+  (step_expr_or_stutter)
+  (tuple_literal)
+  (tuple_of_identifiers)
+] @rainbow.scope
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "]_"
+  "{"
+  "}"
+  (langle_bracket)
+  (rangle_bracket)
+  (rangle_bracket_sub)
+] @rainbow.bracket
