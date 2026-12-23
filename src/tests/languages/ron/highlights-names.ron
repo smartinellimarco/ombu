@@ -1,0 +1,27 @@
+// a
+^^^^ @comment.line
+Game(
+^^^^ @type
+    ^ @punctuation.bracket
+    name: "a\n",
+    ^^^^ @variable.other.member
+        ^ @punctuation.delimiter
+            ^^ @constant.character.escape
+               ^ @punctuation.delimiter
+    c: 'x',
+       ^^^ @constant.character
+    d: {"k": true},
+        ^^^ @variable.other.member
+             ^^^^ @constant.builtin.boolean
+    e: [-1, 2.5],
+        ^ @constant.numeric
+         ^ @constant.numeric.integer
+            ^^^ @constant.numeric.float
+    f: Some(None),
+       ^^^^ @type
+            ^^^^ @type.enum.variant
+    g: (),
+       ^^ @constant.builtin
+    /* b */
+    ^^^^^^^ @comment.block
+)

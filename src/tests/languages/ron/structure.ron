@@ -1,0 +1,30 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+B(
+^ @class.around +4
+^ @fold +4
+    c: 1,
+    ^ @name
+    ^^^^ @definition.field
+    ^^^^ @entry.around
+       ^ @entry.inside
+    d: [2, 3],
+    ^ @name
+    ^^^^^^^^^ @definition.field
+    ^^^^^^^^^ @entry.around
+       ^^^^^^ @entry.inside
+        ^ @entry.inside
+        ^^ @entry.around
+           ^ @entry.around
+           ^ @entry.inside
+    e: { "f": 4 },
+    ^ @name
+    ^^^^^^^^^^^^^ @definition.field
+    ^^^^^^^^^^^^^ @entry.around
+       ^^^^^^^^^^ @entry.inside
+         ^^^ @name
+         ^^^^^^ @definition.field
+         ^^^^^^ @entry.around
+              ^ @entry.inside
+)
