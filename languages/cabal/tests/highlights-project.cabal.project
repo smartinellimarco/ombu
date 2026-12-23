@@ -1,0 +1,37 @@
+packages: ./*.cabal
+^^^^^^^^ @variable.other.member
+          ^^^^^^^^^ @string.special.path
+index-state: 2024-01-01T00:00:00Z
+^^^^^^^^^^^ @variable.other.member
+             ^^^^^^^^^^^^^ @string
+                           ^^ @constant.numeric.integer
+                              ^^^ @string
+constraints: text +simd, base installed
+^^^^^^^^^^^ @variable.other.member
+             ^^^^ @namespace
+                  ^^^^^ @variable.parameter
+                         ^^^^ @namespace
+                              ^^^^^^^^^ @string
+allow-newer: *:base
+^^^^^^^^^^^ @variable.other.member
+             ^ @string
+               ^^^^ @string
+
+source-repository-package
+^^^^^^^^^^^^^^^^^^^^^^^^^ @keyword.storage.type
+    type: git
+    ^^^^ @variable.other.member
+          ^^^ @constant.builtin
+    location: https://a.b/c.git
+    ^^^^^^^^ @variable.other.member
+              ^^^^^^^^^^^^^^^^^ @string.special.url
+    tag: abc123
+    ^^^ @variable.other.member
+         ^^^^^^ @string
+
+package demo
+^^^^^^^ @keyword.storage.type
+        ^^^^ @type
+    ghc-options: -O2
+    ^^^^^^^^^^^ @variable.other.member
+                 ^^^ @variable.parameter

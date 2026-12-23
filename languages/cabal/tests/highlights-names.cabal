@@ -1,0 +1,109 @@
+cabal-version:      3.0
+^^^^^^^^^^^^^ @variable.other.member
+                    ^^^ @constant.numeric.float
+name:               demo
+^^^^ @variable.other.member
+                    ^^^^ @string
+version:            0.1.0.0
+^^^^^^^ @variable.other.member
+                    ^^^^^^^ @constant.numeric.float
+synopsis:           Something: small
+^^^^^^^^ @variable.other.member
+                    ^^^^^^^^^^^^^^^^ @string
+x-docspec-options:  --check
+^^^^^^^^^^^^^^^^^ @variable.other.member
+                    ^^^^^^^ @string
+-- one
+^^^^^^ @comment.line
+license:            BSD-3-Clause
+^^^^^^^ @variable.other.member
+                    ^^^^^^^^^^^^ @constant.builtin
+homepage:           https://a.b/c
+^^^^^^^^ @variable.other.member
+                    ^^^^^^^^^^^^^ @string.special.url
+extra-doc-files:    CHANGELOG.md
+^^^^^^^^^^^^^^^ @variable.other.member
+                    ^^^^^^^^^^^^ @string.special.path
+
+common warnings
+^^^^^^ @keyword.storage.type
+       ^^^^^^^^ @type
+    ghc-options: -Wall "-with-rtsopts=-N \"a\""
+    ^^^^^^^^^^^ @variable.other.member
+                 ^^^^^ @variable.parameter
+                       ^^^^^^^^^^^^^^^^^^ @string
+                                         ^^ @constant.character.escape
+                                           ^ @string
+                                            ^^ @constant.character.escape
+                                              ^ @string
+
+flag dev
+^^^^ @keyword.storage.type
+     ^^^ @type
+    default: False
+    ^^^^^^^ @variable.other.member
+             ^^^^^ @constant.builtin.boolean
+    manual:  True
+    ^^^^^^ @variable.other.member
+             ^^^^ @constant.builtin.boolean
+
+library
+^^^^^^^ @keyword.storage.type
+    import:           warnings
+    ^^^^^^ @variable.other.member
+                      ^^^^^^^^ @type
+    exposed-modules:  Data.Demo
+    ^^^^^^^^^^^^^^^ @variable.other.member
+                      ^^^^^^^^^ @namespace
+                    , Data.Demo.Types
+                      ^^^^^^^^^^^^^^^ @namespace
+    build-depends:
+    ^^^^^^^^^^^^^ @variable.other.member
+        base >=4.17 && <5,
+        ^^^^ @namespace
+             ^^ @operator
+               ^^^^ @constant.numeric.float
+                    ^^ @operator
+                       ^ @operator
+                        ^ @constant.numeric.integer
+        text ^>= 2.*,
+        ^^^^ @namespace
+             ^^^ @operator
+                 ^^^ @constant.numeric.float
+        demo:{internal, other}
+        ^^^^ @namespace
+              ^^^^^^^^ @string
+                        ^^^^^ @namespace
+    default-extensions: LambdaCase
+    ^^^^^^^^^^^^^^^^^^ @variable.other.member
+                        ^^^^^^^^^^ @constant.builtin
+    if flag(dev) && !os(windows) || (impl(ghc >= 9.0) && true)
+    ^^ @keyword.control.conditional
+       ^^^^ @function.builtin
+            ^^^ @constant
+                 ^^ @operator
+                    ^ @operator
+                     ^^ @function.builtin
+                        ^^^^^^^ @constant
+                                 ^^ @operator
+                                     ^^^^ @function.builtin
+                                          ^^^ @constant
+                                              ^^ @operator
+                                                 ^^^ @constant.numeric.float
+                                                      ^^ @operator
+                                                         ^^^^ @constant.builtin.boolean
+        cpp-options: -DDEV=1
+        ^^^^^^^^^^^ @variable.other.member
+                     ^^^^^^^ @variable.parameter
+    elif arch(x86_64)
+    ^^^^ @keyword.control.conditional
+         ^^^^ @function.builtin
+              ^^^^^^ @constant
+        buildable: False
+        ^^^^^^^^^ @variable.other.member
+                   ^^^^^ @constant.builtin.boolean
+    else
+    ^^^^ @keyword.control.conditional
+        c-sources: cbits/a.c
+        ^^^^^^^^^ @variable.other.member
+                   ^^^^^^^^^ @string.special.path

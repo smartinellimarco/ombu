@@ -1,0 +1,13 @@
+name: demo
+description:
+  One.
+library
+  build-depends:
+    base,
+    text
+  if flag(dev)
+    buildable: False
+  else
+    buildable: True
+test-suite spec
+  type: exitcode-stdio-1.0

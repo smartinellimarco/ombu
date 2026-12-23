@@ -1,5 +1,9 @@
-files = ["*.cabal"]
+files = ["*.cabal", "*.cabal.in", "cabal.config", "cabal.project", "cabal.project.*"]
 comments = { line = ["--"] }
 indent = { width = 2, unit = "  " }
 roots = ["cabal.project", "Setup.hs"]
 servers = ["haskell-language-server"]
+
+[grammar]
+name = "cabal"
+license = "MIT"

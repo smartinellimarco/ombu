@@ -1,0 +1,53 @@
+name: demo
+^^^^^^^^^^ @entry.around
+      ^^^^ @entry.inside
+-- one
+^ @comment.around +1
+^ @fold +1
+^^^^^^ @comment.inside
+-- two
+^^^^^^ @comment.inside
+description:
+^ @entry.around +3
+^ @fold +3
+            ^ @entry.inside +3
+  One.
+  .
+  Two.
+
+library
+^ @class.around +8
+^ @definition.module +8
+^ @fold +8
+^^^^^^^ @name
+       ^ @class.inside +8
+  build-depends: base,
+  ^ @entry.around +1
+  ^ @fold +1
+                 ^ @entry.inside +1
+                 text
+  -- three
+  ^^^^^^^^ @comment.around
+  ^^^^^^^^ @comment.inside
+
+  if flag(dev)
+  ^ @fold +1
+    buildable: False
+    ^^^^^^^^^^^^^^^^ @entry.around
+               ^^^^^ @entry.inside
+  else
+  ^ @fold +1
+    buildable: True
+    ^^^^^^^^^^^^^^^ @entry.around
+               ^^^^ @entry.inside
+
+test-suite spec {
+^ @class.around +2
+^ @definition.module +2
+^ @fold +2
+           ^^^^ @name
+                ^ @class.inside +2
+  type: exitcode-stdio-1.0
+  ^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^^^^^^^^^ @entry.inside
+}
