@@ -1,0 +1,54 @@
+#+title: Foo
+^^ @keyword.directive
+  ^^^^^ @keyword.directive
+         ^^^ @string
+* TODO Head :tag:
+^ @markup.heading.marker
+  ^^^^ @keyword
+       ^^^^ @markup.heading.1
+            ^ @punctuation.delimiter
+             ^^^ @label
+SCHEDULED: <2024-01-01 Mon 10:00 +1w>
+^^^^^^^^^ @keyword
+            ^^^^^^^^^^ @constant.numeric
+                       ^^^ @constant.numeric
+                           ^^^^^ @constant.numeric
+:PROPERTIES:
+^^^^^^^^^^^^ @keyword.directive
+:ID: x
+ ^^ @attribute
+     ^ @string
+:END:
+Text *bold* /it/ ~code~ =verb= _u_ +s+ [[http://a][desc]] [fn:1]
+     ^^^^^^ @markup.bold
+            ^^^^ @markup.italic
+                 ^^^^^^ @markup.raw.inline
+                        ^^^^^^ @markup.raw.inline
+                               ^^^ @markup.underline
+                                   ^^^ @markup.strikethrough
+                                       ^^^^^^^^^^^^^^^^^^ @markup.link.url
+                                                          ^^^^^^ @markup.link.label
+# note
+^^^^^^ @comment.line
+- [ ] a
+^ @markup.list.unnumbered
+  ^^^ @markup.list.unchecked
+- [X] b
+  ^^^ @markup.list.checked
+#+begin_src rust :tangle yes
+  ^^^^^^ @keyword.directive
+        ^^^ @keyword.directive
+            ^^^^ @label
+                 ^^^^^^^ @attribute
+                         ^^^ @string
+let a = 1;
+#+end_src
+** Sub
+^^ @markup.heading.marker
+| a | b |
+^ @punctuation.special
+|---+---|
+^^^^^^^^^ @punctuation.special
+\begin{eq}
+x
+\end{eq}

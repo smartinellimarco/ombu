@@ -1,0 +1,19 @@
+* A
+^ @class.around +5
+^ @fold +5
+^^^ @definition.section
+  ^ @name
+- b
+^ @fold +1
+^ @class.inside +4
+^^^ @entry.around
+  ^ @entry.inside
+- c
+^^^ @entry.around
+  ^ @entry.inside
+#+begin_src d
+^ @fold +2
+^ @function.around +2
+e
+^ @function.inside
+#+end_src
