@@ -8,7 +8,7 @@ use ropey::Rope;
 use tree_sitter::{Parser, Point, Range};
 
 use crate::Language;
-use crate::injections::parts;
+use crate::injections::{Part, parts};
 use crate::layer::Layer;
 use crate::parsers;
 use crate::text::input_edit;
@@ -36,6 +36,7 @@ pub struct Parsed {
 }
 
 struct Todo {
+    name: String,
     language: Arc<Language>,
     ranges: Vec<Range>,
     parent: Option<usize>,
@@ -86,7 +87,9 @@ impl Syntax {
 
         match languages.get(name) {
             Some(Some(language)) => {
-                todo.push_back(Todo { language: language.clone(), ranges: vec![WHOLE], parent: None });
+                let ranges = vec![WHOLE];
+
+                todo.push_back(Todo { name: name.to_string(), language: language.clone(), ranges, parent: None });
             }
             Some(None) => {}
             None => {
@@ -100,9 +103,9 @@ impl Syntax {
             before.insert((Arc::as_ptr(&layer.language), layer.ranges[0].start_byte), layer);
         }
 
-        while let Some(Todo { language, ranges, parent }) = todo.pop_front() {
+        while let Some(Todo { name, language, ranges, parent }) = todo.pop_front() {
             let found = before.get(&(Arc::as_ptr(&language), ranges[0].start_byte)).copied();
-            let mut layer = Layer::parse(parser, &language, ranges, found, text, stop)?;
+            let mut layer = Layer::parse(parser, &name, &language, ranges, found, text, stop)?;
 
             layer.parent = parent;
             layer.depth = parent.map_or(0, |parent| layers[parent].depth + 1);
@@ -114,7 +117,9 @@ impl Syntax {
                 let Some(Some(language)) = languages.get(&part.name) else { continue };
 
                 if !is_inside_itself(&layers, made, language, &part.ranges) {
-                    todo.push_back(Todo { language: language.clone(), ranges: part.ranges, parent: Some(made) });
+                    let Part { name, ranges } = part;
+
+                    todo.push_back(Todo { name, language: language.clone(), ranges, parent: Some(made) });
                 }
             }
         }

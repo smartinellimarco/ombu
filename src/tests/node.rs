@@ -27,6 +27,17 @@ fn a_node_is_the_smallest_of_the_deepest_layer_that_holds_the_range() {
 }
 
 #[test]
+fn a_node_says_the_name_its_language_was_found_by() {
+    let source = r#"((string_content) @injection.content (#set! injection.language "jsonc"))"#;
+    let (lua, json) = (language("lua", &[("injections", source)]), language("json", &[]));
+    let known = [("luau".to_string(), Some(lua)), ("jsonc".to_string(), Some(json))].into();
+    let syntax = Arc::new(fresh("x = '[1]'", "luau", &known).1);
+
+    assert_eq!(Node::at(&syntax, 0, 1).unwrap().language(), "luau");
+    assert_eq!(Node::at(&syntax, 6, 7).unwrap().language(), "jsonc");
+}
+
+#[test]
 fn the_walk_up_and_down_crosses_layers() {
     let syntax = syntax();
     let mut at = Node::at(&syntax, 6, 7);

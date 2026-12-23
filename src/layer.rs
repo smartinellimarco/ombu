@@ -15,6 +15,7 @@ use crate::text::chunk_at;
 // included ranges of a tree (https://tree-sitter.github.io/tree-sitter/using-parsers/3-advanced-parsing.html).
 #[derive(Clone)]
 pub(crate) struct Layer {
+    pub(crate) name: String,
     pub(crate) language: Arc<Language>,
     pub(crate) parent: Option<usize>,
     pub(crate) depth: usize,
@@ -26,6 +27,7 @@ pub(crate) struct Layer {
 impl Layer {
     pub(crate) fn parse(
         parser: &mut Parser,
+        name: &str,
         language: &Arc<Language>,
         ranges: Vec<Range>,
         before: Option<&Layer>,
@@ -33,7 +35,7 @@ impl Layer {
         stop: &AtomicBool,
     ) -> anyhow::Result<Layer> {
         if let Some(before) = before.filter(|before| before.is_as_it_was(&ranges)) {
-            return Ok(before.clone());
+            return Ok(Layer { name: name.to_string(), ..before.clone() });
         }
 
         parsers::speak(parser, &language.grammar)?;
@@ -56,7 +58,7 @@ impl Layer {
             None => Locals::default(),
         };
 
-        Ok(Layer { language: language.clone(), parent: None, depth: 0, ranges, tree, locals })
+        Ok(Layer { name: name.to_string(), language: language.clone(), parent: None, depth: 0, ranges, tree, locals })
     }
 
     pub(crate) fn shift(&mut self, edits: &[InputEdit]) {

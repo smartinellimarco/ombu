@@ -43,7 +43,7 @@ impl Node {
     }
 
     pub fn language(&self) -> &str {
-        self.syntax.layers[self.layer].language.name()
+        &self.syntax.layers[self.layer].name
     }
 
     pub fn parent(&self) -> Option<Node> {

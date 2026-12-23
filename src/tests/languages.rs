@@ -128,6 +128,10 @@ impl Library {
         [word.as_str(), program, extension].iter().find_map(|name| self.known.get(*name))
     }
 
+    fn grammar(&self, said: &str) -> &str {
+        &self.grammars[self.named(said).unwrap()]
+    }
+
     fn load(&self, name: &str) -> anyhow::Result<Option<Arc<Language>>> {
         if let Some(language) = self.loaded.lock().unwrap().get(name) {
             return Ok(language.clone());
@@ -136,7 +140,7 @@ impl Library {
         let mut language = None;
 
         if let Some(name) = self.named(name) {
-            let path = self.folder.join(format!("{}.wasm", self.grammars[name]));
+            let path = self.folder.join(format!("{}.wasm", self.grammar(name)));
 
             language = Some(Arc::new(Language::load(&path, queries(name).unwrap_or_default())?));
         }
@@ -263,7 +267,14 @@ fn wrong_structure(text: &Rope, checks: Vec<Check>, syntax: &Arc<Syntax>, path: 
     wrong
 }
 
-fn wrong_names(text: &Rope, checks: Vec<Check>, syntax: &Arc<Syntax>, kind: &str, path: &Path) -> Vec<String> {
+fn wrong_names(
+    library: &Library,
+    text: &Rope,
+    checks: Vec<Check>,
+    syntax: &Arc<Syntax>,
+    kind: &str,
+    path: &Path,
+) -> Vec<String> {
     let captures = syntax.captures(text, "highlights", 0, text.len());
     let mut wrong = Vec::new();
     let mut lines = Vec::new();
@@ -276,7 +287,7 @@ fn wrong_names(text: &Rope, checks: Vec<Check>, syntax: &Arc<Syntax>, kind: &str
             let node = Node::at(syntax, at, at + 1);
             let found = match kind {
                 "highlights" => shown(&captures, at),
-                _ => node.as_ref().map_or("none", |node| node.language()),
+                _ => node.as_ref().map_or("none", |node| library.grammar(node.language())),
             };
             let is_it = found == check.name || (!check.wanted && found.starts_with(&format!("{}.", check.name)));
 
@@ -354,7 +365,7 @@ fn wrong(library: &Library, language: &str, kind: &str, path: &Path) -> anyhow::
 
     wrong.extend(match kind {
         "structure" => wrong_structure(&text, checks, &syntax, path),
-        _ => wrong_names(&text, checks, &syntax, kind, path),
+        _ => wrong_names(library, &text, checks, &syntax, kind, path),
     });
 
     Ok(wrong)
