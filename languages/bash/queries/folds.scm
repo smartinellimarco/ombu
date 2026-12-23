@@ -9,7 +9,7 @@
   (else_clause)
   (for_statement)
   (function_definition)
-  (heredoc_redirect)
+  (heredoc_body)
   (if_statement)
   (subshell)
   (while_statement)

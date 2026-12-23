@@ -3,15 +3,32 @@
 ((comment) @injection.content
  (#set! injection.language "comment"))
 
+; awk '{ print $1 }' and awk -F ',' '{ print $1 }'
 ((command
   name: (command_name
     (word) @_command)
+  .
   argument: (raw_string) @injection.content)
   (#match? @_command "^[gnm]?awk$")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "awk"))
 
-((regex) @injection.content
+((command
+  name: (command_name
+    (word) @_command)
+  (_) @_before
+  .
+  argument: (raw_string) @injection.content)
+  (#match? @_command "^[gnm]?awk$")
+  (#not-any-of? @_before "-F" "-f" "-v")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "awk"))
+
+; What `${a#*/}` has is a glob
+((binary_expression
+  operator: "=~"
+  right: (regex) @injection.content)
+  (#not-match? @injection.content "[`\"']|[$][\\w({*@]")
   (#set! injection.language "regex"))
 
 ((command
@@ -22,12 +39,19 @@
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "jq"))
 
+; Between double quotes it can be only a piece of it, or a file after it
 ((command
   name: (command_name
     (word) @_command)
+  .
+  argument: (word)*
+  .
   argument: (string
-    (string_content) @injection.content))
+    .
+    (string_content) @injection.content
+    .))
   (#any-of? @_command "jq" "jaq" "yq" "gojq")
+  (#not-match? @injection.content "\\\\")
   (#set! injection.language "jq"))
 
 ; python3 -c '...', by the name of the program
@@ -43,8 +67,8 @@
   (#offset! @injection.content 0 1 0 -1))
 
 ; <<SQL, by the word that ends it
-(heredoc_redirect
-  (heredoc_body) @injection.content
+(heredoc_body
+  (heredoc_content) @injection.content
   (heredoc_end) @injection.language)
 
 ((command

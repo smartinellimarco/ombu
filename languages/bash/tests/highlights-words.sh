@@ -1,0 +1,132 @@
+A=1 B= c[d]+=$e f
+^ @constant
+ ^ @operator
+  ^ @constant.numeric.integer
+    ^ @constant
+     ^ @operator
+       ^ @variable
+         ^ @variable
+           ^^ @operator
+              ^ @variable
+                ^ @function
+g=(h "i $j" [k]=l [m.n]="o" *.txt)
+^ @variable
+ ^ @operator
+   ^ @string
+     ^^^ @string
+         ^ @variable
+          ^ @string
+             ^ @variable
+               ^ @operator
+                ^ @string
+                   ^^^ @variable.other.member
+                       ^ @operator
+                        ^^^ @string
+                            ^^^^^ @string
+p=${q#*/} r="${s%%[!0-9]*}" t=${u//\/.\//\/} v="${w:-don't}"
+^ @variable
+ ^ @operator
+    ^ @variable
+      ^^ @string.regexp
+          ^ @variable
+           ^ @operator
+            ^ @string
+               ^ @variable
+                  ^^^^^^^ @string.regexp
+                          ^ @string
+                            ^ @variable
+                             ^ @operator
+                                ^ @variable
+                                   ^^^^^ @string.regexp
+                                         ^^ @string
+                                             ^ @variable
+                                              ^ @operator
+                                               ^ @string
+                                                  ^ @variable
+                                                     ^^^^^ @string
+                                                           ^ @string
+echo "${x%"${x##*[!/]}"}" ${y:$i:-1} ${#z[@]} ${!a*} ${b@Q} ${#} ${c:?no d}
+^^^^ @function.builtin
+     ^ @string
+        ^ @variable
+          ^ @string.regexp
+             ^ @variable
+                ^^^^^ @string.regexp
+                      ^ @string.regexp
+                        ^ @string
+                            ^ @variable
+                               ^ @variable
+                                 ^ @operator
+                                  ^ @constant.numeric.integer
+                                        ^ @variable
+                                          ^ @constant.character
+                                                 ^ @variable
+                                                       ^ @variable
+                                                         ^^ @variable.parameter
+                                                              ^ @variable.builtin
+                                                                   ^ @variable
+                                                                      ^^^^ @string
+rm -rf a@(b|c*).{txt,md} {1..10} d#e "$f"g'h'$'i\n'
+^^ @function
+   ^^^ @variable.parameter
+       ^^^^^^^^ @string.regexp
+               ^^^^^^^^^ @variable.parameter
+                         ^^^^^^^ @constant.numeric.integer
+                                 ^^^ @variable.parameter
+                                     ^ @string
+                                       ^ @variable
+                                        ^ @string
+                                         ^ @variable.parameter
+                                          ^^^^^^^^^ @string
+diff <(sort a) --b=<(sort c) 2>&1 4<> e {fd}> f <<< "g"
+^^^^ @function
+       ^^^^ @function
+            ^ @variable.parameter
+               ^^^^ @variable.parameter
+                     ^^^^ @function
+                          ^ @variable.parameter
+                             ^^^ @operator
+                                ^ @string.special.path
+                                  ^^^ @operator
+                                      ^ @string.special.path
+                                        ^^^^^ @operator
+                                              ^ @string.special.path
+                                                ^^^ @operator
+                                                    ^^^ @string
+[ -n "$a" -a "$b" != -h ] || [ ! -f a$b ] && [ "$c" \< d ]
+  ^^ @operator
+     ^ @string
+       ^ @variable
+        ^ @string
+          ^^ @operator
+             ^ @string
+               ^ @variable
+                ^ @string
+                  ^^ @operator
+                     ^^ @string
+                          ^^ @operator
+                               ^ @operator
+                                 ^^ @operator
+                                    ^ @string
+                                      ^ @variable
+                                          ^^ @operator
+                                               ^ @string
+                                                 ^ @variable
+                                                  ^ @string
+                                                    ^^ @operator
+                                                       ^ @string
+[[ $a =~ ^(b|"c d")+[[:space:]]$ && ($d == *.[ch] || -z ${e[1]}) ]]
+    ^ @variable
+      ^^ @operator
+         ^ @string.regexp
+           ^^ @string.regexp
+             ^^^^^ @string
+                   ^^^^^^^^^^^^^ @string.regexp
+                                 ^^ @operator
+                                      ^ @variable
+                                        ^^ @operator
+                                           ^^^^^^ @string
+                                                  ^^ @operator
+                                                     ^^ @operator
+                                                          ^ @variable
+                                                            ^ @constant.numeric.integer

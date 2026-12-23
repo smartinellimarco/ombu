@@ -40,11 +40,9 @@
   "<&"
   ">&"
   ">|"
-  "<&-"
-  ">&-"
   "<<-"
   "<<<"
-  ".."
+  "<>"
   "!"
 ] @operator
 
@@ -67,8 +65,7 @@
   value: (word) @string)
 
 ((word) @string
-  (#has-parent? @string "unary_expression" "binary_expression")
-  (#has-ancestor? @string "test_command"))
+  (#has-parent? @string "unary_expression" "binary_expression" "test_command"))
 
 (expansion
   (word) @string)
@@ -76,11 +73,14 @@
 (array
   (word) @string)
 
+(array_entry
+  (word) @string)
+
+(array_entry
+  key: (word) @variable.other.member)
+
 (case_item
   value: (word) @string)
-
-(command
-  argument: "$" @string) ; bare dollar
 
 (concatenation
   (word) @string)
@@ -169,12 +169,10 @@
 (arithmetic_expansion
   [
     "$(("
-    "(("
-  ] @punctuation.special
-  "))" @punctuation.special)
-
-(arithmetic_expansion
-  "," @punctuation.delimiter)
+    "$["
+    "))"
+    "]"
+  ] @punctuation.special)
 
 (ternary_expression
   [
@@ -206,6 +204,8 @@
     "pushd" "pwd" "read" "readarray" "return" "set" "shift" "shopt" "source" "suspend" "test" "time"
     "times" "trap" "true" "type" "typeset" "ulimit" "umask" "unalias" "wait"))
 
+"time" @function.builtin
+
 ((command_name
   (word) @keyword.control.repeat)
   (#any-of? @keyword.control.repeat "break" "continue"))
@@ -229,6 +229,9 @@
 
 (number) @constant.numeric.integer
 
+((word) @constant.numeric.integer
+  (#match? @constant.numeric.integer "^-?[0-9]+$"))
+
 (file_redirect
   (word) @string.special.path)
 
@@ -247,17 +250,18 @@
 (expansion
   operator: _ @punctuation.special)
 
+; ${a@Q}
 (expansion
   "@"
   .
   operator: _ @constant.character)
 
-((expansion
-  (subscript
-    index: (word) @constant.character))
-  (#any-of? @constant.character "@" "*"))
+(subscript
+  index: (word) @string)
 
-"``" @punctuation.special
+((subscript
+  index: (word) @constant.character)
+  (#any-of? @constant.character "@" "*"))
 
 (variable_name) @variable
 
@@ -284,20 +288,22 @@
     "SHELLOPTS" "SHLVL" "SRANDOM" "TIMEFORMAT" "TMOUT" "TMPDIR" "UID"))
 
 [
-  (regex)
   (extglob_pattern)
+  (pattern)
+  (regex)
 ] @string.regexp
 
-((word) @variable
-  (#has-parent? @variable
-    "binary_expression" "parenthesized_expression" "postfix_expression" "ternary_expression"
-    "unary_expression")
-  (#has-ancestor? @variable
-    "arithmetic_expansion" "c_style_for_statement" "compound_statement")
-  (#not-has-ancestor? @variable "test_command"))
+(extglob_pattern
+  (word) @string.regexp)
 
-(parenthesized_expression
-  "," @punctuation.delimiter)
+(extglob_pattern
+  [
+    "("
+    ")"
+    "|"
+  ] @string.regexp)
+
+(brace_expression) @constant.numeric.integer
 
 (for_statement
   value: (concatenation) @string)

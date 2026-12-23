@@ -1,9 +1,12 @@
 ; From Helix (MPL-2.0).
 
 [
+  (arithmetic_command)
   (arithmetic_expansion)
+  (array_entry)
   (c_style_for_statement)
   (process_substitution)
+  (regex)
   (function_definition "(")
   (compound_statement)
   (subshell)
@@ -13,7 +16,7 @@
   (array)
   (expansion)
   (command_substitution "$(")
-  (brace_expression)
+  (extglob_pattern)
   (case_item)
 ] @rainbow.scope
 

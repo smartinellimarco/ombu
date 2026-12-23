@@ -31,6 +31,6 @@ build() {
   fi
 }
 cat <<EOF
-    ^ @fold +2
 text
+^ @fold +1
 EOF

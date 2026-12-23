@@ -47,7 +47,7 @@ function build() {
         ^ @punctuation.special
          ^ @variable
     start|stop) build $@ ;;
-    ^^^^^ @string.regexp
+    ^^^^^ @string
                 ^^^^^ @function
                       ^ @punctuation.special
                        ^ @variable.builtin
