@@ -1,0 +1,53 @@
+#!Jinja2
+^^^^^^^^ @keyword.directive
+# c
+^^^ @comment.line
+[meta]
+^ @punctuation.bracket
+ ^^^^ @markup.heading
+    title = "a b"
+    ^^^^^ @variable.other.member
+          ^ @operator
+            ^^^^^ @string
+[scheduling]
+    UTC mode = True
+               ^^^^ @constant.builtin.boolean
+    initial cycle point = 20200101T00Z
+                          ^^^^^^^^^^^^ @constant.numeric
+    [[graph]]
+    ^^ @punctuation.bracket
+      ^^^^^ @markup.heading
+        R1 = "a => b"
+        ^^ @constant.numeric
+             ^ @string
+              ^ @function
+                ^^ @operator
+        PT6H = """
+            @clock & foo[-PT6H]:succeed => bar<m> & !baz
+            ^ @operator
+                   ^ @operator
+                        ^ @punctuation.bracket
+                         ^^^^^ @constant.numeric
+                               ^ @punctuation.delimiter
+                                ^^^^^^^ @label
+                                              ^ @punctuation.bracket
+                                               ^ @variable.parameter
+                                                    ^ @operator
+            a? | b
+             ^ @operator
+               ^ @operator
+        """
+[runtime]
+ ^^^^^^^ @markup.heading
+    [[root, x]]
+      ^^^^ @function
+          ^ @punctuation.delimiter
+        limit = 3
+                ^ @constant.numeric.integer
+        [[[events]]]
+           ^^^^^^ @markup.heading
+            A = b
+                ^ @string
+%include 'a.cylc'
+^^^^^^^^ @keyword.control.import
+         ^ @string.special.path

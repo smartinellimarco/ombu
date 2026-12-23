@@ -1,0 +1,17 @@
+# TODO
+  ^^^^ @comment
+{% set X = 1 %}
+   ^^^ @jinja
+[runtime]
+    [[a]]
+        script = echo "$X"
+                 ^^^^ @bash
+        pre-script = """
+            if true; then
+            ^^ @bash
+                b
+            fi
+            ^^ @bash
+        """
+        n = {{ X }}
+               ^ @jinja

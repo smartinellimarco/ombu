@@ -1,0 +1,14 @@
+[scheduling]
+    a = b
+    [[graph]]
+        R1 = """
+            c => d
+        """
+#                                       ^ 8
+
+[runtime]
+    [[c]]
+        e = f
+        [[[g]]]
+            h = i
+#                                       ^ 12 eof
