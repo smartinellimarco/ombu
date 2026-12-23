@@ -1,4 +1,4 @@
-let a = /^a/
-         ^ @swift
+let a = #/a+/#
+           ^ @regex
 // TODO
    ^^^^ @comment

@@ -135,7 +135,7 @@ jsdoc = { git = "https://github.com/tree-sitter/tree-sitter-jsdoc", rev = "658d1
 json = { git = "https://github.com/tree-sitter/tree-sitter-json", rev = "254c42a6476413b776221e03982ac8ae159eeb72" }
 json5 = { git = "https://github.com/Joakker/tree-sitter-json5", rev = "248b8564567087d7866be76569b182f6dd7e14e9" }
 jsonnet = { git = "https://github.com/sourcegraph/tree-sitter-jsonnet", rev = "ddd075f1939aed8147b7aa67f042eda3fce22790" }
-julia = { git = "https://github.com/tree-sitter/tree-sitter-julia", rev = "e0f9dcd180fdcfcfa8d79a3531e11d99e79321d3" }
+julia = { git = "https://github.com/tree-sitter-grammars/tree-sitter-julia", rev = "8471574fe9e6d6c0e5015c86a742ed3bfd6a44d6" }
 just = { git = "https://github.com/poliorcetics/tree-sitter-just", rev = "00859eebfb774d371af174ea1e582d46e697b469" }
 kcl = { git = "https://github.com/KittyCAD/tree-sitter-kcl", rev = "f96734a2a1f097f382d99fcf8e83e813ddbefaa3" }
 kconfig = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kconfig", rev = "9ac99fe4c0c27a35dc6f757cef534c646e944881" }
@@ -254,7 +254,7 @@ styx = { git = "https://github.com/bearcove/styx", rev = "51feb2a67f211e806e5e27
 supercollider = { git = "https://github.com/madskjeldgaard/tree-sitter-supercollider", rev = "2b03ff49dd19b046add072d0861c4d1ca8a384c8" }
 svelte = { git = "https://github.com/themixednuts/tree-sitter-htmlx", rev = "c9b9cc35709fff494a3a9e41cd9471b633649e45", path = "crates/tree-sitter-svelte" }
 sway = { git = "https://github.com/FuelLabs/tree-sitter-sway", rev = "9b7845ce06ecb38b040c3940970b4fd0adc331d1" }
-swift = { git = "https://github.com/alex-pinkus/tree-sitter-swift", rev = "7b7909f2f6b9414be0958275f4c8e5d69c3bca43" }
+swift = { git = "https://github.com/alex-pinkus/tree-sitter-swift", rev = "722a65a4e1d504534a7dde2053cf6d98e746d9b3" }
 systemverilog = { git = "https://github.com/gmlarumbe/tree-sitter-systemverilog", rev = "2cb57bd63138f79f9c96ba59f7ac168c44550500" }
 t32 = { git = "https://github.com/xasc/tree-sitter-t32", rev = "ee52a02aa28820bd01f448f056fa8a20a55ae254" }
 tablegen = { git = "https://github.com/tree-sitter-grammars/tree-sitter-tablegen", rev = "b1170880c61355aaf38fc06f4af7d3c55abdabc4" }

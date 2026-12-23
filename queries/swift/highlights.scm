@@ -230,7 +230,7 @@
 (boolean_literal) @constant.builtin.boolean
 
 [
-  "nil"
+  (nil_literal)
   (special_literal)
 ] @constant.builtin
 
@@ -285,7 +285,6 @@
   "convenience"
   "distributed"
   "dynamic"
-  "final"
   "indirect"
   "infix"
   "inout"
@@ -449,3 +448,26 @@
 
 (multi_line_string_literal
   ")" @punctuation.special)
+
+; Ownership: what a function does with what it is given
+
+[
+  "consume"
+  "copy"
+  "discard"
+  "unsafe"
+] @keyword.operator
+
+[
+  "isolated"
+  "nonsending"
+  "sending"
+] @keyword.storage.modifier
+
+(array_type
+  "of" @keyword.operator)
+
+"as" @keyword.operator
+
+(guard_statement
+  "case" @keyword.control.conditional)
