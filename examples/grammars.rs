@@ -11,6 +11,8 @@ use tree_sitter_generate::{ALLOC_HEADER, ARRAY_HEADER, OptLevel, PARSER_HEADER, 
 //     WASI_SDK=<folder> cargo run --example grammars -- grammars.toml <sources> <out> [name ...]
 //
 // It needs git, and the WASI SDK: https://github.com/WebAssembly/wasi-sdk
+//
+// Next to each `lua.wasm` goes a `lua.license`, for who hands the build on.
 fn main() -> Result<()> {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     let [table, sources, out, some @ ..] = arguments.as_slice() else {
@@ -48,6 +50,7 @@ fn main() -> Result<()> {
 
 fn build(name: &str, grammar: &toml::Value, sources: &Path, out: &Path) -> Result<()> {
     let field = |key: &str| grammar.get(key).and_then(|value| value.as_str());
+    let git_url = field("git").context("no git")?;
     let rev = field("rev").context("no rev")?;
     let folder = sources.join(format!("{name}-{rev}"));
     let wasm = out.join(format!("{name}.wasm"));
@@ -59,7 +62,7 @@ fn build(name: &str, grammar: &toml::Value, sources: &Path, out: &Path) -> Resul
     if !folder.join(".git/FETCH_HEAD").exists() {
         std::fs::create_dir_all(&folder)?;
         git(&folder, &["init", "-q"])?;
-        git(&folder, &["fetch", "-q", "--depth", "1", field("git").context("no git")?, rev])?;
+        git(&folder, &["fetch", "-q", "--depth", "1", git_url, rev])?;
     }
 
     git(&folder, &["checkout", "-qf", "FETCH_HEAD"])?;
@@ -73,6 +76,8 @@ fn build(name: &str, grammar: &toml::Value, sources: &Path, out: &Path) -> Resul
     if !source.join("parser.c").exists() {
         generate(&source)?;
     }
+
+    std::fs::write(out.join(format!("{name}.license")), license(name, git_url, rev, &folder)?)?;
 
     clang
         .args(["--target=wasm32-wasip1", "-fPIC", "-shared", "-Os", "-w", "-nostdlib", "-fno-exceptions"])
@@ -106,6 +111,38 @@ fn generate(source: &Path) -> Result<()> {
     std::fs::write(source.join("parser.c"), parser)?;
 
     Ok(())
+}
+
+// The licence of a repository is a file at its top, or the folder `LICENSES`: https://reuse.software
+fn license(name: &str, git_url: &str, rev: &str, folder: &Path) -> Result<String> {
+    let mut text = format!("{name}\n{git_url}\n{rev}\n\n");
+    let reuse = folder.join("LICENSES");
+
+    if reuse.symlink_metadata().is_ok_and(|entry| entry.is_dir()) {
+        text += &texts(&reuse, "")?;
+    }
+
+    for start in ["LICENSE", "LICENCE", "COPYING", "UNLICENSE", "NOTICE"] {
+        text += &texts(folder, start)?;
+    }
+
+    Ok(text)
+}
+
+fn texts(folder: &Path, start: &str) -> Result<String> {
+    let mut text = String::new();
+
+    for entry in std::fs::read_dir(folder)? {
+        let entry = entry?;
+        let name = entry.file_name().to_string_lossy().to_uppercase();
+
+        if name.starts_with(start) && entry.file_type()?.is_file() {
+            text += &String::from_utf8_lossy(&std::fs::read(entry.path())?);
+            text += "\n";
+        }
+    }
+
+    Ok(text)
 }
 
 // The sources are someone else's: nothing of theirs runs here but the compiler over them.
