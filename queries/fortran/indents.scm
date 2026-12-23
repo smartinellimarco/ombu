@@ -74,3 +74,9 @@
   "#ifndef"
   "#include"
 ] @margin
+
+[
+  (case_statement)
+  (rank_statement)
+  (type_statement)
+] @extend

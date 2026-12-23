@@ -23,3 +23,5 @@
   (double_quote_string)
   (single_quote_string)
 ] @opaque
+
+(case_clause) @extend

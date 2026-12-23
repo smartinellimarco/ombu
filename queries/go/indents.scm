@@ -50,3 +50,11 @@
 
 ; Raw string literals (backticks) span lines and are literal content.
 (raw_string_literal) @opaque
+
+; What goes below the last line of a case is still of it
+[
+  (communication_case)
+  (default_case)
+  (expression_case)
+  (type_case)
+] @extend
