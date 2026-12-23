@@ -1,7 +1,7 @@
 use super::{captures, fresh, language, languages};
 
 const LOCALS: &str = r#"
-[(chunk) (function_declaration) (function_definition) (do_statement)] @local.scope
+[(function_declaration) (function_definition) (do_statement)] @local.scope
 (parameters (identifier) @local.definition.parameter)
 (variable_declaration (assignment_statement (variable_list (identifier) @local.definition.variable)))
 ((function_declaration name: (identifier) @local.definition.function) (#set! local.scope "parent"))

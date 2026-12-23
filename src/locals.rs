@@ -36,7 +36,8 @@ pub(crate) struct Locals {
 
 impl Locals {
     pub(crate) fn read(query: &Query, root: Node, text: &Rope) -> Locals {
-        let mut scopes = Vec::new();
+        // The whole text is the outermost.
+        let mut scopes = vec![Scope { from: 0, to: root.end_byte(), inherits: true, parent: None }];
         let mut names = Vec::new();
 
         for m in query.matches(root, text, 0..usize::MAX) {
@@ -65,7 +66,7 @@ impl Locals {
         names.sort_by_key(|&(from, _, pattern, ..)| (from, pattern));
 
         for (from, to, _, capture, outside) in names {
-            let Some(mut scope) = locals.scope_at(from) else { continue };
+            let mut scope = locals.scope_at(from).unwrap_or(0);
 
             if outside {
                 scope = locals.scopes[scope].parent.unwrap_or(scope);
