@@ -80,10 +80,12 @@ fn fixture(source: &str) -> Fixture {
     Fixture { text: Rope::from_str(&code), checks }
 }
 
-// Loads the grammars as they are asked for, from a folder, by the names of Helix's languages.
+// Loads the grammars as they are asked for, from a folder, by the names of Helix's languages, their
+// file types and the programs that run them.
 struct Library {
     folder: PathBuf,
     grammars: HashMap<String, String>,
+    known: HashMap<String, String>,
     loaded: Mutex<Languages>,
 }
 
@@ -100,7 +102,29 @@ impl Library {
             grammars.insert(name.to_string(), grammar.replace('-', "_"));
         }
 
-        Library { folder, grammars, loaded: Mutex::default() }
+        let mut known: HashMap<_, _> = grammars.keys().map(|name| (name.clone(), name.clone())).collect();
+
+        for key in ["shebangs", "file-types"] {
+            for language in table["language"].as_array().unwrap() {
+                let name = language["name"].as_str().unwrap();
+
+                for word in language.get(key).and_then(|words| words.as_array()).into_iter().flatten() {
+                    let Some(word) = word.as_str() else { continue };
+
+                    known.entry(word.to_lowercase()).or_insert(name.to_string());
+                }
+            }
+        }
+
+        Library { folder, grammars, known, loaded: Mutex::default() }
+    }
+
+    // `SQL`, `rs`, `python3` and `#!/usr/bin/env ruby` say which language they are.
+    fn named(&self, said: &str) -> Option<&String> {
+        let word = said.trim().rsplit(['/', ' ']).next()?.to_lowercase();
+        let program = word.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.');
+
+        self.known.get(&word).or_else(|| self.known.get(program))
     }
 
     fn load(&self, name: &str) -> anyhow::Result<Option<Arc<Language>>> {
@@ -110,8 +134,8 @@ impl Library {
 
         let mut language = None;
 
-        if let Some(grammar) = self.grammars.get(name) {
-            let path = self.folder.join(format!("{grammar}.wasm"));
+        if let Some(name) = self.named(name) {
+            let path = self.folder.join(format!("{}.wasm", self.grammars[name]));
 
             language = Some(Arc::new(Language::load(&path, queries(name).unwrap_or_default())?));
         }
