@@ -1,0 +1,10 @@
+=head1 A
+^^^^^^^^ @definition.section
+       ^ @name
+
+=begin b
+^ @fold +4
+
+c
+
+=end b

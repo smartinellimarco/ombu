@@ -1,0 +1,13 @@
+=pod
+
+    my $x = 1;
+            ^ @perl
+
+=begin html
+
+<p>a</p>
+ ^ @html
+
+=end html
+
+=cut

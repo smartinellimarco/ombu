@@ -1,0 +1,49 @@
+=pod
+^^^^ @keyword.directive
+
+=encoding utf8
+^^^^^^^^^ @keyword.directive
+          ^^^^ @string.special
+
+=head1 NAME
+^^^^^^ @markup.heading.marker
+       ^^^^ @markup.heading.1
+
+Foo B<bold> I<it> C<< $a >> L<Foo::Bar> F</etc> E<gt>
+    ^ @punctuation.special
+     ^ @punctuation.special
+      ^^^^ @markup.bold
+          ^ @punctuation.special
+              ^^ @markup.italic
+                      ^^ @markup.raw.inline
+                              ^^^^^^^^ @markup.link.url
+                                          ^^^^ @string.special.path
+                                                ^^ @punctuation.special
+
+=head2 Sub
+       ^^^ @markup.heading.2
+
+=over 4
+^^^^^ @markup.list
+      ^ @constant.numeric.integer
+
+=item * a
+^^^^^ @markup.list
+      ^^^ @markup.list
+
+=back
+
+    $x;
+    ^^ @variable
+
+=begin html
+^^^^^^ @keyword.directive
+       ^^^^ @label
+
+<p>a</p>
+
+=end html
+^^^^ @keyword.directive
+
+=cut
+^^^^ @keyword.directive
