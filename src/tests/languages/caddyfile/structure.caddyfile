@@ -1,0 +1,28 @@
+{
+^ @class.around +2
+^ @fold +2
+	debug
+ ^^^^^ @class.inside
+}
+# a
+^^^ @comment.around
+^^^ @comment.inside
+(b) {
+^ @definition.function +2
+^ @function.around +2
+^^^ @name
+    ^ @fold +2
+	c d e
+ ^^^^^ @entry.around
+ ^^^^^ @function.inside
+   ^ @parameter.around
+   ^ @parameter.inside
+   ^^^ @entry.inside
+     ^ @parameter.around
+     ^ @parameter.inside
+}
+f.com {
+	g {
+		h i
+	}
+}

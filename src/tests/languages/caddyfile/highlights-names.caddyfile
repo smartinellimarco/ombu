@@ -1,0 +1,59 @@
+# c
+^^^ @comment.line
+{
+	email a@b.c
+ ^^^^^ @variable.other.member
+       ^^^^^ @string
+}
+(snip) {
+^^^^^^ @function
+       ^ @punctuation.bracket
+	encode gzip
+}
+&(route) {
+^^^^^^^^ @function
+	respond "x\n"
+         ^^ @string
+           ^^ @constant.character.escape
+}
+example.com {
+^^^^^^^^^^^ @markup.heading
+	import snip
+ ^^^^^^ @keyword.control.import
+        ^^^^ @function
+	import a/*
+        ^^^ @string.special.path
+	root * /var/www
+      ^ @operator
+        ^^^^^^^^ @string.special.path
+	reverse_proxy /api/* localhost:8080
+               ^^^^^^ @string.special.path
+                      ^^^^^^^^^^^^^^ @markup.link.url
+	@post {
+ ^^^^^ @label
+		method POST
+  ^^^^^^ @variable.other.member
+         ^^^^ @string
+		path /x*
+       ^^^ @string.special.path
+	}
+	@e expression `{method} == "a"`
+    ^^^^^^^^^^ @keyword.operator
+                ^ @punctuation.bracket
+	respond @post "hi" 200
+         ^^^^^ @label
+                    ^^^ @constant.numeric
+	respond <<HTML
+         ^^ @string
+           ^^^^ @label
+		<p>x</p>
+  ^ @punctuation.bracket
+		HTML 200
+	timeout 10s
+         ^^^ @constant.numeric
+	x {$ENV:default} {host}
+   ^^^^^^^^^^^^^^ @variable.builtin
+                  ^^^^^^ @variable.builtin
+	gzip off
+      ^^^ @constant.builtin.boolean
+}
