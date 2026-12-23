@@ -1,0 +1,53 @@
+[
+  (annotation)
+  (annotation_item)
+  (arg_list)
+  (bind_list)
+  (bind_named_fields)
+  (bind_positional_fields)
+  (block)
+  (enum_variants)
+  (expression_list)
+  (field_initialize_list)
+  (function_parameters)
+  (if_expression)
+  (index_expression)
+  (match_expression)
+  (module_body)
+  (named_fields)
+  (positional_fields)
+  (spec_body)
+  (tuple_type)
+  (use_module_members)
+  (vector_literal)
+  (while_expression)
+] @rainbow.scope
+
+[
+  "#["
+  "("
+  ")"
+  "["
+  "]"
+  "vector["
+  "{"
+  "}"
+] @rainbow.bracket
+
+[
+  (type_arguments
+    [
+      "<"
+      ">"
+    ] @rainbow.bracket)
+  (type_parameters
+    [
+      "<"
+      ">"
+    ] @rainbow.bracket)
+]
+
+[
+  (type_arguments)
+  (type_parameters)
+] @rainbow.scope
