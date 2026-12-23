@@ -1,0 +1,10 @@
+# a
+^^^ @comment.line
+profile a {
+^^^^^^^ @keyword
+        ^ @string
+          ^ @punctuation.bracket
+  output "b" enable
+         ^^^ @string
+}
+^ @punctuation.bracket
