@@ -1,0 +1,12 @@
+{
+^ @fold +2
+  "a": [1, 2],
+  ^^^ @name
+  ^^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^^ @entry.around
+       ^^^^^^ @entry.inside
+        ^ @entry.inside
+        ^^ @entry.around
+           ^ @entry.around
+           ^ @entry.inside
+}
