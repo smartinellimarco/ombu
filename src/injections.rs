@@ -1,33 +1,80 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
 
 use ropey::Rope;
-use tree_sitter::{Node, Range};
+use tree_sitter::{InputEdit, Node, Range};
 
+use crate::kept::Fact;
 use crate::layer::Layer;
 use crate::query::{Match, Query};
 use crate::syntax::Languages;
-use crate::text;
+use crate::text::{self, moved};
 
 pub(crate) struct Part {
     pub(crate) name: String,
     pub(crate) ranges: Vec<Range>,
 }
 
+// What a match of `injections` says: a language, and the nodes that are in it.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) struct Injection {
+    contents: Vec<Content>,
+    pattern: usize,
+    name: Arc<str>,
+}
+
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+struct Content {
+    from: usize,
+    to: usize,
+    holes: Vec<(usize, usize)>,
+}
+
 // The stretches that read as one: those of a match, or those of every match of a combined pattern.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 enum Group {
-    Match(u32),
-    Pattern(usize, String),
+    Match(usize),
+    Pattern(usize, Arc<str>),
 }
 
-struct Stretch {
-    from: usize,
-    to: usize,
+struct Stretch<'a> {
     pattern: usize,
     group: Group,
-    name: String,
-    pieces: Vec<(usize, usize)>,
+    name: &'a str,
+    content: &'a Content,
+}
+
+impl Fact for Injection {
+    fn read(query: &Query, found: &Match, text: &Rope, out: &mut Vec<Injection>) {
+        let Some(name) = named(query, found, text) else { return };
+        let says = |key| query.setting(found.pattern, key).is_some();
+        let mut contents = Vec::new();
+
+        for f in found.found.iter().filter(|f| query.name(f.capture) == "injection.content") {
+            let holes = if says("injection.include-children") {
+                Vec::new()
+            } else {
+                holes(f.node, says("injection.include-unnamed-children"))
+            };
+
+            contents.push(Content { from: f.from, to: f.to, holes });
+        }
+
+        out.push(Injection { contents, pattern: found.pattern, name: name.into() });
+    }
+
+    fn shift(&mut self, edit: &InputEdit) {
+        for content in &mut self.contents {
+            content.from = moved(content.from, edit);
+            content.to = moved(content.to, edit);
+
+            for (from, to) in &mut content.holes {
+                *from = moved(*from, edit);
+                *to = moved(*to, edit);
+            }
+        }
+    }
 }
 
 // What a layer has in other languages, as its `injections` say
@@ -39,27 +86,25 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     let Some(query) = layer.language.query("injections") else { return Vec::new() };
     let mut stretches = Vec::new();
 
-    for m in query.matches(layer.tree.root_node(), text, 0..usize::MAX) {
-        let Some(name) = named(query, &m, text) else { continue };
-
-        match languages.get(&name) {
-            Some(Some(_)) => stretches.extend(stretches_of(query, &m, &name, layer)),
+    for (i, injection) in layer.injections.facts().iter().enumerate() {
+        match languages.get(&*injection.name) {
+            Some(Some(_)) => stretches.extend(stretches_of(query, i, injection)),
             Some(None) => {}
             None => {
-                missing.insert(name);
+                missing.insert(injection.name.to_string());
             }
         }
     }
 
-    stretches.sort_by_key(|s| (Reverse(s.pattern), s.from, Reverse(s.to)));
+    stretches.sort_by_key(|s| (Reverse(s.pattern), s.content.from, Reverse(s.content.to)));
 
     let mut taken: BTreeMap<usize, usize> = BTreeMap::new();
     let mut parts: BTreeMap<Group, Part> = BTreeMap::new();
 
-    for stretch in stretches {
+    for Stretch { group, name, content, .. } in stretches {
         let mut free = Vec::new();
 
-        for (from, to) in stretch.pieces {
+        for (from, to) in pieces(content, &layer.ranges) {
             free.extend(left(&taken, from, to));
         }
 
@@ -67,7 +112,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
             continue;
         }
 
-        let part = parts.entry(stretch.group).or_insert_with(|| Part { name: stretch.name, ranges: Vec::new() });
+        let part = parts.entry(group).or_insert_with(|| Part { name: name.to_string(), ranges: Vec::new() });
 
         for (from, to) in free {
             taken.insert(from, to);
@@ -99,29 +144,16 @@ fn named(query: &Query, m: &Match, text: &Rope) -> Option<String> {
     query.setting(m.pattern, "injection.language")?.value.clone()
 }
 
-fn stretches_of(query: &Query, m: &Match, name: &str, layer: &Layer) -> Vec<Stretch> {
-    let says = |key| query.setting(m.pattern, key).is_some();
-    let group = match says("injection.combined") {
-        true => Group::Pattern(m.pattern, name.to_string()),
-        false => Group::Match(m.id),
+fn stretches_of<'a>(query: &Query, i: usize, injection: &'a Injection) -> Vec<Stretch<'a>> {
+    let Injection { contents, pattern, name } = injection;
+    let group = match query.setting(*pattern, "injection.combined") {
+        Some(_) => Group::Pattern(*pattern, name.clone()),
+        None => Group::Match(i),
     };
     let mut out = Vec::new();
 
-    for f in m.found.iter().filter(|f| query.name(f.capture) == "injection.content") {
-        let holes = if says("injection.include-children") {
-            Vec::new()
-        } else {
-            holes(f.node, says("injection.include-unnamed-children"))
-        };
-
-        out.push(Stretch {
-            from: f.from,
-            to: f.to,
-            pattern: m.pattern,
-            group: group.clone(),
-            name: name.to_string(),
-            pieces: pieces(f.from, f.to, &holes, &layer.ranges),
-        });
+    for content in contents {
+        out.push(Stretch { pattern: *pattern, group: group.clone(), name, content });
     }
 
     out
@@ -160,7 +192,8 @@ fn holes(node: Node, only_named: bool) -> Vec<(usize, usize)> {
     holes
 }
 
-fn pieces(from: usize, to: usize, holes: &[(usize, usize)], within: &[Range]) -> Vec<(usize, usize)> {
+fn pieces(content: &Content, within: &[Range]) -> Vec<(usize, usize)> {
+    let &Content { from, to, ref holes } = content;
     let mut out = Vec::new();
     let first = within.partition_point(|range| range.end_byte <= from);
 

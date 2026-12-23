@@ -2,9 +2,10 @@ use std::cmp::Reverse;
 use std::sync::Arc;
 
 use ropey::Rope;
-use tree_sitter::{InputEdit, Node};
+use tree_sitter::InputEdit;
 
-use crate::query::Query;
+use crate::kept::Fact;
+use crate::query::{Match, Query};
 use crate::text::moved;
 
 #[derive(Clone)]
@@ -34,50 +35,76 @@ pub(crate) struct Locals {
     definitions: Vec<Definition>,
 }
 
+// What a match of `locals` says. A definition can be one of the scope around the one it is in.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum Local {
+    Scope { from: usize, to: usize, inherits: bool },
+    Definition { at: usize, pattern: usize, capture: u32, name: Arc<str>, outside: bool },
+}
+
+impl Fact for Local {
+    fn read(query: &Query, found: &Match, text: &Rope, out: &mut Vec<Local>) {
+        let says = |key: &str, value: &str| {
+            query.setting(found.pattern, key).is_some_and(|setting| setting.value.as_deref() == Some(value))
+        };
+
+        for f in &found.found {
+            let name = query.name(f.capture);
+
+            if name == "local.scope" {
+                let inherits = !says("local.scope-inherits", "false");
+
+                out.push(Local::Scope { from: f.from, to: f.to, inherits });
+            } else if name.starts_with("local.definition.") {
+                out.push(Local::Definition {
+                    at: f.from,
+                    pattern: found.pattern,
+                    capture: f.capture,
+                    name: text.slice(f.from..f.to).to_string().into(),
+                    outside: says("local.scope", "parent"),
+                });
+            }
+        }
+    }
+
+    fn shift(&mut self, edit: &InputEdit) {
+        match self {
+            Local::Scope { from, to, .. } => {
+                *from = moved(*from, edit);
+                *to = moved(*to, edit);
+            }
+            Local::Definition { at, .. } => *at = moved(*at, edit),
+        }
+    }
+}
+
 impl Locals {
-    pub(crate) fn read(query: &Query, root: Node, text: &Rope) -> Locals {
+    pub(crate) fn new(said: &[Local], end: usize) -> Locals {
         // The whole text is the outermost.
-        let mut scopes = vec![Scope { from: 0, to: root.end_byte(), inherits: true, parent: None }];
-        let mut names = Vec::new();
+        let mut scopes = vec![Scope { from: 0, to: end, inherits: true, parent: None }];
+        let mut definitions = Vec::new();
 
-        for m in query.matches(root, text, 0..usize::MAX) {
-            let says = |key: &str, value: &str| {
-                query.setting(m.pattern, key).is_some_and(|setting| setting.value.as_deref() == Some(value))
-            };
-
-            for f in &m.found {
-                let name = query.name(f.capture);
-
-                if name == "local.scope" {
-                    scopes.push(Scope {
-                        from: f.from,
-                        to: f.to,
-                        inherits: !says("local.scope-inherits", "false"),
-                        parent: None,
-                    });
-                } else if name.starts_with("local.definition.") {
-                    names.push((f.from, f.to, m.pattern, f.capture, says("local.scope", "parent")));
-                }
+        for local in said {
+            if let &Local::Scope { from, to, inherits } = local {
+                scopes.push(Scope { from, to, inherits, parent: None });
             }
         }
 
         let mut locals = Locals { scopes: nested(scopes), definitions: Vec::new() };
 
-        names.sort_by_key(|&(from, _, pattern, ..)| (from, pattern));
+        for local in said {
+            let Local::Definition { at, capture, name, outside, .. } = local else { continue };
+            let mut scope = locals.scope_at(*at).unwrap_or(0);
 
-        for (from, to, _, capture, outside) in names {
-            let mut scope = locals.scope_at(from).unwrap_or(0);
-
-            if outside {
+            if *outside {
                 scope = locals.scopes[scope].parent.unwrap_or(scope);
             }
 
-            let name = text.slice(from..to).to_string().into();
-
-            locals.definitions.push(Definition { scope, name, at: from, capture });
+            definitions.push(Definition { scope, name: name.clone(), at: *at, capture: *capture });
         }
 
-        locals.definitions.sort_by(|a, b| (a.scope, &a.name, a.at).cmp(&(b.scope, &b.name, b.at)));
+        definitions.sort_by(|a, b| (a.scope, &a.name, a.at).cmp(&(b.scope, &b.name, b.at)));
+        locals.definitions = definitions;
 
         locals
     }

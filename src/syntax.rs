@@ -5,11 +5,11 @@ use std::sync::atomic::AtomicBool;
 use anyhow::ensure;
 use gauchito_core::Edit;
 use ropey::Rope;
-use tree_sitter::{Parser, Point, Range};
+use tree_sitter::{InputEdit, Parser, Point, Range};
 
 use crate::Language;
 use crate::injections::{Part, parts};
-use crate::layer::Layer;
+use crate::layer::{Layer, Past};
 use crate::parsers;
 use crate::text::input_edit;
 
@@ -24,10 +24,12 @@ const WHOLE: Range = Range {
 };
 
 // The trees of a text: the one of the file first, and after each the ones of what it has in other
-// languages.
+// languages. `text` is what was parsed, and `edits` what moved the trees since.
 #[derive(Clone, Default)]
 pub struct Syntax {
     pub(crate) layers: Vec<Layer>,
+    text: Rope,
+    edits: Vec<InputEdit>,
 }
 
 pub struct Parsed {
@@ -71,6 +73,8 @@ impl Syntax {
         for layer in &mut self.layers {
             layer.shift(&moves);
         }
+
+        self.edits.extend(moves);
     }
 
     fn parse_with(
@@ -104,8 +108,12 @@ impl Syntax {
         }
 
         while let Some(Todo { name, language, ranges, parent }) = todo.pop_front() {
-            let found = before.get(&(Arc::as_ptr(&language), ranges[0].start_byte)).copied();
-            let mut layer = Layer::parse(parser, &name, &language, ranges, found, text, stop)?;
+            let past = before.get(&(Arc::as_ptr(&language), ranges[0].start_byte)).map(|layer| Past {
+                layer,
+                text: &old.text,
+                edits: &old.edits,
+            });
+            let mut layer = Layer::parse(parser, &name, &language, ranges, past, text, stop)?;
 
             layer.parent = parent;
             layer.depth = parent.map_or(0, |parent| layers[parent].depth + 1);
@@ -124,7 +132,9 @@ impl Syntax {
             }
         }
 
-        Ok(Parsed { syntax: Syntax { layers }, missing: missing.into_iter().collect() })
+        let syntax = Syntax { layers, text: text.clone(), edits: Vec::new() };
+
+        Ok(Parsed { syntax, missing: missing.into_iter().collect() })
     }
 }
 

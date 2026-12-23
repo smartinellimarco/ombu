@@ -1,6 +1,8 @@
+use std::ops::Range;
+
 use gauchito_core::Edit;
 use ropey::{LineType, Rope};
-use tree_sitter::{InputEdit, Node, Point, Range, TextProvider};
+use tree_sitter::{InputEdit, Node, Point, TextProvider};
 
 pub(crate) struct Text<'a>(pub(crate) &'a Rope);
 
@@ -52,8 +54,8 @@ pub(crate) fn point(rope: &Rope, at: usize) -> Point {
     Point::new(row, at - rope.line_to_byte_idx(row, LineType::LF))
 }
 
-pub(crate) fn range(rope: &Rope, from: usize, to: usize) -> Range {
-    Range { start_byte: from, end_byte: to, start_point: point(rope, from), end_point: point(rope, to) }
+pub(crate) fn range(rope: &Rope, from: usize, to: usize) -> tree_sitter::Range {
+    tree_sitter::Range { start_byte: from, end_byte: to, start_point: point(rope, from), end_point: point(rope, to) }
 }
 
 // An edit as tree-sitter takes it, which wants the rows and columns too: a grammar that reads the
@@ -72,6 +74,23 @@ pub(crate) fn input_edit(rope: &Rope, edit: &Edit) -> InputEdit {
         old_end_position: Point::new(start.row + rows, column),
         new_end_position: point(rope, edit.new_to),
     }
+}
+
+// Where a stretch was before an edit. One that ends in what was put had all that it replaced.
+pub(crate) fn unmoved(stretch: Range<usize>, edit: &InputEdit) -> Range<usize> {
+    let Range { start: mut from, end: mut to } = stretch;
+
+    if from > edit.new_end_byte {
+        from = from - edit.new_end_byte + edit.old_end_byte;
+    } else {
+        from = from.min(edit.start_byte);
+    }
+
+    if to >= edit.start_byte {
+        to = to.max(edit.new_end_byte) - edit.new_end_byte + edit.old_end_byte;
+    }
+
+    from..to
 }
 
 // Where a position lands past an edit, as tree-sitter moves the start of a node.

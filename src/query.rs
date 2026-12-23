@@ -59,9 +59,14 @@ pub(crate) struct Found<'t> {
 }
 
 pub(crate) struct Match<'t> {
-    pub(crate) id: u32,
     pub(crate) pattern: usize,
     pub(crate) found: Vec<Found<'t>>,
+}
+
+impl Match<'_> {
+    pub(crate) fn touches(&self, from: usize, to: usize) -> bool {
+        self.found.iter().any(|f| f.from < to && from < f.to)
+    }
 }
 
 impl Query {
@@ -99,14 +104,14 @@ impl Query {
         self.patterns[pattern].settings.iter().filter(move |s| s.capture.is_none_or(|c| c == capture))
     }
 
-    // Every match with a capture in the range, whole. The cursor also gives the ones whose pattern
-    // starts at a node that reaches the range, with every capture out of it.
+    // Every match whose pattern starts at a node that reaches the range, whole. One of several nodes in
+    // a row starts at the parent of them.
     pub(crate) fn matches<'t>(&self, root: Node<'t>, text: &Rope, range: Range<usize>) -> Vec<Match<'t>> {
         let mut cursor = QueryCursor::new();
         let mut out = Vec::new();
 
         cursor.set_match_limit(OPEN);
-        cursor.set_byte_range(range.clone());
+        cursor.set_byte_range(range);
 
         let mut matches = cursor.matches(&self.inner, root, Text(text));
 
@@ -118,10 +123,6 @@ impl Query {
                 found.push(Found { capture: c.index, node: c.node, from: c.node.start_byte(), to: c.node.end_byte() });
             }
 
-            if !found.iter().any(|f| f.from < range.end && range.start < f.to) {
-                continue;
-            }
-
             if !pattern.filters.iter().all(|filter| filter.passes(&found, text)) {
                 continue;
             }
@@ -130,10 +131,23 @@ impl Query {
                 offset.apply(&mut found, text);
             }
 
-            out.push(Match { id: m.id(), pattern: m.pattern_index, found });
+            out.push(Match { pattern: m.pattern_index, found });
         }
 
         out
+    }
+
+    #[cfg(test)]
+    pub(crate) fn is_cut(&self, root: Node, text: &Rope) -> bool {
+        let mut cursor = QueryCursor::new();
+
+        cursor.set_match_limit(OPEN);
+
+        let mut matches = cursor.matches(&self.inner, root, Text(text));
+
+        while matches.next().is_some() {}
+
+        cursor.did_exceed_match_limit()
     }
 }
 

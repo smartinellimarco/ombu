@@ -1,11 +1,14 @@
 use std::collections::{BTreeSet, HashMap};
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::atomic::AtomicBool;
+use std::sync::{Arc, Mutex, mpsc};
+use std::time::Duration;
 
+use gauchito_core::Buffer;
 use ropey::{LineType, Rope};
 
+use super::{Rng, edit, is_whole};
 use crate::{Capture, Language, Languages, Node, Syntax, queries};
 
 // The tests of the queries: files of code in `languages/<language>/`, where a line of carets says what
@@ -38,6 +41,7 @@ struct Fixture {
 }
 
 const KINDS: &[&str] = &["highlights", "injections", "locals", "indents", "folds", "textobjects", "tags", "rainbows"];
+const HANGS: Duration = Duration::from_secs(10);
 const STRUCTURE: &[&str] = &["folds", "textobjects", "tags"];
 
 fn root() -> PathBuf {
@@ -87,6 +91,7 @@ struct Library {
     grammars: HashMap<String, String>,
     known: HashMap<String, String>,
     loaded: Mutex<Languages>,
+    parsing: Mutex<HashMap<String, Rope>>,
 }
 
 impl Library {
@@ -116,7 +121,7 @@ impl Library {
             }
         }
 
-        Library { folder, grammars, known, loaded: Mutex::default() }
+        Library { folder, grammars, known, loaded: Mutex::default(), parsing: Mutex::default() }
     }
 
     // `SQL`, `rs`, `python3`, `a.py` and `#!/usr/bin/env ruby` say which language they are.
@@ -150,14 +155,14 @@ impl Library {
         Ok(language)
     }
 
-    fn parse(&self, text: &Rope, name: &str) -> anyhow::Result<Arc<Syntax>> {
+    fn parse(&self, text: &Rope, name: &str, old: &Syntax) -> anyhow::Result<Syntax> {
         let mut languages = HashMap::from([(name.to_string(), self.load(name)?)]);
 
         loop {
-            let parsed = Syntax::parse(text, name, &Syntax::default(), &languages, &AtomicBool::new(false))?;
+            let parsed = Syntax::parse(text, name, old, &languages, &AtomicBool::new(false))?;
 
             if parsed.missing.is_empty() {
-                return Ok(Arc::new(parsed.syntax));
+                return Ok(parsed.syntax);
             }
 
             for name in parsed.missing {
@@ -360,7 +365,7 @@ fn is_of(syntax: &Arc<Syntax>, bracket: &Capture, scope: Option<&Capture>) -> bo
 
 fn wrong(library: &Library, language: &str, kind: &str, path: &Path) -> anyhow::Result<Vec<String>> {
     let Fixture { text, checks } = fixture(&std::fs::read_to_string(path)?);
-    let syntax = library.parse(&text, language)?;
+    let syntax = Arc::new(library.parse(&text, language, &Syntax::default())?);
     let mut wrong = wrong_rainbows(&text, &syntax);
 
     wrong.extend(match kind {
@@ -369,6 +374,12 @@ fn wrong(library: &Library, language: &str, kind: &str, path: &Path) -> anyhow::
     });
 
     Ok(wrong)
+}
+
+fn files(language: &str) -> Vec<PathBuf> {
+    let Ok(files) = std::fs::read_dir(root().join("src/tests/languages").join(language)) else { return Vec::new() };
+
+    files.map(|file| file.unwrap().path()).collect()
 }
 
 fn review(library: &Library, language: &str, out: &mut String) {
@@ -392,10 +403,7 @@ fn review(library: &Library, language: &str, out: &mut String) {
         }
     }
 
-    let Ok(files) = std::fs::read_dir(root().join("src/tests/languages").join(language)) else { return };
-
-    for file in files {
-        let path = file.unwrap().path();
+    for path in files(language) {
         let name = path.file_name().unwrap().to_str().unwrap();
         let stem = name.split('.').next().unwrap();
         let kind = stem.split('-').next().unwrap();
@@ -411,14 +419,63 @@ fn review(library: &Library, language: &str, out: &mut String) {
     }
 }
 
+// What was kept of the queries through edits made at random is what they say of the whole tree.
+fn edited(library: &Library, language: &str, path: &Path, rng: &mut Rng) -> anyhow::Result<Option<String>> {
+    let Fixture { text, .. } = fixture(&std::fs::read_to_string(path)?);
+    let mut buf = Buffer::from_rope(text);
+    let mut syntax = library.parse(buf.text(), language, &Syntax::default())?;
+
+    for step in 0..100 {
+        let start = buf.version();
+
+        for _ in 0..1 + rng.next(2) {
+            let (from, to) = stretch(buf.text(), rng);
+            let (some, more) = stretch(buf.text(), rng);
+            let put = buf.text().slice(some..more).to_string();
+
+            edit(&mut buf, from, to, &put);
+        }
+
+        syntax.shift(buf.text(), &buf.since(start));
+        library.parsing.lock().unwrap().insert(language.to_string(), buf.text().clone());
+        syntax = library.parse(buf.text(), language, &syntax)?;
+
+        for layer in &syntax.layers {
+            if !is_whole(layer, buf.text()) {
+                return Ok(Some(format!("step {step}: what was kept of {} is wrong in\n{}", layer.name, buf.text())));
+            }
+        }
+    }
+
+    Ok(None)
+}
+
+fn stretch(text: &Rope, rng: &mut Rng) -> (usize, usize) {
+    let from = text.floor_char_boundary(rng.next(text.len() + 1));
+    let to = text.floor_char_boundary((from + rng.next(12)).min(text.len()));
+
+    (from, to.max(from))
+}
+
+fn type_at_random(library: &Library, language: &str, out: &mut String) {
+    for path in files(language) {
+        let mut rng = Rng(0x9e3779b97f4a7c15 ^ path.as_os_str().len() as u64);
+
+        match edited(library, language, &path, &mut rng) {
+            Ok(None) => {}
+            Ok(Some(wrong)) => writeln!(out, "{}: {wrong}", path.display()).unwrap(),
+            Err(e) => writeln!(out, "{}: {e:#}", path.display()).unwrap(),
+        }
+    }
+}
+
 // It needs the wasm grammars, in the folder `GRAMMARS` says. `LANGUAGES` are the ones to test, by
-// default all.
-#[test]
-#[ignore]
-fn every_language() {
+// default all. The scanner of a grammar can go round forever and nothing stops it, so the threads are
+// left alone: the languages that say nothing for a while are the ones that hang.
+fn in_every_language(test: fn(&Library, &str, &mut String)) {
     let folder = std::env::var("GRAMMARS").expect("GRAMMARS is the folder of the wasm grammars");
-    let library = Library::new(Path::new(&folder).to_path_buf());
-    let mut languages = Vec::new();
+    let library = Arc::new(Library::new(Path::new(&folder).to_path_buf()));
+    let mut languages = BTreeSet::new();
 
     match std::env::var("LANGUAGES") {
         Ok(some) => languages.extend(some.split_whitespace().map(String::from)),
@@ -427,29 +484,58 @@ fn every_language() {
                 let name = folder.unwrap().file_name().into_string().unwrap();
 
                 if library.grammars.contains_key(&name) {
-                    languages.push(name);
+                    languages.insert(name);
                 }
             }
         }
     }
 
-    let next = AtomicUsize::new(0);
-    let wrong = Mutex::new(String::new());
+    let todo = Arc::new(Mutex::new(Vec::from_iter(languages.clone())));
+    let (done, finished) = mpsc::channel();
 
-    std::thread::scope(|scope| {
-        for _ in 0..std::thread::available_parallelism().unwrap().get() {
-            scope.spawn(|| {
-                while let Some(language) = languages.get(next.fetch_add(1, Ordering::Relaxed)) {
-                    let mut out = String::new();
+    for _ in 0..std::thread::available_parallelism().unwrap().get() {
+        let (library, todo, done) = (library.clone(), todo.clone(), done.clone());
 
-                    review(&library, language, &mut out);
-                    wrong.lock().unwrap().push_str(&out);
+        std::thread::spawn(move || {
+            loop {
+                let Some(language) = todo.lock().unwrap().pop() else { break };
+                let mut out = String::new();
+
+                test(&library, &language, &mut out);
+
+                if done.send((language, out)).is_err() {
+                    break;
                 }
-            });
-        }
-    });
+            }
+        });
+    }
 
-    let wrong = wrong.into_inner().unwrap();
+    let mut wrong = String::new();
+
+    while !languages.is_empty() {
+        let Ok((language, out)) = finished.recv_timeout(HANGS) else { break };
+
+        languages.remove(&language);
+        wrong.push_str(&out);
+    }
+
+    for language in languages {
+        if let Some(text) = library.parsing.lock().unwrap().get(&language) {
+            writeln!(wrong, "{language} hangs on\n{text}").unwrap();
+        }
+    }
 
     assert!(wrong.is_empty(), "\n{wrong}");
+}
+
+#[test]
+#[ignore]
+fn every_language() {
+    in_every_language(review);
+}
+
+#[test]
+#[ignore]
+fn every_language_typed_at_random() {
+    in_every_language(type_at_random);
 }

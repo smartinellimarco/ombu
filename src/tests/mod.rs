@@ -15,7 +15,23 @@ use std::sync::atomic::AtomicBool;
 use gauchito_core::{Buffer, Splice};
 use ropey::Rope;
 
+use crate::injections::Injection;
+use crate::kept::{Kept, Side};
+use crate::layer::Layer;
+use crate::locals::Local;
 use crate::{Language, Languages, Syntax};
+
+struct Rng(u64);
+
+impl Rng {
+    fn next(&mut self, n: usize) -> usize {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+
+        (self.0 % n as u64) as usize
+    }
+}
 
 fn grammar(name: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("src/tests/grammars/{name}.wasm"))
@@ -82,6 +98,18 @@ fn dump(syntax: &Syntax) -> Vec<String> {
     }
 
     out
+}
+
+// If what the layer kept of its queries is what they say of the whole tree. A query over the whole
+// can have more matches open than it is let, and then it is the one that is wrong.
+fn is_whole(layer: &Layer, text: &Rope) -> bool {
+    let root = layer.tree.root_node();
+    let whole = Side { tree: &layer.tree, text, stretch: 0..usize::MAX };
+    let injections = layer.language.query("injections").filter(|query| !query.is_cut(root, text));
+    let locals = layer.language.query("locals").filter(|query| !query.is_cut(root, text));
+
+    injections.is_none_or(|query| Kept::<Injection>::read(query, &whole).facts() == layer.injections.facts())
+        && locals.is_none_or(|query| Kept::<Local>::read(query, &whole).facts() == layer.names.facts())
 }
 
 fn edit(buf: &mut Buffer, from: usize, to: usize, text: &str) {

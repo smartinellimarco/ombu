@@ -67,6 +67,7 @@ impl Layer {
         let mut matches = query.matches(self.tree.root_node(), text, from..to);
         let mut out = Vec::new();
 
+        matches.retain(|m| m.touches(from, to));
         matches.sort_by_key(|m| m.pattern);
 
         for m in matches {
@@ -102,6 +103,7 @@ impl Layer {
         let mut last = HashMap::new();
         let mut out = Vec::new();
 
+        matches.retain(|m| m.touches(from, to));
         matches.sort_by_key(|m| m.pattern);
 
         for m in matches {
