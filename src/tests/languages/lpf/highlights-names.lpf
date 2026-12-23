@@ -1,0 +1,25 @@
+# note
+^^^^^^ @comment.line
+BLOCK RESETPATHS;
+^^^^^ @keyword
+      ^^^^^^^^^^ @constant
+                ^ @punctuation.delimiter
+SYSCONFIG BANK="X" CONFIG=3.3;
+^^^^^^^^^ @keyword
+          ^^^^ @variable.other.member
+              ^ @operator
+               ^^^ @string
+                          ^^^ @constant.numeric.float
+FREQUENCY PORT "clk" 25 MHZ;
+^^^^^^^^^ @keyword
+          ^^^^ @keyword.storage.type
+                     ^^ @constant.numeric.integer
+                        ^^^ @type
+LOCATE COMP "clk" SITE "G2";
+^^^^^^ @keyword
+       ^^^^ @keyword.storage.type
+                  ^^^^ @keyword.storage.type
+IOBUF PORT "clk" PULLMODE=NONE;
+^^^^^ @keyword
+                 ^^^^^^^^ @variable.other.member
+                          ^^^^ @constant
