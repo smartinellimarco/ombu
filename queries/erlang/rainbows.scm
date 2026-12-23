@@ -1,0 +1,42 @@
+[
+  (behaviour_attribute)
+  (binary)
+  (compile_options_attribute)
+  (deprecated_attribute)
+  (export_attribute)
+  (export_type_attribute)
+  (expr_args)
+  (feature_attribute)
+  (file_attribute)
+  (import_attribute)
+  (list)
+  (list_comprehension)
+  (macro_call_args)
+  (map_expr)
+  (module_attribute)
+  (optional_callbacks_attribute)
+  (paren_expr)
+  (pp_define)
+  (pp_if)
+  (pp_ifdef)
+  (pp_ifndef)
+  (pp_include)
+  (pp_include_lib)
+  (pp_undef)
+  (record_decl)
+  (record_expr)
+  (tuple)
+  (var_args)
+  (wild_attribute)
+] @rainbow.scope
+
+[
+  "("
+  ")"
+  "<<"
+  ">>"
+  "["
+  "]"
+  "{"
+  "}"
+] @rainbow.bracket
