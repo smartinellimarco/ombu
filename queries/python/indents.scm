@@ -1,4 +1,4 @@
-; From Helix (MPL-2.0).
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
   (list)
@@ -25,7 +25,6 @@
   (list_pattern)
   (argument_list)
   (parameters)
-  (binary_operator)
 
   (function_definition)
   (class_definition)
@@ -82,14 +81,48 @@
 (finally_clause
   "finally" @outdent)
 
-(parameters
-  .
-  (identifier) @anchor
-  ) @align
-(argument_list
-  .
-  (_) @anchor
-  ) @align
+; What follows the first one on the line of the bracket goes below it
+([
+  (argument_list
+    .
+    (_) @anchor)
+  (dictionary
+    .
+    (_) @anchor)
+  (list
+    .
+    (_) @anchor)
+  (parameters
+    .
+    (_) @anchor)
+  (parenthesized_expression
+    .
+    (_) @anchor)
+  (set
+    .
+    (_) @anchor)
+  (tuple
+    .
+    (_) @anchor)
+] @align
+  (#same-line? @align @anchor))
+
+; Lines joined with a backslash. Inside a bracket, the bracket says.
+([
+  (binary_operator)
+  (boolean_operator)
+  (comparison_operator)
+] @indent
+  (#not-has-ancestor? @indent
+    "argument_list" "dictionary" "list" "parenthesized_expression" "set" "subscript" "tuple"))
+
+(assignment
+  right: (concatenated_string)) @indent
+
+(return_statement
+  (concatenated_string)) @indent
+
+(lambda) @indent
 
 ; String bodies (triple-quoted strings span lines) are literal content.
 (string) @opaque

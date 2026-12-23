@@ -97,4 +97,4 @@ call(first,
          "x": 1,
      })
 call(first, {
-     "x": 1})
+    "x": 1})

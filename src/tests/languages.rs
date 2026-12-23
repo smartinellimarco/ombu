@@ -347,7 +347,7 @@ fn review(library: &Library, language: &str, out: &mut String) {
             writeln!(out, "{language}: {kind} is no kind of query").unwrap();
         }
 
-        for said in query.split("injection.language \"").skip(1) {
+        for said in query.split("#set! injection.language \"").skip(1) {
             let name = said.split('"').next().unwrap();
 
             if !library.grammars.contains_key(name) {
