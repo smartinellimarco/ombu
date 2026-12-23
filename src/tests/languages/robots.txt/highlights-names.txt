@@ -1,0 +1,15 @@
+# a
+^^^ @comment.line
+User-agent: Bot
+^^^^^^^^^^ @keyword
+          ^ @punctuation.delimiter
+            ^^^ @string
+Disallow: /a
+^^^^^^^^ @variable.other.member
+          ^^ @string.special.path
+Allow: *
+       ^ @string.regexp
+Crawl-delay: 10
+             ^^ @constant.numeric.integer
+Sitemap: https://a.b/c.xml
+         ^^^^^^^^^^^^^^^^^ @string.special.url
