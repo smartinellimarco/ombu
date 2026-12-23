@@ -1,0 +1,15 @@
+package a:b;
+
+interface c {
+  use d.{
+    e,
+    f,
+  };
+  record g {
+    h: u8,
+  }
+  i: func(
+    j: u8,
+    k: u8,
+  );
+}

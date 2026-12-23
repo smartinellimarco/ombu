@@ -1,0 +1,28 @@
+package a:b;
+^^^^^^^^^^^^ @definition.module
+          ^ @name
+// c
+^^^^ @comment.around
+^^^^ @comment.inside
+interface d {
+^ @class.around +3
+^ @definition.interface +3
+          ^ @name
+            ^ @class.inside +3
+            ^ @fold +3
+  record e { f: u8 }
+  ^^^^^^^^^^^^^^^^^^ @class.around
+  ^^^^^^^^^^^^^^^^^^ @definition.struct
+         ^ @name
+           ^^^^^^^^^ @class.inside
+             ^^^^^ @entry.around
+             ^^^^^ @entry.inside
+  g: func(h: u8, i: u8);
+  ^ @name
+  ^^^^^^^^^^^^^^^^^^^^^^ @definition.function
+  ^^^^^^^^^^^^^^^^^^^^^^ @function.around
+          ^^^^^ @parameter.inside
+          ^^^^^^ @parameter.around
+                 ^^^^^ @parameter.around
+                 ^^^^^ @parameter.inside
+}

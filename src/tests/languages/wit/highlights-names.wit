@@ -1,0 +1,81 @@
+package local:demo@1.0.0;
+^^^^^^^ @keyword.storage.type
+        ^^^^^ @namespace
+             ^ @punctuation.delimiter
+                   ^^^^^ @constant.numeric
+/// says
+^^ @comment.line.documentation
+interface host {
+^^^^^^^^^ @keyword.storage.type
+          ^^^^ @namespace
+  use types.{a, b as c};
+  ^^^ @keyword.control.import
+      ^^^^^ @namespace
+             ^ @type
+                  ^^ @keyword.control.import
+  type t = list<u8>;
+  ^^^^ @keyword.storage.type
+       ^ @type
+         ^ @operator
+           ^^^^ @type.builtin
+               ^ @punctuation.bracket
+                ^^ @type.builtin
+  @since(version = 1.0.0)
+  ^ @attribute
+   ^^^^^ @attribute
+         ^^^^^^^ @variable.parameter
+  record r { x: option<t>, }
+  ^^^^^^ @keyword.storage.type
+         ^ @type
+             ^ @variable.other.member
+                ^^^^^^ @type.builtin
+  flags f { one }
+  ^^^^^ @keyword.storage.type
+            ^^^ @constant
+  variant v { some(string) }
+  ^^^^^^^ @keyword.storage.type
+          ^ @type
+              ^^^^ @type.enum.variant
+  enum e { red }
+  ^^^^ @keyword.storage.type
+           ^^^ @type.enum.variant
+  resource blob {
+  ^^^^^^^^ @keyword.storage.type
+           ^^^^ @type
+    constructor(init: u8);
+    ^^^^^^^^^^^ @constructor
+                ^^^^ @variable.parameter
+    write: func(bytes: borrow<blob>) -> result<_, string>;
+    ^^^^^ @function.method
+           ^^^^ @keyword.function
+                       ^^^^^^ @type.builtin
+                              ^^^^ @type
+                                     ^^ @operator
+                                        ^^^^^^ @type.builtin
+                                               ^ @type.builtin
+    make: static func();
+    ^^^^ @function.method
+          ^^^^^^ @keyword.storage.modifier
+  }
+  go: async func();
+  ^^ @function
+      ^^^^^ @keyword.storage.modifier
+}
+world app {
+^^^^^ @keyword.storage.type
+      ^^^ @namespace
+  import wasi:io/streams@0.2.0;
+  ^^^^^^ @keyword.control.import
+         ^^^^ @namespace
+  import log: func();
+         ^^^ @function
+  export run: interface { }
+  ^^^^^^ @keyword.control.import
+         ^^^ @namespace
+  include other;
+  ^^^^^^^ @keyword.control.import
+}
+// note
+^^^^^^^ @comment.line
+/* note */
+^^^^^^^^^^ @comment.block
