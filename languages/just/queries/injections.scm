@@ -16,13 +16,13 @@
   !shebang
   (recipe_line) @injection.content
   (#set! injection.language "bash")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 (recipe_body
   (shebang_line
     (shebang_shell) @injection.language)
   (recipe_line) @injection.content
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ((recipe_body
   (shebang_line
@@ -30,7 +30,7 @@
   (recipe_line) @injection.content)
   (#match? @_shell "python")
   (#set! injection.language "python")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ((recipe_body
   (shebang_line
@@ -38,7 +38,7 @@
   (recipe_line) @injection.content)
   (#any-of? @_shell "bun" "deno" "node" "nodejs")
   (#set! injection.language "javascript")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ; A file that says to use the shell of Windows
 ((file
@@ -56,4 +56,4 @@
       (recipe_line) @injection.content)))
   (#match? @_shell "powershell|pwsh")
   (#set! injection.language "powershell")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))

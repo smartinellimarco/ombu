@@ -5,7 +5,10 @@
 
 ((annot_atom
   doc: (static_string
-    (_
-      (_) @injection.content)))
+    [
+      (chunk_literal_multi)
+      (chunk_literal_single)
+    ] @injection.content))
   (#set! injection.language "markdown")
-  (#set! injection.combined))
+  (#set! injection.combined "parent")
+  (#set! injection.include-children))

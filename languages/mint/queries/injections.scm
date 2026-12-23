@@ -12,4 +12,4 @@
 ((here_document
   (heredoc_name) @injection.language
   (heredoc_content) @injection.content)
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))

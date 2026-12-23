@@ -13,4 +13,4 @@
   (multiline_string_content) @injection.content)
   (#not-eq? @injection.language "raw")
   (#set! injection.include-children)
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))

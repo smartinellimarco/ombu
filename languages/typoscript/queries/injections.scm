@@ -9,5 +9,5 @@
   value: (value
     (text) @injection.content))
   (#match? @_name "_CSS_DEFAULT_STYLE$|^cssInline[.]|[.]cssInline[.]")
-  (#set! injection.combined)
+  (#set! injection.combined "parent")
   (#set! injection.language "css"))

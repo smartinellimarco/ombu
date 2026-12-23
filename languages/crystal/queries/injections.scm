@@ -6,16 +6,16 @@
 ((regex
   (literal_content) @injection.content)
   (#set! injection.language "regex")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ((command
   (literal_content) @injection.content)
   (#set! injection.language "bash")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ; The language of a heredoc is its end: <<-SQL
 ((heredoc_body
   (literal_content) @injection.content
   (heredoc_end) @injection.language)
   (#not-any-of? @injection.language "EOF" "EOS" "HEREDOC" "STR" "STRING" "TEXT")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))

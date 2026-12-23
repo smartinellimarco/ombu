@@ -21,7 +21,7 @@
     (struct_definition)
   ]
   (#set! injection.language "markdown")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ([
   (source_file
@@ -44,7 +44,7 @@
     ])
 ]
   (#set! injection.language "markdown")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ((macrocall_expression
   (macro_identifier
@@ -61,33 +61,33 @@
   ])
   (#eq? @_name "doc")
   (#set! injection.language "markdown")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ((command_literal
   (content) @injection.content)
   (#set! injection.language "bash")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ((prefixed_string_literal
   prefix: (identifier) @_prefix
   (content) @injection.content)
   (#eq? @_prefix "r")
   (#set! injection.language "regex")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ((prefixed_string_literal
   prefix: (identifier) @_prefix
   (content) @injection.content)
   (#eq? @_prefix "md")
   (#set! injection.language "markdown")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ; html"..."
 ((prefixed_string_literal
   prefix: (identifier) @injection.language
   (content) @injection.content)
   (#any-of? @injection.language "html" "js" "json" "sql" "toml")
-  (#set! injection.combined))
+  (#set! injection.combined "parent"))
 
 ; @printf("%d", n)
 ((macrocall_expression
