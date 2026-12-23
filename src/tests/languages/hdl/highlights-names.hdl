@@ -1,0 +1,26 @@
+// c
+^^^^ @comment.line
+/** d */
+^^^^^^^^ @comment.block.documentation
+CHIP And {
+^^^^ @keyword.storage.type
+     ^^^ @type
+    IN a, b[16];
+    ^^ @keyword
+       ^ @variable.parameter
+          ^ @variable.parameter
+            ^^ @constant.numeric.integer
+    OUT out;
+    ^^^ @keyword
+        ^^^ @variable.parameter
+    PARTS:
+    ^^^^^ @keyword
+    Nand(a=a, b=b[0], out=x, c=true);
+    ^^^^ @type
+         ^ @variable.other.member
+          ^ @operator
+           ^ @variable.parameter
+                ^ @variable.parameter
+                          ^ @variable
+                               ^^^^ @constant.builtin.boolean
+}

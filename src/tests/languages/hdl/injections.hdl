@@ -1,0 +1,8 @@
+// TODO
+   ^^^^ @comment
+CHIP A {
+    IN a;
+    OUT b;
+    PARTS:
+    C(a=a, b=b);
+}

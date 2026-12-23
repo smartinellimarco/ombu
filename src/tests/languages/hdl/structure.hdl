@@ -1,0 +1,23 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+CHIP B {
+^ @class.around +5
+^ @definition.class +5
+^ @fold +5
+     ^ @name
+    IN c;
+       ^ @parameter.around
+       ^ @parameter.inside
+    OUT d;
+        ^ @parameter.around
+        ^ @parameter.inside
+    PARTS:
+    ^ @class.inside +1
+    ^ @fold +1
+    E(f=c, g=d);
+      ^^^ @entry.inside
+      ^^^^ @entry.around
+           ^^^ @entry.around
+           ^^^ @entry.inside
+}
