@@ -1,0 +1,14 @@
+if(empty, label("empty", "(e)"), description.first_line()) ++ a.map(|c| c.id()) ++ !x && true ++ 1
+^^ @keyword.control.conditional
+   ^^^^^ @variable
+          ^^^^^ @function
+                ^^^^^^^ @string
+                                            ^ @punctuation.delimiter
+                                             ^^^^^^^^^^ @function.method
+                                                           ^^ @operator
+                                                                ^^^ @function.method
+                                                                     ^ @variable.parameter
+                                                                                   ^ @operator
+                                                                                      ^^ @operator
+                                                                                         ^^^^ @constant.builtin.boolean
+                                                                                                 ^ @constant.numeric.integer
