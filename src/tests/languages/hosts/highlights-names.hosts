@@ -1,0 +1,8 @@
+# a
+^^^ @comment.line
+127.0.0.1 localhost my.site
+^^^^^^^^^ @constant.numeric
+          ^^^^^^^^^ @string.special.url
+                    ^^^^^^^ @string.special.url
+::1 localhost
+^^^ @constant.numeric
