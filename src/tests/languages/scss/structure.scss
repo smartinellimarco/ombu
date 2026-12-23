@@ -1,0 +1,51 @@
+$size: 1px;
+^^^^^ @name
+^^^^^^^^^^^ @definition.variable
+^^^^^^^^^^^ @entry.around
+       ^^^ @entry.inside
+@mixin box($a, $b: 1) {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+       ^^^ @name
+           ^^ @parameter.inside
+           ^^^ @parameter.around
+               ^^^^^ @parameter.around
+               ^^^^^ @parameter.inside
+                      ^ @function.inside +2
+  color: $a;
+  ^^^^^^^^^^ @entry.around
+         ^^ @entry.inside
+}
+.a {
+^ @definition.class +4
+^ @fold +4
+^ @function.around +4
+^^ @name
+   ^ @function.inside +4
+  .b {
+  ^ @definition.class +2
+  ^ @fold +2
+  ^ @function.around +2
+  ^^ @name
+     ^ @function.inside +2
+    @include box(1, 2);
+                 ^ @parameter.inside
+                 ^^ @parameter.around
+                    ^ @parameter.around
+                    ^ @parameter.inside
+  }
+}
+$map: (
+^ @definition.variable +3
+^ @entry.around +3
+^^^^ @name
+      ^ @entry.inside +3
+      ^ @fold +3
+  a: 1,
+  ^^^^ @entry.around
+     ^ @entry.inside
+  b: 2,
+  ^^^^ @entry.around
+     ^ @entry.inside
+);

@@ -1,0 +1,63 @@
+/* a */
+^^^^^^^ @comment.block
+// b
+^^^^ @comment.line
+@use "sass:math" as m;
+^^^^ @keyword.control.import
+                 ^^ @keyword
+                    ^ @namespace
+$size: 10px !default;
+^^^^^ @variable
+       ^^ @constant.numeric.integer
+         ^^ @type
+            ^^^^^^^^ @keyword.storage.modifier
+@mixin box($a, $b: 1) { @content; }
+^^^^^^ @keyword.function
+       ^^^ @function
+           ^^ @variable
+               ^^ @variable
+                   ^ @constant.numeric.integer
+                        ^^^^^^^^ @keyword.directive
+@function half($n) { @return $n / 2; }
+^^^^^^^^^ @keyword.function
+          ^^^^ @function
+               ^^ @variable
+                     ^^^^^^^ @keyword.control.return
+                             ^^ @variable
+                                ^ @operator
+%base { color: red; }
+^ @punctuation.delimiter
+ ^^^^ @label
+        ^^^^^ @variable.other.member
+               ^^^ @constant.builtin
+.a {
+ ^ @label
+  @extend %base;
+  ^^^^^^^ @keyword.directive
+           ^^^^ @label
+  &:hover { width: m.div($size, 2); }
+  ^ @variable.builtin
+    ^^^^^ @attribute
+                   ^ @namespace
+                    ^ @punctuation.delimiter
+                     ^^^ @function
+                         ^^^^^ @variable
+  @include box($a: 1);
+  ^^^^^^^^ @keyword.control.import
+           ^^^ @function
+               ^^ @variable.parameter
+  &-#{$n} { --x: #fff; }
+    ^^ @punctuation.special
+      ^^ @variable
+        ^ @punctuation.special
+            ^^^ @variable
+                 ^^^^ @constant.numeric
+  @if $a == 1 { } @else { }
+  ^^^ @keyword.control.conditional
+         ^^ @operator
+                  ^^^^^ @keyword.control.conditional
+  @each $i in a, b { }
+  ^^^^^ @keyword.control.repeat
+        ^^ @variable
+           ^^ @keyword.control.repeat
+}
