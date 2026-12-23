@@ -1,0 +1,14 @@
+# a
+^^^ @comment.line
+[global]
+^ @punctuation.bracket
+ ^^^^^^ @markup.heading
+       ^ @punctuation.bracket
+    width = 300
+    ^^^^^ @variable.other.member
+          ^ @operator
+            ^^^ @constant.numeric
+    font = Mono 8
+           ^^^^^^ @string
+    a = true
+        ^^^^ @constant.builtin.boolean
