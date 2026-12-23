@@ -137,7 +137,7 @@ json5 = { git = "https://github.com/Joakker/tree-sitter-json5", rev = "248b85645
 jsonnet = { git = "https://github.com/sourcegraph/tree-sitter-jsonnet", rev = "ddd075f1939aed8147b7aa67f042eda3fce22790" }
 julia = { git = "https://github.com/tree-sitter/tree-sitter-julia", rev = "e0f9dcd180fdcfcfa8d79a3531e11d99e79321d3" }
 just = { git = "https://github.com/casey/tree-sitter-just", rev = "5685543a6e64f66335e25518c9ae8ffa1dae3d01" }
-kcl = { git = "https://github.com/kcl-lang/tree-sitter-kcl", rev = "9d104d10d98fe8be2c7a04e8bd91008d59641cdf" }
+kcl = { git = "https://github.com/KittyCAD/tree-sitter-kcl", rev = "8905e0bdbf5870b50bc3f24345f1af27746f42e8" }
 kconfig = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kconfig", rev = "9ac99fe4c0c27a35dc6f757cef534c646e944881" }
 kdl = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kdl", rev = "e8ff98a113e175b84b92ec2096820517c1e10a66" }
 klog = { git = "https://github.com/Ansimorph/tree-sitter-klog/", rev = "0b215fe75bdeb8368546e3cee36aca8c19212d06" }
@@ -179,7 +179,7 @@ nix = { git = "https://github.com/numtide/tree-sitter-nix", rev = "70f34e95e30b7
 nu = { git = "https://github.com/nushell/tree-sitter-nu", rev = "99817023fe9be1c56d1723112b757a9aa6217f3c" }
 ocaml = { git = "https://github.com/tree-sitter/tree-sitter-ocaml", rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65", path = "grammars/ocaml" }
 ocaml_interface = { git = "https://github.com/tree-sitter/tree-sitter-ocaml", rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65", path = "grammars/interface" }
-odin = { git = "https://github.com/tree-sitter-grammars/tree-sitter-odin", rev = "d2ca8efb4487e156a60d5bd6db2598b872629403" }
+odin = { git = "https://github.com/tree-sitter-grammars/tree-sitter-odin", rev = "6c6b07e354a52f8f2a9bc776cbc262a74e74fd26" }
 ohm = { git = "https://github.com/novusnota/tree-sitter-ohm", rev = "a1de3e748a185a335b446613aaeff1eb10e83cdf" }
 opencl = { git = "https://github.com/lefp/tree-sitter-opencl", rev = "8e1d24a57066b3cd1bb9685bbc1ca9de5c1b78fb" }
 openscad = { git = "https://github.com/openscad/tree-sitter-openscad", rev = "4c36a4fb569688c97cfa28090031e039a6079244" }
@@ -236,7 +236,7 @@ scss = { git = "https://github.com/simeonoff/tree-sitter-scss", rev = "db0072fc9
 sgf = { git = "https://github.com/lykahb/tree-sitter-sgf", rev = "b7e0fb713b29495722e056fdc3dc4f889f6d6ed2" }
 shellcheckrc = { git = "https://codeberg.org/kpbaks/tree-sitter-shellcheckrc", rev = "ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff" }
 slang = { git = "https://github.com/tree-sitter-grammars/tree-sitter-slang", rev = "1dbcc4abc7b3cdd663eb03d93031167d6ed19f56" }
-slint = { git = "https://github.com/slint-ui/tree-sitter-slint", rev = "68b25244cec6eb9d7f8f790ef781c29c822d8f84" }
+slint = { git = "https://github.com/slint-ui/tree-sitter-slint", rev = "f94f96ce093ec153f037228ac2fac5f1a3cd9ac6" }
 slisp = { git = "https://git.sr.ht/~xguerin/tree-sitter-slisp", rev = "e14f62169145d9661c1ab16790f527770d157bb8" }
 smali = { git = "https://github.com/tree-sitter-grammars/tree-sitter-smali", rev = "cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3" }
 smithy = { git = "https://github.com/indoorvivants/tree-sitter-smithy", rev = "ec4fe14586f2b0a1bc65d6db17f8d8acd8a90433" }
