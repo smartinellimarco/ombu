@@ -1,6 +1,8 @@
 function f(a, b) {
+^ @definition.function +2
 ^ @fold +2
 ^ @function.around +2
+         ^ @name
            ^ @parameter.inside
            ^^^^ @parameter.around
               ^ @parameter.inside
