@@ -1,4 +1,5 @@
 [
+  (apply_statement_block)
   (enum_members)
   (mixins)
   (node_array)

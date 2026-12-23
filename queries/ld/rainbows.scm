@@ -1,23 +1,38 @@
 [
   (align)
-  (exp)
-  (input_section_spec)
-  (input_section_spec_no_keep)
+  (assignment "(")
+  (at)
+  (attributes)
+  (atype)
+  (exp "(")
+  (filename_spec "(")
+  (high_level_library)
+  (input_list "(")
+  (input_section_spec "(")
+  (input_section_spec_no_keep "(")
+  (low_level_library)
   (memory)
+  (opt_exp_with_type "(")
+  (overlay_section)
+  (paren_script_name)
+  (phdr_qualifiers "(")
+  (phdr_val)
   (phdrs)
-  (section)
+  (sect_flags)
+  (section "{")
+  (section_name_spec "(")
   (sections)
-  (statement_anywhere)
+  (startup)
+  (statement "(")
+  (statement_anywhere "(")
+  (subalign)
+  (type "(")
+  (vers_defns "{")
   (vers_node)
   (version)
+  (wildcard_maybe_exclude "(")
+  (wildcard_maybe_reverse "(")
 ] @rainbow.scope
-
-[
-  "("
-  ")"
-  "{"
-  "}"
-] @rainbow.bracket
 
 ; The commands of a file have no node of their own
 (ifile_p1
@@ -25,3 +40,10 @@
     "("
     ")"
   ] @rainbow.scope)
+
+[
+  "("
+  ")"
+  "{"
+  "}"
+] @rainbow.bracket

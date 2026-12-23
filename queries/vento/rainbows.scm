@@ -1,5 +1,5 @@
 [
-  (import_specifier)
+  (import_specifier "{")
   (parameters)
 ] @rainbow.scope
 

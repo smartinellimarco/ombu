@@ -1,6 +1,7 @@
 [
   (fctapp_strexp)
   (fctbind)
+  (fmrule "(")
   (list_exp)
   (list_pat)
   (paren_exp)
@@ -12,13 +13,16 @@
   (sequence_exp)
   (tuple_exp)
   (tuple_pat)
-  (tyseq)
-  (tyvarseq)
+  (tyseq "(")
+  (tyvarseq "(")
+  (unit_exp)
+  (unit_pat)
   (vec_exp)
   (vec_pat)
 ] @rainbow.scope
 
 [
+  "#["
   "("
   ")"
   "["

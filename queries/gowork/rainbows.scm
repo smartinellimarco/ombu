@@ -1,6 +1,6 @@
 [
-  (replace_directive)
-  (use_directive)
+  (replace_directive "(")
+  (use_directive "(")
 ] @rainbow.scope
 
 [

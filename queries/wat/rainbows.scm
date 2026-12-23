@@ -1,5 +1,7 @@
 [
   (annotation)
+  (annotation_parens)
+  (elem_expr_item)
   (export)
   (export_desc_func)
   (export_desc_global)
@@ -19,6 +21,8 @@
   (import_desc_memory_type)
   (import_desc_table_type)
   (import_desc_type_use)
+  (memory_fields_data)
+  (memory_use)
   (module)
   (module_field_data)
   (module_field_elem)
@@ -30,6 +34,11 @@
   (module_field_start)
   (module_field_table)
   (module_field_type)
+  (offset_const_expr)
+  (op_func_bind "(")
+  (ref_type_ref)
+  (table_fields_elem)
+  (table_use)
   (type_field)
   (type_use)
 ] @rainbow.scope

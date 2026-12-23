@@ -2,9 +2,9 @@
 
 [
   (type_parameter)
-  (future_import_statement)
-  (import_from_statement)
-  (with_clause)
+  (future_import_statement "(")
+  (import_from_statement "(")
+  (with_clause "(")
   (parameters)
   (parenthesized_list_splat)
   (argument_list)
@@ -22,6 +22,8 @@
   (parenthesized_expression)
   (interpolation)
   (format_expression)
+  (class_pattern)
+  (dict_pattern)
 ] @rainbow.scope
 
 [

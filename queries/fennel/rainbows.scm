@@ -54,4 +54,11 @@
   (table)
   (table_binding)
   (table_metadata)
+  (accumulate_form)
+  (collect_form)
+  (faccumulate_form)
+  (fcollect_form)
+  (for_form)
+  (for_iter_body "[")
+  (icollect_form)
 ] @rainbow.scope

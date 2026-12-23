@@ -1,7 +1,10 @@
 [
+  (apply)
   (block)
-  (content)
+  (call "(")
+  (content "[")
   (group)
+  (import "(")
 ] @rainbow.scope
 
 [

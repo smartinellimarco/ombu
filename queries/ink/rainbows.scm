@@ -7,10 +7,13 @@
   (conditional_text)
   (eval)
   (label)
-  (list_value_def)
+  (list_value_def "(")
+  (list_values)
   (multiline_alternatives)
   (params)
   (paren)
+  (string "(")
+  (text "(")
 ] @rainbow.scope
 
 [

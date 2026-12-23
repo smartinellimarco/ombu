@@ -1,4 +1,5 @@
 [
+  (anonymous_inputs)
   (array_access_expression)
   (array_expression)
   (array_type)

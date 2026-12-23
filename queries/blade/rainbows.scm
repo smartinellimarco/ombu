@@ -9,3 +9,7 @@
   "{{"
   "}}"
 ] @rainbow.bracket
+
+[
+  (envoy "{{")
+] @rainbow.scope

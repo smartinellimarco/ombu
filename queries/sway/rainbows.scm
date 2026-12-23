@@ -21,7 +21,7 @@
   (tuple_struct_pattern)
   (unit_type)
   (unit_expression)
-  (visibility_modifier)
+  (visibility_modifier "(")
   (parenthesized_expression)
 
   ; </>
@@ -46,6 +46,8 @@
   (asm_block)
   (asm_parameters)
   (storage_content_list)
+  (identifier "[")
+  (primitive_type "[")
 ] @rainbow.scope
 
 ; attributes like `#[serde(rename_all = "kebab-case")]`
@@ -56,6 +58,9 @@
   "[" "]"
   "(" ")"
   "{" "}"
-  "<" ">"
-  "|"
 ] @rainbow.bracket
+
+(type_parameters ["<" ">"] @rainbow.bracket)
+(bracketed_type ["<" ">"] @rainbow.bracket)
+(type_arguments ["<" ">"] @rainbow.bracket)
+(closure_parameters "|" @rainbow.bracket)

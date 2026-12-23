@@ -9,6 +9,7 @@
   (selector_query)
   (parenthesized_value)
   (arguments)
+  (scope_statement "(")
 ] @rainbow.scope
 
 [

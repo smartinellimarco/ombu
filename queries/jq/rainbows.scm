@@ -1,9 +1,14 @@
 [
-  (arraypatterns)
+  (arraypatterns ["[" "{"])
+  (binding ["(" "[" "{"])
+  (constarray)
+  (constobject)
   (funcdefargs)
-  (objectkeyval)
+  (objectkeyval "(")
+  (objectpattern ["(" "[" "{"])
   (objectpatterns)
-  (query)
+  (objectval ["(" "[" "{"])
+  (query ["(" "[" "{"])
   (string_interp)
   (suffix)
 ] @rainbow.scope

@@ -6,14 +6,14 @@
   (catch_block)
   (class_body)
   (collection_literal)
-  (delegation_specifier)
+  (delegation_specifier "(")
   (do_while_statement)
   (enum_class_body)
-  (file_annotation)
+  (file_annotation "[")
   (for_statement)
   (function_type_parameters)
   (function_value_parameters)
-  (getter)
+  (getter "(")
   (if_expression)
   (indexing_suffix)
   (lambda_literal)
@@ -21,15 +21,26 @@
   (parenthesized_expression)
   (parenthesized_type)
   (parenthesized_user_type)
-  (setter)
+  (setter "(")
   (value_arguments)
   (when_expression)
   (when_subject)
   (while_statement)
+  (annotation "[")
+  (anonymous_initializer)
+  (context_receiver)
+  (control_structure_body "{")
+  (finally_block)
+  (function_body "{")
+  (secondary_constructor "{")
+  (try_expression)
+  (type_arguments)
+  (type_parameters)
 ] @rainbow.scope
 
-(type_arguments ["<" ">"] @rainbow.bracket) @rainbow.scope
-(type_parameters ["<" ">"] @rainbow.bracket) @rainbow.scope
+(super_expression ["<" ">"] @rainbow.bracket) @rainbow.scope
+(type_arguments ["<" ">"] @rainbow.bracket)
+(type_parameters ["<" ">"] @rainbow.bracket)
 
 [
   "(" ")"

@@ -1,9 +1,9 @@
 ; From Helix (MPL-2.0).
 
 [
-  (arguments)
+  (arguments "(")
   (bracket_index_expression)
-  (field)
+  (field "[")
   (parameters)
   (parenthesized_expression)
   (table_constructor)

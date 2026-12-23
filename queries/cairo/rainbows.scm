@@ -19,7 +19,7 @@
   (tuple_pattern)
   (unit_type)
   (unit_expression)
-  (visibility_modifier)
+  (visibility_modifier "(")
   (parenthesized_expression)
 
   ; </>
@@ -37,19 +37,21 @@
   (inner_attribute_item)
 
   ; macros
+  (token_tree)
 
   ; closures
   (closure_parameters)
+  (constrained_type_parameter "[")
+  (tuple_enum_pattern)
 ] @rainbow.scope
-
-; attributes like `#[serde(rename_all = "kebab-case")]`
-(attribute arguments: (token_tree) @rainbow.scope)
 
 [
   "#"
   "[" "]"
   "(" ")"
   "{" "}"
-  "<" ">"
-  "|"
 ] @rainbow.bracket
+
+(type_parameters ["<" ">"] @rainbow.bracket)
+(type_arguments ["<" ">"] @rainbow.bracket)
+(closure_parameters "|" @rainbow.bracket)

@@ -1,7 +1,7 @@
 ; From Helix (MPL-2.0).
 
 [
-  (argument_list)
+  (argument_list "(")
   (block_command)
   (cache_var)
   (else_command)

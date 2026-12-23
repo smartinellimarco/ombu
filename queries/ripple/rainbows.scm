@@ -5,7 +5,7 @@
   (array)
   (array_pattern)
   (array_type)
-  (catch_clause)
+  (catch_clause "(")
   (class_body)
   (component_body)
   (computed_property_name)

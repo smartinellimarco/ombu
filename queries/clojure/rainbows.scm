@@ -13,7 +13,10 @@
 
 [
   "(" ")"
-  "#"
   "{" "}"
   "[" "]"
 ] @rainbow.bracket
+
+(set_lit "#" @rainbow.bracket)
+(anon_fn_lit "#" @rainbow.bracket)
+(ns_map_lit "#" @rainbow.bracket)

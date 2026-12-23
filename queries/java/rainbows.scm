@@ -28,11 +28,16 @@
   (interface_body)
   (array_initializer)
   (formal_parameters)
+  (record_pattern_body)
+  (string_interpolation)
 ] @rainbow.scope
 
 [
   "(" ")"
   "{" "}"
   "[" "]"
-  "<" ">"
+  "\\{"
 ] @rainbow.bracket
+
+(type_arguments ["<" ">"] @rainbow.bracket)
+(type_parameters ["<" ">"] @rainbow.bracket)

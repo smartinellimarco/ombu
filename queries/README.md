@@ -32,6 +32,9 @@ the two projects disagree, or a language has a choice, these are the rules:
 - A comment that documents is `comment.line.documentation` or `comment.block.documentation`, and a
   string that documents too.
 - Nothing is colored as an error: a text half typed doesn't flash.
+- Every bracket of `rainbows` is right under its scope, so the scopes around it are its depth. A node that
+  can go without its brackets is a scope only with them, `(function_type "(")`, and a sign that is also
+  an operator is a bracket only where it is one.
 
 The tests are in `../src/tests/languages`. They need the grammars built, at the versions of
 `../grammars.toml`:

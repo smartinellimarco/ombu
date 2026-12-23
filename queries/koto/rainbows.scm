@@ -8,6 +8,7 @@
   (map)
   (parenthesized)
   (tuple)
+  (unpacked_map)
 ] @rainbow.scope
 
 [

@@ -1,12 +1,14 @@
 ; From Helix (MPL-2.0).
 
 [
-  (argument_list)
+  (argument_list "(")
   (array_construction)
   (bracket_expression)
   (cast)
   (curly_construction)
   (curly_expression)
+  (field_declaration_list "[")
+  (generic_argument_list)
   (generic_parameter_list)
   (parameter_declaration_list)
   (parenthesized)

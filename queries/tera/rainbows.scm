@@ -1,10 +1,10 @@
 [
   (argument_list)
   (array)
-  (member_expression)
+  (member_expression "[")
   (parameter_list)
   (parenthesized_expression)
-  (test_expression)
+  (test_expression "(")
 ] @rainbow.scope
 
 [

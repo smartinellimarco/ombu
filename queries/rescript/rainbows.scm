@@ -3,13 +3,15 @@
   (array)
   (array_pattern)
   (block)
+  (coercion_expression "(")
   (decorator_arguments)
   (dict)
   (dict_pattern)
-  (extension_expression)
+  (extension_expression "(")
   (formal_parameters)
-  (function_type_parameters)
+  (function_type_parameters "(")
   (functor_parameters)
+  (include_statement "(")
   (jsx_expression)
   (list)
   (list_pattern)
@@ -23,13 +25,13 @@
   (polyvar)
   (polyvar_parameters)
   (polyvar_pattern)
-  (polyvar_type)
+  (polyvar_type "[")
   (record)
   (record_pattern)
   (record_type)
   (subscript_expression)
   (switch_expression)
-  (template_substitution)
+  (template_substitution "${")
   (try_expression)
   (tuple)
   (tuple_pattern)
@@ -42,6 +44,7 @@
 ] @rainbow.scope
 
 [
+  "${"
   "("
   ")"
   "["

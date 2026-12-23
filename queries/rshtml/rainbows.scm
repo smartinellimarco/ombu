@@ -1,7 +1,8 @@
 [
-  (child_content_directive)
+  (child_content_directive (open_paren))
   (component_tag)
-  (else_clause)
+  (component_tag_parameter (open_brace))
+  (else_clause (open_brace))
   (for_stmt)
   (if_stmt)
   (rust_block)

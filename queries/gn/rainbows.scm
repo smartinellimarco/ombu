@@ -2,7 +2,7 @@
   (array_access)
   (block)
   (call_expression)
-  (expansion)
+  (expansion "${")
   (foreach_statement)
   (if_statement)
   (import_statement)

@@ -1,6 +1,6 @@
 [
-  (expression)
-  (instruction)
+  (expression "(")
+  (instruction "(")
 ] @rainbow.scope
 
 [

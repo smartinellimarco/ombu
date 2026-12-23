@@ -11,10 +11,12 @@
   (json_safe_access)
   (list)
   (array)
+  (string_interpolation)
 ] @rainbow.scope
 
 [
   "{" "}"
   "[" "]"
   "(" ")"
+  "${"
 ] @rainbow.bracket

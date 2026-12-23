@@ -1,5 +1,5 @@
 [
-  (external_link)
+  (external_link "[")
   (medialink)
   (parser_function_colon)
   (parser_function_hash)

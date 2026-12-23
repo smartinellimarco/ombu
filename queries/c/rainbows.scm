@@ -2,7 +2,7 @@
 
 [
   (preproc_params)
-  (preproc_defined)
+  (preproc_defined "(")
   (argument_list)
   (attribute_specifier)
   (ms_declspec_modifier)
@@ -22,6 +22,16 @@
   (subscript_expression)
   (subscript_designator)
   (cast_expression)
+  (abstract_array_declarator)
+  (alignas_qualifier)
+  (alignof_expression)
+  (generic_expression)
+  (gnu_asm_expression)
+  (gnu_asm_input_operand)
+  (gnu_asm_output_operand)
+  (offsetof_expression)
+  (sizeof_expression "(")
+  (subscript_range_designator)
 ] @rainbow.scope
 
 [

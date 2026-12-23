@@ -1,6 +1,9 @@
 [
   (arguments)
   (assignments)
+  (condition_update_clause)
+  (for_clause "(")
+  (if_clause "(")
   (index_expression)
   (list)
   (parameters)

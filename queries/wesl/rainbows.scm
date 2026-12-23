@@ -1,7 +1,9 @@
 [
-  (attribute)
+  (attribute "(")
   (call_expression)
+  (compound_global_decl)
   (compound_statement)
+  (diagnostic_directive)
   (for_statement)
   (func_call_statement)
   (function_header)

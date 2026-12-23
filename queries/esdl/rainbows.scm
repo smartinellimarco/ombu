@@ -1,13 +1,21 @@
 [
+  (alias "{")
+  (argspec)
   (array)
+  (constraint "{")
   (declarations)
   (enum)
-  (expression)
+  (except)
+  (expression "(")
   (fncall)
-  (function)
+  (function "{")
+  (index "{")
   (on)
+  (rewrite)
   (schema_declarations)
+  (trigger "(")
   (tuple)
+  (using "(")
 ] @rainbow.scope
 
 [

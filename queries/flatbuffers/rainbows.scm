@@ -4,10 +4,10 @@
   (object)
   (rpc_decl)
   (rpc_method)
-  (type)
+  (type "[")
   (type_decl)
   (union_decl)
-  (value)
+  (value "[")
 ] @rainbow.scope
 
 [

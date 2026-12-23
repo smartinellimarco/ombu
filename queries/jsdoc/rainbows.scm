@@ -2,7 +2,7 @@
   (array_expression)
   (inline_tag)
   (optional_identifier)
-  (tag)
+  (tag "{")
 ] @rainbow.scope
 
 [

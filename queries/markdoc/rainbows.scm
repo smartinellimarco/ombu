@@ -2,7 +2,7 @@
   (array)
   (function)
   (hash)
-  (variable_tail)
+  (variable_tail "[")
 ] @rainbow.scope
 
 [

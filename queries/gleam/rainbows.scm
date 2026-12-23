@@ -7,9 +7,7 @@
   (list)
   (function)
   (function_parameters)
-  (todo)
-  (tuple)
-  (list)
+  (todo "(")
   (anonymous_function)
   (block)
   (case)
@@ -24,6 +22,10 @@
   (function_parameter_types)
   (type_arguments)
   (type_parameters)
+  (binary_expression "{")
+  (bit_array_segment_option "(")
+  (case_clause_guard "{")
+  (panic "(")
 ] @rainbow.scope
 
 [

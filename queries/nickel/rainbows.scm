@@ -1,10 +1,11 @@
 [
   (applicative)
   (array_pattern)
-  (atom)
+  (atom ["(" "["])
   (curried_op)
   (enum)
-  (enum_pattern_parens)
+  (enum_pattern "(")
+  (enum_pattern_parens "(")
   (enum_variant_pattern)
   (match_expr)
   (or_pattern_parens)
@@ -12,7 +13,7 @@
   (record_include_list)
   (record_pattern)
   (type_array)
-  (type_atom)
+  (type_atom "{")
   (uni_record)
 ] @rainbow.scope
 

@@ -3,7 +3,7 @@
 [
   (array)
   (map)
-  (struct)
+  (struct "(")
   (tuple)
 ] @rainbow.scope
 

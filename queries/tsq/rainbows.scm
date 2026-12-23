@@ -5,6 +5,7 @@
   (predicate)
   (grouping)
   (named_node)
+  (missing_node)
 ] @rainbow.scope
 
 [

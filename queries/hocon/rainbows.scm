@@ -1,6 +1,6 @@
 [
   (array)
-  (include)
+  (include "(")
   (object)
   (substitution)
 ] @rainbow.scope

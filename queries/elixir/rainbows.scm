@@ -12,15 +12,16 @@
     operator: "&")
   (arguments "(" ")")
   (access_call)
-  (sigil)
+  (sigil ["(" "[" "{" "|"])
 ] @rainbow.scope
 
 [
   "(" ")"
-  "%"
   "{" "}"
   "[" "]"
   "<<" ">>"
   "#{"
-  "|"
 ] @rainbow.bracket
+
+(sigil "|" @rainbow.bracket)
+(map "%" @rainbow.bracket)

@@ -1,9 +1,9 @@
 [
-  (command)
+  (command "{")
   (entry)
   (preamble)
   (string)
-  (token)
+  (token "{")
 ] @rainbow.scope
 
 [

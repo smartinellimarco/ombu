@@ -16,3 +16,10 @@
   "[" "]"
   "(" ")"
 ] @rainbow.bracket
+
+[
+  (binary_operation "(")
+  (expression "(")
+  (new_index)
+  (unary_operation "(")
+] @rainbow.scope

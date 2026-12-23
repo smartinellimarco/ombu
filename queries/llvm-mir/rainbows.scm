@@ -1,11 +1,24 @@
 [
+  (argument "(")
+  (basic_block "(")
+  (block_address)
   (bundle)
-  (low_level_type)
+  (custom_regmask)
+  (escaped_ir_value ["(" "<" "{"])
+  (intrinsic)
+  (liveout)
+  (low_level_type "<")
+  (mc_symbol)
+  (md_value ["(" "<" "{"])
   (memory_operand)
-  (metadata)
+  (metadata "(")
+  (predicate)
+  (register_operand "(")
   (registerclass)
   (shuffle_mask)
-  (successors)
+  (successors "(")
+  (sync_scope)
+  (target_index)
 ] @rainbow.scope
 
 [

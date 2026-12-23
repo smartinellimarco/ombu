@@ -4,7 +4,7 @@
   (argument_list)
   (array_expression)
   (array_type_name)
-  (attribute)
+  (attribute ["(" "["])
   (catch_clause)
   (class_method_definition)
   (class_statement)
@@ -25,7 +25,7 @@
   (statement_block)
   (sub_expression)
   (switch_body)
-  (switch_condition)
+  (switch_condition "(")
   (type_literal)
   (while_statement)
 ] @rainbow.scope

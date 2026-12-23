@@ -2,6 +2,7 @@
   (array)
   (block)
   (condition)
+  (decorator)
   (function)
   (gettext_string)
   (layout_definition)

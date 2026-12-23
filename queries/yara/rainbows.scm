@@ -7,10 +7,10 @@
   (parenthesized_expression)
   (range)
   (rule_body)
-  (string_length)
-  (string_modifiers)
-  (string_offset)
-  (string_set)
+  (string_length "[")
+  (string_modifiers "(")
+  (string_offset "[")
+  (string_set "(")
 ] @rainbow.scope
 
 [

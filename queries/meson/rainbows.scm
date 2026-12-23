@@ -1,10 +1,11 @@
 [
   (dictionaries)
+  (expression_statement "[")
   (list)
   (listitem)
   (normal_command)
   (operatorunit)
-  (var_unit)
+  (var_unit "(")
   (variableunit)
 ] @rainbow.scope
 

@@ -2,14 +2,22 @@
 
 [
   (array)
-  (block)
+  (block "{")
   (function_parameter_list)
+  (handler_exited "(")
+  (handler_failed "(")
   (if_chain)
-  (import_statement)
-  (main_block)
+  (import_statement "{")
+  (interpolation)
+  (main_block "(")
+  (nameof "(")
   (parameter_list)
   (parentheses)
-  (type_name)
+  (status "(")
+  (subscript)
+  (type_name "[")
+  (variable_init_destruct)
+  (variable_set_destruct)
 ] @rainbow.scope
 
 [

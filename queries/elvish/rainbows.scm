@@ -9,11 +9,13 @@
   (if)
   (indexing)
   (lambda)
+  (lhs "[")
   (list)
   (map)
   (output_capture)
   (try)
   (while)
+  (wildcard "[")
 ] @rainbow.scope
 
 [

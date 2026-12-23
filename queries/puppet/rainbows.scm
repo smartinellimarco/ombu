@@ -1,5 +1,7 @@
 [
   (array)
+  (array_type)
+  (attribute_type)
   (attribute_type_entry)
   (block)
   (case_statement)

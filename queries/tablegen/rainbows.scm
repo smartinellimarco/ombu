@@ -1,19 +1,22 @@
 [
   (anonymous_record)
   (bits_type)
-  (block)
-  (body)
+  (block "{")
+  (body "{")
   (dag_initializer)
   (defset)
-  (let)
+  (foreach_iterator "{")
+  (let "{")
+  (let_instruction "{")
+  (let_item "<")
   (list_initializer)
   (list_type)
-  (multiclass_body)
+  (multiclass_body "{")
   (operator)
-  (parent_class_list)
+  (parent_class_list "<")
   (sequence)
   (template_args)
-  (value_suffix)
+  (value_suffix ["[" "{"])
 ] @rainbow.scope
 
 [

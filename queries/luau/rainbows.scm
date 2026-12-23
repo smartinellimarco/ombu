@@ -1,28 +1,32 @@
 [
   (anon_fn)
-  (arglist)
-  (attribute)
+  (arglist "(")
+  (attribute "@[")
   (dyntype)
   (exp_wrap)
-  (field)
+  (field "[")
   (fn_stmt)
-  (fntype)
+  (fntype "<")
   (indexertype)
-  (key)
+  (key "[")
+  (littable)
   (local_fn_stmt)
-  (namedtype)
+  (namedtype "<")
   (paramtypelist)
+  (parattr_param "(")
   (table)
   (tbtype)
   (type_fn_stmt)
-  (type_stmt)
-  (typepack)
+  (type_stmt "<")
+  (typepack "(")
+  (unicode_escape)
   (wraptype)
 ] @rainbow.scope
 
 [
   "("
   ")"
+  "@["
   "["
   "]"
   "{"

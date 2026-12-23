@@ -1,6 +1,7 @@
 [
   (grammar_rule)
-  (term)
+  (postfix_operator "[")
+  (term ["(" "["])
 ] @rainbow.scope
 
 [

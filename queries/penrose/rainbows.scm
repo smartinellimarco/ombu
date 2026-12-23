@@ -8,6 +8,7 @@
   (parenthesized_expression)
   (tuple)
   (vector)
+  (wildcard "[")
 ] @rainbow.scope
 
 [

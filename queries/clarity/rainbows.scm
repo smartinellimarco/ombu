@@ -1,6 +1,8 @@
 ; From Helix (MPL-2.0).
 
 [
+  (allowance)
+  (allowance_list)
   (as_contract_expression)
   (ascii_string_type)
   (basic_native_form)
@@ -31,6 +33,8 @@
   (tuple_lit)
   (tuple_type)
   (tuple_type_for_trait)
+  (unsafe_allowance)
+  (unsafe_allowance_list)
   (utf8_string_type)
   (variable_definition)
 ] @rainbow.scope

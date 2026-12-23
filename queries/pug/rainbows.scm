@@ -1,8 +1,10 @@
 [
   (attributes)
+  (children "#{")
   (mixin_attributes)
-  (mixin_use)
-  (tag)
+  (mixin_use "(")
+  (pipe "#{")
+  (tag "#{")
 ] @rainbow.scope
 
 [

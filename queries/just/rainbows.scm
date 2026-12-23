@@ -1,14 +1,19 @@
 [
+  (alias "[")
   (assert_parameters)
-  (attribute)
-  (expression)
+  (assignment "[")
+  (attribute "(")
+  (expression "{")
   (function_call)
   (function_decl_parameters)
   (interpolation)
-  (recipe)
-  (recipe_dependency)
-  (setting)
-  (value)
+  (list)
+  (mod "[")
+  (recipe "[")
+  (recipe_dependency "(")
+  (regex "{")
+  (setting "[")
+  (value "(")
 ] @rainbow.scope
 
 [

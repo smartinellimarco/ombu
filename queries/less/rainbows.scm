@@ -10,10 +10,16 @@
   (selector_query)
   (parenthesized_value)
   (arguments)
+  (each_statement)
+  (list_value)
+  (parameters)
+  (property_value "${")
+  (when_condition)
 ] @rainbow.scope
 
 [
   "@{"
   "{" "}"
   "(" ")"
+  "${"
 ] @rainbow.bracket

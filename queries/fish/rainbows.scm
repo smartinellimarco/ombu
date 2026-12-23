@@ -1,4 +1,5 @@
 [
+  (begin_statement "{")
   (brace_expansion)
   (command_substitution)
   (list_element_access)

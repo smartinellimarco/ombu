@@ -1,7 +1,8 @@
 [
-  (optional)
-  (repetition)
-  (sequence)
+  (label "(")
+  (optional "(")
+  (repetition "(")
+  (sequence "(")
 ] @rainbow.scope
 
 [
