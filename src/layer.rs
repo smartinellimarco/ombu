@@ -8,6 +8,7 @@ use tree_sitter::{InputEdit, ParseOptions, Parser, Range, Tree};
 
 use crate::Language;
 use crate::locals::Locals;
+use crate::parsers;
 use crate::text::chunk_at;
 
 // A stretch of the text in one language, or several that read as one: what tree-sitter calls the
@@ -35,7 +36,7 @@ impl Layer {
             return Ok(before.clone());
         }
 
-        parser.set_language(&language.grammar)?;
+        parsers::speak(parser, &language.grammar)?;
         parser.set_included_ranges(&ranges)?;
 
         let mut check = |_: &_| match stop.load(Ordering::Relaxed) {

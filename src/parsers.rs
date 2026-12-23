@@ -1,6 +1,6 @@
 use std::sync::{LazyLock, Mutex, PoisonError};
 
-use tree_sitter::{Parser, WasmStore};
+use tree_sitter::{Language, Parser, WasmStore};
 use wasmtime::Engine;
 
 static ENGINE: LazyLock<Engine> = LazyLock::new(Engine::default);
@@ -17,11 +17,25 @@ pub(crate) fn take() -> anyhow::Result<Parser> {
         return Ok(parser);
     }
 
+    fresh()
+}
+
+fn fresh() -> anyhow::Result<Parser> {
     let mut parser = Parser::new();
 
     parser.set_wasm_store(store()?)?;
 
     Ok(parser)
+}
+
+// A parser has memory for a hundred or two grammars: a full one is left for a new one.
+pub(crate) fn speak(parser: &mut Parser, grammar: &Language) -> anyhow::Result<()> {
+    if parser.set_language(grammar).is_err() {
+        *parser = fresh()?;
+        parser.set_language(grammar)?;
+    }
+
+    Ok(())
 }
 
 pub(crate) fn give(mut parser: Parser) {
