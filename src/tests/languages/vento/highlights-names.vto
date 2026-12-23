@@ -1,0 +1,49 @@
+---
+^^^ @punctuation.special
+title: A
+---
+^^^ @punctuation.special
+{{# c #}}
+^^^ @comment.block
+   ^^^ @comment.block
+      ^^^ @comment.block
+<div>
+{{ if a > 1 }}
+^^ @punctuation.special
+   ^^ @keyword.control.conditional
+            ^^ @punctuation.special
+  <b>{{ x |> upper }}</b>
+          ^^ @operator
+             ^^^^^ @variable
+{{ else }}
+  ^^^^^^ @keyword.control.conditional
+  d
+{{ /if }}
+  ^^^^^ @keyword.control.conditional
+{{ for k, v of items }}
+   ^^^ @keyword.control.repeat
+       ^ @variable
+        ^ @punctuation.delimiter
+            ^^ @keyword.control.repeat
+{{ /for }}
+  ^^^^^^ @keyword.control.repeat
+{{ include "a.vto" }}
+   ^^^^^^^ @keyword.control.import
+{{ set x = 1 }}
+   ^^^ @keyword
+       ^ @variable
+         ^ @operator
+{{ import { a } from "c.vto" }}
+   ^^^^^^ @keyword.control.import
+          ^ @punctuation.bracket
+            ^ @variable
+                ^^^^ @keyword.control.import
+{{ function f(a, b = 1) }}q{{ /function }}
+   ^^^^^^^^ @keyword.function
+            ^ @function
+              ^ @variable.parameter
+                             ^^^^^^^^^^^ @keyword.function
+{{ slot a }}r{{ /slot }}
+   ^^^^ @keyword
+        ^ @label
+</div>
