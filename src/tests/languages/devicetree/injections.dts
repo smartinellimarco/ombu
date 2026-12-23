@@ -1,0 +1,4 @@
+// TODO
+   ^^^^ @comment
+#define A (0x1 + b)
+           ^^^ @c

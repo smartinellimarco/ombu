@@ -1,0 +1,20 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+/ {
+^ @name
+^ @class.around +4
+^ @definition.module +4
+^ @fold +4
+	b: c {
+ ^ @name
+ ^ @class.around +2
+ ^ @class.inside +2
+ ^ @definition.module +2
+ ^ @fold +2
+		d = <1>, <2>;
+  ^^^^^^^^^^^^^ @class.inside
+  ^^^^^^^^^^^^^ @entry.around
+      ^^^ @entry.inside
+	};
+};

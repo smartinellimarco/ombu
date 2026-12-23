@@ -1,0 +1,59 @@
+/dts-v1/;
+^^^^^^^^ @keyword.directive
+#include <dt-bindings/a.h>
+^^^^^^^^ @keyword.control.import
+         ^^^^^^^^^^^^^^^^^ @string.special.path
+#define FOO 1
+^^^^^^^ @keyword.directive
+        ^^^ @constant
+/include/ "b.dtsi"
+^^^^^^^^^ @keyword.control.import
+          ^^^^^^^^ @string.special.path
+// note
+^^^^^^^ @comment.line
+/* b */
+^^^^^^^ @comment.block
+/memreserve/ 0x1 0x2;
+^^^^^^^^^^^^ @keyword.directive
+             ^^^ @constant.numeric.integer
+/ {
+^ @type
+	compatible = "a,b", "c";
+ ^^^^^^^^^^ @variable.other.member
+            ^ @operator
+              ^^^^^ @string
+	#address-cells = <1>;
+ ^^^^^^^^^^^^^^ @variable.other.member
+                  ^ @punctuation.bracket
+                    ^ @punctuation.bracket
+	uart0: serial@fe001000 {
+ ^^^^^ @label
+      ^ @punctuation.delimiter
+        ^^^^^^ @type
+              ^ @punctuation.delimiter
+               ^^^^^^^^ @constant.numeric.integer
+		reg = <0xfe001000 (FOO + 1)>, <&gic 0>;
+                     ^^^ @constant
+                         ^ @operator
+                                 ^ @operator
+                                  ^^^ @label
+		data = [12 ab];
+         ^ @punctuation.bracket
+		bool-prop;
+  ^^^^^^^^^ @variable.other.member
+		path = &{/a/b};
+         ^^ @punctuation.special
+            ^ @type
+	};
+	/delete-node/ x;
+ ^^^^^^^^^^^^^ @keyword.directive
+               ^ @type
+	/delete-property/ y;
+ ^^^^^^^^^^^^^^^^^ @keyword.directive
+                   ^ @variable.other.member
+};
+&uart0 {
+ ^^^^^ @label
+	z = /bits/ 8 <1>;
+     ^^^^^^ @keyword.directive
+};
