@@ -10,7 +10,8 @@
   (#set! injection.include-children))
 
 ((markdown_description) @injection.content
-  (#set! injection.language "markdown.inline"))
+  (#set! injection.language "markdown")
+  (#set! injection.combined "parent"))
 
 ; {@value %.2f #NAME}
 ((bare_format_string) @injection.content

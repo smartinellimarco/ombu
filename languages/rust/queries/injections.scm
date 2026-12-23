@@ -5,7 +5,7 @@
 
 ((doc_comment) @injection.content
  (#set! injection.language "markdown-rustdoc")
- (#set! injection.combined))
+ (#set! injection.combined "lines"))
 
 ((macro_invocation
   (token_tree) @injection.content)

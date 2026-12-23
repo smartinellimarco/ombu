@@ -5,7 +5,7 @@
 
 ((doc_comment) @injection.content
   (#set! injection.language "markdown")
-  (#set! injection.combined)
+  (#set! injection.combined "lines")
   (#offset! @injection.content 0 3 0 0))
 
 ; A command is one, with holes where the values go

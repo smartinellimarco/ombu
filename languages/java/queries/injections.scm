@@ -54,5 +54,5 @@
 ; ///, of Java 23
 ((line_comment) @injection.content
   (#match? @injection.content "^///(\\s|$)")
-  (#set! injection.combined)
+  (#set! injection.combined "lines")
   (#set! injection.language "javadoc"))

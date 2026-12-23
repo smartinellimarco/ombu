@@ -73,5 +73,5 @@
 ; /// and //!
 ((comment) @injection.content
   (#match? @injection.content "^//[/!]([^/]|$)")
-  (#set! injection.combined)
+  (#set! injection.combined "lines")
   (#set! injection.language "doxygen"))
