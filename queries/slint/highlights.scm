@@ -241,7 +241,7 @@
   [
     "?"
     ":"
-  ] @keyword.control.conditional)
+  ] @operator)
 
 [
   ","
@@ -252,7 +252,7 @@
 ":" @punctuation.delimiter
 
 (ternary_expression
-  ":" @keyword.control.conditional)
+  ":" @operator)
 
 [
   "("

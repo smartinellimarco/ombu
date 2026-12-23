@@ -88,7 +88,7 @@
   (string_quote)
 ] @string
 
-(format) @constant.character.format
+(format) @constant.character.escape
 
 (escape) @constant.character.escape
 

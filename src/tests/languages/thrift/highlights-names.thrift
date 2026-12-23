@@ -30,7 +30,7 @@ typedef i64 Id (js.type = "x")
                    ^^^^ @attribute
 enum E { A = 1; B, C }
 ^^^^ @keyword.storage.type
-     ^ @type.enum
+     ^ @type
          ^ @type.enum.variant
 struct S {
 ^^^^^^ @keyword.storage.type

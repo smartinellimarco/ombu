@@ -363,7 +363,7 @@
   [
     "?"
     ":"
-  ] @keyword.control.conditional)
+  ] @operator)
 
 [
   "break"
@@ -460,4 +460,4 @@
   ":" @string.special.symbol)
 
 (conditional
-  ":" @keyword.control.conditional)
+  ":" @operator)

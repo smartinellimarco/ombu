@@ -16,15 +16,21 @@ the two projects disagree, or a language has a choice, these are the rules:
   `function.builtin` when the language brings it.
 - What a type, a struct or an object has is `variable.other.member`, read or written.
 - `self`, `this` and the like are `variable.builtin`.
-- An operator that is a word is `keyword.operator`, and one that is signs is `operator`.
+- A name with a capital that is called builds something: `constructor`.
+- `_`, where it stands for what nobody uses, is `variable.builtin`.
+- An operator that is a word is `keyword.operator`, and one that is signs is `operator`: the `?` and
+  the `:` of a condition too.
+- A decorator, an annotation or an attribute is `attribute`, its sign and its name.
 - A name all in capitals is a `constant` when the language writes them so.
 - `keyword.control.*` is for what decides what runs next: a condition, a loop, a return, an exception,
   an import. `keyword.storage.*` declares, `keyword.function` declares a function, and `keyword` is
   the rest.
 - What belongs to a loop is `keyword.control.repeat`: its `in`, its `do`, a `break` and a `continue`.
 - A variant of an enum is `type.enum.variant`, where it is defined, built and matched.
-- The brackets of an interpolation are `punctuation.special`, and what is inside keeps its own colors.
-- A comment that documents is `comment.line.documentation` or `comment.block.documentation`.
+- The brackets of an interpolation are `punctuation.special`, and what is inside keeps its own colors:
+  `none` takes off the one of the string around it.
+- A comment that documents is `comment.line.documentation` or `comment.block.documentation`, and a
+  string that documents too.
 - Nothing is colored as an error: a text half typed doesn't flash.
 
 The tests are in `../src/tests/languages`. They need the grammars built, at the versions of

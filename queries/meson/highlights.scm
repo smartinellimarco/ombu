@@ -88,7 +88,7 @@
 ] @operator
 
 (ternaryoperator
-  "?" @keyword.control.conditional)
+  "?" @operator)
 
 [
   ","
@@ -106,4 +106,4 @@
 ] @punctuation.bracket
 
 (ternaryoperator
-  ":" @keyword.control.conditional)
+  ":" @operator)

@@ -43,8 +43,8 @@
 
 ((list
   .
-  (symbol) @tag.builtin)
-  (#any-of? @tag.builtin "box"
+  (symbol) @tag)
+  (#any-of? @tag "box"
     "button" "calendar" "centerbox" "checkbox" "circular-progress" "color-button" "color-chooser"
     "combo-box-text" "eventbox" "expander" "graph" "image" "input" "label" "literal" "overlay" "progress"
     "revealer" "scale" "scroll" "stack" "systray" "tooltip" "transform"))

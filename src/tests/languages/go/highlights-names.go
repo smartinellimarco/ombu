@@ -5,7 +5,7 @@ import (
 	f "fmt"
  ^ @namespace
 	_ "os"
- ^ @comment.unused
+ ^ @variable.builtin
 )
 
 type Pair[K comparable, V any] struct {
@@ -28,7 +28,7 @@ const (Max = 10; min = iota)
 // Doc of Map.
 func Map[T, U any](items []T, f func(T) U, rest ...int) []U {
 ^^^^ @keyword.function
-     ^^^ @function.public
+     ^^^ @function
                    ^^^^^ @variable.parameter
                            ^ @type.parameter
                                         ^ @type.parameter
@@ -40,7 +40,7 @@ func Map[T, U any](items []T, f func(T) U, rest ...int) []U {
                          ^^^^^ @variable.parameter
 	for _, item := range items {
  ^^^ @keyword.control.repeat
-     ^ @comment.unused
+     ^ @variable.builtin
                 ^^^^^ @keyword.control.repeat
 		if item == nil { continue }
      ^^^^ @variable
@@ -64,7 +64,7 @@ func Map[T, U any](items []T, f func(T) U, rest ...int) []U {
 
 func (p *Pair[K, V]) Swap() error {
       ^ @variable.parameter
-                     ^^^^ @function.method.public
+                     ^^^^ @function.method
                             ^^^^^ @type.builtin
 	p.Key, z = p.Get(true), 'a'
  ^ @variable.parameter

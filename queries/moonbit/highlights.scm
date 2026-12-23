@@ -20,7 +20,7 @@
 
 (enum_definition
   (identifier
-    (uppercase_identifier) @type.enum))
+    (uppercase_identifier) @type))
 
 ((qualified_type_identifier
   (identifier

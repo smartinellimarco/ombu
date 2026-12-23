@@ -237,13 +237,6 @@
 (call
   function: (identifier) @function)
 
-; Decorators
-(decorator) @function
-(decorator (identifier) @function)
-(decorator (attribute attribute: (identifier) @function))
-(decorator (call
-  function: (attribute attribute: (identifier) @function)))
-
 ; Methods
 (call
   function: (attribute attribute: (identifier) @function.method))
@@ -346,9 +339,9 @@
     "bool" "bytes" "complex" "dict" "float" "frozenset" "int" "list" "object" "set" "str" "tuple"))
 
 ; `for _ in items`
-((identifier) @comment.unused
-  (#eq? @comment.unused "_")
-  (#not-has-parent? @comment.unused "call"))
+((identifier) @variable.builtin
+  (#eq? @variable.builtin "_")
+  (#not-has-parent? @variable.builtin "call"))
 
 [
   (none)
@@ -377,7 +370,7 @@
   (comment)*
   .
   (expression_statement
-    (string) @string.documentation))
+    (string) @comment.block.documentation))
 
 (class_definition
   body: (block
@@ -385,7 +378,7 @@
     (comment)*
     .
     (expression_statement
-      (string) @string.documentation)))
+      (string) @comment.block.documentation)))
 
 (function_definition
   body: (block
@@ -393,7 +386,7 @@
     (comment)*
     .
     (expression_statement
-      (string) @string.documentation)))
+      (string) @comment.block.documentation)))
 
 ((type) @type
   (#has-parent? @type "type_alias_statement"))
@@ -410,3 +403,17 @@
   left: (identifier) @type
   type: (type (identifier) @_ann))
  (#eq? @_ann "TypeAlias"))
+
+; Decorators
+(decorator
+  "@" @attribute)
+(decorator
+  [
+    (identifier) @attribute
+    (attribute attribute: (identifier) @attribute)
+    (call
+      function: [
+        (identifier) @attribute
+        (attribute attribute: (identifier) @attribute)
+      ])
+  ])

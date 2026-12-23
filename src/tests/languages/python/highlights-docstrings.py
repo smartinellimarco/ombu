@@ -2,7 +2,7 @@
 ^ @comment.line
 
 """Module docstring assigned to `__doc__`..."""
-^ @string.documentation
+^ @comment.block.documentation
 """
 ... with an addtional docstring, not part of `__doc__`.
 """
@@ -63,7 +63,7 @@ class A:
     """
     Class docstring, assigned to `__doc__`.
     """
-    ^ @string.documentation
+    ^ @comment.block.documentation
 
     """
     Some random docstring again, ...
@@ -95,7 +95,7 @@ class A:
 
     def __init__(self):
         """Method docstring."""
-        ^ @string.documentation
+        ^ @comment.block.documentation
 
         self.quux = "instance attribute"
                     ^^^^^^^^^^^^^^^^^^^^ @string
@@ -106,7 +106,7 @@ class A:
 
 def f(x):
     """Function docstring."""
-    ^ @string.documentation
+    ^ @comment.block.documentation
     """Addtional function docstring."""
     ^ @string
     return x**2

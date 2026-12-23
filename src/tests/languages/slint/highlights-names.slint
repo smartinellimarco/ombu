@@ -88,9 +88,9 @@ export component Main inherits Window {
                           ^^^^^ @constant.numeric.float
                                          ^^^^^^^ @constant.builtin
     t: a ? @tr("x") : @image-url("y.png");
-         ^ @keyword.control.conditional
+         ^ @operator
            ^^^ @function.macro
-                    ^ @keyword.control.conditional
+                    ^ @operator
                       ^^^^^^^^^^ @function.macro
     u: true;
        ^^^^ @constant.builtin.boolean

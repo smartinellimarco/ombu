@@ -108,8 +108,8 @@ abstract contract Foo is Bar(1) {
                             ^^^ @function.builtin
                                    ^^^^ @constant.numeric
         uint z = a ? 1 : 2;
-                   ^ @keyword.control.conditional
-                       ^ @keyword.control.conditional
+                   ^ @operator
+                       ^ @operator
         delete m[to];
         ^^^^^^ @keyword.operator
         return type(uint).max > 0 && true;

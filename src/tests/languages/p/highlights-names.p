@@ -14,7 +14,7 @@ type tA = (x: int, y: seq[bool]);
                                 ^ @punctuation.delimiter
 enum E { A, B }
 ^^^^ @keyword.storage.type
-     ^ @type.enum
+     ^ @type
          ^ @type.enum.variant
 event eReq : tA;
 ^^^^^ @keyword.storage.type

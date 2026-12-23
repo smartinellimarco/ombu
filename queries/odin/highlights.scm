@@ -374,6 +374,10 @@
   [
     "?"
     ":"
+  ] @operator)
+
+(ternary_expression
+  [
     "else"
     "if"
     "when"
@@ -389,7 +393,7 @@
 ":" @punctuation.delimiter
 
 (ternary_expression
-  ":" @keyword.control.conditional)
+  ":" @operator)
 
 [
   "$"

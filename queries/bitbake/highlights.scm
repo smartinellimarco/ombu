@@ -214,8 +214,6 @@
 (call
   function: (python_identifier) @function)
 
-; Decorators
-
 ; Methods
 (call
   function: (attribute attribute: (python_identifier) @function.method))
@@ -311,9 +309,9 @@
     "bool" "bytes" "complex" "dict" "float" "frozenset" "int" "list" "object" "set" "str" "tuple"))
 
 ; `for _ in items`
-((python_identifier) @comment.unused
-  (#eq? @comment.unused "_")
-  (#not-has-parent? @comment.unused "call"))
+((python_identifier) @variable.builtin
+  (#eq? @variable.builtin "_")
+  (#not-has-parent? @variable.builtin "call"))
 
 [
   (none)
@@ -344,7 +342,7 @@
     (comment)*
     .
     (expression_statement
-      (python_string) @string.documentation)))
+      (python_string) @comment.block.documentation)))
 
 ((type) @type
   (#has-parent? @type "type_alias_statement"))

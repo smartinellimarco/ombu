@@ -84,8 +84,8 @@ int run(string[] args) {
     auto f = (int z) => z ? 1 : 2;
                   ^ @variable.parameter
                      ^^ @operator
-                          ^ @keyword.control.conditional
-                              ^ @keyword.control.conditional
+                          ^ @operator
+                              ^ @operator
     n.map!(b => b + 1).array;
       ^^^ @function.method
            ^ @variable.parameter

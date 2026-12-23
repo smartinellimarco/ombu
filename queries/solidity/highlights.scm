@@ -379,7 +379,7 @@
   [
     "?"
     ":"
-  ] @keyword.control.conditional)
+  ] @operator)
 
 [
   ","
@@ -398,4 +398,4 @@
 ] @punctuation.bracket
 
 (ternary_expression
-  ":" @keyword.control.conditional)
+  ":" @operator)

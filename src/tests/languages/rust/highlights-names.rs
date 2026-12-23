@@ -40,7 +40,7 @@ fn first<T: Clone, const N: usize>(items: [T; N], (a, b): (T, T)) -> Option<T> {
     }
     fut.await?
         ^^^^^ @keyword.control
-             ^ @special
+             ^ @operator
 }
 struct Wrap<T>(Vec<T>);
                    ^ @type.parameter

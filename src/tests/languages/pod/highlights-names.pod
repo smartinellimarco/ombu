@@ -24,12 +24,12 @@ Foo B<bold> I<it> C<< $a >> L<Foo::Bar> F</etc> E<gt>
        ^^^ @markup.heading.2
 
 =over 4
-^^^^^ @markup.list
+^^^^^ @markup.list.unnumbered
       ^ @constant.numeric.integer
 
 =item * a
-^^^^^ @markup.list
-      ^^^ @markup.list
+^^^^^ @markup.list.unnumbered
+      ^^^ @markup.list.unnumbered
 
 =back
 

@@ -256,7 +256,7 @@
 (for_in_statement
   "in" @keyword.control.repeat)
 
-(debugger_statement) @keyword.debug
+(debugger_statement) @keyword.control
 
 [
   (super)

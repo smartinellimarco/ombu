@@ -65,7 +65,7 @@
   (identifier) @type.enum.variant)
 
 (enum_definition
-  type: (identifier) @type.enum)
+  type: (identifier) @type)
 
 ; Members and parameters
 (field

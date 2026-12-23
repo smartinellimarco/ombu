@@ -23,7 +23,7 @@
 
 [
   (enum_declaration
-    name: (identifier) @type.enum)
+    name: (identifier) @type)
   (struct_declaration
     name: (identifier) @type)
   (type_alias_declaration

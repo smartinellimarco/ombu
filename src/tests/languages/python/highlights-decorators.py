@@ -2,13 +2,13 @@ from dataclasses import dataclass
 
 
 @dataclass
- ^^^^^^^^^ @function
+ ^^^^^^^^^ @attribute
 class Data:
     _foo: str
 
     @property
-    ^ @function
-     ^^^^^^^^ @function
+    ^ @attribute
+     ^^^^^^^^ @attribute
     def foo(self) -> str:
         return self._foo
 
@@ -16,7 +16,7 @@ class Data:
 @pytest.mark.filterwarnings("ignore::DeprecationWarning")
  ^^^^^^ @variable
         ^^^^ @variable.other.member
-             ^^^^^^^^^^^^^^ @function.method
+             ^^^^^^^^^^^^^^ @attribute
 def test_func():
     pass
 

@@ -101,6 +101,6 @@ class Foo implements I {
 }
 enum Color { Red; Rgb(r:Int); }
 ^^^^ @keyword.storage.type
-     ^^^^^ @type.enum
+     ^^^^^ @type
              ^^^ @type.enum.variant
                   ^^^ @type.enum.variant

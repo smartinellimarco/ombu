@@ -41,7 +41,7 @@ Table core.users as U {
 }
 Enum e { a b }
 ^^^^ @keyword.storage.type
-     ^ @type.enum
+     ^ @type
          ^ @type.enum.variant
 Ref: users.id < posts.user_id [delete: cascade]
 ^^^ @keyword

@@ -22,7 +22,7 @@
 
 (enum_definition
   name: (qualified_name
-    (identifier) @type.enum
+    (identifier) @type
     .))
 
 [

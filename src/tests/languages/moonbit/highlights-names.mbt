@@ -13,7 +13,7 @@ pub(all) enum Color { Red; Rgb(Int, g~ : Int) } derive(Show, Eq)
 ^^^ @keyword.storage.modifier
    ^ @punctuation.bracket
          ^^^^ @keyword.storage.type
-              ^^^^^ @type.enum
+              ^^^^^ @type
                       ^^^ @type.enum.variant
                            ^^^ @type.enum.variant
                                ^^^ @type.builtin

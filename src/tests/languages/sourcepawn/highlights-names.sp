@@ -37,7 +37,7 @@ int g_a[4] = {1, 2, ...};
                     ^^^ @operator
 enum E { E_A = 1 }
 ^^^^ @keyword.storage.type
-     ^ @type.enum
+     ^ @type
          ^^^ @type.enum.variant
 enum struct S { int a; void F() { this.a = 1; } }
      ^^^^^^ @keyword.storage.type

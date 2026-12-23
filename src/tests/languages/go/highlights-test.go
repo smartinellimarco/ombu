@@ -8,7 +8,7 @@ import "fmt"
        ^^^^^ @string
 
 const Limit = 10
-^ @keyword.storage.modifier
+^ @keyword.storage.type
       ^^^^^ @constant
             ^ @operator
               ^^ @constant.numeric.integer
@@ -26,7 +26,7 @@ func (p *Point) Add(q Point) error {
 ^ @keyword.function
       ^ @variable.parameter
         ^ @operator
-                ^^^ @function.method.public
+                ^^^ @function.method
                              ^^^^^ @type.builtin
 	for i := 0; i < Limit; i++ {
  ^ @keyword.control.repeat

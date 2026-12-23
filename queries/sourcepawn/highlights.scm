@@ -37,7 +37,7 @@
   type: (identifier) @type)
 
 (enum
-  name: (identifier) @type.enum)
+  name: (identifier) @type)
 
 (typedef
   name: (identifier) @type)

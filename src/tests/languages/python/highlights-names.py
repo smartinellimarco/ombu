@@ -1,5 +1,5 @@
 """Module doc"""
-   ^^^^^^^^^^ @string.documentation
+   ^^^^^^^^^^ @comment.block.documentation
 from __future__ import annotations
 ^^^^ @keyword.control.import
      ^^^^^^^^^^ @namespace
@@ -24,7 +24,7 @@ class A(Base, metaclass=Meta):
       ^ @type
         ^^^^ @type
     """Doc"""
-       ^^^ @string.documentation
+       ^^^ @comment.block.documentation
     x: int = 1
        ^^^ @type.builtin
 
@@ -40,7 +40,7 @@ class A(Base, metaclass=Meta):
                                                                 ^^ @namespace
                                                                    ^^^^^^^ @type
         "Doc"
-         ^^^ @string.documentation
+         ^^^ @comment.block.documentation
         self.n = n
              ^ @variable.other.member
                  ^ @variable.parameter
@@ -49,7 +49,7 @@ class A(Base, metaclass=Meta):
                          ^ @variable.parameter
 
     @property
-     ^^^^^^^^ @function
+     ^^^^^^^^ @attribute
     async def size(self): return await self._size()
               ^^^^ @function.method
                           ^^^^^^ @keyword.control.return
@@ -64,7 +64,7 @@ def first[T](items: list[T]) -> T:
     global count
     ^^^^^^ @keyword.storage.modifier
     for _, item in enumerate(items):
-        ^ @comment.unused
+        ^ @variable.builtin
                              ^^^^^ @variable.parameter
         if item is not None and item > LIMIT: break
         ^^ @keyword.control.conditional

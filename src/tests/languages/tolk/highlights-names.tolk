@@ -25,7 +25,7 @@ struct S<T> { x: int = 1; y: T }
                              ^ @type.parameter
 enum E { A }
 ^^^^ @keyword.storage.type
-     ^ @type.enum
+     ^ @type
          ^ @type.enum.variant
 @inline
 ^ @attribute

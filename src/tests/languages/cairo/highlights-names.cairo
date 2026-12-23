@@ -8,10 +8,10 @@ use core::array::{ArrayTrait, Span as S};
 ^^^^^^^ @comment.line.documentation
 #[derive(Drop)]
 ^^ @punctuation.bracket
-  ^^^^^^ @special
+  ^^^^^^ @attribute
          ^^^^ @type
 pub struct P<T, +Drop<T>> { x: T, y: felt252 }
-^^^ @keyword
+^^^ @keyword.storage.modifier
     ^^^^^^ @keyword.storage.type
            ^ @type
              ^ @type
@@ -19,7 +19,7 @@ pub struct P<T, +Drop<T>> { x: T, y: felt252 }
                             ^ @variable.other.member
                                      ^^^^^^^ @type.builtin
 trait IFoo<T> { fn get(self: @T) -> u128; }
-^^^^^ @keyword
+^^^^^ @keyword.storage.type
       ^^^^ @type
                 ^^ @keyword.function
                    ^^^ @function
@@ -27,7 +27,7 @@ trait IFoo<T> { fn get(self: @T) -> u128; }
                              ^ @operator
                                  ^^ @operator
 impl FooImpl<T, impl I: Drop<T>> of IFoo<T> {
-^^^^ @keyword
+^^^^ @keyword.storage.type
      ^^^^^^^ @type
                 ^^^^ @keyword.storage.type
                                  ^^ @keyword
@@ -50,7 +50,7 @@ extern fn e(ref a: u8) -> u8 implicits(RangeCheck) nopanic;
 fn main() {
    ^^^^ @function
     let mut a = array![1];
-    ^^^ @keyword.storage
+    ^^^ @keyword.storage.type
         ^^^ @keyword.storage.modifier.mut
                 ^^^^^ @function.macro
                      ^ @function.macro
@@ -69,7 +69,7 @@ fn main() {
               ^ @constant
                  ^ @constant
                    ^^ @operator
-                         ^ @comment.unused
+                         ^ @variable.builtin
     loop { break; }
     ^^^^ @keyword.control.repeat
            ^^^^^ @keyword.control.repeat

@@ -11,7 +11,7 @@ abi Counter {
     ^^^^^^^ @type
     #[storage(read)]
     ^^ @punctuation.bracket
-      ^^^^^^^ @function.macro
+      ^^^^^^^ @attribute
     fn count(self) -> u64;
     ^^ @keyword.function
        ^^^^^ @function
@@ -29,7 +29,7 @@ configurable { MAX: u64 = 1, }
 ^^^^^^^^^^^^ @keyword.storage.type
                ^^^ @constant
 pub struct P<T> { x: T }
-^^^ @keyword
+^^^ @keyword.storage.modifier
     ^^^^^^ @keyword.storage.type
            ^ @type
              ^ @type
@@ -38,13 +38,13 @@ enum E { A: () }
 ^^^^ @keyword.storage.type
          ^ @type.enum.variant
 impl Counter for Contract {
-^^^^ @keyword
+^^^^ @keyword.storage.type
      ^^^^^^^ @type
              ^^^ @keyword
                  ^^^^^^^^ @type
     fn count(self) -> u64 {
         let mut a = storage.count.try_read().unwrap_or(true);
-        ^^^ @keyword.storage
+        ^^^ @keyword.storage.type
             ^^^ @keyword.storage.modifier.mut
                 ^ @variable.mutable
                     ^^^^^^^ @keyword.storage.type
@@ -64,8 +64,8 @@ impl Counter for Contract {
                      ^ @constant
                        ^^ @operator
                           ^^^ @string
-                               ^ @comment.unused
-                                    ^^^^ @type.enum.variant.builtin
+                               ^ @variable.builtin
+                                    ^^^^ @type.enum.variant
         if a { return 1; } else { asm(r1: a) { add r1; } }
         ^^ @keyword.control.conditional
                ^^^^^^ @keyword.control.return

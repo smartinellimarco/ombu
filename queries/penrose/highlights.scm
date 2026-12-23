@@ -244,7 +244,7 @@
 ; Literals
 (string) @string
 
-(latex) @markup.raw
+(latex) @markup.raw.inline
 
 (number) @constant.numeric
 

@@ -12,8 +12,8 @@
 ((command) @markup.heading.marker
   (#match? @markup.heading.marker "^=head"))
 
-((command) @markup.list
-  (#match? @markup.list "^=(over|item|back)"))
+((command) @markup.list.unnumbered
+  (#match? @markup.list.unnumbered "^=(over|item|back)"))
 
 ((command_paragraph
   (command) @_command
@@ -22,7 +22,7 @@
 
 ((command_paragraph
   (command) @_command
-  (content) @markup.list)
+  (content) @markup.list.unnumbered)
   (#eq? @_command "=item"))
 
 ((command_paragraph

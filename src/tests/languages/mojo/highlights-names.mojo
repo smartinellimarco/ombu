@@ -6,8 +6,8 @@ alias N = 4
 ^^^^^ @keyword.storage.type
       ^ @constant
 @value
-^ @function
- ^^^^^ @function
+^ @attribute
+ ^^^^^ @attribute
 struct Pair[T: AnyType](Stringable):
 ^^^^^^ @keyword.storage.type
        ^^^^ @type

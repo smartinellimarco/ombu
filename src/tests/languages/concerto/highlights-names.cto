@@ -60,5 +60,5 @@ abstract concept Person identified by email extends Base {
 }
 enum Color { o RED }
 ^^^^ @keyword.storage.type
-     ^^^^^ @type.enum
+     ^^^^^ @type
                ^^^ @type.enum.variant

@@ -34,7 +34,7 @@
 ]
 
 (enum_declaration
-  name: (identifier) @type.enum)
+  name: (identifier) @type)
 
 (package_name) @namespace
 

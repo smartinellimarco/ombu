@@ -14,7 +14,7 @@
 ]
 
 (enum_declaration
-  name: (type_identifier) @type.enum)
+  name: (type_identifier) @type)
 
 ; Fields
 [

@@ -14,7 +14,7 @@
 
 [
   (enum_definition
-    (identifier) @type.enum)
+    (identifier) @type)
   (struct_definition
     (identifier) @type)
   (trait
@@ -40,8 +40,8 @@
 ((identifier) @type.builtin
   (#any-of? @type.builtin "Entity" "Fn" "Memory" "Option" "Pipeline"))
 
-((identifier) @type.enum.variant.builtin
-  (#any-of? @type.enum.variant.builtin "None" "Some"))
+((identifier) @type.enum.variant
+  (#any-of? @type.enum.variant "None" "Some"))
 
 ; Paths
 (scoped_identifier
@@ -52,8 +52,8 @@
     name: (identifier) @namespace))
 
 ((scoped_identifier
-  path: (identifier) @type.enum)
-  (#match? @type.enum "^[A-Z]"))
+  path: (identifier) @type)
+  (#match? @type "^[A-Z]"))
 
 (scoped_identifier
   name: (identifier) @type.enum.variant

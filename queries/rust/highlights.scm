@@ -4,8 +4,7 @@
 ; Basic identifiers
 ; -------
 
-; We do not style ? as an operator on purpose as it allows styling ? differently, as many highlighters do. @operator.special might have been a better scope, but @special is already documented so the change would break themes (including the intent of the default theme)
-"?" @special
+"?" @operator
 
 (type_identifier) @type
 (identifier) @variable
@@ -90,13 +89,13 @@
   name: (identifier) @constant)
 ; `_` placeholder token in any pattern position:
 ; `let _ =`, `match { _ => }`, `|_|`, `fn f(_: T)`, `(_, _)`, `[_, x]`
-("_" @comment.unused)
+("_" @variable.builtin)
 ; `_` in `Vec<_>`
-((type_arguments (type_identifier) @comment.unused)
- (#eq? @comment.unused "_"))
+((type_arguments (type_identifier) @variable.builtin)
+ (#eq? @variable.builtin "_"))
 ; `_` in `Rc<[_]>`
-((array_type (type_identifier) @comment.unused)
- (#eq? @comment.unused "_"))
+((array_type (type_identifier) @variable.builtin)
+ (#eq? @variable.builtin "_"))
 
 ; ---
 ; Primitives
@@ -250,7 +249,6 @@
   "match"
   "if"
   "else"
-  "try"
 ] @keyword.control.conditional
 
 [
@@ -268,8 +266,9 @@
 
 "await" @keyword.control
 
+"try" @keyword.control.exception
+
 "use" @keyword.control.import
-(mod_item "mod" @keyword.control.import !body)
 (use_as_clause "as" @keyword.control.import)
 
 (type_cast_expression "as" @keyword.operator)
@@ -278,18 +277,24 @@
   (crate)
   (super)
   "as"
-  "pub"
-  "mod"
-  "extern"
-
-  "impl"
   "where"
-  "trait"
   "for"
-
-  "default"
-  "async"
 ] @keyword
+
+[
+  "impl"
+  "mod"
+  "trait"
+] @keyword.storage.type
+
+(mod_item "mod" @keyword.control.import !body)
+
+[
+  "async"
+  "default"
+  "extern"
+  "pub"
+] @keyword.storage.modifier
 
 (for_expression
   [
@@ -305,7 +310,7 @@
   "type"
 ] @keyword.storage.type
 
-"let" @keyword.storage
+"let" @keyword.storage.type
 "fn" @keyword.function
 "unsafe" @keyword.storage.modifier
 "macro_rules!" @function.macro
@@ -377,13 +382,6 @@
   name: (identifier) @function)
 (function_signature_item
   name: (identifier) @function)
-
-(function_item
-  (visibility_modifier)
-  name: (identifier) @function.public)
-(function_signature_item
-  (visibility_modifier)
-  name: (identifier) @function.public)
 
 ; -------
 ; Guess Other Types
@@ -481,16 +479,14 @@
 ; Macros
 ; ---
 
-(attribute
-  (identifier) @function.macro)
-(inner_attribute_item "!" @punctuation)
+(inner_attribute_item "!" @punctuation.bracket)
 (attribute
   [
-    (identifier) @function.macro
+    (identifier) @attribute
     (scoped_identifier
-      name: (identifier) @function.macro)
+      name: (identifier) @attribute)
   ]
-  (token_tree (identifier) @function.macro)?)
+  (token_tree (identifier) @attribute)?)
 
 (inner_attribute_item) @attribute
 
@@ -508,9 +504,9 @@
 (fragment_specifier) @type
 
 (attribute
-  (identifier) @special
+  (identifier) @attribute
   arguments: (token_tree (identifier) @type)
-  (#eq? @special "derive")
+  (#eq? @attribute "derive")
 )
 
 (token_repetition_pattern) @punctuation.delimiter
@@ -521,8 +517,8 @@
 ; Prelude
 ; ---
 
-((identifier) @type.enum.variant.builtin
- (#any-of? @type.enum.variant.builtin "Some" "None" "Ok" "Err"))
+((identifier) @type.enum.variant
+ (#any-of? @type.enum.variant "Some" "None" "Ok" "Err"))
 
 (call_expression
   (identifier) @function.builtin

@@ -15,7 +15,7 @@ use lib::a::B;
             ^ @type
 enum E<T> { A, B{x: int<8>} }
 ^^^^ @keyword.storage.type
-     ^ @type.enum
+     ^ @type
       ^ @punctuation.bracket
        ^ @type.parameter
             ^ @type.enum.variant
@@ -61,7 +61,7 @@ entity ent(clk: clock, x: int<8>) -> int<9> {
             ^^^^^ @keyword.control.conditional
                         ^^ @operator
                            ^^^^ @constant.builtin.boolean
-                                 ^ @type.enum
+                                 ^ @type
                                     ^ @type.enum.variant
                                      ^^ @punctuation.bracket
                                                     ^ @variable.builtin

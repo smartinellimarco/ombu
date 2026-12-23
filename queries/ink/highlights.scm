@@ -88,7 +88,7 @@
   (identifier) @function)
 
 (list
-  name: (identifier) @type.enum)
+  name: (identifier) @type)
 
 (list_value_def
   (identifier) @type.enum.variant)
@@ -99,7 +99,7 @@
 (list_values
   (qualified_name
     .
-    (identifier) @type.enum
+    (identifier) @type
     (identifier) @type.enum.variant))
 
 (param

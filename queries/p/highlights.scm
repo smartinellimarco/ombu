@@ -5,7 +5,7 @@
 ; Types
 [
   (enum_type_def_decl
-    name: (identifier) @type.enum)
+    name: (identifier) @type)
   (named_type
     name: (identifier) @type)
   (type_def_decl

@@ -18,7 +18,7 @@ CONST Y = "a"
           ^^^ @string
 LIST l = a, (b), c = 3
 ^^^^ @keyword.storage.type
-     ^ @type.enum
+     ^ @type
          ^ @type.enum.variant
             ^ @punctuation.bracket
              ^ @type.enum.variant

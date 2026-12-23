@@ -153,7 +153,7 @@
   "todo"
 ] @keyword.control.exception
 
-"echo" @keyword.debug
+"echo" @keyword
 
 ; Signs
 [
