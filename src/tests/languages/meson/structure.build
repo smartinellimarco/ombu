@@ -1,0 +1,18 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+b = c('d', [1, 2], e: 3)
+^ @name
+^^^^^^^^^^^^^^^^^^^^^^^^ @definition.variable
+      ^^^ @parameter.inside
+      ^^^^ @parameter.around
+           ^^^^^^ @parameter.inside
+           ^^^^^^^ @parameter.around
+            ^ @entry.inside
+            ^^ @entry.around
+               ^ @entry.around
+               ^ @entry.inside
+                   ^^^^ @entry.around
+                   ^^^^ @parameter.around
+                   ^^^^ @parameter.inside
+                      ^ @entry.inside

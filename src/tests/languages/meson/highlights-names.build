@@ -1,0 +1,43 @@
+project('a', version : '1.0')
+^^^^^^^ @function
+        ^^^ @string
+             ^^^^^^^ @variable.parameter
+                     ^ @punctuation.delimiter
+if a == 1 and not b
+^^ @keyword.control.conditional
+   ^ @variable
+     ^^ @operator
+        ^ @constant.numeric.integer
+          ^^^ @keyword.operator
+              ^^^ @keyword.operator
+  x = files('a.c')
+    ^ @operator
+      ^^^^^ @function
+elif c in d
+^^^^ @keyword.control.conditional
+       ^^ @keyword.operator
+  x += '''raw @0@'''
+    ^^ @operator
+       ^^^^^^^ @string
+              ^ @punctuation.special
+else
+^^^^ @keyword.control.conditional
+  message(f'x @y@\n'.format(1))
+  ^^^^^^^ @function
+              ^ @punctuation.special
+               ^ @variable
+                 ^^ @constant.character.escape
+                     ^^^^^^ @function.method
+endif
+^^^^^ @keyword.control.conditional
+foreach k, v : {'a': true}
+^^^^^^^ @keyword.control.repeat
+                ^^^ @variable.other.member
+                     ^^^^ @constant.builtin.boolean
+  a = meson.version()
+      ^^^^^ @variable.builtin
+            ^^^^^^^ @function.method
+endforeach
+^^^^^^^^^^ @keyword.control.repeat
+# note
+^^^^^^ @comment.line
