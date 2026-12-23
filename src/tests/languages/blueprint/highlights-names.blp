@@ -1,0 +1,58 @@
+// c
+^^^^ @comment.line
+using Gtk 4.0;
+^^^^^ @keyword.control.import
+      ^^^ @namespace
+          ^ @constant.numeric.float
+template $MyWin : Adw.ApplicationWindow {
+^^^^^^^^ @keyword.storage.type
+         ^^^^^^ @type
+                ^ @punctuation.delimiter
+                  ^^^ @type
+  title: _("Hi\n");
+  ^^^^^ @variable.other.member
+         ^ @function.builtin
+           ^^^ @string
+              ^^ @constant.character.escape
+  default-width: 100;
+                 ^^^ @constant.numeric.integer
+  xalign: 1.5;
+          ^^^ @constant.numeric.float
+  visible: true;
+           ^^^^ @constant.builtin.boolean
+  halign: center;
+          ^^^^^^ @constant.builtin
+  label: bind other.text inverted;
+         ^^^^ @keyword.operator
+              ^^^^^ @variable
+                    ^^^^ @variable.other.member
+                         ^^^^^^^^ @keyword.operator
+  [titlebar]
+  ^ @attribute
+   ^^^^^^^^ @attribute
+  Gtk.HeaderBar header {
+  ^^^ @type
+                ^^^^^^ @variable
+    styles ["flat"]
+    ^^^^^^ @keyword
+    clicked => $on_click() swapped;
+    ^^^^^^^ @label
+            ^^ @operator
+               ^ @punctuation.special
+                ^^^^^^^^ @function
+                           ^^^^^^^ @keyword.operator
+    layout { row: 1; }
+    ^^^^^^ @keyword
+  }
+}
+menu main {
+^^^^ @keyword.storage.type
+     ^^^^ @variable
+  section {
+  ^^^^^^^ @keyword
+    item { label: "a"; }
+    ^^^^ @keyword
+  }
+}
+/* d */
+^^^^^^^ @comment.block

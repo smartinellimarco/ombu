@@ -1,0 +1,19 @@
+using Gtk 4.0;
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+Box bb {
+^ @class.around +3
+^ @definition.field +3
+    ^^ @name
+       ^ @class.inside +3
+       ^ @fold +3
+  css: "c";
+  ^^^^^^^^^ @entry.around
+       ^^^ @entry.inside
+  styles ["d", "e"]
+          ^^^ @entry.inside
+          ^^^^ @entry.around
+               ^^^ @entry.around
+               ^^^ @entry.inside
+}
