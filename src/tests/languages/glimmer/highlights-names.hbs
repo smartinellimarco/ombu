@@ -1,0 +1,47 @@
+<!-- c -->
+^^^^^^^^^^ @comment.block
+{{!-- d --}}
+^^^^^^^^^^^^ @comment.block
+<div class="a {{b}}" id={{if c "d"}} {{on "click" (fn this.f 1)}}>
+^ @punctuation.bracket
+ ^^^ @tag
+     ^^^^^ @attribute
+           ^^^ @string
+              ^^ @punctuation.special
+                ^ @variable
+                          ^^ @keyword.control.conditional
+                             ^ @variable
+                               ^^^ @string
+                                       ^^ @function
+                                                   ^^ @function
+                                                      ^^^^ @variable.builtin
+                                                           ^ @variable.other.member
+                                                             ^ @constant.numeric.integer
+  {{#if @x}}
+     ^^ @keyword.control.conditional
+    text {{y.z}}
+           ^ @variable
+             ^ @variable.other.member
+  {{else}}
+    ^^^^ @keyword.control.conditional
+    {{yield (hash a=1 b=true)}}
+      ^^^^^ @keyword
+                  ^ @variable.parameter
+                        ^^^^ @constant.builtin.boolean
+  {{/if}}
+     ^^ @keyword.control.conditional
+  {{#each list key="id" as |item|}}
+     ^^^^ @keyword.control.repeat
+               ^^^ @variable.parameter
+                        ^^ @keyword.operator
+                           ^ @punctuation.bracket
+                            ^^^^ @variable.parameter
+    <Foo @bar={{item}} />
+     ^^^ @constructor
+         ^^^^ @attribute
+                ^^^^ @variable.parameter
+                       ^^ @punctuation.bracket
+  {{/each}}
+     ^^^^ @keyword.control.repeat
+</div>
+  ^^^ @tag

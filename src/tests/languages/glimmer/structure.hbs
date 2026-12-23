@@ -1,0 +1,10 @@
+<div class="a">
+^ @fold +2
+^ @xml-element.around +2
+     ^^^^^^^^^ @entry.around
+           ^^^ @entry.inside
+               ^ @xml-element.inside +1
+  {{b c=1}}
+      ^^^ @entry.around
+        ^ @entry.inside
+</div>
