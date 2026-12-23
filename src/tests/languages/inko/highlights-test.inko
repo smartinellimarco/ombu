@@ -1,0 +1,46 @@
+import std.stdio (Stdout)
+^ @keyword.control.import
+       ^^^ @namespace
+
+let LIMIT = 10
+^ @keyword.storage.type
+    ^^^^^ @constant
+            ^^ @constant.numeric.integer
+
+type pub async Point {
+^ @keyword.storage.type
+     ^^^ @keyword.storage.modifier
+         ^^^^^ @keyword.control
+               ^^^^^ @type
+  let @x: Float
+       ^ @variable.other.member
+          ^^^^^ @type.builtin
+
+  fn pub mut add(n: Int) -> Int {
+  ^^ @keyword.function
+             ^^^ @function.method
+                 ^ @variable.parameter
+                    ^^^ @type.builtin
+                         ^^ @operator
+    if n > 1 and true {
+    ^^ @keyword.control.conditional
+         ^ @operator
+             ^^^ @keyword.operator
+                 ^^^^ @constant.builtin.boolean
+      Stdout.new.print('a\n')
+                 ^^^^^ @function.method
+                       ^^ @string
+                         ^^ @constant.character.escape
+    }
+    match n {
+    ^^^^^ @keyword.control.conditional
+      case 1 -> self.run(1.5)
+      ^^^^ @keyword.control.conditional
+                ^^^^ @variable.builtin
+                         ^^^ @constant.numeric.float
+      case _ -> return nil
+                ^^^^^^ @keyword.control.return
+                       ^^^ @constant.builtin
+    }
+  }
+}

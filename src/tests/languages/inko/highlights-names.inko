@@ -1,0 +1,102 @@
+import std.stdio (Stdout, self)
+^^^^^^ @keyword.control.import
+       ^^^ @namespace
+                  ^^^^^^ @type
+                          ^^^^ @variable.builtin
+import extern "z"
+              ^^^ @string
+let LIMIT = 10
+^^^ @keyword.storage.type
+    ^^^^^ @constant
+          ^ @operator
+            ^^ @constant.numeric.integer
+type pub async Foo[T: Bar + mut] {
+^^^^ @keyword.storage.type
+     ^^^ @keyword.storage.modifier
+         ^^^^^ @keyword.control
+               ^^^ @type
+                   ^ @type.parameter
+                      ^^^ @type
+                          ^ @operator
+                            ^^^ @keyword.storage.modifier
+  let @x: Int
+  ^^^ @keyword.storage.type
+      ^^ @variable.other.member
+        ^ @punctuation.delimiter
+          ^^^ @type.builtin
+  case Some(T)
+  ^^^^ @keyword.storage.type
+       ^^^^ @type.enum.variant
+  fn pub mut go(a: Int, b: ref String) -> Option[T] {
+  ^^ @keyword.function
+             ^^ @function.method
+                ^ @variable.parameter
+                           ^^^ @keyword.storage.modifier
+                                       ^^ @operator
+                                          ^^^^^^ @type
+    @x = a
+         ^ @variable.parameter
+  }
+}
+trait Eq { fn eq(o: ref Self) -> Bool }
+^^^^^ @keyword.storage.type
+      ^^ @type
+              ^^ @function.method
+                        ^^^^ @type.builtin
+impl Eq for Foo if T: mut { }
+^^^^ @keyword
+     ^^ @type
+        ^^^ @keyword
+            ^^^ @type
+                ^^ @keyword.control.conditional
+                   ^ @type.parameter
+fn extern puts(s: Pointer[Int8], ...) -> Int32
+   ^^^^^^ @keyword.storage.modifier
+          ^^^^ @function
+                  ^^^^^^^ @type.builtin
+                                 ^^^ @operator
+fn main {
+  let mut a = 1
+      ^^^ @keyword.storage.modifier
+          ^ @variable
+              ^ @constant.numeric.integer
+  if a > 1 and true { out.print("a${a}\n") } else { nil }
+  ^^ @keyword.control.conditional
+           ^^^ @keyword.operator
+               ^^^^ @constant.builtin.boolean
+                      ^^^ @variable
+                          ^^^^^ @function.method
+                                  ^^ @punctuation.special
+                                    ^ @variable
+                                     ^ @punctuation.special
+                                      ^^ @constant.character.escape
+                                             ^^^^ @keyword.control.conditional
+                                                    ^^^ @constant.builtin
+  match foo(1, x: 2) {
+  ^^^^^ @keyword.control.conditional
+        ^^^ @function
+               ^ @variable.parameter
+    case Some(1 or 2) -> 10
+    ^^^^ @keyword.control.conditional
+         ^^^^ @type.enum.variant
+                ^^ @keyword.operator
+    case _ -> next
+         ^ @variable.builtin
+              ^^^^ @keyword.control.repeat
+  }
+  loop { return 1 }
+  ^^^^ @keyword.control.repeat
+         ^^^^^^ @keyword.control.return
+  while a < 2 { throw a }
+  ^^^^^ @keyword.control.repeat
+                ^^^^^ @keyword.control.exception
+  try foo recover [1, 2]
+  ^^^ @keyword.control.exception
+          ^^^^^^^ @keyword.control
+  foo.bar(1).baz
+             ^^^ @function.method
+  a as Int
+    ^^ @keyword.operator
+}
+# note
+^^^^^^ @comment.line

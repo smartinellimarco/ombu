@@ -1,0 +1,27 @@
+import std.stdio (
+  Stdout,
+)
+
+type Foo {
+  let @x: Int
+
+  fn go(a: Int) -> Int {
+    if a > 1 {
+      foo(
+        1,
+        2,
+      )
+    } else {
+      bar
+    }
+    match a {
+      case 1 -> 2
+      case _ -> {
+        3
+      }
+    }
+    foo
+      .bar
+      .baz
+  }
+}
