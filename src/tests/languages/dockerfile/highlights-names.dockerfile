@@ -8,7 +8,7 @@ ARG V=3
 FROM python:3.$V AS base
 ^^^^ @keyword
      ^^^^^^ @type
-           ^^^^^ @punctuation.delimiter
+           ^ @punctuation.delimiter
                  ^^ @keyword
                     ^^^^ @label
 ENV A=b C="${V}"
@@ -24,7 +24,7 @@ COPY --from=base /a ./b
                  ^^ @string.special.path
 RUN --mount=type=cache,target=/x pip install \
 ^^^ @keyword
-    ^^^^^^^^^^^^^^^^^^ @variable.parameter
+    ^^^^^^ @variable.parameter
                       ^ @punctuation.delimiter
                                  ^^^ @function
                                      ^^^^^^^ @variable.parameter

@@ -8,7 +8,7 @@ Two
 
 > quote *it*
   ^^^^^ @markup.quote
-        ^^^^ @punctuation.bracket
+        ^ @punctuation.bracket
 
 - a **b**
 ^^ @markup.list.unnumbered
@@ -30,7 +30,7 @@ let a;
 ```
 
 [ref]: https://a.b "t"
-^^^^^^ @markup.link.label
+^^^^ @markup.link.label
        ^^^^^^^^^^^ @markup.link.url
                    ^^^ @string
 

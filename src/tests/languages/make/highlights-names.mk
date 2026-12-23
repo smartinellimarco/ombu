@@ -30,10 +30,10 @@ all: foo.o $(SRC) | dir
 	@echo "$@" $(CC) \
  ^ @operator
   ^^^^ @function.builtin
-       ^^^^ @string
+       ^ @string
               ^^ @variable.builtin
 	  $<
-   ^^ @punctuation.special
+   ^ @punctuation.special
 %.o: %.c
 ^^^ @string.regexp
      ^^^ @string.regexp
