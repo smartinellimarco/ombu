@@ -1,0 +1,17 @@
+pick 1234567 a thing
+^^^^ @keyword
+     ^^^^^^^ @constant
+             ^^^^^^^ @string
+fixup -C 1234567 b
+^^^^^ @attribute
+      ^^ @operator
+         ^^^^^^^ @constant
+label onto
+^^^^^ @function
+      ^^^^ @label
+merge -C 1234567 topic # c
+^^^^^ @keyword
+      ^^ @operator
+         ^^^^^^^ @constant
+                 ^^^^^ @label
+                       ^^^ @string
