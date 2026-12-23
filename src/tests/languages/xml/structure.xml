@@ -1,0 +1,14 @@
+<a>
+^ @fold +4
+^ @xml-element.around +4
+   ^ @xml-element.inside +3
+  <!-- b -->
+  ^^^^^^^^^^ @comment.around
+  ^^^^^^^^^^ @comment.inside
+  <c d="1">e</c>
+  ^^^^^^^^^^^^^^ @xml-element.around
+     ^^^^^ @entry.around
+       ^^^ @entry.inside
+           ^ @xml-element.inside
+  <f/>
+</a>

@@ -1,0 +1,12 @@
+<svg>
+  <!-- TODO -->
+       ^^^^ @comment
+  <style>.a { color: red; }</style>
+              ^^^^^ @css
+  <style><![CDATA[.a { color: red; }]]></style>
+                       ^^^^^ @css
+  <script>let a = 1;</script>
+          ^^^ @javascript
+  <g style="color: red"/>
+            ^^^^^ @css
+</svg>

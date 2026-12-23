@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  ^^^ @keyword.directive
+      ^^^^^^^ @attribute
+              ^ @string
+               ^^^ @string
+                              ^^^^^ @string
+<?xml-stylesheet href="s.xsl"?>
+  ^^^^^^^^^^^^^^ @keyword.directive
+                 ^^^^ @attribute
+                      ^^^^^^^ @string
+<!DOCTYPE note SYSTEM "note.dtd" [
+^^ @punctuation.bracket
+  ^^^^^^^ @keyword.directive
+          ^^^^ @tag
+               ^^^^^^ @keyword
+                       ^^^^^^^^ @string.special.url
+  <!ELEMENT note (to, from?)>
+    ^^^^^^^ @keyword.directive
+            ^^^^ @tag
+                  ^^ @tag
+                    ^ @punctuation.delimiter
+                          ^ @operator
+  <!ELEMENT to (#PCDATA)>
+                ^^^^^^^ @type.builtin
+  <!ATTLIST to id CDATA #REQUIRED>
+    ^^^^^^^ @keyword.directive
+            ^^ @tag
+               ^^ @attribute
+                  ^^^^^ @type.builtin
+                        ^^^^^^^^^ @keyword.storage.modifier
+  <!ENTITY who "x">
+    ^^^^^^ @keyword.directive
+           ^^^ @constant
+               ^^^ @string
+]>
+<!-- says -->
+^^^^^^^^^^^^^ @comment.block
+<note a="1">
+^ @punctuation.bracket
+ ^^^^ @tag
+      ^ @attribute
+       ^ @punctuation.delimiter
+        ^^^ @string
+           ^ @punctuation.bracket
+  <x:to>A &amp; &#10;</x:to>
+          ^^^^^ @constant.character.escape
+                ^^^^^ @constant.character.escape
+                     ^^ @punctuation.bracket
+  <br/>
+   ^^ @tag
+     ^^ @punctuation.bracket
+  <![CDATA[ raw ]]>
+  ^^^^^^^^ @keyword.directive
+           ^^^^^ @markup.raw.block
+                ^^^ @keyword.directive
+</note>
