@@ -1,0 +1,9 @@
+# Title
+^ @markup.heading.marker
+  ^^^^^ @markup.heading.1
+
+```{r}
+^^^ @punctuation.bracket
+    ^ @label
+x <- 1
+```

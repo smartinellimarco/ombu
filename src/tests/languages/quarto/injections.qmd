@@ -1,0 +1,17 @@
+---
+title: a
+^^^^^ @yaml
+---
+
+*b*
+ ^ @markdown_inline
+
+```{r}
+x <- 1
+  ^^ @r
+```
+
+```{python, a=1}
+def f(): pass
+^^^ @python
+```
