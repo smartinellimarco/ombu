@@ -3,3 +3,8 @@ comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["mint.json"]
 servers = ["mint"]
+formatter = { command = "mint", args = ["format", "--stdin"] }
+
+[grammar]
+name = "mint"
+license = "MIT"

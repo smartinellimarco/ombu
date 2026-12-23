@@ -1,0 +1,42 @@
+[
+  (arguments)
+  (array)
+  (array_pattern)
+  (block)
+  (body)
+  (case_expression)
+  (connect)
+  (css_block)
+  (css_function)
+  (directive)
+  (field_access)
+  (field_list)
+  (for_expression)
+  (if_expression)
+  (index)
+  (interpolation)
+  (js_interpolation)
+  (map)
+  (parameters)
+  (parenthesized_expression)
+  (record)
+  (record_pattern)
+  (record_update)
+  (tuple)
+  (tuple_pattern)
+  (type)
+  (type_arguments)
+  (type_parameters)
+  (type_pattern)
+  (variant_list)
+] @rainbow.scope
+
+[
+  "#{"
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @rainbow.bracket
