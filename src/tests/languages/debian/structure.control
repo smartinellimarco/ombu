@@ -1,0 +1,30 @@
+# a
+^ @class.around +3
+^ @definition.class +3
+^ @fold +3
+^^^ @comment.around
+^^^ @comment.inside
+Source: b
+^^^^^^^^^ @class.inside
+^^^^^^^^^ @entry.around
+       ^^ @entry.inside
+       ^^ @name
+Depends: c,
+^ @class.inside +1
+^ @entry.around +1
+^ @fold +1
+        ^ @entry.inside +1
+ d
+
+Package: e
+^ @class.around +1
+^ @definition.class +1
+^ @fold +1
+^^^^^^^^^^ @class.inside
+^^^^^^^^^^ @entry.around
+        ^^ @entry.inside
+        ^^ @name
+Architecture: any
+^^^^^^^^^^^^^^^^^ @class.inside
+^^^^^^^^^^^^^^^^^ @entry.around
+             ^^^^ @entry.inside

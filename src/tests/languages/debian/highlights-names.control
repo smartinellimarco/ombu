@@ -1,0 +1,15 @@
+# c
+^^^ @comment.line
+Source: gau
+^^^^^^ @variable.other.member
+      ^ @punctuation.delimiter
+       ^^^^ @markup.heading
+Section: editors
+        ^^^^^^^^ @string
+Homepage: https://a.b
+         ^^^^^^^^^^^^ @markup.link.url
+Vcs-Git: https://c.d
+        ^^^^^^^^^^^^ @markup.link.url
+
+Package: gau
+        ^^^^ @markup.heading
