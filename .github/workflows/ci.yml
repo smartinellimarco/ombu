@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+env:
+  WASI_SDK: ${{ github.workspace }}/wasi-sdk
+  WASI_SDK_URL: https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz
+  WASI_SDK_SHA256: 92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72
+
+jobs:
+  engine:
+    name: Engine
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --release --all-targets -- -D warnings
+      - run: cargo test --release
+
+  languages:
+    name: Languages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release
+      # The grammars of the last build are there, and only the ones that changed are built again
+      - uses: actions/cache@v6
+        with:
+          path: grammars
+          key: grammars-${{ hashFiles('languages/*/language.toml', 'languages/*/patches/*', 'tool/libc/*', 'tool/src/grammars.rs') }}
+          restore-keys: grammars-
+      - name: Install the WASI SDK
+        run: |
+          curl -fsSL "$WASI_SDK_URL" -o wasi-sdk.tar.gz
+          echo "$WASI_SDK_SHA256  wasi-sdk.tar.gz" | sha256sum -c
+          mkdir wasi-sdk
+          tar -xzf wasi-sdk.tar.gz -C wasi-sdk --strip-components 1
+      - run: target/release/ombu build
+      - run: target/release/ombu test
+      - run: target/release/ombu type
+      - run: target/release/ombu pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
