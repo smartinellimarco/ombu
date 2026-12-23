@@ -1,0 +1,26 @@
+% note
+^^^^^^ @comment.block
+@string{acm = "ACM Press"}
+^^^^^^^ @keyword.storage.type
+        ^^^ @constant
+            ^ @operator
+              ^^^^^^^^^^^ @string
+@article{knuth:1984,
+^^^^^^^^ @keyword.storage.type
+         ^^^^^^^^^^ @label
+                   ^ @punctuation.delimiter
+  title = {The {\TeX}book},
+  ^^^^^ @variable.other.member
+           ^^^ @string
+                ^^^^ @function
+  author = "Donald E. Knuth" # acm,
+                             ^ @operator
+                               ^^^ @constant
+  year = 1984,
+         ^^^^ @constant.numeric.integer
+  month = jan,
+  ^^^^^ @variable.other.member
+          ^^^ @constant
+  url = {https://a.b},
+        ^ @punctuation.bracket
+}
