@@ -1,0 +1,11 @@
+table A {
+^ @class.around +3
+^ @definition.struct +3
+^ @fold +3
+      ^ @name
+  b:int = 1;
+  ^^^^^^^^^^ @entry.around
+          ^ @entry.inside
+  c:D;
+  ^^^^ @entry.around
+}

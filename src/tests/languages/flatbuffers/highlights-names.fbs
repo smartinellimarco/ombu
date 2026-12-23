@@ -1,0 +1,53 @@
+// note
+^^^^^^^ @comment.line
+include "a.fbs";
+^^^^^^^ @keyword.control.import
+        ^^^^^^^ @string.special.path
+namespace A.B;
+^^^^^^^^^ @keyword.storage.type
+          ^ @namespace
+attribute "priority";
+^^^^^^^^^ @keyword.directive
+           ^^^^^^^^ @attribute
+/// doc
+^^^^^^^ @comment.line.documentation
+enum Color : byte { Red = 0, Green }
+^^^^ @keyword.storage.type
+     ^^^^^ @type
+           ^ @punctuation.delimiter
+             ^^^^ @type.builtin
+                    ^^^ @type.enum.variant
+                        ^ @operator
+                          ^ @constant.numeric.integer
+union Any { Monster }
+^^^^^ @keyword.storage.type
+            ^^^^^^^ @type.enum.variant
+table Monster (deprecated) {
+^^^^^ @keyword.storage.type
+               ^^^^^^^^^^ @attribute
+  pos:V;
+  ^^^ @variable.other.member
+      ^ @type
+  hp:short = 100 (id: 1);
+                  ^^ @attribute
+  name:string = "a\n";
+       ^^^^^^ @type.builtin
+                  ^^ @constant.character.escape
+  inv:[ubyte];
+       ^^^^^ @type.builtin
+  c:A.Color = Blue;
+    ^ @namespace
+      ^^^^^ @type
+              ^^^^ @type.enum.variant
+  b:bool = true;
+           ^^^^ @constant.builtin.boolean
+  f:float = -1.5;
+            ^ @operator
+}
+root_type Monster;
+^^^^^^^^^ @keyword.directive
+          ^^^^^^^ @type
+rpc_service S { Store(Monster):V; }
+^^^^^^^^^^^ @keyword.storage.type
+                ^^^^^ @function.method
+                      ^^^^^^^ @type
