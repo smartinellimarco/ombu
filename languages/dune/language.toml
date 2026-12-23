@@ -8,4 +8,5 @@ formatter = { command = "dune", args = ["format-dune-file"] }
 format-on-save = true
 
 [grammar]
-of = "scheme"
+name = "dune"
+license = "MIT"

@@ -1,2 +1,8 @@
 ; TODO
-  ^^^^ @comment
+^^^^^^ @comment
+(rule (action (system "ls %{dep:a} | wc")))
+^^^^^^^^^^^^^^^^^^^^^^^ @dune
+                       ^^^ @bash
+                          ^^^^^^^^ @dune
+                                   ^^^^ @bash
+                                       ^^^^ @dune

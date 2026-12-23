@@ -16,5 +16,5 @@
                    ^^ @string
  (action (run %{bin:x} "a")))
           ^^^ @function
-              ^ @string
+              ^ @punctuation.special
                        ^^^ @string

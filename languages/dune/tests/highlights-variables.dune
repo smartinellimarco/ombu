@@ -1,0 +1,42 @@
+(rule
+ ^^^^ @keyword
+ (enabled_if (= %{ocaml-config:system} win))
+  ^^^^^^^^^^ @variable.other.member
+              ^ @keyword.operator
+                  ^^^^^^^^^^^^ @variable.builtin
+                               ^^^^^^ @string
+                                       ^^^ @string
+ (action (progn (system "ls %{dep:a} | grep \"b\"") (copy lib%{ext_dll} "a%{b}"))))
+  ^^^^^^ @variable.other.member
+          ^^^^^ @function
+                 ^^^^^^ @function
+                        ^ @string
+                         ^^ @function
+                              ^^^ @variable.builtin
+                                  ^ @string
+                                     ^ @operator
+                                       ^^^^ @function
+                                            ^^ @constant.character.escape
+                                              ^ @variable.parameter
+                                               ^^ @constant.character.escape
+                                                 ^ @string
+                                                     ^^^^ @function
+                                                          ^^^ @string
+                                                               ^^^^^^^ @variable.builtin
+                                                                        ^^ @string
+                                                                            ^ @variable.builtin
+                                                                              ^ @string
+#| a #| b |# |#
+^^^^^^^^^^^^^^^ @comment.block
+#;(c d)
+^^ @comment.block
+   ^ @variable.other.member
+     ^ @string
+(description
+ ^^^^^^^^^^^ @keyword
+ "\| a
+ ^^^^^ @string
+ "\| b %{c}
+ ^^^^^^ @string
+         ^ @variable.builtin
+)

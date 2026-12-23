@@ -25,12 +25,24 @@
   (symbol) @constant.builtin.boolean)
   (#any-of? @constant.builtin.boolean "false" "true"))
 
-; `:standard`, `%{deps}`
+; `:standard`
 ((symbol) @constant.builtin
   (#match? @constant.builtin "^:"))
 
-((symbol) @variable
-  (#match? @variable "^%[{]"))
+; `%{deps}`, `%{lib:name:file}`
+(variable
+  (name) @variable.builtin)
+
+(argument) @string
+
+(variable
+  [
+    "%{"
+    "}"
+  ] @punctuation.special)
+
+(variable
+  ":" @punctuation.delimiter)
 
 ; Stanzas and actions
 (program
