@@ -172,7 +172,7 @@ moonbit = { git = "https://github.com/moonbitlang/tree-sitter-moonbit", rev = "9
 move = { git = "https://github.com/tzakian/tree-sitter-move", rev = "8bc0d1692caa8763fef54d48068238d9bf3c0264" }
 nasm = { git = "https://github.com/naclsn/tree-sitter-nasm", rev = "d1b3638d017f2a8585e26dcfc66fe1df94185e30" }
 nearley = { git = "https://github.com/mi2ebi/tree-sitter-nearley", rev = "12d01113e194c8e83f6341aab8c2a5f21db9cac9" }
-nginx = { git = "https://github.com/opa-oz/tree-sitter-nginx", rev = "7cdf006ed1addef698fc680ae31721950f85e5e9" }
+nginx = { git = "https://gitlab.com/joncoole/tree-sitter-nginx", rev = "9413233132d1787aa8d7e8f295ee20b55ba991de" }
 nickel = { git = "https://github.com/nickel-lang/tree-sitter-nickel", rev = "993603d47173b0b6098f92a4d6a89505f719fec2" }
 nim = { git = "https://github.com/alaviss/tree-sitter-nim", rev = "ac72ba30d16edf0be021588a9301ede4accd6cf4" }
 nix = { git = "https://github.com/numtide/tree-sitter-nix", rev = "70f34e95e30b7ebcc40815d4385d68576c4a15cd" }
