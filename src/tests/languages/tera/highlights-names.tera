@@ -1,0 +1,58 @@
+---
+^^^ @punctuation.special
+title: x
+---
+{% import "m.html" as m %}
+^^ @punctuation.special
+   ^^^^^^ @keyword.control.import
+                   ^^ @keyword.control.import
+                      ^ @namespace
+                        ^^ @punctuation.special
+{# note #}
+^^^^^^^^^^ @comment.block
+{% for k, v in xs | filter(attribute="a") -%}
+       ^ @variable
+                    ^^^^^^ @function.builtin
+                           ^^^^^^^^^ @variable.parameter
+                                          ^^^ @punctuation.special
+  {% if loop.first and not v.ok or x is defined %}{% elif a %}{% else %}{% endif %}
+        ^^^^ @variable.builtin
+             ^^^^^ @variable.other.member
+                   ^^^ @keyword.operator
+                       ^^^ @keyword.operator
+                                ^^ @keyword.operator
+                                     ^^ @keyword.operator
+                                        ^^^^^^^ @function.builtin
+                                                     ^^^^ @keyword.control.conditional
+                                                                 ^^^^ @keyword.control.conditional
+  {{ v.name | upper ~ "x" }} {{ m::f(a=1, b=[1.5, true]) }} {{ get_env(name="X") }}
+            ^ @operator
+              ^^^^^ @function.builtin
+                    ^ @operator
+                                ^ @namespace
+                                 ^^ @punctuation.delimiter
+                                   ^ @function
+                                             ^^^ @constant.numeric.float
+                                                  ^^^^ @constant.builtin.boolean
+                                                               ^^^^^^^ @function.builtin
+  {% break %}
+     ^^^^^ @keyword.control.repeat
+{% else %}
+   ^^^^ @keyword.control.repeat
+{% endfor %}
+{% block t %}<b>{% endblock t %}
+   ^^^^^ @keyword
+         ^ @label
+                   ^^^^^^^^ @keyword
+{% set_global y = "q" %}
+   ^^^^^^^^^^ @keyword.storage.type
+{% raw %}{{ x }}{% endraw %}
+   ^^^ @keyword.directive
+{% include "a" ignore missing %}
+   ^^^^^^^ @keyword.control.import
+               ^^^^^^ @keyword.control.import
+                      ^^^^^^^ @keyword.control.import
+{% filter lower %}a{% endfilter %}
+   ^^^^^^ @keyword
+          ^^^^^ @function.builtin
+                      ^^^^^^^^^ @keyword

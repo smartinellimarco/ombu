@@ -1,0 +1,17 @@
+{% if a %}
+    {% for b in c %}
+        x
+    {% else %}
+        y
+    {% endfor %}
+{% elif d %}
+    z
+{% else %}
+    {% block e %}
+        w
+    {% endblock %}
+{% endif %}
+{{ f::g(
+    h=1,
+    i=2
+) }}

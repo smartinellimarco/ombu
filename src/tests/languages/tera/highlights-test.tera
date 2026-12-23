@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+   ^^^^^^^ @keyword.control.import
+           ^^^^^^^^^^^ @string
+^ @punctuation.special
+{% for item in items | sort(attribute="name") %}
+   ^^^ @keyword.control.repeat
+       ^^^^ @variable
+            ^^ @keyword.control.repeat
+                     ^ @operator
+                       ^^^^ @function.builtin
+  {% if item.size > 1.5 and true %}
+     ^^ @keyword.control.conditional
+             ^^^^ @variable.other.member
+                  ^ @operator
+                    ^^^ @constant.numeric.float
+                        ^^^ @keyword.operator
+                            ^^^^ @constant.builtin.boolean
+    {{ item.name }}
+    ^^ @punctuation.special
+            ^^^^ @variable.other.member
+  {% endif %}
+     ^^^^^ @keyword.control.conditional
+{% endfor %}
+   ^^^^^^ @keyword.control.repeat
+{% set n = 10 %}
+   ^^^ @keyword.storage.type
+       ^ @variable
+         ^ @operator
+           ^^ @constant.numeric.integer
+{% macro add(a, b=1) %}
+   ^^^^^ @keyword.function
+         ^^^ @function
+             ^ @variable.parameter
+{% endmacro %}
+   ^^^^^^^^ @keyword.function
