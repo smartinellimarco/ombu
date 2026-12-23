@@ -1,0 +1,14 @@
+--- |
+  define void @f() {
+  ^^^^^^ @llvm
+    ret void
+  }
+...
+---
+name: f
+body: |
+  bb.0:
+    RET undef $lr
+    ^^^ @llvm_mir
+              ^^^ @llvm_mir
+...

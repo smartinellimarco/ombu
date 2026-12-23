@@ -1,0 +1,16 @@
+---
+name: f
+^^^^^^^ @entry.around
+      ^ @entry.inside
+body: |
+^ @entry.around +2
+^ @fold +2
+      ^ @entry.inside +2
+  bb.0:
+  ^ @definition.section +1
+  ^ @fold +1
+  ^ @function.around +1
+  ^^^^ @name
+    RET undef $lr
+        ^^^^^^^^^ @parameter.around
+        ^^^^^^^^^ @parameter.inside

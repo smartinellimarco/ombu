@@ -1,0 +1,7 @@
+--- |
+  define void @f() { ret void }
+...
+---
+name: f
+^^^^ @variable.other.member
+      ^ @string
