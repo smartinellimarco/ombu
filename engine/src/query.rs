@@ -125,7 +125,7 @@ impl Query {
                 found.push(Found { capture: c.index, node: c.node, from: c.node.start_byte(), to: c.node.end_byte() });
             }
 
-            if !pattern.filters.iter().all(|filter| filter.passes(&found, text)) {
+            if !pattern.filters.iter().all(|filter| filter.passes(&found, root, text)) {
                 continue;
             }
 
@@ -206,25 +206,28 @@ impl Filter {
         Ok(Filter { capture: *capture, test, wanted })
     }
 
-    fn passes(&self, found: &[Found], text: &Rope) -> bool {
-        found.iter().filter(|f| f.capture == self.capture).all(|f| self.test.holds(f.node, found, text) == self.wanted)
+    fn passes(&self, found: &[Found], root: Node, text: &Rope) -> bool {
+        let mut asked = found.iter().filter(|f| f.capture == self.capture);
+
+        asked.all(|f| self.test.holds(f.node, found, root, text) == self.wanted)
     }
 }
 
 impl Test {
-    fn holds(&self, node: Node, found: &[Found], text: &Rope) -> bool {
+    fn holds(&self, node: Node, found: &[Found], root: Node, text: &Rope) -> bool {
         match self {
             Test::Kind(kinds) => is(node, kinds),
             Test::Parent(kinds) => node.parent().is_some_and(|parent| is(parent, kinds)),
+            // From the root down: a node doesn't know its parent, and `parent` goes down to it each time.
             Test::Ancestor(kinds) => {
-                let mut at = node.parent();
+                let mut at = Some(root);
 
-                while let Some(ancestor) = at {
+                while let Some(ancestor) = at.filter(|ancestor| *ancestor != node) {
                     if is(ancestor, kinds) {
                         return true;
                     }
 
-                    at = ancestor.parent();
+                    at = ancestor.child_with_descendant(node);
                 }
 
                 false
