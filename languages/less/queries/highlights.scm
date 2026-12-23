@@ -1,180 +1,134 @@
+; inherits: _css
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
-[
-  (comment)
-  (js_comment)
-] @comment.block
-
-[
-  (tag_name)
-  (universal_selector)
-] @tag
-
-(nesting_selector) @variable.builtin
-
-[
-  "~"
-  ">"
-  "+"
-  "-"
-  "*"
-  "/"
-  "="
-  "^="
-  "|="
-  "~="
-  "$="
-  "*="
-] @operator
-
-[
-  "and"
-  "not"
-  "only"
-  "or"
-] @keyword.operator
-
-(attribute_selector (plain_value) @string)
-
-(property_name) @variable.other.member
-
-(plain_value) @constant.builtin
-
-((property_name) @variable
-  (#match? @variable "^--"))
-((plain_value) @variable
-  (#match? @variable "^--"))
-
-(attribute_selector
-  (plain_value) @string)
-
-(class_name) @label
-(feature_name) @variable.other.member
-(function_name) @function
-(id_name) @label
-(namespace_name) @namespace
-
-(attribute_name) @attribute
-(pseudo_element_selector (tag_name) @attribute)
-(pseudo_class_selector (class_name) @attribute)
-
-[
-  "@charset"
-  "@keyframes"
-  "@media"
-  "@namespace"
-  "@supports"
-  (at_keyword)
-] @keyword.directive
-
-"@import" @keyword.control.import
-
-[
-  (from)
-  (to)
-] @keyword
-
-(keyword_query) @constant.builtin
-
-(keyframes_name) @label
-
-(unit) @type
-
-[
-  (important)
-] @keyword.storage.modifier
-
-[
-  "selector"
-] @keyword
-
-; What Tailwind applies are classes
-((at_rule
-  .
-  (at_keyword) @_keyword
-  .
-  (keyword_query) @label)
-  (#eq? @_keyword "@apply"))
-
-(string_value) @string
-
-(color_value) @constant.numeric
-
-(integer_value) @constant.numeric.integer
-(float_value) @constant.numeric.float
-
-[
-  ")"
-  "("
-  "["
-  "]"
-  "{"
-  "}"
-] @punctuation.bracket
-
-[
-  ","
-  ";"
-  ":"
-  "::"
-  "."
-  "|"
-] @punctuation.delimiter
-
-(id_selector
-  "#" @punctuation.delimiter)
-
-; What Less adds
 (js_comment) @comment.line
 
-((property_name) @variable
-  (#match? @variable "^@"))
+[
+  "@plugin"
+  "@import"
+] @keyword.control.import
 
-(variable) @variable
+(import_options
+  (plain_value) @keyword.storage.modifier)
 
-(declaration
-  (identifier) @constant.builtin)
+"@scope" @keyword.directive
 
-(interpolation
-  [
-    "@{"
-    "}"
-  ] @punctuation.special)
-
-(interpolation
-  (plain_value) @variable)
-
-(at_keyword) @keyword.directive
-
-((postcss_statement
-  (at_keyword) @variable)
-  (#not-any-of? @variable "@apply" "@layer"))
-
-(mixin_definition
-  (class_name) @function)
-
-(mixin_statement
-  (function_name
-    (class_name) @function))
-
-(call_expression
-  (function_name) @function)
-
-(rest_parameter
-  "..." @operator)
-
-(extend_statement
-  ":extend" @function.builtin)
-
-(parameter
-  (variable) @variable.parameter)
-
-(each_statement
-  "each" @keyword.control.repeat)
+"to" @keyword
 
 "when" @keyword.control.conditional
 
 [
-  "@import"
-  "@plugin"
-] @keyword.control.import
+  (string_content)
+  "'"
+  "\""
+] @string
+
+(escaped_value
+  "~" @string.special)
+
+(javascript_value) @string.special
+
+[
+  "<"
+  "<="
+  ">="
+  "=<"
+  "=="
+  "./"
+  "..."
+  (merge_operator)
+] @operator
+
+(page_selector
+  (class_name) @attribute)
+
+(attribute_flag) @keyword.storage.modifier
+
+; Variables
+
+[
+  (variable)
+  (property_value)
+] @variable
+
+(lookup_expression
+  (identifier) @variable.other.member)
+
+(interpolation
+  [
+    "@{"
+    "${"
+    "}"
+  ] @punctuation.special)
+
+(parameters
+  (argument
+    .
+    (variable) @variable.parameter))
+
+(arguments
+  (argument
+    .
+    (variable) @variable.parameter
+    .
+    ":"))
+
+(parameters
+  (argument
+    (variable) @variable.parameter
+    .
+    "..."))
+
+; Mixins
+
+(mixin_name
+  [
+    (class_name)
+    (id_name)
+  ] @namespace)
+
+(mixin_name
+  [
+    (class_name)
+    (id_name)
+  ] @function
+  .)
+
+(mixin_name
+  "#" @punctuation.delimiter)
+
+(mixin_statement
+  .
+  (variable) @function)
+
+((pseudo_class_selector
+  (class_name) @function.builtin)
+  (#eq? @function.builtin "extend"))
+
+((pseudo_class_selector
+  (class_name) @_extend
+  (arguments
+    (descendant_selector
+      (tag_name) @keyword.storage.modifier
+      .)))
+  (#eq? @_extend "extend")
+  (#eq? @keyword.storage.modifier "all"))
+
+; Functions of the language: https://lesscss.org/functions
+((function_name) @function.builtin
+  (#any-of? @function.builtin
+    "abs" "acos" "alpha" "argb" "asin" "atan" "average" "blue" "boolean" "ceil" "color" "contrast"
+    "convert" "cos" "darken" "data-uri" "default" "desaturate" "difference" "e" "each" "exclusion"
+    "extract" "fade" "fadein" "fadeout" "floor" "get-unit" "green" "greyscale" "hardlight" "hsl"
+    "hsla" "hsv" "hsva" "hsvhue" "hsvsaturation" "hsvvalue" "hue" "if" "image-height" "image-size"
+    "image-width" "iscolor" "isdefined" "isem" "iskeyword" "isnumber" "ispercentage" "ispixel"
+    "isruleset" "isstring" "isunit" "isurl" "length" "lighten" "lightness" "luma" "luminance" "max"
+    "min" "mix" "mod" "multiply" "negation" "overlay" "percentage" "pi" "pow" "range" "red" "replace"
+    "rgb" "rgba" "round" "saturate" "saturation" "screen" "shade" "sin" "softlight" "spin" "sqrt"
+    "svg-gradient" "tan" "tint" "unit" "url" "%"))
+
+; The keys of a map: https://lesscss.org/features/#maps-feature
+((call_statement
+  (call_expression
+    (function_name) @keyword.control.repeat))
+  (#eq? @keyword.control.repeat "each"))

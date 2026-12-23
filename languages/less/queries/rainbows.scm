@@ -1,25 +1,30 @@
 ; From Helix (MPL-2.0).
 
 [
-  (keyframe_block_list)
-  (block)
-  (interpolation)
-  (attribute_selector)
-  (feature_query)
-  (parenthesized_query)
-  (selector_query)
-  (parenthesized_value)
   (arguments)
-  (each_statement)
-  (list_value)
+  (attribute_selector)
+  (block)
+  (feature_query)
+  (grid_value)
+  (import_options)
+  (interpolation)
+  (keyframe_block_list)
+  (lookup_expression)
   (parameters)
-  (property_value "${")
-  (when_condition)
+  (parenthesized_query)
+  (parenthesized_value)
+  (scope_statement
+    "(")
+  (selector_query)
 ] @rainbow.scope
 
 [
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
   "@{"
-  "{" "}"
-  "(" ")"
   "${"
 ] @rainbow.bracket

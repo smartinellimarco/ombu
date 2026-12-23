@@ -1,6 +1,33 @@
+@theme: {
+  lamp: #fff;
+}
+
 .container {
   color: red;
   .nested {
     width: 100%;
+  }
+}
+
+.round(@radius: 3px) when (@radius > 0) {
+  border-radius: @radius;
+}
+
+each(@list, {
+  .a-@{value} {
+    b: c;
+  }
+});
+
+.m(
+  @a;
+  @b
+) {
+  c: d;
+}
+
+@media print {
+  a {
+    b: c;
   }
 }

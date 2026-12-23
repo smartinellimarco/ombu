@@ -11,3 +11,54 @@
   ^^^^^ @entry.around
      ^ @entry.inside
 }
+@e: 1;
+^^ @name
+^^^^^^ @definition.variable
+^^^^^^ @entry.around
+    ^ @entry.inside
+.m(@f; @g: 2) {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+^^ @name
+   ^^ @parameter.inside
+   ^^^ @parameter.around
+       ^^^^^ @parameter.around
+       ^^^^^ @parameter.inside
+              ^ @function.inside +2
+  h: i;
+  ^^^^^ @entry.around
+     ^ @entry.inside
+}
+@theme: {
+^ @definition.variable +2
+^ @entry.around +2
+^ @fold +2
+^^^^^^ @name
+        ^ @entry.inside +2
+  j: k;
+  ^^^^^ @entry.around
+     ^ @entry.inside
+}
+.l {
+^ @definition.class +2
+^ @fold +2
+^ @function.around +2
+^^ @name
+   ^ @function.inside +2
+  .m(1; 2px 3px);
+     ^ @parameter.inside
+     ^^ @parameter.around
+        ^^^^^^^ @parameter.around
+        ^^^^^^^ @parameter.inside
+}
+each(@n, {
+^ @fold +2
+     ^^ @parameter.inside
+     ^^^ @parameter.around
+         ^ @parameter.around +2
+         ^ @parameter.inside +2
+  o: p;
+  ^^^^^ @entry.around
+     ^ @entry.inside
+});

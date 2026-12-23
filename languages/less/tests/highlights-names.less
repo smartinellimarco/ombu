@@ -1,43 +1,334 @@
-@import "foo";
+// Lamps
+^^^^^^^^ @comment.line
+@import (reference, optional) "colors.less";
 ^^^^^^^ @keyword.control.import
-@a: 10px;
-^^ @variable
-    ^^ @constant.numeric.integer
-      ^^ @type
-.b:hover, a > #c .@{e}-f {
-^ @punctuation.delimiter
- ^ @label
-   ^^^^^ @attribute
-          ^ @tag
-            ^ @operator
-              ^ @punctuation.delimiter
-               ^ @label
-                  ^^ @punctuation.special
-                    ^ @variable
-  .m(1; 2);
-   ^ @function
-  &:extend(.g all);
-  ^ @variable.builtin
-   ^^^^^^^ @function.builtin
-  color: darken(#fff, 10%) !important;
-  ^^^^^ @variable.other.member
-       ^ @punctuation.delimiter
-         ^^^^^^ @function
-                ^^^^ @constant.numeric
-                           ^^^^^^^^^^ @keyword.storage.modifier
-  width: (@a + 5) * 2;
-          ^^ @variable
+         ^^^^^^^^^ @keyword.storage.modifier
+                    ^^^^^^^^ @keyword.storage.modifier
+                              ^^^^^^^^^^^^^ @string
+@import url("//cdn.example.com/a.css") screen and (min-width: 1px);
+^^^^^^^ @keyword.control.import
+        ^^^ @function.builtin
+            ^^^^^^^^^^^^^^^^^^^^^^^^^ @string
+                                       ^^^^^^ @constant.builtin
+                                              ^^^ @keyword.operator
+                                                   ^^^^^^^^^ @variable.other.member
+                                                              ^ @constant.numeric.integer
+                                                               ^^ @type
+@plugin "plugin";
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^ @string
+
+@width: 960px; // of a desk
+^^^^^^ @variable
+        ^^^ @constant.numeric.integer
+           ^^ @type
+               ^^^^^^^^^^^^ @comment.line
+@phone: ~"(max-width: @{width})";
+^^^^^^ @variable
+        ^ @string.special
+         ^^^^^^^^^^^^^^^^^^^^^^^ @string
+@space : 2em + @width * -1.5;
+^^^^^^ @variable
+         ^ @constant.numeric.integer
+          ^^ @type
              ^ @operator
+               ^^^^^^ @variable
+                      ^ @operator
+                        ^^^^ @constant.numeric.float
+@fallbacks: "Arial", sans-serif;
+^^^^^^^^^^ @variable
+            ^^^^^^^ @string
+                     ^^^^^^^^^^ @constant.builtin
+@container: 10%;
+^^^^^^^^^^ @variable
+            ^^ @constant.numeric.integer
+              ^ @type
+@now: `new Date().toString()`;
+^^^^ @variable
+      ^ @string.special
+       ^^^ @keyword.operator
+           ^^^^ @type.builtin
+                  ^^^^^^^^ @function.method
+                            ^ @string.special
+@which: "width";
+^^^^^^ @variable
+        ^^^^^^^ @string
+
+@theme: {
+^^^^^^ @variable
+  lamp: #fff;
+  ^^^^ @variable.other.member
+        ^^^^ @constant.numeric
+  dark: { lamp: #000; }
+  ^^^^ @variable.other.member
+          ^^^^ @variable.other.member
+                ^^^^ @constant.numeric
 }
-// note
-^^^^^^^ @comment.line
-/* note */
-^^^^^^^^^^ @comment.block
-@media print { a { b: c } }
+
+#shapes {
+ ^^^^^^ @label
+  .round(@radius: 3px; @corners...) when (isnumber(@radius)) and not (@radius <= 0), (default()) {
+   ^^^^^ @function
+         ^^^^^^^ @variable.parameter
+                  ^ @constant.numeric.integer
+                   ^^ @type
+                       ^^^^^^^^ @variable.parameter
+                               ^^^ @operator
+                                    ^^^^ @keyword.control.conditional
+                                          ^^^^^^^^ @function.builtin
+                                                   ^^^^^^^ @variable.parameter
+                                                             ^^^ @keyword.operator
+                                                                 ^^^ @keyword.operator
+                                                                      ^^^^^^^ @variable.parameter
+                                                                              ^^ @operator
+                                                                                 ^ @constant.numeric.integer
+                                                                                      ^^^^^^^ @function.builtin
+    border-radius: @radius;
+    ^^^^^^^^^^^^^ @variable.other.member
+                   ^^^^^^^ @variable.parameter
+    @side: (@radius / 2);
+    ^^^^^ @variable
+            ^^^^^^^ @variable.parameter
+                    ^ @operator
+                      ^ @constant.numeric.integer
+  }
+}
+
+.lamp:hover, a > #desk .@{name}-on:not(.off) {
+ ^^^^ @label
+      ^^^^^ @attribute
+             ^ @tag
+               ^ @operator
+                  ^^^^ @label
+                          ^^^^ @variable
+                               ^^^ @label
+                                   ^^^ @attribute
+                                        ^^^ @label
+  #shapes.round(4px);
+   ^^^^^^ @namespace
+          ^^^^^ @function
+                ^ @constant.numeric.integer
+                 ^^ @type
+  #shapes > .round(@radius: 4px; 1px) !important;
+   ^^^^^^ @namespace
+          ^ @operator
+             ^^^^^ @function
+                   ^^^^^^^ @variable.parameter
+                            ^ @constant.numeric.integer
+                             ^^ @type
+                                 ^ @constant.numeric.integer
+                                  ^^ @type
+                                      ^^^^^^^^^^ @keyword.storage.modifier
+  .clear;
+   ^^^^^ @function
+  &:extend(.light all, .b);
+  ^ @variable.builtin
+    ^^^^^^ @function.builtin
+            ^^^^^ @label
+                  ^^^ @keyword.storage.modifier
+                        ^ @label
+  &-lit { color: darken(@theme[dark][lamp], 10%) !important; }
+  ^ @variable.builtin
+   ^^^^ @label
+          ^^^^^ @variable.other.member
+                 ^^^^^^ @function.builtin
+                        ^^^^^^ @variable
+                               ^^^^ @variable.other.member
+                                     ^^^^ @variable.other.member
+                                            ^^ @constant.numeric.integer
+                                              ^ @type
+                                                 ^^^^^^^^^^ @keyword.storage.modifier
+  .dark & { color: fade(@@which, 50%); }
+   ^^^^ @label
+        ^ @variable.builtin
+            ^^^^^ @variable.other.member
+                   ^^^^ @function.builtin
+                        ^^^^^^^ @variable
+                                 ^^ @constant.numeric.integer
+                                   ^ @type
+  width: (@space + 5) * 2 - @width;
+  ^^^^^ @variable.other.member
+          ^^^^^^ @variable
+                 ^ @operator
+                   ^ @constant.numeric.integer
+                      ^ @operator
+                        ^ @constant.numeric.integer
+                          ^ @operator
+                            ^^^^^^ @variable
+  margin: 0 -@width;
+  ^^^^^^ @variable.other.member
+          ^ @constant.numeric.integer
+            ^ @operator
+             ^^^^^^ @variable
+  height: $width;
+  ^^^^^^ @variable.other.member
+          ^^^^^^ @variable
+  background+: url(images/@{name}.png);
+  ^^^^^^^^^^ @variable.other.member
+            ^^ @operator
+               ^^^ @function.builtin
+                   ^^^^^^^ @constant.builtin
+                            ^^^^ @variable
+                                 ^^^^ @constant.builtin
+  background+_: url(@name) no-repeat;
+  ^^^^^^^^^^ @variable.other.member
+            ^^^ @operator
+                ^^^ @function.builtin
+                    ^^^^^ @variable
+                           ^^^^^^^^^ @constant.builtin
+  @{name}-color: e("ms:always()") ~'calc(1px + @{width})';
+    ^^^^ @variable
+         ^^^^^^ @variable.other.member
+                 ^ @function.builtin
+                   ^^^^^^^^^^^^^ @string
+                                  ^ @string.special
+                                   ^^^^^^^^^^^^^^^^^^^^^^ @string
+  color: if((@mode = dark) and (iscolor(@a)), @theme[lamp], #eee);
+  ^^^^^ @variable.other.member
+         ^^ @function.builtin
+             ^^^^^ @variable
+                   ^ @operator
+                     ^^^^ @constant.builtin
+                           ^^^ @keyword.operator
+                                ^^^^^^^ @function.builtin
+                                        ^^ @variable
+                                              ^^^^^^ @variable
+                                                     ^^^^ @variable.other.member
+                                                            ^^^^ @constant.numeric
+  @result: .sum(1, 2)[@total];
+  ^^^^^^^ @variable
+            ^^^ @function
+                ^ @constant.numeric.integer
+                   ^ @constant.numeric.integer
+                      ^^^^^^ @variable
+  @media @phone { float: none; }
+  ^^^^^^ @keyword.directive
+         ^^^^^^ @variable
+                  ^^^^^ @variable.other.member
+                         ^^^^ @constant.builtin
+}
+
+.guard when (@mode = huge) { width: 100% }
+ ^^^^^ @label
+       ^^^^ @keyword.control.conditional
+             ^^^^^ @variable
+                   ^ @operator
+                     ^^^^ @constant.builtin
+                             ^^^^^ @variable.other.member
+                                    ^^^ @constant.numeric.integer
+                                       ^ @type
+
+.loop(@i) when (@i > 0) {
+ ^^^^ @function
+      ^^ @variable.parameter
+          ^^^^ @keyword.control.conditional
+                ^^ @variable.parameter
+                   ^ @operator
+                     ^ @constant.numeric.integer
+  .w-@{i}:nth-child(@{i}n + 1) { width: (@i * 100% / 12); }
+   ^^ @label
+       ^ @variable
+          ^^^^^^^^^ @attribute
+                      ^ @variable
+                        ^^^^^ @constant.builtin
+                                 ^^^^^ @variable.other.member
+                                         ^^ @variable.parameter
+                                            ^ @operator
+                                              ^^^ @constant.numeric.integer
+                                                 ^ @type
+                                                   ^ @operator
+                                                     ^^ @constant.numeric.integer
+  .loop(@i - 1);
+   ^^^^ @function
+        ^^ @variable.parameter
+           ^ @operator
+             ^ @constant.numeric.integer
+}
+
+.themed(@rules) {
+ ^^^^^^ @function
+        ^^^^^^ @variable.parameter
+  @rules();
+  ^^^^^^ @variable.parameter
+}
+
+.themed({
+ ^^^^^^ @function
+  color: red;
+  ^^^^^ @variable.other.member
+         ^^^ @constant.builtin
+});
+
+each(@fallbacks, #(@value, @key) {
+^^^^ @keyword.control.repeat
+     ^^^^^^^^^^ @variable
+                   ^^^^^^ @variable.parameter
+                           ^^^^ @variable.parameter
+  .font-@{key} { font-family: @value; }
+   ^^^^^ @label
+          ^^^ @variable
+                 ^^^^^^^^^^^ @variable.other.member
+                              ^^^^^^ @variable.parameter
+});
+
+@keyframes @name { from { a: 1 } 33.3% { a: 2 } }
+^^^^^^^^^^ @keyword.directive
+           ^^^^^ @variable
+                   ^^^^ @keyword
+                          ^ @variable.other.member
+                             ^ @constant.numeric.integer
+                                 ^^^^ @constant.numeric.float
+                                     ^ @type
+                                         ^ @variable.other.member
+                                            ^ @constant.numeric.integer
+@media print and (width >= 10px), (@phone) { a { b: c } }
 ^^^^^^ @keyword.directive
        ^^^^^ @constant.builtin
-                      ^ @constant.builtin
-@keyframes k { from { a: 1 } }
+             ^^^ @keyword.operator
+                  ^^^^^ @variable.other.member
+                        ^^ @operator
+                           ^^ @constant.numeric.integer
+                             ^^ @type
+                                   ^^^^^^ @variable
+                                             ^ @tag
+                                                 ^ @variable.other.member
+                                                    ^ @constant.builtin
+@supports (display: grid) { .a { display: grid } }
+^^^^^^^^^ @keyword.directive
+           ^^^^^^^ @variable.other.member
+                    ^^^^ @constant.builtin
+                             ^ @label
+                                 ^^^^^^^ @variable.other.member
+                                          ^^^^ @constant.builtin
+@font-face { unicode-range: U+0025-00FF, u+4??; }
 ^^^^^^^^^^ @keyword.directive
-           ^ @label
-               ^^^^ @keyword
+             ^^^^^^^^^^^^^ @variable.other.member
+                            ^^^^^^^^^^^ @constant.builtin
+                                         ^^^^^ @constant.builtin
+@page :first { margin: 1in }
+^^^^^ @keyword.directive
+       ^^^^^ @attribute
+               ^^^^^^ @variable.other.member
+                       ^ @constant.numeric.integer
+                        ^^ @type
+@layer base.reset;
+^^^^^^ @keyword.directive
+       ^^^^ @constant.builtin
+            ^^^^^ @constant.builtin
+.host /deep/ .child[href^="http" i]::before { *zoom: 1; width: 0\9; content: "\201C @{a}" }
+ ^^^^ @label
+              ^^^^^ @label
+                    ^^^^ @attribute
+                        ^^ @operator
+                          ^^^^^^ @string
+                                 ^ @keyword.storage.modifier
+                                     ^^^^^^ @attribute
+                                              ^^^^^ @variable.other.member
+                                                     ^ @constant.numeric.integer
+                                                        ^^^^^ @variable.other.member
+                                                               ^ @constant.numeric.integer
+                                                                ^^ @constant.character.escape
+                                                                    ^^^^^^^ @variable.other.member
+                                                                             ^ @string
+                                                                              ^^^^^^ @constant.character.escape
+                                                                                    ^^^^^ @string
