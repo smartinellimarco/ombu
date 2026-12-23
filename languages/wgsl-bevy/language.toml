@@ -1,0 +1,13 @@
+names = ["wgsl_bevy"]
+files = [{ glob = "*.wgsl", contains = '(?m)^\s*#(import|define_import_path|ifn?def|if|else|endif)\b' }]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["Cargo.toml"]
+servers = ["wgsl-analyzer"]
+language-id = "wgsl"
+
+[grammar]
+name = "wgsl_bevy"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-wgsl-bevy"
+rev = "d9306a798ede627001a8e5752f775858c8edd7e4"
+license = "MIT"
