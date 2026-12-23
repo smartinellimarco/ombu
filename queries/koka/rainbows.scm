@@ -1,0 +1,45 @@
+[
+  (aexprs)
+  (apatterns)
+  (arguments)
+  (atom)
+  (block)
+  (cexprs)
+  (conparams)
+  (constructors)
+  (externbody)
+  (funbody)
+  (ifexpr)
+  (matchexpr)
+  (matchrules)
+  (ntlexpr)
+  (opclause)
+  (opclauses)
+  (opdecls)
+  (operation)
+  (operations)
+  (opexpr)
+  (opparams)
+  (parameter)
+  (parameters)
+  (patargs)
+  (pattern)
+  (pparameters)
+  (sconparams)
+  (targuments)
+  (tatomic)
+  (tbasic)
+  (tparams)
+  (typebody)
+  (typecon)
+  (typeparams)
+] @rainbow.scope
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @rainbow.bracket
