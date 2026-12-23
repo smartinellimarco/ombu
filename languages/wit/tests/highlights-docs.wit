@@ -1,0 +1,25 @@
+/// A *lamp*
+^^^^^^ @comment.line.documentation
+       ^^^^ @markup.italic
+///
+^^^ @comment.line.documentation
+/// - `one`
+^^^ @comment.line.documentation
+    ^^ @markup.list.unnumbered
+       ^^^ @markup.raw.inline
+interface a {
+^^^^^^^^^ @keyword.storage.type
+          ^ @namespace
+  /// ```
+  ^^^ @comment.line.documentation
+  b: func();
+  ^ @function
+     ^^^^ @keyword.function
+
+  /// The *next*
+  ^^^^^^^^ @comment.line.documentation
+           ^^^^ @markup.italic
+  c: func();
+  ^ @function
+     ^^^^ @keyword.function
+}

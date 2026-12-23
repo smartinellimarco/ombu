@@ -6,5 +6,10 @@
 ] @injection.content
   (#set! injection.language "comment"))
 
+((block_comment) @injection.content
+  (#match? @injection.content "^[{]-[|]")
+  (#offset! @injection.content 0 3 0 -2)
+  (#set! injection.language "markdown"))
+
 ((glsl_content) @injection.content
   (#set! injection.language "glsl"))

@@ -1,0 +1,25 @@
+/// A *lamp*
+^^^^^^ @comment.line.documentation
+       ^^^^ @markup.italic
+///
+^^^ @comment.line.documentation
+/// - `one`
+^^^ @comment.line.documentation
+    ^^ @markup.list.unnumbered
+       ^^^ @markup.raw.inline
+a: Int
+^ @variable.other.member
+   ^^^ @type.builtin
+
+/// ```
+^^^ @comment.line.documentation
+b: Int
+^ @variable.other.member
+   ^^^ @type.builtin
+
+/// The *next*
+^^^^^^^^ @comment.line.documentation
+         ^^^^ @markup.italic
+c: Int
+^ @variable.other.member
+   ^^^ @type.builtin

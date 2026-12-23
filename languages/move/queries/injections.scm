@@ -6,4 +6,6 @@
 
 ((line_comment) @injection.content
   (#match? @injection.content "^///([^/]|$)")
-  (#set! injection.language "markdown"))
+  (#offset! @injection.content 0 3 0 0)
+  (#set! injection.language "markdown")
+  (#set! injection.combined "lines"))

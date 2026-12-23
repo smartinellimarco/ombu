@@ -592,3 +592,6 @@
   (doc_comment)
   (module_doc_comment)
 ] @comment.block.documentation
+
+((block_comment) @comment.block.documentation
+  (#match? @comment.block.documentation "^/-!"))
