@@ -1,0 +1,36 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+type B {
+^ @class.around +2
+^ @definition.type +2
+     ^ @name
+       ^ @class.inside +2
+       ^ @fold +2
+  c(d: Int): E
+  ^ @name
+  ^^^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^^^ @entry.around
+  ^^^^^^^^^^^^ @entry.inside
+    ^^^^^^ @parameter.around
+    ^^^^^^ @parameter.inside
+}
+
+query F($g: Int) {
+^ @definition.function +4
+^ @function.around +4
+      ^ @name
+        ^^^^^^^ @parameter.around
+        ^^^^^^^ @parameter.inside
+                 ^ @fold +4
+                 ^ @function.inside +4
+  h(i: 1) {
+  ^ @entry.around +2
+    ^^^^ @parameter.around
+    ^^^^ @parameter.inside
+          ^ @entry.inside +2
+          ^ @fold +2
+    j
+    ^ @entry.around
+  }
+}

@@ -1,0 +1,64 @@
+query Q($a: Int = 1, $b: [S!]!) @c(d: 1) {
+^^^^^ @keyword.function
+      ^ @function
+        ^^ @variable.parameter
+          ^ @punctuation.delimiter
+            ^^^ @type.builtin
+                ^ @operator
+                  ^ @constant.numeric.integer
+                   ^ @punctuation.delimiter
+                          ^ @type
+                             ^ @operator
+                                ^ @attribute
+                                 ^ @attribute
+                                   ^ @variable.parameter
+  e: f(g: $a, h: ENUM, i: {j: 2.5}) { ...K ... on T { l } }
+  ^ @variable.other.member
+     ^ @variable.other.member
+       ^ @variable.parameter
+          ^^ @variable.parameter
+                 ^^^^ @type.enum.variant
+                           ^ @variable.other.member
+                              ^^^ @constant.numeric.float
+                                      ^^^ @operator
+                                         ^ @function
+                                               ^^ @keyword
+                                                  ^ @type
+}
+"doc"
+^^^^^ @comment.block.documentation
+type T implements U & V { "n" o(p: Int): String! }
+^^^^ @keyword.storage.type
+     ^ @type
+       ^^^^^^^^^^ @keyword.storage.type
+                    ^ @operator
+                              ^ @variable.other.member
+                                ^ @variable.parameter
+                                         ^^^^^^ @type.builtin
+                                               ^ @operator
+enum E { A B }
+^^^^ @keyword.storage.type
+         ^ @type.enum.variant
+union W = X | Y
+^^^^^ @keyword.storage.type
+            ^ @operator
+schema { query: T }
+^^^^^^ @keyword
+         ^^^^^ @keyword.function
+directive @m repeatable on FIELD | OBJECT
+^^^^^^^^^ @keyword.storage.type
+          ^ @attribute
+           ^ @attribute
+             ^^^^^^^^^^ @keyword
+                           ^^^^^ @constant
+fragment K on T { a }
+^^^^^^^^ @keyword.function
+         ^ @function
+input I { a: Boolean = true, b: Int = null }
+          ^ @variable.other.member
+                       ^^^^ @constant.builtin.boolean
+                                      ^^^^ @constant.builtin
+extend type T { b: Boolean }
+^^^^^^ @keyword
+# note
+^^^^^^ @comment.line
