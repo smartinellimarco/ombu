@@ -6,6 +6,7 @@ mod library;
 mod pack;
 mod read;
 mod table;
+mod tree;
 
 mod test;
 
@@ -33,7 +34,11 @@ ombu read <folder> [language ...]
 
 ombu which <folder>
 
-    The language of each file";
+    The language of each file
+
+ombu tree <kind> <file> [language]
+
+    The tree of a file, and what a kind of query says of each node: `ombu tree highlights a.lua`";
 
 fn main() -> Result<()> {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -43,6 +48,7 @@ fn main() -> Result<()> {
     match (command.as_str(), names) {
         ("read", [folder, names @ ..]) => return read::read(table, folder, names),
         ("which", [folder]) => return read::which(&table, folder),
+        ("tree", [kind, path, language @ ..]) => return tree::tree(table, path, language.first(), kind),
         _ => {}
     }
 
