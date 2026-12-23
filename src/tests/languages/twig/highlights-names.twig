@@ -1,0 +1,54 @@
+{# note #}
+^^^^^^^^^^ @comment.block
+{% extends "b.twig" %}
+^^ @punctuation.special
+   ^^^^^^^ @keyword.control.import
+           ^^^^^^^^ @string.special.path
+                    ^^ @punctuation.special
+{% block body %}
+   ^^^^^ @keyword
+         ^^^^ @label
+<p>{{ user.name|upper|slice(0, 2) }}</p>
+   ^^ @punctuation.special
+      ^^^^ @variable
+               ^ @operator
+                ^^^^^ @function.builtin
+                      ^^^^^ @function.builtin
+                            ^ @constant.numeric.integer
+{% if a is defined and b not in [1, 2] %}x{% endif %}
+   ^^ @keyword.control.conditional
+        ^^ @keyword.operator
+           ^^^^^^^ @function.builtin
+                   ^^^ @keyword.operator
+                         ^^^^^^ @keyword.operator
+                                             ^^^^^ @keyword.control.conditional
+{% for k, v in m %}{{ loop.index }}{% endfor %}
+   ^^^ @keyword.control.repeat
+            ^^ @keyword.control.repeat
+                      ^^^^ @variable.builtin
+                                      ^^^^^^ @keyword.control.repeat
+{% set x = {a: 1, 'b': true} %}
+   ^^^ @keyword.storage.type
+           ^ @punctuation.bracket
+            ^ @variable.other.member
+                       ^^^^ @constant.builtin.boolean
+{% macro inp(name, value = "x") %}{% endmacro %}
+   ^^^^^ @keyword.function
+         ^^^ @function
+             ^^^^ @variable.parameter
+                                     ^^^^^^^^ @keyword.function
+{% import "f.twig" as f %}
+   ^^^^^^ @keyword.control.import
+          ^^^^^^^^ @string.special.path
+                   ^^ @keyword.control.import
+                      ^ @namespace
+{{ f.inp('a', n=1) ?? null }} {{ "a #{b}" }} {{ a ? 1 : 2 }}
+   ^ @function
+              ^ @variable.parameter
+                   ^^ @operator
+                      ^^^^ @constant.builtin
+                                    ^^ @punctuation.special
+                                                  ^ @operator
+                                                      ^ @operator
+{% mytag %}
+   ^^^^^ @function

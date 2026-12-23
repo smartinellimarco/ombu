@@ -1,0 +1,14 @@
+{% macro a(b, c) %}{% endmacro %}
+   ^^^^^^^^^^^^^ @definition.function
+         ^ @name
+           ^ @parameter.inside
+           ^^ @parameter.around
+              ^ @parameter.around
+              ^ @parameter.inside
+{{ d({e: 1}, [2]) }}
+     ^^^^^^ @parameter.inside
+     ^^^^^^^ @parameter.around
+         ^ @entry.inside
+             ^^^ @parameter.around
+             ^^^ @parameter.inside
+              ^ @entry.around

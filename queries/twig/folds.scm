@@ -1,0 +1,5 @@
+[
+  (array)
+  (comment)
+  (hash)
+] @fold
