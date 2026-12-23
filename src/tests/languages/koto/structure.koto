@@ -1,0 +1,23 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+b = |c, d|
+^ @name
+^ @definition.function +2
+^ @fold +2
+    ^ @fold +2
+    ^ @function.around +2
+     ^ @parameter.inside
+     ^^ @parameter.around
+        ^ @parameter.around
+        ^ @parameter.inside
+  e = [1, 2]
+  ^ @function.inside +1
+       ^ @entry.inside
+       ^^ @entry.around
+          ^ @entry.around
+          ^ @entry.inside
+  f c, d
+g = {h: 1}
+     ^^^^ @entry.around
+        ^ @entry.inside

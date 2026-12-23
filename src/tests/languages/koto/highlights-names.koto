@@ -1,0 +1,90 @@
+# c
+^^^ @comment.line
+#- d -#
+^^^^^^^ @comment.block
+import io
+^^^^^^ @keyword.control.import
+       ^^ @namespace
+from a.b import c as d
+^^^^ @keyword.control.import
+     ^ @namespace
+                  ^^ @keyword.control.import
+x = 1.5
+^ @variable
+  ^ @operator
+    ^^^ @constant.numeric
+f = |a, b...| a + b
+^ @function
+    ^ @punctuation.bracket
+     ^ @variable.parameter
+         ^^^ @operator
+              ^ @variable.parameter
+                ^ @operator
+g = |a: String, (x, y)| -> Number
+        ^^^^^^ @type
+                        ^^ @operator
+                           ^^^^^^ @type
+  return a
+  ^^^^^^ @keyword.control.return
+m = {a: 1, 'b': 2}
+    ^ @punctuation.bracket
+     ^ @variable.other.member
+n =
+  foo: 42
+  ^^^ @variable.other.member
+  bar: |self| self.foo
+  ^^^ @function
+        ^^^^ @variable.builtin
+              ^^^^ @variable.builtin
+                   ^^^ @variable.other.member
+  @type: 'N'
+  ^^^^^ @attribute
+         ^^^ @string
+  @+: |other| 1
+  ^^ @attribute
+  @test x: || assert true
+        ^ @attribute
+              ^^^^^^ @function
+                     ^^^^ @constant.builtin.boolean
+if x == 1 and not y then 2 else 3
+^^ @keyword.control.conditional
+     ^^ @operator
+          ^^^ @keyword.operator
+              ^^^ @keyword.operator
+                    ^^^^ @keyword.control.conditional
+                           ^^^^ @keyword.control.conditional
+for i, _ in 0..=10
+^^^ @keyword.control.repeat
+       ^ @variable.builtin
+         ^^ @keyword.control.repeat
+             ^^^ @operator
+  print i
+  ^^^^^ @function
+  break
+  ^^^^^ @keyword.control.repeat
+match x
+^^^^^ @keyword.control.conditional
+  0 or 1 then 'a {x:.2} \n'
+    ^^ @keyword.operator
+              ^^ @string
+                 ^ @punctuation.special
+                        ^^ @constant.character.escape
+  other then null
+             ^^^^ @constant.builtin
+try
+^^^ @keyword.control.exception
+  throw 'e'
+  ^^^^^ @keyword.control.exception
+catch e
+^^^^^ @keyword.control.exception
+  yield e
+  ^^^^^ @keyword.control.return
+x.foo(1).bar 2, 3
+  ^^^ @function.method
+         ^^^ @function.method
+export x = 1
+^^^^^^ @keyword.control.import
+let z = f 1
+^^^ @keyword.storage.type
+debug x
+^^^^^ @keyword.directive

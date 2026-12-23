@@ -1,0 +1,29 @@
+a = |b|
+  c = b
+  if c
+    d
+  else if e
+    f
+  else
+    g
+#                                       ^ 4
+  for h in i
+    print h
+#                                       ^ 4
+
+j =
+  k: 1
+  l:
+    m: 2
+#                                       ^ 4
+
+match n
+  1 then o
+  2 then p
+#                                       ^ 2
+
+try
+  q
+catch r
+  s
+#                                       ^ 2 eof
