@@ -69,6 +69,20 @@ fn a_key_in_a_big_file() {
 
 #[test]
 #[ignore]
+fn a_screen_of_a_huge_table() {
+    let lua = language("lua", &[("highlights", "(table_constructor (field value: (_) @value)) (number) @number")]);
+    let source = format!("t = {{\n{}}}", "  { 1, 2 },\n".repeat(50_000));
+    let text = Rope::from_str(&source);
+    let syntax = parse(&text, "lua", &Syntax::default(), &languages(&[&lua]));
+    let middle = text.len() / 2;
+
+    report("60 lines of a table of 50k", Duration::from_millis(60), || {
+        assert!(syntax.captures(&text, "highlights", middle, middle + 720).len() < 400);
+    });
+}
+
+#[test]
+#[ignore]
 fn a_key_among_thousands_of_layers() {
     let source = r#"((string_content) @injection.content (#set! injection.language "json"))"#;
     let lua = language("lua", &[("injections", source)]);

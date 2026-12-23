@@ -12,6 +12,7 @@ publish                = false
 [dependencies]
 anyhow             = { workspace = true }
 gauchito-core      = { workspace = true }
+include_dir        = "0.7.4"
 ropey              = { workspace = true }
 streaming-iterator = "0.1.9"
 tree-sitter        = { version = "0.27.3", features = ["wasm"] }

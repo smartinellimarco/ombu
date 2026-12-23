@@ -19,6 +19,7 @@ fn a_range_answers_what_touches_it_and_its_whole_match() {
     let places: Vec<_> = found.iter().map(|c| (c.name, c.from, c.to)).collect();
 
     assert_eq!(places, [("name", 5, 6), ("args", 6, 9)]);
+    assert!(syntax.captures(&text, "folds", 4, 5).is_empty());
     assert_eq!(found[0].group, found[1].group);
     assert!(syntax.captures(&text, "nothing", 0, 14).is_empty());
 }

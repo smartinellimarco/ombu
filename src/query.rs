@@ -99,13 +99,14 @@ impl Query {
         self.patterns[pattern].settings.iter().filter(move |s| s.capture.is_none_or(|c| c == capture))
     }
 
-    // Every match with something in the range, whole.
+    // Every match with a capture in the range, whole. The cursor also gives the ones whose pattern
+    // starts at a node that reaches the range, with every capture out of it.
     pub(crate) fn matches<'t>(&self, root: Node<'t>, text: &Rope, range: Range<usize>) -> Vec<Match<'t>> {
         let mut cursor = QueryCursor::new();
         let mut out = Vec::new();
 
         cursor.set_match_limit(OPEN);
-        cursor.set_byte_range(range);
+        cursor.set_byte_range(range.clone());
 
         let mut matches = cursor.matches(&self.inner, root, Text(text));
 
@@ -115,6 +116,10 @@ impl Query {
 
             for c in m.captures() {
                 found.push(Found { capture: c.index, node: c.node, from: c.node.start_byte(), to: c.node.end_byte() });
+            }
+
+            if !found.iter().any(|f| f.from < range.end && range.start < f.to) {
+                continue;
             }
 
             if !pattern.filters.iter().all(|filter| filter.passes(&found)) {
