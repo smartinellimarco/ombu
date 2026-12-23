@@ -1,0 +1,17 @@
+; From Helix (MPL-2.0).
+
+((comment) @injection.content
+  (#set! injection.language "comment"))
+
+((doc_comment) @injection.content
+  (#set! injection.language "markdown")
+  (#set! injection.combined)
+  (#offset! @injection.content 0 3 0 0))
+
+; A command is one, with holes where the values go
+((command
+  [
+    (command_content) @injection.content
+    (_)
+  ]+)
+  (#set! injection.language "bash"))

@@ -1,0 +1,16 @@
+fun a(b) {
+    if b {
+        c(
+            b
+        )
+    } else {
+        for d in 0..3 {
+            echo d
+        }
+    }
+    if {
+        b == 1 {
+            e()
+        }
+    }
+}

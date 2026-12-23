@@ -1,0 +1,10 @@
+// TODO
+   ^^^^ @comment
+/// *a*
+    ^ @markdown_inline
+fun b() {
+    $ ls -l {c} | grep "d" $
+      ^^ @bash
+                ^ @bash
+                  ^^^^ @bash
+}

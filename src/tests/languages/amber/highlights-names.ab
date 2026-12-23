@@ -1,0 +1,87 @@
+#!/usr/bin/env amber
+^^^^^^^^^^^^^^^^^^^^ @keyword.directive
+// c
+^^^^ @comment.line
+/// doc
+^^^^^^^ @comment.line.documentation
+import { a, b as c } from "std/text"
+^^^^^^ @keyword.control.import
+         ^ @function
+              ^^ @keyword.control.import
+                     ^^^^ @keyword.control.import
+                          ^^^^^^^^^^ @string.special.path
+pub fun f(a: Text, b: [Num] = [1, 2]): Num? {
+^^^ @keyword.storage.modifier
+    ^^^ @keyword.function
+        ^ @function
+          ^ @variable.parameter
+             ^^^^ @type.builtin
+                      ^ @punctuation.bracket
+                                          ^ @operator
+    let x = "a {b} \n"
+    ^^^ @keyword.storage.type
+        ^ @variable
+            ^^^ @string
+               ^ @punctuation.special
+                 ^ @punctuation.special
+                   ^^ @constant.character.escape
+    const y = 2.5
+    ^^^^^ @keyword.storage.type
+              ^^^ @constant.numeric.float
+    $ echo {x} -n $ failed(code) { echo "e" }
+    ^ @punctuation.special
+      ^^^^ @function.builtin
+           ^ @punctuation.special
+               ^^ @variable.parameter
+                    ^^^^^^ @keyword.control.exception
+                                   ^^^^ @function.builtin
+    silent $ ls $?
+    ^^^^^^ @keyword.storage.modifier
+             ^^ @function
+                 ^ @keyword.control.exception
+    if a == "x" and not b { return 1 } else { fail 1 }
+    ^^ @keyword.control.conditional
+         ^^ @operator
+                ^^^ @keyword.operator
+                    ^^^ @keyword.operator
+                            ^^^^^^ @keyword.control.return
+                                   ^ @constant.numeric.integer
+                                       ^^^^ @keyword.control.conditional
+                                              ^^^^ @keyword.control.return
+    for i, v in 0..=10 { continue }
+    ^^^ @keyword.control.repeat
+             ^^ @keyword.control.repeat
+                 ^^^ @operator
+                         ^^^^^^^^ @keyword.control.repeat
+    loop { break }
+    ^^^^ @keyword.control.repeat
+           ^^^^^ @keyword.control.repeat
+    while true { x += 1 }
+    ^^^^^ @keyword.control.repeat
+          ^^^^ @constant.builtin.boolean
+                   ^^ @operator
+    x[0] = len(b) as Int
+           ^^^ @function.builtin
+                  ^^ @keyword.operator
+                     ^^^ @type.builtin
+    let t = x then 1 else 2
+              ^^^^ @keyword.control.conditional
+    trust f(a, 1)
+    ^^^^^ @keyword.storage.modifier
+          ^ @function
+            ^ @variable.parameter
+    echo nameof x
+         ^^^^^^ @keyword.operator
+    echo status
+         ^^^^^^ @variable.builtin
+    return null
+           ^^^^ @constant.builtin
+}
+main(args) {
+^^^^ @keyword.function
+     ^^^^ @variable.parameter
+    f("a")?
+          ^ @keyword.control.exception
+}
+test "a" { }
+^^^^ @keyword.function
