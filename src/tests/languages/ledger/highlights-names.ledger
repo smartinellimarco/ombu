@@ -1,0 +1,43 @@
+; note
+^^^^^^ @comment.line
+= /food/
+^ @operator
+  ^^^^^^ @string.regexp
+    (Budget:Food)  -1
+    ^^^^^^^^^^^^^ @variable
+                    ^ @constant.numeric.float
+~ Monthly
+^ @operator
+  ^^^^^^^ @constant
+    Assets
+2020/01/02=2020/01/03 * (100) Shop
+^^^^^^^^^^ @constant.numeric
+                      ^ @operator
+                        ^ @punctuation.bracket
+                              ^^^^ @string
+    ; :a:
+    ^^^^^ @comment.line
+    Expenses:Food:Bar    $20.00 @ 2 EUR
+    ^^^^^^^^^^^^^^^^^ @variable
+                         ^ @type
+                          ^^^^^ @constant.numeric.float
+                                ^ @operator
+                                    ^^^ @type
+    Assets:Cash   10 AAPL {$5.0} = $3
+                          ^ @punctuation.bracket
+account Expenses:Food
+^^^^^^^ @keyword
+        ^^^^^^^^^^^^^ @variable
+commodity $
+^^^^^^^^^ @keyword
+          ^ @type
+P 2020/01/01 AAPL $5
+^ @keyword
+  ^^^^^^^^^^ @constant.numeric
+include a.ledger
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^ @string.special.path
+--strict
+^^^^^^^^ @keyword.directive
+i 2020/01/01 10:00:00 Work
+             ^^^^^^^^ @constant.numeric

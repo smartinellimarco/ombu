@@ -1,0 +1,11 @@
+2020/01/02 a
+^ @class.around +2
+^ @fold +2
+    B  $1
+^^^^^^^^^ @entry.around
+    C
+^^^^^ @entry.around
+
+account D
+^^^^^^^^^ @definition.constant
+        ^ @name
