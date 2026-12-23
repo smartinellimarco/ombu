@@ -1,0 +1,9 @@
+# note
+^^^^^^ @comment.line
+a: b
+^ @variable.other.member
+ ^ @punctuation.delimiter
+   ^ @string
+c:
+  - d
+  ^ @punctuation.delimiter
