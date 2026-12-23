@@ -1,0 +1,22 @@
+jobs:
+^ @entry.around +4
+^ @fold +4
+  a:
+  ^ @name
+  ^ @definition.function +1
+  ^ @entry.around +1
+  ^ @fold +1
+  ^ @entry.inside +3
+    steps: 1
+    ^^^^^^^^ @entry.around
+    ^^^^^^^^ @entry.inside
+           ^ @entry.inside
+  b:
+  ^ @name
+  ^ @definition.function +1
+  ^ @entry.around +1
+  ^ @fold +1
+    steps: 2
+    ^^^^^^^^ @entry.around
+    ^^^^^^^^ @entry.inside
+           ^ @entry.inside

@@ -1,0 +1,6 @@
+on: push
+^^ @variable.other.member
+jobs:
+  test:
+    runs-on: ubuntu-latest
+             ^^^^^^^^^^^^^ @string
