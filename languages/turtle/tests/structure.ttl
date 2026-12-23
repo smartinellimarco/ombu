@@ -1,0 +1,51 @@
+@prefix a: <b#> .
+^ @fold +1
+^^^^^^^^^^^^^^^^^ @definition.module
+        ^^ @name
+PREFIX c: <d#>
+^^^^^^^^^^^^^^ @definition.module
+       ^^ @name
+# e
+^ @comment.around +1
+^ @fold +1
+^^^ @comment.inside
+# f
+^^^ @comment.inside
+c:g c:h c:i , "j" ;
+^ @class.around +3
+^ @definition.constant +3
+^ @fold +3
+^^^ @name
+    ^ @class.inside +3
+    ^^^^^^^^^^^^^^^ @entry.around
+        ^^^ @parameter.inside
+        ^^^^^ @parameter.around
+        ^^^^^^^^^ @entry.inside
+              ^^^ @parameter.around
+              ^^^ @parameter.inside
+    c:k [
+    ^ @entry.around +2
+        ^ @entry.inside +2
+        ^ @fold +2
+        ^ @parameter.around +2
+        ^ @parameter.inside +2
+        c:l 1 ;
+        ^^^^^^^ @entry.around
+            ^ @entry.inside
+            ^ @parameter.around
+            ^ @parameter.inside
+    ] .
+c:m {
+^ @definition.module +2
+^ @fold +2
+^^^ @name
+    c:n c:o c:p .
+    ^^^ @name
+    ^^^^^^^^^^^^^ @class.around
+    ^^^^^^^^^^^^^ @definition.constant
+        ^^^^^^^ @class.inside
+        ^^^^^^^ @entry.around
+            ^^^ @entry.inside
+            ^^^ @parameter.around
+            ^^^ @parameter.inside
+}

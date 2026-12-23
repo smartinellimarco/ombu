@@ -1,0 +1,44 @@
+watchpoint:0x1000:8:rw, w:0x2000:4:rwx, asyncwatchpoint:0x3000:1:x { @seen[tid, cpu] = 1; }
+^^^^^^^^^^ @type.builtin
+           ^^^^^^ @constant.numeric.integer
+                  ^ @constant.numeric.integer
+                    ^^ @constant.builtin
+                        ^ @type.builtin
+                          ^^^^^^ @constant.numeric.integer
+                                 ^ @constant.numeric.integer
+                                   ^^^ @constant.builtin
+                                        ^^^^^^^^^^^^^^^ @type.builtin
+                                                        ^^^^^^ @constant.numeric.integer
+                                                               ^ @constant.numeric.integer
+                                                                 ^ @constant.builtin
+                                                                     ^ @variable
+                                                                      ^^^^ @variable
+                                                                           ^^^ @variable.builtin
+                                                                                ^^^ @variable.builtin
+                                                                                     ^ @operator
+kprobe:0xffffffff81000000, kretprobe:0xffffffff81000000, kprobe:nft@net/nft.c:42:7 { }
+^^^^^^ @type.builtin
+       ^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                           ^^^^^^^^^ @type.builtin
+                                                                ^^^ @namespace
+                                                                    ^^^^^^^^^ @string.special.path
+                                                                              ^^ @constant.numeric.integer
+                                                                                 ^ @constant.numeric.integer
+uprobe:/bin/app:cpp:"App::run", uprobe:/bin/app:0x10, uprobe:"/lib/a.jar!/b":main+4 { }
+^^^^^^ @type.builtin
+       ^^^^^^^^ @string.special.path
+                ^^^ @type.builtin
+                    ^^^^^^^^^^ @string
+                                                ^^^^ @constant.numeric.integer
+                                                             ^^^^^^^^^^^^^^^ @string.special.path
+                                                                             ^^^^ @function
+                                                                                 ^ @operator
+usdt:/bin/app:"start", usdt:/bin/app:db:query { twice({ @runs[comm]++; }); }
+^^^^ @type.builtin
+              ^^^^^^^ @string
+                                     ^^ @namespace
+                                        ^^^^^ @function
+                                                ^^^^^ @function
+                                                         ^^^^ @variable
+                                                              ^^^^ @variable.builtin
+                                                                   ^^ @operator

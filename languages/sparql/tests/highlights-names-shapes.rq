@@ -1,0 +1,38 @@
+CONSTRUCT { ?a :knows ?b }
+^^^^^^^^^ @keyword
+            ^ @variable
+             ^ @variable
+                ^^^^^ @variable.other.member
+                       ^ @variable
+WHERE { ?b :knows ?a . ?a :id 1 }
+^^^^^ @keyword
+                           ^^ @variable.other.member
+                              ^ @constant.numeric.integer
+
+DESCRIBE ?x :y
+^^^^^^^^ @keyword
+          ^ @variable
+             ^ @constant
+FROM :g
+^^^^ @keyword
+      ^ @constant
+WHERE { ?x a :Z }
+           ^ @keyword.operator
+              ^ @type
+
+ask { :a :b "c" }
+^^^ @keyword
+       ^ @constant
+          ^ @variable.other.member
+            ^^^ @string
+
+SELECT REDUCED * { SELECT ?a { ?a :b () } ORDER BY ASC(?a) }
+^^^^^^ @keyword
+       ^^^^^^^ @keyword
+               ^ @operator
+                                          ^^^^^ @keyword
+                                                ^^ @keyword
+                                                   ^^^ @keyword
+
+CONSTRUCT WHERE { ?a :c ?b }
+                      ^ @variable.other.member

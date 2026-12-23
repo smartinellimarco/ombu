@@ -1,0 +1,254 @@
+// the messages of a robot
+^^ @comment.line
+   ^^^ @comment.line
+       ^^^^^^^^ @comment.line
+                ^^ @comment.line
+                   ^ @comment.line
+                     ^^^^^ @comment.line
+/// What the robot says.
+^^^ @comment.line.documentation
+    ^^^^ @comment.line.documentation
+         ^^^ @comment.line.documentation
+             ^^^^^ @comment.line.documentation
+                   ^^^^^ @comment.line.documentation
+/* old */
+^^ @comment.block
+   ^^^ @comment.block
+       ^^ @comment.block
+/** The unit of a speed. */
+^^^ @comment.block.documentation
+    ^^^ @comment.block.documentation
+        ^^^^ @comment.block.documentation
+             ^^ @comment.block.documentation
+                ^ @comment.block.documentation
+                  ^^^^^^ @comment.block.documentation
+                         ^^ @comment.block.documentation
+#include <orb.idl>
+^ @keyword.control.import
+ ^^^^^^^ @keyword.control.import
+         ^ @punctuation.bracket
+          ^^^^^^^ @string.special.path
+                 ^ @punctuation.bracket
+#include "base.idl"
+         ^^^^^^^^^^ @string.special.path
+#define LIMIT 10
+^ @keyword.directive
+ ^^^^^^ @keyword.directive
+        ^^^^^ @constant
+#ifndef ROBOT_IDL
+ ^^^^^^ @keyword.directive
+        ^^^^^^^^^ @constant
+#pragma prefix "robot.org"
+ ^^^^^^ @keyword.directive
+        ^^^^^^ @constant
+               ^^^^^^^^^^^ @constant
+
+@annotation unit_of {
+^ @keyword.storage.type
+ ^^^^^^^^^^ @keyword.storage.type
+            ^^^^^^^ @attribute
+    string name default "m";
+    ^^^^^^ @type.builtin
+           ^^^^ @variable.other.member
+                ^^^^^^^ @keyword
+                        ^^^ @string
+    long scale;
+    ^^^^ @type.builtin
+         ^^^^^ @variable.other.member
+    enum Kind { SMALL, BIG };
+    ^^^^ @keyword.storage.type
+         ^^^^ @type
+                ^^^^^ @type.enum.variant
+                       ^^^ @type.enum.variant
+};
+
+module robot {
+^^^^^^ @keyword.storage.type
+       ^^^^^ @namespace
+    const long MAX = 10 * (LIMIT + 2) / 3 - 0x1F;
+    ^^^^^ @keyword.storage.type
+               ^^^ @constant
+                   ^ @operator
+                     ^^ @constant.numeric.integer
+                        ^ @operator
+                                 ^ @operator
+                                   ^ @constant.numeric.integer
+                                      ^ @operator
+                                        ^ @constant.numeric.integer
+                                          ^ @operator
+                                            ^^^^ @constant.numeric.integer
+    const double RATIO = -1.5;
+          ^^^^^^ @type.builtin
+                 ^^^^^ @constant
+                          ^^^ @constant.numeric.float
+    const boolean FAST = TRUE;
+          ^^^^^^^ @type.builtin
+                  ^^^^ @constant
+                         ^^^^ @constant.builtin.boolean
+    const char LETTER = 'a';
+          ^^^^ @type.builtin
+               ^^^^^^ @constant
+                        ^^^ @constant.character
+    const wstring NAME = L"a\tb";
+          ^^^^^^^ @type.builtin
+                  ^^^^ @constant
+                         ^^^ @string
+                            ^^ @constant.character.escape
+                              ^^ @string
+    const unsigned long MASK = ~1 << 2 | 3 & 4 ^ 5 % 2 >> 1;
+          ^^^^^^^^ @type.builtin
+                        ^^^^ @constant
+                               ^ @operator
+                                ^ @constant.numeric.integer
+                                  ^^ @operator
+                                       ^ @operator
+                                           ^ @operator
+                                             ^ @constant.numeric.integer
+                                               ^ @operator
+                                                 ^ @constant.numeric.integer
+                                                   ^ @operator
+                                                       ^^ @operator
+    typedef sequence<octet, 16> Bytes;
+    ^^^^^^^ @keyword.storage.type
+            ^^^^^^^^ @type.builtin
+                     ^^^^^ @type.builtin
+                            ^^ @constant.numeric.integer
+                                ^^^^^ @type
+    typedef long Matrix[3][3];
+                 ^^^^^^ @type
+    native Handle;
+    ^^^^^^ @keyword.storage.type
+           ^^^^^^ @type
+
+    @final
+    ^^^^^^ @attribute
+    @verbatim(java, BEFORE_DECLARATION, "x")
+    ^^^^^^^^^ @attribute
+              ^^^^ @constant.builtin
+                    ^^^^^^^^^^^^^^^^^^ @constant.builtin
+                                        ^^^ @string
+    enum State { @value(1) IDLE, @default_literal MOVING };
+         ^^^^^ @type
+                 ^^^^^^ @attribute
+                           ^^^^ @type.enum.variant
+                                 ^^^^^^^^^^^^^^^^ @attribute
+                                                  ^^^^^^ @type.enum.variant
+
+    @extensibility(APPENDABLE) @unit_of(name = "s", scale = 2)
+    ^^^^^^^^^^^^^^ @attribute
+                   ^^^^^^^^^^ @constant.builtin
+                               ^^^^^^^^ @attribute
+                                        ^^^^ @variable.parameter
+                                               ^^^ @string
+                                                    ^^^^^ @variable.parameter
+    struct Point : base::Shape {
+    ^^^^^^ @keyword.storage.type
+           ^^^^^ @type
+                   ^^^^ @namespace
+                         ^^^^^ @type
+        @key(1) long id;
+        ^^^^ @attribute
+                     ^^ @variable.other.member
+        @range(min = 0, max = 10) uint8 level;
+        ^^^^^^ @attribute
+               ^^^ @variable.parameter
+                     ^ @constant.numeric.integer
+                        ^^^ @variable.parameter
+                                  ^^^^^ @type.builtin
+                                        ^^^^^ @variable.other.member
+        @optional float x, y[2];
+        ^^^^^^^^^ @attribute
+                  ^^^^^ @type.builtin
+                        ^ @variable.other.member
+                           ^ @variable.other.member
+        map<string, sequence<Point>> near;
+        ^^^ @type.builtin
+                                     ^^^^ @variable.other.member
+        string<32> name default "none";
+               ^^ @constant.numeric.integer
+                                ^^^^^^ @string
+        fixed<5, 2> price;
+        ^^^^^ @type.builtin
+                    ^^^^^ @variable.other.member
+        unsigned long long time; //@key
+                           ^^^^ @variable.other.member
+                                 ^^^^^^ @attribute
+        list<short> parts;
+        ^^^^ @type
+             ^^^^^ @type.builtin
+                    ^^^^^ @variable.other.member
+        ::robot::State state;
+                       ^^^^^ @variable.other.member
+        wchar letter;
+        ^^^^^ @type.builtin
+              ^^^^^^ @variable.other.member
+        any thing;
+        ^^^ @type.builtin
+            ^^^^^ @variable.other.member
+    };
+
+    @nested
+    ^^^^^^^ @attribute
+    union Value switch (State) {
+    ^^^^^ @keyword.storage.type
+          ^^^^^ @type
+                ^^^^^^ @keyword.control.conditional
+        case IDLE:
+        ^^^^ @keyword.control.conditional
+             ^^^^ @constant
+        case robot::MOVING:
+                    ^^^^^^ @constant
+            long number;
+                 ^^^^^^ @variable.other.member
+        default:
+        ^^^^^^^ @keyword.control.conditional
+            string text;
+                   ^^^^ @variable.other.member
+    };
+
+    bitset Flags : base::Bits {
+    ^^^^^^ @keyword.storage.type
+           ^^^^^ @type
+                         ^^^^ @type
+        bitfield<3> low;
+        ^^^^^^^^ @keyword.storage.type
+                    ^^^ @variable.other.member
+        bitfield<4, short> high;
+                           ^^^^ @variable.other.member
+    };
+
+    @bit_bound(8)
+    ^^^^^^^^^^ @attribute
+               ^ @constant.numeric.integer
+    bitmask Colors { @position(0) RED, BLUE };
+    ^^^^^^^ @keyword.storage.type
+            ^^^^^^ @type
+                     ^^^^^^^^^ @attribute
+                                  ^^^ @type.enum.variant
+                                       ^^^^ @type.enum.variant
+
+    struct Later;
+           ^^^^^ @type
+    union After;
+          ^^^^^ @type
+};
+
+@topic("speeds", DDS)
+^^^^^^ @attribute
+       ^^^^^^^^ @string
+                 ^^^ @constant.builtin
+@autoid(HASH) @data_representation(XCDR2 | XML) @try_construct(TRIM) @service(DDS)
+^^^^^^^ @attribute
+        ^^^^ @constant.builtin
+              ^^^^^^^^^^^^^^^^^^^^ @attribute
+                                   ^^^^^ @constant.builtin
+                                           ^^^ @constant.builtin
+                                                ^^^^^^^^^^^^^^ @attribute
+                                                               ^^^^ @constant.builtin
+                                                                     ^^^^^^^^ @attribute
+struct Speed { int64 value; };
+       ^^^^^ @type
+               ^^^^^ @type.builtin
+                     ^^^^^ @variable.other.member
+#endif
+ ^^^^^ @keyword.directive

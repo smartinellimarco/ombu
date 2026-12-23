@@ -1,0 +1,4 @@
+# TODO
+  ^^^^ @comment
+SELECT * WHERE { ?a :b ?c . FILTER regex(?c, "^d+$", "i") }
+                                              ^^^^ @regex

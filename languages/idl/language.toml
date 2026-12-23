@@ -1,0 +1,10 @@
+names = ["omg-idl"]
+files = ["*.idl"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "idl"
+git = "https://github.com/cathaysia/tree-sitter-idl"
+rev = "bba2a7b82ee5a6619463da9871adf4bdc7ff08c6"
+license = "Apache-2.0"

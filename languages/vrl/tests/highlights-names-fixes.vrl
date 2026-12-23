@@ -1,0 +1,19 @@
+size = "text".length
+^^^^ @variable
+     ^ @operator
+       ^^^^^^ @string
+              ^^^^^^ @variable.other.member
+.a = { "b": true }.b
+^ @variable.builtin
+ ^ @variable.other.member
+       ^ @variable.other.member
+        ^ @variable.other.member
+            ^^^^ @constant.builtin.boolean
+.c = r'x+'.d.e[0]
+ ^ @variable.other.member
+     ^^^ @string.regexp
+        ^ @operator
+         ^ @string.regexp
+           ^ @variable.other.member
+             ^ @variable.other.member
+               ^ @constant.numeric.integer

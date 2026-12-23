@@ -1,0 +1,11 @@
+files = ["*.rbs"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["Steepfile", "Gemfile"]
+servers = ["steep"]
+
+[grammar]
+name = "rbs"
+git = "https://github.com/joker1007/tree-sitter-rbs"
+rev = "ff2d91789c0edec421b5c51bad79f59a2abfa81e"
+license = "MIT"

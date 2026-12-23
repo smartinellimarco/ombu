@@ -1,0 +1,101 @@
+#define COMMON_FIELDS \
+^ @keyword.directive
+ ^^^^^^ @keyword.directive
+        ^^^^^^^^^^^^^ @constant
+    long id; \
+    string name;
+#  define SQUARE(x) ((x) * (x))
+          ^^^^^^ @function.macro
+                 ^ @variable.parameter
+
+module Queue<robot::Point, 3> Points;
+^^^^^^ @keyword.storage.type
+       ^^^^^ @namespace
+            ^ @punctuation.bracket
+             ^^^^^ @namespace
+                    ^^^^^ @type
+                           ^ @constant.numeric.integer
+                            ^ @punctuation.bracket
+                              ^^^^^^ @namespace
+
+@topic(name = "speeds", platform = DDS)
+^^^^^^ @attribute
+       ^^^^ @variable.parameter
+            ^ @operator
+              ^^^^^^^^ @string
+                        ^^^^^^^^ @variable.parameter
+                                   ^^^ @constant.builtin
+struct Speed {
+^^^^^^ @keyword.storage.type
+       ^^^^^ @type
+    COMMON_FIELDS
+    ^^^^^^^^^^^^^ @function.macro
+#ifdef WITH_LIMITS
+ ^^^^^ @keyword.directive
+       ^^^^^^^^^^^ @constant
+    @key long long top;
+    ^^^^ @attribute
+         ^^^^ @type.builtin
+                   ^^^ @variable.other.member
+    unsigned  long low;
+    ^^^^^^^^ @type.builtin
+                   ^^^ @variable.other.member
+#endif
+ ^^^^^ @keyword.directive
+    LIMITS(2, 3)
+    ^^^^^^ @function.macro
+           ^ @constant.numeric.integer
+    sequence<@try_construct(TRIM) string<3>, 2> names;
+    ^^^^^^^^ @type.builtin
+             ^^^^^^^^^^^^^^ @attribute
+                            ^^^^ @constant.builtin
+                                  ^^^^^^ @type.builtin
+                                                ^^^^^ @variable.other.member
+    long parts @external[4];
+         ^^^^^ @variable.other.member
+               ^^^^^^^^^ @attribute
+                         ^ @constant.numeric.integer
+};
+
+@robot::hidden
+^ @attribute
+        ^^^^^^ @attribute
+const double TINY = 1.5e-3;
+^^^^^ @keyword.storage.type
+      ^^^^^^ @type.builtin
+             ^^^^ @constant
+                    ^^^^^^ @constant.numeric.float
+const char LETTER = '\x1';
+      ^^^^ @type.builtin
+           ^^^^^^ @constant
+                    ^ @constant.character
+                     ^^^ @constant.character.escape
+
+@service("DDS")
+^^^^^^^^ @attribute
+         ^^^^^ @string
+interface Door {
+^^^^^^^^^ @keyword.storage.type
+          ^^^^ @type
+#ifndef SMALL
+ ^^^^^^ @keyword.directive
+        ^^^^^ @constant
+    void open();
+    ^^^^ @type.builtin
+         ^^^^ @function.method
+#endif
+};
+
+union Value switch (@key uint8) {
+^^^^^ @keyword.storage.type
+      ^^^^^ @type
+            ^^^^^^ @keyword.control.conditional
+                         ^^^^^ @type.builtin
+    case 1: long number;
+    ^^^^ @keyword.control.conditional
+         ^ @constant.numeric.integer
+                 ^^^^^^ @variable.other.member
+    COMMON_BRANCHES
+    ^^^^^^^^^^^^^^^ @function.macro
+};
+#endif

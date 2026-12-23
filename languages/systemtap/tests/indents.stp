@@ -1,0 +1,58 @@
+global reads,
+  writes
+
+@define ago %(
+  gettimeofday_us()
+%)
+
+%{
+  int count;
+%}
+
+function long_one(
+  first,
+  second
+) {
+  if (first)
+    second++
+  else if (second)
+    first++
+  else
+    first--
+  foreach (key in reads)
+    println(key)
+  while (first) {
+    first--
+  }
+  return first +
+    second
+}
+
+probe syscall.read,
+  syscall.write {
+  printf(
+    "%d",
+    pid()
+  )
+  try {
+    next
+  } catch (message) {
+    warn(message)
+  }
+}
+
+probe syscall.open,
+  syscall.close
+{
+  exit()
+}
+
+function second_one()
+{
+  if (first)
+    first++
+  println(first)
+  for (i = 0; i < 2; i++)
+    println(i)
+  return 1
+}

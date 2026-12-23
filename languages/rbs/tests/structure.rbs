@@ -1,0 +1,87 @@
+use A::B
+^ @fold +1
+use C
+# d
+^ @comment.around +1
+^ @fold +1
+^^^ @comment.inside
+# e
+^^^ @comment.inside
+class F
+^ @class.around +6
+^ @definition.class +6
+^ @fold +6
+      ^ @name
+  # g
+  ^^^ @comment.around
+  ^^^ @comment.inside
+  G: Integer
+  ^ @name
+  ^ @class.inside +3
+  ^^^^^^^^^^ @definition.constant
+  attr_reader h: String
+  ^^^^^^^^^^^^^^^^^^^^^ @definition.property
+              ^ @name
+  def i: (String j, Integer k, ?bool l, m: Integer, n: top) -> void
+  ^ @definition.method +1
+  ^ @function.around +1
+      ^ @name
+         ^ @fold +1
+         ^ @function.inside +1
+          ^^^^^^^^ @parameter.inside
+          ^^^^^^^^^ @parameter.around
+                    ^^^^^^^^^ @parameter.around
+                    ^^^^^^^^^ @parameter.inside
+                               ^^^^^^^ @parameter.around
+                                ^^^^^^ @parameter.inside
+                                        ^^^^^^^^^^ @parameter.inside
+                                        ^^^^^^^^^^^ @parameter.around
+                                                    ^^^^^^ @parameter.around
+                                                    ^^^^^^ @parameter.inside
+       | () -> bool
+end
+module O
+^ @class.around +2
+^ @definition.module +2
+^ @fold +2
+       ^ @name
+  def p: (*String q, **String r) -> void
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @class.inside
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+      ^ @name
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.inside
+          ^^^^^^^^^ @parameter.around
+          ^^^^^^^^^ @parameter.inside
+                     ^^^^^^^^^^ @parameter.around
+                     ^^^^^^^^^^ @parameter.inside
+end
+interface _S
+^ @class.around +2
+^ @definition.interface +2
+^ @fold +2
+          ^^ @name
+  def t: () -> void
+  ^^^^^^^^^^^^^^^^^ @class.inside
+  ^^^^^^^^^^^^^^^^^ @definition.method
+  ^^^^^^^^^^^^^^^^^ @function.around
+      ^ @name
+         ^^^^^^^^^^ @function.inside
+end
+type u = { v: Integer, w: String }
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.type
+     ^ @name
+           ^^^^^^^^^^^ @entry.around
+              ^^^^^^^ @entry.inside
+                       ^^^^^^^^^ @entry.around
+                          ^^^^^^ @entry.inside
+type x = [Integer, String]
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.type
+     ^ @name
+          ^^^^^^^ @entry.inside
+          ^^^^^^^^ @entry.around
+                   ^^^^^^ @entry.around
+                   ^^^^^^ @entry.inside
+$yy: Integer
+^^^ @name
+^^^^^^^^^^^^ @definition.variable

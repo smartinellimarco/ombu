@@ -1,0 +1,9 @@
+files = ["*.vrl"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "vrl"
+git = "https://github.com/belltoy/tree-sitter-vrl"
+rev = "8cf3be35891e366087c01bef55d3fe96750997a5"
+license = "MIT"

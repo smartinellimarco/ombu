@@ -1,0 +1,28 @@
+module Shop
+  class Store
+    attr_reader name: String
+
+    def open: (
+      String name,
+      Integer size
+    ) -> void
+
+    def map: [U] () { (T) -> U } -> Array[U]
+           | () -> Enumerator[T]
+
+    interface _Named
+      def name: () -> String
+    end
+  end
+
+  type kind = :a
+            | :b
+
+  type row = {
+    id: Integer,
+    pair: [
+      Integer,
+      String
+    ]
+  }
+end

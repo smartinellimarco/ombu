@@ -1,0 +1,10 @@
+names = ["nut", "vscript"]
+files = ["*.nut", "*.gnut"]
+comments = { line = ["//", "#"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+name = "squirrel"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-squirrel"
+rev = "072c969749e66f000dba35a33c387650e203e96e"
+license = "MIT"

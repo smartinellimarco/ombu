@@ -1,0 +1,66 @@
+VERSION "1.2"
+^^^^^^^ @keyword.storage.type
+        ^^^^^ @string
+prefix a: <http://example.org/a#>
+^^^^^^ @keyword.storage.type
+       ^ @namespace
+          ^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+PREFIX v: <http://example.org/\u0061/>
+^^^^^^ @keyword.storage.type
+       ^ @namespace
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+
+SELECT (group_concat(?tag ; separator=", ") AS ?tags) (sameterm(?x, ?y) AS ?same)
+^^^^^^ @keyword
+        ^^^^^^^^^^^^ @function.builtin
+                     ^ @variable
+                      ^^^ @variable
+                            ^^^^^^^^^ @keyword
+                                     ^ @operator
+                                      ^^ @string
+                                         ^ @string
+                                            ^^ @keyword
+                                                ^^^^ @variable
+                                                       ^^^^^^^^ @function.builtin
+                                                                 ^ @variable
+                                                                     ^ @variable
+                                                                            ^^^^ @variable
+WHERE {
+^^^^^ @keyword
+  ?x a:b a:c ; a a:D ; v:near [ v:in/v:next ?y ] .
+       ^ @variable.other.member
+           ^ @constant
+               ^ @keyword.operator
+                   ^ @type
+                         ^^^^ @variable.other.member
+                                  ^^ @variable.other.member
+                                    ^ @operator
+                                       ^^^^ @variable.other.member
+  << ?x v:knows ?y ~ v:fact >> v:since 2020 .
+  ^ @punctuation.bracket
+          ^^^^^ @variable.other.member
+                   ^ @operator
+                       ^^^^ @constant
+                            ^ @punctuation.bracket
+                                 ^^^^^ @variable.other.member
+                                       ^^^^ @constant.numeric.integer
+  ?x v:said <<( ?y v:is TRUE )>> ~ _:r {| v:by "Ann\u0041"@en--ltr |} .
+       ^^^^ @variable.other.member
+                     ^^ @variable.other.member
+                        ^^^^ @constant.builtin.boolean
+                                   ^^^ @label
+                                        ^ @punctuation.bracket
+                                            ^^ @variable.other.member
+                                               ^^^^ @string
+                                                   ^^^^^^ @constant.character.escape
+                                                          ^^^^^^^^ @attribute
+  LATERAL { SELECT ?y { ?x v:tag ?tag } LIMIT 1 }
+  ^^^^^^^ @keyword
+                             ^^^ @variable.other.member
+                                        ^^^^^ @keyword
+                                              ^ @constant.numeric.integer
+  FILTER (!!isTriple(?x))
+  ^^^^^^ @keyword
+          ^^ @operator
+            ^^^^^^^^ @function.builtin
+}

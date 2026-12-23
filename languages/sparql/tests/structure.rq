@@ -1,0 +1,40 @@
+PREFIX z: <http://example.org/a#>
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.module
+       ^^ @name
+# b
+^ @comment.around +1
+^ @fold +1
+^^^ @comment.inside
+# c
+^^^ @comment.inside
+SELECT ?d
+^ @function.around +7
+WHERE {
+      ^ @fold +6
+  ?d z:e ?f ;
+  ^ @fold +1
+  ^ @function.inside +4
+     ^^^^^^^^ @entry.around
+         ^^ @entry.inside
+    z:g ?h , ?i .
+    ^^^^^^^^^^^ @entry.around
+        ^^^^^^^ @entry.inside
+  FILTER z:j(?f, ?h)
+             ^^ @parameter.inside
+             ^^^ @parameter.around
+                 ^^ @parameter.around
+                 ^^ @parameter.inside
+  FILTER (?f IN (1, 2))
+                 ^ @parameter.inside
+                 ^^ @parameter.around
+                    ^ @parameter.around
+                    ^ @parameter.inside
+  VALUES ?f { 1 }
+}
+
+CONSTRUCT WHERE {
+^ @function.around +2
+  ?k z:l (1 2) .
+     ^^^^^^^^^ @entry.around
+         ^^^^^ @entry.inside
+}

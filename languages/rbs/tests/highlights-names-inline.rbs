@@ -1,0 +1,64 @@
+# @rbs size: Integer -- the size of it
+^ @comment.line
+  ^^^^ @comment.line
+       ^^^^ @variable.parameter
+             ^^^^^^^ @type
+                     ^^ @comment.line.documentation
+                        ^^^ @comment.line.documentation
+                            ^^^^ @comment.line.documentation
+                                 ^^ @comment.line.documentation
+                                    ^^ @comment.line.documentation
+# @rbs &block: ? (String) -> void -- called once
+       ^ @operator
+        ^^^^^ @variable.parameter
+               ^ @operator
+                  ^^^^^^ @type
+                          ^^ @operator
+                             ^^^^ @type.builtin
+                                     ^^^^^^ @comment.line.documentation
+                                            ^^^^ @comment.line.documentation
+# @rbs *rest: Array[Integer]
+       ^ @operator
+        ^^^^ @variable.parameter
+              ^^^^^ @type
+# @rbs **options: Hash[Symbol, bool]
+       ^^ @operator
+         ^^^^^^^ @variable.parameter
+                  ^^^^ @type
+                       ^^^^^^ @type
+                               ^^^^ @type.builtin
+# @rbs !return: String?
+       ^ @variable.parameter
+        ^^^^^^ @variable.parameter
+# @rbs @name: String
+       ^ @variable.other.member
+        ^^^^ @variable.other.member
+# @rbs inherits Array[String]
+       ^^^^^^^^ @keyword
+# @rbs module-self _Each[String]
+       ^^^^^^ @keyword
+             ^ @keyword
+              ^^^^ @keyword
+                   ^^^^^ @type
+# @rbs generic unchecked in T < Object -- what it holds
+       ^^^^^^^ @keyword
+               ^^^^^^^^^ @keyword.storage.modifier
+                         ^^ @keyword.storage.modifier
+                            ^ @type.parameter
+                              ^ @operator
+                                ^^^^^^ @type
+                                          ^^^^ @comment.line.documentation
+                                                  ^^^^^ @comment.line.documentation
+# @rbs override
+       ^^^^^^^^ @keyword
+# @rbs skip
+       ^^^^ @keyword
+#: [T] (T, ?mode: false) -> T
+^^ @comment.line
+        ^ @type
+            ^^^^ @variable.parameter
+                  ^^^^^ @constant.builtin.boolean
+#| | (Integer) -> nil
+^^ @comment.line
+   ^ @operator
+                  ^^^ @type.builtin

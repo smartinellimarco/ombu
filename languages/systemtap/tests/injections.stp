@@ -1,0 +1,9 @@
+# TODO
+  ^^^^ @comment
+%{
+#include <linux/fs.h>
+ ^^^^^^^ @c
+%}
+%( kernel_v >= "4.0" %? global sockets %: %( arch == "x" %? global other %) %)
+                        ^^^^^^ @systemtap
+                                                            ^^^^^^ @systemtap

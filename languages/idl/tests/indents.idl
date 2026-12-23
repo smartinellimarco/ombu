@@ -1,0 +1,48 @@
+module robot {
+    enum State {
+        IDLE,
+        MOVING
+    };
+
+    @final
+    struct Point {
+        long x;
+        @range(
+            min = 0,
+            max = 10
+        )
+        long y;
+    };
+
+    union Value switch (State) {
+        case IDLE:
+            long number;
+        case MOVING:
+        case STOPPED:
+            string text;
+        default:
+            boolean nothing;
+    };
+
+    exception Broken {
+        string reason;
+    };
+
+    interface Door {
+        void open(
+            in long speed,
+            out boolean done
+        ) raises (
+            Broken
+        );
+    };
+};
+
+@nested
+module other
+{
+    interface Window
+    {
+        void close();
+    };
+};

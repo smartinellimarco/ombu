@@ -1,0 +1,160 @@
+use Shop::Order, Shop::Item as Thing, Tools::*
+^^^ @keyword.control.import
+    ^^^^ @namespace
+          ^^^^^ @type
+                       ^^^^ @type
+                            ^^ @keyword.control.import
+                               ^^^^^ @type
+                                      ^^^^^ @namespace
+                                             ^ @operator
+
+# the types of a shop
+^ @comment.line
+  ^^^ @comment.line
+      ^^^^^ @comment.line
+            ^^ @comment.line
+               ^ @comment.line
+                 ^^^^ @comment.line
+%a{pure} class Shop::Store[unchecked out T < _Named] < Base[T]
+^^^^^^^^ @attribute
+         ^^^^^ @keyword.storage.type
+                     ^^^^^ @type
+                           ^^^^^^^^^ @keyword.storage.modifier
+                                     ^^^ @keyword.storage.modifier
+                                         ^ @type.parameter
+                                           ^ @operator
+                                             ^^^^^^ @type
+                                                       ^^^^ @type
+                                                            ^ @type
+  include Enumerable[T]
+  ^^^^^^^ @keyword
+          ^^^^^^^^^^ @type
+  extend Shop::Finders
+  ^^^^^^ @keyword
+               ^^^^^^^ @type
+  prepend _Loud
+  ^^^^^^^ @keyword
+          ^^^^^ @type
+
+  LIMIT: Integer
+  ^^^^^ @constant
+         ^^^^^^^ @type
+  @items: Array[T]
+  ^ @variable.other.member
+   ^^^^^ @variable.other.member
+          ^^^^^ @type
+  @@count: 12
+  ^^ @variable.other.member
+    ^^^^^ @variable.other.member
+           ^^ @constant.numeric.integer
+  self.@all: Hash[Symbol, untyped]
+  ^^^^ @variable.builtin
+        ^^^ @variable.other.member
+             ^^^^ @type
+                  ^^^^^^ @type
+                          ^^^^^^^ @type.builtin
+
+  attr_reader name: String
+  ^^^^^^^^^^^ @keyword
+              ^^^^ @variable.other.member
+                    ^^^^^^ @type
+  attr_accessor self.size (@size): Integer?
+  ^^^^^^^^^^^^^ @keyword
+                     ^^^^ @variable.other.member
+                                          ^ @operator
+  private attr_writer owner (): ::Shop::Owner
+  ^^^^^^^ @keyword.storage.modifier
+          ^^^^^^^^^^^ @keyword
+                      ^^^^^ @variable.other.member
+                                        ^^^^^ @type
+
+  def initialize: (String name, ?Integer size, *untyped rest, mode: :fast | :slow, ?owner: Person, **top others) -> void
+  ^^^ @keyword.function
+      ^^^^^^^^^^ @function.method
+                          ^^^^ @variable.parameter
+                                         ^^^^ @variable.parameter
+                                                        ^^^^ @variable.parameter
+                                                              ^^^^ @variable.parameter
+                                                                    ^^^^^ @string.special.symbol
+                                                                          ^ @operator
+                                                                            ^^^^^ @string.special.symbol
+                                                                                    ^^^^^ @variable.parameter
+                                                                                           ^^^^^^ @type
+                                                                                                   ^^ @operator
+                                                                                                     ^^^ @type.builtin
+                                                                                                         ^^^^^^ @variable.parameter
+                                                                                                                 ^^ @operator
+                                                                                                                    ^^^^ @type.builtin
+  def self.open: () { (File file) -> void } -> bool
+           ^^^^ @function.method
+                       ^^^^ @type
+                            ^^^^ @variable.parameter
+                                               ^^^^ @type.builtin
+               | [U] (?) ?{ (self) [self: T] -> U } -> U
+                  ^ @type.parameter
+                      ^ @type.builtin
+                                                ^ @type
+  def self?.close: () -> nil
+            ^^^^^ @function.method
+                         ^^^ @type.builtin
+  def empty?: () -> bool
+      ^^^^^ @function.method
+           ^ @function.method
+  def name=: (String) -> String
+      ^^^^ @function.method
+          ^ @function.method
+  def <=>: (instance other) -> (1 | 0 | nil)
+      ^^^ @function.method
+            ^^^^^^^^ @type.builtin
+                     ^^^^^ @variable.parameter
+                                ^ @constant.numeric.integer
+                                    ^ @constant.numeric.integer
+  def []: %a{pure} (Integer) -> T
+      ^^ @function.method
+  public
+  ^^^^^^ @keyword.storage.modifier
+  def each: ...
+      ^^^^ @function.method
+            ^^^ @operator
+  alias length size
+  ^^^^^ @keyword
+        ^^^^^^ @function.method
+               ^^^^ @function.method
+  alias self.build self.open
+             ^^^^^ @function.method
+end
+^^^ @keyword.storage.type
+
+module Shop::Finders : _Each[Item], Object
+^^^^^^ @keyword.storage.type
+                       ^^^^^ @type
+                                    ^^^^^^ @type
+  class Local = Shop::Local
+        ^^^^^ @type
+              ^ @operator
+  module Inner = Shop::Inner
+         ^^^^^ @type
+end
+
+interface _Named
+^^^^^^^^^ @keyword.storage.type
+  def name: () -> "a\tb"
+                  ^^ @string
+                    ^^ @constant.character.escape
+                      ^^ @string
+end
+
+type names = [String, Symbol] | { id: Integer, ?tag: true }
+^^^^ @keyword.storage.type
+     ^^^^^ @type
+                                  ^^ @string.special.symbol
+                                                ^^^ @string.special.symbol
+                                                     ^^^^ @constant.builtin.boolean
+type maker[T] = ^(T) -> singleton(Store) & _Named
+     ^^^^^ @type
+                ^ @operator
+                        ^^^^^^^^^ @keyword
+                                         ^ @operator
+$counter: class
+^^^^^^^^ @variable
+          ^^^^^ @type.builtin

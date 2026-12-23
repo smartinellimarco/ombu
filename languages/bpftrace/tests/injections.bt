@@ -1,0 +1,7 @@
+#include <linux/fs.h>
+ ^^^^^^^ @c
+struct point { int x; };
+               ^^^ @c
+// TODO
+   ^^^^ @comment
+BEGIN { exit() }

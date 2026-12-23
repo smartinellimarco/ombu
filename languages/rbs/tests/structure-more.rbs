@@ -1,0 +1,24 @@
+class A
+^ @class.around +2
+^ @definition.class +2
+^ @fold +2
+      ^ @name
+  def b: (?Integer c, *String d, Symbol e, f: Integer, ?g: bool, ?h: top) -> void
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @class.inside
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+      ^ @name
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.inside
+          ^^^^^^^^^^ @parameter.around
+           ^^^^^^^^^ @parameter.inside
+                      ^^^^^^^^^ @parameter.around
+                      ^^^^^^^^^ @parameter.inside
+                                 ^^^^^^^^ @parameter.around
+                                 ^^^^^^^^ @parameter.inside
+                                           ^^^^^^^^^^ @parameter.inside
+                                           ^^^^^^^^^^^ @parameter.around
+                                                       ^^^^^^^^^ @parameter.around
+                                                        ^^^^^^^ @parameter.inside
+                                                                 ^^^^^^^ @parameter.around
+                                                                  ^^^^^^ @parameter.inside
+end

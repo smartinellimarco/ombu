@@ -1,0 +1,130 @@
+# the events of a shop
+^ @comment.line
+  ^^^ @comment.line
+      ^^^^^^ @comment.line
+             ^^ @comment.line
+                ^ @comment.line
+                  ^^^^ @comment.line
+. = parse_json!(string!(.message))
+^ @variable.builtin
+  ^ @operator
+    ^^^^^^^^^^ @function.builtin
+              ^ @operator
+                ^^^^^^ @function.builtin
+                         ^^^^^^^ @variable.other.member
+.order."user id" = to_int(.items[0].id) ?? 0
+ ^^^^^ @variable.other.member
+       ^ @variable.other.member
+        ^^^^ @variable.other.member
+             ^^ @variable.other.member
+                   ^^^^^^ @function.builtin
+                           ^^^^^ @variable.other.member
+                                 ^ @constant.numeric.integer
+                                        ^^ @operator
+.if = %kafka.topic
+ ^^ @variable.other.member
+      ^ @variable.builtin
+       ^^^^^ @variable.other.member
+             ^^^^^ @variable.other.member
+del(.password, compact: true)
+^^^ @function.builtin
+     ^^^^^^^^ @variable.other.member
+               ^^^^^^^ @variable.parameter
+                        ^^^^ @constant.builtin.boolean
+
+level, err = parse_syslog(.message)
+^^^^^ @variable
+       ^^^ @variable
+             ^^^^^^^^^^^^ @function.builtin
+if err != null && !is_string(level) || .retries >= 3 {
+^^ @keyword.control.conditional
+       ^^ @operator
+          ^^^^ @constant.builtin
+               ^^ @operator
+                   ^^^^^^^^^ @function.builtin
+                                    ^^ @operator
+                                        ^^^^^^^ @variable.other.member
+                                                ^^ @operator
+                                                   ^ @constant.numeric.integer
+  abort "no level"
+  ^^^^^ @keyword.control.exception
+        ^^^ @string
+            ^^^^^^ @string
+} else if (count = 2 * 1.5; count > 1) {
+  ^^^^ @keyword.control.conditional
+           ^^^^^ @variable
+                   ^ @constant.numeric.integer
+                     ^ @operator
+                       ^^^ @constant.numeric.float
+                                  ^ @operator
+                                    ^ @constant.numeric.integer
+  log("got {{ count }} of them\n", level: "info")
+  ^^^ @function.builtin
+      ^^^^ @string
+           ^^ @punctuation.special
+                    ^^ @punctuation.special
+                       ^^ @string
+                          ^^^^ @string
+                              ^^ @constant.character.escape
+                                ^ @string
+                                   ^^^^^ @variable.parameter
+                                          ^^^^^^ @string
+} else {
+  _ = 1 + 2 - 3 / 4
+  ^ @variable.builtin
+        ^ @operator
+            ^ @operator
+                ^ @operator
+                  ^ @constant.numeric.integer
+  return .
+  ^^^^^^ @keyword.control.return
+}
+
+.tags |= { "env": "prod", "sizes": [1, 2], "none": null }
+ ^^^^ @variable.other.member
+      ^^ @operator
+            ^^^ @variable.other.member
+                  ^^^^^^ @string
+                           ^^^^^ @variable.other.member
+                                            ^^^^ @variable.other.member
+.path = replace(.url, r'^/(\w+)\'s', s'it\'s')
+ ^^^^ @variable.other.member
+        ^^^^^^^ @function.builtin
+                 ^^^ @variable.other.member
+                      ^^ @string.regexp
+                        ^ @operator
+                         ^ @string.regexp
+                           ^^ @constant.character.escape
+                               ^^ @constant.character.escape
+                                 ^^ @string.regexp
+                                     ^^^^ @string
+                                           ^^ @string
+.at = t'2021-02-11T10:32:50Z'
+ ^^ @variable.other.member
+      ^^^^^^^^^^^^^^^^^^^^^^^ @constant.numeric
+.known = level < 5 || level <= 6 || (level == 7)
+ ^^^^^ @variable.other.member
+               ^ @operator
+                 ^ @constant.numeric.integer
+                            ^^ @operator
+                               ^ @constant.numeric.integer
+                                           ^^ @operator
+                                              ^ @constant.numeric.integer
+.names = map_values(.names) -> |_, value| {
+ ^^^^^ @variable.other.member
+         ^^^^^^^^^^ @function.builtin
+                            ^^ @operator
+                               ^ @punctuation.bracket
+                                   ^^^^^ @variable.parameter
+  upcase(value)
+  ^^^^^^ @function.builtin
+}
+for_each([1]) -> || { null }
+^^^^^^^^ @function.builtin
+.meta = .left | .right; .last = false
+ ^^^^ @variable.other.member
+         ^^^^ @variable.other.member
+              ^ @operator
+                 ^^^^^ @variable.other.member
+                         ^^^^ @variable.other.member
+                                ^^^^^ @constant.builtin.boolean

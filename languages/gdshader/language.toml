@@ -1,0 +1,12 @@
+names = ["gdshaderinc", "godot-shader"]
+files = ["*.gdshader", "*.gdshaderinc", { glob = "*.shader", contains = '(?m)^\s*shader_type\s+\w+\s*;' }]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+roots = ["project.godot"]
+servers = ["gdshader-lsp"]
+
+[grammar]
+name = "gdshader"
+git = "https://github.com/airblast-dev/tree-sitter-gdshader"
+rev = "68268631c8b6dc093985f1246b099f81b30ea7d1"
+license = "MIT"

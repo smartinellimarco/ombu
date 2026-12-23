@@ -1,0 +1,24 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -421,6 +421,20 @@
+     return scan_body(scanner, lexer);
+   }
+ 
++  // "{$a}"
++  if (expected[EMBEDDED_OPENING_BRACE] && !expected[HEREDOC_BODY] && peek() == '{') {
++    next();
++    stop();
++
++    if (peek() != '$') {
++      return false;
++    }
++
++    next();
++    set(EMBEDDED_OPENING_BRACE);
++    return is_identifier_start_char(peek());
++  }
++
+   if (expected[HEREDOC_START]) {
+     return scan_start(scanner, lexer);
+   }

@@ -1,0 +1,39 @@
+# a
+^ @comment.around +1
+^ @fold +1
+^^^ @comment.inside
+# b
+^^^ @comment.inside
+c = d(e, f: 1)
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^^^^ @parameter.around
+         ^^^^ @parameter.inside
+g = [1, 2]
+     ^ @entry.inside
+     ^^ @entry.around
+        ^ @entry.around
+        ^ @entry.inside
+h = {
+    ^ @fold +3
+  "i": 1,
+  ^^^^^^^ @entry.around
+       ^ @entry.inside
+  "j": k
+  ^^^^^^ @entry.around
+       ^ @entry.inside
+}
+l = m(n) -> |o, p| {
+      ^ @parameter.around
+      ^ @parameter.inside
+         ^ @function.around +2
+             ^ @parameter.inside
+             ^^ @parameter.around
+                ^ @parameter.around
+                ^ @parameter.inside
+                   ^ @fold +2
+                   ^ @function.inside +2
+  q(o)
+    ^ @parameter.around
+    ^ @parameter.inside
+}

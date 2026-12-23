@@ -1,0 +1,24 @@
+@prefix : <http://example.org/> .
+^ @keyword.storage.type
+ ^^^^^^ @keyword.storage.type
+          ^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+
+:people {
+ ^^^^^^ @constant
+    :ana :knows :luis .
+     ^^^ @constant
+          ^^^^^ @variable.other.member
+                 ^^^^ @constant
+    :luis :knows :ana
+}
+
+GRAPH _:g { :a :b 1 . }
+^^^^^ @keyword
+      ^^^ @label
+             ^ @constant
+                ^ @variable.other.member
+                  ^ @constant.numeric.integer
+{ :c a :D }
+   ^ @constant
+     ^ @keyword.operator
+        ^ @type

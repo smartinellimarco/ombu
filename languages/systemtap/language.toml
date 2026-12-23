@@ -1,0 +1,11 @@
+names = ["stap", "stp"]
+files = ["*.stp", "*.stpm"]
+shebangs = ["stap"]
+comments = { line = ["#", "//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "systemtap"
+git = "https://github.com/ok-ryoko/tree-sitter-systemtap"
+rev = "f2b378a9af0b7e1192cff67a5fb45508c927205d"
+license = "MIT"

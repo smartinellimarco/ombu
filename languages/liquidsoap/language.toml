@@ -1,0 +1,11 @@
+names = ["liq"]
+files = ["*.liq"]
+shebangs = ["liquidsoap"]
+comments = { line = ["#"], block = [["#<", ">#"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "liquidsoap"
+git = "https://github.com/savonet/tree-sitter-liquidsoap"
+rev = "270e01c2b590b79d48955df1e02b8431ae9d5356"
+license = "MIT"

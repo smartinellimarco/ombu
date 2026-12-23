@@ -1,0 +1,13 @@
+names = ["rq"]
+files = [
+    "*.sparql", "*.rq",
+    { glob = "*.ru", contains = '(?im)^\s*((prefix|base|load|clear|drop|create|with)\s.*[<:]|(insert|delete)\b)' },
+]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "sparql"
+git = "https://github.com/GordianDziwis/tree-sitter-sparql"
+rev = "1ef52d35a73a2a5f2e433ecfd1c751c1360a923b"
+license = "MIT"

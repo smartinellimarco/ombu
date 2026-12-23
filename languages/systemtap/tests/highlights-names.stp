@@ -1,0 +1,250 @@
+#!/usr/bin/env stap
+^^^ @keyword.directive
+   ^^^ @keyword.directive
+      ^ @keyword.directive
+       ^^^ @keyword.directive
+           ^^^ @keyword.directive
+               ^^^^ @keyword.directive
+# who reads the most
+^ @comment.line
+  ^^^ @comment.line
+      ^^^^^ @comment.line
+            ^^^ @comment.line
+                ^^^^ @comment.line
+// since the start
+^^ @comment.line
+   ^^^^^ @comment.line
+             ^^^^^ @comment.line
+/* and for
+^^ @comment.block
+   ^^^ @comment.block
+       ^^^ @comment.block
+   how long */
+   ^^^ @comment.block
+       ^^^^ @comment.block
+            ^^ @comment.block
+global reads%[1000], started, limit_ms = 0x10, name = "x" "y"
+^^^^^^ @keyword.storage.type
+       ^^^^^ @variable
+            ^ @operator
+              ^^^^ @constant.numeric.integer
+                     ^^^^^^^ @variable
+                              ^^^^^^^^ @variable
+                                       ^ @operator
+                                         ^^^^ @constant.numeric.integer
+                                               ^^^^ @variable
+                                                      ^^^ @string
+                                                          ^^^ @string
+private global old
+^^^^^^^ @keyword.storage.modifier
+               ^^^ @variable
+
+@define ago(from) %( (gettimeofday_us() - @from) %)
+^ @keyword.directive
+ ^^^^^^ @keyword.directive
+        ^^^ @function.macro
+            ^^^^ @variable.parameter
+                  ^^ @keyword.directive
+                                                 ^^ @keyword.directive
+
+%{
+^^ @keyword.directive
+#include <linux/fs.h>
+^ @keyword.control.import
+ ^^^^^^^ @keyword.control.import
+         ^^^^^^^^^^^^ @string.special.path
+%}
+^^ @keyword.directive
+
+%( kernel_v >= "4.0" && CONFIG_NET == "y" %?
+   ^^^^^^^^ @constant.builtin
+            ^^ @operator
+               ^^^^^ @string
+                     ^^ @operator
+                        ^^^^^^^^^^ @constant.builtin
+                                   ^^ @operator
+                                          ^^ @keyword.directive
+global sockets
+       ^^^^^^^ @variable
+%: %( arch != "x86_64" %? global other %) %)
+^^ @keyword.directive
+      ^^^^ @constant.builtin
+           ^^ @operator
+              ^^^^^^^^ @string
+                                 ^^^^^ @variable
+
+private function name_of:string (task:long, short) {
+        ^^^^^^^^ @keyword.function
+                 ^^^^^^^ @function
+                         ^^^^^^ @type.builtin
+                                 ^^^^ @variable.parameter
+                                      ^^^^ @type.builtin
+                                            ^^^^^ @variable.parameter
+  if (short) return task_execname(task)
+  ^^ @keyword.control.conditional
+             ^^^^^^ @keyword.control.return
+                    ^^^^^^^^^^^^^ @function.builtin
+  else return sprintf("%s\t[%d]", execname(), pid())
+  ^^^^ @keyword.control.conditional
+              ^^^^^^^ @function.builtin
+                      ^^^ @string
+                         ^^ @constant.character.escape
+                           ^^^^^ @string
+                                  ^^^^^^^^ @function.builtin
+                                              ^^^ @function.builtin
+}
+
+function flags:long (file:long) %{ STAP_RETVALUE = 1; %}
+         ^^^^^ @function
+                     ^^^^ @variable.parameter
+                                   ^^^^^^^^^^^^^ @constant
+                                                   ^ @constant.numeric.integer
+
+probe reader.open = syscall.{open, openat}.return ?, kernel.function("vfs_*@fs/*.c")! {
+^^^^^ @keyword.function
+      ^^^^^^ @function
+             ^^^^ @function
+                    ^^^^^^^ @function
+                                   ^^^^^^ @function
+                                           ^^^^^^ @function
+                                                  ^ @operator
+                                                     ^^^^^^ @function
+                                                            ^^^^^^^^ @function
+                                                                     ^^^^^^^^^^^^^^ @string
+                                                                                    ^ @operator
+  name = user_string($filename)
+         ^^^^^^^^^^^ @function.builtin
+                     ^^^^^^^^^ @variable.builtin
+}, { delete started[tid()] }
+     ^^^^^^ @keyword.operator
+                    ^^^ @function.builtin
+
+probe reader.open += timer.ms(100) if (limit_ms > 0) { next }
+                  ^^ @operator
+                     ^^^^^ @function
+                           ^^ @function
+                              ^^^ @constant.numeric.integer
+                                                ^ @operator
+                                                  ^ @constant.numeric.integer
+                                                       ^^^^ @keyword.control.return
+
+probe begin, end {
+      ^^^^^ @function
+             ^^^ @function
+  started[tid(), cpu()] = @ago(started)
+                 ^^^ @function.builtin
+                          ^ @function.macro
+  reads[name_of(task_current(), 1)] <<< $count
+                ^^^^^^^^^^^^ @function.builtin
+                                    ^^^ @operator
+                                        ^^^^^^ @variable.builtin
+  bytes = @cast($file, "file", "kernel")->f_pos . "b"
+  ^^^^^ @variable
+          ^ @function.builtin
+           ^^^^ @function.builtin
+                ^^^^^ @variable.builtin
+                       ^^^^^^ @string
+                               ^^^^^^^^ @string
+                                        ^^ @operator
+                                          ^^^^^ @variable.other.member
+                                                ^ @operator
+                                                  ^^^ @string
+  for (i = 0; i < 10 && !(i == $1); i++) {
+  ^^^ @keyword.control.repeat
+       ^ @variable
+                ^ @operator
+                  ^^ @constant.numeric.integer
+                               ^^ @variable.builtin
+                                     ^^ @operator
+    if (i in started) continue
+          ^^ @keyword.operator
+                      ^^^^^^^^ @keyword.control.repeat
+    else break
+         ^^^^^ @keyword.control.repeat
+  }
+  while (@defined($return) && bytes =~ "^a" || bytes !~ "b$") bytes -= -1
+  ^^^^^ @keyword.control.repeat
+          ^^^^^^^ @function.builtin
+                  ^^^^^^^ @variable.builtin
+                                    ^^ @operator
+                                       ^^^^ @string
+                                            ^^ @operator
+                                                     ^^ @operator
+                                                        ^^^^ @string
+                                                                    ^^ @operator
+                                                                       ^ @operator
+  foreach ([who+, when] in reads- limit 5) printf("%d", @count(reads[who, when]))
+  ^^^^^^^ @keyword.control.repeat
+            ^^^ @variable
+               ^ @operator
+                  ^^^^ @variable
+                        ^^ @keyword.control.repeat
+                                  ^^^^^ @keyword
+                                        ^ @constant.numeric.integer
+                                           ^^^^^^ @function.builtin
+                                                  ^^^^ @string
+                                                         ^^^^^ @function.builtin
+  foreach (total = key in reads @sum) println(total ? key : @1)
+           ^^^^^ @variable
+                   ^^^ @variable
+                                 ^^^ @function.builtin
+                                      ^^^^^^^ @function.builtin
+                                                          ^ @operator
+                                                            ^ @variable.builtin
+                                                             ^ @variable.builtin
+  try { probe_exit(~old & 1 | 2 ^ 3, $$parms, $file$) } catch (message) { warn(message) }
+  ^^^ @keyword.control.exception
+        ^^^^^^^^^^ @function
+                   ^ @operator
+                        ^ @operator
+                            ^ @operator
+                              ^ @constant.numeric.integer
+                                ^ @operator
+                                  ^ @constant.numeric.integer
+                                     ^^^^^^^ @variable.builtin
+                                              ^^^^^^ @variable.builtin
+                                                        ^^^^^ @keyword.control.exception
+                                                               ^^^^^^^ @variable
+                                                                          ^^^^ @function.builtin
+  @log_it("done", 1 << 2, 8 >> 1, 5 % 2 * 3 / 1 + 4)
+   ^^^^^^ @function.macro
+          ^^^^^^ @string
+                    ^^ @operator
+                          ^ @constant.numeric.integer
+                            ^^ @operator
+                                        ^ @operator
+                                            ^ @operator
+                                                  ^ @constant.numeric.integer
+  exit();
+  ^^^^ @function.builtin
+}
+
+function log:long (message:string) {
+         ^^^ @function
+                   ^^^^^^^ @variable.parameter
+  total %= 1; total &= 2; total *= 3; total -= 4; total /= 5; total <<= 6; total >>= 7; total ^= 8; total |= 9
+        ^^ @operator
+                    ^^ @operator
+                                ^^ @operator
+                                                        ^^ @operator
+                                                                    ^^^ @operator
+                                                                        ^ @constant.numeric.integer
+                                                                                 ^^^ @operator
+                                                                                     ^ @constant.numeric.integer
+                                                                                              ^^ @operator
+                                                                                                          ^^ @operator
+                                                                                                             ^ @constant.numeric.integer
+  message .= task->message . ($file)$ . ($file)$$
+          ^^ @operator
+             ^^^^ @variable
+                   ^^^^^^^ @variable.other.member
+                                    ^ @operator
+                                               ^^ @operator
+  total--
+       ^^ @operator
+  return total <= 2
+               ^^ @operator
+}
+
+probe never { log("x") }
+      ^^^^^ @function

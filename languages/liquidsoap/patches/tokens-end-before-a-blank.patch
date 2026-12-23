@@ -1,0 +1,40 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -207,6 +207,9 @@
+   if (valid_symbols[RAW_STRING])
+     state = START;
+ 
++  /* A name ends before the blank after it. */
++  lexer->mark_end(lexer);
++
+   START_LEXER();
+   eof = lexer->eof(lexer);
+   array_clear(&config->lookahead);
+@@ -340,13 +343,15 @@
+     END_STATE();
+ 
+   case IN_FLOAT_NO_LBRA_OR_EXP:
++    lexer->mark_end(lexer);
++
+     if (lookahead == 'e' || lookahead == 'E') {
+       ADVANCE(IN_FLOAT_EXP);
+     }
+ 
+   case IN_FLOAT_NO_LBRA:
+     if (is_space(&config->lookahead)) {
+-      SKIP(IN_FLOAT_NO_LBRA);
++      ADVANCE(IN_FLOAT_NO_LBRA);
+     }
+ 
+     if (lookahead == '{') {
+@@ -359,7 +364,8 @@
+       END_STATE();
+     }
+ 
+-    ACCEPT_TOKEN(FLOAT_NO_LBRA);
++    result = 1;
++    lexer->result_symbol = FLOAT_NO_LBRA;
+     config->no_uminus = 1;
+     END_STATE();
+ 

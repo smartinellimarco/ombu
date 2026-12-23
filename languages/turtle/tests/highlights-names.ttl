@@ -1,0 +1,65 @@
+# a town and its people
+^ @comment.line
+  ^ @comment.line
+    ^^^^ @comment.line
+         ^^^ @comment.line
+             ^^^ @comment.line
+                 ^^^^^^ @comment.line
+@base <http://example.org/> .
+^ @keyword.storage.type
+ ^^^^ @keyword.storage.type
+      ^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+@prefix town: <http://example.org/town#> .
+ ^^^^^^ @keyword.storage.type
+        ^^^^ @namespace
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+PREFIX : <#>
+^^^^^^ @keyword.storage.type
+         ^^^ @string.special.url
+base <http://example.org/b\u00e9>
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+
+town:Lima a town:City, :Place ;
+     ^^^^ @constant
+          ^ @keyword.operator
+                 ^^^^ @type
+                        ^^^^^ @type
+    town:name "Lima\t"@es-PE , 'L'^^town:Code , """a "b" c""" ;
+         ^^^^ @variable.other.member
+              ^^^^^ @string
+                   ^^ @constant.character.escape
+                     ^ @string
+                      ^^^^^^ @attribute
+                               ^^^ @string
+                                  ^^ @operator
+                                         ^^^^ @type
+                                                ^^^^ @string
+                                                     ^^^ @string
+                                                         ^^^^ @string
+    town:people 10 , 9.5 , -1e6 , true ;
+         ^^^^^^ @variable.other.member
+                ^^ @constant.numeric.integer
+                     ^^^ @constant.numeric.float
+                           ^^^^ @constant.numeric.float
+                                  ^^^^ @constant.builtin.boolean
+    town:mayor [ a :Person ; :name "Ana" ] ;
+         ^^^^^ @variable.other.member
+                    ^^^^^^ @type
+                                   ^^^^^ @string
+    town:streets (:first <second> _:b0) .
+         ^^^^^^^ @variable.other.member
+                   ^^^^^ @constant
+                         ^^^^^^^^ @string.special.url
+                                  ^^^^ @label
+_:b0 :of town:Lima ; .
+      ^^ @variable.other.member
+<#anchor> town:near [] .
+^^^^^^^^^ @string.special.url
+               ^^^^ @variable.other.member
+[ :lost false ] :in <http://example.org/sea> .
+   ^^^^ @variable.other.member
+        ^^^^^ @constant.builtin.boolean
+                 ^^ @variable.other.member
+                    ^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+[ :alone true ] .
+   ^^^^^ @variable.other.member

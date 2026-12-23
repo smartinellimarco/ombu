@@ -1,0 +1,27 @@
+SELECT ?name
+  ?email
+WHERE {
+  ?person a foaf:Person ;
+    foaf:name ?name ,
+      ?other ;
+    foaf:address [
+      foaf:city "x" ;
+      foaf:street "y"
+    ] .
+  OPTIONAL {
+    ?person foaf:mbox ?email .
+  }
+  FILTER (
+    ?name != "x" &&
+    ?email != "y"
+  )
+  VALUES (?a ?b) {
+    (1 2)
+    (3 4)
+  }
+}
+ORDER BY ?name
+
+CONSTRUCT WHERE {
+  ?a :b 1 .
+}

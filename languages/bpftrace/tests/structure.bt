@@ -1,0 +1,74 @@
+import "a.bt";
+^ @fold +1
+import "b.bt";
+struct c {
+^ @class.around +2
+^ @definition.struct +2
+^ @fold +2
+       ^ @name
+         ^ @class.inside +2
+  int d;
+};
+let @e = hash(1);
+^^^^^^^^^^^^^^^^^ @definition.variable
+    ^^ @name
+              ^ @parameter.around
+              ^ @parameter.inside
+// f
+^ @comment.around +1
+^ @fold +1
+^^^^ @comment.inside
+// g
+^^^^ @comment.inside
+macro h($i, @j) {
+^ @definition.macro +2
+^ @function.around +2
+      ^ @name
+        ^^ @parameter.inside
+        ^^^ @parameter.around
+            ^^ @parameter.around
+            ^^ @parameter.inside
+                ^ @fold +2
+                ^ @function.inside +2
+  $i++
+}
+/* k */
+^^^^^^^ @comment.around
+^^^^^^^ @comment.inside
+begin {
+^ @definition.function +4
+^ @fold +4
+^ @function.around +4
+^^^^^ @name
+      ^ @function.inside +4
+  @l[1, "m"] = (n=2, o=3);
+     ^ @entry.inside
+     ^^ @entry.around
+        ^^^ @entry.around
+        ^^^ @entry.inside
+                ^^^^ @entry.around
+                  ^ @entry.inside
+                     ^^^ @entry.around
+                       ^ @entry.inside
+  $p = (4, 5);
+        ^ @entry.inside
+        ^^ @entry.around
+           ^ @entry.around
+           ^ @entry.inside
+  h($p, @l);
+    ^^ @parameter.inside
+    ^^^ @parameter.around
+        ^^ @parameter.around
+        ^^ @parameter.inside
+}
+kprobe:q,
+^ @name +1
+^ @definition.function +5
+^ @fold +5
+^ @function.around +5
+kprobe:r
+/pid/
+{
+^ @function.inside +2
+  exit()
+}

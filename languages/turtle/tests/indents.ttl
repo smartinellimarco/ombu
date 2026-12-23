@@ -1,0 +1,20 @@
+@prefix : <http://example.org/> .
+
+:ana a :Person ;
+    :name "Ana" ;
+    :knows :luis ,
+        :eva ;
+    :address [
+        :city "x" ;
+        :street "y"
+    ] ;
+    :likes (
+        :tea
+        :milk
+    ) .
+
+:graph {
+    :ana :knows :luis .
+    :luis a :Person ;
+        :name "Luis" .
+}

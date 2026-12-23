@@ -1,0 +1,167 @@
+import robot::Point;
+^^^^^^ @keyword.control.import
+       ^^^^^ @namespace
+              ^^^^^ @type
+typeid robot::Door "IDL:robot/Door:1.0";
+^^^^^^ @keyword
+              ^^^^ @type
+                   ^^^^^^^^^^^^^^^^^^^^ @string
+typeprefix robot "robot.org";
+^^^^^^^^^^ @keyword
+                 ^^^^^^^^^^^ @string
+
+exception Broken { string reason; };
+^^^^^^^^^ @keyword.storage.type
+          ^^^^^^ @type
+                   ^^^^^^ @type.builtin
+                          ^^^^^^ @variable.other.member
+
+interface Early;
+^^^^^^^^^ @keyword.storage.type
+          ^^^^^ @type
+
+local interface Door : Early, robot::Base {
+^^^^^ @keyword.storage.modifier
+                                     ^^^^ @type
+    readonly attribute long width, height;
+    ^^^^^^^^ @keyword.storage.modifier
+             ^^^^^^^^^ @keyword.storage.type
+                       ^^^^ @type.builtin
+                            ^^^^^ @variable.other.member
+                                   ^^^^^^ @variable.other.member
+    attribute Object owner getraises(Broken) setraises(robot::Denied);
+              ^^^^^^ @type.builtin
+                     ^^^^^ @variable.other.member
+                           ^^^^^^^^^ @keyword.control.exception
+                                             ^^^^^^^^^ @keyword.control.exception
+                                                              ^^^^^^ @type
+    void open(in long speed, inout Point place, out boolean done) raises(Broken);
+    ^^^^ @type.builtin
+         ^^^^ @function.method
+              ^^ @keyword.storage.modifier
+                      ^^^^^ @variable.parameter
+                             ^^^^^ @keyword.storage.modifier
+                                         ^^^^^ @variable.parameter
+                                                ^^^ @keyword.storage.modifier
+                                                    ^^^^^^^ @type.builtin
+                                                            ^^^^ @variable.parameter
+                                                                  ^^^^^^ @keyword.control.exception
+    oneway void close(in long speed) context("user", "lang");
+    ^^^^^^ @keyword.storage.modifier
+                ^^^^^ @function.method
+                                     ^^^^^^^ @keyword
+                                             ^^^^^^ @string
+                                                     ^^^^^^ @string
+    ValueBase copy();
+    ^^^^^^^^^ @type.builtin
+              ^^^^ @function.method
+};
+
+custom valuetype Money : truncatable Coin supports Printable {
+^^^^^^ @keyword.storage.modifier
+       ^^^^^^^^^ @keyword.storage.type
+                 ^^^^^ @type
+                         ^^^^^^^^^^^ @keyword.storage.modifier
+                                     ^^^^ @type
+                                          ^^^^^^^^ @keyword
+                                                   ^^^^^^^^^ @type
+    public long amount;
+    ^^^^^^ @keyword.storage.modifier
+                ^^^^^^ @variable.other.member
+    private Currency kind;
+    ^^^^^^^ @keyword.storage.modifier
+            ^^^^^^^^ @type
+                     ^^^^ @variable.other.member
+    factory make(in long amount) raises(Broken);
+    ^^^^^^^ @keyword.function
+            ^^^^ @function.method
+                         ^^^^^^ @variable.parameter
+};
+
+abstract valuetype Shape { double area(); };
+^^^^^^^^ @keyword.storage.modifier
+                   ^^^^^ @type
+                           ^^^^^^ @type.builtin
+                                  ^^^^ @function.method
+valuetype Names sequence<string>;
+          ^^^^^ @type
+                ^^^^^^^^ @type.builtin
+                        ^ @punctuation.bracket
+                               ^ @punctuation.bracket
+abstract eventtype Moved;
+         ^^^^^^^^^ @keyword.storage.type
+                   ^^^^^ @type
+custom eventtype Stopped : Moved { public long at; };
+                 ^^^^^^^ @type
+                                               ^^ @variable.other.member
+
+component Robot : Machine supports Door {
+^^^^^^^^^ @keyword.storage.type
+          ^^^^^ @type
+                  ^^^^^^^ @type
+    provides Door front;
+    ^^^^^^^^ @keyword
+                  ^^^^^ @variable.other.member
+    uses multiple Sensor sensors;
+    ^^^^ @keyword
+         ^^^^^^^^ @keyword.storage.modifier
+                  ^^^^^^ @type
+                         ^^^^^^^ @variable.other.member
+    emits Moved moved;
+    ^^^^^ @keyword
+                ^^^^^ @variable.other.member
+    publishes Stopped stopped;
+    ^^^^^^^^^ @keyword
+                      ^^^^^^^ @variable.other.member
+    consumes Stopped halted;
+    ^^^^^^^^ @keyword
+                     ^^^^^^ @variable.other.member
+    mirrorport Control control;
+    ^^^^^^^^^^ @keyword
+               ^^^^^^^ @type
+                       ^^^^^^^ @variable.other.member
+};
+
+home RobotHome : MachineHome manages Robot primarykey Key {
+^^^^ @keyword.storage.type
+     ^^^^^^^^^ @type
+                 ^^^^^^^^^^^ @type
+                             ^^^^^^^ @keyword
+                                           ^^^^^^^^^^ @keyword
+                                                      ^^^ @type
+    factory build(in string name);
+            ^^^^^ @function.method
+                            ^^^^ @variable.parameter
+    finder find(in Key key) raises(Broken);
+    ^^^^^^ @keyword.function
+           ^^^^ @function.method
+                       ^^^ @variable.parameter
+};
+
+porttype Control { port Pusher pusher; };
+^^^^^^^^ @keyword.storage.type
+                   ^^^^ @keyword
+                        ^^^^^^ @type
+                               ^^^^^^ @variable.other.member
+connector Wire : Cable { mirrorport Control control; };
+^^^^^^^^^ @keyword.storage.type
+          ^^^^ @type
+                 ^^^^^ @type
+
+module Queue<typename T, const long SIZE> {
+^^^^^^ @keyword.storage.type
+       ^^^^^ @namespace
+             ^^^^^^^^ @keyword.storage.type
+                      ^ @type.parameter
+                         ^^^^^ @keyword.storage.type
+                                    ^^^^ @type.parameter
+    alias Lists<T> Items;
+    ^^^^^ @keyword
+          ^^^^^ @namespace
+                   ^^^^^ @namespace
+    typedef sequence<T, SIZE> Data;
+    ^^^^^^^ @keyword.storage.type
+                     ^ @type
+                        ^^^^ @constant
+                              ^^^^ @type
+};

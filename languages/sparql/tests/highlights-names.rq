@@ -1,0 +1,170 @@
+# who sells what
+^ @comment.line
+  ^^^ @comment.line
+      ^^^^^ @comment.line
+            ^^^^ @comment.line
+BASE <http://example.org/>
+^^^^ @keyword.storage.type
+     ^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+PREFIX shop: <http://example.org/shop#>
+^^^^^^ @keyword.storage.type
+       ^^^^ @namespace
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+prefix : <#>
+^^^^^^ @keyword.storage.type
+         ^^^ @string.special.url
+
+SELECT DISTINCT ?name (COUNT(DISTINCT ?item) AS ?total) (GROUP_CONCAT(?tag; separator = ",") as ?tags)
+^^^^^^ @keyword
+       ^^^^^^^^ @keyword
+                ^ @variable
+                 ^^^^ @variable
+                       ^^^^^ @function.builtin
+                                       ^^^^ @variable
+                                             ^^ @keyword
+                                                 ^^^^^ @variable
+                                                         ^^^^^^^^^^^^ @function.builtin
+                                                                       ^^^ @variable
+                                                                            ^^^^^^^^^ @keyword
+                                                                                      ^ @operator
+                                                                                        ^^^ @string
+                                                                                             ^^ @keyword
+                                                                                                 ^^^^ @variable
+FROM <http://example.org/data>
+^^^^ @keyword
+     ^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+FROM NAMED shop:graph
+     ^^^^^ @keyword
+                ^^^^^ @constant
+WHERE {
+^^^^^ @keyword
+  ?store a shop:Store, :Place ;
+   ^^^^^ @variable
+         ^ @keyword.operator
+                ^^^^^ @type
+                        ^^^^^ @type
+    shop:name ?name ;
+         ^^^^ @variable.other.member
+    shop:sells/^shop:madeBy|shop:next* ?item ;
+         ^^^^^ @variable.other.member
+              ^^ @operator
+                     ^^^^^^ @variable.other.member
+                           ^ @operator
+                                 ^^^^ @variable.other.member
+                                     ^ @operator
+    !(shop:closed|^a) "a\tb"@en-US , 'c'^^shop:Text , """d "e" f""" .
+    ^ @operator
+           ^^^^^^ @variable.other.member
+                 ^^ @operator
+                      ^^ @string
+                        ^^ @constant.character.escape
+                          ^^ @string
+                            ^^^^^^ @attribute
+                                     ^^^ @string
+                                        ^^ @operator
+                                               ^^^^ @type
+                                                      ^^^^ @string
+                                                           ^^^ @string
+                                                               ^^^^ @string
+  ?item ?key (1 2.5 -3e10 true) .
+         ^^^ @variable
+              ^ @constant.numeric.integer
+                ^^^ @constant.numeric.float
+                    ^^^^^ @constant.numeric.float
+                          ^^^^ @constant.builtin.boolean
+  [ shop:price ?price ] shop:of _:b0 .
+         ^^^^^ @variable.other.member
+                ^^^^^ @variable
+                             ^^ @variable.other.member
+                                ^^^^ @label
+  [] a <http://example.org/Thing> .
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+  _:b0 shop:in shop:Madrid .
+            ^^ @variable.other.member
+                    ^^^^^^ @constant
+  OPTIONAL { ?item shop:tag ?tag }
+  ^^^^^^^^ @keyword
+                        ^^^ @variable.other.member
+  { ?item shop:big true } UNION { ?item shop:small true }
+               ^^^ @variable.other.member
+                          ^^^^^ @keyword
+                                             ^^^^^ @variable.other.member
+  MINUS { ?item shop:sold false }
+  ^^^^^ @keyword
+                     ^^^^ @variable.other.member
+                          ^^^^^ @constant.builtin.boolean
+  GRAPH ?g { ?item shop:id ?id }
+  ^^^^^ @keyword
+         ^ @variable
+                        ^^ @variable.other.member
+                            ^^ @variable
+  SERVICE SILENT <http://example.org/sparql> { ?item (shop:a/shop:b)+ $old }
+  ^^^^^^^ @keyword
+          ^^^^^^ @keyword
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+                                                           ^ @variable.other.member
+                                                            ^ @operator
+                                                                  ^ @variable.other.member
+                                                                    ^ @operator
+                                                                      ^^^^ @variable
+  FILTER (?price * 2 >= 10 && ?price < 20 || !BOUND(?tag) && ?id != -1)
+  ^^^^^^ @keyword
+                   ^ @constant.numeric.integer
+                     ^^ @operator
+                        ^^ @constant.numeric.integer
+                           ^^ @operator
+                                     ^ @operator
+                                       ^^ @constant.numeric.integer
+                                          ^^ @operator
+                                              ^^^^^ @function.builtin
+                                                                 ^^ @operator
+                                                                    ^^ @constant.numeric.integer
+  FILTER NOT EXISTS { ?item shop:hidden ?h }
+         ^^^ @keyword.operator
+             ^^^^^^ @keyword.operator
+                                 ^^^^^^ @variable.other.member
+                                         ^ @variable
+  FILTER (?id IN (1, 2) && ?id NOT IN (3))
+              ^^ @keyword.operator
+                                       ^ @constant.numeric.integer
+  FILTER regex(str(?name), "^a.*", "i")
+         ^^^^^ @function.builtin
+               ^^^ @function.builtin
+                           ^ @string
+                            ^ @operator
+                             ^ @string
+                              ^ @constant.character
+                                   ^^^ @string
+  FILTER shop:near(?item, ?store)
+              ^^^^ @function
+  BIND (IF(isIRI(?item), REPLACE(?name, "a", "b"), SUBSTR(?name, 1)) AS ?short)
+  ^^^^ @keyword
+        ^^ @function.builtin
+           ^^^^^ @function.builtin
+                         ^^^^^^^ @function.builtin
+                                        ^^^ @string
+                                             ^^^ @string
+                                                   ^^^^^^ @function.builtin
+                                                                         ^^^^^ @variable
+  VALUES (?id ?g) { (1 UNDEF) (2 shop:graph) }
+  ^^^^^^ @keyword
+                       ^^^^^ @constant.builtin
+}
+GROUP BY ?name (LCASE(?name) AS ?low)
+^^^^^ @keyword
+      ^^ @keyword
+                ^^^^^ @function.builtin
+                                 ^^^ @variable
+HAVING (SUM(?price) > 10)
+^^^^^^ @keyword
+        ^^^ @function.builtin
+                    ^ @operator
+ORDER BY DESC(?total) ?name
+^^^^^ @keyword
+         ^^^^ @keyword
+LIMIT 10
+^^^^^ @keyword
+OFFSET 20
+^^^^^^ @keyword
+VALUES ?name { "x" }
+               ^^^ @string

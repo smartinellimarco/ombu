@@ -1,0 +1,11 @@
+names = ["winglang"]
+files = ["*.w"]
+comments = { line = ["//", "///"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["wing"]
+
+[grammar]
+name = "wing"
+git = "https://github.com/winglang/tree-sitter-wing"
+rev = "76e0c25844a66ebc6e866d690fcc5f4e90698947"
+license = "MIT"

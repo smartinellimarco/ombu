@@ -1,0 +1,44 @@
+config = {
+  stack_mode = perf;
+  license = "GPL"
+}
+
+struct point {
+  int x;
+};
+
+macro add(
+  $value,
+  $times
+) {
+  $value * $times
+}
+
+kprobe:vfs_read,
+kprobe:vfs_write
+/pid != 0/
+{
+  @start[tid] = nsecs;
+  printf(
+    "%d",
+    pid
+  );
+  if ($x > 1) {
+    $x = 2;
+  } else if ($x < 0) {
+    $x = 3;
+  } else {
+    $x =
+      4;
+  }
+  while ($x) {
+    $x--;
+  }
+  for ($i : 0..3) {
+    print($i);
+  }
+  @row = (
+    name="a",
+    id=2
+  );
+}

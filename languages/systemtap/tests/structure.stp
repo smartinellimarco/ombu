@@ -1,0 +1,67 @@
+# a
+^ @comment.around +1
+^ @fold +1
+^^^ @comment.inside
+# b
+^^^ @comment.inside
+global c, d = 1, e[10]
+^^^^^^^^^^^^^^^^^^^^^^ @definition.variable
+       ^ @name
+          ^ @name
+          ^^^^^ @definition.variable
+                 ^ @name
+                 ^^^^^ @definition.variable
+@define f(g, h) %( @g + @h %)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.macro
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+        ^ @name
+          ^ @parameter.inside
+          ^^ @parameter.around
+                  ^^^^^^^^ @function.inside
+%{
+^ @fold +2
+int i;
+%}
+function j(k, l:long) {
+^ @definition.function +2
+^ @function.around +2
+         ^ @name
+           ^ @parameter.inside
+           ^^ @parameter.around
+              ^^^^^^ @parameter.around
+              ^^^^^^ @parameter.inside
+                      ^ @fold +2
+                      ^ @function.inside +2
+  m(k, l)
+    ^ @parameter.inside
+    ^^ @parameter.around
+       ^ @parameter.around
+       ^ @parameter.inside
+}
+probe n.o = p.q("r") {
+^ @definition.function +2
+^ @function.around +2
+      ^^^ @name
+                ^^^ @parameter.around
+                ^^^ @parameter.inside
+                     ^ @fold +2
+                     ^ @function.inside +2
+  @s(1, 2)
+     ^ @parameter.inside
+     ^^ @parameter.around
+        ^ @parameter.around
+        ^ @parameter.inside
+}
+probe begin {
+^ @definition.function +2
+^ @function.around +2
+      ^^^^^ @name
+            ^ @fold +2
+            ^ @function.inside +2
+  t()
+}
+probe n.o += u { }
+^^^^^^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^^^^^^ @function.around
+      ^^^ @name
+               ^^^ @function.inside

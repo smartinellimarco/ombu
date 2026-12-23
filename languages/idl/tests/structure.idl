@@ -1,0 +1,121 @@
+#include "a.idl"
+^ @fold +1
+#include "b.idl"
+// a
+^ @comment.around +1
+^ @fold +1
+^^^^ @comment.inside
+// b
+^^^^ @comment.inside
+module A {
+^ @definition.module +11
+^ @fold +11
+       ^ @name
+    struct B {
+    ^ @class.around +3
+    ^ @definition.struct +3
+    ^ @fold +3
+           ^ @name
+        long c, d;
+        ^ @class.inside +1
+        ^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^ @entry.inside
+        string e;
+        ^^^^^^^^^ @entry.around
+        ^^^^^^^^^ @entry.inside
+    };
+    enum F { G, H };
+    ^^^^^^^^^^^^^^^ @class.around
+    ^^^^^^^^^^^^^^^ @definition.enum
+         ^ @name
+             ^ @entry.inside
+             ^^ @entry.around
+                ^ @entry.around
+                ^ @entry.inside
+    typedef long I[2];
+    ^^^^^^^^^^^^^^^^^ @definition.type
+                 ^ @name
+    const long J = 1;
+    ^^^^^^^^^^^^^^^^ @definition.constant
+               ^ @name
+    union K switch (long) {
+    ^ @class.around +2
+    ^ @definition.union +2
+    ^ @fold +2
+          ^ @name
+        case 1: long l;
+        ^^^^^^^^^^^^^^^ @class.inside
+    };
+};
+exception M { long n; };
+^^^^^^^^^^^^^^^^^^^^^^^ @class.around
+^^^^^^^^^^^^^^^^^^^^^^^ @definition.class
+          ^ @name
+              ^^^^^^^ @class.inside
+              ^^^^^^^ @entry.around
+              ^^^^^^^ @entry.inside
+interface O {
+^ @class.around +2
+^ @definition.interface +2
+^ @fold +2
+          ^ @name
+    void p(in long q, out long r);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @class.inside
+         ^ @name
+           ^^^^^^^^^ @parameter.inside
+           ^^^^^^^^^^ @parameter.around
+                      ^^^^^^^^^^ @parameter.around
+                      ^^^^^^^^^^ @parameter.inside
+};
+/* s
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+ t */
+valuetype U {
+^ @class.around +3
+^ @definition.class +3
+^ @fold +3
+          ^ @name
+    public long v;
+    ^ @class.inside +1
+    factory w(in long x);
+    ^^^^^^^^^^^^^^^^^^^^^ @definition.method
+    ^^^^^^^^^^^^^^^^^^^^^ @function.around
+            ^ @name
+              ^^^^^^^^^ @parameter.around
+              ^^^^^^^^^ @parameter.inside
+};
+bitmask Y { Z };
+^^^^^^^^^^^^^^^ @class.around
+^^^^^^^^^^^^^^^ @definition.enum
+        ^ @name
+            ^ @entry.around
+            ^ @entry.inside
+@annotation Unit { long value; };
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.interface
+            ^^^^ @name
+module Tpl<typename T> { typedef T Alias; };
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.module
+       ^^^ @name
+                         ^^^^^^^^^^^^^^^ @definition.type
+                                   ^^^^^ @name
+component Comp { uses O port; };
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @class.around
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.class
+          ^^^^ @name
+                 ^^^^^^^^^^^^ @class.inside
+home CompHome manages Comp { factory make(in long a, in long b); };
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @class.around
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.class
+     ^^^^^^^^ @name
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @class.inside
+                                     ^^^^ @name
+                                          ^^^^^^^^^ @parameter.inside
+                                          ^^^^^^^^^^ @parameter.around
+                                                     ^^^^^^^^^ @parameter.around
+                                                     ^^^^^^^^^ @parameter.inside

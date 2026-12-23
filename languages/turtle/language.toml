@@ -1,0 +1,14 @@
+names = ["ttl", "trig", "ntriples"]
+files = [
+    "*.ttl", "*.trig",
+    { glob = "*.nt", contains = '(?m)^\s*(<[^>]*>|_:\S+)\s+<[^>]*>\s' },
+]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["turtle-language-server"]
+
+[grammar]
+name = "turtle"
+git = "https://github.com/GordianDziwis/tree-sitter-turtle"
+rev = "7f789ea7ef765080f71a298fc96b7c957fa24422"
+license = "MIT"
