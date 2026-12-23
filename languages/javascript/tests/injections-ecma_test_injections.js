@@ -12,7 +12,7 @@ html`<div>${body}</div>`;
                   ^ @html
 
 css`color: ${color};`;
-    ^ @css
+    ^ @styled
 
 // content after a substitution is part of the injected document
 `#graphql query B { b ${frag} c }`;

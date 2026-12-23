@@ -1,0 +1,6 @@
+color: ${props => props.color};
+^^^^^^^^^ @styled
+         ^^^^^^^^^^^^^^^^^^^^ @javascript
+                             ^^ @styled
+/* TODO: one */
+^^^^^^^^^^^^^^^ @comment

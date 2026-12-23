@@ -23,7 +23,7 @@
         (template_substitution)
       ]+))
   (#any-of? @injection.language
-    "bash" "css" "glsl" "graphql" "html" "javascript" "js" "json" "jsx" "markdown" "md" "python" "sh"
+    "bash" "glsl" "graphql" "html" "javascript" "js" "json" "jsx" "markdown" "md" "python" "sh"
     "sql" "svg" "ts" "typescript" "wgsl" "yaml"))
 
 ; sql(`...`)
@@ -119,8 +119,9 @@
         (string_fragment) @injection.content
         (template_substitution)
       ]+))
-  (#match? @_tag "^(createGlobalStyle|injectGlobal|keyframes|styled)\\b")
-  (#set! injection.language "css"))
+  (#match? @_tag "^(createGlobalStyle|css|injectGlobal|keyframes|styled)\\b")
+  (#set! injection.language "styled")
+  (#set! injection.include-children))
 
 ; element.innerHTML = "..."
 ((assignment_expression

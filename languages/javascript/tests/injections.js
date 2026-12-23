@@ -18,9 +18,10 @@ gql`query { a }`;
 graphql("query { a }");
          ^^^^^ @graphql
 styled.div`color: ${ x };`;
-           ^^^^^ @css
+           ^^^^^ @styled
+                     ^ @javascript
 styled(A).attrs({})`color: red;`;
-                    ^^^^^ @css
+                    ^^^^^ @styled
 a.innerHTML = "<p></p>";
                 ^ @html
 a.querySelector("p.a");

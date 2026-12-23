@@ -1,0 +1,9 @@
+names = ["styled-components"]
+comments = { block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "styled"
+git = "https://github.com/mskelton/tree-sitter-styled"
+rev = "319cdcaa0346ba6db668a222d938e5c3569e2a51"
+license = "ISC"
