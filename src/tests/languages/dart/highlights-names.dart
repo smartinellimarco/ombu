@@ -1,109 +1,109 @@
 import 'package:a.dart' as a;
-^^^^^^ @_
-       ^^^^^^^^^^^^^^^^ @_
-                        ^^ @_
-                           ^ @_
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^^^^ @string
+                        ^^ @keyword.control.import
+                           ^ @namespace
 /// a
-^^^^^ @_
+^^^^^ @comment.line.documentation
 @override
-^ @_
- ^^^^^^^^ @_
+^ @attribute
+ ^^^^^^^^ @attribute
 abstract class Foo<T> extends Bar with Q implements Baz {
-^^^^^^^^ @_
-         ^^^^^ @_
-               ^^^ @_
-                   ^ @_
-                      ^^^^^^^ @_
-                              ^^^ @_
-                                  ^^^^ @_
-                                         ^^^^^^^^^^ @_
+^^^^^^^^ @keyword.storage.modifier
+         ^^^^^ @keyword.storage.type
+               ^^^ @type
+                   ^ @type.parameter
+                      ^^^^^^^ @keyword
+                              ^^^ @type
+                                  ^^^^ @keyword
+                                         ^^^^^^^^^^ @keyword
   final int? a = 1.5;
-  ^^^^^ @_
-        ^^^ @_
-           ^ @_
-             ^ @_
-               ^ @_
-                 ^^^ @_
+  ^^^^^ @keyword.storage.modifier
+        ^^^ @type.builtin
+           ^ @operator
+             ^ @variable.other.member
+               ^ @operator
+                 ^^^ @constant.numeric.float
   static const MAX = 10;
-  ^^^^^^ @_
-         ^^^^^ @_
-               ^^^ @_
-                     ^^ @_
+  ^^^^^^ @keyword.storage.modifier
+         ^^^^^ @keyword.storage.modifier
+               ^^^ @constant
+                     ^^ @constant.numeric.integer
   Foo(this.a, {required this.b}) : c = 1, super();
-  ^^^ @_
-           ^ @_
-               ^^^^^^^^ @_
-                        ^^^^ @_
-                             ^ @_
-                                   ^ @_
-                                          ^^^^^ @_
+  ^^^ @constructor
+           ^ @variable.other.member
+               ^^^^^^^^ @keyword.storage.modifier
+                        ^^^^ @variable.builtin
+                             ^ @variable.other.member
+                                   ^ @variable.other.member
+                                          ^^^^^ @variable.builtin
   factory Foo.of() => Foo();
-  ^^^^^^^ @_
-              ^^ @_
-                      ^^^ @_
+  ^^^^^^^ @keyword.storage.modifier
+              ^^ @constructor
+                      ^^^ @constructor
   String get name => 'a$b ${c}\n';
-  ^^^^^^ @_
-         ^^^ @_
-             ^^^^ @_
-                  ^^ @_
-                       ^ @_
-                        ^ @_
-                          ^^ @_
-                            ^ @_
-                              ^^ @_
+  ^^^^^^ @type.builtin
+         ^^^ @keyword
+             ^^^^ @variable.other.member
+                  ^^ @operator
+                       ^ @punctuation.special
+                        ^ @variable
+                          ^^ @punctuation.special
+                            ^ @variable
+                              ^^ @constant.character.escape
   Future<void> run(T d) async {
-  ^^^^^^ @_
-         ^^^^ @_
-               ^^^ @_
-                   ^ @_
-                     ^ @_
-                        ^^^^^ @_
+  ^^^^^^ @type.builtin
+         ^^^^ @type.builtin
+               ^^^ @function.method
+                   ^ @type.parameter
+                     ^ @variable.parameter
+                        ^^^^^ @keyword.control
     var x = await d.e.go(f: 0x1f);
-    ^^^ @_
-        ^ @_
-            ^^^^^ @_
-                  ^ @_
-                    ^ @_
-                      ^^ @_
-                         ^ @_
-                            ^^^^ @_
+    ^^^ @type.builtin
+        ^ @variable
+            ^^^^^ @keyword.control
+                  ^ @variable.parameter
+                    ^ @variable.other.member
+                      ^^ @function.method
+                         ^ @variable.parameter
+                            ^^^^ @constant.numeric.integer
     if (x == true && x is Foo) return null;
-    ^^ @_
-        ^ @_
-          ^^ @_
-             ^^^^ @_
-                  ^^ @_
-                       ^^ @_
-                               ^^^^^^ @_
-                                      ^^^^ @_
+    ^^ @keyword.control.conditional
+        ^ @variable
+          ^^ @operator
+             ^^^^ @constant.builtin.boolean
+                  ^^ @operator
+                       ^^ @keyword.operator
+                               ^^^^^^ @keyword.control.return
+                                      ^^^^ @constant.builtin
     for (final z in x) { continue; }
-    ^^^ @_
-                 ^^ @_
-                         ^^^^^^^^ @_
+    ^^^ @keyword.control.repeat
+                 ^^ @keyword.control.repeat
+                         ^^^^^^^^ @keyword.control.repeat
     switch (x) { case 1: break; default: throw Err(); }
-    ^^^^^^ @_
-                 ^^^^ @_
-                         ^^^^^ @_
-                                ^^^^^^^ @_
-                                         ^^^^^ @_
-                                               ^^^ @_
+    ^^^^^^ @keyword.control.conditional
+                 ^^^^ @keyword.control.conditional
+                         ^^^^^ @keyword.control.repeat
+                                ^^^^^^^ @keyword.control.conditional
+                                         ^^^^^ @keyword.control.exception
+                                               ^^^ @constructor
     try { } on E catch (e) { rethrow; } finally { }
-    ^^^ @_
-            ^^ @_
-                 ^^^^^ @_
-                        ^ @_
-                             ^^^^^^^ @_
-                                        ^^^^^^^ @_
+    ^^^ @keyword.control.exception
+            ^^ @keyword.control.exception
+                 ^^^^^ @keyword.control.exception
+                        ^ @variable.parameter
+                             ^^^^^^^ @keyword.control.exception
+                                        ^^^^^^^ @keyword.control.exception
     print(x); x..go(); #sym;
-    ^^^^^ @_
-               ^^ @_
-                 ^^ @_
-                       ^^^^ @_
+    ^^^^^ @function.builtin
+               ^^ @operator
+                 ^^ @function.method
+                       ^^^^ @string.special.symbol
   }
 }
 enum Color { red }
-^^^^ @_
-     ^^^^^ @_
-             ^^^ @_
+^^^^ @keyword.storage.type
+     ^^^^^ @type
+             ^^^ @type.enum.variant
 // note
-^^^^^^^ @_
+^^^^^^^ @comment.line

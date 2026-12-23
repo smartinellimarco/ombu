@@ -1,4 +1,4 @@
 var a = RegExp(r'^a');
-                 ^ @_
+                 ^ @regex
 // TODO
-   ^^^^ @_
+   ^^^^ @comment
