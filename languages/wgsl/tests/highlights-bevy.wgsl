@@ -11,7 +11,7 @@
         ^^^^^^^^ @namespace
                   ^^^^^ @namespace
                         ^^ @keyword.control.import
-                           ^^^^^ @variable
+                           ^^^^^ @namespace
 
 struct Water {
 ^^^^^^ @keyword.storage.type
@@ -59,8 +59,8 @@ override fn bevy_pbr::lighting::point_light(position: vec3<f32>) -> vec3<f32> {
     ^^^ @keyword.storage.type
         ^^^^^ @variable
               ^ @operator
-                ^^^^^ @function
-                       ^^^ @variable
+                ^^^^^ @namespace
+                       ^^^ @function
                            ^^^^^^^^ @variable.parameter
     return light;
     ^^^^^^ @keyword.control.return

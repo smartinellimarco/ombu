@@ -51,7 +51,7 @@ fn main(@builtin(position) p: vec4f) -> @location(0) vec4<f32> {
       ^ @variable
         ^ @operator
                ^^^^^^ @keyword.control.return
-                      ^^^^^ @constructor
+                      ^^^^^ @type.builtin
                                   ^^^^ @keyword.control.conditional
                                               ^^^^^^^ @keyword.control.return
   for (var i = 0u; i < 3; i++) { continue; }
@@ -66,3 +66,4 @@ fn main(@builtin(position) p: vec4f) -> @location(0) vec4<f32> {
   ^^^ @function.builtin
       ^^^^ @constant.builtin.boolean
 }
+fn debug() { _ = a; debugPrintf("%u", 1lu); let n = #{SIZE}u + #MAX; }

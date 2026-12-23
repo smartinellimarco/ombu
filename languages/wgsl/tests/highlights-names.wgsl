@@ -17,10 +17,10 @@ struct Out { @builtin(position) pos: vec4<f32>, }
               ^^^^^^^ @keyword.storage.modifier
                        ^^^ @variable
                             ^^^ @type
-let MAX: u32 = 1u;
-^^^ @keyword.storage.type
-    ^^^ @constant
-               ^^ @constant.numeric.integer
+const MAX: u32 = 1u;
+^^^^^ @keyword.storage.type
+      ^^^ @constant
+                 ^^ @constant.numeric.integer
 /* note */
 ^^^^^^^^^^ @comment.block
 fn run(@location(0) p: vec2<f32>) -> Out {

@@ -1,0 +1,33 @@
+diff --git a/src/scanner.c b/src/scanner.c
+index 14e4bb3..c418553 100644
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -559,7 +559,11 @@ static bool bitqueue_pop_front(BitQueue *queue) {
+ 
+ /// Appends a bit to the back of the queue
+ static void bitqueue_push_back(BitQueue *queue, bool value) {
+-  assert(queue->count < BITQUEUE_CAPACITY);
++  // What is deeper than this is scanned again when the queue is empty.
++  if (queue->count == BITQUEUE_CAPACITY) {
++    return;
++  }
++
+   queue->count++;
+   bitqueue_set(queue, queue->count - 1, value);
+ }
+@@ -911,6 +915,15 @@ static void classify_template_args(Scanner *scanner, Lexer *lexer) {
+     }
+ 
+     was = lexer_peek(lexer);
++    if (lexer_match(lexer, '#')) {
++      // `#{NAME}` is a value, and its braces aren't a block.
++      while (lexer_peek(lexer) == '{' || is_xid_continue(lexer_peek(lexer))) {
++        lexer_next(lexer);
++      }
++      lexer_match(lexer, '}');
++      continue;
++    }
++
+     if (lexer_match(lexer, ';') || lexer_match(lexer, '{') ||
+         lexer_match(lexer, ':')) {
+       LOG("   %c expression terminator", (int)was);

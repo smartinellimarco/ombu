@@ -4,8 +4,9 @@
 struct B {
 ^ @class.around +2
 ^ @definition.struct +2
-^ @fold +2
        ^ @name
+         ^ @class.inside +2
+         ^ @fold +2
     c: f32,
     ^^^^^^ @entry.around
     ^^^^^^ @entry.inside

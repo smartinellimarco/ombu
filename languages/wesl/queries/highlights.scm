@@ -72,7 +72,11 @@
 
 ((call_expression
   (identifier) @constructor)
-  (#match? @constructor "^([A-Z]|array$|(vec|mat)[234])"))
+  (#match? @constructor "^[A-Z]"))
+
+((call_expression
+  (identifier) @type.builtin)
+  (#match? @type.builtin "^(array|bool|f16|f32|i32|u32|(vec|mat)[234].*)$"))
 
 ((call_expression
   (identifier) @function.builtin)
@@ -146,6 +150,13 @@
 
 (bool_literal) @constant.builtin.boolean
 
+(string_literal) @string
+
+(preproc_bevy_import
+  (string_literal) @string.special.path)
+
+(preproc_value) @constant.macro
+
 ; Keywords
 [
   "alias"
@@ -194,6 +205,7 @@
 ] @keyword.control.return
 
 [
+  "#import"
   "as"
   "import"
 ] @keyword.control.import
@@ -203,7 +215,6 @@
   "diagnostic"
   "enable"
   "requires"
-  "#import"
   (preproc_directive)
 ] @keyword.directive
 
@@ -270,3 +281,16 @@
 
 ((line_comment) @comment.line.documentation
   (#match? @comment.line.documentation "^//[/!]"))
+
+(assignment_statement
+  left: "_" @variable.builtin)
+
+; #define_import_path game::water
+((preproc_custom
+  directive: (preproc_directive) @keyword.control.import)
+  (#eq? @keyword.control.import "#define_import_path"))
+
+((preproc_custom
+  directive: (preproc_directive) @_directive
+  (identifier) @namespace)
+  (#eq? @_directive "#define_import_path"))
