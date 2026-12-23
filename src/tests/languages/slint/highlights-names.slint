@@ -1,0 +1,103 @@
+import { Button, VBox as V } from "std-widgets.slint";
+^^^^^^ @keyword.control.import
+         ^^^^^^ @type
+                      ^^ @keyword.control.import
+                             ^^^^ @keyword.control.import
+                                  ^^^^^^^^^^^^^^^^^^^ @string
+export global Gee { in property <int> x; callback go(int) -> string; }
+^^^^^^ @keyword.control.import
+       ^^^^^^ @keyword.storage.type
+              ^^^ @type
+                    ^^ @keyword.storage.modifier
+                       ^^^^^^^^ @keyword.storage.type
+                                ^ @punctuation.bracket
+                                 ^^^ @type.builtin
+                                      ^ @variable.other.member
+                                         ^^^^^^^^ @keyword.function
+                                                  ^^ @function
+                                                          ^^ @operator
+struct P { a: int }
+^^^^^^ @keyword.storage.type
+           ^ @variable.other.member
+enum E { one, two }
+^^^^ @keyword.storage.type
+         ^^^ @type.enum.variant
+export component Main inherits Window {
+       ^^^^^^^^^ @keyword.storage.type
+                 ^^^^ @type
+                      ^^^^^^^^ @keyword.storage.modifier
+                               ^^^^^^ @type
+    private property <color> c: #fff;
+                              ^ @punctuation.delimiter
+                                ^^^^ @constant.numeric
+    out property <bool> ok <=> b.ok;
+                           ^^^ @operator
+                               ^ @variable
+                                 ^^ @variable.other.member
+    pure public function f(a: int) -> int { return a + 1; }
+    ^^^^ @keyword.storage.modifier
+         ^^^^^^ @keyword.storage.modifier
+                ^^^^^^^^ @keyword.function
+                         ^ @function
+                           ^ @variable.parameter
+                                            ^^^^^^ @keyword.control.return
+                                                     ^ @operator
+                                                       ^ @constant.numeric.integer
+    width: 100% - 2 * root.w;
+    ^^^^^ @variable.other.member
+           ^^^^ @constant.numeric.float
+                ^ @operator
+                    ^ @operator
+                      ^^^^ @variable.builtin
+    b := Button {
+    ^ @variable
+      ^^ @operator
+        text: "a \{x}\n";
+                 ^ @constant.character.escape
+                   ^ @variable
+                    ^ @punctuation.special
+                     ^^ @constant.character.escape
+        clicked => { root.clicked(); debug("x"); x += 1; }
+        ^^^^^^^ @function
+                ^^ @operator
+                          ^^^^^^^ @function.method
+                                     ^^^^^ @function.builtin
+                                                   ^^ @operator
+        changed text => { }
+        ^^^^^^^ @keyword.function
+                ^^^^ @variable.other.member
+    }
+    if a > 1 && !b: Text { }
+    ^^ @keyword.control.conditional
+         ^ @operator
+             ^^ @operator
+                ^ @operator
+    for item[i] in model: Rectangle { background: @linear-gradient(90deg, red 0%); }
+    ^^^ @keyword.control.repeat
+        ^^^^ @variable
+                ^^ @keyword.control.repeat
+                                                  ^^^^^^^^^^^^^^^^ @function.macro
+                                                                   ^^^^^ @constant.numeric.float
+    states [ on when ok: { b.x: 1; } ]
+    ^^^^^^ @keyword
+             ^^ @label
+                ^^^^ @keyword.control.conditional
+    animate x { duration: 200ms; easing: ease-in; }
+    ^^^^^^^ @keyword
+                ^^^^^^^^ @variable.other.member
+                          ^^^^^ @constant.numeric.float
+                                         ^^^^^^^ @constant.builtin
+    t: a ? @tr("x") : @image-url("y.png");
+         ^ @keyword.control.conditional
+           ^^^ @function.macro
+                    ^ @keyword.control.conditional
+                      ^^^^^^^^^^ @function.macro
+    u: true;
+       ^^^^ @constant.builtin.boolean
+    @children
+    ^^^^^^^^^ @function.macro
+}
+// note
+^^^^^^^ @comment.line
+/* note */
+^^^^^^^^^^ @comment.block

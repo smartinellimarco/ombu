@@ -1,0 +1,27 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+component B {
+^ @class.around +5
+^ @definition.class +5
+          ^ @name
+            ^ @class.inside +5
+            ^ @fold +5
+    c: 1px;
+    ^^^^^^^ @entry.around
+       ^^^ @entry.inside
+    function d(e: int, f: int) {
+    ^ @definition.function +2
+    ^ @function.around +2
+             ^ @name
+               ^^^^^^ @parameter.inside
+               ^^^^^^^ @parameter.around
+                               ^ @fold +2
+                               ^ @function.inside +2
+        g(e, f);
+          ^ @parameter.inside
+          ^^ @parameter.around
+             ^ @parameter.around
+             ^ @parameter.inside
+    }
+}
