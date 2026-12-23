@@ -1,0 +1,52 @@
+syntax = "proto3";
+^^^^^^ @keyword
+       ^ @operator
+         ^^^^^^^^ @string
+package a.b;
+^^^^^^^ @keyword.control.import
+        ^ @namespace
+import public "c.proto";
+^^^^^^ @keyword.control.import
+       ^^^^^^ @keyword.storage.modifier
+              ^^^^^^^^^ @string.special.path
+option java_package = "d";
+^^^^^^ @keyword
+       ^^^^^^^^^^^^ @attribute
+/* note */
+^^^^^^^^^^ @comment.block
+message Foo {
+^^^^^^^ @keyword.storage.type
+        ^^^ @type
+  repeated string e = 1 [deprecated = true];
+  ^^^^^^^^ @keyword.storage.modifier
+           ^^^^^^ @type.builtin
+                  ^ @variable.other.member
+                      ^ @constant.numeric.integer
+                         ^^^^^^^^^^ @attribute
+                                      ^^^^ @constant.builtin.boolean
+  map<string, a.Bar> f = 2;
+  ^^^ @keyword.storage.type
+     ^ @punctuation.bracket
+                     ^ @variable.other.member
+  oneof g { int32 h = 3; }
+  ^^^^^ @keyword.storage.type
+        ^ @variable.other.member
+  reserved 4 to 5;
+  ^^^^^^^^ @keyword
+             ^^ @keyword
+  enum Kind { A = 0; }
+  ^^^^ @keyword.storage.type
+       ^^^^ @type
+              ^ @type.enum.variant
+}
+service S {
+^^^^^^^ @keyword.storage.type
+        ^ @type
+  rpc Get(stream Foo) returns (Foo) { option (google.api.http) = { get: "/v1" }; }
+  ^^^ @keyword.function
+      ^^^ @function.method
+          ^^^^^^ @keyword.storage.modifier
+                 ^^^ @type
+                      ^^^^^^^ @keyword
+                                                                   ^^^ @variable.other.member
+}

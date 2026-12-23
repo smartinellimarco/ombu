@@ -1,0 +1,43 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+message B {
+^ @class.around +2
+^ @definition.struct +2
+^ @fold +2
+        ^ @name
+          ^ @class.inside +2
+  string c = 1;
+  ^^^^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^^^^ @entry.around
+  ^^^^^^^^^^^^^ @entry.inside
+         ^ @name
+}
+
+enum D {
+^ @class.around +2
+^ @definition.enum +2
+^ @fold +2
+     ^ @name
+       ^ @class.inside +2
+  E = 0;
+  ^ @name
+  ^^^^^^ @definition.constant
+  ^^^^^^ @entry.around
+  ^^^^^^ @entry.inside
+}
+
+service F {
+^ @class.around +2
+^ @definition.interface +2
+^ @fold +2
+        ^ @name
+  rpc G(H) returns (I);
+  ^^^^^^^^^^^^^^^^^^^^^ @definition.method
+  ^^^^^^^^^^^^^^^^^^^^^ @function.around
+      ^ @name
+        ^ @parameter.around
+        ^ @parameter.inside
+                    ^ @parameter.around
+                    ^ @parameter.inside
+}

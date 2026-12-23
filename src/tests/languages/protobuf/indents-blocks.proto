@@ -1,0 +1,19 @@
+message Foo {
+  oneof g {
+    int32 h = 3;
+  }
+  enum Kind {
+    A = 0;
+  }
+  repeated string e = 1 [
+    deprecated = true
+  ];
+}
+
+service S {
+  rpc Get(Foo) returns (Foo) {
+    option (google.api.http) = {
+      get: "/v1"
+    };
+  }
+}
