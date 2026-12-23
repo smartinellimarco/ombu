@@ -36,6 +36,9 @@ the two projects disagree, or a language has a choice, these are the rules:
   can go without its brackets is a scope only with them, `(function_type "(")`, and a sign that is also
   an operator is a bracket only where it is one.
 
+Anchors have a trap: `. (x)* . (y)` finds nothing when there is no `x` and the node starts with a sign.
+Naming the sign does, `"(" . (x)* . (y)`.
+
 The tests are in `../src/tests/languages`. They need the grammars built, at the versions of
 `../grammars.toml`:
 
