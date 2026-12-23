@@ -120,10 +120,12 @@ impl Layer {
         }
     }
 
+    // A node goes over what isn't of the layer, as a tag of HTML over the code of a template, so what
+    // is between its stretches counts too.
     pub(crate) fn touches(&self, from: usize, to: usize) -> bool {
-        let first = self.ranges.partition_point(|range| range.end_byte <= from);
+        let (Some(first), Some(last)) = (self.ranges.first(), self.ranges.last()) else { return false };
 
-        self.ranges.get(first).is_some_and(|range| range.start_byte < to)
+        first.start_byte < to && from < last.end_byte
     }
 
     pub(crate) fn holds(&self, from: usize, to: usize) -> bool {
