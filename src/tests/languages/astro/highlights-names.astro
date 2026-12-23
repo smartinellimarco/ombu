@@ -1,0 +1,16 @@
+---
+^^^ @keyword.directive
+const a = 1;
+---
+<!-- c -->
+^^^^^^^^^^ @comment.block
+<A client:load title="t" {x} set:html={x} />
+ ^ @type
+   ^^^^^^^^^^^ @keyword.directive
+               ^^^^^ @attribute
+                     ^^^ @string
+                         ^ @punctuation.special
+                           ^ @punctuation.special
+                             ^^^^^^^^ @keyword.directive
+<p>a {x}</p>
+ ^ @tag
