@@ -1,0 +1,4 @@
+[
+  (funcdef)
+  (objectkeyvals)
+] @fold
