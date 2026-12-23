@@ -1,4 +1,4 @@
-names = ["pony"]
+names = ["ponylang"]
 files = ["*.pony"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
