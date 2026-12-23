@@ -1,0 +1,26 @@
+From: Foo Bar <foo@bar.com>
+^^^^ @keyword
+    ^ @punctuation.delimiter
+      ^^^ @variable
+              ^ @punctuation.delimiter
+               ^^^^^^^^^^^ @markup.link.url
+To: "Baz, Q" <baz@q.org>, x@y.z
+    ^^^^^^^^ @variable
+                        ^ @punctuation.delimiter
+Subject: Re: hello
+^^^^^^^ @keyword
+         ^^^^^^^^^ @markup.heading
+X-Mailer: some
+^^^^^^^^ @keyword
+          ^^^^ @string
+
+Hi
+
+> quoted
+^^ @punctuation.special
+  ^^^^^^ @markup.quote
+>> more
+
+-- 
+Sig
+^^^ @comment.block

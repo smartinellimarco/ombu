@@ -1,0 +1,16 @@
+To: a <a@b.c>, d@e.f
+    ^^^^^^^^^ @entry.inside
+    ^^^^^^^^^^ @entry.around
+               ^^^^^ @entry.around
+               ^^^^^ @entry.inside
+Subject: g
+^^^^^^^^^^ @entry.around
+         ^ @entry.inside
+
+h
+
+> i
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+> j
