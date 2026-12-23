@@ -1,0 +1,6 @@
+{ // note
+     ^^^^ @comment.line
+  /* x */ "key": 1.5 }
+     ^ @comment.block
+           ^^^ @variable.other.member
+                 ^^^ @constant.numeric.float
