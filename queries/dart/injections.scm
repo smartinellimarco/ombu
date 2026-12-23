@@ -1,0 +1,20 @@
+; From Helix (MPL-2.0).
+
+([
+  (comment)
+  (documentation_comment)
+] @injection.content
+  (#set! injection.language "comment"))
+
+(((identifier) @_class
+  .
+  (selector
+    (argument_part
+      (arguments
+        .
+        (argument
+          (string_literal) @injection.content)))))
+  (#eq? @_class "RegExp")
+  (#match? @injection.content "^r")
+  (#offset! @injection.content 0 2 0 -1)
+  (#set! injection.language "regex"))
