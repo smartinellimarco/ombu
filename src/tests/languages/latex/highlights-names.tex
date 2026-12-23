@@ -1,0 +1,84 @@
+% !TeX program = xelatex
+^^^^^^^^^^^^^^^^^^^^^^^^ @keyword.directive
+% note
+^^^^^^ @comment.line
+\documentclass[11pt]{article}
+^^^^^^^^^^^^^^ @keyword.control.import
+               ^^^^ @variable.parameter
+                     ^^^^^^^ @namespace
+\usepackage{amsmath,amssymb}
+^^^^^^^^^^^ @keyword.control.import
+            ^^^^^^^ @namespace
+\newcommand{\foo}[2]{\textbf{#1} and #2}
+^^^^^^^^^^^ @keyword.function
+            ^^^^ @function
+                  ^ @constant.numeric.integer
+                     ^^^^^^^ @function
+                                     ^^ @variable.parameter
+\newtheorem{thm}{Theorem}
+^^^^^^^^^^^ @keyword.storage.type
+            ^^^ @label
+\newcounter{c}[section]
+            ^ @variable
+               ^^^^^^^ @variable
+\title{The \emph{title}}
+^^^^^^ @markup.heading.marker
+       ^^^ @markup.heading.1
+                 ^^^^^ @markup.italic
+\begin{document}
+^^^^^^ @keyword
+       ^^^^^^^^ @label
+\section[toc]{Intro}\label{sec:intro}
+^^^^^^^^ @markup.heading.marker
+              ^^^^^ @markup.heading.3
+                    ^^^^^^ @function
+                           ^^^^^^^^^ @label
+Some \textit{it} \texttt{code} $a_1^2 + \alpha$
+             ^^ @markup.italic
+                         ^^^^ @markup.raw.inline
+                               ^ @punctuation.special
+                                 ^ @operator
+                                   ^ @operator
+                                      ^ @operator
+                                        ^^^^^^ @function
+See \ref{sec:intro}, \cite[p. 1]{knuth} \href{https://a.b}{link} 5\%.
+    ^^^^ @function
+         ^^^^^^^^^ @markup.link.label
+                     ^^^^^ @function
+                                 ^^^^^ @markup.link.label
+                                        ^^^^^ @function
+                                              ^^^^^^^^^^^ @markup.link.url
+                                                           ^^^^ @markup.link.text
+                                                                  ^^ @constant.character.escape
+\begin{enumerate}
+  \item one
+  ^^^^^ @markup.list.numbered
+\end{enumerate}
+\begin{equation}
+  \left( x \right) & y \\
+  ^^^^^ @function
+       ^ @punctuation.bracket
+                   ^ @punctuation.delimiter
+                       ^^ @constant.character.escape
+\end{equation}
+\includegraphics[width=1]{img/a.png}
+                 ^^^^^ @variable.parameter
+                          ^^^^^^^^^ @string.special.path
+\ifdraft a \else b \fi
+^^^^^^^^ @keyword.control.conditional
+           ^^^^^ @keyword.control.conditional
+                   ^^^ @keyword.control.conditional
+\input{ch1}
+^^^^^^ @keyword.control.import
+       ^^^ @string.special.path
+\begin{verbatim}
+raw
+^^^ @markup.raw.block
+\end{verbatim}
+\iffalse
+^^^^^^^^ @comment.block
+x
+\fi
+\textcolor{red}{t}
+           ^^^ @constant
+\end{document}
