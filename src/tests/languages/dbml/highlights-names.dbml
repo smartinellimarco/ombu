@@ -1,0 +1,61 @@
+// c
+^^^^ @comment.line
+Project p { database_type: 'PostgreSQL' }
+^^^^^^^ @keyword.storage.type
+        ^ @label
+            ^^^^^^^^^^^^^ @attribute
+                           ^^^^^^^^^^^^ @string
+Table core.users as U {
+^^^^^ @keyword.storage.type
+      ^^^^ @namespace
+          ^ @punctuation.delimiter
+           ^^^^^ @type
+                 ^^ @keyword
+                    ^ @type
+  ~p
+  ^ @operator
+   ^ @type
+  id integer [pk, default: 1]
+  ^^ @variable.other.member
+     ^^^^^^^ @type.builtin
+              ^^ @attribute
+                  ^^^^^^^ @attribute
+                           ^ @constant.numeric.integer
+  name varchar(255) [note: "n", default: true]
+               ^^^ @constant.numeric.integer
+                     ^^^^ @attribute
+                           ^^^ @string
+                                         ^^^^ @constant.builtin.boolean
+  ref_id int [ref: > posts.id]
+              ^^^ @attribute
+                   ^ @operator
+                     ^^^^^ @type
+                           ^^ @variable.other.member
+  Note: 'm'
+  ^^^^ @keyword
+  indexes {
+  ^^^^^^^ @keyword
+    (id, name) [pk]
+     ^^ @variable.other.member
+  }
+}
+Enum e { a b }
+^^^^ @keyword.storage.type
+     ^ @type.enum
+         ^ @type.enum.variant
+Ref: users.id < posts.user_id [delete: cascade]
+^^^ @keyword
+              ^ @operator
+                ^^^^^ @type
+                      ^^^^^^^ @variable.other.member
+                                       ^^^^^^^ @constant.builtin
+TableGroup g { users posts }
+^^^^^^^^^^ @keyword.storage.type
+           ^ @label
+               ^^^^^ @type
+records x(a) {
+^^^^^^^ @keyword
+          ^ @variable.other.member
+  null
+  ^^^^ @constant.builtin
+}

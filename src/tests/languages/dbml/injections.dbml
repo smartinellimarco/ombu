@@ -1,0 +1,10 @@
+// TODO
+   ^^^^ @comment
+Table a {
+  b int [default: `now()`]
+                   ^^^ @sql
+  Note: '''
+# c
+^ @markdown
+'''
+}

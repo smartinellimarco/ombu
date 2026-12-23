@@ -1,0 +1,17 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+Table b {
+^ @class.around +2
+^ @definition.class +2
+      ^ @name
+        ^ @class.inside +2
+        ^ @fold +2
+  c int [note: 'd']
+  ^ @name
+  ^^^^^^^^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^^^^^^^^ @entry.around
+    ^^^ @entry.inside
+         ^^^^^^^^^ @entry.around
+               ^^^ @entry.inside
+}

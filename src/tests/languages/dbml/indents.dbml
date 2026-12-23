@@ -1,0 +1,13 @@
+Table a {
+  b int [
+    pk
+  ]
+
+  indexes {
+    c
+  }
+}
+
+Enum d {
+  e
+}
