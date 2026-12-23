@@ -1,4 +1,4 @@
-files = ["*.ejs"]
+files = ["*.ejs", "*.ect", "*.ejs.t", "*.jst"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 

@@ -1,6 +1,11 @@
-files = ["*.just", "justfile", "Justfile", ".justfile", ".Justfile"]
+names = ["justfile"]
+files = [
+    "*.just", "justfile", "Justfile", ".justfile", ".Justfile", "JUSTFILE", ".JUSTFILE", "*.Just",
+    "*.JUST",
+]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
+roots = ["justfile", "Justfile", ".justfile"]
 servers = ["just-lsp"]
 formatter = { command = "just", args = ["--fmt", "--justfile", "-"] }
 

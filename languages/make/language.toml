@@ -1,8 +1,15 @@
-names = ["makefile", "mk"]
-files = ["Makefile", "makefile", "*.make", "*.mk", "*.mak", "GNUmakefile", "OCamlMakefile"]
+names = ["makefile", "mk", "bsdmake", "gnumakefile"]
+files = [
+    "Makefile", "makefile", "*.make", "*.mk", "*.mak", "GNUmakefile", "OCamlMakefile", "*.makefile",
+    "*.mkfile", "BSDmakefile", "Kbuild", "Makefile.am", "Makefile.boot", "Makefile.frag",
+    "Makefile.in", "Makefile.inc", "Makefile.pc", "Makefile.wat", "makefile.sco", "mkfile",
+    { glob = "*.d", contains = '(?m)^[\w./-]+\.\w+\s*:\s+[\w./-]+\.\w+|: \\$' },
+]
 shebangs = ["make", "gmake"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "\t" }
+servers = ["autotools-language-server"]
+language-id = "makefile"
 
 [grammar]
 name = "make"

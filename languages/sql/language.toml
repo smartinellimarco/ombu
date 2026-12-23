@@ -1,6 +1,12 @@
-files = ["*.sql", "*.dsql"]
+names = ["mysql", "pgsql", "postgresql", "postgres", "sqlite", "plsql", "tsql"]
+files = [
+    "*.sql", "*.dsql", "*.ddl", "*.mysql", "*.pgsql", "*.psql", "*.plsql", "*.tab", "*.udf",
+    "*.viw", "*.prc",
+]
 comments = { line = ["--"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
+servers = ["sqls"]
+formatter = { command = "sqruff", args = ["fix", "-"] }
 
 [grammar]
 name = "sql"

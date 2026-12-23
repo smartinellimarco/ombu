@@ -1,6 +1,7 @@
 files = ["*.sv", "*.svh"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["verible.filelist", ".svlangserver"]
 servers = ["svlangserver", "verible-verilog-ls"]
 
 [grammar]

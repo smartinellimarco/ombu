@@ -1,6 +1,10 @@
+names = ["opa", "open-policy-agent"]
 files = ["*.rego"]
 comments = { line = ["#"] }
+indent = { width = 4, unit = "\t" }
+roots = [".regal"]
 servers = ["regols"]
+formatter = { command = "opa", args = ["fmt"] }
 format-on-save = true
 
 [grammar]

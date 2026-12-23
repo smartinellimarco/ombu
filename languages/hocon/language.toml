@@ -1,7 +1,6 @@
-files = ["**/src/*/resources/**/*.conf", "*scalafmt*.conf", "*scalafix*.conf"]
+files = ["**/src/*/resources/**/*.conf", "*scalafmt*.conf", "*scalafix*.conf", "*.hocon"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
-format-on-save = true
 
 [grammar]
 name = "hocon"

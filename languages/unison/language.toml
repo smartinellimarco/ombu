@@ -1,8 +1,8 @@
-files = ["*.u"]
+files = ["*.u", "*.uu"]
 comments = { line = ["--"] }
 indent = { width = 4, unit = "    " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["`", "`"]]
-format-on-save = false
+servers = ["unison"]
 
 [grammar]
 name = "unison"

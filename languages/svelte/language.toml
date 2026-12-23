@@ -1,6 +1,7 @@
 files = ["*.svelte"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
+roots = ["package.json", "svelte.config.js"]
 servers = ["svelteserver"]
 
 [grammar]

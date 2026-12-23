@@ -1,4 +1,4 @@
 public enum Foo {
-  THING_A,
-  THING_C;
+    THING_A,
+    THING_C;
 }

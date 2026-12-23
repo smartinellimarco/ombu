@@ -1,3 +1,4 @@
+comments = { line = ["//", "#"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
 roots = ["composer.json", "index.php"]
 

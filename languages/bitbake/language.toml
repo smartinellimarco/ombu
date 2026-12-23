@@ -1,12 +1,8 @@
 files = [
-    "*.bb",
-    "*.bbappend",
-    "*.bbclass",
-    "conf/*.conf",
-    "conf/*/*.{inc,conf}",
-    "recipe-*/*/*.inc",
+    "*.bb", "*.bbappend", "*.bbclass", "conf/*.conf", "conf/*/*.{inc,conf}", "recipe-*/*/*.inc",
 ]
 comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
 servers = ["bitbake-language-server"]
 
 [grammar]

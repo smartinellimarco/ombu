@@ -1,22 +1,18 @@
-names = ["js"]
+names = ["js", "node", "mjs", "cjs"]
 files = [
-    "*.js",
-    "*.mjs",
-    "*.cjs",
-    "*.rules",
-    "*.es6",
-    "*.pac",
-    "*.gs",
-    ".node_repl_history",
-    "jakefile",
+    "*.js", "*.mjs", "*.cjs", "*.rules", "*.es6", "*.pac", "*.gs", ".node_repl_history", "jakefile",
+    "*.jsm", "*.jsb", "*.jscad", "*.jsfl", "*.jslib", "*.jss", "*.jake", "*.es", "*.javascript",
+    "*.njs", "*.sjs", "*.ssjs", "*.xsjs", "*.xsjslib", "*._js", "*.bones", "*.jspre", "Jakefile",
+    ".bun_repl_history", "deno_history.txt", ".ts_node_repl_history",
 ]
-shebangs = ["node"]
+shebangs = ["node", "nodejs", "qjs", "rhino", "d8", "gjs"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
-roots = ["package.json", "jsconfig.json"]
+roots = [
+    "package.json", "jsconfig.json", "tsconfig.json", "package-lock.json", "yarn.lock",
+    "pnpm-lock.yaml", "bun.lockb", "bun.lock",
+]
 servers = ["typescript-language-server"]
-language-id = "javascript"
-debugger = { name = "js-debug-dap", transport = "tcp", port-arg = "{} 127.0.0.1", quirks = { absolute-paths = true }, templates = [{ name = "source", request = "launch", completion = [{ name = "main", completion = "filename", default = "index.js" }], args = { program = "{0}", skipFiles = ["<node_internals>/**"] } }] }
 
 [grammar]
 name = "javascript"

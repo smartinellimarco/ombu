@@ -1,8 +1,8 @@
-files = ["*.wikimedia", "*.mediawiki", "*.wikitext"]
+names = ["mediawiki", "wiki"]
+files = ["*.wikimedia", "*.mediawiki", "*.wikitext", "*.wiki"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 servers = ["wikitext-lsp"]
-word-completion = { trigger-length = 4 }
 
 [grammar]
 name = "wikitext"

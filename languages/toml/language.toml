@@ -1,21 +1,14 @@
 files = [
-    "*.toml",
-    "pdm.lock",
-    "poetry.lock",
-    "Cargo.lock",
-    "uv.lock",
-    "containers.conf",
-    "containers.conf.d/*.conf",
-    "containers.conf.modules/*.conf",
-    "mounts.conf",
-    "policy.conf",
-    "registries.conf",
-    "storage.conf",
-    "staticcheck.conf",
+    "*.toml", "pdm.lock", "poetry.lock", "Cargo.lock", "uv.lock", "containers.conf",
+    "containers.conf.d/*.conf", "containers.conf.modules/*.conf", "mounts.conf", "policy.conf",
+    "registries.conf", "storage.conf", "staticcheck.conf", "*.toml.example", "Cargo.toml.orig",
+    "Gopkg.lock", "Pipfile", "mise.local.lock", "mise.lock", ".black",
 ]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
+roots = ["tombi.toml", ".taplo.toml", "taplo.toml"]
 servers = ["taplo", "tombi"]
+formatter = { command = "taplo", args = ["format", "-"] }
 
 [grammar]
 name = "toml"

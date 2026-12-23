@@ -1,7 +1,6 @@
 files = ["*.ink"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
-soft-wrap = { enable = true }
 
 [grammar]
 name = "ink"

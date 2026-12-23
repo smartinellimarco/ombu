@@ -1,7 +1,9 @@
-files = ["*.m"]
-shebangs = ["octave-cli", "matlab"]
+names = ["octave", "m"]
+files = ["*.m", "*.matlab"]
+shebangs = ["octave-cli", "matlab", "octave"]
 comments = { line = ["%"] }
-indent = { width = 2, unit = "  " }
+indent = { width = 4, unit = "    " }
+servers = ["matlab-language-server"]
 
 [grammar]
 name = "matlab"

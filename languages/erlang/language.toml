@@ -1,10 +1,18 @@
 names = ["erl"]
-files = ["*.erl", "*.hrl", "*.app", "rebar.config", "rebar.lock", "*.app.src"]
+files = [
+    "*.erl", "*.hrl", "*.app", "rebar.config", "rebar.lock", "*.app.src", "*.escript", "*.xrl",
+    "*.yrl", "*.yaws", "Emakefile", "rebar.config.lock",
+    { glob = "*.es", contains = '(?m)^\s*(%%|main\s*\(.*?\)\s*->)' },
+]
 shebangs = ["escript"]
 comments = { line = ["%%"] }
 indent = { width = 4, unit = "    " }
-roots = ["rebar.config"]
-servers = [{ name = "erlang-ls", except-features = ["document-symbols", "workspace-symbols"] }, { name = "elp", except-features = ["document-symbols", "workspace-symbols"] }]
+roots = ["rebar.config", "erlang.mk"]
+servers = [
+    { name = "erlang-ls", except-features = ["document-symbols", "workspace-symbols"] },
+    { name = "elp", except-features = ["document-symbols", "workspace-symbols"] },
+]
+formatter = { command = "erlfmt", args = ["-"] }
 
 [grammar]
 name = "erlang"

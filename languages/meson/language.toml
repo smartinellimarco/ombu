@@ -1,6 +1,7 @@
 files = ["meson.build", "meson.options", "meson_options.txt"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
+roots = ["meson.build"]
 servers = ["mesonlsp"]
 
 [grammar]

@@ -2,6 +2,7 @@ files = ["*.eex"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 roots = ["mix.exs", "mix.lock"]
+servers = ["expert", "elixir-ls"]
 
 [grammar]
 name = "eex"

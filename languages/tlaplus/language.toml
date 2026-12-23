@@ -1,6 +1,6 @@
 names = ["tla"]
 files = ["*.tla"]
-comments = { line = ["\\*"], block = [["(*", "*)"]] }
+comments = { line = ['\*'], block = [["(*", "*)"]] }
 indent = { width = 4, unit = "    " }
 formatter = { command = "tlafmt", args = ["--stdin"] }
 

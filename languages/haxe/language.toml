@@ -1,11 +1,9 @@
 names = ["hx"]
-files = ["*.hx"]
+files = ["*.hx", "*.hxsl"]
 comments = { line = ["//", "///"], block = [["/*", "*/"], ["/**", "*/"]] }
-indent = { width = 4, unit = "    " }
+indent = { width = 4, unit = "\t" }
 roots = ["haxelib.json", "project.xml", "build.hxml"]
 servers = ["haxe-language-server"]
-format-on-save = true
-persistent-diagnostic-sources = ["haxe"]
 
 [grammar]
 name = "haxe"

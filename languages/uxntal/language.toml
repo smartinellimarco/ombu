@@ -2,7 +2,6 @@ names = ["tal"]
 files = ["*.tal"]
 comments = { block = [["(", ")"]] }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"]]
-format-on-save = false
 
 [grammar]
 name = "uxntal"

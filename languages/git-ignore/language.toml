@@ -1,13 +1,8 @@
+names = ["gitignore", "ignore"]
 files = [
-    ".gitignore_global",
-    "git/ignore",
-    ".git/info/exclude",
-    ".ignore",
-    "CODEOWNERS",
-    ".config/helix/ignore",
-    ".helix/ignore",
-    ".*ignore",
-    ".git-blame-ignore-revs",
+    ".gitignore_global", "git/ignore", ".git/info/exclude", ".ignore", "CODEOWNERS",
+    ".config/helix/ignore", ".helix/ignore", ".*ignore", ".git-blame-ignore-revs", "*.gitignore",
+    "gitignore_global", "gitignore-global",
 ]
 comments = { line = ["#"] }
 

@@ -1,7 +1,7 @@
 @ContextConfiguration(
-  classes = {
-    WireMockConfig.class,
-  }
+    classes = {
+        WireMockConfig.class,
+    }
 )
 public class Foo {
 

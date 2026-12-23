@@ -1,7 +1,7 @@
+names = ["jsonld"]
 files = ["*.jsonld"]
 indent = { width = 2, unit = "  " }
 servers = ["vscode-json-language-server"]
-format-on-save = true
 
 [grammar]
 of = "json"

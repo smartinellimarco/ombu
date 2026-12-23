@@ -1,5 +1,5 @@
 names = ["rs"]
-files = ["*.rs"]
+files = ["*.rs", "*.rs.in"]
 shebangs = ["rust-script", "cargo"]
 comments = { line = ["//", "///", "//!"], block = [["/*", "*/"], ["/**", "*/"], ["/*!", "*/"]] }
 indent = { width = 4, unit = "    " }
@@ -7,8 +7,6 @@ pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["`", "`"]]
 roots = ["Cargo.toml", "Cargo.lock"]
 servers = ["rust-analyzer"]
 format-on-save = true
-persistent-diagnostic-sources = ["rustc", "clippy"]
-debugger = { name = "lldb-dap", transport = "stdio", command = "lldb-dap", templates = [{ name = "binary", request = "launch", completion = [{ name = "binary", completion = "filename" }], args = { program = "{0}" } }, { name = "binary (terminal)", request = "launch", completion = [{ name = "binary", completion = "filename" }], args = { program = "{0}", runInTerminal = true } }, { name = "attach", request = "attach", completion = ["pid"], args = { pid = "{0}" } }, { name = "gdbserver attach", request = "attach", completion = [{ name = "lldb connect url", default = "connect://localhost:3333" }, { name = "file", completion = "filename" }, "pid"], args = { attachCommands = ["platform select remote-gdb-server", "platform connect {0}", "file {1}", "attach {2}"] } }] }
 
 [grammar]
 name = "rust"

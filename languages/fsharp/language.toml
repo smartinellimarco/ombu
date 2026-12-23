@@ -1,9 +1,9 @@
+names = ["f#", "fs"]
 files = ["*.fs", "*.fsx", "*.fsi", "*.fsscript"]
 comments = { line = ["//", "///"], block = [["(*", "*)"]] }
 indent = { width = 4, unit = "    " }
 roots = ["*.slnx", "*.sln", "*.fsproj"]
 servers = ["fsharp-ls"]
-format-on-save = true
 
 [grammar]
 name = "fsharp"

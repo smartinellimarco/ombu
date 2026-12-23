@@ -1,4 +1,8 @@
-files = ["*.scd", "*.sc", "*.quark"]
+files = [
+    "*.scd", "*.quark",
+    { glob = "*.sc", contains = '(?mi)\^(this|super)\b|^\s*[+]?\s*\w+\s*:\s*\w+\s*\{\s*$|^\s*~\w+\s*=' },
+]
+shebangs = ["sclang", "scsynth"]
 comments = { line = ["//"] }
 indent = { width = 4, unit = "\t" }
 

@@ -1,17 +1,11 @@
+names = ["dotenv"]
 files = [
-    ".env",
-    ".env.*",
-    ".envrc",
-    ".envrc.*",
-    "_environment",
-    "_environment-*",
-    "_environment.local",
-    "_environment.required",
-    ".bazeliskrc",
-    ".gitlab-ci-local-env",
+    ".env", ".env.*", "_environment-*", "_environment.local", "_environment.required",
+    ".bazeliskrc", ".gitlab-ci-local-env", "*.env", ".flaskenv", "_environment",
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "\t" }
+language-id = "dotenv"
 
 [grammar]
 of = "bash"

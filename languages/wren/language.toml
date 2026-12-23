@@ -1,4 +1,6 @@
+names = ["wrenlang"]
 files = ["*.wren"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 
 [grammar]

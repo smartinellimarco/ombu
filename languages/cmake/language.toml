@@ -1,6 +1,7 @@
-files = ["*.cmake", "CMakeLists.txt"]
+files = ["*.cmake", "CMakeLists.txt", "*.cmake.in"]
 comments = { line = ["#"], block = [["#[[", "]]"]] }
 indent = { width = 2, unit = "  " }
+roots = ["CMakePresets.json", "CTestConfig.cmake", "build"]
 servers = ["neocmakelsp", "cmake-language-server"]
 
 [grammar]

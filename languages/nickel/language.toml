@@ -3,6 +3,8 @@ comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
 servers = ["nls"]
+formatter = { command = "nickel", args = ["format"] }
+format-on-save = true
 
 [grammar]
 name = "nickel"

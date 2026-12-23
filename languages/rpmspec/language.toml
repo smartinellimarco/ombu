@@ -1,5 +1,8 @@
+names = ["spec", "specfile"]
 files = ["*.spec"]
 comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["rpm_lsp_server"]
 
 [grammar]
 name = "rpmspec"

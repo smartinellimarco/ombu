@@ -1,22 +1,13 @@
+names = ["xhtml", "htm"]
 files = [
-    "*.html",
-    "*.htm",
-    "*.shtml",
-    "*.xhtml",
-    "*.xht",
-    "*.jsp",
-    "*.asp",
-    "*.aspx",
-    "*.jshtm",
-    "*.volt",
-    "*.rhtml",
-    "*.cshtml",
+    "*.html", "*.htm", "*.shtml", "*.xhtml", "*.xht", "*.jsp", "*.asp", "*.aspx", "*.jshtm",
+    "*.volt", "*.cshtml", "*.hta", "*.html.hl",
 ]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+roots = ["package.json"]
 servers = ["vscode-html-language-server", "superhtml"]
-format-on-save = true
 
 [grammar]
 name = "html"

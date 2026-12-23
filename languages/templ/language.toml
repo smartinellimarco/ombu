@@ -3,6 +3,7 @@ comments = { line = ["//"] }
 indent = { width = 4, unit = "\t" }
 roots = ["go.work", "go.mod"]
 servers = ["templ"]
+formatter = { command = "templ", args = ["fmt"] }
 
 [grammar]
 name = "templ"

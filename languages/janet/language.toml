@@ -4,6 +4,7 @@ comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["(", ")"], ["[", "]"], ["{", "}"], ["`", "`"]]
 roots = ["project.janet"]
+servers = ["janet-lsp"]
 formatter = { command = "janet-format" }
 
 [grammar]

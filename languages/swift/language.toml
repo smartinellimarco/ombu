@@ -1,7 +1,8 @@
+names = ["swiftinterface"]
 files = ["*.swift", "*.swiftinterface"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
-roots = ["Package.swift"]
+roots = ["Package.swift", "buildServer.json"]
 servers = ["sourcekit-lsp"]
 formatter = { command = "swift-format" }
 

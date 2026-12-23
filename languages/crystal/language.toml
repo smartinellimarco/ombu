@@ -1,9 +1,12 @@
+names = ["cr"]
 files = ["*.cr"]
+shebangs = ["crystal"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 roots = ["shard.yml", "shard.lock"]
 servers = ["crystalline", "ameba-ls"]
 formatter = { command = "crystal", args = ["tool", "format", "-"] }
+format-on-save = true
 
 [grammar]
 name = "crystal"

@@ -4,7 +4,6 @@ comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["tspconfig.yaml"]
 servers = ["typespec"]
-language-id = "typespec"
 format-on-save = true
 
 [grammar]

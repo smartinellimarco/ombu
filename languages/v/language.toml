@@ -1,4 +1,9 @@
-files = ["*.v", "*.vv", "*.vsh"]
+names = ["vlang"]
+files = [
+    "*.vv",
+    { glob = "*.v", contains = '(?m)\$(if|else)\s|^\s*(pub )?fn\s+[^\s()]+\(.*?\).*?\{|^\s*for\s*\{|^(module|import)\s+[\w.]+\s*$' },
+    { glob = "*.vsh", contains = '(?m)^\s*(import|fn|module)\s|^#!' },
+]
 shebangs = ["v run"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "\t" }

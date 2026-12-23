@@ -1,4 +1,4 @@
-files = ["*.pem", "*.cert", "*.crt"]
+files = ["*.pem", "*.cert", "*.crt", "*.cer", "*.csr", { glob = "*.key", contains = "-----BEGIN " }]
 
 [grammar]
 name = "pem"

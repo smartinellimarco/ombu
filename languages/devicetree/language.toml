@@ -1,7 +1,7 @@
 names = ["dts", "dtsi", "fdt"]
-files = ["*.dts", "*.dtsi"]
+files = ["*.dts", "*.dtsi", "*.dtso", "*.its", "*.keymap", "*.overlay"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
-indent = { width = 4, unit = "\t" }
+indent = { width = 8, unit = "\t" }
 servers = ["dts-lsp"]
 
 [grammar]

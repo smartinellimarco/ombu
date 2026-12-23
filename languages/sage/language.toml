@@ -1,4 +1,4 @@
-files = ["*.sage"]
+files = ["*.sage", "*.sagews"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
 

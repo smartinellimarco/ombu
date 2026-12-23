@@ -1,7 +1,12 @@
-files = ["*.tcl"]
+names = ["sdc", "xdc"]
+files = [
+    "*.tcl", "*.adp", "*.sdc", "*.xdc", "*.tcl.in", "*.tm", "*.itk", "*.itcl", "*.tk", "*.jacl",
+    ".tclshrc", ".wishrc", "tclsh.rc",
+]
 shebangs = ["tclsh", "tclish", "jimsh", "wish"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
+servers = ["tclsp"]
 
 [grammar]
 name = "tcl"

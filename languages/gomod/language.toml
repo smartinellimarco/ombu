@@ -1,7 +1,10 @@
+names = ["go.mod", "go-mod"]
 files = ["go.mod"]
 comments = { line = ["//"] }
 indent = { width = 4, unit = "\t" }
+roots = ["go.work", "go.mod"]
 servers = ["gopls"]
+language-id = "go.mod"
 format-on-save = true
 
 [grammar]

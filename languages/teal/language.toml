@@ -1,5 +1,8 @@
+names = ["tl"]
 files = ["*.tl"]
+shebangs = ["tl"]
 comments = { line = ["--"], block = [["--[[", "--]]"]] }
+indent = { width = 3, unit = "   " }
 roots = ["tlconfig.lua"]
 servers = ["teal-language-server"]
 

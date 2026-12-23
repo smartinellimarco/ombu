@@ -1,4 +1,6 @@
-files = ["*.hy"]
+names = ["hylang"]
+files = ["*.hy", ".hy-history"]
+shebangs = ["hy"]
 comments = { line = [";"] }
 indent = { width = 1, unit = " " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]

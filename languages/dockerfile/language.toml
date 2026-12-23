@@ -1,16 +1,7 @@
-names = ["docker"]
+names = ["docker", "containerfile"]
 files = [
-    "*.Dockerfile",
-    "Dockerfile",
-    "Dockerfile.*",
-    "*.dockerfile",
-    "dockerfile",
-    "dockerfile.*",
-    "*.Containerfile",
-    "Containerfile",
-    "Containerfile.*",
-    "*.containerfile",
-    "containerfile",
+    "*.Dockerfile", "Dockerfile", "Dockerfile.*", "*.dockerfile", "dockerfile", "dockerfile.*",
+    "*.Containerfile", "Containerfile", "Containerfile.*", "*.containerfile", "containerfile",
     "containerfile.*",
 ]
 comments = { line = ["#"] }

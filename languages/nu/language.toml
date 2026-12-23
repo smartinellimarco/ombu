@@ -1,10 +1,10 @@
+names = ["nushell", "nush"]
 files = ["*.nu", "*.nuon"]
 shebangs = ["nu"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 servers = ["nu-lsp", "nu-lint"]
 formatter = { command = "nufmt", args = ["--stdin"] }
-format-on-save = false
 
 [grammar]
 name = "nu"

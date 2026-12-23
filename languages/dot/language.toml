@@ -1,4 +1,5 @@
-files = ["*.dot"]
+names = ["graphviz", "gv"]
+files = ["*.dot", "*.gv"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
 servers = ["dot-language-server"]

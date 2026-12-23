@@ -1,10 +1,10 @@
 names = ["lhs"]
 files = ["*.lhs"]
-shebangs = ["runhaskell", "stack"]
 comments = { line = ["--"], block = [["{-", "-}"]] }
 indent = { width = 2, unit = "  " }
-roots = ["Setup.hs", "stack.yaml", "cabal.project", "hie.yaml"]
+roots = ["Setup.hs", "stack.yaml", "cabal.project", "hie.yaml", "*.cabal", "package.yaml"]
 servers = ["haskell-language-server"]
+language-id = "literate haskell"
 
 [grammar]
 name = "haskell_literate"

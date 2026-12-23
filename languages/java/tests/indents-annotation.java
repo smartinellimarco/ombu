@@ -1,3 +1,3 @@
 abstract public @interface Foo {
-  abstract public String Bar();
+    abstract public String Bar();
 }

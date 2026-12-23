@@ -1,8 +1,8 @@
 files = ["*.scss"]
 comments = { block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["package.json"]
 servers = ["vscode-css-language-server"]
-format-on-save = true
 
 [grammar]
 name = "scss"

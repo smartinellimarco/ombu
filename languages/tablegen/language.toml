@@ -1,6 +1,8 @@
+names = ["td"]
 files = ["*.td"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+servers = ["tblgen-lsp-server"]
 
 [grammar]
 name = "tablegen"

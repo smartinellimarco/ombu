@@ -1,6 +1,13 @@
-files = ["*.pas", "*.inc", "*.lpr", "*.lfm"]
+names = ["delphi", "objectpascal"]
+files = [
+    "*.pas", "*.lpr", "*.lfm", "*.dfm", "*.dpr", "*.pascal",
+    { glob = "*.inc", contains = '(?mi)^\s*\{\$(mode|ifdef|undef|define)\b|^\s*end[.;]\s*$' },
+    { glob = "*.pp", contains = '(?mi)^\s*end[.;]|^\s*(unit|program)\s+\w+\s*;' },
+]
+shebangs = ["instantfpc"]
 comments = { line = ["//"], block = [["{", "}"]] }
 indent = { width = 2, unit = "  " }
+roots = ["*.lpi", "*.lpk"]
 servers = ["pasls"]
 
 [grammar]

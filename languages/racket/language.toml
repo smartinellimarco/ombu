@@ -2,7 +2,9 @@ files = ["*.rkt", "*.rktd", "*.rktl", "*.scrbl", "*.zuo"]
 shebangs = ["racket", "zuo"]
 comments = { line = [";"], block = [["#|", "|#"]] }
 indent = { width = 2, unit = "  " }
+roots = ["info.rkt"]
 servers = ["racket"]
+formatter = { command = "raco", args = ["fmt"] }
 
 [grammar]
 of = "scheme"

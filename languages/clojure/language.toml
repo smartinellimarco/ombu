@@ -1,8 +1,12 @@
 names = ["clj", "edn", "boot"]
-files = ["*.clj", "*.cljs", "*.cljc", "*.clje", "*.cljr", "*.cljx", "*.edn", "*.boot"]
+files = [
+    "*.clj", "*.cljs", "*.cljc", "*.clje", "*.cljr", "*.cljx", "*.edn", "*.boot", "*.cl2",
+    "*.cljscm", "*.hic", "*.cljs.hl", "riemann.config",
+]
+shebangs = ["bb"]
 comments = { line = [";"] }
 indent = { width = 2, unit = "  " }
-roots = ["project.clj", "build.boot", "deps.edn", "shadow-cljs.edn"]
+roots = ["project.clj", "build.boot", "deps.edn", "shadow-cljs.edn", "bb.edn"]
 servers = ["clojure-lsp"]
 formatter = { command = "cljfmt", args = ["fix", "-"] }
 

@@ -3,7 +3,6 @@ files = ["*.pi", "*.picat"]
 shebangs = ["picat"]
 comments = { line = ["%"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
-language-id = "picat"
 
 [grammar]
 name = "picat"

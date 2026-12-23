@@ -1,6 +1,12 @@
-files = ["*.pl", "*.prolog"]
-shebangs = ["swipl"]
+files = [
+    "*.prolog", "*.yap",
+    { glob = "*.pl", contains = "(?m)^[^#]*:-" },
+    { glob = "*.pro", contains = '(?m)^[^\[#]+:-' },
+]
+shebangs = ["swipl", "yap"]
 comments = { line = ["%"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["pack.pl"]
 servers = ["swipl"]
 
 [grammar]

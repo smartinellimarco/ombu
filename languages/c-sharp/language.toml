@@ -1,10 +1,10 @@
-names = ["csharp"]
-files = ["*.cs", "*.csx", "*.cake"]
+names = ["csharp", "c#", "cs", "cake"]
+files = ["*.cs", "*.csx", "*.cake", "*.linq"]
 comments = { line = ["//", "///"], block = [["/*", "*/"]] }
-indent = { width = 4, unit = "\t" }
+indent = { width = 4, unit = "    " }
 roots = ["*.slnx", "*.sln", "*.csproj"]
 servers = ["roslyn-language-server", "omnisharp", "csharp-ls"]
-debugger = { name = "netcoredbg", transport = "tcp", command = "netcoredbg", args = ["--interpreter=vscode"], port-arg = "--server={}", templates = [{ name = "launch", request = "launch", completion = [{ name = "path to dll", completion = "filename" }], args = { type = "coreclr", console = "internalConsole", internalConsoleOptions = "openOnSessionStart", program = "{0}" } }, { name = "attach", request = "attach", completion = ["pid"], args = { processId = "{0}" } }] }
+language-id = "csharp"
 
 [grammar]
 name = "c_sharp"

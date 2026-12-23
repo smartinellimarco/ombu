@@ -1,4 +1,5 @@
-files = ["*.gel", "*.esdl"]
+names = ["edgeql"]
+files = ["*.gel", "*.esdl", "*.edgeql"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 roots = ["gel.toml", "edgedb.toml"]

@@ -1,6 +1,8 @@
 files = ["*.pkl", "*.pcf", "PklProject"]
+shebangs = ["pkl"]
 comments = { line = ["//"] }
 indent = { width = 2, unit = "  " }
+roots = ["PklProject"]
 servers = ["pkl-lsp"]
 
 [grammar]

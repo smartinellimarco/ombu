@@ -1,5 +1,8 @@
-files = ["*.rst"]
+names = ["restructuredtext", "rest"]
+files = ["*.rst", "*.rest", "*.rst.txt", "*.rest.txt"]
 comments = { line = [".."] }
+indent = { width = 3, unit = "   " }
+servers = ["esbonio"]
 
 [grammar]
 name = "rst"

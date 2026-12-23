@@ -3,6 +3,7 @@ comments = { line = ["//", "///", "////"] }
 indent = { width = 2, unit = "  " }
 roots = ["gleam.toml"]
 servers = ["gleam"]
+formatter = { command = "gleam", args = ["format", "--stdin"] }
 format-on-save = true
 
 [grammar]

@@ -1,8 +1,10 @@
-names = ["proto"]
+names = ["proto", "protocol-buffer"]
 files = ["*.proto"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["buf.yaml", "buf.work.yaml"]
 servers = ["buf", "pbkit", "protols"]
+language-id = "proto"
 
 [grammar]
 name = "proto"

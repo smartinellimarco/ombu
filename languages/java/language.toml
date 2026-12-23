@@ -1,6 +1,6 @@
-files = ["*.java", "*.jav", "*.pde"]
+files = ["*.java", "*.jav", "*.pde", "*.jsh"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
-indent = { width = 2, unit = "  " }
+indent = { width = 4, unit = "    " }
 roots = ["pom.xml", "build.gradle", "build.gradle.kts"]
 servers = ["jdtls"]
 

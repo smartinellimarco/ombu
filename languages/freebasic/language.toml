@@ -1,4 +1,8 @@
-files = ["*.bas", "*.bi"]
+names = ["fb"]
+files = [
+    "*.bi",
+    { glob = "*.bas", contains = '(?mi)^[ \t]*(#(define|endif|endmacro|ifn?def|include|lang|macro|pragma)\b|dim( shared)? [a-z_]\w* as [a-z_]\w* ptr)' },
+]
 comments = { line = ["'", "REM"] }
 indent = { width = 4, unit = "    " }
 

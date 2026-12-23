@@ -1,8 +1,8 @@
-files = ["*.txtpb", "*.textpb", "*.textproto"]
+names = ["text-proto", "pbtxt", "prototext"]
+files = ["*.txtpb", "*.textpb", "*.textproto", "*.pbt", "*.pbtxt", "*.prototxt", "*.aconfig"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 formatter = { command = "txtpbfmt" }
-format-on-save = true
 
 [grammar]
 name = "textproto"

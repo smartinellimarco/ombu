@@ -1,7 +1,7 @@
-files = ["*.adb", "*.ads"]
+files = ["*.adb", "*.ads", "*.ada"]
 comments = { line = ["--"] }
 indent = { width = 3, unit = "   " }
-roots = ["alire.toml"]
+roots = ["alire.toml", "*.gpr"]
 servers = ["ada-language-server"]
 
 [grammar]

@@ -1,7 +1,9 @@
 files = ["*.cairo"]
 comments = { line = ["//"] }
 indent = { width = 4, unit = "    " }
+roots = ["Scarb.toml"]
 servers = ["cairo-language-server"]
+format-on-save = true
 
 [grammar]
 name = "cairo"

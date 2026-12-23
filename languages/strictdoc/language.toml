@@ -1,5 +1,6 @@
 files = ["*.sdoc", "*.sgra"]
 comments = { line = [".."] }
+indent = { width = 2, unit = "  " }
 
 [grammar]
 name = "strictdoc"

@@ -1,4 +1,5 @@
 files = ["*.mint"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["mint.json"]
 servers = ["mint"]

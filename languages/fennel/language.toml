@@ -1,4 +1,4 @@
-files = ["*.fnl", "*.fnlm"]
+files = ["*.fnl", "*.fnlm", ".fennelrc", "fennelrc"]
 shebangs = ["fennel"]
 comments = { line = [";"] }
 indent = { width = 2, unit = "  " }

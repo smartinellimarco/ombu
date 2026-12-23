@@ -4,7 +4,6 @@ indent = { width = 4, unit = "\t" }
 roots = ["project.godot"]
 servers = ["godot"]
 formatter = { command = "gdformat", args = ["-"] }
-format-on-save = true
 
 [grammar]
 name = "gdscript"

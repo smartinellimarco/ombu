@@ -1,5 +1,5 @@
-names = ["eml", "email"]
-files = ["*.eml"]
+names = ["eml", "email", "mbox"]
+files = ["*.eml", "*.mbox", ".followup", ".article", ".letter"]
 
 [grammar]
 name = "mail"

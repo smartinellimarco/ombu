@@ -1,4 +1,5 @@
-files = ["*.smk", "Snakefile"]
+names = ["snakefile"]
+files = ["*.smk", "Snakefile", "*.snakefile"]
 comments = { line = ["#", "##"] }
 indent = { width = 2, unit = "  " }
 roots = ["Snakefile", "config.yaml", "environment.yaml", "workflow/"]

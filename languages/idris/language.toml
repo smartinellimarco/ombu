@@ -1,7 +1,8 @@
 names = ["idr"]
-files = ["*.idr"]
+files = ["*.idr", "*.lidr"]
 comments = { line = ["--"], block = [["{-", "-}"]] }
 indent = { width = 2, unit = "  " }
+roots = ["*.ipkg"]
 servers = ["idris2-lsp"]
 
 [grammar]

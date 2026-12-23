@@ -1,8 +1,10 @@
 files = ["*.tfvars"]
 comments = { line = ["#"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = [".terraform", "*.tf"]
 servers = ["terraform-ls"]
 language-id = "terraform-vars"
+formatter = { command = "terraform", args = ["fmt", "-"] }
 format-on-save = true
 
 [grammar]

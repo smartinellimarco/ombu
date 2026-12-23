@@ -1,13 +1,7 @@
+names = ["gitconfig", "gitmodules"]
 files = [
-    "*.gitconfig",
-    ".gitmodules",
-    "gitconfig",
-    ".gitconfig",
-    ".git/config",
-    ".config/git/config",
-    ".git/modules/*/config",
-    "config.worktree",
-    ".lfsconfig",
+    "*.gitconfig", ".gitmodules", "gitconfig", ".gitconfig", ".git/config", ".config/git/config",
+    ".git/modules/*/config", "config.worktree", ".lfsconfig", ".tgitconfig",
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "\t" }

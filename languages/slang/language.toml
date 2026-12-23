@@ -1,6 +1,6 @@
 files = ["*.slang"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
-indent = { width = 4, unit = "  " }
+indent = { width = 4, unit = "    " }
 servers = ["slangd"]
 
 [grammar]

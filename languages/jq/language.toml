@@ -1,4 +1,5 @@
 files = ["*.jq"]
+shebangs = ["jq", "gojq", "jaq", "jqjq"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 servers = ["jq-lsp"]

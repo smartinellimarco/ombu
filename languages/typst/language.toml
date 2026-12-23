@@ -3,7 +3,9 @@ files = ["*.typst", "*.typ"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["$", "$"], ["\"", "\""]]
+roots = ["typst.toml"]
 servers = ["tinymist"]
+formatter = { command = "typstyle" }
 
 [grammar]
 name = "typst"

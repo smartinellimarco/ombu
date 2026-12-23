@@ -1,6 +1,8 @@
-files = ["*.erb"]
+names = ["rhtml", "html+erb", "eruby"]
+files = ["*.erb", "*.rhtml", "*.erb.deface"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
+servers = ["ruby-lsp", "herb-language-server"]
 
 [grammar]
 name = "embedded_template"

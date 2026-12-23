@@ -1,7 +1,12 @@
-names = ["tex"]
-files = ["*.tex", "*.dtx", "*.ins", "*.sty", "*.cls", "*.Rd", "*.bbx", "*.cbx"]
+names = ["tex", "xelatex", "pdflatex"]
+files = [
+    "*.tex", "*.dtx", "*.ins", "*.sty", "*.cls", "*.bbx", "*.cbx", "*.ltx", "*.latex", "*.tikz",
+    "*.pgf", "*.lbx", "*.mkii", "*.mkiv", "*.mkvi", "*.clo", "*.bbl", "*.aux", "*.toc", "*.lof",
+    "*.lot", "*.nav", "*.beamer", "*.pdf_tex", "*.eps_tex",
+]
 comments = { line = ["%"] }
 indent = { width = 4, unit = "\t" }
+roots = [".latexmkrc", "latexmkrc", ".texlabroot", "texlabroot", "Tectonic.toml"]
 servers = ["texlab"]
 formatter = { command = "tex-fmt", args = ["--stdin"] }
 

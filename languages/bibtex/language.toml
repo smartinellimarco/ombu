@@ -1,10 +1,10 @@
 names = ["bib"]
-files = ["*.bib"]
+files = ["*.bib", "*.bibtex"]
 comments = { line = ["%"] }
 indent = { width = 4, unit = "\t" }
+roots = [".latexmkrc", "latexmkrc", ".texlabroot", "texlabroot", "Tectonic.toml"]
 servers = ["texlab"]
 formatter = { command = "bibtex-tidy", args = ["-", "--curly", "--drop-all-caps", "--remove-empty-fields", "--sort-fields", "--sort=year,author,id", "--strip-enclosing-braces", "--trailing-commas"] }
-format-on-save = true
 
 [grammar]
 name = "bibtex"

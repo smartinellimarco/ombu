@@ -1,6 +1,7 @@
-files = ["*.vhd", "*.vhdl"]
+files = ["*.vhd", "*.vhdl", "*.vhf", "*.vhi", "*.vho", "*.vhs", "*.vht", "*.vhw", "*.vst", "*.vbe"]
 comments = { line = ["--"] }
 indent = { width = 2, unit = "  " }
+roots = ["vhdl_ls.toml"]
 servers = ["vhdl_ls"]
 
 [grammar]

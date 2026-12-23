@@ -1,6 +1,8 @@
+names = ["nixos"]
 files = ["*.nix"]
 comments = { line = ["#"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["flake.nix"]
 servers = ["nil", "nixd"]
 formatter = { command = "nixfmt" }
 

@@ -1,6 +1,7 @@
-files = ["*.v", "*.vh"]
+files = ["*.v", "*.vh", "*.veo"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["verible.filelist"]
 servers = ["verible-verilog-ls"]
 
 [grammar]

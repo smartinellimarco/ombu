@@ -1,22 +1,12 @@
+names = ["cperl", "pl"]
 files = [
-    "*.pl",
-    "*.pm",
-    "*.t",
-    "*.psgi",
-    "*.raku",
-    "*.rakumod",
-    "*.rakutest",
-    "*.rakudoc",
-    "*.nqp",
-    "*.p6",
-    "*.pl6",
-    "*.pm6",
-    "latexmkrc",
-    ".latexmkrc",
+    "*.pl", "*.pm", "*.t", "*.psgi", "latexmkrc", ".latexmkrc", "*.al", "*.perl", "*.ph", "*.plx",
+    "Makefile.PL", "Rexfile", "cpanfile",
 ]
-shebangs = ["perl"]
+shebangs = ["perl", "cperl"]
 comments = { line = ["#"] }
-indent = { width = 2, unit = "  " }
+indent = { width = 4, unit = "    " }
+roots = ["cpanfile", "Makefile.PL", "Build.PL"]
 servers = ["perlnavigator"]
 
 [grammar]

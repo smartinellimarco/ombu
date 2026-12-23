@@ -1,5 +1,11 @@
-files = [".ssh/config", "/etc/ssh/ssh_config", "ssh_config.d/*.conf"]
+names = ["ssh-config", "sshconfig"]
+files = [
+    ".ssh/config", "/etc/ssh/ssh_config", "ssh_config.d/*.conf", "ssh_config", "ssh-config",
+    "sshconfig", "sshd_config", "sshd-config",
+]
 comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+language-id = "ssh_config"
 
 [grammar]
 name = "ssh_client_config"

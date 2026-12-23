@@ -1,4 +1,8 @@
-files = ["*.sp", "*.inc"]
+names = ["sourcemod"]
+files = [
+    "*.sp",
+    { glob = "*.inc", contains = '(?m)^(public|methodmap|native|forward|stock|enum struct)\s+\w+|^\s*MarkNativeAsOptional\s*\(' },
+]
 comments = { line = ["//"] }
 indent = { width = 4, unit = "  " }
 servers = ["sourcepawn-studio"]

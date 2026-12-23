@@ -1,4 +1,4 @@
-names = ["shellcheck"]
+names = ["shellcheck", "shellcheck-config"]
 files = ["shellcheckrc", ".shellcheckrc"]
 comments = { line = ["#"] }
 

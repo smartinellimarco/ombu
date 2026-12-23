@@ -1,7 +1,8 @@
 names = ["rmd"]
-files = ["*.rmd", "*.Rmd"]
+files = ["*.rmd", "*.Rmd", "*.smd", "*.Smd"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
+roots = ["DESCRIPTION"]
 servers = ["r"]
 language-id = "rmd"
 

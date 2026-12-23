@@ -1,4 +1,8 @@
-files = ["*.php", "*.inc", "*.php4", "*.php5", "*.phtml", "*.ctp"]
+files = [
+    "*.php", "*.php4", "*.php5", "*.phtml", "*.ctp", "*.php3", "*.phps", "*.phpt", "*.php7",
+    "*.php8", ".php_cs", ".php_cs.dist", "Phakefile",
+    { glob = "*.inc", contains = '\A\s*<\?(php)?|(?m)^<\?php' },
+]
 shebangs = ["php"]
 comments = { line = ["//"], block = [["/**", "*/"], ["/*", "*/"]] }
 indent = { width = 4, unit = "    " }

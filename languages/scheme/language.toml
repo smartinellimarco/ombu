@@ -1,5 +1,6 @@
-files = ["*.ss", "*.scm", "*.sld"]
-shebangs = ["scheme", "guile", "chicken"]
+names = ["scm", "guile"]
+files = ["*.ss", "*.scm", "*.sld", "*.sch", "*.sls", "*.sps", ".guile"]
+shebangs = ["scheme", "guile", "chicken", "csi", "gosh", "bigloo", "r6rs"]
 comments = { line = [";"], block = [["#|", "|#"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]

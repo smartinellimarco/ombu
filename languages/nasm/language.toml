@@ -1,7 +1,8 @@
 names = ["asm"]
-files = ["*.asm", "*.S", "*.nasm"]
+files = ["*.asm", "*.nasm", "*.nas"]
 comments = { line = [";"] }
 indent = { width = 8, unit = "        " }
+roots = [".asm-lsp.toml", "compile_commands.json"]
 servers = ["asm-lsp"]
 
 [grammar]

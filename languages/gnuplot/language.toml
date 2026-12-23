@@ -1,4 +1,9 @@
-files = ["*.gnuplot", "*.plot", "*.plt"]
+names = ["gp"]
+files = [
+    "*.gnuplot", "*.plot", "*.plt", "*.gp", "*.gnu", "*.gpi", ".gnuplot_history",
+    { glob = "*.p", contains = '(?m)^(s?plot\b|set\s+(term|terminal|out|output|[xy]tics|[xy]label|[xy]range|style)\b)' },
+]
+shebangs = ["gnuplot"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
 pairs = [["(", ")"], ["\"", "\""], ["'", "'"]]

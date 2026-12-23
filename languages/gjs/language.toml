@@ -1,9 +1,14 @@
+names = ["glimmer-js"]
 files = ["*.gjs"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["<", ">"], ["'", "'"], ["{", "}"], ["(", ")"], ["\"", "\""]]
 roots = ["package.json", "ember-cli-build.js"]
-servers = [{ except-features = ["format", "diagnostics"], name = "typescript-language-server" }, "vscode-eslint-language-server", "ember-language-server"]
+servers = [
+    { except-features = ["format", "diagnostics"], name = "typescript-language-server" },
+    "vscode-eslint-language-server", "ember-language-server",
+]
+language-id = "javascript.glimmer"
 
 [grammar]
 name = "glimmer_javascript"

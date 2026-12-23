@@ -1,6 +1,8 @@
+names = ["robotframework"]
 files = ["*.robot", "*.resource"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
+roots = ["robot.toml", "pyproject.toml"]
 servers = ["robotcode", "robotframework_ls"]
 language-id = "robotframework"
 

@@ -1,15 +1,12 @@
+names = ["query", "tree-sitter-query"]
 files = [
-    "queries/*.scm",
-    "injections.scm",
-    "highlights.scm",
-    "indents.scm",
-    "textobjects.scm",
-    "locals.scm",
-    "tags.scm",
+    "queries/*.scm", "injections.scm", "highlights.scm", "indents.scm", "textobjects.scm",
+    "locals.scm", "tags.scm",
 ]
 comments = { line = [";"] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["[", "]"], ["\"", "\""]]
+roots = [".tsqueryrc.json", "tree-sitter.json"]
 servers = ["ts_query_ls"]
 
 [grammar]

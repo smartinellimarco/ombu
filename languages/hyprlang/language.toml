@@ -1,5 +1,6 @@
 files = ["hypr/*.conf"]
 comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
 roots = ["hyprland.conf"]
 servers = ["hyprls"]
 

@@ -3,7 +3,6 @@ comments = { line = ["//", "///"] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["\"", "\""], ["'", "'"]]
 servers = ["styx"]
-format-on-save = true
 
 [grammar]
 name = "styx"

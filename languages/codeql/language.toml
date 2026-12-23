@@ -1,6 +1,8 @@
+names = ["ql"]
 files = ["*.ql", "*.qll"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["qlpack.yml", "codeql-pack.yml"]
 servers = ["codeql"]
 
 [grammar]

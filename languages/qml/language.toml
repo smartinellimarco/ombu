@@ -1,6 +1,7 @@
-files = ["*.qml"]
+files = ["*.qml", "*.qbs"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
+roots = ["CMakeLists.txt"]
 servers = ["qmlls"]
 
 [grammar]

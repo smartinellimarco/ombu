@@ -1,7 +1,10 @@
 files = ["*.jsx"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
-roots = ["package.json", "jsconfig.json"]
+roots = [
+    "package.json", "jsconfig.json", "tsconfig.json", "package-lock.json", "yarn.lock",
+    "pnpm-lock.yaml", "bun.lockb", "bun.lock",
+]
 servers = ["typescript-language-server"]
 language-id = "javascriptreact"
 

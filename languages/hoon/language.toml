@@ -1,6 +1,7 @@
 files = ["*.hoon"]
 comments = { line = ["::"] }
 indent = { width = 2, unit = "  " }
+servers = ["hoon-language-server"]
 
 [grammar]
 name = "hoon"

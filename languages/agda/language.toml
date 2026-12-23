@@ -2,7 +2,7 @@ files = ["*.agda"]
 comments = { line = ["--"] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["'", "'"], ["{", "}"], ["(", ")"], ["[", "]"]]
-format-on-save = false
+servers = ["als"]
 
 [grammar]
 name = "agda"

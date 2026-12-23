@@ -1,10 +1,11 @@
-names = ["hbs"]
-files = ["{app,addon}/{components,templates}/*.hbs"]
+names = ["hbs", "handlebars", "htmlbars", "mustache"]
+files = ["*.hbs", "*.handlebars", "*.mustache"]
 comments = { block = [["{{!", "}}"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["{", "}"], ["(", ")"], ["<", ">"], ["'", "'"]]
 roots = ["package.json", "ember-cli-build.js"]
 servers = ["ember-language-server"]
+language-id = "handlebars"
 formatter = { command = "prettier", args = ["--parser", "glimmer"] }
 
 [grammar]

@@ -1,6 +1,8 @@
-files = ["*.gn", "*.gni"]
+files = ["*.gn", "*.gni", ".gn"]
+shebangs = ["gn"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
+servers = ["gn-language-server"]
 formatter = { command = "gn", args = ["format", "--stdin"] }
 
 [grammar]

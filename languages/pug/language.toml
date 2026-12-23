@@ -1,6 +1,8 @@
-files = ["*.pug"]
+names = ["jade"]
+files = ["*.pug", "*.jade"]
 comments = { line = ["//", "//-"] }
 indent = { width = 2, unit = "  " }
+language-id = "jade"
 
 [grammar]
 name = "pug"

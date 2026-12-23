@@ -1,6 +1,7 @@
 files = ["*.wgsl"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
+roots = ["Cargo.toml"]
 servers = ["wgsl-analyzer"]
 
 [grammar]

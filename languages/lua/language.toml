@@ -1,9 +1,13 @@
-files = ["*.lua", "*.rockspec"]
+files = [
+    "*.lua", "*.rockspec", "*.nse", "*.p8", "*.pd_lua", "*.rbxs", "*.wlua", "*.tlu", ".luacheckrc",
+    ".busted", ".lua_history", "config.ld", "rock_manifest",
+]
 shebangs = ["lua", "luajit"]
 comments = { line = ["--", "---"], block = [["--[[", "--]]"]] }
 indent = { width = 2, unit = "  " }
-roots = [".luarc.json", ".luacheckrc", ".stylua.toml", "selene.toml", ".git"]
+roots = [".luarc.json", ".luacheckrc", ".stylua.toml", "selene.toml"]
 servers = ["lua-language-server"]
+formatter = { command = "stylua", args = ["-"] }
 
 [grammar]
 name = "lua"

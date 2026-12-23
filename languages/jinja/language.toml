@@ -1,6 +1,8 @@
+names = ["jinja2", "j2", "html+jinja"]
 files = ["*.jinja", "*.jinja2", "*.j2"]
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }
+servers = ["jinja-lsp"]
 
 [grammar]
 name = "jinja"

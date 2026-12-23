@@ -5,6 +5,8 @@ comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 roots = ["mix.exs", "mix.lock"]
 servers = ["elixir-ls", "expert"]
+formatter = { command = "mix", args = ["format", "-"] }
+format-on-save = true
 
 [grammar]
 name = "elixir"

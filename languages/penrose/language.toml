@@ -1,7 +1,6 @@
 files = ["*.substance", "*.style", "*.domain"]
 comments = { line = ["--"] }
 indent = { width = 2, unit = "  " }
-format-on-save = false
 
 [grammar]
 name = "penrose"

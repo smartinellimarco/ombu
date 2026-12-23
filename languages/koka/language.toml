@@ -1,4 +1,5 @@
 files = ["*.kk"]
+shebangs = ["koka"]
 comments = { line = ["//"] }
 indent = { width = 8, unit = "  " }
 servers = ["koka"]

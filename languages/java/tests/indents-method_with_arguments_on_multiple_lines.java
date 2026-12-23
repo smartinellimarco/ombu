@@ -1,6 +1,6 @@
 public class Testo {
-  void hello(
-    String a
-  ) {
-  }
+    void hello(
+        String a
+    ) {
+    }
 }

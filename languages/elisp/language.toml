@@ -1,5 +1,10 @@
-files = ["*.el"]
+names = ["emacs-lisp", "emacs"]
+files = [
+    "*.el", "*.eld", ".emacs", "_emacs", ".emacs.desktop", ".gnus", ".spacemacs", ".viper", "Cask",
+    "Eask", "Project.ede", ".abbrev_defs", "abbrev_defs",
+]
 comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["\"", "\""]]
 
 [grammar]

@@ -1,4 +1,4 @@
-files = ["*.heex"]
+files = ["*.heex", "*.leex", "*.html.eex"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 roots = ["mix.exs", "mix.lock"]

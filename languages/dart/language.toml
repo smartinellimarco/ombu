@@ -1,4 +1,5 @@
 files = ["*.dart"]
+shebangs = ["dart"]
 comments = { line = ["//", "///"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["pubspec.yaml"]

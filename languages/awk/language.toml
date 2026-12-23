@@ -1,4 +1,5 @@
-files = ["*.awk", "*.gawk", "*.nawk", "*.mawk"]
+files = ["*.awk", "*.gawk", "*.nawk", "*.mawk", "*.auk"]
+shebangs = ["awk", "gawk", "mawk", "nawk"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 servers = ["awk-language-server"]

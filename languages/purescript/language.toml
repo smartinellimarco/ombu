@@ -1,10 +1,9 @@
 files = ["*.purs"]
 comments = { line = ["--"], block = [["{-", "-}"]] }
 indent = { width = 2, unit = "  " }
-roots = ["spago.yaml", "spago.dhall", "bower.json"]
+roots = ["spago.yaml", "spago.dhall", "bower.json", "psc-package.json"]
 servers = ["purescript-language-server"]
 formatter = { command = "purs-tidy", args = ["format"] }
-format-on-save = true
 
 [grammar]
 name = "purescript"

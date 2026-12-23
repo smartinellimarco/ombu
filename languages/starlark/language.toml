@@ -1,19 +1,13 @@
 names = ["bzl", "bazel", "buck"]
 files = [
-    "*.bzl",
-    "*.bazel",
-    "*.star",
-    "*.bxl",
-    "BUILD",
-    "BUCK",
-    "BUILD.*",
-    "WORKSPACE",
-    "WORKSPACE.bzlmod",
-    "PACKAGE",
+    "*.bzl", "*.bazel", "*.star", "*.bxl", "BUILD", "BUCK", "BUILD.*", "WORKSPACE",
+    "WORKSPACE.bzlmod", "PACKAGE", "*.BUILD",
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
+roots = ["MODULE.bazel", "WORKSPACE", "WORKSPACE.bazel", ".buckconfig"]
 servers = ["starpls", "buck2"]
+formatter = { command = "buildifier" }
 
 [grammar]
 of = "python"

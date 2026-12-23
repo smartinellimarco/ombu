@@ -1,6 +1,7 @@
 files = ["*.pp"]
 comments = { line = ["#"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["manifests", "hiera.yaml"]
 servers = ["puppet-languageserver"]
 
 [grammar]

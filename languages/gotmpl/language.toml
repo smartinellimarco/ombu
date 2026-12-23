@@ -1,6 +1,12 @@
-files = ["*.gotmpl"]
+names = ["go-template", "gohtml", "gohtmltmpl", "gotexttmpl"]
+files = [
+    "*.gotmpl", "*.gohtml", "*.tmpl",
+    { glob = "*.tpl", contains = '\{\{-?\s*(define|template|block|range|if|with|end|include|\.|\$|/\*)' },
+    { glob = "*.html", contains = '\{\{-?\s*(define|template|block|range|with|end|partial)\b' },
+]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["go.work", "go.mod"]
 servers = ["gopls"]
 
 [grammar]

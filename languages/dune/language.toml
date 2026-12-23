@@ -1,8 +1,9 @@
-files = ["dune-project", "dune"]
+files = ["dune-project", "dune", "dune-workspace", "dune-file", "jbuild"]
 comments = { line = [";"] }
 indent = { width = 1, unit = " " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
 roots = ["dune-project"]
+servers = ["ocamllsp"]
 formatter = { command = "dune", args = ["format-dune-file"] }
 format-on-save = true
 

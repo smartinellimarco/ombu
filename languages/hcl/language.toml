@@ -1,9 +1,11 @@
-names = ["tf", "nomad"]
-files = ["*.hcl", "*.tf", "*.nomad"]
+names = ["tf", "nomad", "terraform", "opentofu"]
+files = ["*.hcl", "*.tf", "*.nomad", "*.tofu"]
 comments = { line = ["#"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = [".terraform", "*.tf"]
 servers = ["terraform-ls"]
 language-id = "terraform"
+formatter = { command = "terraform", args = ["fmt", "-"] }
 format-on-save = true
 
 [grammar]

@@ -1,6 +1,7 @@
-names = ["robots-txt"]
+names = ["robots-txt", "robots"]
 files = ["robots.txt"]
 comments = { line = ["#"] }
+language-id = "robotstxt"
 
 [grammar]
 name = "robots_txt"

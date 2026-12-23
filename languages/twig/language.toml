@@ -1,6 +1,7 @@
 files = ["*.twig"]
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }
+servers = ["twiggy-language-server"]
 
 [grammar]
 name = "twig"

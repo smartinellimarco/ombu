@@ -1,4 +1,5 @@
-files = ["*.org"]
+files = ["*.org", "*.org_archive"]
+comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 
 [grammar]

@@ -1,6 +1,12 @@
-files = ["*.vim", ".vimrc", ".nvimrc", ".exrc"]
+names = ["viml", "vimscript", "nvim"]
+files = [
+    "*.vim", ".vimrc", ".nvimrc", ".exrc", "*.vimrc", "*.vmb", ".gvimrc", "_vimrc", "gvimrc",
+    "nvimrc", "vimrc", "_exrc", ".netrwhist",
+    { glob = "*.vba", contains = "(?m)^UseVimball" },
+]
 comments = { line = ["\""] }
-indent = { width = 4, unit = "\t" }
+indent = { width = 2, unit = "  " }
+servers = ["vim-language-server"]
 
 [grammar]
 name = "vim"

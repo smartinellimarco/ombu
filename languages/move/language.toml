@@ -2,6 +2,7 @@ files = ["*.move"]
 comments = { line = ["//"] }
 indent = { width = 4, unit = "    " }
 roots = ["Move.toml"]
+servers = ["move-analyzer"]
 
 [grammar]
 name = "move"

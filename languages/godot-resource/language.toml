@@ -1,9 +1,8 @@
-names = ["godot"]
-files = ["*.tscn", "*.tres", "*.godot", "*.gdextension"]
+names = ["godot", "tscn", "tres"]
+files = ["*.tscn", "*.tres", "*.godot", "*.gdextension", "*.gdnlib", "*.gdns"]
 comments = { line = [";"] }
 indent = { width = 4, unit = "\t" }
 roots = ["project.godot"]
-format-on-save = false
 
 [grammar]
 name = "godot_resource"

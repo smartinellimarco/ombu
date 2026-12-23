@@ -1,11 +1,13 @@
 names = ["ts"]
 files = ["*.ts", "*.mts", "*.cts"]
-shebangs = ["deno", "bun", "ts-node"]
+shebangs = ["deno", "bun", "ts-node", "tsx"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
-roots = ["package.json", "tsconfig.json"]
+roots = [
+    "package.json", "tsconfig.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml",
+    "bun.lockb", "bun.lock",
+]
 servers = ["typescript-language-server"]
-language-id = "typescript"
 
 [grammar]
 name = "typescript"

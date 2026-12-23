@@ -1,8 +1,9 @@
-files = ["*.kt", "*.kts"]
+names = ["kt", "kts"]
+files = ["*.kt", "*.kts", "*.ktm"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
 roots = ["settings.gradle", "settings.gradle.kts"]
-servers = ["kotlin-language-server"]
+servers = ["kotlin-lsp", "kotlin-language-server"]
 
 [grammar]
 name = "kotlin"

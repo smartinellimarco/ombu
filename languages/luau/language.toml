@@ -1,8 +1,13 @@
 files = ["*.luau"]
+shebangs = ["luau"]
 comments = { line = ["--", "---"], block = [["--[[", "]]"], ["--[=[", "]=]"], ["--[==[", "]==]"]] }
 indent = { width = 2, unit = "  " }
-roots = ["aftman.toml", "default.project.json", "wally.toml", "rokit.toml", "selene.toml", ".darklua.json", "foreman.toml", ".luaurc"]
+roots = [
+    "aftman.toml", "default.project.json", "wally.toml", "rokit.toml", "selene.toml",
+    ".darklua.json", "foreman.toml", ".luaurc",
+]
 servers = ["luau"]
+formatter = { command = "stylua", args = ["--syntax", "luau", "-"] }
 
 [grammar]
 name = "luau"

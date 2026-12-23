@@ -3,6 +3,7 @@ files = ["*.qmd"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 roots = ["_quarto.yml"]
+servers = ["r"]
 language-id = "qmd"
 
 [grammar]

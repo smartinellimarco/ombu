@@ -1,3 +1,7 @@
+names = ["django", "html+django"]
+files = [{ glob = "*.html", contains = '\{%-?\s*(autoescape|block|comment|csrf_token|cycle|extends|filter|for|if|include|load|macro|now|set|spaceless|trans|url|verbatim|with)\b|\{#.*?#\}' }]
+comments = { block = [["{#", "#}"]] }
+indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["(", ")"], ["[", "]"], ["{", "}"], ["%", "%"], ["<", ">"]]
 roots = ["manage.py"]
 servers = ["djlsp", "vscode-html-language-server", "superhtml"]

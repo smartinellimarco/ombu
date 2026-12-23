@@ -1,7 +1,10 @@
-files = ["*.f", "*.for", "*.f90", "*.f95", "*.f03", "*.F", "*.F90", "*.F95", "*.F03"]
+files = [
+    "*.f", "*.for", "*.f90", "*.f95", "*.f03", "*.F", "*.F90", "*.F95", "*.F03", "*.f77", "*.F77",
+    "*.f08", "*.F08", "*.fpp", "*.FPP", "*.FOR", "*.ftn", "*.FTN", "*.fortran",
+]
 comments = { line = ["!"] }
 indent = { width = 4, unit = "    " }
-roots = ["fpm.toml"]
+roots = ["fpm.toml", ".fortls", ".fortlsrc"]
 servers = ["fortls"]
 
 [grammar]

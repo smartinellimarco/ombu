@@ -1,8 +1,12 @@
-files = ["*.gradle", "*.groovy", "*.jenkinsfile", "Jenkinsfile", "Jenkinsfile.*"]
+names = ["gradle"]
+files = [
+    "*.gradle", "*.groovy", "*.jenkinsfile", "Jenkinsfile", "Jenkinsfile.*", "*.gvy", "*.grt",
+    "*.gtpl",
+]
 shebangs = ["groovy"]
 comments = { line = ["//"] }
-indent = { width = 2, unit = "  " }
-language-id = "groovy"
+indent = { width = 4, unit = "    " }
+servers = ["groovy-language-server"]
 
 [grammar]
 name = "groovy"

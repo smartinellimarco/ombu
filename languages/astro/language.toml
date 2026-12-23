@@ -1,6 +1,7 @@
 files = ["*.astro"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
+roots = ["package.json", "tsconfig.json"]
 servers = ["astro-ls"]
 
 [grammar]

@@ -10,6 +10,10 @@ args = ["--language-gpr"]
 [ada-language-server]
 command = "ada_language_server"
 
+[alloy-ls]
+command = "alloy"
+args = ["lsp"]
+
 [als]
 command = "als"
 
@@ -34,6 +38,9 @@ command = "asm-lsp"
 command = "astro-ls"
 args = ["--stdio"]
 config = { typescript = { tsdk = "node_modules/typescript/lib" } }
+
+[autotools-language-server]
+command = "autotools-language-server"
 
 [awk-language-server]
 command = "awk-language-server"
@@ -77,7 +84,7 @@ command = "buf"
 args = ["lsp", "serve", "--timeout", "0"]
 
 [c3-lsp]
-command = "c3-lsp"
+command = "c3lsp"
 
 [cairo-language-server]
 command = "cairo-language-server"
@@ -121,13 +128,17 @@ args = ["launch", "--contrib", "smithy-language-server", "--", "0"]
 [csharp-ls]
 command = "csharp-ls"
 
+[cucumber-language-server]
+command = "cucumber-language-server"
+args = ["--stdio"]
+
 [cuelsp]
 command = "cue"
 args = ["lsp", "serve"]
 
 [dart]
 command = "dart"
-args = ["language-server", "--client-id=helix"]
+args = ["language-server", "--client-id=ombu"]
 
 [debian-lsp]
 command = "debian-lsp"
@@ -196,6 +207,9 @@ args = ["--stdio"]
 [erlang-ls]
 command = "erlang_ls"
 
+[esbonio]
+command = "esbonio"
+
 [expert]
 command = "expert"
 args = ["--stdio"]
@@ -239,6 +253,9 @@ command = "glsl_analyzer"
 command = "glsld"
 args = ["--stdio"]
 
+[gn-language-server]
+command = "gn-language-server"
+
 [godot]
 command = "ncat"
 args = ["127.0.0.1", "6005"]
@@ -255,6 +272,9 @@ config = { hints = { assignVariableTypes = true, compositeLiteralFields = true, 
 command = "graphql-lsp"
 args = ["server", "-m", "stream"]
 
+[groovy-language-server]
+command = "groovy-language-server"
+
 [hare-lsp]
 command = "hare-lsp"
 args = ["-S"]
@@ -267,12 +287,22 @@ args = ["--stdio"]
 command = "haskell-language-server-wrapper"
 args = ["--lsp"]
 
+[haxe-language-server]
+command = "haxe-language-server"
+
 [hdls]
 command = "hdls"
 
 [helm_ls]
 command = "helm_ls"
 args = ["serve"]
+
+[herb-language-server]
+command = "herb-language-server"
+args = ["--stdio"]
+
+[hoon-language-server]
+command = "hoon-language-server"
 
 [hyprls]
 command = "hyprls"
@@ -287,11 +317,18 @@ command = "idris2-lsp"
 command = "intelephense"
 args = ["--stdio"]
 
+[janet-lsp]
+command = "janet-lsp"
+args = ["--stdio"]
+
 [jdtls]
 command = "jdtls"
 
 [jedi]
 command = "jedi-language-server"
+
+[jinja-lsp]
+command = "jinja-lsp"
 
 [jq-lsp]
 command = "jq-lsp"
@@ -312,6 +349,9 @@ command = "just-lsp"
 command = "kcl-language-server"
 args = ["server", "--stdio"]
 
+[kdl-lsp]
+command = "kdl-lsp"
+
 [koka]
 command = "koka"
 args = ["--language-server", "--lsstdio"]
@@ -329,6 +369,9 @@ command = "koto-ls"
 [lean]
 command = "lake"
 args = ["serve"]
+
+[lemminx]
+command = "lemminx"
 
 [ltex-ls]
 command = "ltex-ls"
@@ -354,6 +397,10 @@ command = "markdown-oxide"
 [marksman]
 command = "marksman"
 args = ["server"]
+
+[matlab-language-server]
+command = "matlab-language-server"
+args = ["--stdio"]
 
 [mesonlsp]
 command = "mesonlsp"
@@ -383,6 +430,9 @@ args = ["run", "mojo-lsp-server"]
 
 [moonbit-lsp]
 command = "moonbit-lsp"
+
+[move-analyzer]
+command = "move-analyzer"
 
 [neocmakelsp]
 command = "neocmakelsp"
@@ -536,6 +586,10 @@ command = "ron-lsp"
 command = "roslyn-language-server"
 args = ["--stdio", "--autoLoadProjects"]
 
+[rpm_lsp_server]
+command = "rpm_lsp_server"
+args = ["--stdio"]
+
 [rshtml-analyzer]
 command = "rshtml-analyzer"
 args = ["--stdio"]
@@ -586,6 +640,9 @@ command = "sourcepawn-studio"
 command = "swim"
 args = ["lsp"]
 
+[sqls]
+command = "sqls"
+
 [starpls]
 command = "starpls"
 
@@ -623,6 +680,12 @@ command = "taplo"
 args = ["lsp", "stdio"]
 config = {}
 
+[tblgen-lsp-server]
+command = "tblgen-lsp-server"
+
+[tclsp]
+command = "tclsp"
+
 [teal-language-server]
 command = "teal-language-server"
 
@@ -640,6 +703,9 @@ args = ["serve"]
 [texlab]
 command = "texlab"
 
+[thriftls]
+command = "thriftls"
+
 [tilt]
 command = "tilt"
 args = ["lsp", "start"]
@@ -654,6 +720,10 @@ args = ["lsp"]
 [ts_query_ls]
 command = "ts_query_ls"
 
+[twiggy-language-server]
+command = "twiggy-language-server"
+args = ["--stdio"]
+
 [ty]
 command = "ty"
 args = ["server"]
@@ -662,11 +732,19 @@ config = { diagnosticMode = "workspace" }
 [typescript-language-server]
 command = "typescript-language-server"
 args = ["--stdio"]
-config = { hostInfo = "helix", typescript = { inlayHints = { includeInlayEnumMemberValueHints = true, includeInlayFunctionLikeReturnTypeHints = true, includeInlayFunctionParameterTypeHints = true, includeInlayParameterNameHints = "all", includeInlayParameterNameHintsWhenArgumentMatchesName = true, includeInlayPropertyDeclarationTypeHints = true, includeInlayVariableTypeHints = true } }, javascript = { inlayHints = { includeInlayEnumMemberValueHints = true, includeInlayFunctionLikeReturnTypeHints = true, includeInlayFunctionParameterTypeHints = true, includeInlayParameterNameHints = "all", includeInlayParameterNameHintsWhenArgumentMatchesName = true, includeInlayPropertyDeclarationTypeHints = true, includeInlayVariableTypeHints = true } } }
+config = { typescript = { inlayHints = { includeInlayEnumMemberValueHints = true, includeInlayFunctionLikeReturnTypeHints = true, includeInlayFunctionParameterTypeHints = true, includeInlayParameterNameHints = "all", includeInlayParameterNameHintsWhenArgumentMatchesName = true, includeInlayPropertyDeclarationTypeHints = true, includeInlayVariableTypeHints = true } }, javascript = { inlayHints = { includeInlayEnumMemberValueHints = true, includeInlayFunctionLikeReturnTypeHints = true, includeInlayFunctionParameterTypeHints = true, includeInlayParameterNameHints = "all", includeInlayParameterNameHintsWhenArgumentMatchesName = true, includeInlayPropertyDeclarationTypeHints = true, includeInlayVariableTypeHints = true } } }
 
 [typespec]
 command = "tsp-server"
 args = ["--stdio"]
+
+[ungrammar-languageserver]
+command = "ungrammar-languageserver"
+args = ["--stdio"]
+
+[unison]
+command = "nc"
+args = ["localhost", "5757"]
 
 [vala-language-server]
 command = "vala-language-server"
@@ -683,6 +761,10 @@ command = "verible-verilog-ls"
 [vhdl_ls]
 command = "vhdl_ls"
 args = []
+
+[vim-language-server]
+command = "vim-language-server"
+args = ["--stdio"]
 
 [vlang-language-server]
 command = "v-analyzer"

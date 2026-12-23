@@ -1,6 +1,8 @@
-files = ["*.feature"]
+names = ["cucumber"]
+files = ["*.feature", "*.story"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
+servers = ["cucumber-language-server"]
 
 [grammar]
 name = "gherkin"

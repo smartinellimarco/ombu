@@ -2,6 +2,7 @@ names = ["sol"]
 files = ["*.sol"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
+roots = ["foundry.toml", "hardhat.config.*", "truffle-config.js"]
 servers = ["solc"]
 
 [grammar]

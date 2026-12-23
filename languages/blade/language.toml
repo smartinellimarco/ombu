@@ -1,4 +1,6 @@
 files = ["*.blade.php", "*.blade"]
+comments = { block = [["{{--", "--}}"]] }
+indent = { width = 4, unit = "    " }
 roots = ["composer.json", "index.php"]
 
 [grammar]

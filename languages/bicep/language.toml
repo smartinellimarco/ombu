@@ -1,6 +1,7 @@
 files = ["*.bicep", "*.bicepparam"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["bicepconfig.json"]
 servers = ["bicep-langserver"]
 format-on-save = true
 

@@ -1,4 +1,5 @@
-files = ["*.diff", "*.patch", "*.rej"]
+names = ["udiff", "patch"]
+files = ["*.diff", "*.patch", "*.rej", { glob = "*", contains = '\Adiff --git ' }]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 

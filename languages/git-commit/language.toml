@@ -1,4 +1,5 @@
-files = ["COMMIT_EDITMSG", "MERGE_MSG", "TAG_EDITMSG"]
+names = ["gitcommit", "commit"]
+files = ["COMMIT_EDITMSG", "MERGE_MSG", "TAG_EDITMSG", ".gitmessage"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
 servers = ["commit-lsp"]

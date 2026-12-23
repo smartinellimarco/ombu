@@ -1,4 +1,8 @@
-files = ["*.ld"]
+names = ["linker-script", "lds"]
+files = [
+    "*.ld", "*.lds", "ld.script",
+    { glob = "*.x", contains = 'OUTPUT_ARCH\(|OUTPUT_FORMAT\(|SECTIONS' },
+]
 comments = { block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 

@@ -1,25 +1,16 @@
-names = ["md"]
+names = ["md", "mdx"]
 files = [
-    "*.md",
-    "*.livemd",
-    "*.markdown",
-    "*.mdx",
-    "*.mkd",
-    "*.mkdn",
-    "*.mdwn",
-    "*.mdown",
-    "*.markdn",
-    "*.mdtxt",
-    "*.mdtext",
-    "*.workbook",
-    "PULLREQ_EDITMSG",
+    "*.md", "*.livemd", "*.markdown", "*.mdx", "*.mkd", "*.mkdn", "*.mdwn", "*.mdown", "*.markdn",
+    "*.mdtxt", "*.mdtext", "*.workbook", "PULLREQ_EDITMSG", "*.mkdown", "*.ronn", "contents.lr",
 ]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
-pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["`", "`"], ["‘", "’"], ["«", "»"], ["“", "”"]]
-roots = [".marksman.toml"]
+pairs = [
+    ["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["`", "`"], ["‘", "’"],
+    ["«", "»"], ["“", "”"],
+]
+roots = [".marksman.toml", ".obsidian", ".moxide.toml"]
 servers = ["marksman", "markdown-oxide", "rumdl"]
-word-completion = { trigger-length = 4 }
 
 [grammar]
 name = "markdown"

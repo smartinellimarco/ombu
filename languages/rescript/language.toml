@@ -1,7 +1,7 @@
-files = ["*.res"]
+files = ["*.res", "*.resi"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
-roots = ["bsconfig.json"]
+roots = ["bsconfig.json", "rescript.json"]
 servers = ["rescript-language-server"]
 format-on-save = true
 

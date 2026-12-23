@@ -1,15 +1,12 @@
+names = ["rscript", "splus"]
 files = [
-    "*.r",
-    "*.R",
-    ".Rprofile",
-    "Rprofile.site",
-    ".RHistory",
-    "radian/profile",
-    ".radian_profile",
+    "*.r", "*.R", ".Rprofile", "Rprofile.site", ".RHistory", "radian/profile", ".radian_profile",
+    "*.rsx", ".Rhistory", ".Rapp.history", "Rprofile",
 ]
-shebangs = ["r", "R"]
+shebangs = ["r", "R", "Rscript"]
 comments = { line = ["#", "#'"] }
 indent = { width = 2, unit = "  " }
+roots = ["DESCRIPTION"]
 servers = ["r"]
 
 [grammar]

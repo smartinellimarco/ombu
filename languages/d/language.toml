@@ -1,6 +1,8 @@
-files = ["*.d", "*.dd"]
+names = ["dlang"]
+files = ["*.d", "*.dd", "*.di"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
+roots = ["dub.json", "dub.sdl"]
 servers = ["serve-d"]
 formatter = { command = "dfmt" }
 

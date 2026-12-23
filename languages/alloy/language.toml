@@ -1,6 +1,7 @@
-files = ["*.alloy"]
+files = ["*.alloy", "*.als"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+servers = ["alloy-ls"]
 
 [grammar]
 name = "alloy"

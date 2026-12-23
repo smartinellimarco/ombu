@@ -1,5 +1,7 @@
 files = ["*.kdl"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["kdl-lsp"]
 formatter = { command = "kdlfmt", args = ["format", "-"] }
 
 [grammar]

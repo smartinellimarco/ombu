@@ -1,12 +1,6 @@
 files = [
-    "mise.toml",
-    ".mise.toml",
-    "mise.*.toml",
-    ".mise.*.toml",
-    "mise/config.toml",
-    ".mise/config.toml",
-    ".config/mise.toml",
-    ".config/mise/conf.d/*.toml",
+    "mise.toml", ".mise.toml", "mise.*.toml", ".mise.*.toml", "mise/config.toml",
+    ".mise/config.toml", ".config/mise.toml", ".config/mise/conf.d/*.toml",
 ]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }

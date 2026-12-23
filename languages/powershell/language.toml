@@ -1,5 +1,5 @@
-names = ["pwsh"]
-files = ["*.ps1", "*.psm1", "*.psd1", "*.pscc", "*.psrc"]
+names = ["pwsh", "ps1", "posh"]
+files = ["*.ps1", "*.psm1", "*.psd1", "*.pscc", "*.psrc", "*.pssc"]
 shebangs = ["pwsh", "powershell"]
 comments = { line = ["#"], block = [["<#", "#>"]] }
 indent = { width = 4, unit = "    " }

@@ -1,26 +1,20 @@
-names = ["py"]
+names = ["py", "python3", "py3", "python2"]
 files = [
-    "*.py",
-    "*.pyi",
-    "*.py3",
-    "*.pyw",
-    "*.ptl",
-    "*.rpy",
-    "*.cpy",
-    "*.ipy",
-    "*.pyt",
-    ".python_history",
-    ".pythonstartup",
-    ".pythonrc",
-    "*SConstruct",
-    "*SConscript",
-    "*sconstruct",
+    "*.py", "*.pyi", "*.py3", "*.pyw", "*.ptl", "*.rpy", "*.ipy", "*.pyt", ".python_history",
+    ".pythonstartup", ".pythonrc", "*.gyp", "*.gypi", "*.lmi", "*.pyde", "*.pyp", "*.tac", "*.vpy",
+    "*.wsgi", "*.xpy", "*.FCMacro", ".gclient", "DEPS", "SConscript", "SConstruct", "wscript",
+    "sconstruct",
+    { glob = "*.cpy", contains = '\A##' },
 ]
-shebangs = ["python", "uv"]
+shebangs = ["python", "uv", "pypy"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
-roots = ["pyproject.toml", "setup.py", "poetry.lock", "pyrightconfig.json"]
-servers = ["ty", "ruff", "jedi", "pylsp", "zuban"]
+roots = [
+    "pyproject.toml", "setup.py", "poetry.lock", "pyrightconfig.json", "setup.cfg",
+    "requirements.txt", "Pipfile", "uv.lock", "ty.toml", "ruff.toml", ".ruff.toml",
+]
+servers = ["ty", "ruff", "jedi", "pylsp", "zuban", "basedpyright", "pyright"]
+formatter = { command = "ruff", args = ["format", "-"] }
 
 [grammar]
 name = "python"

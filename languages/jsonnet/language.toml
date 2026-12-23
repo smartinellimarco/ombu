@@ -3,6 +3,7 @@ comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["jsonnetfile.json"]
 servers = ["jsonnet-language-server"]
+formatter = { command = "jsonnetfmt", args = ["-"] }
 
 [grammar]
 name = "jsonnet"

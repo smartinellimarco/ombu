@@ -1,9 +1,9 @@
 names = ["hs"]
-files = ["*.hs", "*.hs-boot", "*.hsc"]
-shebangs = ["runhaskell", "stack"]
+files = ["*.hs", "*.hs-boot", "*.hsc", "*.hsig"]
+shebangs = ["runhaskell", "stack", "runghc", "runhugs"]
 comments = { line = ["--"], block = [["{-", "-}"]] }
 indent = { width = 2, unit = "  " }
-roots = ["Setup.hs", "stack.yaml", "cabal.project", "hie.yaml"]
+roots = ["Setup.hs", "stack.yaml", "cabal.project", "hie.yaml", "*.cabal", "package.yaml"]
 servers = ["haskell-language-server"]
 
 [grammar]

@@ -1,5 +1,7 @@
-files = ["*.sml", "*.sig", "*.fun"]
+names = ["standard-ml"]
+files = ["*.sml", "*.sig", "*.fun", { glob = "*.ml", contains = '=> |\bcase\s+(\S+\s)+of\b' }]
 comments = { block = [["(*", "*)"]] }
+indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
 roots = ["millet.toml"]
 servers = ["millet"]

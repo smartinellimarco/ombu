@@ -1,4 +1,5 @@
 files = ["*.rs.html"]
+comments = { block = [["@*", "*@"]] }
 indent = { width = 2, unit = "  " }
 roots = ["Cargo.lock", "Cargo.toml"]
 servers = ["rshtml-analyzer", "vscode-html-language-server", "superhtml"]

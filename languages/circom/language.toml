@@ -3,7 +3,6 @@ comments = { line = ["//"] }
 indent = { width = 4, unit = "    " }
 roots = ["package.json"]
 servers = ["circom-lsp"]
-format-on-save = false
 
 [grammar]
 name = "circom"

@@ -1,7 +1,8 @@
-files = ["*.nim", "*.nims", "*.nimble"]
+files = ["*.nim", "*.nims", "*.nimble", "*.nim.cfg", "nim.cfg", "*.nimrod"]
 comments = { line = ["#"], block = [["#[", "]#"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["[", "]"], ["\"", "\""], ["'", "'"], ["{", "}"]]
+roots = ["*.nimble"]
 servers = ["nimlangserver"]
 
 [grammar]

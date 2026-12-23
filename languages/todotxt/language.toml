@@ -1,6 +1,4 @@
 files = ["*.todo.txt", "*.todotxt"]
-formatter = { command = "sort" }
-format-on-save = true
 
 [grammar]
 name = "todotxt"

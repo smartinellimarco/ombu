@@ -1,7 +1,11 @@
+names = ["typescriptreact"]
 files = ["*.tsx"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
-roots = ["package.json", "tsconfig.json"]
+roots = [
+    "package.json", "tsconfig.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml",
+    "bun.lockb", "bun.lock",
+]
 servers = ["typescript-language-server"]
 language-id = "typescriptreact"
 

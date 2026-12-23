@@ -1,5 +1,5 @@
 names = ["mbt"]
-files = ["*.mbt", "*.mbti"]
+files = ["*.mbt", "*.mbti", "moon.mod", "moon.pkg"]
 comments = { line = ["//", "///"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["moon.mod.json"]

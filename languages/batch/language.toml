@@ -1,7 +1,8 @@
-names = ["bat", "cmd"]
+names = ["bat", "cmd", "batchfile", "dosbatch"]
 files = ["*.bat", "*.cmd", "*.btm"]
 comments = { line = ["REM", "::"] }
 indent = { width = 2, unit = "  " }
+language-id = "bat"
 
 [grammar]
 name = "batch"

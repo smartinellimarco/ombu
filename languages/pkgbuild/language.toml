@@ -1,6 +1,10 @@
 files = ["PKGBUILD"]
 comments = { line = ["#"] }
-servers = ["termux-language-server", { except-features = ["diagnostics"], name = "bash-language-server" }]
+indent = { width = 2, unit = "  " }
+servers = [
+    "termux-language-server",
+    { except-features = ["diagnostics"], name = "bash-language-server" },
+]
 
 [grammar]
 of = "bash"

@@ -1,4 +1,4 @@
-files = ["*.ne"]
+files = ["*.ne", "*.nearley"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 

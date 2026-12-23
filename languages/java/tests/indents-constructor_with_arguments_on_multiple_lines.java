@@ -1,6 +1,6 @@
 public class Testo {
-  public Testo(
-    String a
-  ) {
-  }
+    public Testo(
+        String a
+    ) {
+    }
 }

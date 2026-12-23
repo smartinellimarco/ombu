@@ -1,9 +1,17 @@
-files = ["*.lisp", "*.asd", "*.cl", "*.l", "*.lsp", "*.ny", "*.podsl", "*.ros", "*.sexp"]
+names = ["lisp", "commonlisp"]
+files = [
+    "*.lisp", "*.asd", "*.lsp", "*.ny", "*.podsl", "*.ros", "*.sexp", ".sbclrc", "sbclrc",
+    ".sawfishrc",
+    { glob = "*.cl", contains = '(?mi)^\s*\((defun|defpackage|in-package|defvar|defmacro)\b' },
+    { glob = "*.l", contains = '(?i)\(def(un|macro|package)\s' },
+]
 shebangs = ["lisp", "sbcl", "ccl", "clisp", "ecl"]
 comments = { line = [";"] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+roots = ["*.asd"]
 servers = ["cl-lsp"]
+language-id = "commonlisp"
 
 [grammar]
 name = "commonlisp"

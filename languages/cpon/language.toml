@@ -1,7 +1,6 @@
 files = ["*.cpon", "*.cp"]
 comments = { line = ["//"] }
 indent = { width = 2, unit = "  " }
-format-on-save = true
 
 [grammar]
 name = "cpon"

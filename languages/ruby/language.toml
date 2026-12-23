@@ -1,46 +1,18 @@
+names = ["rb", "jruby", "rake"]
 files = [
-    "*.rb",
-    "*.rake",
-    "*.irb",
-    "*.gemspec",
-    "*.rabl",
-    "*.jbuilder",
-    "*.jb",
-    "*.podspec",
-    "*.rjs",
-    "*.rbi",
-    "*.rbs",
-    "rakefile",
-    "gemfile",
-    "Rakefile",
-    "Gemfile",
-    "Podfile",
-    "Vagrantfile",
-    "Brewfile",
-    "*.Brewfile",
-    "Guardfile",
-    "Capfile",
-    "Cheffile",
-    "Hobofile",
-    "Appraisals",
-    "Rantfile",
-    "Berksfile",
-    "Berksfile.lock",
-    "Thorfile",
-    "Puppetfile",
-    "Fastfile",
-    "Appfile",
-    "Deliverfile",
-    "Matchfile",
-    "Scanfile",
-    "Snapfile",
-    "Gymfile",
-    ".irbrc",
-    ".simplecov",
+    "*.rb", "*.rake", "*.irb", "*.gemspec", "*.rabl", "*.jbuilder", "*.jb", "*.podspec", "*.rjs",
+    "*.rbi", "*.rbs", "rakefile", "gemfile", "Rakefile", "Gemfile", "Podfile", "Vagrantfile",
+    "Brewfile", "*.Brewfile", "Guardfile", "Capfile", "Cheffile", "Hobofile", "Appraisals",
+    "Rantfile", "Berksfile", "Berksfile.lock", "Thorfile", "Puppetfile", "Fastfile", "Appfile",
+    "Deliverfile", "Matchfile", "Scanfile", "Snapfile", "Gymfile", ".irbrc", ".simplecov",
+    "*.builder", "*.eye", "*.god", "*.mspec", "*.pluginspec", "*.prawn", "*.rbuild", "*.rbw",
+    "*.rbx", "*.ru", "*.ruby", "*.thor", "*.watchr", "*.rant", "*.rxml", ".pryrc", "irbrc",
+    ".irb_history", "Buildfile", "buildfile", "Dangerfile", "Jarfile", "Mavenfile", "Steepfile",
 ]
-shebangs = ["ruby"]
+shebangs = ["ruby", "rake", "jruby", "macruby", "rbx"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
+roots = ["Gemfile", ".ruby-version"]
 servers = ["ruby-lsp", "solargraph"]
 
 [grammar]

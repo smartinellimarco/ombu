@@ -1,6 +1,7 @@
 files = ["docker-bake.hcl", "docker-bake.override.hcl"]
 comments = { line = ["#"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["docker-bake.hcl", "docker-bake.json"]
 servers = ["docker-language-server"]
 language-id = "dockerbake"
 

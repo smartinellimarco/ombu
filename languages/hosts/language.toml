@@ -1,4 +1,4 @@
-files = ["hosts"]
+files = ["hosts", "HOSTS", "hosts.txt"]
 comments = { line = ["#"] }
 
 [grammar]

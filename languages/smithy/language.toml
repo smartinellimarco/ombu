@@ -1,7 +1,7 @@
 files = ["*.smithy"]
 comments = { line = ["//"] }
 indent = { width = 4, unit = "    " }
-roots = ["smithy-build.json"]
+roots = ["smithy-build.json", "build.gradle", "build.gradle.kts"]
 servers = ["cs"]
 
 [grammar]

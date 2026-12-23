@@ -1,4 +1,10 @@
-files = ["*.glsl", "*.vert", "*.tesc", "*.tese", "*.geom", "*.frag", "*.comp"]
+files = [
+    "*.glsl", "*.vert", "*.tesc", "*.tese", "*.geom", "*.frag", "*.comp", "*.fsh", "*.vsh", "*.gsh",
+    "*.fp", "*.frg", "*.fshader", "*.vshader", "*.gshader", "*.glslf", "*.glslv", "*.rgen",
+    "*.rahit", "*.rchit", "*.rmiss", "*.rint", "*.rcall", "*.mesh", "*.vs", "*.geo",
+    { glob = "*.fs", contains = '(?m)^\s*(#version|precision|uniform|varying|vec[234])\b' },
+    { glob = "*.task", contains = '(?m)^\s*#version\b' },
+]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
 servers = ["glsl_analyzer", "glsld"]

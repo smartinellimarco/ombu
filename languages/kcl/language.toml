@@ -1,8 +1,10 @@
-files = ["*.kcl"]
+files = ["*.kcl", "*.k"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["kcl.mod"]
 servers = ["kcl-lsp"]
 formatter = { command = "zoo", args = ["kcl", "fmt", "-"] }
+format-on-save = true
 
 [grammar]
 name = "kcl"

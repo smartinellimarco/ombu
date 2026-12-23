@@ -1,4 +1,5 @@
 files = ["*.hdl"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
 servers = ["hdls"]
 

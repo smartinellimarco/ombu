@@ -1,4 +1,5 @@
-files = ["*.scala", "*.sbt", "*.sc"]
+files = ["*.scala", "*.sbt", "*.sc", "*.kojo", "*.mill"]
+shebangs = ["scala", "scala-cli"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["build.sbt", "build.sc", "build.gradle", "build.gradle.kts", "pom.xml", ".scala-build"]

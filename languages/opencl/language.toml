@@ -1,6 +1,8 @@
 names = ["cl"]
-files = ["*.cl"]
+files = ["*.cl", "*.opencl"]
 comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+roots = ["compile_commands.json", "compile_flags.txt", ".clangd"]
 servers = ["clangd"]
 
 [grammar]

@@ -1,6 +1,7 @@
 files = ["*.gql", "*.graphql", "*.graphqls"]
 comments = { line = ["#"], block = [["\"\"\"", "\"\"\""]] }
 indent = { width = 2, unit = "  " }
+roots = [".graphqlrc*", ".graphql.config.*", "graphql.config.*"]
 servers = ["graphql-language-service"]
 
 [grammar]

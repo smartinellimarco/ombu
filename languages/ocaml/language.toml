@@ -1,9 +1,12 @@
-files = ["*.ml"]
+names = ["ml"]
+files = ["*.ml", "*.eliom", "*.ml4", "*.mlt", ".ocamlinit"]
 shebangs = ["ocaml", "ocamlrun", "ocamlscript"]
 comments = { block = [["(*", "*)"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+roots = ["dune-project", "dune-workspace", "*.opam"]
 servers = ["ocamllsp"]
+formatter = { command = "ocamlformat", args = ["-", "--impl"] }
 
 [grammar]
 name = "ocaml"

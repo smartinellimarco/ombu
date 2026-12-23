@@ -1,6 +1,7 @@
 files = ["*.vala", "*.vapi"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
+roots = ["meson.build"]
 servers = ["vala-language-server"]
 
 [grammar]

@@ -1,15 +1,23 @@
+names = ["json-with-comments", "hujson"]
 files = [
-    "*.jsonc",
-    "{t,j}sconfig.json",
-    "bun.lock",
-    ".devcontainer.json",
-    "devcontainer.json",
-    ".vscode/*.json",
+    "*.jsonc", "{t,j}sconfig.json", "bun.lock", ".devcontainer.json", "devcontainer.json",
+    ".vscode/*.json", "*.sublime-build", "*.sublime-color-scheme", "*.sublime-commands",
+    "*.sublime-completions", "*.sublime-keymap", "*.sublime-macro", "*.sublime-menu",
+    "*.sublime-mousemap", "*.sublime-project", "*.sublime-settings", "*.sublime-theme",
+    "*.sublime-workspace", "*.code-workspace", ".babelrc", ".jscsrc", ".jslintrc",
+    "*.sublime_metrics", "*.sublime_session", "*.code-snippets", "*.hujson", "*.tsconfig.json",
+    "tsconfig.*.json", ".eslintrc.json", ".jshintrc", ".oxlintrc.json", ".swcrc",
+    "api-extractor.json", "language-configuration.json", "tslint.json", ".hintrc", ".jsfmtrc",
+    ".luaurc", ".swrc", ".vsconfig", "osquery.conf",
+    { glob = ".prettierrc", contains = '\A\s*(//.*\s*|/\*[\s\S]*?\*/\s*)*\{' },
+    { glob = ".stylelintrc", contains = '\A\s*(//.*\s*|/\*[\s\S]*?\*/\s*)*\{' },
+    { glob = ".puppeteerrc", contains = '\A\s*(//.*\s*|/\*[\s\S]*?\*/\s*)*\{' },
+    { glob = ".eslintrc", contains = '\A\s*(//.*\s*|/\*[\s\S]*?\*/\s*)*\{' },
+    { glob = ".releaserc", contains = '\A\s*(//.*\s*|/\*[\s\S]*?\*/\s*)*\{' },
 ]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 servers = ["vscode-json-language-server"]
-format-on-save = true
 
 [grammar]
 of = "json"

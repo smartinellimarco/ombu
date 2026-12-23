@@ -1,5 +1,6 @@
 files = ["*.drl"]
 comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
 roots = ["pom.xml", ".git"]
 servers = ["drools-lsp"]
 formatter = { command = "drools-fmt" }
