@@ -1,0 +1,5 @@
+[tools]
+ ^^^^^ @type
+node = "22"
+^^^^ @variable.other.member
+       ^^^^ @string

@@ -1,0 +1,12 @@
+[tasks]
+a = "echo 1"
+     ^^^^ @bash
+b = ["echo 1", "echo 2"]
+      ^^^^ @bash
+[tasks.c]
+description = "d"
+               ^ @toml
+run = """
+echo 1
+^^^^ @bash
+"""
