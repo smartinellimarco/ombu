@@ -1,0 +1,24 @@
+/**
+ * Foo {@link Bar} baz
+        ^^^^^ @keyword
+              ^^^ @markup.link.label
+ * @param {string|number} [a=1] - the a
+   ^^^^^^ @keyword
+          ^ @punctuation.bracket
+           ^^^^^^^^^^^^^ @type
+                           ^ @variable.parameter
+                            ^ @operator
+                             ^ @constant.numeric
+ * @param {b} c
+              ^ @variable.parameter
+ * @callback d
+             ^ @function
+ * @typedef {b} E
+                ^ @type
+ * @example
+ * ```js
+   ^^^ @punctuation.bracket
+      ^^ @label
+ * foo()
+ * ```
+ */

@@ -1,0 +1,9 @@
+/**
+ * TODO a
+   ^^^^ @comment
+ * @example
+ * ```js
+ * a = 1
+       ^ @javascript
+ * ```
+ */
