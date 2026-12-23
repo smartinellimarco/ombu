@@ -1,0 +1,23 @@
+# c
+^^^ @comment.line
+source-path=SCRIPTDIR
+^^^^^^^^^^^ @variable.other.member
+           ^ @operator
+            ^^^^^^^^^ @variable.builtin
+source=/a/b.sh
+       ^^^^^^^ @string.special.path
+source-path="/a b"
+            ^^^^^^ @string.special.path
+disable=SC2034,SC1000-SC1100
+        ^^^^^^ @constant.numeric.integer
+              ^ @punctuation.delimiter
+                     ^ @operator
+                      ^^^^^^ @constant.numeric.integer
+disable=all
+        ^^^ @constant.builtin
+enable=quote-safe-variables
+       ^^^^^^^^^^^^^^^^^^^^ @label
+external-sources=true
+                 ^^^^ @constant.builtin.boolean
+shell=bash
+      ^^^^ @constant.builtin

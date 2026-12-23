@@ -1,0 +1,14 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+disable=SC1,SC2
+^^^^^^^^^^^^^^^ @entry.around
+        ^^^ @entry.inside
+        ^^^ @parameter.inside
+        ^^^^ @parameter.around
+            ^^^ @entry.inside
+            ^^^ @parameter.around
+            ^^^ @parameter.inside
+shell=sh
+^^^^^^^^ @entry.around
+      ^^ @entry.inside
