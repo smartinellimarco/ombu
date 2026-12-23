@@ -1,0 +1,19 @@
+---toml
+a = 1
+^ @toml
+---
+
+$`\x^2` {% TODO %} `<b></b>`{=html}
+  ^^ @latex
+           ^^^^ @comment
+                     ^ @html
+
+``` rust
+let a;
+^^^ @rust
+```
+
+``` =html
+<p></p>
+ ^ @html
+```

@@ -1,0 +1,75 @@
+# Title
+^^ @markup.heading.marker
+  ^^^^^ @markup.heading.1
+
+#### Four
+^^^^^ @markup.heading.marker
+
+{#id .class key="v"}
+ ^^^ @label
+     ^^^^^^ @label
+            ^^^ @attribute
+               ^ @operator
+                ^^^ @string
+Para _it_ *bo* `raw` $`x^2` [t](http://u) <https://a.b> :sym: H~2~ {-de-} [ref][lab] ... {% note %} \*
+     ^ @punctuation.special
+      ^^ @markup.italic
+           ^^ @markup.bold
+                ^^^ @markup.raw.inline
+                       ^ @markup.raw.inline
+                            ^ @punctuation.bracket
+                               ^^^^^^^^^^ @markup.link.url
+                                          ^^^^^^^^^^^^^ @markup.link.url
+                                                        ^^^^^ @string.special.symbol
+                                                                ^ @string.special.subscript
+                                                                     ^^ @markup.strikethrough
+                                                                               ^ @punctuation.bracket
+                                                                                ^^^ @markup.link.label
+                                                                                     ^^^ @punctuation.special
+                                                                                         ^^^^^^^^^ @comment.block
+                                                                                                    ^^ @constant.character.escape
+
+[lab]: http://x.y
+     ^ @punctuation.delimiter
+       ^^^^^^^^^^ @markup.link.url
+
+- a
+^^ @markup.list.unnumbered
+
+- [ ] b
+^^ @markup.list.unchecked
+- [x] c
+^^ @markup.list.checked
+
+1. one
+^^^ @markup.list.numbered
+
+: term
+  ^^^^ @markup.bold
+
+  def
+
+> quote
+^^ @punctuation.special
+
+::: warn
+^^^ @punctuation.special
+    ^^^^ @label
+in
+:::
+
+``` rust
+^^^ @punctuation.bracket
+    ^^^^ @label
+let a;
+```
+
+| a | b |
+  ^ @markup.heading
+|---|---|
+^^^^ @punctuation.special
+| 1 | 2 |
+  ^ @none
+
+***
+^^^ @punctuation.special
