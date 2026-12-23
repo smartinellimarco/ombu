@@ -1,0 +1,15 @@
+stages:
+^^^^^^ @keyword
+  - build
+    ^^^^^ @constant.builtin
+  - lint
+    ^^^^ @string
+variables:
+^^^^^^^^^ @keyword
+  A: b
+  ^ @variable
+     ^ @string
+job:
+^^^ @variable.other.member
+  stage: test
+         ^^^^ @constant.builtin

@@ -1,0 +1,8 @@
+a:
+  script:
+    - echo 1
+      ^^^^ @bash
+  pre_get_sources_script: echo 1
+                          ^^^^ @bash
+  coverage: '/a+/'
+               ^ @regex

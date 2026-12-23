@@ -1,0 +1,21 @@
+variables:
+^ @entry.around +1
+^ @fold +1
+  A: b
+  ^ @name
+  ^^^^ @definition.constant
+  ^^^^ @entry.around
+  ^^^^ @entry.inside
+     ^ @entry.inside
+c:
+^ @name
+^ @definition.function +2
+^ @entry.around +2
+^ @fold +2
+  stage: d
+  ^ @entry.inside +1
+  ^^^^^^^^ @entry.around
+         ^ @entry.inside
+  script: e
+  ^^^^^^^^^ @entry.around
+          ^ @entry.inside
