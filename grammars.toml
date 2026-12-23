@@ -157,7 +157,7 @@ lpf = { git = "https://gitlab.com/TheZoq2/tree-sitter-lpf", rev = "db7372e60c722
 lua = { git = "https://github.com/tree-sitter-grammars/tree-sitter-lua", rev = "10fe0054734eec83049514ea2e718b2a56acd0c9" }
 lua_format_string = { git = "https://codeberg.org/kpbaks/tree-sitter-lua-format-string", rev = "b667c8cab109df307e1b4d56b0b43f5c4a353533" }
 luap = { git = "https://github.com/tree-sitter-grammars/tree-sitter-luap", rev = "c134aaec6acf4fa95fe4aa0dc9aba3eacdbbe55a" }
-luau = { git = "https://github.com/tree-sitter-grammars/tree-sitter-luau", rev = "a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f" }
+luau = { git = "https://github.com/polychromatist/tree-sitter-luau", rev = "ec187cafba510cddac265329ca7831ec6f3b9955" }
 mail = { git = "https://codeberg.org/ficd/tree-sitter-mail", rev = "5eddbfdbec4c893182c79047499901c196332e78" }
 make = { git = "https://github.com/tree-sitter-grammars/tree-sitter-make", rev = "70613f3d812cbabbd7f38d104d60a409c4008b43" }
 markdoc = { git = "https://github.com/markdoc-extra/tree-sitter-markdoc", rev = "e4211fe541a13350275e4684de79adfebe9a91f8" }
