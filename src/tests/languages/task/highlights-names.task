@@ -1,0 +1,10 @@
+# a
+^^^ @comment.line
+ID: 1
+^^^ @keyword
+Created: 2024-01-02 10:20:30
+^^^^^^^^ @keyword
+         ^^^^^^^^^^^^^^^^^^^ @constant.numeric
+UUID: 123e4567-e89b-12d3-a456-426614174000
+^^^^^ @keyword
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @constant
