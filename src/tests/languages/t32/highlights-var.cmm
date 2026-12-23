@@ -1,0 +1,75 @@
+Var.NEWGLOBAL char[4][32] \myarr
+^ @function.builtin
+              ^ @type.builtin
+                           ^ @string.special.symbol
+LOCAL &i &data
+
+&data="zero|one|two|three"
+
+&i=0.
+WHILE &i<4
+(
+    PRIVATE &val
+    &val=STRing.SPLIT("&data","|",&i)
+    Var.Assign \myarr[&i]="&val"
+               ^ @string.special.symbol
+                         ^ @operator
+    &i=&i+1.
+)
+
+Var.NEWLOCAL \x
+^ @function.builtin
+              ^ @string.special.symbol
+Var.set \x=func3(5,3)
+        ^ @string.special.symbol
+           ^ @function
+                 ^ @constant.numeric.integer
+PRINT Var.VALUE(\x)
+                ^ @string.special.symbol
+PRINT Var.VALUE('a')
+                ^ @constant.character
+Var.Assign (*ap)[2..4] = &a
+             ^ @variable
+                          ^ @variable
+Var.Assign sp = &s.n+offset
+           ^ @variable
+                 ^ @variable
+                   ^ @variable.other.member
+                     ^ @variable
+Var.Assign padd = (CAddition const * volatile)&d
+           ^ @variable
+                   ^ @type
+                             ^ @keyword.storage.modifier
+                                     ^ @keyword.storage.modifier
+                                               ^ @variable
+Var.Assign e1 = (enum e2)&e
+           ^ @variable
+                 ^ @keyword.storage.type
+                      ^ @type
+                          ^ @variable
+Var.Assign *vector = (struct Vector3d*)&acceleration
+            ^ @variable
+                      ^ @keyword.storage.type
+                             ^ @type
+                                        ^ @variable
+Var.Assign z = (union foo)x
+           ^ @variable
+                ^ @keyword.storage.type
+                      ^ @type
+                          ^ @variable
+Var.Assign b = -a
+           ^ @variable
+                ^ @variable
+Var.Assign c = i++
+           ^ @variable
+               ^ @variable
+Var.Assign d = sizeof(int)
+           ^ @variable
+               ^ @keyword.operator
+                      ^ @type.builtin
+Var.call strcmp(key,buffer)
+         ^ @function
+                ^ @variable
+                    ^ @variable
+
+// vim: set ft=t32:

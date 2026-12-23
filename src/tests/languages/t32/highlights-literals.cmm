@@ -1,0 +1,39 @@
+WinPOS ,,1000.,,,,myWatchWindow
+         ^ @constant.numeric.integer
+
+PRinTer.OPEN "~~~/varwatch.txt" ASCIIE
+             ^ @string
+
+sYmbol.NEW _InitialSP   0x34000100
+                        ^ @constant.numeric.integer
+
+DO ~~~~/test.cmm
+   ^ @string.special.path
+
+WAIT 1.ns
+     ^ @constant.numeric.float
+
+SYStem.JtagClock  100.GHZ
+                  ^ @constant.numeric.float
+
+DATA.SET P:&HEAD+0x4 %LONG DATA.LONG(EA:&HEAD+0x4)&0xFFFFFF
+                                     ^ @type.builtin
+
+List `main`
+     ^ @string.special.symbol
+
+&range = 'a'--'z'||'0'--'9'
+         ^ @constant.character
+            ^ @operator
+                        ^ @constant.character
+
+Data.Set N: 0xffff800000 0y0011xx01xx&&a
+         ^ @type.builtin
+            ^ @constant.numeric.integer
+                         ^ @constant.numeric.integer
+                                     ^ @operator
+
+WinPOS 0% 85% 100% 15%
+              ^ @constant.numeric.float
+
+// vim: set ft=t32:

@@ -1,0 +1,125 @@
+PRIVATE &password
+^ @keyword.storage.type
+         ^ @variable
+ENTRY &password
+^ @keyword
+         ^ @variable.parameter
+
+ENTRY %LINE &salt
+^ @keyword
+       ^ @variable
+             ^ @variable.parameter
+
+IF "&password"==""
+^ @keyword.control.conditional
+   ^ @string
+     ^ @variable.parameter
+              ^ @operator
+(
+    ECHO "Failed to provide password."
+    ENDDO
+    ^ @keyword.control.return
+)
+ELSE
+^ @keyword.control.conditional
+(
+    PRIVATE &pass
+
+    &pass=FALSE()
+           ^ @function.builtin
+    WHILE !&pass
+          ^ @operator
+    (
+        GOSUB verify_password "&password"
+              ^ @function
+        RETURNVALUES &pass
+                      ^ @variable.parameter
+        WAIT 10.ms
+             ^ @constant.numeric.float
+    )
+
+    IF !&pass
+        GOTO fail
+             ^ @label
+    ELSE IF &debug
+    ^ @keyword.control.conditional
+         ^ @keyword.control.conditional
+    (
+        GOSUB start_debug
+              ^ @function
+    )
+)
+
+LOCAL &num
+       ^ @variable
+
+&num = 2.
+       ^ @constant.numeric.integer
+
+RePeaT &num PRINT "Password: &password"
+        ^ @variable
+                              ^ @variable.parameter
+
+WinCLEAR
+FramePOS ,,,,Maximized
+         ^ @punctuation.delimiter
+             ^ @variable
+WinPOS 0% 50% 100% 35%
+       ^ @constant.numeric.float
+COVerage.ListFunc
+
+ENDDO
+
+
+fail:
+^ @label
+    PRINT %ERROR "Password verification failed."
+    END
+    ^ @keyword.control.return
+
+
+verify_password:
+^ @function
+(
+    PARAMETERS &password
+                ^ @variable.parameter
+
+    SYStem.Option.KEYCODE "&password"
+    SYStem.JtagClock  1kHz
+                      ^ @constant.numeric.float
+    SYStem.Mode.Attach
+
+    Data.Set N: EAXI:0x34000000 %Long 0x34000100 0x34000021 /verify
+             ^ @type.builtin
+                ^ @type.builtin
+                     ^ @constant.numeric.integer
+                                 ^ @constant.builtin
+                                      ^ @constant.numeric.integer
+                                                             ^ @constant.builtin
+
+    RETURN TRUE()
+    ^ @keyword.control.return
+)
+
+
+SUBROUTINE start_debug
+^ @keyword.function
+           ^ @function
+(
+    COVerage.ListModule %MULTI.OBC \sieve
+     ^ @function.builtin
+                         ^ @constant.builtin
+                                   ^ @string.special.symbol
+
+    Var.DRAW flags[0..16] /Alternate 3
+     ^ @function.builtin
+              ^ @variable
+                           ^ @constant.builtin
+                                     ^ @constant.numeric.integer
+
+    Go main
+    RETURN
+    ^ @keyword.control.return
+)
+
+// vim: set ft=t32:

@@ -1,0 +1,69 @@
+LOCAL &a &b
+^^^^^ @keyword.storage.type
+      ^^ @variable
+ENTRY &x
+^^^^^ @keyword
+      ^^ @variable.parameter
+&a="x"+"&b"
+  ^ @operator
+   ^^^ @string
+        ^^ @variable
+IF (&a==0x10)&&(&b!=1.)
+^^ @keyword.control.conditional
+      ^^ @operator
+        ^^^^ @constant.numeric.integer
+             ^^ @operator
+(
+  PRINT "hi"
+  ^^^^^ @function.builtin
+  DO ~~/foo.cmm &a
+  ^^ @keyword.control
+     ^^^^^^^^^^ @string.special.path
+)
+ELSE IF &b
+^^^^ @keyword.control.conditional
+     ^^ @keyword.control.conditional
+  GOTO next
+  ^^^^ @keyword.control
+       ^^^^ @label
+ELSE
+  END
+  ^^^ @keyword.control.return
+WHILE STATE.RUN()
+^^^^^ @keyword.control.repeat
+      ^^^^^ @function.builtin
+  WAIT 1.ms
+       ^^^^ @constant.numeric.float
+RePeaT 5.
+^^^^^^ @keyword.control.repeat
+  Step
+  ^^^^ @function.builtin
+SUBROUTINE show
+^^^^^^^^^^ @keyword.function
+           ^^^^ @function
+(
+  PARAMETERS &q
+  ^^^^^^^^^^ @keyword
+             ^^ @variable.parameter
+  RETURN &q
+  ^^^^^^ @keyword.control.return
+)
+again:
+^^^^^ @label
+  GOSUB show "x"
+  ^^^^^ @keyword.control
+        ^^^^ @function
+Data.Set D:0x1000 %Long 0x5
+^^^^ @function.builtin
+         ^^ @type.builtin
+                  ^ @constant.builtin
+                   ^^^^ @constant.builtin
+Var.Set x.y=(int)5*sizeof(z)
+          ^ @variable.other.member
+             ^^^ @type.builtin
+                   ^^^^^^ @keyword.operator
+Break.Set main /Program
+               ^ @constant.builtin
+                ^^^^^^^ @constant.builtin
+; note
+^^^^^^ @comment.line

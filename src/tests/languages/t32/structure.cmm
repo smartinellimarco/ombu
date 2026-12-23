@@ -1,0 +1,19 @@
+; a
+^^^ @comment.around
+^^^ @comment.inside
+SUBROUTINE b
+^ @definition.function +4
+^ @function.around +4
+           ^ @name
+(
+^ @fold +3
+^ @function.inside +3
+  PARAMETERS &c &d
+             ^^ @parameter.around
+             ^^ @parameter.inside
+                ^^ @parameter.around
+                ^^ @parameter.inside
+  PRINT "x"
+        ^^^ @parameter.around
+        ^^^ @parameter.inside
+)

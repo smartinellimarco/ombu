@@ -1,0 +1,10 @@
+// This is a comment
+^ @comment.line
+
+; Another comment
+^ @comment.line
+
+ECHO &a // This is a trailing comment
+        ^ @comment.line
+
+// vim: set ft=t32:
