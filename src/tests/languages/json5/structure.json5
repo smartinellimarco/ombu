@@ -1,0 +1,17 @@
+{
+^ @fold +6
+  a: 1,
+  ^^^^ @entry.around
+     ^ @entry.inside
+  // one
+  ^^^^^^ @comment.around
+  ^^^^^^ @comment.inside
+  b: [
+  ^ @entry.around +2
+     ^ @entry.inside +2
+     ^ @fold +2
+    1,
+    ^ @entry.around
+    ^ @entry.inside
+  ],
+}

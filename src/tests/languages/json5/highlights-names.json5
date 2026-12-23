@@ -1,0 +1,9 @@
+{ key: 'a', // note
+  ^^^ @variable.other.member
+               ^^^^ @comment.line
+  'b': [0x1E, .5, +1, true, null] }
+        ^^^^ @constant.numeric.integer
+              ^^ @constant.numeric.float
+                  ^^ @constant.numeric.integer
+                      ^^^^ @constant.builtin.boolean
+                            ^^^^ @constant.builtin
