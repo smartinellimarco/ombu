@@ -1,0 +1,13 @@
+# A
+^ @class.around +4
+^ @fold +4
+^^^ @definition.section
+  ^ @name
+
+```{r}
+^ @class.inside +2
+^ @fold +2
+^ @function.around +2
+b
+^ @function.inside
+```
