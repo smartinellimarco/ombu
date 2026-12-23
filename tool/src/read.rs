@@ -43,12 +43,15 @@ pub fn read(table: Table, folder: &str, names: &[String]) -> Result<()> {
     files(Path::new(folder), &mut paths)?;
 
     let wanted = some.clone();
-    let (readings, hang) = each(paths, move |path| of_file(&library, path, &wanted))?;
+    let (readings, hang) = each(paths, move |path| (path.to_string(), of_file(&library, path, &wanted)))?;
     let mut found: BTreeMap<String, Vec<Reading>> = BTreeMap::new();
+    let mut failed = Vec::new();
 
-    for reading in readings {
-        if let Some(reading) = reading? {
-            found.entry(reading.language.clone()).or_default().push(reading);
+    for (path, reading) in readings {
+        match reading {
+            Ok(Some(reading)) => found.entry(reading.language.clone()).or_default().push(reading),
+            Ok(None) => {}
+            Err(e) => failed.push(format!("{path}: {e:#}")),
         }
     }
 
@@ -60,6 +63,10 @@ pub fn read(table: Table, folder: &str, names: &[String]) -> Result<()> {
 
     if !hang.is_empty() {
         bail!("these hang\n{}", hang.join("\n"));
+    }
+
+    if !failed.is_empty() {
+        bail!("these fail\n{}", failed.join("\n"));
     }
 
     Ok(())
