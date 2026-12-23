@@ -1,0 +1,12 @@
+use (
+^ @fold +3
+	./a
+ ^^^ @entry.around
+ ^^^ @entry.inside
+	./b
+ ^^^ @entry.around
+ ^^^ @entry.inside
+)
+use ./c
+    ^^^ @entry.around
+    ^^^ @entry.inside

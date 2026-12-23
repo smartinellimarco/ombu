@@ -1,0 +1,17 @@
+go 1.21 // note
+^^ @keyword
+   ^^^^ @string.special
+        ^^^^^^^ @comment.line
+use (
+^^^ @keyword
+    ^ @punctuation.bracket
+	./a
+ ^^^ @string.special.path
+)
+^ @punctuation.bracket
+replace golang.org/x/net v1.2.3 => example.com/net v1.4.5
+^^^^^^^ @keyword
+        ^^^^^^^^^^^^^^^^ @string.special.url
+                         ^^^^^^ @string.special
+                                ^^ @operator
+                                   ^^^^^^^^^^^^^^^ @string.special.url
