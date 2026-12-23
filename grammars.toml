@@ -42,7 +42,7 @@ cylc = { git = "https://github.com/elliotfontaine/tree-sitter-cylc", rev = "6d1d
 cython = { git = "https://github.com/b0o/tree-sitter-cython", rev = "62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8" }
 d = { git = "https://github.com/gdamore/tree-sitter-d", rev = "64f27931b4e6fdd75af1102c79bacbca68a8dacc" }
 dart = { git = "https://github.com/UserNobody14/tree-sitter-dart", rev = "0038280b774b65c1b89ba7fec50624d8baed9fe1" }
-dbml = { git = "https://github.com/dynamotn/tree-sitter-dbml", rev = "2e2fa5640268c33c3d3f27f7e676f631a9c68fd9" }
+dbml = { git = "https://github.com/dynamotn/tree-sitter-dbml", rev = "5066af94a26dabceb2d71fd928ddb7a20f99b8a3" }
 debian = { git = "https://gitlab.com/MggMuggins/tree-sitter-debian", rev = "9b3f4b78c45aab8a2f25a5f9e7bbc00995bc3dde" }
 devicetree = { git = "https://github.com/joelspadin/tree-sitter-devicetree", rev = "e78bf56f206cb47bee28a217423acb651e076848" }
 dhall = { git = "https://github.com/waves/tree-sitter-dhall", rev = "62013259b26ac210d5de1abf64cf1b047ef88000" }
