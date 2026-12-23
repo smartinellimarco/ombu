@@ -1,0 +1,5 @@
+A = b
+INPUT = c \
+        d \
+        e
+F = g

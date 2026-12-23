@@ -1,0 +1,18 @@
+# c
+^^^ @comment.line
+PROJECT_NAME = "My Project"
+^^^^^^^^^^^^ @variable.other.member
+             ^ @operator
+               ^^^^^^^^^^^^ @string
+OUTPUT = a/b
+         ^^^ @string
+INPUT = src \
+            ^ @constant.character.escape
+        include
+        ^^^^^^^ @string
+TAB_SIZE = 4
+           ^ @constant.numeric.integer
+RECURSIVE = YES
+            ^^^ @constant.builtin.boolean
+FILE_PATTERNS += *.c
+              ^^ @operator
