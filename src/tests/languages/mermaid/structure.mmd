@@ -1,0 +1,14 @@
+%% a
+^^^^ @comment.around
+^^^^ @comment.inside
+flowchart LR
+^ @class.around +3
+^ @fold +3
+  subgraph b
+  ^ @class.around +2
+  ^ @definition.module +2
+  ^ @fold +2
+           ^ @name
+    c --> d
+    ^^^^^^^ @class.inside
+  end
