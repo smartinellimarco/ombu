@@ -1,0 +1,6 @@
+# TODO
+^^^^^^ @comment
+const a = 1
+^^^^^^^^^^^ @kos
+/* FIXME */
+^^^^^^^^^^^ @comment

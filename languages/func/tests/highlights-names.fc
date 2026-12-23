@@ -1,0 +1,158 @@
+;; A wallet
+^^^^^^^^^^^ @comment.line
+{- of {- two -} --- levels -}
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.block
+#pragma version >=0.4.0;
+^^^^^^^ @keyword.directive
+        ^^^^^^^ @keyword.directive
+                ^^^^^^^ @constant.numeric
+#pragma allow-post-modification;
+^^^^^^^ @keyword.directive
+        ^^^^^^^^^^^^^^^^^^^^^^^ @keyword.directive
+#include "lib/stdlib.fc";
+^^^^^^^^ @keyword.control.import
+         ^^^^^^^^^^^^^^^ @string.special.path
+
+global int total, slice owner;
+^^^^^^ @keyword.storage.type
+       ^^^ @type.builtin
+           ^^^^^ @variable
+                  ^^^^^ @type.builtin
+                        ^^^^^ @variable
+const int OP_SEND = 0x18, fee = -5;
+^^^^^ @keyword.storage.type
+      ^^^ @type.builtin
+          ^^^^^^^ @constant
+                  ^ @operator
+                    ^^^^ @constant.numeric.integer
+                          ^^^ @constant
+                              ^ @operator
+                                ^^ @constant.numeric.integer
+const hash = "text"H;
+^^^^^ @keyword.storage.type
+      ^^^^ @constant
+           ^ @operator
+             ^^^^^^ @string
+                   ^ @type.builtin
+
+forall X, Y -> (X, [Y]) pair(X left, _) impure inline_ref method_id(85143) {
+^^^^^^ @keyword
+       ^ @type.parameter
+          ^ @type.parameter
+                ^ @type
+                    ^ @type
+                        ^^^^ @function
+                             ^ @type
+                               ^^^^ @variable.parameter
+                                     ^ @variable.builtin
+                                        ^^^^^^ @keyword.storage.modifier
+                                               ^^^^^^^^^^ @keyword.storage.modifier
+                                                          ^^^^^^^^^ @keyword.storage.modifier
+                                                                    ^^^^^ @constant.numeric.integer
+  (int seqno, var rest) = get_data~load_uint(32);
+   ^^^ @type.builtin
+       ^^^^^ @variable
+              ^^^ @type.builtin
+                  ^^^^ @variable
+                        ^ @operator
+                          ^^^^^^^^ @variable
+                                  ^ @operator
+                                   ^^^^^^^^^ @function.method
+                                             ^^ @constant.numeric.integer
+  slice cs = begin_cell().store_uint(seqno, 32).to_slice();
+  ^^^^^ @type.builtin
+        ^^ @variable
+           ^ @operator
+             ^^^^^^^^^^ @function
+                          ^^^^^^^^^^ @function.method
+                                     ^^^^^ @variable
+                                            ^^ @constant.numeric.integer
+                                                ^^^^^^^^ @function.method
+  throw_unless(33, (seqno == total) & cs.slice_empty?());
+  ^^^^^^^^^^^^ @function
+               ^^ @constant.numeric.integer
+                    ^^^^^ @variable
+                          ^^ @operator
+                             ^^^^^ @variable
+                                    ^ @operator
+                                      ^^ @variable
+                                         ^^^^^^^^^^^^ @function.method
+  if (seqno > 1) {
+  ^^ @keyword.control.conditional
+      ^^^^^ @variable
+            ^ @operator
+              ^ @constant.numeric.integer
+    total += rest ? OP_SEND : 2;
+    ^^^^^ @variable
+          ^^ @operator
+             ^^^^ @variable
+                  ^ @operator
+                    ^^^^^^^ @constant
+                            ^ @operator
+                              ^ @constant.numeric.integer
+  } elseifnot (rest) {
+    ^^^^^^^^^ @keyword.control.conditional
+               ^^^^ @variable
+    return (left, [rest]);
+    ^^^^^^ @keyword.control.return
+            ^^^^ @variable.parameter
+                   ^^^^ @variable
+  } else {
+    ^^^^ @keyword.control.conditional
+    _ = ~ rest;
+    ^ @variable.builtin
+      ^ @operator
+        ^ @operator
+          ^^^^ @variable
+  }
+  repeat (10) { total <<= 1; }
+  ^^^^^^ @keyword.control.repeat
+          ^^ @constant.numeric.integer
+                ^^^^^ @variable
+                      ^^^ @operator
+                          ^ @constant.numeric.integer
+  do { seqno -= 1; } until (seqno <= 0);
+  ^^ @keyword.control.repeat
+       ^^^^^ @variable
+             ^^ @operator
+                ^ @constant.numeric.integer
+                     ^^^^^ @keyword.control.repeat
+                            ^^^^^ @variable
+                                  ^^ @operator
+                                     ^ @constant.numeric.integer
+  while (true) { }
+  ^^^^^ @keyword.control.repeat
+         ^^^^ @variable
+  try { f(); } catch (_, code) { }
+  ^^^ @keyword.control.exception
+        ^ @function
+               ^^^^^ @keyword.control.exception
+                      ^ @variable.builtin
+                         ^^^^ @variable
+}
+
+(slice, int) ~load_int(slice s, int len) asm(s len -> 1 0) "LDIX";
+ ^^^^^ @type.builtin
+        ^^^ @type.builtin
+             ^^^^^^^^^ @function
+                       ^^^^^ @type.builtin
+                             ^ @variable.parameter
+                                ^^^ @type.builtin
+                                    ^^^ @variable.parameter
+                                         ^^^ @keyword
+                                             ^ @variable.parameter
+                                               ^^^ @variable.parameter
+                                                      ^ @constant.numeric.integer
+                                                        ^ @constant.numeric.integer
+                                                           ^^^^^^ @string
+int mul(int, int) asm """
+^^^ @type.builtin
+    ^^^ @function
+        ^^^ @type.builtin
+             ^^^ @type.builtin
+                  ^^^ @keyword
+                      ^^^ @string
+  MUL
+  ^^^ @string
+""";
+^^^ @string

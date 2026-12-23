@@ -1,0 +1,53 @@
+\documentclass{article}
+^^^^^^^^^^^^^^ @keyword.control.import
+               ^^^^^^^ @namespace
+<<setup, include=FALSE, fig.cap=c('one, two', "three")>>=
+^^ @keyword.directive
+  ^^^^^ @label
+         ^^^^^^^ @variable.parameter
+                ^ @operator
+                 ^^^^^ @constant.builtin.boolean
+                        ^^^^^^^ @variable.parameter
+                               ^ @operator
+                                ^ @function
+                                  ^^^^^^^^^^ @string
+                                              ^^^^^^^ @string
+                                                      ^^^ @keyword.directive
+library(knitr)
+^^^^^^^ @keyword.control.import
+        ^^^^^ @variable
+@
+^ @keyword.directive
+The mean of $x$ is \Sexpr{round(mean(x), 2)}.
+                   ^^^^^^ @keyword.directive
+                          ^^^^^ @function
+                                ^^^^ @function
+                                     ^ @variable
+                                         ^ @constant.numeric.float
+  <<engine='python', echo = FALSE>>=
+  ^^ @keyword.directive
+    ^^^^^^ @variable.parameter
+          ^ @operator
+           ^ @string
+            ^^^^^^ @string.special
+                  ^ @string
+                     ^^^^ @variable.parameter
+                          ^ @operator
+                            ^^^^^ @constant.builtin.boolean
+                                 ^^^ @keyword.directive
+print("hi")
+^^^^^ @function.builtin
+      ^^^^ @string
+@ % done
+^ @keyword.directive
+  ^^^^^^ @comment.line
+<<>>=
+^^^^^ @keyword.directive
+<<again-and again>>=
+^^ @keyword.directive
+  ^^^^^^^^^^^^^^^ @label
+                 ^^^ @keyword.directive
+y <- 2
+^ @variable
+  ^^ @operator
+     ^ @constant.numeric.float

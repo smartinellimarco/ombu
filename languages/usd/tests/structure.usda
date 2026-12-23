@@ -1,0 +1,60 @@
+#usda 1.0
+^^^^^^^^^ @comment.around
+^^^^^^^^^ @comment.inside
+(
+^ @fold +5
+    subLayers = [
+                ^ @fold +3
+        @a.usda@,
+        ^^^^^^^^ @entry.inside
+        ^^^^^^^^^ @entry.around
+        @b.usda@
+        ^^^^^^^^ @entry.around
+        ^^^^^^^^ @entry.inside
+    ]
+)
+
+# one
+^ @comment.around +1
+^ @fold +1
+^^^^^ @comment.inside
+# two
+^^^^^ @comment.inside
+def Mesh "c" (
+^ @class.around +14
+^ @definition.class +14
+^ @fold +14
+          ^ @name
+             ^ @fold +2
+    variantSets = "d"
+)
+{
+^ @class.inside +11
+^ @fold +11
+    int[] e = [1, 2]
+               ^ @entry.inside
+               ^^ @entry.around
+                  ^ @entry.around
+                  ^ @entry.inside
+    rel f = [
+            ^ @fold +3
+        </g>,
+        ^^^^ @entry.inside
+        ^^^^^ @entry.around
+        </h>
+        ^^^^ @entry.around
+        ^^^^ @entry.inside
+    ]
+    variantSet "d" = {
+    ^ @definition.enum +4
+    ^ @fold +4
+                ^ @name
+        "i" {
+        ^ @class.around +2
+        ^ @fold +2
+            ^ @class.inside +2
+            ^ @fold +2
+            int j = 1
+        }
+    }
+}

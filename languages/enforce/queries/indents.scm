@@ -1,0 +1,87 @@
+; From nvim-treesitter (Apache-2.0).
+
+[
+  (actual_parameters)
+  (array_creation)
+  (assignment)
+  (block)
+  (class_body)
+  (decl_variable)
+  (enum_body)
+  (formal_parameters)
+  (return)
+  (statement_expression)
+  (switch_body)
+  (switch_case)
+  (switch_default)
+] @indent
+
+(decl_field
+  .
+  [
+    (field_modifier)
+    type: (_)
+  ]) @indent
+
+[
+  ")"
+  "]"
+  "}"
+] @outdent
+
+; What comes after a case is still in it, until something leaves it
+[
+  (switch_case)
+  (switch_default)
+] @extend
+
+(switch_body
+  (_
+    [
+      (block)
+      (break)
+      (continue)
+      (return)
+    ] @extend.prevent-once .))
+
+; Bodies without braces
+((if
+  consequence: (_) @_body
+  !alternative) @indent
+  (#not-kind-eq? @_body "block"))
+
+((if
+  consequence: (_) @indent
+  alternative: (_)) @anchor
+  (#not-kind-eq? @indent "block"))
+
+((if
+  "else" @anchor
+  alternative: (_) @indent)
+  (#not-kind-eq? @indent "block" "if"))
+
+((for
+  body: (_) @_body) @indent
+  (#not-kind-eq? @_body "block"))
+
+((foreach
+  body: (_) @_body) @indent
+  (#not-kind-eq? @_body "block"))
+
+((while
+  body: (_) @_body) @indent
+  (#not-kind-eq? @_body "block"))
+
+[
+  (preproc_define)
+  (preproc_else)
+  (preproc_endif)
+  (preproc_ifdef)
+  (preproc_ifndef)
+  (preproc_include)
+] @margin
+
+[
+  (comment_block)
+  (doc_block)
+] @opaque

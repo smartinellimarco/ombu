@@ -1,0 +1,10 @@
+names = ["usda"]
+files = ["*.usda", { glob = "*.usd", contains = '^#(usda|sdf) ' }]
+comments = { line = ["#", "//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "usd"
+git = "https://github.com/ColinKennedy/tree-sitter-usd"
+rev = "7bbe1e8dc991bd488e6a96f7931316f55a401589"
+license = "GPL-3.0-only"

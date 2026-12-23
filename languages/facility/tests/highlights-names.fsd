@@ -1,0 +1,96 @@
+/// Loans books.
+^^^^^^^^^^^^^^^^ @comment.line.documentation
+[http(url: "http://localhost/v1", retry: -1, wait: 0.5)]
+ ^^^^ @attribute
+      ^^^ @variable.parameter
+           ^^^^^^^^^^^^^^^^^^^^^ @string
+                                  ^^^^^ @variable.parameter
+                                         ^^ @constant.numeric.integer
+                                             ^^^^ @variable.parameter
+                                                   ^^^ @constant.numeric.float
+[csharp(namespace: Library.Api)]
+ ^^^^^^ @attribute
+        ^^^^^^^^^ @variable.parameter
+                   ^^^^^^^^^^^ @string
+service LibraryApi
+^^^^^^^ @keyword.storage.type
+        ^^^^^^^^^^ @type
+{
+	// Internal
+ ^^^^^^^^^^^ @comment.line
+	[obsolete, http(method: GET, path: "/books/{id}\n")]
+  ^^^^^^^^ @attribute
+            ^^^^ @attribute
+                 ^^^^^^ @variable.parameter
+                         ^^^ @string
+                              ^^^^ @variable.parameter
+                                    ^^^^^^^^^^^^ @string
+                                                ^^ @constant.character.escape
+                                                  ^ @string
+	method getBook
+ ^^^^^^ @keyword.function
+        ^^^^^^^ @function.method
+	{
+		[http(from: header, name: If-None-Match)]
+   ^^^^ @attribute
+        ^^^^ @variable.parameter
+              ^^^^^^ @string
+                      ^^^^ @variable.parameter
+                            ^^^^^^^^^^^^^ @string
+		id: string!;
+  ^^ @variable.other.member
+      ^^^^^^ @type.builtin
+            ^ @operator
+	}:
+	{
+		books: map<Book[]>[];
+  ^^^^^ @variable.other.member
+         ^^^ @type.builtin
+             ^^^^ @type
+		result: result<Book>;
+  ^^^^^^ @variable.other.member
+          ^^^^^^ @type.builtin
+                 ^^^^ @type
+	}
+
+	event loans {}: {}
+ ^^^^^ @keyword.function
+       ^^^^^ @function.method
+
+	data Book
+ ^^^^ @keyword.storage.type
+      ^^^^ @type
+	{
+		errors: error[];
+  ^^^^^^ @variable.other.member
+          ^^^^^ @type.builtin
+	}
+
+	enum Genre
+ ^^^^ @keyword.storage.type
+      ^^^^^ @type
+	{
+		[obsolete]
+   ^^^^^^^^ @attribute
+		Novel,
+  ^^^^^ @type.enum.variant
+		data,
+  ^^^^ @type.enum.variant
+	}
+
+	errors LibraryErrors { NotFound }
+ ^^^^^^ @keyword.storage.type
+        ^^^^^^^^^^^^^ @type
+                        ^^^^^^^^ @type.enum.variant
+
+	extern enum Language;
+ ^^^^^^ @keyword.storage.modifier
+        ^^^^ @keyword.storage.type
+             ^^^^^^^^ @type
+}
+
+# LibraryApi
+^ @markup.heading.marker
+  ^^^^^^^^^^ @markup.heading.1
+
+Some remarks.

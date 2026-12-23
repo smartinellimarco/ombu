@@ -1,0 +1,59 @@
+-- Booleans
+^^^^^^^^^^^ @comment.line
+{- of
+^^^^^ @comment.block
+   Church -}
+   ^^^^^^^^^ @comment.block
+let true = \x y -> x
+^^^ @keyword
+    ^^^^ @function
+         ^ @operator
+           ^ @keyword.function
+            ^ @variable.parameter
+              ^ @variable.parameter
+                   ^ @variable.parameter
+let not' = \b x y -> b y x
+^^^ @keyword
+    ^^^^ @function
+         ^ @operator
+           ^ @keyword.function
+            ^ @variable.parameter
+              ^ @variable.parameter
+                ^ @variable.parameter
+                     ^ @variable.parameter
+                       ^ @variable.parameter
+                         ^ @variable.parameter
+
+eval not_true :
+^^^^ @keyword
+     ^^^^^^^^ @label
+  not' true
+  ^^^^ @function
+       ^^^^ @function
+  =d> (\b x y -> b y x) true
+  ^^^ @operator
+       ^ @keyword.function
+        ^ @variable.parameter
+          ^ @variable.parameter
+            ^ @variable.parameter
+                 ^ @variable.parameter
+                   ^ @variable.parameter
+                     ^ @variable.parameter
+                        ^^^^ @function
+  =a:w> true
+  ^^^^^ @operator
+        ^^^^ @function
+  =~> z
+  ^^^ @operator
+      ^ @variable
+
+conf back :
+^^^^ @keyword
+     ^^^^ @label
+  true z <n*= not' (true z)
+  ^^^^ @function
+       ^ @variable
+         ^^^^ @operator
+              ^^^^ @function
+                    ^^^^ @function
+                         ^ @variable

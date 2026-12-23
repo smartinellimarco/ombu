@@ -1,0 +1,11 @@
+names = ["androidbp", "soong"]
+files = ["*.bp"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+formatter = { command = "bpfmt" }
+
+[grammar]
+name = "bp"
+git = "https://github.com/ambroisie/tree-sitter-bp"
+rev = "7fcdf705e70651ac4e767a88a6977f639ecad73a"
+license = "MIT"

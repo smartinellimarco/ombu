@@ -1,0 +1,8 @@
+// TODO
+^^^^^^^ @comment
+[proc,a]
+^^^^^^^^ @runescript
+/* FIXME */
+^^^^^^^^^^^ @comment
+return;
+^^^^^^^ @runescript

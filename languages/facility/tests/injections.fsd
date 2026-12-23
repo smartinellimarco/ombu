@@ -1,0 +1,16 @@
+/// TODO
+^^^^^^^^ @comment
+// FIXME
+^^^^^^^^ @comment
+service A;
+^^^^^^^^^^ @facility
+
+data B { c: string; }
+^^^^^^^^^^^^^^^^^^^^^ @facility
+
+# A
+^^ @markdown
+  ^ @markdown_inline
+
+**d**
+^^^^^ @markdown_inline

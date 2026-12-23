@@ -1,0 +1,35 @@
+fun main(a,
+    b)
+{
+    switch a {
+        case 1 {
+            print(
+                "one",
+                [
+                    2
+                ]
+            )
+        }
+        default {
+            return
+        }
+    }
+    const f = x => {
+        y: 1,
+        z: fun {
+            pass()
+        }
+    }
+    if a {
+        b()
+    }
+    else {
+        c()
+    }
+}
+
+/* one
+ * two */
+class c {
+    var d = 1
+}

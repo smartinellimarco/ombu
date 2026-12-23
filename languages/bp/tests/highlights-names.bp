@@ -1,0 +1,78 @@
+// Copyright
+^^^^^^^^^^^^ @comment.line
+/* The flags of
+^^^^^^^^^^^^^^^ @comment.block
+   the project */
+   ^^^^^^^^^^^^^^ @comment.block
+common_flags = [
+^^^^^^^^^^^^ @variable
+             ^ @operator
+    "-Wall",
+    ^^^^^^^ @string
+    `raw \n`,
+    ^^^^^^^^ @string
+]
+common_flags += ["-DNAME=\"a\""]
+^^^^^^^^^^^^ @variable
+             ^^ @operator
+                 ^^^^^^^^ @string
+                         ^^ @constant.character.escape
+                           ^ @string
+                            ^^ @constant.character.escape
+                              ^ @string
+
+cc_library {
+^^^^^^^^^^ @type
+    name: "libone",
+    ^^^^ @variable.other.member
+          ^^^^^^^^ @string
+    srcs: ["*.cpp"] + extra_srcs,
+    ^^^^ @variable.other.member
+           ^^^^^^^ @string
+                    ^ @operator
+                      ^^^^^^^^^^ @variable
+    enabled: true,
+    ^^^^^^^ @variable.other.member
+             ^^^^ @constant.builtin.boolean
+    min_sdk_version: 30,
+    ^^^^^^^^^^^^^^^ @variable.other.member
+                     ^^ @constant.numeric.integer
+    offset: -1,
+    ^^^^^^ @variable.other.member
+            ^^ @constant.numeric.integer
+    arch: {
+    ^^^^ @variable.other.member
+        arm64: {
+        ^^^^^ @variable.other.member
+            cflags: common_flags,
+            ^^^^^^ @variable.other.member
+                    ^^^^^^^^^^^^ @variable
+        },
+    },
+    stl: select(soong_config_variable("acme", "stl"), {
+    ^^^ @variable.other.member
+         ^^^^^^ @keyword.control.conditional
+                ^^^^^^^^^^^^^^^^^^^^^ @function.builtin
+                                      ^^^^^^ @string
+                                              ^^^^^ @string
+        "static": "libc++_static",
+        ^^^^^^^^ @string
+                  ^^^^^^^^^^^^^^^ @string
+        any @ value: value,
+        ^^^ @variable.builtin
+            ^ @operator
+              ^^^^^ @variable
+                     ^^^^^ @variable
+        default: unset,
+        ^^^^^^^ @keyword.control.conditional
+                 ^^^^^ @constant.builtin
+    }),
+}
+
+license(
+^^^^^^^ @type
+    name = "notice",
+    ^^^^ @variable.other.member
+         ^ @operator
+           ^^^^^^^^ @string
+)

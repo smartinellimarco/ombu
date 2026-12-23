@@ -1,0 +1,10 @@
+names = ["sequencer"]
+files = ["*.stt", { glob = "*.st", contains = '(?m)^\s*(program|ss)\s+\w+' }]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "snl"
+git = "https://github.com/minijackson/tree-sitter-snl"
+rev = "846e2d6809ac5863a15b5494f20fd267c21221c8"
+license = "MIT"

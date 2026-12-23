@@ -1,0 +1,63 @@
+# One
+^ @comment.around +1
+^ @fold +1
+^^^^^ @comment.inside
+# two
+^^^^^ @comment.inside
+import a
+^ @fold +1
+import b.c
+
+const size = 2
+^^^^^^^^^^^^^^ @definition.constant
+      ^^^^ @name
+
+fun f(a, b = 1)
+^ @definition.function +3
+^ @function.around +3
+    ^ @name
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^^^^^ @parameter.around
+         ^^^^^ @parameter.inside
+{
+^ @fold +2
+^ @function.inside +2
+    return g(a, [b, 2], { c: 3, d: x => x + 1 })
+             ^ @parameter.inside
+             ^^ @parameter.around
+                ^^^^^^ @parameter.inside
+                ^^^^^^^ @parameter.around
+                 ^ @entry.inside
+                 ^^ @entry.around
+                    ^ @entry.around
+                    ^ @entry.inside
+                        ^^^^^^^^^^^^^^^^^^^^^^^ @parameter.around
+                        ^^^^^^^^^^^^^^^^^^^^^^^ @parameter.inside
+                          ^^^^^ @entry.around
+                             ^ @entry.inside
+                                ^^^^^^^^^^^^^ @entry.around
+                                   ^^^^^^^^^^ @entry.inside
+                                   ^^^^^^^^^^ @function.around
+                                        ^^^^^ @function.inside
+}
+
+class h {
+^ @class.around +6
+^ @definition.class +6
+      ^ @name
+        ^ @class.inside +6
+        ^ @fold +6
+    var i = 1
+    constructor {
+    ^ @function.around +2
+                ^ @fold +2
+                ^ @function.inside +2
+        this.i = 2
+    }
+    fun j { }
+    ^^^^^^^^^ @definition.method
+    ^^^^^^^^^ @function.around
+        ^ @name
+          ^^^ @function.inside
+}

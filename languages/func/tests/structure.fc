@@ -1,0 +1,41 @@
+#include "a.fc";
+^ @fold +1
+#include "b.fc";
+global int c;
+^^^^^^^^^^^^^ @definition.variable
+           ^ @name
+const d = 1;
+^^^^^^^^^^^^ @definition.constant
+      ^ @name
+{- e
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+-}
+int f(int g, cell h) {
+^ @definition.function +2
+^ @function.around +2
+    ^ @name
+      ^^^^^ @parameter.inside
+      ^^^^^^ @parameter.around
+             ^^^^^^ @parameter.around
+             ^^^^^^ @parameter.inside
+                     ^ @fold +2
+                     ^ @function.inside +2
+  return i(g, [1, 2]).j(k);
+           ^ @parameter.inside
+           ^^ @parameter.around
+              ^^^^^^ @parameter.around
+              ^^^^^^ @parameter.inside
+               ^ @entry.inside
+               ^^ @entry.around
+                  ^ @entry.around
+                  ^ @entry.inside
+                        ^ @parameter.around
+                        ^ @parameter.inside
+}
+int l() asm "M";
+^^^^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^^^^ @function.around
+    ^ @name
+        ^^^^^^^^ @function.inside

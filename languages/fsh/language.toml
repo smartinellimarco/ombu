@@ -1,0 +1,9 @@
+names = ["fhirshorthand"]
+files = [{ glob = "*.fsh", contains = '(?m)^(Alias|CodeSystem|Extension|Instance|Invariant|Logical|Mapping|Profile|Resource|RuleSet|ValueSet)\s*:' }]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["sushi-config.yaml"]
+
+[grammar]
+name = "fsh"
+license = "MIT"

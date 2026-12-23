@@ -1,0 +1,281 @@
+#usda 1.0
+^^^^^^^^^ @keyword.directive
+(
+    "A lamp on a desk"
+    ^^^^^^^^^^^^^^^^^^ @comment.block.documentation
+    defaultPrim = "Desk"
+    ^^^^^^^^^^^ @attribute
+                ^ @operator
+                  ^^^^^^ @string
+    doc = """Made by "hand",
+    ^^^ @attribute
+        ^ @operator
+          ^^^^^^^^^^^^^^^^^^ @string
+    in \u00e9 steps"""
+    ^^^ @string
+       ^^^^^^ @constant.character.escape
+              ^^^^^^^^ @string
+    subLayers = [
+    ^^^^^^^^^ @attribute
+              ^ @operator
+        @./lights.usda@ (offset = 10; scale = 0.5),
+        ^^^^^^^^^^^^^^^ @string.special.path
+                         ^^^^^^ @attribute
+                                ^ @operator
+                                  ^^ @constant.numeric.integer
+                                      ^^^^^ @attribute
+                                            ^ @operator
+                                              ^^^ @constant.numeric.float
+        @@@//host/a@b.usda@@@
+        ^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+    ]
+)
+
+/* a class */
+^^^^^^^^^^^^^ @comment.block
+class "_Bulb"
+^^^^^ @keyword.storage.type
+      ^^^^^^^ @label
+{
+}
+
+def Xform "Desk" (
+^^^ @keyword.storage.type
+    ^^^^^ @type
+          ^^^^^^ @label
+    prepend references = @lamp.usda@</Lamp>
+    ^^^^^^^ @keyword
+            ^^^^^^^^^^ @attribute
+                       ^ @operator
+                         ^^^^^^^^^^^ @string.special.path
+                                    ^^^^^^^ @string.special.symbol
+    add inherits = [</_Bulb>, <../Other>]
+    ^^^ @keyword
+        ^^^^^^^^ @attribute
+                 ^ @operator
+                    ^^^^^^^^ @string.special.symbol
+                              ^^^^^^^^^^ @string.special.symbol
+    delete payload = None
+    ^^^^^^ @keyword
+           ^^^^^^^ @attribute
+                   ^ @operator
+                     ^^^^ @constant.builtin
+    customData = {
+    ^^^^^^^^^^ @attribute
+               ^ @operator
+        bool isLit = true
+        ^^^^ @type.builtin
+             ^^^^^ @variable.other.member
+                   ^ @operator
+                     ^^^^ @constant.builtin.boolean
+        string[] tags = ["a", 'b']
+        ^^^^^^^^ @type.builtin
+                 ^^^^ @variable.other.member
+                      ^ @operator
+                         ^^^ @string
+                              ^^^ @string
+        dictionary more = {
+        ^^^^^^^^^^ @type.builtin
+                   ^^^^ @variable.other.member
+                        ^ @operator
+            int64 count = -4
+            ^^^^^ @type.builtin
+                  ^^^^^ @variable.other.member
+                        ^ @operator
+                          ^^ @constant.numeric.integer
+        }
+    }
+    relocates = {
+    ^^^^^^^^^ @attribute
+              ^ @operator
+        </Desk/Old>: </Desk/New>,
+        ^^^^^^^^^^^ @string.special.symbol
+                     ^^^^^^^^^^^ @string.special.symbol
+        </Desk/Gone>: <>
+        ^^^^^^^^^^^^ @string.special.symbol
+                      ^^ @string.special.symbol
+    }
+    prefixSubstitutions = {
+    ^^^^^^^^^^^^^^^^^^^ @attribute
+                        ^ @operator
+        "$Left": "Right"
+        ^^^^^^^ @string
+                 ^^^^^^^ @string
+    }
+    variants = {
+    ^^^^^^^^ @attribute
+             ^ @operator
+        string finish = "oak"
+        ^^^^^^ @type.builtin
+               ^^^^^^ @variable.other.member
+                      ^ @operator
+                        ^^^^^ @string
+    }
+    permission = private
+    ^^^^^^^^^^ @attribute
+               ^ @operator
+                 ^^^^^^^ @constant.builtin
+    symmetryFunction = mirror
+    ^^^^^^^^^^^^^^^^ @attribute
+                     ^ @operator
+                       ^^^^^^ @constant
+    instanceable = False // rare
+    ^^^^^^^^^^^^ @attribute
+                 ^ @operator
+                   ^^^^^ @constant.builtin.boolean
+                         ^^^^^^^ @comment.line
+)
+{
+    custom uniform token[] xformOpOrder = ["xformOp:translate"]
+    ^^^^^^ @keyword.storage.modifier
+           ^^^^^^^ @keyword.storage.modifier
+                   ^^^^^^^ @type.builtin
+                           ^^^^^^^^^^^^ @variable.other.member
+                                        ^ @operator
+                                           ^^^^^^^^^^^^^^^^^^^ @string
+    double3 xformOp:translate.timeSamples = {
+    ^^^^^^^ @type.builtin
+            ^^^^^^^ @namespace
+                    ^^^^^^^^^ @variable.other.member
+                              ^^^^^^^^^^^ @attribute
+                                          ^ @operator
+        0: (0, 1.5, -.5),
+        ^ @constant.numeric.integer
+            ^ @constant.numeric.integer
+               ^^^ @constant.numeric.float
+                    ^^^ @constant.numeric.float
+        24.5: None,
+        ^^^^ @constant.numeric.float
+              ^^^^ @constant.builtin
+    }
+    float inputs:intensity = 1e4 (
+    ^^^^^ @type.builtin
+          ^^^^^^ @namespace
+                 ^^^^^^^^^ @variable.other.member
+                           ^ @operator
+                             ^^^ @constant.numeric.float
+        displayUnit = cm
+        ^^^^^^^^^^^ @attribute
+                    ^ @operator
+                      ^^ @constant.builtin
+    )
+    My::Kind kind;
+    ^^^^^^^^ @type
+             ^^^^ @variable.other.member
+    color3f[] primvars:displayColor.connect = </Desk/Shader.outputs:rgb>
+    ^^^^^^^^^ @type.builtin
+              ^^^^^^^^ @namespace
+                       ^^^^^^^^^^^^ @variable.other.member
+                                    ^^^^^^^ @attribute
+                                            ^ @operator
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.symbol
+    asset file = @./tex/wood.<UDIM>.png@
+    ^^^^^ @type.builtin
+          ^^^^ @variable.other.member
+               ^ @operator
+                 ^^^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+    int held = AnimationBlock
+    ^^^ @type.builtin
+        ^^^^ @variable.other.member
+             ^ @operator
+               ^^^^^^^^^^^^^^ @constant.builtin
+    float far = inf
+    ^^^^^ @type.builtin
+          ^^^ @variable.other.member
+              ^ @operator
+                ^^^ @constant.numeric.float
+    int[] list = edit [
+    ^^^^^ @type.builtin
+          ^^^^ @variable.other.member
+               ^ @operator
+                 ^^^^ @keyword
+        append 3;
+        ^^^^^^ @keyword
+               ^ @constant.numeric.integer
+        write 2 to [0];
+        ^^^^^ @keyword
+              ^ @constant.numeric.integer
+                ^^ @keyword
+                    ^ @constant.numeric.integer
+        insert 5 at [-1];
+        ^^^^^^ @keyword
+               ^ @constant.numeric.integer
+                 ^^ @keyword
+                     ^^ @constant.numeric.integer
+        erase [2];
+        ^^^^^ @keyword
+               ^ @constant.numeric.integer
+        minsize 4 fill 0
+        ^^^^^^^ @keyword
+                ^ @constant.numeric.integer
+                  ^^^^ @keyword
+                       ^ @constant.numeric.integer
+    ]
+    custom varying rel targets = [
+    ^^^^^^ @keyword.storage.modifier
+           ^^^^^^^ @keyword.storage.modifier
+                   ^^^ @keyword.storage.type
+                       ^^^^^^^ @variable.other.member
+                               ^ @operator
+        </Desk/Lamp>,
+        ^^^^^^^^^^^^ @string.special.symbol
+    ]
+    rel single = </Desk/Lamp.prop>
+    ^^^ @keyword.storage.type
+        ^^^^^^ @variable.other.member
+               ^ @operator
+                 ^^^^^^^^^^^^^^^^^ @string.special.symbol
+    double glow.spline = {
+    ^^^^^^ @type.builtin
+           ^^^^ @variable.other.member
+                ^^^^^^ @attribute
+                       ^ @operator
+        bezier,
+        ^^^^^^ @constant.builtin
+        pre: linear,
+        ^^^ @keyword
+             ^^^^^^ @constant.builtin
+        post: loop repeat (4),
+        ^^^^ @keyword
+              ^^^^ @keyword
+                   ^^^^^^ @constant.builtin
+                           ^ @constant.numeric.integer
+        7: 5.5 & 7.21; post held,
+        ^ @constant.numeric.integer
+           ^^^ @constant.numeric.float
+               ^ @operator
+                 ^^^^ @constant.numeric.float
+                       ^^^^ @keyword
+                            ^^^^ @constant.builtin
+        15: 8.18; post curve (2.49, 1.17); { string comment = "up" },
+        ^^ @constant.numeric.integer
+            ^^^^ @constant.numeric.float
+                  ^^^^ @keyword
+                       ^^^^^ @constant.builtin
+                              ^^^^ @constant.numeric.float
+                                    ^^^^ @constant.numeric.float
+                                             ^^^^^^ @type.builtin
+                                                    ^^^^^^^ @variable.other.member
+                                                            ^ @operator
+                                                              ^^^^ @string
+    }
+
+    variantSet "finish" = {
+    ^^^^^^^^^^ @keyword.storage.type
+               ^^^^^^^^ @label
+                        ^ @operator
+        "oak" (
+        ^^^^^ @label
+            kind = "component"
+            ^^^^ @attribute
+                 ^ @operator
+                   ^^^^^^^^^^^ @string
+        ) {
+            over "Top"
+            ^^^^ @keyword.storage.type
+                 ^^^^^ @label
+            {
+            }
+        }
+    }
+}

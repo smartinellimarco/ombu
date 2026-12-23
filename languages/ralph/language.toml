@@ -1,0 +1,8 @@
+files = ["*.ral"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+servers = ["ralph-lsp"]
+
+[grammar]
+name = "ralph"
+license = "MIT"

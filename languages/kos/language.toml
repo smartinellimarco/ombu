@@ -1,0 +1,10 @@
+files = ["*.kos"]
+shebangs = ["kos"]
+comments = { line = ["#", "//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "kos"
+git = "https://github.com/kos-lang/tree-sitter-kos"
+rev = "a7338629da17c5246dc2129cd2a493a6ee59e922"
+license = "MIT"

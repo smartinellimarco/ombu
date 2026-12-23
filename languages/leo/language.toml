@@ -1,0 +1,8 @@
+files = ["*.leo"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["leo-lsp"]
+
+[grammar]
+name = "leo"
+license = "MIT"

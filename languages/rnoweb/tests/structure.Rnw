@@ -1,0 +1,27 @@
+Text.
+<<load-data, echo=FALSE, fig.width=c(1, 2)>>=
+^ @definition.section +3
+^ @fold +3
+^ @function.around +3
+  ^^^^^^^^^ @name
+             ^^^^^^^^^^^ @parameter.around
+                  ^^^^^ @parameter.inside
+                         ^^^^^^^^^^^^^^^^^ @parameter.around
+                                   ^^^^^^^ @parameter.inside
+                                     ^ @parameter.inside
+                                     ^^ @parameter.around
+                                      ^ @parameter.around
+                                      ^ @parameter.inside
+                                        ^ @parameter.around
+                                        ^ @parameter.inside
+data <- read.csv("a.csv")
+^ @definition.variable +1
+^ @function.inside +1
+^^^^ @name
+                 ^^^^^^^ @parameter.around
+                 ^^^^^^^ @parameter.inside
+summary(data)
+        ^^^^ @parameter.around
+        ^^^^ @parameter.inside
+@
+More text.

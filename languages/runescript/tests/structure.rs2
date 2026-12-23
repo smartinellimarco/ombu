@@ -1,0 +1,46 @@
+// One
+^ @comment.around +1
+^ @fold +1
+^^^^^^ @comment.inside
+// two
+^^^^^^ @comment.inside
+[proc,first](int $a, obj $b)(int)
+^ @definition.function +4
+^ @fold +4
+^ @function.around +4
+      ^^^^^ @name
+             ^^^^^^ @parameter.inside
+             ^^^^^^^ @parameter.around
+                     ^^^^^^ @parameter.around
+                     ^^^^^^ @parameter.inside
+if ($a = 1) {
+^ @function.inside +3
+            ^ @fold +2
+    mes("a");
+        ^^^ @parameter.around
+        ^^^ @parameter.inside
+}
+return(add($a, 2));
+       ^^^^^^^^^^ @parameter.around
+       ^^^^^^^^^^ @parameter.inside
+           ^^ @parameter.inside
+           ^^^ @parameter.around
+               ^ @parameter.around
+               ^ @parameter.inside
+
+[label,second]
+^ @definition.function +4
+^ @fold +4
+^ @function.around +4
+       ^^^^^^ @name
+switch_int ($c) {
+^ @fold +3
+^ @function.inside +3
+    case 1 :
+    ^ @fold +1
+         ^ @parameter.around
+         ^ @parameter.inside
+        mes("b");
+            ^^^ @parameter.around
+            ^^^ @parameter.inside
+}

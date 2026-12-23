@@ -1,0 +1,33 @@
+Contract A(
+  b: U256,
+  mut c: U256
+) extends D(b) {
+  enum E {
+    F = 0
+  }
+
+  @using(checkExternalCaller = false)
+  pub fn g(
+    h: U256
+  ) -> () {
+    let i =
+      h + 1
+    if (h == 1) {
+      j(
+        i,
+        [
+          1
+        ]
+      )
+    } else {
+      while (true) {
+        c = i
+      }
+    }
+    return
+  }
+}
+
+struct K {
+  l: Bool
+}

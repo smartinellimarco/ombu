@@ -1,0 +1,44 @@
+let
+  type a = {
+    b : int,
+    c : string
+  }
+
+  class d {
+    var e := 1
+
+    method f() =
+      1
+  }
+
+  function g(
+    h : int
+  ) : int =
+    let
+      var i :=
+        h
+    in
+      if h = 1 then
+        i
+      else if h = 2 then
+        2
+      else
+        3
+    end
+
+  function j() = (
+    if h = 1
+      then 2
+      else 3;
+    for k := 0 to 3 do
+      g(
+        k
+      );
+    while 1 do (
+      break
+    )
+  )
+in
+  j();
+  j()
+end

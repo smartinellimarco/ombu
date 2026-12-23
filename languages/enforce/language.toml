@@ -1,0 +1,11 @@
+files = [
+    { glob = "*.c", contains = '(?m)^\s*(modded |sealed )?class\s+\w+\s*(:|\{|<|extends\b|/[/*]|$)|^\s*(override|proto native|proto external|autoptr|ref)\s+\w' },
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+name = "enforce"
+git = "https://github.com/simonvic/tree-sitter-enforce"
+rev = "f6daeccf744141c13b4a94c39d7de22307173735"
+license = "MIT"

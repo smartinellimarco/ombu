@@ -1,0 +1,103 @@
+import "a"
+^ @fold +1
+import "b"
+
+// One
+^ @comment.around +1
+^ @fold +1
+^^^^^^ @comment.inside
+// two
+^^^^^^ @comment.inside
+const C = 1
+^^^^^^^^^^^ @definition.constant
+      ^ @name
+
+struct D {
+^ @class.around +3
+^ @definition.struct +3
+       ^ @name
+         ^ @class.inside +3
+         ^ @fold +3
+  e: U256,
+  ^^^^^^^^ @entry.around
+     ^^^^ @entry.inside
+  f: U256
+  ^^^^^^^ @entry.around
+     ^^^^ @entry.inside
+}
+
+enum G {
+^ @class.around +2
+^ @definition.enum +2
+     ^ @name
+       ^ @class.inside +2
+       ^ @fold +2
+  H = 1
+  ^^^^^ @entry.around
+      ^ @entry.inside
+}
+
+Contract I(j: U256, k: U256) {
+^ @class.around +11
+^ @definition.class +11
+         ^ @name
+           ^^^^^^^ @parameter.inside
+           ^^^^^^^^ @parameter.around
+                    ^^^^^^^ @parameter.around
+                    ^^^^^^^ @parameter.inside
+                             ^ @class.inside +11
+                             ^ @fold +11
+  mapping[U256, D] l
+  ^^^^^^^^^^^^^^^^^^ @definition.variable
+                   ^ @name
+
+  pub fn m() -> D {
+  ^ @definition.function +3
+  ^ @function.around +3
+         ^ @name
+                  ^ @fold +3
+                  ^ @function.inside +3
+    n(j, [k, 1])
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^^^^^^ @parameter.around
+         ^^^^^^ @parameter.inside
+          ^ @entry.inside
+          ^^ @entry.around
+             ^ @entry.around
+             ^ @entry.inside
+    return D { e: j, f: k }
+               ^^^^^ @entry.around
+                  ^ @entry.inside
+                     ^^^^ @entry.around
+                        ^ @entry.inside
+  }
+
+  test "o" {
+  ^ @test.around +2
+           ^ @fold +2
+           ^ @test.inside +2
+    m()
+  }
+}
+
+Interface P {
+^ @class.around +2
+^ @definition.interface +2
+          ^ @name
+            ^ @class.inside +2
+            ^ @fold +2
+  fn q() -> ()
+  ^^^^^^^^^^^^ @definition.function
+  ^^^^^^^^^^^^ @function.around
+     ^ @name
+}
+
+TxScript R {
+^ @class.around +2
+^ @definition.class +2
+         ^ @name
+           ^ @class.inside +2
+           ^ @fold +2
+  s()
+}

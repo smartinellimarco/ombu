@@ -1,0 +1,190 @@
+/* Sorts a list /* of numbers */ */
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.block
+let
+^^^ @keyword
+  import "lib/lists.tih"
+  ^^^^^^ @keyword.control.import
+         ^^^^^^^^^^^^^^^ @string.special.path
+
+  type list = { first : int, rest : list }
+  ^^^^ @keyword.storage.type
+       ^^^^ @type
+            ^ @operator
+                ^^^^^ @variable.other.member
+                        ^^^ @type.builtin
+                             ^^^^ @variable.other.member
+                                    ^^^^ @type
+  type row = array of string
+  ^^^^ @keyword.storage.type
+       ^^^ @type
+           ^ @operator
+             ^^^^^ @keyword.storage.type
+                   ^^ @keyword
+                      ^^^^^^ @type.builtin
+  type visitor = (int, list) -> visitor
+  ^^^^ @keyword.storage.type
+       ^^^^^^^ @type
+               ^ @operator
+                  ^^^ @type.builtin
+                       ^^^^ @type
+                             ^^ @operator
+                                ^^^^^^^ @type
+  type answer = int -> int
+  ^^^^ @keyword.storage.type
+       ^^^^^^ @type
+              ^ @operator
+                ^^^ @type.builtin
+                    ^^ @operator
+                       ^^^ @type.builtin
+  class Shape extends Object {
+  ^^^^^ @keyword.storage.type
+        ^^^^^ @type
+              ^^^^^^^ @keyword.storage.type
+                      ^^^^^^ @type.builtin
+    var sides := 4
+    ^^^ @keyword.storage.type
+        ^^^^^ @variable.other.member
+              ^^ @operator
+                 ^ @constant.numeric.integer
+    method area(scale : int) : int = self.sides * scale
+    ^^^^^^ @keyword.function
+           ^^^^ @function.method
+                ^^^^^ @variable.parameter
+                        ^^^ @type.builtin
+                               ^^^ @type.builtin
+                                   ^ @operator
+                                     ^^^^ @variable.builtin
+                                          ^^^^^ @variable.other.member
+                                                ^ @operator
+                                                  ^^^^^ @variable.parameter
+  }
+  primitive ungetchar(c : string)
+  ^^^^^^^^^ @keyword.function
+            ^^^^^^^^^ @function
+                      ^ @variable.parameter
+                          ^^^^^^ @type.builtin
+
+  var size := 10
+  ^^^ @keyword.storage.type
+      ^^^^ @variable
+           ^^ @operator
+              ^^ @constant.numeric.integer
+  var cells : row := row[size] of "a\tb\x41\101\^C\"\\"
+  ^^^ @keyword.storage.type
+      ^^^^^ @variable
+              ^^^ @type
+                  ^^ @operator
+                     ^^^ @type
+                         ^^^^ @variable
+                               ^^ @keyword
+                                  ^^ @string
+                                    ^^ @constant.character.escape
+                                      ^ @string
+                                       ^^^^^^^^^^^^^^^ @constant.character.escape
+                                                      ^ @string
+  var shape := new Shape
+  ^^^ @keyword.storage.type
+      ^^^^^ @variable
+            ^^ @operator
+               ^^^ @keyword.operator
+                   ^^^^^ @type
+
+  function twice(n : int) : answer =
+  ^^^^^^^^ @keyword.function
+           ^^^^^ @function
+                 ^ @variable.parameter
+                     ^^^ @type.builtin
+                            ^^^^^^ @type
+                                   ^ @operator
+    let
+    ^^^ @keyword
+      function add(m : int) : int = n + m
+      ^^^^^^^^ @keyword.function
+               ^^^ @function
+                   ^ @variable.parameter
+                       ^^^ @type.builtin
+                              ^^^ @type.builtin
+                                  ^ @operator
+                                    ^ @variable.parameter
+                                      ^ @operator
+                                        ^ @variable.parameter
+    in
+    ^^ @keyword
+      add
+      ^^^ @function
+    end
+    ^^^ @keyword
+in
+^^ @keyword
+  for i := 0 to size - 1 do (
+  ^^^ @keyword.control.repeat
+      ^ @variable
+        ^^ @operator
+           ^ @constant.numeric.integer
+             ^^ @keyword.control.repeat
+                ^^^^ @variable
+                     ^ @operator
+                       ^ @constant.numeric.integer
+                         ^^ @keyword.control.repeat
+    if i <> 3 & cells[i] = "x" | nil <= i then
+    ^^ @keyword.control.conditional
+       ^ @variable
+         ^^ @operator
+            ^ @constant.numeric.integer
+              ^ @operator
+                ^^^^^ @variable
+                      ^ @variable
+                         ^ @operator
+                           ^^^ @string
+                               ^ @operator
+                                 ^^^ @constant.builtin
+                                     ^^ @operator
+                                        ^ @variable
+                                          ^^^^ @keyword.control.conditional
+      print(cells[i])
+      ^^^^^ @function.builtin
+            ^^^^^ @variable
+                  ^ @variable
+    else if not(i) then
+    ^^^^ @keyword.control.conditional
+         ^^ @keyword.control.conditional
+            ^^^ @function.builtin
+                ^ @variable
+                   ^^^^ @keyword.control.conditional
+      break
+      ^^^^^ @keyword.control.repeat
+  );
+  while 1 do cells[0] := chr(ord("a"));
+  ^^^^^ @keyword.control.repeat
+        ^ @constant.numeric.integer
+          ^^ @keyword.control.repeat
+             ^^^^^ @variable
+                   ^ @constant.numeric.integer
+                      ^^ @operator
+                         ^^^ @function.builtin
+                             ^^^ @function.builtin
+                                 ^^^ @string
+  list { first = -1, rest = nil };
+  ^^^^ @type
+         ^^^^^ @variable.other.member
+               ^ @operator
+                 ^ @operator
+                  ^ @constant.numeric.integer
+                     ^^^^ @variable.other.member
+                          ^ @operator
+                            ^^^ @constant.builtin
+  shape.area(twice(2)(3));
+  ^^^^^ @variable
+        ^^^^ @function.method
+             ^^^^^ @function
+                   ^ @constant.numeric.integer
+                      ^ @constant.numeric.integer
+  shape.sides := (print_int(4); 5)
+  ^^^^^ @variable
+        ^^^^^ @variable.other.member
+              ^^ @operator
+                  ^^^^^^^^^ @function.builtin
+                            ^ @constant.numeric.integer
+                                ^ @constant.numeric.integer
+end
+^^^ @keyword

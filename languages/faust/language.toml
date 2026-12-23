@@ -1,0 +1,9 @@
+files = [{ glob = "*.dsp", lacks = "^# Microsoft Developer Studio Project File" }, "*.lib"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "faust"
+git = "https://github.com/khiner/tree-sitter-faust"
+rev = "598a393136ac393839a328e5690c4879d8e040d3"
+license = "MIT"

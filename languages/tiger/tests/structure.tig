@@ -1,0 +1,61 @@
+let
+^ @fold +24
+  import "a.tih"
+  ^ @fold +1
+  import "b.tih"
+
+  /* one */
+  ^^^^^^^^^ @comment.around
+  ^^^^^^^^^ @comment.inside
+  type c = {
+  ^ @class.around +2
+  ^ @definition.type +2
+       ^ @name
+           ^ @fold +2
+    d : int
+  }
+
+  class e {
+  ^ @class.around +5
+  ^ @definition.class +5
+  ^ @fold +5
+        ^ @name
+    var f := 1
+    method g() = (
+    ^ @definition.method +2
+    ^ @fold +2
+    ^ @function.around +2
+           ^ @name
+                 ^ @fold +2
+                 ^ @function.inside +2
+      h(1, i)
+        ^ @parameter.inside
+        ^^ @parameter.around
+           ^ @parameter.around
+           ^ @parameter.inside
+    )
+  }
+
+  primitive j(k : int)
+  ^^^^^^^^^^^^^^^^^^^^ @definition.function
+  ^^^^^^^^^^^^^^^^^^^^ @function.around
+            ^ @name
+
+  function l(m : int, n : int) : int =
+  ^ @definition.function +1
+  ^ @fold +1
+  ^ @function.around +1
+           ^ @name
+    m + n
+    ^^^^^ @function.inside
+in
+  if j(1) then (
+  ^ @fold +2
+       ^ @parameter.around
+       ^ @parameter.inside
+               ^ @fold +2
+    e.g(2)
+        ^ @parameter.around
+        ^ @parameter.inside
+  )
+end

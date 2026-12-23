@@ -1,0 +1,192 @@
+#!/usr/bin/env kos
+^^^^^^^^^^^^^^^^^^ @keyword.directive
+# Counts words
+^^^^^^^^^^^^^^ @comment.line
+import base: print, range
+^^^^^^ @keyword.control.import
+       ^^^^ @namespace
+             ^^^^^ @variable
+                    ^^^^^ @variable
+import net/http.get
+^^^^^^ @keyword.control.import
+       ^^^ @namespace
+           ^^^^ @namespace
+                ^^^ @variable
+import io.*
+^^^^^^ @keyword.control.import
+       ^^ @namespace
+          ^ @operator
+
+/* A shape */
+^^^^^^^^^^^^^ @comment.block
+public const MAX_SIDES = 0x10
+^^^^^^ @keyword.storage.modifier
+       ^^^^^ @keyword.storage.type
+             ^^^^^^^^^ @constant
+                       ^ @operator
+                         ^^^^ @constant.numeric.integer
+const area = (w, h = 1.5e3) => w * h
+^^^^^ @keyword.storage.type
+      ^^^^ @function
+           ^ @operator
+              ^ @variable.parameter
+                 ^ @variable.parameter
+                   ^ @operator
+                     ^^^^^ @constant.numeric.float
+                            ^^ @operator
+                               ^ @variable.parameter
+                                 ^ @operator
+                                   ^ @variable.parameter
+var a, _ = pair()
+^^^ @keyword.storage.type
+    ^ @variable
+       ^ @variable.builtin
+         ^ @operator
+           ^^^^ @function
+
+class shape extends base.object {
+^^^^^ @keyword.storage.type
+      ^^^^^ @type
+            ^^^^^^^ @keyword.storage.modifier
+                    ^^^^ @variable
+                         ^^^^^^ @type
+    var sides = 0
+    ^^^ @keyword.storage.type
+        ^^^^^ @variable.other.member
+              ^ @operator
+                ^ @constant.numeric.integer
+    constructor(count, rest...) {
+    ^^^^^^^^^^^ @keyword.function
+                ^^^^^ @variable.parameter
+                       ^^^^ @variable.parameter
+                           ^^^ @operator
+        this.sides = count
+        ^^^^ @variable.builtin
+             ^^^^^ @variable.other.member
+                   ^ @operator
+                     ^^^^^ @variable.parameter
+    }
+    fun scale(k) {
+    ^^^ @keyword.function
+        ^^^^^ @function.method
+              ^ @variable.parameter
+        super(k)
+        ^^^^^ @variable.builtin
+              ^ @variable.parameter
+        return this.sides * k
+        ^^^^^^ @keyword.control.return
+               ^^^^ @variable.builtin
+                    ^^^^^ @variable.other.member
+                          ^ @operator
+                            ^ @variable.parameter
+    }
+}
+
+fun walk(items, _) {
+^^^ @keyword.function
+    ^^^^ @function
+         ^^^^^ @variable.parameter
+                ^ @variable.builtin
+    for const i, item in items {
+    ^^^ @keyword.control.repeat
+        ^^^^^ @keyword.storage.type
+              ^ @variable
+                 ^^^^ @variable
+                      ^^ @keyword.control.repeat
+                         ^^^^^ @variable.parameter
+        if ! item.name || i >= 3 { continue } else { break }
+        ^^ @keyword.control.conditional
+           ^ @operator
+             ^^^^ @variable
+                  ^^^^ @variable.other.member
+                       ^^ @operator
+                          ^ @variable
+                            ^^ @operator
+                               ^ @constant.numeric.integer
+                                   ^^^^^^^^ @keyword.control.repeat
+                                              ^^^^ @keyword.control.conditional
+                                                     ^^^^^ @keyword.control.repeat
+    }
+    switch typeof items {
+    ^^^^^^ @keyword.control.conditional
+           ^^^^^^ @keyword.operator
+                  ^^^^^ @variable.parameter
+        case "array", r"raw\d": { fallthrough }
+        ^^^^ @keyword.control.conditional
+             ^^^^^^^ @string
+                      ^^^^^^^^ @string
+                                  ^^^^^^^^^^^ @keyword.control.conditional
+        default { assert false }
+        ^^^^^^^ @keyword.control.conditional
+                  ^^^^^^ @keyword.control.exception
+                         ^^^^^ @constant.builtin.boolean
+    }
+    loop { yield 1 }
+    ^^^^ @keyword.control.repeat
+           ^^^^^ @keyword.control.return
+                 ^ @constant.numeric.integer
+    repeat { a += 1 } while a < 10
+    ^^^^^^ @keyword.control.repeat
+             ^ @variable
+               ^^ @operator
+                  ^ @constant.numeric.integer
+                      ^^^^^ @keyword.control.repeat
+                            ^ @variable
+                              ^ @operator
+                                ^^ @constant.numeric.integer
+    with const f = io.open("a\n\x{1F}b\(a + 1)c") { f.print(sep = void) }
+    ^^^^ @keyword.control
+         ^^^^^ @keyword.storage.type
+               ^ @variable
+                 ^ @operator
+                   ^^ @namespace
+                      ^^^^ @function.method
+                           ^^ @string
+                             ^^^^^^^^ @constant.character.escape
+                                     ^ @string
+                                        ^ @variable
+                                          ^ @operator
+                                            ^ @constant.numeric.integer
+                                              ^^ @string
+                                                    ^ @variable
+                                                      ^^^^^ @function.method
+                                                            ^^^ @variable.parameter
+                                                                ^ @operator
+                                                                  ^^^^ @constant.builtin
+    try { throw __line__ } catch const e { }
+    ^^^ @keyword.control.exception
+          ^^^^^ @keyword.control.exception
+                ^^^^^^^^ @constant.builtin
+                           ^^^^^ @keyword.control.exception
+                                 ^^^^^ @keyword.storage.type
+                                       ^ @variable
+    defer { delete a.b }
+    ^^^^^ @keyword.control.exception
+            ^^^^^^ @keyword.operator
+                   ^ @variable
+                     ^ @variable.other.member
+    do { items[0] = a in b ? { size: 1, run: x => x } : [items...] }
+    ^^ @keyword.control
+         ^^^^^ @variable.parameter
+               ^ @constant.numeric.integer
+                  ^ @operator
+                    ^ @variable
+                      ^^ @keyword.operator
+                         ^ @variable
+                           ^ @operator
+                               ^^^^ @variable.other.member
+                                     ^ @constant.numeric.integer
+                                        ^^^ @function.method
+                                             ^ @variable.parameter
+                                               ^^ @operator
+                                                  ^ @variable.parameter
+                                                      ^ @operator
+                                                         ^^^^^ @variable.parameter
+                                                              ^^^ @operator
+    return print(items -> area)
+    ^^^^^^ @keyword.control.return
+           ^^^^^ @function
+                 ^^^^^ @variable.parameter
+                       ^^ @operator
+                          ^^^^ @function
+}

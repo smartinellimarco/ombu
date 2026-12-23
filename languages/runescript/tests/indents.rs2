@@ -1,0 +1,24 @@
+[opnpc1,cook](
+    int $a
+)
+if ($a = 1 &
+    $a = 2) {
+    mes("one");
+    switch_int ($a) {
+        case 1 :
+            mes("two");
+            mes("three");
+//                       ^ 12
+        case default :
+            ~chat(
+                "four"
+            );
+    }
+} else {
+    while (true = true) {
+        return;
+    }
+}
+
+[proc,next]
+mes("five");

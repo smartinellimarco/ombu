@@ -1,0 +1,26 @@
+let
+^^^ @keyword
+  _chunks(0)
+  ^^^^^^^ @function.macro
+          ^ @constant.numeric.integer
+  var box := _namety(1)[2] of _cast(_exp(3), int)
+  ^^^ @keyword.storage.type
+      ^^^ @variable
+          ^^ @operator
+             ^^^^^^^ @function.macro
+                     ^ @constant.numeric.integer
+                        ^ @constant.numeric.integer
+                           ^^ @keyword
+                              ^^^^^ @function.macro
+                                    ^^^^ @function.macro
+                                         ^ @constant.numeric.integer
+                                             ^^^ @type.builtin
+in
+^^ @keyword
+  _lvalue(4) := 1
+  ^^^^^^^ @function.macro
+          ^ @constant.numeric.integer
+             ^^ @operator
+                ^ @constant.numeric.integer
+end
+^^^ @keyword

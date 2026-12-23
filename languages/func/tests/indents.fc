@@ -1,0 +1,27 @@
+() main(
+//      ^ 4
+    int a
+//       ^ 4
+) impure {
+//        ^ 4
+    var b = begin_cell()
+//                      ^ 8
+        .store_uint(1, 2)
+//                       ^ 8
+        .end_cell();
+    if (a) {
+        return ();
+    } else {
+//          ^ 8
+        b = (
+//           ^ 12
+            1,
+            2
+        );
+    }
+//   ^ 4
+}
+//^ 0
+int mul(int x) asm
+//                ^ 4
+    "MUL";

@@ -1,0 +1,62 @@
+[
+  (access "(")
+  (arguments "(")
+  (bargraph)
+  (button)
+  (checkbox)
+  (component)
+  (definition "(")
+  (doc_diagram "(")
+  (doc_equation "(")
+  (environment)
+  (fconst)
+  (ffunction)
+  (file_import)
+  (function_call)
+  (function_definition)
+  (fvariable)
+  (group)
+  (infix "(")
+  (inputs)
+  (iteration)
+  (lambda)
+  (letrec_environment "(")
+  (library)
+  (merge "(")
+  (modifier "(")
+  (modulation)
+  (modulator "(")
+  (numeric_widget)
+  (outputs)
+  (parallel "(")
+  (partial)
+  (pattern)
+  (prefix)
+  (prim1)
+  (prim2)
+  (prim3)
+  (prim4)
+  (prim5)
+  (rec_environment)
+  (recinition "(")
+  (recursive "(")
+  (route)
+  (rule)
+  (sequential "(")
+  (signature)
+  (soundfile)
+  (split "(")
+  (substitution "(")
+  (substitutions)
+  (waveform)
+  (with_environment "(")
+] @rainbow.scope
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @rainbow.bracket

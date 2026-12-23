@@ -1,0 +1,11 @@
+\begin{itemize}
+  \item one
+<<plot>>=
+draw <- function(x) {
+  plot(
+    x
+  )
+}
+@
+  \item two
+\end{itemize}

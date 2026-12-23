@@ -1,0 +1,8 @@
+names = ["fsd"]
+files = ["*.fsd"]
+comments = { line = ["//", "///"] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+name = "facility"
+license = "MIT"

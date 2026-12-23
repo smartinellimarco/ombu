@@ -1,0 +1,62 @@
+[a(b: c, d: 1)]
+^ @class.around +14
+^ @definition.module +14
+ ^^^^^^^^^^^^^ @parameter.around
+ ^^^^^^^^^^^^^ @parameter.inside
+   ^^^^ @parameter.inside
+   ^^^^^ @parameter.around
+         ^^^^ @parameter.around
+         ^^^^ @parameter.inside
+service E
+        ^ @name
+{
+^ @class.inside +12
+^ @fold +12
+	/// f
+ ^ @comment.around +1
+ ^ @fold +1
+ ^^^^^ @comment.inside
+	/// g
+ ^^^^^ @comment.inside
+	method h
+ ^ @definition.method +5
+ ^ @function.around +5
+        ^ @name
+	{
+ ^ @fold +2
+ ^ @function.inside +4
+		i: string;
+  ^ @name
+  ^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^ @entry.around
+     ^^^^^^ @entry.inside
+	}:
+	{
+ ^ @fold +1
+	}
+	data J { k: L; }
+ ^^^^^^^^^^^^^^^^ @class.around
+ ^^^^^^^^^^^^^^^^ @definition.struct
+      ^ @name
+        ^^^^^^^^^ @class.inside
+          ^ @name
+          ^^^^^ @definition.field
+          ^^^^^ @entry.around
+             ^ @entry.inside
+	enum M { n, o }
+ ^^^^^^^^^^^^^^^ @class.around
+ ^^^^^^^^^^^^^^^ @definition.enum
+      ^ @name
+        ^^^^^^^^ @class.inside
+          ^ @definition.constant
+          ^ @entry.inside
+          ^ @name
+          ^^ @entry.around
+             ^ @definition.constant
+             ^ @entry.around
+             ^ @entry.inside
+             ^ @name
+	extern data P;
+ ^^^^^^^^^^^^^^ @definition.type
+             ^ @name
+}

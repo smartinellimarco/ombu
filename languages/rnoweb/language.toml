@@ -1,0 +1,8 @@
+names = ["sweave", "rnw"]
+files = ["*.Rnw", "*.rnw", "*.Snw", "*.snw"]
+comments = { line = ["%"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "rnoweb"
+license = "MIT"

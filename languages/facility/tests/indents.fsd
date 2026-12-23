@@ -1,0 +1,25 @@
+service A
+{
+// ^ 4
+	[http(
+//        ^ 8
+		method: GET
+	)]
+//    ^ 4
+	method b
+	{
+//   ^ 8
+		c: string;
+	}:
+	{
+//   ^ 8
+		d: int32;
+	}
+
+	enum E
+	{
+//   ^ 8
+		f,
+	}
+}
+// ^ 0

@@ -1,0 +1,46 @@
+// a
+^ @comment.around +1
+^ @fold +1
+^^^^ @comment.inside
+// b
+^^^^ @comment.inside
+c = ["d", "e"]
+^ @name
+^^^^^^^^^^^^^^ @definition.variable
+^^^^^^^^^^^^^^ @entry.around
+    ^^^^^^^^^^ @entry.inside
+     ^^^ @entry.inside
+     ^^^^ @entry.around
+          ^^^ @entry.around
+          ^^^ @entry.inside
+
+f {
+^ @class.around +8
+^ @definition.module +8
+^ @fold +8
+    name: "g",
+    ^ @class.inside +6
+    ^^^^^^^^^ @entry.around
+          ^^^ @entry.inside
+           ^ @name
+    h: {
+    ^ @entry.around +2
+       ^ @entry.inside +2
+       ^ @fold +2
+        i: true,
+        ^^^^^^^ @entry.around
+           ^^^^ @entry.inside
+    },
+    j: select((arch(), release_flag("k", "l")), {
+    ^ @entry.around +2
+       ^ @entry.inside +2
+       ^ @fold +2
+                                    ^^^ @parameter.inside
+                                    ^^^^ @parameter.around
+                                         ^^^ @parameter.around
+                                         ^^^ @parameter.inside
+        ("m", default): 1,
+        ^^^^^^^^^^^^^^^^^ @entry.around
+                        ^ @entry.inside
+    }),
+}

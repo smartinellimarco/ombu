@@ -1,0 +1,7 @@
+files = ["*.lc"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "elsa"
+license = "MIT"

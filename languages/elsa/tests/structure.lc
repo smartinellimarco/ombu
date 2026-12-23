@@ -1,0 +1,23 @@
+-- a
+^^^^ @comment.around
+^^^^ @comment.inside
+let b = \c d -> c (d c)
+^^^^^^^^^^^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+    ^ @name
+        ^^^^^^^^^^^^^^^ @function.around
+        ^^^^^^^^^^^^^^^ @function.inside
+         ^ @parameter.around
+         ^ @parameter.inside
+           ^ @parameter.around
+           ^ @parameter.inside
+                ^^^^^^^ @function.inside
+
+eval e :
+^ @definition.constant +2
+^ @fold +2
+^ @test.around +2
+     ^ @name
+  b f
+  ^ @test.inside +1
+  =d> f

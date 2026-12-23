@@ -1,0 +1,261 @@
+import "std/token_interface"
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+
+// Limits
+^^^^^^^^^ @comment.line
+const MaxSupply = 10e18
+^^^^^ @keyword.storage.type
+      ^^^^^^^^^ @constant
+                ^ @operator
+                  ^^^^^ @constant.numeric.integer
+const Owner = @14UAjZ3qcmEVKdTo84Kwf4RprTQi86w2TefnnGFjov9xF
+^^^^^ @keyword.storage.type
+      ^^^^^ @constant
+            ^ @operator
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @constant
+
+enum Errors {
+^^^^ @keyword.storage.type
+     ^^^^^^ @type
+  NotOwner = 0x1
+  ^^^^^^^^ @type.enum.variant
+           ^ @operator
+             ^^^ @constant.numeric.integer
+  Other
+  ^^^^^ @type.enum.variant
+}
+
+struct Item {
+^^^^^^ @keyword.storage.type
+       ^^^^ @type
+  mut price: U256,
+  ^^^ @keyword.storage.modifier
+      ^^^^^ @variable.other.member
+             ^^^^ @type.builtin
+  sizes: [Bool; MaxSupply]
+  ^^^^^ @variable.other.member
+          ^^^^ @type.builtin
+                ^^^^^^^^^ @constant
+}
+
+@std(id = #00ff)
+^^^^ @attribute
+     ^^ @variable.parameter
+        ^ @operator
+          ^^^^^ @constant
+Interface Priced extends Named {
+^^^^^^^^^ @keyword.storage.type
+          ^^^^^^ @type
+                 ^^^^^^^ @keyword.storage.modifier
+                         ^^^^^ @type
+  event Sold(to: Address, price: U256)
+  ^^^^^ @keyword.storage.type
+        ^^^^ @type
+             ^^ @variable.parameter
+                 ^^^^^^^ @type.builtin
+                          ^^^^^ @variable.parameter
+                                 ^^^^ @type.builtin
+  pub fn price() -> (U256, Item)
+  ^^^ @keyword.storage.modifier
+      ^^ @keyword.function
+         ^^^^^ @function
+                 ^^ @operator
+                     ^^^^ @type.builtin
+                           ^^^^ @type
+}
+
+Abstract Contract Shop(mut total: U256, @unused owner: Address) extends Base(owner) implements Priced, Other {
+^^^^^^^^ @keyword.storage.modifier
+         ^^^^^^^^ @keyword.storage.type
+                  ^^^^ @type
+                       ^^^ @keyword.storage.modifier
+                           ^^^^^ @variable.parameter
+                                  ^^^^ @type.builtin
+                                        ^^^^^^^ @attribute
+                                                ^^^^^ @variable.parameter
+                                                       ^^^^^^^ @type.builtin
+                                                                ^^^^^^^ @keyword.storage.modifier
+                                                                        ^^^^ @type
+                                                                             ^^^^^ @variable.parameter
+                                                                                    ^^^^^^^^^^ @keyword.storage.modifier
+                                                                                               ^^^^^^ @type
+                                                                                                       ^^^^^ @type
+  mapping[Address, Item] items
+  ^^^^^^^ @keyword.storage.type
+          ^^^^^^^ @type.builtin
+                   ^^^^ @type
+                         ^^^^^ @variable
+
+  @using(preapprovedAssets = true, assetsInContract = enforced)
+  ^^^^^^ @attribute
+         ^^^^^^^^^^^^^^^^^ @variable.parameter
+                           ^ @operator
+                             ^^^^ @constant.builtin.boolean
+                                   ^^^^^^^^^^^^^^^^ @variable.parameter
+                                                    ^ @operator
+                                                      ^^^^^^^^ @variable
+  pub fn buy(to: Address, mut count: U256) -> () {
+  ^^^ @keyword.storage.modifier
+      ^^ @keyword.function
+         ^^^ @function
+             ^^ @variable.parameter
+                 ^^^^^^^ @type.builtin
+                          ^^^ @keyword.storage.modifier
+                              ^^^^^ @variable.parameter
+                                     ^^^^ @type.builtin
+                                           ^^ @operator
+    let (mut first, _) = split(count, -3i)
+    ^^^ @keyword.storage.type
+         ^^^ @keyword.storage.modifier
+             ^^^^^ @variable
+                    ^ @variable.builtin
+                       ^ @operator
+                         ^^^^^ @function
+                               ^^^^^ @variable.parameter
+                                      ^ @operator
+                                       ^^ @constant.numeric.integer
+    let Item { price, sizes: all } = items[to]
+    ^^^ @keyword.storage.type
+        ^^^^ @type
+               ^^^^^ @variable
+                      ^^^^^ @variable.other.member
+                             ^^^ @variable
+                                   ^ @operator
+                                     ^^^^^ @variable
+                                           ^^ @variable.parameter
+    checkCaller!(callerAddress!() == owner && !isAssetAddress!(to), Errors.NotOwner)
+    ^^^^^^^^^^^^ @function.builtin
+                 ^^^^^^^^^^^^^^ @function.builtin
+                                  ^^ @operator
+                                     ^^^^^ @variable.parameter
+                                           ^^ @operator
+                                              ^ @operator
+                                               ^^^^^^^^^^^^^^^ @function.builtin
+                                                               ^^ @variable.parameter
+                                                                    ^^^^^^ @type
+                                                                           ^^^^^^^^ @type.enum.variant
+    transferToken!{to -> ALPH: 1 alph, selfTokenId!(): 2}(to)
+    ^^^^^^^^^^^^^^ @function.builtin
+                   ^^ @variable.parameter
+                      ^^ @operator
+                         ^^^^ @constant.builtin
+                               ^ @constant.numeric.integer
+                                 ^^^^ @type.builtin
+                                       ^^^^^^^^^^^^ @function.builtin
+                                                       ^ @constant.numeric.integer
+                                                          ^^ @variable.parameter
+    first = first |*| MaxSupply ⊕ 2 \ 3 ++ b`text`
+    ^^^^^ @variable
+          ^ @operator
+            ^^^^^ @variable
+                  ^^^ @operator
+                      ^^^^^^^^^ @constant
+                                ^ @operator
+                                  ^ @constant.numeric.integer
+                                    ^ @operator
+                                      ^ @constant.numeric.integer
+                                        ^^ @operator
+                                           ^^^^^^^ @string
+    total += Item { price: price, sizes }.price
+    ^^^^^ @variable.parameter
+          ^^ @operator
+             ^^^^ @constructor
+                    ^^^^^ @variable.other.member
+                           ^^^^^ @variable
+                                  ^^^^^ @variable.other.member
+                                          ^^^^^ @variable.other.member
+    items.insert!(to, first._1)
+    ^^^^^ @variable
+          ^^^^^^^ @function.builtin
+                  ^^ @variable.parameter
+                      ^^^^^ @variable
+                            ^^ @variable.other.member
+    for (let mut i = 0; i < 4; i = i + 1) {
+    ^^^ @keyword.control.repeat
+         ^^^ @keyword.storage.type
+             ^^^ @keyword.storage.modifier
+                 ^ @variable
+                   ^ @operator
+                     ^ @constant.numeric.integer
+                        ^ @variable
+                          ^ @operator
+                            ^ @constant.numeric.integer
+                               ^ @variable
+                                 ^ @operator
+                                   ^ @variable
+                                     ^ @operator
+                                       ^ @constant.numeric.integer
+      emit Sold(to, all[i])
+      ^^^^ @keyword
+           ^^^^ @type
+                ^^ @variable.parameter
+                    ^^^ @variable
+                        ^ @variable
+    }
+    while (false) { }
+    ^^^^^ @keyword.control.repeat
+           ^^^^^ @constant.builtin.boolean
+    if (count > 2) {
+    ^^ @keyword.control.conditional
+        ^^^^^ @variable.parameter
+              ^ @operator
+                ^ @constant.numeric.integer
+      emit Debug(`cost: $$ ${count}`)
+      ^^^^ @keyword
+           ^^^^^ @type
+                 ^^^^^^^ @string
+                        ^^ @constant.character.escape
+                             ^^^^^ @variable.parameter
+                                   ^ @string
+    } else if (true) {
+      ^^^^ @keyword.control.conditional
+           ^^ @keyword.control.conditional
+               ^^^^ @constant.builtin.boolean
+      return
+      ^^^^^^ @keyword.control.return
+    }
+    return Shop(to).buy(count), if (count == 0) 1 else { MaxSupply }
+    ^^^^^^ @keyword.control.return
+           ^^^^ @constructor
+                ^^ @variable.parameter
+                    ^^^ @function.method
+                        ^^^^^ @variable.parameter
+                                ^^ @keyword.control.conditional
+                                    ^^^^^ @variable.parameter
+                                          ^^ @operator
+                                             ^ @constant.numeric.integer
+                                                ^ @constant.numeric.integer
+                                                  ^^^^ @keyword.control.conditional
+                                                         ^^^^^^^^^ @constant
+  }
+
+  test "buys" with blockTimeStamp = 1
+  ^^^^ @keyword
+       ^^^^^^ @string
+              ^^^^ @keyword
+                   ^^^^^^^^^^^^^^ @variable.parameter
+                                  ^ @operator
+                                    ^ @constant.numeric.integer
+  before Shop{ALPH: 1 alph}(0, owner)@self
+  ^^^^^^ @keyword
+         ^^^^ @type
+              ^^^^ @constant.builtin
+                    ^ @constant.numeric.integer
+                      ^^^^ @type.builtin
+                            ^ @constant.numeric.integer
+                               ^^^^^ @variable.parameter
+                                     ^^^^^ @attribute
+  approve{owner -> ALPH: 1 alph} {
+  ^^^^^^^ @keyword
+          ^^^^^ @variable.parameter
+                ^^ @operator
+                   ^^^^ @constant.builtin
+                         ^ @constant.numeric.integer
+                           ^^^^ @type.builtin
+    testEqual!(1, 1)
+    ^^^^^^^^^^ @function.builtin
+               ^ @constant.numeric.integer
+                  ^ @constant.numeric.integer
+  }
+}

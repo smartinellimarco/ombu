@@ -1,0 +1,28 @@
+\section{One}
+^^^^^^^^^^^^^ @latex
+<<a, echo=FALSE>>=
+^^^^^^^^^^ @rnoweb
+          ^^^^^ @r
+               ^^^ @rnoweb
+x <- 1
+^^^^^^ @r
+@
+^ @rnoweb
+Then $x = \Sexpr{x}$.
+^^^^^^^^^^ @latex
+          ^^^^^^^ @rnoweb
+                 ^ @r
+                  ^ @rnoweb
+                   ^^ @latex
+<<b, engine='python'>>=
+^^^^^^^^^^^^^^^^^^^^^^^ @rnoweb
+x = 1
+^^^^^ @python
+@
+^ @rnoweb
+<<c, engine="Rcpp">>=
+^^^^^^^^^^^^^^^^^^^^^ @rnoweb
+int x = 1;
+^^^^^^^^^^ @cpp
+@
+^ @rnoweb
