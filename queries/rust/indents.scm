@@ -8,6 +8,7 @@
   (parameters)
   (declaration_list)
   (field_declaration_list)
+  (ordered_field_declaration_list)
   (field_initializer_list)
   (struct_pattern)
   (tuple_pattern)
