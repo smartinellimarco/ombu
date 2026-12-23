@@ -1,0 +1,25 @@
+class <%= class_name %>Job < ApplicationJob
+^^^^^^ @ruby
+      ^^^ @embedded_template
+          ^^^^^^^^^^^ @ruby
+                     ^^ @embedded_template
+                       ^^^^^^^^^^^^^^^^^^^^ @ruby
+<% if options[:queue] -%>
+^^ @embedded_template
+   ^^^^^^^^^^^^^^^^^^^ @ruby
+                      ^^^ @embedded_template
+  queue_as :<%= options[:queue] %>
+  ^^^^^^^^^^ @ruby
+            ^^^ @embedded_template
+                ^^^^^^^^^^^^^^^^ @ruby
+                                ^^ @embedded_template
+<% end -%>
+^^ @embedded_template
+   ^^^^ @ruby
+       ^^^ @embedded_template
+  def perform(*args)
+  ^^^^^^^^^^^^^^^^^^ @ruby
+  end
+  ^^^ @ruby
+end
+^^^ @ruby

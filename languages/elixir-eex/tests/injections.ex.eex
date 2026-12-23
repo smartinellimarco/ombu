@@ -1,0 +1,35 @@
+defmodule <%= inspect context.module %> do
+^^^^^^^^^^ @elixir
+          ^^^ @eex
+              ^^^^^^^^^^^^^^^^^^^^^^ @elixir
+                                     ^^ @eex
+                                        ^^ @elixir
+  @doc "Gets a <%= schema.singular %>"
+  ^^^^^^ @elixir
+        ^^^^^^^ @markdown_inline
+               ^^^ @eex
+                   ^^^^^^^^^^^^^^^ @elixir
+                                   ^^ @eex
+                                     ^ @elixir
+  def get_<%= schema.singular %>(id), do: Repo.get(<%= inspect schema.alias %>, id)
+  ^^^^^^^^ @elixir
+          ^^^ @eex
+              ^^^^^^^^^^^^^^^ @elixir
+                              ^^ @eex
+                                ^^^^^^^^^^^^^^^^^^^ @elixir
+                                                   ^^^ @eex
+                                                       ^^^^^^^^^^^^^^^^^^^^ @elixir
+                                                                            ^^ @eex
+                                                                              ^^^^^ @elixir
+<%= if schema.binary_id do %>
+^^^ @eex
+    ^^^^^^^^^^^^^^^^^^^^^^ @elixir
+                           ^^ @eex
+  def id, do: 1
+  ^^^^^^^^^^^^^ @elixir
+<% end %>
+^^ @eex
+   ^^^ @elixir
+       ^^ @eex
+end
+^^^ @elixir

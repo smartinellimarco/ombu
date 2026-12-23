@@ -1,0 +1,7 @@
+files = ["*.ex.eex", "*.exs.eex"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["mix.exs", "mix.lock"]
+
+[grammar]
+of = "eex"

@@ -8,11 +8,20 @@
   (#set! injection.include-children)
   (#set! injection.language "php-only"))
 
-; Livewire and Alpine
+; Livewire and Alpine. What PHP writes among the code splits it
 ((attribute
   (attribute_name) @_name
   (quoted_attribute_value
-    (attribute_value) @injection.content))
+    [
+      (attribute_value) @injection.content
+      (comment)
+      (conditional)
+      (directive)
+      (parameter)
+      (php_statement)
+      "("
+      ")"
+    ]+))
   (#match? @_name "^(wire:|x-|@|::?)[a-z]")
   (#set! injection.language "javascript"))
 
