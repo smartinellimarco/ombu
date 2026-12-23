@@ -1,0 +1,10 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+B =
+^ @name
+^ @class.around +1
+^ @definition.type +1
+^ @fold +1
+  'c' D
+  ^^^^^ @class.inside

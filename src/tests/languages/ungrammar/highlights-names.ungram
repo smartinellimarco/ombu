@@ -1,0 +1,13 @@
+// c
+^^^^ @comment.line
+A = 'b' | B* (C ',')? label:D
+^ @type
+  ^ @operator
+    ^^^ @string
+        ^ @operator
+          ^ @type
+           ^ @operator
+             ^ @punctuation.bracket
+                    ^ @operator
+                      ^^^^^ @label
+                           ^ @punctuation.delimiter
