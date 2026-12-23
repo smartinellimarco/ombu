@@ -1,0 +1,27 @@
+# c
+^^^ @comment.line
+dn: cn=Bab Jensen,dc=example\,x
+^^^ @keyword
+    ^^ @variable.other.member
+      ^ @operator
+       ^^^^^^^^^^ @string
+                 ^ @punctuation.delimiter
+                            ^^ @constant.character.escape
+changetype: modify
+^^^^^^^^^^^ @keyword
+            ^^^^^^ @constant.builtin
+add: mail
+^^^^ @keyword
+     ^^^^ @variable.other.member
+mail: abc
+    ^ @punctuation.delimiter
+-
+^ @punctuation.delimiter
+replace: sn;lang;x
+           ^ @punctuation.delimiter
+            ^^^^ @attribute
+sn: b
+-
+dn: cn=y
+changetype: delete
+            ^^^^^^ @constant.builtin

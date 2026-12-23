@@ -1,0 +1,16 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+dn: b=c
+^ @class.around +4
+^ @definition.module +4
+^ @fold +4
+    ^^^ @entry.around
+    ^^^ @name
+      ^ @entry.inside
+changetype: modify
+^ @class.inside +3
+add: mail
+^ @entry.around +2
+mail: abc
+-
