@@ -1,0 +1,19 @@
+-- a
+^^^^ @comment.around
+^^^^ @comment.inside
+A
+^ @name
+^ @class.around +2
+^ @definition.class +2
+^ @fold +2
+  b Int
+  ^ @name
+  ^ @class.inside +1
+  ^^^^^ @definition.field
+  ^^^^^ @entry.around
+    ^^^ @entry.inside
+  c (Maybe Int)
+  ^ @name
+  ^^^^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^^^^ @entry.around
+    ^^^^^^^^^^^ @entry.inside

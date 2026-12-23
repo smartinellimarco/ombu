@@ -1,0 +1,33 @@
+-- note
+^^^^^^^ @comment.line
+Person sql=people
+^^^^^^ @type
+       ^^^ @attribute
+          ^ @operator
+           ^^^^^^ @string
+    name Text
+    ^^^^ @variable.other.member
+         ^^^^ @type.builtin
+    age Int Maybe default=0
+        ^^^ @type.builtin
+            ^^^^^ @keyword.storage.modifier
+                  ^^^^^^^ @attribute
+                          ^ @constant.numeric.integer
+    Id Text
+    ^^ @keyword
+    UniqueName name !force
+    ^^^^^^^^^^ @constructor
+               ^^^^ @variable.other.member
+                    ^^^^^^ @attribute
+    Primary name
+    ^^^^^^^ @keyword
+    Foreign Parent fk name
+    ^^^^^^^ @keyword
+            ^^^^^^ @type
+                   ^^ @label
+    parent PersonId OnDeleteCascade
+           ^^^^^^^^ @type
+                    ^^^^^^^^^^^^^^^ @attribute
+    deriving Show Eq
+    ^^^^^^^^ @keyword
+             ^^^^ @type
