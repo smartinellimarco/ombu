@@ -175,7 +175,7 @@ nearley = { git = "https://github.com/mi2ebi/tree-sitter-nearley", rev = "12d011
 nginx = { git = "https://github.com/opa-oz/tree-sitter-nginx", rev = "7cdf006ed1addef698fc680ae31721950f85e5e9" }
 nickel = { git = "https://github.com/nickel-lang/tree-sitter-nickel", rev = "993603d47173b0b6098f92a4d6a89505f719fec2" }
 nim = { git = "https://github.com/alaviss/tree-sitter-nim", rev = "ac72ba30d16edf0be021588a9301ede4accd6cf4" }
-nix = { git = "https://github.com/nix-community/tree-sitter-nix", rev = "a122db16a4d7886c838f5ecc2183d38e35fdb921" }
+nix = { git = "https://github.com/numtide/tree-sitter-nix", rev = "70f34e95e30b7ebcc40815d4385d68576c4a15cd" }
 nu = { git = "https://github.com/nushell/tree-sitter-nu", rev = "99817023fe9be1c56d1723112b757a9aa6217f3c" }
 ocaml = { git = "https://github.com/tree-sitter/tree-sitter-ocaml", rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65", path = "grammars/ocaml" }
 ocaml_interface = { git = "https://github.com/tree-sitter/tree-sitter-ocaml", rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65", path = "grammars/interface" }
