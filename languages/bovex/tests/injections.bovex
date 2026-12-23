@@ -1,0 +1,6 @@
+(* TODO: one *)
+^^^^^^^^^^^^^^^ @comment
+val a = [b [* FIXME: two *] c]
+^^^^^^^^^^^ @bovex
+           ^^^^^^^^^^^^^^^^ @comment
+                            ^^ @bovex

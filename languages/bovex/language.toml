@@ -1,4 +1,7 @@
-files = ["*.bovex", "*.bibvex"]
+files = ["*.bibvex", "*.bovex"]
 comments = { block = [["(*", "*)"], ["[*", "*]"]] }
 indent = { width = 2, unit = "  " }
-pairs = [["(", ")"], ["[", "]"], ["{", "}"], ["\"", "\""], ["“", "”"], ["‘", "’"]]
+
+[grammar]
+name = "bovex"
+license = "MIT"

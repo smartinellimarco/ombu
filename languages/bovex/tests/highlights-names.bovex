@@ -1,0 +1,234 @@
+import "stdlib.bovex"
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^^ @string.special.path
+
+(* a (* nested *) one *)
+^^^^^^^^^^^^^^^^^^^^^^^^ @comment.block
+datatype (a) tree = Leaf | Node of a tree * a * a tree
+^^^^^^^^ @keyword.storage.type
+          ^ @type.parameter
+             ^^^^ @type
+                  ^ @operator
+                    ^^^^ @constructor
+                         ^ @operator
+                           ^^^^ @constructor
+                                ^^ @keyword
+                                   ^ @type
+                                     ^^^^ @type
+                                          ^ @operator
+                                            ^ @type
+                                              ^ @operator
+                                                ^ @type
+                                                  ^^^^ @type
+and side = L
+^^^ @keyword
+    ^^^^ @type
+         ^ @operator
+           ^ @constructor
+type pair = int * (string, float) map -> { x : int, y : bool }
+^^^^ @keyword.storage.type
+     ^^^^ @type
+          ^ @operator
+            ^^^ @type.builtin
+                ^ @operator
+                   ^^^^^^ @type.builtin
+                           ^^^^^ @type.builtin
+                                  ^^^ @type
+                                      ^^ @operator
+                                           ^ @variable.other.member
+                                               ^^^ @type.builtin
+                                                    ^ @variable.other.member
+                                                        ^^^^ @type.builtin
+object Article of { title : string, year : int }
+^^^^^^ @keyword.storage.type
+       ^^^^^^^ @type
+               ^^ @keyword
+                    ^^^^^ @variable.other.member
+                            ^^^^^^ @type.builtin
+                                    ^^^^ @variable.other.member
+                                           ^^^ @type.builtin
+
+do REQUIRE-STDLIB
+^^ @keyword.storage
+   ^^^^^^^^^^^^^^ @constructor
+open Colors
+^^^^ @keyword.control.import
+     ^^^^^^ @constructor
+val limit = 0xFF.00
+^^^ @keyword.storage
+    ^^^^^ @variable
+          ^ @operator
+            ^^^^^^^ @constant.numeric.integer
+val f = fn x => x
+^^^ @keyword.storage
+    ^ @function
+      ^ @operator
+        ^^ @keyword.function
+           ^ @variable.parameter
+             ^^ @operator
+                ^ @variable.parameter
+
+fun o(f, g) = fn as self x => f(g(x))
+^^^ @keyword.function
+    ^ @operator
+      ^ @variable.parameter
+         ^ @variable.parameter
+            ^ @operator
+              ^^ @keyword.function
+                 ^^ @keyword
+                    ^^^^ @function
+                         ^ @variable.parameter
+                           ^^ @operator
+                              ^ @variable.parameter
+                                ^ @variable.parameter
+                                  ^ @variable.parameter
+
+fun size (Leaf : int tree) = 0
+^^^ @keyword.function
+    ^^^^ @function
+          ^^^^ @constructor
+                 ^^^ @type.builtin
+                     ^^^^ @type
+                           ^ @operator
+                             ^ @constant.numeric.integer
+  | size (Node (l, _, r)) = size l + size r + 1
+  ^ @operator
+    ^^^^ @function
+          ^^^^ @constructor
+                ^ @variable
+                   ^ @comment
+                      ^ @variable
+                          ^ @operator
+                            ^^^^ @function
+                                 ^ @variable
+                                   ^ @operator
+                                     ^^^^ @function
+                                          ^ @variable
+                                            ^ @operator
+                                              ^ @constant.numeric.integer
+
+fun ++ (r : int ref) : unit = r := (!r) + 1
+^^^ @keyword.function
+    ^^ @operator
+        ^ @variable.parameter
+            ^^^ @type.builtin
+                ^^^ @type.builtin
+                       ^^^^ @type.builtin
+                            ^ @operator
+                              ^ @variable.parameter
+                                ^^ @operator
+                                    ^ @operator
+                                     ^ @variable.parameter
+                                        ^ @operator
+                                          ^ @constant.numeric.integer
+
+local
+^^^^^ @keyword
+  val a = -1.5e3
+  ^^^ @keyword.storage
+      ^ @variable
+        ^ @operator
+          ^^^^^^ @constant.numeric.float
+in
+^^ @keyword
+  fun b {x, y = SOME z} = #x/pair a - #1/2 (a, y)
+  ^^^ @keyword.function
+      ^ @function
+         ^ @variable.other.member
+            ^ @variable.other.member
+              ^ @operator
+                ^^^^ @constructor
+                     ^ @variable
+                        ^ @operator
+                          ^ @operator
+                           ^ @variable.other.member
+                             ^^^^ @type
+                                  ^ @variable
+                                    ^ @operator
+                                      ^ @operator
+                                       ^ @constant.numeric.integer
+                                         ^ @constant.numeric.integer
+                                            ^ @variable
+                                               ^ @variable
+  fun c {(Article) title} = {() year = 0'a'} with (Article) title = "b\n" without year
+  ^^^ @keyword.function
+      ^ @function
+          ^^^^^^^ @type
+                   ^^^^^ @variable.other.member
+                          ^ @operator
+                                ^^^^ @variable.other.member
+                                     ^ @operator
+                                       ^^^^ @constant.character
+                                             ^^^^ @keyword.operator
+                                                   ^^^^^^^ @type
+                                                            ^^^^^ @variable.other.member
+                                                                  ^ @operator
+                                                                    ^^ @string
+                                                                      ^^ @constant.character.escape
+                                                                        ^ @string
+                                                                          ^^^^^^^ @keyword.operator
+                                                                                  ^^^^ @variable.other.member
+end
+^^^ @keyword
+
+let
+^^^ @keyword
+  val x = 1
+  ^^^ @keyword.storage
+      ^ @variable
+        ^ @operator
+          ^ @constant.numeric.integer
+in
+^^ @keyword
+  if x < 2 andalso not true orelse false
+  ^^ @keyword.control.conditional
+     ^ @variable
+       ^ @operator
+         ^ @constant.numeric.integer
+           ^^^^^^^ @keyword.operator
+                   ^^^ @function
+                       ^^^^ @constant.builtin.boolean
+                            ^^^^^^ @keyword.operator
+                                   ^^^^^ @constant.builtin.boolean
+  then case x of
+  ^^^^ @keyword.control.conditional
+       ^^^^ @keyword.control.conditional
+            ^ @variable
+              ^^ @keyword.control.conditional
+         0 => fail "none"
+         ^ @constant.numeric.integer
+           ^^ @operator
+              ^^^^ @keyword.control.exception
+                   ^^^^^^ @string
+       | _ => ()
+       ^ @operator
+         ^ @comment
+           ^^ @operator
+  else op + (1, 2) :: nil;
+  ^^^^ @keyword.control.conditional
+       ^^ @keyword.operator
+          ^ @operator
+             ^ @constant.numeric.integer
+                ^ @constant.numeric.integer
+                   ^^ @operator
+                      ^^^ @constructor
+  [
+    [section[Introduction]] Text, and (more) of it with [em[a word]]
+     ^^^^^^^ @function
+             ^^^^^^^^^^^^ @markup.heading
+                                                         ^^ @function
+                                                            ^^^^^^ @markup.italic
+    [* later [section] *] and a value [itos x] [val y = 2 do f y]
+    ^^^^^^^^^^^^^^^^^^^^^ @comment.block
+                                       ^^^^ @function
+                                            ^ @variable
+                                                ^^^ @keyword.storage
+                                                    ^ @variable
+                                                      ^ @operator
+                                                        ^ @constant.numeric.integer
+                                                          ^^ @keyword.storage
+                                                             ^ @function
+                                                               ^ @variable
+  ]
+end
+^^^ @keyword

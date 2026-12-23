@@ -1,0 +1,23 @@
+object Article of {
+  title : string,
+  year : int
+}
+
+fun size a =
+  let
+    val b =
+      1
+    val c = {
+      d = 2
+    }
+  in
+    f (
+      a,
+      b
+    )
+  end
+
+val g = [
+  text
+    more [f x]
+]

@@ -1,0 +1,60 @@
+(* one
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+   two *)
+datatype side =
+^ @class.around +2
+^ @fold +2
+         ^ @definition.type +2
+         ^^^^ @name
+    L
+  | R
+
+object Article of {
+^ @class.around +2
+^ @definition.class +2
+^ @fold +2
+       ^^^^^^^ @name
+                  ^ @fold +2
+  title : string
+  ^^^^^^^^^^^^^^ @entry.around
+          ^^^^^^ @entry.inside
+}
+
+val limit = 1
+^^^^^^^^^^^^^ @definition.constant
+    ^^^^^ @name
+
+fun size Leaf = 0
+    ^ @definition.function +14
+    ^^^^ @name
+    ^^^^^^^^^^^^^ @function.around
+         ^^^^ @parameter.around
+         ^^^^ @parameter.inside
+                ^ @function.inside
+  | size (Node (l, r)) =
+    ^ @fold +13
+    ^ @function.around +13
+         ^^^^^^^^^^^^^ @parameter.around
+         ^^^^^^^^^^^^^ @parameter.inside
+    let
+    ^ @fold +4
+    ^ @function.inside +12
+      val a = size l
+    in
+      a + size r
+    end
+
+let in
+^ @fold +6
+  [
+  ^ @fold +4
+    [f {
+       ^ @fold +2
+      a = 1
+      ^^^^^ @entry.around
+          ^ @entry.inside
+    }]
+  ]
+end
