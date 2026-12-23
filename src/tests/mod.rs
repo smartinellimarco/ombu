@@ -1,6 +1,7 @@
 mod captures;
 mod injections;
 mod language;
+mod languages;
 mod locals;
 mod moves;
 mod node;

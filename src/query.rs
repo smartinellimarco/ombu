@@ -122,7 +122,7 @@ impl Query {
                 continue;
             }
 
-            if !pattern.filters.iter().all(|filter| filter.passes(&found)) {
+            if !pattern.filters.iter().all(|filter| filter.passes(&found, text)) {
                 continue;
             }
 
@@ -191,13 +191,13 @@ impl Filter {
         Ok(Filter { capture: *capture, test, wanted })
     }
 
-    fn passes(&self, found: &[Found]) -> bool {
-        found.iter().filter(|f| f.capture == self.capture).all(|f| self.test.holds(f.node, found) == self.wanted)
+    fn passes(&self, found: &[Found], text: &Rope) -> bool {
+        found.iter().filter(|f| f.capture == self.capture).all(|f| self.test.holds(f.node, found, text) == self.wanted)
     }
 }
 
 impl Test {
-    fn holds(&self, node: Node, found: &[Found]) -> bool {
+    fn holds(&self, node: Node, found: &[Found], text: &Rope) -> bool {
         match self {
             Test::Kind(kinds) => is(node, kinds),
             Test::Parent(kinds) => node.parent().is_some_and(|parent| is(parent, kinds)),
@@ -219,7 +219,13 @@ impl Test {
 
                 node.start_position().row == other.node.start_position().row
             }
-            Test::OneLine => node.start_position().row == node.end_position().row,
+            // A node can end after the line break that closes it.
+            Test::OneLine => {
+                let blanks = text.slice(node.byte_range()).chars_at(node.byte_range().len()).reversed();
+                let blanks = blanks.take_while(|c| c.is_whitespace()).filter(|&c| c == '\n').count();
+
+                node.start_position().row == node.end_position().row - blanks
+            }
         }
     }
 }
