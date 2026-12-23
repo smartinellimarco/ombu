@@ -1,0 +1,48 @@
+% note
+^^^^^^ @comment.line
+module a.
+^^^^^^ @keyword.storage.type
+       ^ @namespace
+import util.
+^^^^^^ @keyword.control.import
+       ^^^^ @namespace
+main => X = 1.5, Y = [1,"a"], println(X), foo(Y).
+^^^^ @function
+     ^^ @operator
+        ^ @variable
+          ^ @operator
+            ^^^ @constant.numeric.float
+                      ^ @constant.numeric.integer
+                        ^^^ @string
+                              ^^^^^^^ @function.builtin
+                                          ^^^ @function
+foo(X), X > 1 => if X == 2 then true elseif X = 3 then fail else Z = $f(1) end, foreach (I in 1..10) print(I) end.
+    ^ @variable.parameter
+        ^ @variable.parameter
+                 ^^ @keyword.control.conditional
+                           ^^^^ @keyword.control.conditional
+                                ^^^^ @constant.builtin.boolean
+                                     ^^^^^^ @keyword.control.conditional
+                                                       ^^^^ @constant.builtin.boolean
+                                                            ^^^^ @keyword.control.conditional
+                                                                     ^ @punctuation.special
+                                                                      ^ @function
+                                                                           ^^^ @keyword.control.conditional
+                                                                                ^^^^^^^ @keyword.control.repeat
+                                                                                           ^^ @keyword.operator
+                                                                                               ^^ @operator
+                                                                                                                 ^ @none
+f(N) = N * f(N-1), N > 0 => true.
+^ @function
+g(X) ?=> while (X < 1) X := X mod 2 end.
+     ^^^ @operator
+         ^^^^^ @keyword.control.repeat
+                         ^^ @operator
+                              ^^^ @keyword.operator
+table
+^^^^^ @keyword.directive
+h(X) = {A : A in 1..X}.
+          ^ @punctuation.delimiter
+p(a, _).
+  ^ @string.special.symbol
+     ^ @variable.builtin

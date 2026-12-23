@@ -1,0 +1,13 @@
+a(B) =>
+    if B then
+        c
+    elseif D then
+        e
+    else
+        f
+    end,
+    foreach (I in 1..2)
+        g(
+            I
+        )
+    end.
