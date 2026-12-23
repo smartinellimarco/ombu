@@ -1,0 +1,5 @@
+<p :class="1" webc:if="true"></p>
+           ^ @javascript
+                       ^^^^ @javascript
+<style webc:scoped>a { b: c; }</style>
+                   ^ @css
