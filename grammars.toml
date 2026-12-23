@@ -4,13 +4,13 @@ ada = { git = "https://github.com/briot/tree-sitter-ada", rev = "b1d2035a83c43c0
 adl = { git = "https://github.com/adl-lang/tree-sitter-adl", rev = "2787d04beadfbe154d3f2da6e98dc45a1b134bbf" }
 agda = { git = "https://github.com/tree-sitter/tree-sitter-agda", rev = "e8d47a6987effe34d5595baf321d82d3519a8527" }
 alloy = { git = "https://github.com/mattsre/tree-sitter-alloy", rev = "58d462b1cdb077682b130caa324f3822aeb00b8e" }
-amber = { git = "https://github.com/amber-lang/tree-sitter-amber", rev = "107c6d4a420fb0c5962b62ebd9347b7eb0015957" }
+amber = { git = "https://github.com/amber-lang/tree-sitter-amber", rev = "258055584785afd219e36a6497141ebe7230c11a" }
 astro = { git = "https://github.com/virchau13/tree-sitter-astro", rev = "213f6e6973d9b456c6e50e86f19f66877e7ef0ee" }
 awk = { git = "https://github.com/Beaglefoot/tree-sitter-awk", rev = "34bbdc7cce8e803096f47b625979e34c1be38127" }
 bash = { git = "https://github.com/tree-sitter/tree-sitter-bash", rev = "a06c2e4415e9bc0346c6b86d401879ffb44058f7" }
 basic = { git = "https://github.com/Ra77a3l3-jar/tree-sitter-basic", rev = "a98449c11d6c688b54c1ca132148a62d7e586a2a" }
 bass = { git = "https://github.com/vito/tree-sitter-bass", rev = "28dc7059722be090d04cd751aed915b2fee2f89a" }
-batch = { git = "https://github.com/wharflab/tree-sitter-batch", rev = "5fc5f54267ef9a78e7a5319b80e092194252aabf" }
+batch = { git = "https://github.com/wharflab/tree-sitter-batch", rev = "5bfccb9ec37b510ff930ee5c02d716d71f70b44f" }
 beancount = { git = "https://github.com/polarmutex/tree-sitter-beancount", rev = "97e38a1f9a20ec3d34ea9381bb45f2ba988c0de0" }
 bibtex = { git = "https://github.com/latex-lsp/tree-sitter-bibtex", rev = "8d04ed27b3bc7929f14b7df9236797dab9f3fa66" }
 bicep = { git = "https://github.com/tree-sitter-grammars/tree-sitter-bicep", rev = "bff59884307c0ab009bd5e81afd9324b46a6c0f9" }
@@ -26,7 +26,7 @@ capnp = { git = "https://github.com/tree-sitter-grammars/tree-sitter-capnp", rev
 cel = { git = "https://github.com/bufbuild/tree-sitter-cel", rev = "9f2b65da14c216df53933748e489db0f11121464" }
 chuck = { git = "https://github.com/tymbalodeon/tree-sitter-chuck", rev = "68fb7bdba480915d87177feaa5593a666c0bb602" }
 circom = { git = "https://github.com/Decurity/tree-sitter-circom", rev = "2b08e767722ba5474f5ae1d10158f78956602e2a" }
-clarity = { git = "https://github.com/xlittlerag/tree-sitter-clarity", rev = "1436da3946359fcd7ac2d81917aaa78ef1e01755" }
+clarity = { git = "https://github.com/xlittlerag/tree-sitter-clarity", rev = "f3b7520fa336e877fc7bb180902e325d465da052" }
 clojure = { git = "https://github.com/clj-commons/tree-sitter-clojure", rev = "56a4c9de7940d18bad086cce0815544e0ac2b7f6" }
 cmake = { git = "https://github.com/uyha/tree-sitter-cmake", rev = "a3ec2b2144daf7132e7ee824d8cab9610523d10f" }
 comment = { git = "https://github.com/tree-sitter-grammars/tree-sitter-comment", rev = "8694b207ae3beffbb56b41d476396112551505f4" }
@@ -68,7 +68,7 @@ embedded_template = { git = "https://github.com/tree-sitter/tree-sitter-embedded
 erlang = { git = "https://github.com/WhatsApp/tree-sitter-erlang", rev = "050f27b277519c217b370b25e1977f1fa5da3027" }
 esdl = { git = "https://github.com/hongquan/tree-sitter-esdl", rev = "c824fe2bbbed6b29e50c694420aa2b377782f80a" }
 fennel = { git = "https://github.com/alexmozaidze/tree-sitter-fennel", rev = "7221fb4f80dd74669e009c2094d6e03ab8c69836" }
-fga = { git = "https://github.com/matoous/tree-sitter-fga", rev = "ce72d1c484ba133a18e966d67be66bce85695451" }
+fga = { git = "https://github.com/matoous/tree-sitter-fga", rev = "b17d4593107baea124197bc8a034579c90e9ff12" }
 fidl = { git = "https://github.com/google/tree-sitter-fidl", rev = "bd81f6429a1539b05f52a4344bc9f6ac11d73d1f" }
 fish = { git = "https://github.com/ram02z/tree-sitter-fish", rev = "b7f1d682941e0c62dfcd6bf9ef481638351bab16" }
 flatbuffers = { git = "https://github.com/yuanchenxi95/tree-sitter-flatbuffers", rev = "95e6f9ef101ea97e870bf6eebc0bd1fdfbaf5490" }
@@ -121,7 +121,7 @@ hyprlang = { git = "https://github.com/tree-sitter-grammars/tree-sitter-hyprlang
 idris = { git = "https://github.com/kayhide/tree-sitter-idris", rev = "5104c80fda9cb767f8d8000452c38ddf09ecb382" }
 iex = { git = "https://github.com/elixir-lang/tree-sitter-iex", rev = "39f20bb51f502e32058684e893c0c0b00bb2332c" }
 ini = { git = "https://github.com/justinmk/tree-sitter-ini", rev = "e4018b5176132b4f3c5d6e61cea383f42288d0f5" }
-ink = { git = "https://github.com/wldmr/tree-sitter-ink", rev = "632072bab485ab4c705c39cb9aae9eaeac6893ba" }
+ink = { git = "https://github.com/wldmr/tree-sitter-ink", rev = "a58dd59c5266aa4c834ad0b441ec2b822055da0e" }
 inko = { git = "https://github.com/inko-lang/tree-sitter-inko", rev = "a2bef1fc87e64adbf65f353b86e10275e693b5fe" }
 janet_simple = { git = "https://github.com/sogaiu/tree-sitter-janet-simple", rev = "3c1bdcfff374138da03a1db25c75efce623910fe" }
 java = { git = "https://github.com/tree-sitter/tree-sitter-java", rev = "e10607b45ff745f5f876bfa3e94fbcc6b44bdc11" }
@@ -137,7 +137,7 @@ json5 = { git = "https://github.com/Joakker/tree-sitter-json5", rev = "248b85645
 jsonnet = { git = "https://github.com/sourcegraph/tree-sitter-jsonnet", rev = "ddd075f1939aed8147b7aa67f042eda3fce22790" }
 julia = { git = "https://github.com/tree-sitter/tree-sitter-julia", rev = "e0f9dcd180fdcfcfa8d79a3531e11d99e79321d3" }
 just = { git = "https://github.com/poliorcetics/tree-sitter-just", rev = "00859eebfb774d371af174ea1e582d46e697b469" }
-kcl = { git = "https://github.com/KittyCAD/tree-sitter-kcl", rev = "8905e0bdbf5870b50bc3f24345f1af27746f42e8" }
+kcl = { git = "https://github.com/KittyCAD/tree-sitter-kcl", rev = "f96734a2a1f097f382d99fcf8e83e813ddbefaa3" }
 kconfig = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kconfig", rev = "9ac99fe4c0c27a35dc6f757cef534c646e944881" }
 kdl = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kdl", rev = "e8ff98a113e175b84b92ec2096820517c1e10a66" }
 klog = { git = "https://github.com/Ansimorph/tree-sitter-klog/", rev = "0b215fe75bdeb8368546e3cee36aca8c19212d06" }
@@ -168,7 +168,7 @@ mermaid = { git = "https://github.com/monaqa/tree-sitter-mermaid", rev = "90ae19
 meson = { git = "https://github.com/tree-sitter-grammars/tree-sitter-meson", rev = "3c4304db4aca0498c5c6e238b5e1c0050bd986da" }
 metamath = { git = "https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath", rev = "d6a57b0ddb4feba4a88f8cbb2f497b718e0c5c1d" }
 mojo = { git = "https://github.com/lsh/tree-sitter-mojo", rev = "3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64" }
-moonbit = { git = "https://github.com/moonbitlang/tree-sitter-moonbit", rev = "36191d7fe4ec4298c8c1f251af6a82939f8e9a67" }
+moonbit = { git = "https://github.com/moonbitlang/tree-sitter-moonbit", rev = "98afc8aa436f1dba3eb7f8bcd8a77322a5af7d33" }
 move = { git = "https://github.com/tzakian/tree-sitter-move", rev = "8bc0d1692caa8763fef54d48068238d9bf3c0264" }
 nasm = { git = "https://github.com/naclsn/tree-sitter-nasm", rev = "d1b3638d017f2a8585e26dcfc66fe1df94185e30" }
 nearley = { git = "https://github.com/mi2ebi/tree-sitter-nearley", rev = "12d01113e194c8e83f6341aab8c2a5f21db9cac9" }
@@ -180,7 +180,7 @@ nu = { git = "https://github.com/nushell/tree-sitter-nu", rev = "99817023fe9be1c
 ocaml = { git = "https://github.com/tree-sitter/tree-sitter-ocaml", rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65", path = "grammars/ocaml" }
 ocaml_interface = { git = "https://github.com/tree-sitter/tree-sitter-ocaml", rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65", path = "grammars/interface" }
 odin = { git = "https://github.com/tree-sitter-grammars/tree-sitter-odin", rev = "6c6b07e354a52f8f2a9bc776cbc262a74e74fd26" }
-ohm = { git = "https://github.com/novusnota/tree-sitter-ohm", rev = "a1de3e748a185a335b446613aaeff1eb10e83cdf" }
+ohm = { git = "https://github.com/novusnota/tree-sitter-ohm", rev = "9b24a72929be9b587d487f765bb44f5aa77cdbb2" }
 opencl = { git = "https://github.com/lefp/tree-sitter-opencl", rev = "8e1d24a57066b3cd1bb9685bbc1ca9de5c1b78fb" }
 openscad = { git = "https://github.com/openscad/tree-sitter-openscad", rev = "4c36a4fb569688c97cfa28090031e039a6079244" }
 org = { git = "https://github.com/nvim-orgmode/tree-sitter-org", rev = "219c0b27fdb2c0aeb43841f23f03d6f54657f288" }
@@ -223,7 +223,7 @@ ripple = { git = "https://github.com/Ripple-TS/ripple", rev = "49762f0a63de0d184
 robot = { git = "https://github.com/Hubro/tree-sitter-robot", rev = "85c0bf63b7146292404974e6b01d3f5cb2c80708" }
 robots_txt = { git = "https://github.com/opa-oz/tree-sitter-robots-txt", rev = "0c066107e3548de79316a6a4ec771e2f7cf7c468" }
 ron = { git = "https://github.com/tree-sitter-grammars/tree-sitter-ron", rev = "78938553b93075e638035f624973083451b29055" }
-rpmspec = { git = "https://gitlab.com/cryptomilk/tree-sitter-rpmspec", rev = "d0275cd1316d9b7a2e0fae028ce95a5a18741e1d" }
+rpmspec = { git = "https://gitlab.com/cryptomilk/tree-sitter-rpmspec", rev = "282c2f27d9f4056aae6adbf5e09ab22434b323af", path = "rpmspec" }
 rshtml = { git = "https://github.com/rshtml/tree-sitter-rshtml", rev = "a1499c58d4692ec5bc0faed790b4e90ab0fb8996" }
 rst = { git = "https://github.com/stsewd/tree-sitter-rst", rev = "a60f1070b824cb8bb8409b4b6d7da0d07997c30e" }
 ruby = { git = "https://github.com/tree-sitter/tree-sitter-ruby", rev = "ad907a69da0c8a4f7a943a7fe012712208da6dee" }
@@ -237,14 +237,14 @@ sgf = { git = "https://github.com/lykahb/tree-sitter-sgf", rev = "b7e0fb713b2949
 shellcheckrc = { git = "https://codeberg.org/kpbaks/tree-sitter-shellcheckrc", rev = "ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff" }
 slang = { git = "https://github.com/tree-sitter-grammars/tree-sitter-slang", rev = "1dbcc4abc7b3cdd663eb03d93031167d6ed19f56" }
 slint = { git = "https://github.com/slint-ui/tree-sitter-slint", rev = "f94f96ce093ec153f037228ac2fac5f1a3cd9ac6" }
-slisp = { git = "https://git.sr.ht/~xguerin/tree-sitter-slisp", rev = "e14f62169145d9661c1ab16790f527770d157bb8" }
+slisp = { git = "https://git.sr.ht/~xguerin/tree-sitter-slisp", rev = "b6acec50cdbfe0880b38fb3059de8aa9673d566e" }
 smali = { git = "https://github.com/tree-sitter-grammars/tree-sitter-smali", rev = "cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3" }
 smithy = { git = "https://github.com/indoorvivants/tree-sitter-smithy", rev = "ec4fe14586f2b0a1bc65d6db17f8d8acd8a90433" }
 sml = { git = "https://github.com/Giorbo/tree-sitter-sml", rev = "bd4055d5554614520d4a0706b34dc0c317c6b608" }
 snakemake = { git = "https://github.com/osthomas/tree-sitter-snakemake", rev = "68010430c3e51c0e84c1ce21c6551df0e2469f51" }
 solidity = { git = "https://github.com/JoranHonig/tree-sitter-solidity", rev = "048fe686cb1fde267243739b8bdbec8fc3a55272" }
 sourcepawn = { git = "https://github.com/nilshelmig/tree-sitter-sourcepawn", rev = "2ef2d389c29b952f8b23909783f7d3c7972046f5" }
-spade = { git = "https://codeberg.org/spade-lang/tree-sitter-spade", rev = "4eb2fc0173e48564421721f8e4f25a0fde89ac70" }
+spade = { git = "https://codeberg.org/spade-lang/tree-sitter-spade", rev = "5c35cd2687f6260cfa4d5a33275b4a0d27f49aaf" }
 spicedb = { git = "https://github.com/jzelinskie/tree-sitter-spicedb", rev = "a4e4645651f86d6684c15dfa9931b7841dc52a66" }
 sql = { git = "https://github.com/derekstride/tree-sitter-sql", rev = "df94628d6880d4850573bd8e632959b118c457de" }
 ssh_client_config = { git = "https://github.com/metio/tree-sitter-ssh-client-config", rev = "4abd07dc3884124d60e37e1f2dd98a1676859ae0" }
@@ -268,9 +268,9 @@ textproto = { git = "https://github.com/PorterAtGoogle/tree-sitter-textproto", r
 thrift = { git = "https://github.com/tree-sitter-grammars/tree-sitter-thrift", rev = "68fd0d80943a828d9e6f49c58a74be1e9ca142cf" }
 tlaplus = { git = "https://github.com/tlaplus-community/tree-sitter-tlaplus", rev = "add40814fda369f6efd989977b2c498aaddde984" }
 todotxt = { git = "https://github.com/arnarg/tree-sitter-todotxt", rev = "3937c5cd105ec4127448651a21aef45f52d19609" }
-tolk = { git = "https://github.com/ton-blockchain/ton-language-server", rev = "e90dbb89f8ec8fbf8a16b61a31d6cc19a840de4f", path = "server/src/languages/tolk/tree-sitter-tolk" }
+tolk = { git = "https://github.com/ton-blockchain/ton-language-server", rev = "342d87c26b5fab1e300015bf2831cafa59fda457", path = "server/src/languages/tolk/tree-sitter-tolk" }
 toml = { git = "https://github.com/tree-sitter-grammars/tree-sitter-toml", rev = "64b56832c2cffe41758f28e05c756a3a98d16f41" }
-tql = { git = "https://github.com/tenzir/tree-sitter-tql", rev = "477e8ba230867b9135deb7af88ea96f160900173" }
+tql = { git = "https://github.com/tenzir/tree-sitter-tql", rev = "ee34f433e42dfe9222b26c9b75172fee18f8dfac" }
 tsx = { git = "https://github.com/tree-sitter/tree-sitter-typescript", rev = "75b3874edb2dc714fb1fd77a32013d0f8699989f", path = "tsx" }
 twig = { git = "https://github.com/gbprod/tree-sitter-twig", rev = "2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc" }
 typescript = { git = "https://github.com/tree-sitter/tree-sitter-typescript", rev = "75b3874edb2dc714fb1fd77a32013d0f8699989f", path = "typescript" }
@@ -282,7 +282,7 @@ uxntal = { git = "https://github.com/tree-sitter-grammars/tree-sitter-uxntal", r
 v = { git = "https://github.com/vlang/v-analyzer", rev = "1edcc6f0a634c6943cbd9df748fb3c6d5b94c467", path = "tree_sitter_v" }
 vala = { git = "https://github.com/vala-lang/tree-sitter-vala", rev = "dff1b1cf0c80ce625902b90359dbd50be6bfdbde" }
 varlink = { git = "https://github.com/bachorp/tree-sitter-varlink", rev = "a80ecffda60b28612cbda652e38d97c1d8b90568" }
-vento = { git = "https://github.com/ventojs/tree-sitter-vento", rev = "edd6596d4b0f392b87fc345dc26d84a6c32f7059" }
+vento = { git = "https://github.com/ventojs/tree-sitter-vento", rev = "4569bc1fb81f050ca4ef3ceefdd31cfeb35c4f0a" }
 vhdl = { git = "https://github.com/jpt13653903/tree-sitter-vhdl", rev = "2c1f70a3d2fdfb5828fb87d11df58822a1d642bd" }
 vhs = { git = "https://github.com/charmbracelet/tree-sitter-vhs", rev = "0c6fae9d2cfc5b217bfd1fe84a7678f5917116db" }
 vim = { git = "https://github.com/tree-sitter-grammars/tree-sitter-vim", rev = "70521bc96d5f09e7ac80effe0d563f45b68cdcfc" }
@@ -292,7 +292,7 @@ wat = { git = "https://github.com/wasm-lsp/tree-sitter-wasm", rev = "2ca28a9f9d7
 werk = { git = "https://github.com/little-bonsai/tree-sitter-werk", rev = "92b0f7fe98465c4c435794a58e961306193d1c1e" }
 wesl = { git = "https://github.com/wgsl-tooling-wg/tree-sitter-wesl", rev = "b600a65818e4dd7f4d32407d1427643c27f3c389" }
 wgsl = { git = "https://github.com/szebniok/tree-sitter-wgsl", rev = "40259f3c77ea856841a4e0c4c807705f3e4a2b65" }
-wikitext = { git = "https://github.com/santhoshtr/tree-sitter-wikitext", rev = "444214b31695e9dd4d32fb06247397fb8778a9d2" }
+wikitext = { git = "https://github.com/santhoshtr/tree-sitter-wikitext", rev = "ed3827f9bde7ef77ab8ba71554d66ab2ba0b7fe2" }
 wit = { git = "https://github.com/bytecodealliance/tree-sitter-wit", rev = "da195e4e3a670187abdddee948a115dbe30ebc21" }
 wren = { git = "https://git.sr.ht/~jummit/tree-sitter-wren", rev = "6748694be32f11e7ec6b5faeb1b48ca6156d4e06" }
 xit = { git = "https://github.com/synaptiko/tree-sitter-xit", rev = "7d7902456061bc2ad21c64c44054f67b5515734c" }
