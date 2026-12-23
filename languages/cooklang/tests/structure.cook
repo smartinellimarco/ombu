@@ -1,0 +1,15 @@
+-- the first
+^ @comment.around +1
+^^^^^^^^^^^^ @comment.inside
+-- of two
+^^^^^^^^^ @comment.inside
+Beat @eggs{3} in a #bowl{} for ~{2%minutes}.
+     ^^^^^^^^ @entry.around
+           ^ @entry.inside
+                   ^^^^^^^ @entry.around
+                               ^^^^^^^^^^^^ @entry.around
+                                 ^^^^^^^^^ @entry.inside
+[- a
+^ @comment.around +1
+^ @comment.inside +1
+b -]

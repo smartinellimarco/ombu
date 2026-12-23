@@ -1,0 +1,51 @@
+! the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+! of two
+^^^^^^^^ @comment.inside
+#include "a"
+^ @fold +1
+#include "b"
+#define SIZE 12
+^^^^^^^^^^^^^^^ @definition.constant
+^^^^^^^^^^^^^^^ @entry.around
+        ^^^^ @name
+             ^^ @entry.inside
+#define font(face, size) face:size
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.macro
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+        ^^^^ @name
+             ^^^^ @parameter.inside
+             ^^^^^ @parameter.around
+                   ^^^^ @parameter.around
+                   ^^^^ @parameter.inside
+                         ^^^^^^^^^ @function.inside
+#define empty()
+^^^^^^^^^^^^^^^ @definition.macro
+^^^^^^^^^^^^^^^ @function.around
+        ^^^^^ @name
+#if A
+^ @fold +7
+XTerm.title: a \
+^ @entry.around +1
+^ @fold +1
+             ^ @entry.inside +1
+  b
+#elif B
+^ @fold +1
+#define C
+^^^^^^^^^ @definition.constant
+        ^ @name
+#else
+^ @fold +1
+#undef C
+#endif
+#ifdef A
+^ @fold +3
+#elifdef B
+^ @fold +1
+x: y
+^^^^ @entry.around
+   ^ @entry.inside
+#endif

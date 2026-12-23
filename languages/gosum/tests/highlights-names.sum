@@ -1,0 +1,22 @@
+example.com/shapes v1.2.3 h1:Zm9vYmFyYmF6Zm9vYmFyYmF6Zm9vYmFyYmF6Zm9vYmE=
+^^^^^^^^^^^^^^^^^^ @string.special.url
+                   ^^^^^^ @string.special
+                          ^^ @constant.builtin
+                            ^ @punctuation.delimiter
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string
+example.com/shapes v1.2.3/go.mod h1:YmFy+mF6Zm9vYmFyYmF6Zm9vYm/yYmF6Zm9vYmE=
+                         ^ @punctuation.delimiter
+                          ^^^^^^ @string.special.path
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string
+example.com/Old_One/v2 v2.0.0-rc.1 h1:cXV4eHl6Zm9vYmFyYmF6Zm9vYmFyYmF6Zm9vYmE=
+^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+                       ^^^^^^^^^^^ @string.special
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string
+example.com/pseudo v0.0.0-20240102030405-abcdef012345/go.mod h1:MTIzNDU2Nzg5MGFiY2RlZmdoaWprbG1ub3BxcnN0dXY=
+^^^^^^^^^^^^^^^^^^ @string.special.url
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string
+example.com/no-module v3.1.0+incompatible h1:YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=
+^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+                      ^^^^^^^^^^^^^^^^^^^ @string.special
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string

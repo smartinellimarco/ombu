@@ -1,0 +1,91 @@
+# how many fail
+^^^^^^^^^^^^^^^ @comment.line
+sum by (job, instance) (
+^^^ @function.builtin
+    ^^ @keyword
+       ^ @punctuation.bracket
+        ^^^ @variable.other.member
+           ^ @punctuation.delimiter
+             ^^^^^^^^ @variable.other.member
+                     ^ @punctuation.bracket
+  rate(http_requests:rate5m{code=~"5..", path!~`/v1/.*`, job="api", env!='dev',}[1h30m] offset -5m)
+  ^^^^ @function.builtin
+       ^^^^^^^^^^^^^^^^^^^^ @variable
+                           ^ @punctuation.bracket
+                            ^^^^ @variable.other.member
+                                ^^ @operator
+                                  ^^ @string.regexp
+                                    ^^ @constant.character
+                                      ^ @string.regexp
+                                         ^^^^ @variable.other.member
+                                             ^^ @operator
+                                               ^^^^^ @string.regexp
+                                                    ^ @constant.character
+                                                     ^ @operator
+                                                      ^ @string.regexp
+                                                            ^ @operator
+                                                             ^^^^^ @string
+                                                                    ^^^ @variable.other.member
+                                                                       ^^ @operator
+                                                                         ^^^^^ @string
+                                                                               ^^ @punctuation.bracket
+                                                                                 ^^^^^ @constant.numeric.integer
+                                                                                      ^ @punctuation.bracket
+                                                                                        ^^^^^^ @keyword
+                                                                                               ^ @operator
+                                                                                                ^^ @constant.numeric.integer
+) / on(job) GROUP_LEFT(version) (
+  ^ @operator
+    ^^ @keyword
+            ^^^^^^^^^^ @keyword
+                       ^^^^^^^ @variable.other.member
+  topk(5, avg without (cpu) (node_load1 @ 1609746000)) > BOOL 0.95 * -0x1F
+  ^^^^ @function.builtin
+       ^ @constant.numeric.integer
+          ^^^ @function.builtin
+              ^^^^^^^ @keyword
+                       ^^^ @variable.other.member
+                             ^^^^^^^^^^ @variable
+                                        ^ @operator
+                                          ^^^^^^^^^^ @constant.numeric.integer
+                                                    ^^ @punctuation.bracket
+                                                       ^ @operator
+                                                         ^^^^ @keyword.operator
+                                                              ^^^^ @constant.numeric.float
+                                                                     ^^^^^ @constant.numeric.integer
+)
+and ignoring (le) histogram_quantile(.9, latency @ end() offset 1w) ^ 2
+^^^ @keyword.operator
+    ^^^^^^^^ @keyword
+              ^^ @variable.other.member
+                  ^^^^^^^^^^^^^^^^^^ @function.builtin
+                                     ^^ @constant.numeric.float
+                                         ^^^^^^^ @variable
+                                                   ^^^^^ @function.builtin
+                                                                ^^ @constant.numeric.integer
+                                                                    ^ @operator
+                                                                      ^ @constant.numeric.integer
+or max_over_time(up[5m:30s]) != Inf + 1e3 - 4 % 3
+^^ @keyword.operator
+   ^^^^^^^^^^^^^ @function.builtin
+                 ^^ @variable
+                   ^ @punctuation.bracket
+                      ^ @punctuation.delimiter
+                       ^^^ @constant.numeric.integer
+                          ^^ @punctuation.bracket
+                                ^^^ @constant.numeric.float
+                                    ^ @operator
+                                      ^^^ @constant.numeric.float
+                                            ^ @constant.numeric.integer
+                                              ^ @operator
+                                                ^ @constant.numeric.integer
+unless label_replace(up, "dc", "$1", "instance", "(.*)") atan2 vector(NaN)
+^^^^^^ @keyword.operator
+       ^^^^^^^^^^^^^ @function.builtin
+                         ^^^^ @string
+                               ^^^^ @string
+                                     ^^^^^^^^^^ @string
+                                                 ^^^^^^ @string
+                                                         ^^^^^ @keyword.operator
+                                                               ^^^^^^ @function.builtin
+                                                                      ^^^ @constant.numeric.float

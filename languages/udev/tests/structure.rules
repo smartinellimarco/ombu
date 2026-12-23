@@ -1,0 +1,24 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+ACTION=="add", ATTR{power}=="on", \
+^ @fold +1
+^ @function.around +1
+^ @function.inside +1
+^^^^^^^^^^^^^^ @entry.around
+         ^^^ @entry.inside
+               ^^^^^^^^^^^^^^^^^^ @entry.around
+                             ^^ @entry.inside
+  RUN+="a"
+  ^^^^^^^^ @entry.around
+        ^ @entry.inside
+LABEL="end"
+^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^ @function.around
+^^^^^^^^^^^ @function.inside
+       ^^^ @entry.inside
+       ^^^ @name

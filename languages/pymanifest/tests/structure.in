@@ -1,0 +1,22 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+include README.md \
+^ @entry.around +1
+^ @fold +1
+        ^ @entry.inside +1
+        ^^^^^^^^^ @parameter.around
+        ^^^^^^^^^ @parameter.inside
+    LICENSE
+    ^^^^^^^ @parameter.around
+    ^^^^^^^ @parameter.inside
+recursive-include src *.py
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+                  ^^^ @parameter.around
+                  ^^^ @parameter.inside
+                  ^^^^^^^^ @entry.inside
+                      ^^^^ @parameter.around
+                      ^^^^ @parameter.inside

@@ -1,0 +1,15 @@
+names = ["udevrules", "udev-rules"]
+files = [
+    "udev/*.rules", "udev/rules.d/*.rules",
+    { glob = "*.rules", contains = '(?m)^\s*(ACTION|ATTRS?|DEVPATH|DRIVERS?|ENV|GOTO|IMPORT|KERNELS?|LABEL|NAME|PROGRAM|SUBSYSTEMS?|SYMLINK|TAGS?|TEST)(\{[^}]*\})?\s*[=!:+-]?=\s*e?"' },
+    { glob = "*.rules.in", contains = '(?m)^\s*(ACTION|ATTRS?|DEVPATH|DRIVERS?|ENV|GOTO|IMPORT|KERNELS?|LABEL|NAME|PROGRAM|SUBSYSTEMS?|SYMLINK|TAGS?|TEST)(\{[^}]*\})?\s*[=!:+-]?=\s*e?"' },
+]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+pairs = [["\"", "\""], ["{", "}"]]
+
+[grammar]
+name = "udev"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-udev"
+rev = "2fcb563a4d56a6b8e8c129252325fc6335e4acbf"
+license = "MIT"

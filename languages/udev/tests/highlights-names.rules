@@ -1,0 +1,115 @@
+# names for the disks
+^^^^^^^^^^^^^^^^^^^^^ @comment.line
+ACTION!="add|change", GOTO="disks_end"
+^^^^^^ @keyword
+      ^^ @operator
+        ^^^^ @string
+            ^ @string.regexp
+             ^^^^^^^ @string
+                    ^ @punctuation.delimiter
+                      ^^^^ @keyword.control
+                          ^ @operator
+                           ^^^^^^^^^^^ @label
+SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTRS{../bInterface?}=="0[1-3]*", TAG+="uaccess"
+^^^^^^^^^ @keyword
+         ^^ @operator
+           ^^^^^ @string
+                  ^^^^ @keyword
+                      ^ @punctuation.bracket
+                       ^^^^^^^^ @variable.other.member
+                               ^ @punctuation.bracket
+                                  ^^^^^^ @string
+                                          ^^^^^ @keyword
+                                                ^^^^^^^^^^^^^ @variable.other.member
+                                                             ^ @string.regexp
+                                                                 ^^ @string
+                                                                   ^^^^^^ @string.regexp
+                                                                         ^ @string
+                                                                            ^^^ @keyword
+                                                                               ^^ @operator
+                                                                                 ^^^^^^^^^ @string
+KERNEL=="sd*", ENV{ID_FS_TYPE}!="", CONST{arch}=="x86", TEST{0660}=="/sys/%p/power", \
+^^^^^^ @keyword
+        ^^^ @string
+           ^ @string.regexp
+               ^^^ @keyword
+                   ^^^^^^^^^^ @variable
+                                ^^ @string
+                                    ^^^^^ @keyword
+                                          ^^^^ @constant.builtin
+                                                 ^^^^^ @string
+                                                        ^^^^ @keyword
+                                                             ^^^^ @constant.numeric.integer
+                                                                    ^^^^^^^^^^^^^^^ @string.special.path
+                                                                                     ^ @punctuation.delimiter
+  SYMLINK+="disk/by-id/$env{ID_BUS}-%k%E{ID_SERIAL}", MODE="0660", OWNER="root"
+  ^^^^^^^ @keyword
+           ^^^^^^^^^^^^ @string.special.path
+                       ^^^^ @variable.builtin
+                           ^ @punctuation.special
+                            ^^^^^^ @variable
+                                  ^ @punctuation.special
+                                   ^ @string.special.path
+                                    ^^^^ @variable.builtin
+                                         ^^^^^^^^^ @variable
+                                                   ^ @string.special.path
+                                                      ^^^^ @keyword
+                                                           ^^^^^^ @constant.numeric.integer
+                                                                   ^^^^^ @keyword
+                                                                         ^^^^^^ @string
+PROGRAM="/usr/bin/id --dev=$devnode %N", RESULT=="a|b", NAME="net%n_%c{1}$result{2+}"
+^^^^^^^ @keyword
+         ^^^^^^^^^^^ @function
+                     ^^^^^^ @variable.parameter
+                           ^^^^^^^^^^^ @variable.builtin
+                                         ^^^^^^ @keyword
+                                                 ^^ @string
+                                                    ^^ @string
+                                                        ^^^^ @keyword
+                                                             ^^^^ @string
+                                                                 ^^ @variable.builtin
+                                                                   ^ @string
+                                                                    ^^ @variable.builtin
+                                                                       ^ @constant.numeric.integer
+                                                                         ^^^^^^^ @variable.builtin
+                                                                                 ^ @constant.numeric.integer
+                                                                                  ^ @operator
+IMPORT{program}="/lib/udev/scsi_id --export $devnode", IMPORT{db}="ID_SERIAL"
+^^^^^^ @keyword.control.import
+       ^^^^^^^ @constant.builtin
+                 ^^^^^^^^^^^^^^^^^ @function
+                                   ^^^^^^^^ @variable.parameter
+                                            ^ @punctuation.special
+                                             ^^^^^^^ @variable
+                                                              ^^ @constant.builtin
+                                                                  ^^^^^^^^^^^ @string
+RUN{builtin}+="kmod load $attr{device/model}", OPTIONS:="watch"
+^^^ @keyword
+    ^^^^^^^ @constant.builtin
+               ^^^^ @function
+                    ^^^^ @variable.parameter
+                         ^^^^^ @variable.builtin
+                               ^^^^^^^^^^^^ @variable.other.member
+                                               ^^^^^^^ @keyword
+                                                      ^^ @operator
+                                                        ^^^^^^^ @string
+SYSCTL{net.ipv4.ip_forward}="1", SECLABEL{selinux}="fixed"
+^^^^^^ @keyword
+       ^^^^^^^^^^^^^^^^^^^ @variable.other.member
+                            ^^^ @string
+                                 ^^^^^^^^ @keyword
+                                          ^^^^^^^ @variable.other.member
+                                                   ^^^^^^^ @string
+ENV{NOTE}=e"a\tb\x41", ENV{PRICE}="5%% \"off\" $$"
+    ^^^^ @variable
+          ^^^ @string
+             ^^ @constant.character.escape
+               ^ @string
+                ^^^^ @constant.character.escape
+                           ^^^^^ @variable
+                                  ^^ @string
+                                    ^^^^^ @constant.character.escape
+                                         ^^^ @string
+                                            ^^^^^ @constant.character.escape
+LABEL="disks_end"
+^^^^^ @keyword

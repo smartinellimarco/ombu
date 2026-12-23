@@ -1,0 +1,31 @@
+# the top
+^ @comment.around +1
+^^^^^^^^^ @comment.inside
+# of all
+^^^^^^^^ @comment.inside
+root = true
+^^^^^^^^^^^ @entry.around
+       ^^^^ @entry.inside
+[*]
+^ @class.around +4
+^ @definition.section +4
+^ @fold +4
+ ^ @name
+indent_style = tab
+^ @class.inside +3
+^^^^^^^^^^^^^^^^^^ @entry.around
+               ^^^ @entry.inside
+charset =
+
+# generated
+^^^^^^^^^^^ @comment.around
+^^^^^^^^^^^ @comment.inside
+[lib/**.{js,ts}]
+^ @class.around +1
+^ @definition.section +1
+^ @fold +1
+ ^^^^^^^^^^^^^^ @name
+indent_size = 2
+^^^^^^^^^^^^^^^ @class.inside
+^^^^^^^^^^^^^^^ @entry.around
+              ^ @entry.inside

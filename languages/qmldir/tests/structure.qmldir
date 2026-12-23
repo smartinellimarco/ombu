@@ -1,0 +1,29 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+module Example.Charts
+^^^^^^^^^^^^^^^^^^^^^ @definition.module
+^^^^^^^^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+       ^^^^^^^^^^^^^^ @name
+import QtQuick
+^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^ @entry.inside
+Bar 1.0 Bar.qml
+^^^ @name
+^^^^^^^^^^^^^^^ @definition.class
+^^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^^ @entry.inside
+singleton Theme 1.0 Theme.qml
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.class
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+          ^^^^^ @name
+internal Axis Axis.qml
+^^^^^^^^^^^^^^^^^^^^^^ @definition.class
+^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+         ^^^^ @name

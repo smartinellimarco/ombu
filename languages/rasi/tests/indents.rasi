@@ -1,0 +1,20 @@
+* {
+    accent: #fff;
+}
+
+@media (min-width: 10px) {
+    window {
+        children: [
+            inputbar,
+            listview
+        ];
+        padding:
+            1px;
+        cursor: text;
+    }
+    /* as
+      it is */
+}
+element {
+         ^ 4 eof
+}

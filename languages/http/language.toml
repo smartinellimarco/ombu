@@ -1,0 +1,15 @@
+names = ["httpfile", "rest-client"]
+files = [
+  "*.http",
+  { glob = "*.rest", contains = "(?m)^(CONNECT|DELETE|GET|GRAPHQL|HEAD|OPTIONS|PATCH|POST|PUT|TRACE|WEBSOCKET) +(https?://|/|[{][{])" },
+]
+comments = { line = ["#", "//"] }
+indent = { width = 2, unit = "  " }
+formatter = { command = "kulala-fmt", args = ["fix", "--stdin"] }
+servers = ["kulala-ls"]
+
+[grammar]
+name = "http"
+git = "https://github.com/rest-nvim/tree-sitter-http"
+rev = "db8b4398de90b6d0b6c780aba96aaa2cd8e9202c"
+license = "MIT"

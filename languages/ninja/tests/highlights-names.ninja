@@ -1,0 +1,115 @@
+# made by configure
+^^^^^^^^^^^^^^^^^^^ @comment.line
+ninja_required_version = 1.10
+^^^^^^^^^^^^^^^^^^^^^^ @variable.builtin
+                       ^ @operator
+                         ^^^^ @constant.numeric.float
+builddir = out
+^^^^^^^^ @variable.builtin
+           ^^^ @string.special.path
+cc = clang
+^^ @variable
+     ^^^^^ @string
+flags.debug = -O0 -g$ -Wall
+^^^^^^^^^^^ @variable
+              ^^^^^^ @string
+                    ^ @constant.character.escape
+                      ^^^^^ @string
+include toolchain.ninja
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^^^^^^^^ @string.special.path
+subninja ${builddir}/third$ party.ninja
+^^^^^^^^ @keyword.control.import
+         ^^ @punctuation.special
+           ^^^^^^^^ @variable
+                   ^ @punctuation.special
+                    ^^^^^^ @string.special.path
+                            ^^^^^^^^^^^ @string.special.path
+
+pool link_pool
+^^^^ @keyword.storage.type
+     ^^^^^^^^^ @type
+  depth = 4
+  ^^^^^ @variable.other.member
+          ^ @constant.numeric.integer
+
+rule cc
+^^^^ @keyword.function
+     ^^ @function
+  command = $cc ${flags} -MF $out.d -c $in -o $out && echo "done" $
+  ^^^^^^^ @variable.other.member
+            ^ @punctuation.special
+                  ^^^^^ @variable
+                         ^^^ @variable.parameter
+                              ^^^ @variable
+                                 ^^ @variable.parameter
+                                    ^^ @variable.parameter
+                                        ^^ @variable
+                                           ^^ @variable.parameter
+                                                   ^^ @operator
+                                                      ^^^^ @function.builtin
+                                                           ^^^^^^^^ @string
+      > log.txt
+      ^ @operator
+        ^^^^^^^ @string.special.path
+  description = CC $out: ${flags.debug}
+  ^^^^^^^^^^^ @variable.other.member
+                ^^ @string
+                    ^^^ @variable.builtin
+                       ^ @string
+  depfile = $out.d
+  ^^^^^^^ @variable.other.member
+                ^^ @string.special.path
+  deps = gcc
+  ^^^^ @variable.other.member
+         ^^^ @constant.builtin
+  restat = 1
+  ^^^^^^ @variable.other.member
+           ^ @constant.numeric.integer
+
+rule link
+     ^^^^ @function
+  command = $cc @$out.rsp -o $out
+                ^ @variable.parameter
+                     ^^^^ @variable.parameter
+  rspfile = $out.rsp
+  ^^^^^^^ @variable.other.member
+                ^^^^ @string.special.path
+  rspfile_content = $in_newline
+  ^^^^^^^^^^^^^^^ @variable.other.member
+                     ^^^^^^^^^^ @variable.builtin
+  pool = link_pool
+  ^^^^ @variable.other.member
+
+build $builddir/main.o out/main.d: cc src/main.c | src/main.h || gen |@ check
+^^^^^ @keyword
+               ^^^^^^^^^^^^^^^^^^ @string.special.path
+                                 ^ @punctuation.delimiter
+                                      ^^^^^^^^^^ @string.special.path
+                                                 ^ @operator
+                                                   ^^^^^^^^^^ @string.special.path
+                                                              ^^ @operator
+                                                                 ^^^ @string.special.path
+                                                                     ^^ @operator
+                                                                        ^^^^^ @string.special.path
+  flags.debug = -O2
+                ^^^ @string
+  pool = console
+         ^^^^^^^ @type.builtin
+  depfile = main.d
+            ^^^^^^ @string.special.path
+
+build app | app.map: link $
+      ^^^ @string.special.path
+            ^^^^^^^ @string.special.path
+    $builddir/main.o c$:/lib$$.a
+             ^^^^^^^^^ @string.special.path
+                      ^^ @constant.character.escape
+                        ^^^^ @string.special.path
+                            ^^ @constant.character.escape
+                              ^^ @string.special.path
+build all: phony app
+      ^^^ @string.special.path
+           ^^^^^ @function.builtin
+default all
+^^^^^^^ @keyword

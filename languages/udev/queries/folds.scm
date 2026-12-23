@@ -1,0 +1,3 @@
+(rule) @fold
+
+(comment)+ @fold

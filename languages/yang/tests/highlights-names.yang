@@ -1,0 +1,205 @@
+/* one module
+^^^^^^^^^^^^^ @comment.block
+   per file */
+   ^^^^^^^^^^^ @comment.block
+module example-net {
+^^^^^^ @keyword.storage.type
+       ^^^^^^^^^^^ @namespace
+                   ^ @punctuation.bracket
+  yang-version 1.1;
+  ^^^^^^^^^^^^ @keyword
+               ^^^ @constant.numeric.float
+                  ^ @punctuation.delimiter
+  namespace "urn:example:net";
+  ^^^^^^^^^ @keyword
+            ^^^^^^^^^^^^^^^^^ @string.special.url
+  prefix net;
+  ^^^^^^ @keyword
+         ^^^ @namespace
+  import ietf-yang-types { prefix yang; }
+  ^^^^^^ @keyword.control.import
+         ^^^^^^^^^^^^^^^ @namespace
+                                  ^^^^ @namespace
+                                        ^ @punctuation.bracket
+  include example-net-types;
+  ^^^^^^^ @keyword.control.import
+          ^^^^^^^^^^^^^^^^^ @namespace
+  revision 2024-01-31 {
+  ^^^^^^^^ @keyword
+           ^^^^^^^^^^ @constant.numeric
+    description "The \"first\" one";
+    ^^^^^^^^^^^ @keyword
+                ^^^^ @comment.block.documentation
+                     ^^ @constant.character.escape
+                       ^^^^^ @comment.block.documentation
+                               ^^^^ @comment.block.documentation
+    reference "RFC 7950";
+    ^^^^^^^^^ @keyword
+              ^^^^^^^^^^ @string
+  }
+  extension hidden { argument why; }
+  ^^^^^^^^^ @keyword.storage.type
+            ^^^^^^ @function.macro
+                     ^^^^^^^^ @keyword
+                              ^^^ @variable.parameter
+  feature ipv6;
+  ^^^^^^^ @keyword.storage.type
+          ^^^^ @constant
+  identity transport;
+  ^^^^^^^^ @keyword.storage.type
+           ^^^^^^^^^ @type
+  identity tcp { base transport; }
+           ^^^ @type
+                 ^^^^ @keyword
+  typedef port {
+  ^^^^^^^ @keyword.storage.type
+          ^^^^ @type
+    type uint16 { range "1..1024 | 2048..max"; }
+    ^^^^ @keyword
+         ^^^^^^ @type.builtin
+                  ^^^^^ @keyword
+                        ^ @string
+                         ^ @constant.numeric.integer
+                          ^^ @operator
+                            ^^^^ @constant.numeric.integer
+                                 ^ @operator
+                                   ^^^^ @constant.numeric.integer
+                                         ^^^ @constant.builtin
+    units bytes;
+    ^^^^^ @keyword
+          ^^^^^ @string
+    default 80;
+    ^^^^^^^ @keyword
+            ^^ @constant.numeric.integer
+  }
+  typedef name {
+          ^^^^ @type
+    type string {
+         ^^^^^^ @type.builtin
+      length 1..64;
+      ^^^^^^ @keyword
+                ^^ @constant.numeric.integer
+      pattern '[a-z]+\.' + "[0-9]*" { modifier invert-match; }
+      ^^^^^^^ @keyword
+              ^^^^^^^^^^ @string.regexp
+                         ^ @operator
+                           ^^^^^^^^ @string.regexp
+                                      ^^^^^^^^ @keyword
+                                               ^^^^^^^^^^^^ @constant.builtin
+    }
+  }
+  grouping address {
+  ^^^^^^^^ @keyword.storage.type
+           ^^^^^^^ @type
+    leaf ip { type yang:ip; mandatory true; }
+    ^^^^ @keyword.storage.type
+         ^^ @variable.other.member
+                   ^^^^^^^ @type
+                            ^^^^^^^^^ @keyword.storage.modifier
+                                      ^^^^ @constant.builtin.boolean
+    choice how { case v4 { anydata any; } }
+    ^^^^^^ @keyword.storage.type
+           ^^^ @variable.other.member
+                 ^^^^ @keyword.storage.type
+                      ^^ @variable.other.member
+                           ^^^^^^^ @keyword.storage.type
+                                   ^^^ @variable.other.member
+  }
+  container servers {
+  ^^^^^^^^^ @keyword.storage.type
+            ^^^^^^^ @variable.other.member
+    presence "it is on";
+    ^^^^^^^^ @keyword.storage.modifier
+             ^^^^^^^^^^ @string
+    // by its name
+    ^^^^^^^^^^^^^^ @comment.line
+    list server {
+    ^^^^ @keyword.storage.type
+         ^^^^^^ @variable.other.member
+      key name;
+      ^^^ @keyword
+          ^^^^ @variable.other.member
+      unique "ip port";
+      ^^^^^^ @keyword
+             ^^^^^^^^^ @string
+      ordered-by user;
+      ^^^^^^^^^^ @keyword.storage.modifier
+                 ^^^^ @constant.builtin
+      max-elements unbounded;
+      ^^^^^^^^^^^^ @keyword.storage.modifier
+                   ^^^^^^^^^ @constant.builtin
+      min-elements 0x1F;
+      ^^^^^^^^^^^^ @keyword.storage.modifier
+                   ^^^^ @constant.numeric.integer
+      uses net:address { refine ip { default "::1"; } }
+      ^^^^ @keyword
+           ^^^^^^^^^^^ @type
+                         ^^^^^^ @keyword
+                                             ^^^^^ @string
+      leaf name { type leafref { path "/net:servers/server"; } }
+                       ^^^^^^^ @type.builtin
+                                 ^^^^ @keyword
+                                      ^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+      leaf-list tag { type string; status deprecated; config false; }
+      ^^^^^^^^^ @keyword.storage.type
+                ^^^ @variable.other.member
+                                   ^^^^^^ @keyword.storage.modifier
+                                          ^^^^^^^^^^ @constant.builtin
+                                                      ^^^^^^ @keyword.storage.modifier
+                                                             ^^^^^ @constant.builtin.boolean
+      leaf state {
+           ^^^^^ @variable.other.member
+        type enumeration { enum up { value 1; } enum "down"; }
+             ^^^^^^^^^^^ @type.builtin
+                           ^^^^ @keyword.storage.type
+                                ^^ @type.enum.variant
+                                     ^^^^^ @keyword
+                                                     ^^^^^^ @string
+        default up;
+                ^^ @string
+        when "../name != ''";
+        ^^^^ @keyword
+             ^^^^^^^^^^^^^^^ @string.special
+        must "current() > 0" { error-message "no"; }
+        ^^^^ @keyword
+             ^^^^^^^^^^^^^^^ @string.special
+                               ^^^^^^^^^^^^^ @keyword
+                                             ^^^^ @string
+        if-feature ipv6;
+        ^^^^^^^^^^ @keyword
+      }
+      leaf flags { type bits { bit syn { position 0; } } }
+           ^^^^^ @variable.other.member
+                        ^^^^ @type.builtin
+                               ^^^ @keyword.storage.type
+                                   ^^^ @type.enum.variant
+                                         ^^^^^^^^ @keyword
+                                                  ^ @constant.numeric.integer
+      leaf rate { type decimal64 { fraction-digits 2; range min..-1.5; } }
+           ^^^^ @variable.other.member
+                       ^^^^^^^^^ @type.builtin
+                                   ^^^^^^^^^^^^^^^ @keyword
+                                                   ^ @constant.numeric.integer
+                                                            ^^^ @constant.builtin
+                                                                 ^^^^ @constant.numeric.float
+    }
+  }
+  augment /net:servers/net:server { net:hidden "yes"; net:hidden; }
+  ^^^^^^^ @keyword.storage.type
+          ^^^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+                                    ^^^^^^^^^^ @function.macro
+                                               ^^^^^ @string
+  rpc restart { input { leaf at { type string; } } }
+  ^^^ @keyword.function
+      ^^^^^^^ @function
+                ^^^^^ @keyword
+                             ^^ @variable.other.member
+  notification down;
+  ^^^^^^^^^^^^ @keyword.function
+               ^^^^ @function
+  deviation /net:servers { deviate not-supported; }
+  ^^^^^^^^^ @keyword
+            ^^^^^^^^^^^^ @string.special.path
+                           ^^^^^^^ @keyword
+                                   ^^^^^^^^^^^^^ @constant.builtin
+}

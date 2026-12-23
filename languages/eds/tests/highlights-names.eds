@@ -1,0 +1,58 @@
+; made by hand
+^^^^^^^^^^^^^^ @comment.line
+[FileInfo]
+^ @punctuation.bracket
+ ^^^^^^^^ @markup.heading
+         ^ @punctuation.bracket
+FileName=motor.eds
+^^^^^^^^ @variable.other.member
+        ^ @operator
+         ^^^^^^^^^ @string
+FileVersion=1
+^^^^^^^^^^^ @variable.other.member
+            ^ @constant.numeric.integer
+EDSVersion=4.0
+^^^^^^^^^^ @variable.other.member
+           ^^^ @constant.numeric.float
+
+[DeviceInfo]
+ ^^^^^^^^^^ @markup.heading
+VendorName=Example Motors
+^^^^^^^^^^ @variable.other.member
+           ^^^^^^^^^^^^^^ @string
+VendorNumber=0x000001AB
+^^^^^^^^^^^^ @variable.other.member
+             ^^^^^^^^^^ @constant.numeric.integer
+BaudRate_125 = 1
+^^^^^^^^^^^^ @variable.other.member
+
+[1400sub1]
+ ^^^^^^^^ @markup.heading
+ParameterName=COB-ID
+^^^^^^^^^^^^^ @variable.other.member
+              ^^^^^^ @string
+ObjectType=0x7
+^^^^^^^^^^ @variable.other.member
+           ^^^ @constant.numeric.integer
+DataType=0x0007
+^^^^^^^^ @variable.other.member
+         ^^^^^^ @constant.numeric.integer
+AccessType=RW
+^^^^^^^^^^ @variable.other.member
+           ^^ @constant.builtin
+DefaultValue=$NODEID+0x180
+^^^^^^^^^^^^ @variable.other.member
+             ^^^^^^^^^^^^^ @variable.builtin
+PDOMapping=0
+^^^^^^^^^^ @variable.other.member
+           ^ @constant.numeric.integer
+; the name
+^^^^^^^^^^ @comment.line
+
+[1008]
+ ^^^^ @markup.heading
+AccessType = const
+             ^^^^^ @constant.builtin
+LowLimit=-10
+^^^^^^^^ @variable.other.member
+         ^^^ @constant.numeric.integer

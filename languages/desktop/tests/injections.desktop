@@ -1,0 +1,11 @@
+# TODO: the other languages
+  ^^^^ @comment
+[Desktop Entry]
+Name=if
+     ^^ @desktop
+Exec=env LANG=C notes %F --new
+     ^^^^^^^^^^^^^^^^ @bash
+                      ^^ @desktop
+                         ^^^^^ @bash
+Exec=sh -c "a; b"
+     ^^^^^^^^^^^^ @bash

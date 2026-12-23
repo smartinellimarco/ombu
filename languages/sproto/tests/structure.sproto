@@ -1,0 +1,51 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+.Person {
+^ @class.around +6
+^ @definition.struct +6
+^ @fold +6
+ ^^^^^^ @name
+    name 0 : string
+    ^ @class.inside +4
+    ^^^^ @name
+    ^^^^^^^^^^^^^^^ @definition.field
+    ^^^^^^^^^^^^^^^ @entry.around
+             ^^^^^^ @entry.inside
+    .Phone {
+    ^ @class.around +2
+    ^ @definition.struct +2
+    ^ @fold +2
+     ^^^^^ @name
+        number 0 : string
+        ^^^^^^ @name
+        ^^^^^^^^^^^^^^^^^ @class.inside
+        ^^^^^^^^^^^^^^^^^ @definition.field
+        ^^^^^^^^^^^^^^^^^ @entry.around
+                   ^^^^^^ @entry.inside
+    }
+    phones 1 : *Phone(number)
+    ^^^^^^ @name
+    ^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.field
+    ^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+                ^^^^^ @entry.inside
+}
+find 1 {
+^ @definition.method +5
+^ @fold +5
+^ @function.around +5
+^^^^ @name
+    request Person
+    ^ @function.inside +3
+    response {
+    ^ @fold +2
+        ok 0 : boolean
+        ^^ @name
+        ^^^^^^^^^^^^^^ @definition.field
+        ^^^^^^^^^^^^^^ @entry.around
+               ^^^^^^^ @entry.inside
+    }
+}

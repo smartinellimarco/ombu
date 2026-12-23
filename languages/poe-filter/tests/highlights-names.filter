@@ -1,0 +1,82 @@
+# what is worth it
+^^^^^^^^^^^^^^^^^^ @comment.line
+Import "mine/top.filter" Optional
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^^^^^ @string.special.path
+                         ^^^^^^^^ @keyword.storage.modifier
+Show # the best
+^^^^ @keyword
+     ^^^^^^^^^^ @comment.line
+    BaseType == "Mirror of Kalandra" Orb
+    ^^^^^^^^ @variable.other.member
+             ^^ @operator
+                ^^^^^^^^^^^^^^^^^^^^ @string
+                                     ^^^ @string
+    Rarity >= Rare
+    ^^^^^^ @variable.other.member
+           ^^ @operator
+              ^^^^ @constant.builtin
+    Rarity Normal "Magic"
+           ^^^^^^ @constant.builtin
+                  ^^^^^^^ @constant.builtin
+    HasInfluence Shaper None
+    ^^^^^^^^^^^^ @variable.other.member
+                 ^^^^^^ @constant.builtin
+                        ^^^^ @constant.builtin
+    LinkedSockets 6
+    ^^^^^^^^^^^^^ @variable.other.member
+                  ^ @constant.numeric.integer
+    SocketGroup "5GGG" RGB
+    ^^^^^^^^^^^ @variable.other.member
+                ^^^^^^ @constant.numeric.integer
+                       ^^^ @constant.numeric.integer
+    Corrupted False
+    ^^^^^^^^^ @variable.other.member
+              ^^^^^ @constant.builtin.boolean
+    ItemLevel <= 83
+    ^^^^^^^^^ @variable.other.member
+              ^^ @operator
+                 ^^ @constant.numeric.integer
+    SetTextColor 255 0 0 240
+    ^^^^^^^^^^^^ @function.builtin
+                 ^^^ @constant.numeric.integer
+                     ^ @constant.numeric.integer
+                         ^^^ @constant.numeric.integer
+    PlayAlertSound 1 300
+    ^^^^^^^^^^^^^^ @function.builtin
+                   ^ @constant.numeric.integer
+                     ^^^ @constant.numeric.integer
+    PlayAlertSoundPositional None
+    ^^^^^^^^^^^^^^^^^^^^^^^^ @function.builtin
+    CustomAlertSound "sounds/a.mp3" 200
+    ^^^^^^^^^^^^^^^^ @function.builtin
+                     ^^^^^^^^^^^^^^ @string.special.path
+                                    ^^^ @constant.numeric.integer
+    CustomAlertSound "None"
+                     ^^^^^^ @constant.builtin
+    MinimapIcon 0 Red UpsideDownHouse
+    ^^^^^^^^^^^ @function.builtin
+                  ^^^ @constant.builtin
+                      ^^^^^^^^^^^^^^^ @constant.builtin
+    MinimapIcon -1 Blue Star
+                ^^ @constant.builtin
+                   ^^^^ @constant.builtin
+                        ^^^^ @constant.builtin
+    PlayEffect Purple Temp
+    ^^^^^^^^^^ @function.builtin
+               ^^^^^^ @constant.builtin
+                      ^^^^ @constant.builtin
+    DisableDropSound
+    ^^^^^^^^^^^^^^^^ @function.builtin
+    Continue
+    ^^^^^^^^ @keyword.control
+Hide
+^^^^ @keyword
+    GemQualityType Superior
+    ^^^^^^^^^^^^^^ @variable.other.member
+                   ^^^^^^^^ @constant.builtin
+Minimal
+^^^^^^^ @keyword
+    Class "Gems"
+    ^^^^^ @variable.other.member
+          ^^^^^^ @string

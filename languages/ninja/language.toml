@@ -1,0 +1,10 @@
+names = ["build.ninja"]
+files = ["*.ninja"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "ninja"
+git = "https://github.com/alemuller/tree-sitter-ninja"
+rev = "0a95cfdc0745b6ae82f60d3a339b37f19b7b9267"
+license = "MIT"

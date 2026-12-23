@@ -1,0 +1,41 @@
+@import "a"
+^ @fold +1
+@import "b"
+// the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^^ @comment.inside
+// of two
+^^^^^^^^^ @comment.inside
+* {
+^ @name
+^ @definition.class +2
+^ @function.around +2
+  ^ @fold +2
+  ^ @function.inside +2
+    accent: #fff;
+    ^^^^^^^^^^^^^ @entry.around
+            ^^^^ @entry.inside
+}
+@media (min-width: 10px) {
+^ @class.around +5
+                         ^ @class.inside +5
+                         ^ @fold +5
+    window, element.normal {
+    ^ @definition.class +3
+    ^ @function.around +3
+    ^^^^^^^^^^^^^^^^^^^^^^ @name
+                           ^ @fold +3
+                           ^ @function.inside +3
+        children: [ a, b ];
+        ^^^^^^^^^^^^^^^^^^^ @entry.around
+                  ^^^^^^^^ @entry.inside
+                    ^ @entry.inside
+                    ^^ @entry.around
+                       ^ @entry.around
+                       ^ @entry.inside
+        padding: 1px 2px;
+        ^^^^^^^^^^^^^^^^^ @entry.around
+                 ^^^^^^^ @entry.inside
+    }
+}

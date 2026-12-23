@@ -1,0 +1,13 @@
+names = ["xdefaults", "xrdb"]
+files = [
+    "*.Xresources", "*.Xdefaults", "*.Xpdefaults", ".Xresources-*", ".Xdefaults-*", "Xresources",
+    "Xdefaults", "Xresources.d/*", "app-defaults/*", "xdm-config", "*.ad",
+]
+comments = { line = ["!"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "xresources"
+git = "https://github.com/ValdezFOmar/tree-sitter-xresources"
+rev = "47ae227de250d225015908586eb37d0722599deb"
+license = "MIT"

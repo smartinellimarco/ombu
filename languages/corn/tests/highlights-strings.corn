@@ -1,0 +1,20 @@
+{
+    'a.b'.c = "http://b.c"
+    ^^^^^ @variable.other.member
+          ^ @variable.other.member
+            ^ @operator
+              ^^^^^^^^^^^^ @string
+    d = "x \" y"
+    ^ @variable.other.member
+      ^ @operator
+        ^^^ @string
+           ^^ @constant.character.escape
+              ^^ @string
+    ..$a
+    ^^ @operator
+      ^^ @variable
+    e = 1e5
+    ^ @variable.other.member
+      ^ @operator
+        ^^^ @constant.numeric.float
+}

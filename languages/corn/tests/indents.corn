@@ -1,0 +1,14 @@
+let {
+    $ports = [
+        80
+        443
+    ]
+} in {
+    // here
+    server = {
+        ports = $ports
+        name = "a"
+    }
+    names = [
+    ]
+}

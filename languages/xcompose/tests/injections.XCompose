@@ -1,0 +1,4 @@
+# TODO: the arrows
+  ^^^^ @comment
+<Multi_key> <minus> <greater> : "→" U2192 # FIXME
+                                            ^^^^^ @comment

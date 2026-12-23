@@ -1,0 +1,50 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+Show
+^ @class.around +4
+^ @fold +4
+    Rarity Rare
+    ^ @class.inside +3
+    ^^^^^^^^^^^ @entry.around
+           ^^^^ @entry.inside
+    # and
+    ^^^^^ @comment.around
+    ^^^^^ @comment.inside
+    SetTextColor 255 0 0
+    ^^^^^^^^^^^^^^^^^^^^ @entry.around
+                 ^^^^^^^ @entry.inside
+    Continue
+
+# the next
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^ @comment.inside
+# one
+^^^^^ @comment.inside
+Hide # one
+^ @class.around +2
+^ @fold +2
+     ^ @comment.around +1
+     ^ @fold +1
+     ^^^^^ @comment.inside
+    # two
+    ^^^^^ @comment.inside
+    Class "Gems"
+    ^^^^^^^^^^^^ @class.inside
+    ^^^^^^^^^^^^ @entry.around
+          ^^^^^^ @entry.inside
+Show
+^ @class.around +1
+^ @fold +1
+    Class "Maps"
+    ^^^^^^^^^^^^ @class.inside
+    ^^^^^^^^^^^^ @entry.around
+          ^^^^^^ @entry.inside
+
+# the end
+^^^^^^^^^ @comment.around
+^^^^^^^^^ @comment.inside

@@ -1,0 +1,56 @@
+// the servers
+^^^^^^^^^^^^^^ @comment.line
+let {
+^^^ @keyword
+    $name = "web"
+    ^^^^^ @variable
+          ^ @operator
+            ^^^^^ @string
+    $ports = [ 80 -443 0x1F 1_000 ]
+    ^^^^^^ @variable
+           ^ @operator
+               ^^ @constant.numeric.integer
+                  ^^^^ @constant.numeric.integer
+                       ^^^^ @constant.numeric.integer
+                            ^^^^^ @constant.numeric.integer
+    $base = { on = true off = false }
+    ^^^^^ @variable
+          ^ @operator
+              ^^ @variable.other.member
+                 ^ @operator
+                   ^^^^ @constant.builtin.boolean
+                        ^^^ @variable.other.member
+                            ^ @operator
+                              ^^^^^ @constant.builtin.boolean
+    $home = $env_HOME
+    ^^^^^ @variable
+          ^ @operator
+            ^^^^^^^^^ @variable.builtin
+} in {
+  ^^ @keyword
+    ..$base
+    ^^ @operator
+      ^^^^^ @variable
+    server.main.name = "the $name is up"
+    ^^^^^^ @variable.other.member
+           ^^^^ @variable.other.member
+                ^^^^ @variable.other.member
+                     ^ @operator
+                       ^^^^^ @string
+                            ^^^^^ @variable
+                                  ^^^^^^ @string
+    'with-quote' = null
+    ^^^^^^^^^^^^ @variable.other.member
+                 ^ @operator
+                   ^^^^ @constant.builtin
+    ratio = 1.5e+3
+    ^^^^^ @variable.other.member
+          ^ @operator
+            ^^^^^^ @constant.numeric.float
+    ports = [ ..$ports 8080 ]
+    ^^^^^ @variable.other.member
+          ^ @operator
+              ^^ @operator
+                ^^^^^^ @variable
+                       ^^^^ @constant.numeric.integer
+}

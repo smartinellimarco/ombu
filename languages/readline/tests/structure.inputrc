@@ -1,0 +1,18 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+set bell-style none
+^^^^^^^^^^^^^^^^^^^ @entry.around
+               ^^^^ @entry.inside
+$if Bash
+^ @fold +3
+    "\ep": "a"
+    ^^^^^^^^^^ @entry.around
+           ^^^ @entry.inside
+    Control-a: beginning-of-line
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+               ^^^^^^^^^^^^^^^^^ @entry.inside
+$endif

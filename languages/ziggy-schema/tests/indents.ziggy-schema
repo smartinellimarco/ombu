@@ -1,0 +1,20 @@
+$ = Message
+
+struct Message {
+    to: []Address,
+
+    /// the text
+    body: bytes,
+                ^ 4
+
+    struct Address {
+        name: bytes,
+    }
+}
+
+union Date {
+            ^ 4 eof
+    day: bytes,
+    now,
+}
+ ^ 0

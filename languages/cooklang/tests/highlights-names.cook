@@ -1,0 +1,43 @@
+>> servings: 4
+^^ @punctuation.special
+   ^^^^^^^^ @string
+           ^ @punctuation.delimiter
+             ^ @string
+>> source: my grandmother
+   ^^^^^^ @string
+           ^^^^^^^^^^^^^^ @string
+-- she used butter
+^^^^^^^^^^^^^^^^^^ @comment.line
+[- twice as
+^^^^^^^^^^^ @comment.block
+much oil -]
+^^^^^^^^^^^ @comment.block
+
+Beat @eggs{3} with @sea salt{1/2%tsp} in a #large bowl{}.
+     ^ @punctuation.special
+      ^^^^ @variable
+          ^ @punctuation.bracket
+           ^ @constant.numeric
+            ^ @punctuation.bracket
+                    ^^^^^^^^ @variable
+                             ^^^ @constant.numeric
+                                ^ @punctuation.delimiter
+                                 ^^^ @type.builtin
+                                           ^ @punctuation.special
+                                            ^^^^^^^^^^ @type
+                                                      ^^ @punctuation.bracket
+Leave it for ~{15%minutes}, or ~the dough{1.5%hours}.
+             ^ @punctuation.special
+               ^^ @constant.numeric
+                  ^^^^^^^ @type.builtin
+                                ^^^^^^^^^ @label
+                                          ^^^ @constant.numeric
+                                              ^^^^^ @type.builtin
+Add @pepper{a bit} and @water{ 250 % ml } on #plates{2}.
+     ^^^^^^ @variable
+            ^^^^^ @string
+                        ^^^^^ @variable
+                               ^^^ @constant.numeric
+                                     ^^ @type.builtin
+                                              ^^^^^^ @type
+                                                     ^ @constant.numeric

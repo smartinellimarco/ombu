@@ -1,0 +1,12 @@
+module a {
+  // TODO: more
+     ^^^^ @comment
+  description "FIXME: say it";
+               ^^^^^ @comment
+  typedef b {
+    type string { pattern "[a-z]\\d"; }
+                           ^^^^^^^^ @regex
+  }
+  contact "TODO";
+           ^^^^ @yang
+}

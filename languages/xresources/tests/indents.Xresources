@@ -1,0 +1,8 @@
+XTerm*translations: #override \n\
+    Ctrl <Key>C: copy() \n\
+    Ctrl <Key>V: paste()
+#ifdef MONO
+XTerm*font: mono \
+                  ^ 4 eof
+    bold
+#endif

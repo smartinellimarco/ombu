@@ -1,0 +1,36 @@
+info (
+	title: "Shapes"
+)
+
+type (
+	Shape {
+		Id int64 `json:"id"`
+
+		Inner {
+			Size int
+		}
+	}
+)
+
+type Side {
+           ^ 4 eof
+	Size int
+}
+
+@server (
+	// who
+	jwt: Auth
+)
+service shapes {
+	@doc (
+		summary: "all"
+	)
+	@handler list
+	get /list
+          ^ 4
+
+	@handler ping
+              ^ 4 eof
+	get /ping
+}
+ ^ 0

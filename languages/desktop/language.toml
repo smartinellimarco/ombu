@@ -1,0 +1,8 @@
+files = ["*.desktop", "*.desktop.in", "*.directory", "mimeapps.list"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "desktop"
+git = "https://github.com/ValdezFOmar/tree-sitter-desktop"
+rev = "b539d279ad9d88c27708794d3a798395f1080233"
+license = "MIT"

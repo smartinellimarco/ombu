@@ -1,0 +1,15 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+include "%L"
+<Multi_key> <e> <equal> : "€" EuroSign # euro
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+                          ^^^^^^^^^^^^ @entry.inside
+                                       ^^^^^^ @comment.around
+                                       ^^^^^^ @comment.inside
+<Multi_key> <x> : multiply
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+                  ^^^^^^^^ @entry.inside

@@ -1,0 +1,49 @@
+# what goes in the package
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+include README.md LICENSE* # and this
+^^^^^^^ @keyword
+        ^^^^^^^^^ @string.special.path
+                  ^^^^^^^ @string.special.path
+                         ^ @string.regexp
+                           ^^^^^^^^^^ @comment.line
+exclude \#notes\[1]
+^^^^^^^ @keyword
+        ^^ @constant.character.escape
+          ^^^^^ @string.special.path
+               ^^ @constant.character.escape
+                 ^^ @string.special.path
+recursive-include src/**/data *.py[!co] file?.txt \
+^^^^^^^^^^^^^^^^^ @keyword
+                  ^^^ @string.special.path
+                     ^ @punctuation.delimiter
+                      ^^ @string.regexp
+                         ^^^^ @string.special.path
+                               ^^^ @string.special.path
+                                  ^ @punctuation.bracket
+                                   ^ @operator
+                                    ^^ @constant.character
+                                      ^ @punctuation.bracket
+                                        ^^^^ @string.special.path
+                                            ^ @string.regexp
+                                             ^^^^ @string.special.path
+                                                  ^ @constant.character.escape
+    *.[a-z0_-]
+     ^ @string.special.path
+       ^ @constant.character
+        ^ @operator
+         ^^^^ @constant.character
+recursive-exclude tests *
+^^^^^^^^^^^^^^^^^ @keyword
+                  ^^^^^ @string.special.path
+global-include *.json
+^^^^^^^^^^^^^^ @keyword
+                ^^^^^ @string.special.path
+global-exclude __pycache__
+^^^^^^^^^^^^^^ @keyword
+               ^^^^^^^^^^^ @string.special.path
+graft docs
+^^^^^ @keyword
+      ^^^^ @string.special.path
+prune docs/build
+^^^^^ @keyword
+           ^^^^^ @string.special.path

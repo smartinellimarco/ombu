@@ -1,0 +1,8 @@
+files = [".XCompose", "XCompose", "xcompose", "Compose", "*.XCompose"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "xcompose"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-xcompose"
+rev = "a51d6366f041dbefec4da39a7eb3168a9b1cbc0e"
+license = "MIT"

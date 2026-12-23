@@ -1,0 +1,73 @@
+# the shell and the rest
+^^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+$include /etc/inputrc
+^^^^^^^^ @keyword.control.import
+         ^^^^^^^^^^^^ @string.special.path
+set editing-mode vi
+^^^ @keyword
+    ^^^^^^^^^^^^ @variable.builtin
+                 ^^ @constant.builtin
+set keymap vi-insert
+    ^^^^^^ @variable.builtin
+           ^^^^^^^^^ @constant.builtin
+set bell-style none
+    ^^^^^^^^^^ @variable.builtin
+               ^^^^ @constant.builtin
+set show-all-if-ambiguous On
+    ^^^^^^^^^^^^^^^^^^^^^ @variable.builtin
+                          ^^ @constant.builtin.boolean
+set completion-query-items 200
+    ^^^^^^^^^^^^^^^^^^^^^^ @variable.builtin
+                           ^^^ @constant.numeric.integer
+set vi-ins-mode-string "\1\e[6 q\2"
+    ^^^^^^^^^^^^^^^^^^ @variable.builtin
+                       ^^^^^^^^^^^^ @string
+"\C-x\C-r": re-read-init-file
+^ @string
+ ^^^ @constant.character.escape
+    ^ @string
+        ^^ @string
+          ^ @punctuation.delimiter
+            ^^^^^^^^^^^^^^^^^ @function
+Control-Meta-a: beginning-of-line
+^^^^^^^ @constant.builtin
+       ^ @punctuation.delimiter
+        ^^^^ @constant.builtin
+             ^ @constant.character
+                ^^^^^^^^^^^^^^^^^ @function
+"\ep": "cd ..\n"
+ ^^ @constant.character.escape
+   ^^ @string
+       ^^^^^^ @string
+             ^^ @constant.character.escape
+$if Bash
+^^^ @keyword.control.conditional
+    ^^^^ @string
+$if mode=emacs
+    ^^^^ @variable.builtin
+        ^ @operator
+         ^^^^^ @constant.builtin
+$endif
+^^^^^^ @keyword.control.conditional
+$if term=xterm-256color
+    ^^^^ @variable.builtin
+         ^^^^^^^^^^^^^^ @string
+$endif
+$if version >= 8.1
+    ^^^^^^^ @variable.builtin
+            ^^ @operator
+               ^^^ @constant.numeric.float
+$else
+^^^^^ @keyword.control.conditional
+$endif
+$if keyseq-timeout == 50
+    ^^^^^^^^^^^^^^ @variable.builtin
+                   ^^ @operator
+                      ^^ @constant.numeric.integer
+$endif
+$if colored-stats != off
+    ^^^^^^^^^^^^^ @variable.builtin
+                  ^^ @operator
+                     ^^^ @constant.builtin.boolean
+$endif
+$endif

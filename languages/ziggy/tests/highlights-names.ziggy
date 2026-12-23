@@ -1,0 +1,78 @@
+// how it runs
+^^^^^^^^^^^^^^ @comment.line
+.name = "a \"b\" \u00e9",
+^ @punctuation.delimiter
+ ^^^^ @variable.other.member
+      ^ @operator
+        ^^ @string
+           ^^ @constant.character.escape
+             ^ @string
+                 ^^^^^^ @constant.character.escape
+                       ^ @string
+                        ^ @punctuation.delimiter
+.port = 8080,
+ ^^^^ @variable.other.member
+        ^^^^ @constant.numeric.integer
+.mask = 0xff,
+ ^^^^ @variable.other.member
+        ^^^^ @constant.numeric.integer
+.bits = 0b01,
+ ^^^^ @variable.other.member
+        ^^^^ @constant.numeric.integer
+.ratio = -0.5,
+ ^^^^^ @variable.other.member
+         ^^^^ @constant.numeric.float
+.top = 1e9,
+ ^^^ @variable.other.member
+       ^^^ @constant.numeric.float
+.limit = inf,
+ ^^^^^ @variable.other.member
+         ^^^ @constant.numeric.float
+.empty = null,
+ ^^^^^ @variable.other.member
+         ^^^^ @constant.builtin
+.debug = true,
+ ^^^^^ @variable.other.member
+         ^^^^ @constant.builtin.boolean
+.quiet = false,
+ ^^^^^ @variable.other.member
+         ^^^^^ @constant.builtin.boolean
+.level = .warn,
+ ^^^^^ @variable.other.member
+         ^^^^^ @type.enum.variant
+.date = .day("2024-01-02"),
+ ^^^^ @variable.other.member
+        ^^^^ @constructor
+            ^ @punctuation.bracket
+             ^^^^^^^^^^^^ @string
+                         ^ @punctuation.bracket
+.text =
+ ^^^^ @variable.other.member
+    \\one
+    ^^^^^ @string
+    \\two
+    ^^^^^ @string
+,
+.hosts = ["a", 2],
+ ^^^^^ @variable.other.member
+         ^ @punctuation.bracket
+          ^^^ @string
+               ^ @constant.numeric.integer
+                ^ @punctuation.bracket
+.env = {
+ ^^^ @variable.other.member
+       ^ @punctuation.bracket
+    "HOME": "/root",
+    ^^^^^^ @variable.other.member
+          ^ @punctuation.delimiter
+            ^^^^^^^ @string
+    "SIZE": 3,
+    ^^^^^^ @variable.other.member
+            ^ @constant.numeric.integer
+},
+^ @punctuation.bracket
+.build = .{ .jobs = 4 },
+ ^^^^^ @variable.other.member
+         ^^ @punctuation.bracket
+             ^^^^ @variable.other.member
+                    ^ @constant.numeric.integer

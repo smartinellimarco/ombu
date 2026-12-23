@@ -1,0 +1,17 @@
+# the share of what fails
+sum by (
+  job
+) (
+  rate(
+    http_requests_total{
+      code="500",
+      job="api"
+    }[5m]
+  )
+)
+/
+(
+  a
+  +
+  b
+)

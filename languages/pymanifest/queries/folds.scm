@@ -1,0 +1,3 @@
+(command) @fold
+
+(comment)+ @fold

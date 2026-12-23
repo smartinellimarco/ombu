@@ -1,0 +1,12 @@
+names = ["go-zero", "goctl-api"]
+files = ["*.api"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+roots = ["go.work", "go.mod"]
+formatter = { command = "goctl", args = ["api", "format", "--stdin"] }
+
+[grammar]
+name = "goctl"
+git = "https://github.com/chaozwn/tree-sitter-goctl"
+rev = "49c43532689fe1f53e8b9e009d0521cab02c432b"
+license = "MIT"

@@ -1,0 +1,8 @@
+names = ["gst-launch", "gst-launch-1.0"]
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "gstlaunch"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-gstlaunch"
+rev = "549aef253fd38a53995cda1bf55c501174372bf7"
+license = "MIT"

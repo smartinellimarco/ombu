@@ -1,0 +1,27 @@
+; the first
+^ @comment.around +1
+^^^^^^^^^^^ @comment.inside
+; of two
+^^^^^^^^ @comment.inside
+[FileInfo]
+^ @class.around +2
+^ @definition.section +2
+^ @fold +2
+ ^^^^^^^^ @name
+FileName=motor.eds
+^ @class.inside +1
+^^^^^^^^^^^^^^^^^^ @entry.around
+         ^^^^^^^^^ @entry.inside
+FileVersion=1
+^^^^^^^^^^^^^ @entry.around
+            ^ @entry.inside
+
+[1000]
+^ @class.around +1
+^ @definition.section +1
+^ @fold +1
+ ^^^^ @name
+ParameterName=Device type
+^^^^^^^^^^^^^^^^^^^^^^^^^ @class.inside
+^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+              ^^^^^^^^^^^ @entry.inside

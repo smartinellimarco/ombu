@@ -1,0 +1,20 @@
+module a {
+  description
+    "As it
+  is";
+  container b {
+    // one
+    list c {
+      key d;
+      a:b {
+        c:d;
+      }
+    }
+    leaf e {
+            ^ 6 eof
+      type string;
+    }
+  }
+  contact "one" +
+    "two";
+}

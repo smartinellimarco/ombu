@@ -1,0 +1,58 @@
+# the windows
+^^^^^^^^^^^^^ @comment.line
+super + Return
+^^^^^ @constant.builtin
+      ^ @operator
+        ^^^^^^ @constant
+	kitty --single-instance
+ ^^^^^ @function
+       ^^^^^^^^^^^^^^^^^ @variable.parameter
+
+super + shift + {1-9,0}
+        ^^^^^ @constant.builtin
+                ^ @punctuation.bracket
+                 ^^^ @constant
+                    ^ @punctuation.delimiter
+                     ^ @constant
+                      ^ @punctuation.bracket
+	bspc node -d '^{1-9,10}'
+ ^^^^ @function
+      ^^^^ @variable.parameter
+           ^^ @variable.parameter
+              ^^^^^^^^^^^ @string
+
+{_,alt + }XF86Audio{Raise,Lower}Volume
+ ^ @constant
+   ^^^ @constant.builtin
+          ^^^^^^^^^ @constant
+                    ^^^^^ @constant
+                          ^^^^^ @constant
+                                ^^^^^^ @constant
+	amixer set Master 5%{+,-}
+ ^^^^^^ @function
+        ^^^ @variable.parameter
+            ^^^^^^ @variable.parameter
+                   ^^^^^^^ @variable.parameter
+
+super + o ; {e,w} : @x
+        ^ @constant
+          ^ @punctuation.delimiter
+             ^ @constant
+               ^ @constant
+                  ^ @punctuation.delimiter
+                    ^ @operator
+                     ^ @constant
+	;bspc rule -a \* && \
+ ^ @operator
+       ^^^^ @variable.parameter
+            ^^ @variable.parameter
+               ^^ @variable.parameter
+                  ^^ @operator
+		emacs
+  ^^^^^ @function
+
+~button1
+^ @operator
+ ^^^^^^^ @constant
+	xeyes
+ ^^^^^ @function

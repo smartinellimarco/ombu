@@ -1,0 +1,38 @@
+@host = https://api.example.org
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.variable
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+ ^^^^ @name
+        ^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+
+### One of them
+^ @definition.section +9
+^ @fold +9
+^ @function.around +9
+    ^^^^^^^^^^^ @name
+# the first
+^ @comment.around +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+GET {{host}}/shapes
+^ @function.inside +6
+Accept: application/json
+^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^^^^^^^ @entry.inside
+
+{
+^ @fold +2
+  "a": 1
+  ^^^^^^ @entry.around
+       ^ @entry.inside
+}
+
+###
+^ @definition.section +3
+^ @fold +3
+^ @function.around +3
+POST https://example.org
+^ @function.inside +2
+     ^^^^^^^^^^^^^^^^^^^ @name
+
+< ./a.json

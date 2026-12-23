@@ -1,0 +1,5 @@
+ACTION=="add", \
+  KERNEL=="sda", \
+                  ^ 2
+
+LABEL="end"

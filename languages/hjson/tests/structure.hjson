@@ -1,0 +1,30 @@
+{
+^ @fold +11
+  # the first
+  ^ @comment.around +1
+  ^ @fold +1
+  ^^^^^^^^^^^ @comment.inside
+  # of two
+  ^^^^^^^^ @comment.inside
+  "a": 1
+  ^^^^^^ @entry.around
+       ^ @entry.inside
+  "b": [
+  ^ @entry.around +3
+       ^ @entry.inside +3
+       ^ @fold +3
+    1, 2
+    ^ @entry.around
+    ^ @entry.inside
+       ^ @entry.around
+       ^ @entry.inside
+    3
+    ^ @entry.around
+    ^ @entry.inside
+  ]
+  "c": '''
+  ^ @entry.around +2
+       ^ @entry.inside +2
+    d
+    '''
+}

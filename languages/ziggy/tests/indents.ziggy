@@ -1,0 +1,23 @@
+.hosts = [
+    "a",
+    // and
+    "b",
+],
+.env = {
+    "HOME": "/root",
+
+    "SIZE": 3,
+},
+.build = .{
+           ^ 4 eof
+    .jobs = 4,
+    .steps = [
+        .test,
+              ^ 8
+        .{
+            .name = "docs",
+        },
+    ],
+},
+.debug = true,
+              ^ 0

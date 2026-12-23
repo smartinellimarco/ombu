@@ -1,0 +1,12 @@
+Show
+    Rarity Rare
+    # and
+    SetFontSize 45
+                  ^ 4
+
+Hide
+    Class "Gems"
+                ^ 4 eof
+Minimal
+       ^ 4 eof
+    Quality > 10

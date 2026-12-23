@@ -1,0 +1,10 @@
+names = ["sxhkd"]
+files = ["sxhkdrc", "*.sxhkdrc"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+name = "sxhkdrc"
+git = "https://github.com/RaafatTurki/tree-sitter-sxhkdrc"
+rev = "440d5f913d9465c9c776a1bd92334d32febcf065"
+license = "MIT"

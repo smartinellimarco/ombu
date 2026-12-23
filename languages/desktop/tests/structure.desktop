@@ -1,0 +1,36 @@
+# the first
+^ @comment.around +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+[Desktop Entry]
+^ @class.around +3
+^ @definition.section +3
+^ @fold +3
+ ^^^^^^^^^^^^^ @name
+Name=Notes
+^ @class.inside +1
+^^^^^^^^^^ @entry.around
+     ^^^^^ @entry.inside
+Keywords=note;text;
+^^^^^^^^^^^^^^^^^^^ @entry.around
+         ^^^^ @entry.inside
+         ^^^^^ @entry.around
+         ^^^^^^^^^^ @entry.inside
+              ^^^^ @entry.inside
+              ^^^^^ @entry.around
+
+[Desktop Action New]
+^ @class.around +2
+^ @definition.section +2
+^ @fold +2
+ ^^^^^^^^^^^^^^^^^^ @name
+# with a window
+^ @class.inside +1
+^^^^^^^^^^^^^^^ @comment.around
+^^^^^^^^^^^^^^^ @comment.inside
+Exec=notes --new
+^^^^^^^^^^^^^^^^ @entry.around
+     ^^^^^^^^^^^ @entry.inside
+           ^^^^^ @parameter.around
+           ^^^^^ @parameter.inside

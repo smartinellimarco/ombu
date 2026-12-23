@@ -1,0 +1,12 @@
+# TODO: more of them
+  ^^^^ @comment
+RUN+="/bin/sh -c 'echo $kernel'"
+      ^^^^^^^^^^^^^^^^ @bash
+                       ^^^^^^^ @udev
+                              ^ @bash
+PROGRAM=="/bin/id %N", NAME="a b"
+          ^^^^^^^ @bash
+                             ^^^ @udev
+IMPORT{program}="ata_id --export", IMPORT{file}="/etc/a"
+                 ^^^^^^^^^^^^^^^ @bash
+                                                 ^^^^^^ @udev

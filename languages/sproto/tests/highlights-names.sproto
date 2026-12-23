@@ -1,0 +1,62 @@
+# who is who
+^^^^^^^^^^^^ @comment.line
+.Person {	# a type
+^ @punctuation.delimiter
+ ^^^^^^ @type
+        ^ @punctuation.bracket
+          ^^^^^^^^ @comment.line
+    name 0 : string
+    ^^^^ @variable.other.member
+         ^ @constant.numeric.integer
+           ^ @punctuation.delimiter
+             ^^^^^^ @type.builtin
+    id 1 : integer
+    ^^ @variable.other.member
+       ^ @constant.numeric.integer
+           ^^^^^^^ @type.builtin
+    .Phone {
+     ^^^^^ @type
+        number 0 : string
+        ^^^^^^ @variable.other.member
+        primary 1 : boolean
+        ^^^^^^^ @variable.other.member
+                    ^^^^^^^ @type.builtin
+    }
+    ^ @punctuation.bracket
+    phones 3 : *Phone
+    ^^^^^^ @variable.other.member
+           ^ @constant.numeric.integer
+               ^ @operator
+    height 4 : integer(2)
+    ^^^^^^ @variable.other.member
+           ^ @constant.numeric.integer
+                      ^ @punctuation.bracket
+                       ^ @constant.numeric.integer
+                        ^ @punctuation.bracket
+    photo 5 : binary
+    ^^^^^ @variable.other.member
+          ^ @constant.numeric.integer
+              ^^^^^^ @type.builtin
+    weight 6 : double
+    ^^^^^^ @variable.other.member
+           ^ @constant.numeric.integer
+               ^^^^^^ @type.builtin
+    friends 7 : *Person(id)
+    ^^^^^^^ @variable.other.member
+            ^ @constant.numeric.integer
+}
+find 1 {
+^^^^ @function
+    request Person
+    ^^^^^^^ @keyword
+    response {
+    ^^^^^^^^ @keyword
+        ok 0 : boolean
+        ^^ @variable.other.member
+    }
+}
+quit 2 {
+^^^^ @function
+    response nil
+             ^^^ @constant.builtin
+}

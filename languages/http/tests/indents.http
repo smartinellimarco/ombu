@@ -1,0 +1,16 @@
+### One
+GET https://example.org
+Accept: text/html
+                 ^ 0
+
+{
+  "a": [
+    1
+  ]
+}
+
+> {%
+  client.log({
+    a: 1,
+  });
+%}

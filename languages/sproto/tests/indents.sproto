@@ -1,0 +1,18 @@
+.Person {
+    name 0 : string
+
+    .Phone {
+        number 0 : string
+    }
+    # and
+    phones 1 : *Phone
+}
+find 1 {
+    request {
+        id 0 : integer
+    }
+    response Person
+}
+quit 2 {
+        ^ 4 eof
+}

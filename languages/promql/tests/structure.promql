@@ -1,0 +1,22 @@
+# the first
+^ @comment.around +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+topk(
+    ^ @fold +6
+  5,
+  ^ @parameter.inside
+  ^^ @parameter.around
+  up{
+  ^ @parameter.around +3
+  ^ @parameter.inside +3
+    ^ @fold +3
+    job="a",
+    ^^^^^^^^ @entry.around
+        ^^^ @entry.inside
+    env="b"
+    ^^^^^^^ @entry.around
+        ^^^ @entry.inside
+  }
+)

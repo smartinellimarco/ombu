@@ -1,0 +1,9 @@
+files = ["*.corn"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "corn"
+git = "https://github.com/corn-config/tree-sitter-corn"
+rev = "464654742cbfd3a3de560aba120998f1d5dfa844"
+license = "MIT"

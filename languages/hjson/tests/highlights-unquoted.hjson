@@ -1,0 +1,26 @@
+# one
+^^^^^ @comment.line
+name: web server # 1
+^^^^ @variable.other.member
+      ^^^^^^^^^^^^^^ @string
+port: 80 # one
+^^^^ @variable.other.member
+      ^^ @constant.numeric.integer
+         ^^^^^ @comment.line
+on: true
+^^ @variable.other.member
+    ^^^^ @constant.builtin.boolean
+path: /usr/bin
+^^^^ @variable.other.member
+      ^^^^^^^^ @string
+list: [
+^^^^ @variable.other.member
+  one
+  ^^^ @string
+  2, null
+  ^ @constant.numeric.integer
+     ^^^^ @constant.builtin
+]
+key: 5 apples
+^^^ @variable.other.member
+     ^^^^^^^^ @string

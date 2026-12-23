@@ -1,0 +1,27 @@
+cflags = -Wall $
+    -Werror
+rule cc
+  command = clang -c $in $
+      -o $out
+  description = CC $out
+                       ^ 2
+
+pool links
+  depth = 2
+           ^ 2
+build a.o $
+    a.d: cc a.c $
+    a.h $
+    b.h
+build b.o: cc b.c
+build c.o: cc c.c
+  cflags = -O2
+  pool = links
+              ^ 2 eof
+
+default a.o $
+    b.o
+include $
+    a.ninja
+rule last
+         ^ 2 eof

@@ -1,0 +1,10 @@
+files = ["*.yang"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["yang-lsp"]
+
+[grammar]
+name = "yang"
+git = "https://github.com/Hubro/tree-sitter-yang"
+rev = "2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502"
+license = "Apache-2.0"

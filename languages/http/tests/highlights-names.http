@@ -1,0 +1,70 @@
+@host = https://api.example.org
+^ @punctuation.special
+ ^^^^ @variable
+      ^ @operator
+        ^^^^^^^^^^^^^^^^^^^^^^^ @string
+@token=abc
+ ^^^^^ @variable
+       ^^^ @string
+
+### One of them
+^^^ @punctuation.special
+    ^^^^^^^^^^^ @markup.heading
+# @name one
+^ @comment.line
+  ^^^^^ @attribute
+        ^^^ @string
+// it has to be there
+^^^^^^^^^^^^^^^^^^^^^ @comment.line
+GET {{host}}/shapes/1?color=red&at={{$timestamp}} HTTP/1.1
+^^^ @keyword
+    ^^ @punctuation.special
+          ^^ @punctuation.special
+            ^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+                                     ^^^^^^^^^^ @variable.builtin
+                                                  ^^^^^^^^ @constant.builtin
+Accept: application/json
+^^^^^^ @variable.other.member
+      ^ @punctuation.delimiter
+        ^^^^^^^^^^^^^^^^ @string
+Authorization: Bearer {{ token }}
+^^^^^^^^^^^^^ @variable.other.member
+               ^^^^^^ @string
+
+###
+# @timeout=600
+  ^^^^^^^^ @attribute
+           ^^^ @string
+POST https://example.org/files
+^^^^ @keyword
+     ^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+
+< ./a/{{token}}.json
+^ @operator
+  ^^^^ @string.special.path
+               ^^^^^ @string.special.path
+
+> ./check.js
+^ @operator
+  ^^^^^^^^^^ @string.special.path
+
+>> out.json
+^^ @operator
+   ^^^^^^^^ @string.special.path
+
+### raw
+    ^^^ @markup.heading
+DELETE https://example.org
+^^^^^^ @keyword
+       ^^^^^^^^^^^^^^^^^^^ @string.special.url
+
+a=1&b=2
+^^^^^^^ @string
+
+###
+HTTP/1.1 404 Not Found
+         ^^^ @constant.numeric.integer
+             ^^^^^^^^^ @string
+Content-Length: 2
+^^^^^^^^^^^^^^ @variable.other.member
+                ^ @string

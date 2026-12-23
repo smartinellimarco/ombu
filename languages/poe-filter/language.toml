@@ -1,0 +1,10 @@
+names = ["poefilter", "poe_filter"]
+files = ["*.filter"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "poe_filter"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-poe-filter"
+rev = "205a7d576984feb38a9fc2d8cfe729617f9e0548"
+license = "MIT"

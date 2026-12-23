@@ -1,0 +1,111 @@
+syntax = "v1"
+^^^^^^ @keyword
+       ^ @operator
+         ^^^^ @string
+// the shapes
+^^^^^^^^^^^^^ @comment.line
+/* and
+^^^^^^ @comment.block
+who draws them */
+^^^^^^^^^^^^^^^^^ @comment.block
+import "base.api"
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^ @string.special.path
+info (
+^^^^ @keyword
+     ^ @punctuation.bracket
+	title: "Shapes"
+ ^^^^^ @variable.other.member
+      ^ @punctuation.delimiter
+        ^^^^^^^^ @string
+)
+^ @punctuation.bracket
+type (
+^^^^ @keyword.storage.type
+	Shape {
+ ^^^^^ @type
+       ^ @punctuation.bracket
+		*Base
+  ^ @operator
+   ^^^^ @type
+		Id int64 `json:"id"`
+  ^^ @variable.other.member
+     ^^^^^ @type.builtin
+           ^^^^^^^^^^^ @string
+		Sides []*geo.Side `json:"sides,optional"`
+  ^^^^^ @variable.other.member
+        ^^ @punctuation.bracket
+           ^^^ @namespace
+              ^ @punctuation.delimiter
+               ^^^^ @type
+                    ^^^^^^^^^^^^^^^^^^^^^^^ @string
+		Names map[string]Name
+  ^^^^^ @variable.other.member
+        ^^^ @keyword.storage.type
+           ^ @punctuation.bracket
+            ^^^^^^ @type.builtin
+                  ^ @punctuation.bracket
+                   ^^^^ @type
+		More interface{}
+  ^^^^ @variable.other.member
+       ^^^^^^^^^ @keyword.storage.type
+                ^^ @punctuation.bracket
+		At time.Time
+  ^^ @variable.other.member
+     ^^^^^^^^^ @type.builtin
+		Inner struct {
+  ^^^^^ @type
+        ^^^^^^ @keyword.storage.type
+			Size [4]int
+   ^^^^ @variable.other.member
+         ^ @constant.numeric.integer
+           ^^^ @type.builtin
+		}
+  ^ @punctuation.bracket
+	}
+	Id string
+ ^^ @type
+)
+type Other = Shape
+     ^^^^^ @type
+@server (
+^^^^^^^ @attribute
+	jwt: Auth
+ ^^^ @variable.other.member
+      ^^^^ @string
+	prefix: /v1/shapes
+ ^^^^^^ @variable.other.member
+         ^^^^^^^^^^ @string.special.path
+	timeout: 3s
+ ^^^^^^^ @variable.other.member
+          ^^ @constant.numeric.integer
+	maxBytes: 100
+ ^^^^^^^^ @variable.other.member
+           ^^^ @constant.numeric.integer
+)
+service shapes-api {
+^^^^^^^ @keyword.storage.type
+        ^^^^^^^^^^ @type
+	@doc "One of them"
+ ^^^^ @attribute
+      ^^^^^^^^^^^^^ @comment.block.documentation
+	@handler getShape
+ ^^^^^^^^ @attribute
+          ^^^^^^^^ @function
+	get /shapes/:id (ShapeReq) returns ([]Shape);
+ ^^^ @keyword
+     ^^^^^^^^^ @string.special.path
+              ^^ @variable.parameter
+                  ^^^^^^^^ @type
+                            ^^^^^^^ @keyword
+                                    ^^^ @punctuation.bracket
+                                             ^ @punctuation.delimiter
+	@server (
+		handler: ping
+  ^^^^^^^ @variable.other.member
+           ^^^^ @function
+	)
+	post /ping returns (string)
+ ^^^^ @keyword
+      ^^^^^ @string.special.path
+}

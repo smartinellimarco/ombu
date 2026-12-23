@@ -1,0 +1,8 @@
+files = ["kitty.conf", "kitty/*.conf"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "kitty"
+git = "https://github.com/OXY2DEV/tree-sitter-kitty"
+rev = "0e3eca6e786356bd37b1633f5e8b5a1c864333c1"
+license = "MIT"

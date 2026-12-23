@@ -1,0 +1,6 @@
+// TODO: more shapes
+   ^^^^ @comment
+type A {
+	B string `json:"TODO"`
+	                ^^^^ @goctl
+}

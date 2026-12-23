@@ -1,0 +1,59 @@
+# the module of the charts
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+module Example.Charts
+^^^^^^ @keyword.storage.type
+       ^^^^^^^^^^^^^^ @namespace
+optional plugin chartsplugin
+^^^^^^^^ @keyword.storage.modifier
+         ^^^^^^ @keyword
+                ^^^^^^^^^^^^ @string
+plugin other ./lib
+       ^^^^^ @string
+             ^^^^^ @string.special.path
+classname ChartsPlugin
+^^^^^^^^^ @keyword
+          ^^^^^^^^^^^^ @type
+typeinfo plugins.qmltypes
+^^^^^^^^ @keyword
+         ^^^^^^^^^^^^^^^^ @string.special.path
+depends QtQuick 2.15
+^^^^^^^ @keyword.control.import
+        ^^^^^^^ @namespace
+                ^^^^ @constant.numeric.float
+import QtQuick.Controls auto
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^^^^ @namespace
+                        ^^^^ @constant.builtin
+optional import Example.Themes
+                ^^^^^^^^^^^^^^ @namespace
+default import Example.Dark
+^^^^^^^ @keyword.storage.modifier
+               ^^^^^^^^^^^^ @namespace
+designersupported
+^^^^^^^^^^^^^^^^^ @keyword
+static
+^^^^^^ @keyword.storage.modifier
+prefer :/qt/qml/Example/
+^^^^^^ @keyword
+       ^^^^^^^^^^^^^^^^^ @string.special.path
+linktarget Example::Charts
+^^^^^^^^^^ @keyword
+           ^^^^^^^^^^^^^^^ @string
+Bar 1.0 Bar.qml
+^^^ @type
+    ^^^ @constant.numeric.float
+        ^^^^^^^ @string.special.path
+Bar 2 Bar2.qml
+    ^ @constant.numeric.integer
+      ^^^^^^^^ @string.special.path
+singleton Theme 1.0 Theme.qml
+^^^^^^^^^ @keyword.storage.modifier
+          ^^^^^ @type
+                    ^^^^^^^^^ @string.special.path
+internal Axis Axis.qml
+^^^^^^^^ @keyword.storage.modifier
+         ^^^^ @type
+              ^^^^^^^^ @string.special.path
+Math 1.0 math.js
+^^^^ @type
+         ^^^^^^^ @string.special.path

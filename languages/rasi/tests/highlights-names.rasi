@@ -1,0 +1,153 @@
+/* the launcher
+^^^^^^^^^^^^^^^ @comment.block
+   and its menus */
+   ^^^^^^^^^^^^^^^^ @comment.block
+@import "colors/dark"
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^^^^^^ @string.special.path
+@theme "arc"
+^^^^^^ @keyword.control.import
+       ^^^^^ @string.special.path
+// all of it
+^^^^^^^^^^^^ @comment.line
+* {
+^ @tag
+  ^ @punctuation.bracket
+    accent: #64d0e3;
+    ^^^^^^ @variable.other.member
+          ^ @punctuation.delimiter
+            ^^^^^^^ @constant.numeric
+                   ^ @punctuation.delimiter
+    font: "Mono 12";
+    ^^^^ @variable.other.member
+          ^^^^^^^^^ @string
+    spacing: 0;
+    ^^^^^^^ @variable.other.member
+             ^ @constant.numeric.integer
+    padding: 8px 1.5em 2mm 10%;
+    ^^^^^^^ @variable.other.member
+             ^ @constant.numeric.integer
+              ^^ @type
+                 ^^^ @constant.numeric.float
+                    ^^ @type
+                       ^ @constant.numeric.integer
+                        ^^ @type
+                           ^^ @constant.numeric.integer
+                             ^ @type
+    text-color: @accent;
+    ^^^^^^^^^^ @variable.other.member
+                ^ @operator
+    border-color: var( accent, red );
+    ^^^^^^^^^^^^ @variable.other.member
+                  ^^^ @function.builtin
+                     ^ @punctuation.bracket
+                             ^ @punctuation.delimiter
+                               ^^^ @constant.builtin
+                                   ^ @punctuation.bracket
+    background-color: rgba ( 40, 44, 52, 90% );
+    ^^^^^^^^^^^^^^^^ @variable.other.member
+                      ^^^^ @function.builtin
+                             ^^ @constant.numeric.integer
+                                 ^^ @constant.numeric.integer
+                                     ^^ @constant.numeric.integer
+                                         ^^ @constant.numeric.integer
+    margin: calc( 100% - 2px max 1em );
+    ^^^^^^ @variable.other.member
+            ^^^^ @function.builtin
+                  ^^^ @constant.numeric.integer
+                       ^ @operator
+                             ^^^ @keyword.operator
+                                 ^ @constant.numeric.integer
+}
+^ @punctuation.bracket
+configuration {
+^^^^^^^^^^^^^ @tag
+    modes: [ window, drun ];
+    ^^^^^ @variable.other.member
+           ^ @punctuation.bracket
+             ^^^^^^ @tag
+                     ^^^^ @tag
+                          ^ @punctuation.bracket
+    show-icons: true;
+    ^^^^^^^^^^ @variable.other.member
+                ^^^^ @constant.builtin.boolean
+    terminal: env(TERMINAL, "xterm");
+    ^^^^^^^^ @variable.other.member
+              ^^^ @function.builtin
+                  ^^^^^^^^ @variable
+                            ^^^^^^^ @string
+    icon-theme: "${THEME}";
+    ^^^^^^^^^^ @variable.other.member
+                ^^^^^^^^^^ @string
+    lines: ${LINES};
+    ^^^^^ @variable.other.member
+           ^^ @punctuation.special
+             ^^^^^ @variable
+                  ^ @punctuation.special
+}
+#window, listview {
+^ @punctuation.delimiter
+         ^^^^^^^^ @tag
+    border: 1px dash 2px solid;
+    ^^^^^^ @variable.other.member
+                ^^^^ @constant.builtin
+                         ^^^^^ @constant.builtin
+    cursor: pointer;
+    ^^^^^^ @variable.other.member
+            ^^^^^^^ @constant.builtin
+    location: north east;
+    ^^^^^^^^ @variable.other.member
+              ^^^^^^^^^^ @constant.builtin
+    orientation: vertical;
+    ^^^^^^^^^^^ @variable.other.member
+                 ^^^^^^^^ @constant.builtin
+    background-image: url("wall.png", both);
+    ^^^^^^^^^^^^^^^^ @variable.other.member
+                      ^^^ @function.builtin
+                          ^^^^^^^^^^ @string.special.path
+                                      ^^^^ @constant.builtin
+    background-color: linear-gradient(to left, hsl(20deg, 10%, 0), hwb(1, 2%, 3%), cmyk(1%, 2%, 3%, 4%), black / 50%);
+                      ^^^^^^^^^^^^^^^ @function.builtin
+                                      ^^ @keyword
+                                         ^^^^ @constant.builtin
+                                               ^^^ @function.builtin
+                                                   ^^ @constant.numeric.integer
+                                                     ^^^ @type
+                                                                   ^^^ @function.builtin
+                                                                              ^ @constant.numeric.integer
+                                                                                   ^^^^ @function.builtin
+                                                                                                    ^ @constant.numeric.integer
+                                                                                                         ^^^^^ @constant.builtin
+                                                                                                               ^ @operator
+                                                                                                                 ^^ @constant.numeric.integer
+    highlight: bold underline #fff;
+    ^^^^^^^^^ @variable.other.member
+               ^^^^ @constant.builtin
+                    ^^^^^^^^^ @constant.builtin
+                              ^^^^ @constant.numeric
+    children: inherit;
+    ^^^^^^^^ @variable.other.member
+              ^^^^^^^ @constant.builtin
+}
+element.normal.urgent, element selected active {
+^^^^^^^ @tag
+       ^ @punctuation.delimiter
+        ^^^^^^ @attribute
+               ^^^^^^ @attribute
+                               ^^^^^^^^ @attribute
+                                        ^^^^^^ @attribute
+    text-color: DMENU;
+                ^^^^^ @constant.builtin
+}
+@media (max-width: 1200px), ((enabled: false)) {
+^^^^^^ @keyword.directive
+        ^^^^^^^^^ @variable.other.member
+                   ^^^^ @constant.numeric.integer
+                            ^^ @punctuation.bracket
+                              ^^^^^^^ @variable.other.member
+                                       ^^^^^ @constant.builtin.boolean
+                                            ^^ @punctuation.bracket
+    mainbox { spacing: .5em; }
+    ^^^^^^^ @tag
+                       ^^ @constant.numeric.float
+}

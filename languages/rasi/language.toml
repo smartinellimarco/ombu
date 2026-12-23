@@ -1,0 +1,10 @@
+names = ["rofi"]
+files = ["*.rasi", "*.rasinc"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "rasi"
+git = "https://github.com/Fymyte/tree-sitter-rasi"
+rev = "e735c6881d8b475aaa4ef8f0a2bdfd825b438143"
+license = "MIT"

@@ -1,0 +1,82 @@
+// the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^^ @comment.inside
+// of two
+^^^^^^^^^ @comment.inside
+import (
+^ @fold +2
+	"base.api"
+ ^^^^^^^^^^ @entry.around
+ ^^^^^^^^^^ @entry.inside
+)
+info (
+^ @fold +3
+	title: "Shapes"
+ ^^^^^^^^^^^^^^^ @entry.around
+        ^^^^^^^^ @entry.inside
+	desc: "All"
+ ^^^^^^^^^^^ @entry.around
+       ^^^^^ @entry.inside
+)
+type (
+^ @fold +6
+	Shape {
+ ^ @class.around +3
+ ^ @definition.struct +3
+ ^ @fold +3
+ ^^^^^ @name
+		*More
+  ^ @class.inside +1
+  ^^^^^ @entry.around
+  ^^^^^ @entry.inside
+		Id int64 `json:"id"`
+  ^^ @name
+  ^^^^^^^^^^^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^^^^^^^^^^^ @entry.around
+     ^^^^^ @entry.inside
+	}
+	Id string
+ ^^ @name
+ ^^^^^^^^^ @class.around
+ ^^^^^^^^^ @definition.type
+)
+type Other = Shape
+^^^^^^^^^^^^^^^^^^ @class.around
+^^^^^^^^^^^^^^^^^^ @definition.type
+     ^^^^^ @name
+@server (
+^ @fold +2
+	jwt: Auth
+ ^^^^^^^^^ @entry.around
+      ^^^^ @entry.inside
+)
+service shapes {
+^ @class.around +8
+^ @definition.interface +8
+^ @fold +8
+        ^^^^^^ @name
+	@doc "all"
+ ^ @definition.method +2
+ ^ @function.around +2
+ ^ @class.inside +6
+	@handler list
+          ^^^^ @name
+	get /list (ListReq) returns ([]Shape)
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.inside
+            ^^^^^^^ @parameter.around
+            ^^^^^^^ @parameter.inside
+                              ^^^^^^^ @parameter.around
+                              ^^^^^^^ @parameter.inside
+	@server (
+ ^ @fold +2
+ ^ @definition.method +3
+ ^ @function.around +3
+		handler: ping
+  ^^^^^^^^^^^^^ @entry.around
+           ^^^^ @entry.inside
+           ^^^^ @name
+	)
+	get /ping
+ ^^^^^^^^^ @function.inside
+}

@@ -1,0 +1,59 @@
+# the first
+^ @comment.around +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+cc = clang
+^^ @name
+^^^^^^^^^^ @definition.variable
+^^^^^^^^^^ @entry.around
+    ^^^^^^ @entry.inside
+pool links
+^ @class.around +1
+^ @definition.class +1
+^ @fold +1
+     ^^^^^ @name
+  depth = 2
+^^^^^^^^^^^ @class.inside
+  ^^^^^^^^^ @entry.around
+         ^^ @entry.inside
+rule cc
+^ @definition.function +3
+^ @fold +3
+^ @function.around +3
+     ^^ @name
+  # what it runs
+^^^^^^^^^^^^^^^^ @comment.around
+^^^^^^^^^^^^^^^^ @comment.inside
+  command = $cc -c $in
+^ @function.inside +1
+  ^^^^^^^^^^^^^^^^^^^^ @entry.around
+           ^^^^^^^^^^^ @entry.inside
+                ^^ @parameter.around
+                ^^ @parameter.inside
+                   ^^^ @parameter.around
+                   ^^^ @parameter.inside
+  deps = gcc
+  ^^^^^^^^^^ @entry.around
+        ^^^^ @entry.inside
+build a.o | a.d: cc a.c
+^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+      ^^^ @parameter.around
+      ^^^ @parameter.inside
+            ^^^ @parameter.around
+            ^^^ @parameter.inside
+                    ^^^ @parameter.around
+                    ^^^ @parameter.inside
+build b.o: cc b.c || c
+^ @fold +1
+^ @function.around +1
+      ^^^ @parameter.around
+      ^^^ @parameter.inside
+              ^^^ @parameter.around
+              ^^^ @parameter.inside
+                     ^ @parameter.around
+                     ^ @parameter.inside
+  cc = gcc
+^^^^^^^^^^ @function.inside
+  ^^^^^^^^ @entry.around
+      ^^^^ @entry.inside

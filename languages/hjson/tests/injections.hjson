@@ -1,0 +1,9 @@
+{
+^ @hjson
+  # TODO: more
+  ^^^^^^^^^^^^ @comment
+  "a": 1 // FIXME
+  ^^^^^^^ @hjson
+         ^^^^^^^^ @comment
+}
+^ @hjson

@@ -1,0 +1,9 @@
+ACTION=="add", KERNEL=="sd*", \
+  ENV{A}=="b", \
+              ^ 2 eof
+  RUN+="a"
+ACTION=="add", \
+                ^ 2 eof
+  RUN+="b"
+
+LABEL="end"

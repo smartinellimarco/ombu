@@ -1,0 +1,57 @@
+// the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^^ @comment.inside
+// of two
+^^^^^^^^^ @comment.inside
+.name = "a",
+^^^^^^^^^^^ @definition.field
+^^^^^^^^^^^ @entry.around
+ ^^^^ @name
+        ^^^ @entry.inside
+.hosts = [
+^ @definition.field +3
+^ @entry.around +3
+ ^^^^^ @name
+         ^ @entry.inside +3
+         ^ @fold +3
+    "b",
+    ^^^ @entry.around
+    ^^^ @entry.inside
+    "c",
+    ^^^ @entry.around
+    ^^^ @entry.inside
+],
+.env = {
+^ @definition.field +2
+^ @entry.around +2
+ ^^^ @name
+       ^ @entry.inside +2
+       ^ @fold +2
+    "HOME": "/root",
+    ^^^^^^^^^^^^^^^ @definition.field
+    ^^^^^^^^^^^^^^^ @entry.around
+     ^^^^ @name
+            ^^^^^^^ @entry.inside
+},
+.build = .{
+^ @definition.field +2
+^ @entry.around +2
+ ^^^^^ @name
+         ^ @entry.inside +2
+         ^ @fold +2
+    .jobs = 4,
+    ^^^^^^^^^ @definition.field
+    ^^^^^^^^^ @entry.around
+     ^^^^ @name
+            ^ @entry.inside
+},
+.text =
+^ @definition.field +2
+^ @entry.around +2
+ ^^^^ @name
+    \\one
+    ^ @entry.inside +1
+    ^ @fold +1
+    \\two
+,

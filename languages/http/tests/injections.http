@@ -1,0 +1,38 @@
+### TODO
+# TODO: more
+  ^^^^ @comment
+POST https://example.org
+
+{
+  "a": true
+       ^^^^ @json
+}
+
+> {%
+  client.log(1);
+  ^^^^^^ @javascript
+%}
+
+###
+# @lang lua
+< {%
+  local a = 1
+  ^^^^^ @lua
+%}
+POST https://example.org
+
+query Shapes {
+^^^^^ @graphql
+  shapes { id }
+}
+
+{ "a": 1 }
+  ^^^ @json
+
+###
+POST https://example.org
+
+<shape>
+ ^^^^^ @xml
+  <side/>
+</shape>

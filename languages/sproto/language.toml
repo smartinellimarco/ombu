@@ -1,0 +1,9 @@
+files = ["*.sproto"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "sproto"
+git = "https://github.com/hanxi/tree-sitter-sproto"
+rev = "d554c1456e35e7b2690552d52921c987d0cf6799"
+license = "MIT"

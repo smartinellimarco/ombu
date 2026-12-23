@@ -1,0 +1,5 @@
+# TODO: name it
+  ^^^^ @comment
+up{job=~"a|b", env="a|b"}
+         ^^^ @regex
+                    ^^^ @promql

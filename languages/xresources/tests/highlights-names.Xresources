@@ -1,0 +1,93 @@
+! the terminal
+^^^^^^^^^^^^^^ @comment.line
+/* and
+^^^^^^ @comment.block
+   the rest */
+   ^^^^^^^^^^^ @comment.block
+// as in C
+^^^^^^^^^^ @comment.line
+#include "colors/dark"
+^^^^^^^^ @keyword.control.import
+         ^^^^^^^^^^^^^ @string.special.path
+#define BASE #1b1d1e
+^^^^^^^ @keyword.directive
+        ^^^^ @constant
+             ^^^^^^^ @constant.numeric
+#define ACCENT BASE
+        ^^^^^^ @constant
+#define FACE Mono Regular
+        ^^^^ @constant
+             ^^^^^^^^^^^^ @string
+#define SIZE 12
+        ^^^^ @constant
+             ^^ @constant.numeric.integer
+#define font(face, ...) face:size=12
+        ^^^^ @function.macro
+            ^ @punctuation.bracket
+             ^^^^ @variable.parameter
+                 ^ @punctuation.delimiter
+                   ^^^ @operator
+                      ^ @punctuation.bracket
+                        ^^^^^^^^^^^^ @string
+#undef OLD
+^^^^^^ @keyword.directive
+       ^^^ @constant
+XTerm*VT100.geometry: 80x24
+^^^^^ @namespace
+     ^ @string.regexp
+      ^^^^^ @namespace
+           ^ @punctuation.delimiter
+            ^^^^^^^^ @variable.other.member
+                    ^ @punctuation.delimiter
+                      ^^^^^ @string
+*background: BASE
+ ^^^^^^^^^^ @variable.other.member
+*color1: #f00
+ ^^^^^^ @variable.other.member
+         ^^^^ @constant.numeric
+URxvt.?.foreground: [80]#64d0e3
+^^^^^ @namespace
+      ^ @string.regexp
+        ^^^^^^^^^^ @variable.other.member
+                    ^^^^^^^^^^^ @constant.numeric
+URxvt.depth: 32
+      ^^^^^ @variable.other.member
+             ^^ @constant.numeric.integer
+URxvt.scroll-on: true
+      ^^^^^^^^^ @variable.other.member
+                 ^^^^ @constant.builtin.boolean
+Xft.lcd: 1.5
+^^^ @namespace
+    ^^^ @variable.other.member
+         ^^^ @constant.numeric.float
+URxvt.title: a \n\
+      ^^^^^ @variable.other.member
+             ^ @string
+               ^^^ @constant.character.escape
+    b\040c
+    ^ @string
+     ^^^^ @constant.character.escape
+         ^ @string
+#if defined(HOST) && HOST > 1
+^^^ @keyword.directive
+    ^^^^^^^^^^^^^^^^^^^^^^^^^ @constant
+#elif SIZE
+^^^^^ @keyword.directive
+#elifdef MONO
+^^^^^^^^ @keyword.directive
+         ^^^^ @constant
+#elifndef MONO
+^^^^^^^^^ @keyword.directive
+#else
+^^^^^ @keyword.directive
+#endif
+^^^^^^ @keyword.directive
+#ifndef MONO
+^^^^^^^ @keyword.directive
+#ifdef MONO
+^^^^^^ @keyword.directive
+#endif
+#endif
+#pragma once
+^^^^^^^ @keyword.directive
+        ^^^^ @string

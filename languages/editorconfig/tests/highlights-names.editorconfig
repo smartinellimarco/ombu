@@ -1,0 +1,88 @@
+; top of the project
+^^^^^^^^^^^^^^^^^^^^ @comment.line
+root = true
+^^^^ @variable.other.member
+     ^ @operator
+       ^^^^ @constant.builtin.boolean
+
+# every file
+^^^^^^^^^^^^ @comment.line
+[*]
+^ @punctuation.bracket
+ ^ @string.regexp
+  ^ @punctuation.bracket
+indent_style = space
+^^^^^^^^^^^^ @variable.other.member
+               ^^^^^ @constant.builtin
+indent_size = 4
+^^^^^^^^^^^ @variable.other.member
+              ^ @constant.numeric.integer
+tab_width = unset
+^^^^^^^^^ @variable.other.member
+            ^^^^^ @constant.builtin
+end_of_line = LF
+^^^^^^^^^^^ @variable.other.member
+              ^^ @constant.builtin
+charset = utf-8-bom
+^^^^^^^ @variable.other.member
+          ^^^^^^^^^ @constant.builtin
+max_line_length = off
+^^^^^^^^^^^^^^^ @variable.other.member
+                  ^^^ @constant.builtin
+insert_final_newline = false
+^^^^^^^^^^^^^^^^^^^^ @variable.other.member
+                       ^^^^^ @constant.builtin.boolean
+
+[{src,lib}/**.{js,ts,}]
+^^ @punctuation.bracket
+  ^^^ @string.special.path
+     ^ @punctuation.delimiter
+      ^^^ @string.special.path
+         ^ @punctuation.bracket
+          ^ @punctuation.delimiter
+           ^^ @string.regexp
+             ^ @string.special.path
+              ^ @punctuation.bracket
+               ^^ @string.special.path
+                  ^^ @string.special.path
+                     ^^ @punctuation.bracket
+quote_type = single
+^^^^^^^^^^ @variable.other.member
+             ^^^^^^ @string
+spelling_language = en-US
+^^^^^^^^^^^^^^^^^ @variable.other.member
+                    ^^^^^ @string
+
+[/docs/chapter?-{1..-12}.md]
+  ^^^^ @string.special.path
+       ^^^^^^^ @string.special.path
+              ^ @string.regexp
+               ^ @string.special.path
+                 ^ @constant.numeric.integer
+                  ^^ @operator
+                    ^^^ @constant.numeric.integer
+                        ^^^ @string.special.path
+indent_style = tab
+               ^^^ @constant.builtin
+dotnet_naming_rule.async.severity = warning
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @variable.other.member
+                                    ^^^^^^^ @string
+
+[*.[!ch-n\]]pp]
+    ^ @operator
+     ^^ @constant.character
+       ^ @operator
+        ^ @constant.character
+         ^^ @constant.character.escape
+            ^^ @string.special.path
+indent_size=
+
+[a\*b\{c.txt]
+ ^ @string.special.path
+  ^^ @constant.character.escape
+    ^ @string.special.path
+     ^^ @constant.character.escape
+       ^^^^^ @string.special.path
+ij_wrap = 120, 80
+^^^^^^^ @variable.other.member
+          ^^^^^^^ @string

@@ -1,0 +1,31 @@
+// the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^^ @comment.inside
+// of two
+^^^^^^^^^ @comment.inside
+let {
+^ @fold +2
+    $name = "a"
+    ^^^^^ @name
+    ^^^^^^^^^^^ @definition.constant
+    ^^^^^^^^^^^ @entry.around
+            ^^^ @entry.inside
+} in {
+     ^ @fold +5
+    names = [ $name "b" ]
+    ^^^^^^^^^^^^^^^^^^^^^ @entry.around
+            ^^^^^^^^^^^^^ @entry.inside
+              ^^^^^ @entry.around
+              ^^^^^ @entry.inside
+                    ^^^ @entry.around
+                    ^^^ @entry.inside
+    server = {
+    ^ @entry.around +2
+             ^ @entry.inside +2
+             ^ @fold +2
+        port = 80
+        ^^^^^^^^^ @entry.around
+               ^^ @entry.inside
+    }
+}

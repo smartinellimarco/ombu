@@ -1,0 +1,18 @@
+super + Return
+	kitty
+         ^ 0
+
+# by number
+super + {1-9,0}
+	bspc desktop \
+              ^ 8 eof
+		-f {1-9,10}
+                    ^ 0
+
+super + a
+         ^ 4 eof
+	b
+
+alt + @space
+	;date \
+		-u

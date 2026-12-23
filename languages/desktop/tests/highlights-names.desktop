@@ -1,0 +1,91 @@
+# The note taker
+^^^^^^^^^^^^^^^^ @comment.line
+[Desktop Entry]
+^ @punctuation.bracket
+ ^^^^^^^^^^^^^ @markup.heading
+              ^ @punctuation.bracket
+Type=Application
+^^^^ @variable.other.member
+    ^ @operator
+     ^^^^^^^^^^^ @constant.builtin
+Version=1.5
+^^^^^^^ @variable.other.member
+        ^^^ @constant.numeric.float
+Name=Notes
+^^^^ @variable.other.member
+     ^^^^^ @string
+Name[pt_BR.UTF-8@latin]=Notas
+     ^^ @string.special
+       ^ @punctuation.delimiter
+        ^^ @string.special
+          ^ @punctuation.delimiter
+           ^^^^^ @string.special
+                ^ @punctuation.delimiter
+                 ^^^^^ @string.special
+                        ^^^^^ @string
+Comment=Two lines\nand a \; that ends nothing
+^^^^^^^ @variable.other.member
+        ^^^^^^^^^ @string
+                 ^^ @constant.character.escape
+                   ^^^^^ @string
+                         ^^ @constant.character.escape
+                            ^^^^^^^^^^^^^^^^^ @string
+TryExec=notes
+^^^^^^^ @variable.other.member
+        ^^^^^ @string.special.path
+Exec=notes --open %U
+^^^^ @variable.other.member
+     ^^^^^ @function
+           ^^^^^^ @variable.parameter
+                  ^^ @constant.character.escape
+Path=/opt/notes/bin
+^^^^ @variable.other.member
+     ^^^^^^^^^^^^^^ @string.special.path
+Icon=notes
+^^^^ @variable.other.member
+     ^^^^^ @string
+Icon[es]=/usr/share/icons/notes.svg
+     ^^ @string.special
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+Terminal=false
+^^^^^^^^ @variable.other.member
+         ^^^^^ @constant.builtin.boolean
+StartupNotify = true
+^^^^^^^^^^^^^ @variable.other.member
+                ^^^^ @constant.builtin.boolean
+Categories=Office;TextTools;X-Notes;
+^^^^^^^^^^ @variable.other.member
+           ^^^^^^ @constant.builtin
+                 ^ @punctuation.delimiter
+                  ^^^^^^^^^ @constant.builtin
+                            ^^^^^^^ @string
+OnlyShowIn=GNOME;Sway;
+^^^^^^^^^^ @variable.other.member
+           ^^^^^ @constant.builtin
+                 ^^^^ @string
+MimeType=text/plain;text/markdown;
+^^^^^^^^ @variable.other.member
+         ^^^^^^^^^^ @string
+                    ^^^^^^^^^^^^^ @string
+Actions=New;
+^^^^^^^ @variable.other.member
+        ^^^ @string
+
+[Desktop Action New]
+ ^^^^^^^^^^^^^^^^^^ @markup.heading
+Exec=sh -c "notes; notes --new"
+     ^^ @function
+        ^^ @variable.parameter
+           ^^^^^^^^^^^^^^^^^^^^ @string
+X-Order=2
+^^^^^^^ @variable.other.member
+        ^ @constant.numeric.integer
+
+[Desktop Entry]
+Type=Link
+     ^^^^ @constant.builtin
+URL=https://notes.example/help
+^^^ @variable.other.member
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
+Categories=Utility
+           ^^^^^^^ @constant.builtin

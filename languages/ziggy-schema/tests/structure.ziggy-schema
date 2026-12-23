@@ -1,0 +1,57 @@
+$ = Message
+
+/// the first
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+^ @class.around +10
+^ @definition.struct +10
+/// of two
+struct Message {
+^ @fold +8
+       ^^^^^^^ @name
+    /// who
+    ^ @definition.field +1
+    ^ @entry.around +1
+    ^ @class.inside +6
+    ^^^^^^^ @comment.around
+    ^^^^^^^ @comment.inside
+    to: Address,
+    ^^ @name
+        ^^^^^^^ @entry.inside
+    size: int,
+    ^^^^ @name
+    ^^^^^^^^^ @definition.field
+    ^^^^^^^^^ @entry.around
+          ^^^ @entry.inside
+
+    struct Address {
+    ^ @class.around +2
+    ^ @definition.struct +2
+    ^ @fold +2
+           ^^^^^^^ @name
+        name: bytes,
+        ^^^^ @name
+        ^^^^^^^^^^^ @definition.field
+        ^^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^^^ @class.inside
+              ^^^^^ @entry.inside
+    }
+}
+
+union Date {
+^ @class.around +3
+^ @definition.enum +3
+^ @fold +3
+      ^^^^ @name
+    day: bytes,
+    ^ @class.inside +1
+    ^^^ @name
+    ^^^^^^^^^^ @definition.field
+    ^^^^^^^^^^ @entry.around
+         ^^^^^ @entry.inside
+    now,
+    ^^^ @definition.field
+    ^^^ @entry.around
+    ^^^ @name
+}

@@ -1,0 +1,42 @@
+# mine, over the ones of the system
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+include "%L"
+^^^^^^^ @keyword.control.import
+        ^ @string.special.path
+         ^^ @variable.builtin
+include "%H/.config/compose"
+         ^^ @variable.builtin
+           ^^^^^^^^^^^^^^^^^ @string.special.path
+<Multi_key> <period> <period>	: "…"	U2026	# an ellipsis
+^ @punctuation.bracket
+ ^^^^^^^^^ @constant.builtin
+          ^ @punctuation.bracket
+             ^^^^^^ @constant
+                              ^ @punctuation.delimiter
+                                ^^^ @string
+                                    ^^^^^ @constant
+                                          ^^^^^^^^^^^^^ @comment.line
+<dead_acute> <e> : "é" eacute
+ ^^^^^^^^^^ @constant.builtin
+              ^ @constant
+                   ^^^ @string
+                       ^^^^^^ @constant
+! Ctrl ~ Shift <a> : "\341"
+^ @operator
+  ^^^^ @keyword.storage.modifier
+       ^ @operator
+         ^^^^^ @keyword.storage.modifier
+                ^ @constant
+                     ^ @string
+                      ^^^^ @constant.character.escape
+None <b> : "\xe1"
+^^^^ @keyword.storage.modifier
+      ^ @constant
+            ^^^^ @constant.character.escape
+<Multi_key> <h> <i> : "say \"hi\""
+             ^ @constant
+                 ^ @constant
+                      ^^^^^^^^^^^^ @string
+<Multi_key> <x> : multiply
+             ^ @constant
+                  ^^^^^^^^ @constant

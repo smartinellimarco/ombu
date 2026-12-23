@@ -1,0 +1,6 @@
+# TODO: the photo
+  ^^^^ @comment
+.Person {
+    name 0 : string # FIXME
+                      ^^^^^ @comment
+}

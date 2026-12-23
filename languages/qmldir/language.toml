@@ -1,0 +1,8 @@
+files = ["qmldir"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "qmldir"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-qmldir"
+rev = "c57e00865a1a6f1cca83340d6dad91f13df55479"
+license = "MIT"

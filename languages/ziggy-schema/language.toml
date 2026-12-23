@@ -1,0 +1,13 @@
+names = ["ziggy_schema"]
+files = ["*.ziggy-schema"]
+comments = { line = ["///"] }
+indent = { width = 4, unit = "    " }
+formatter = { command = "ziggy", args = ["fmt", "--stdin-schema"] }
+servers = ["ziggy-schema"]
+
+[grammar]
+name = "ziggy_schema"
+git = "https://github.com/kristoff-it/ziggy"
+rev = "7fc62a537ba3e3a84287025b5b794e0cfaadef2f"
+path = "tree-sitter-ziggy-schema"
+license = "MIT"

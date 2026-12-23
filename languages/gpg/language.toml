@@ -1,0 +1,7 @@
+names = ["gnupg", "gpg-config"]
+files = [".gnupg/options", "gnupg/options.skel", "gpg.conf"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "gpg"
+license = "MIT"

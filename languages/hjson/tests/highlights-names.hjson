@@ -1,0 +1,40 @@
+{
+  # who
+  ^^^^^ @comment.line
+  // where
+  ^^^^^^^^ @comment.line
+  /* and
+  ^^^^^^ @comment.block
+     when */
+     ^^^^^^^ @comment.block
+  "name": "a \"b\"\u00e9"
+  ^^^^^^ @variable.other.member
+          ^^^ @string
+             ^^ @constant.character.escape
+               ^ @string
+                ^^^^^^^^ @constant.character.escape
+                        ^ @string
+  'port': 8080,
+  ^^^^^^ @variable.other.member
+          ^^^^ @constant.numeric.integer
+  "ratio": -1.5e3
+  ^^^^^^^ @variable.other.member
+           ^^^^^^ @constant.numeric.float
+  "tags": [
+  ^^^^^^ @variable.other.member
+    'x'
+    ^^^ @string
+    true, false
+    ^^^^ @constant.builtin.boolean
+          ^^^^^ @constant.builtin.boolean
+    null
+    ^^^^ @constant.builtin
+  ]
+  "text": '''
+  ^^^^^^ @variable.other.member
+          ^^^ @string
+    as it is
+    ^^^^^^^^ @string
+    '''
+    ^^^ @string
+}

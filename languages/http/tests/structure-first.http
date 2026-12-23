@@ -1,0 +1,17 @@
+GET https://example.org
+^ @definition.section +2
+^ @fold +2
+^ @function.around +2
+^ @function.inside +2
+    ^^^^^^^^^^^^^^^^^^^ @name
+Accept: text/html
+^^^^^^^^^^^^^^^^^ @entry.around
+        ^^^^^^^^^ @entry.inside
+
+### Two
+^ @definition.section +1
+^ @fold +1
+^ @function.around +1
+    ^^^ @name
+GET https://example.org
+^^^^^^^^^^^^^^^^^^^^^^^ @function.inside

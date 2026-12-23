@@ -1,0 +1,78 @@
+module a {
+^ @class.around +20
+^ @definition.module +20
+       ^ @name
+         ^ @class.inside +20
+         ^ @fold +20
+  // the first
+  ^ @comment.around +1
+  ^ @fold +1
+  ^^^^^^^^^^^^ @comment.inside
+  // of two
+  ^^^^^^^^^ @comment.inside
+  feature b;
+  ^^^^^^^^^^ @definition.constant
+  ^^^^^^^^^^ @entry.around
+          ^ @entry.inside
+          ^ @name
+  typedef c {
+  ^ @class.around +2
+  ^ @definition.type +2
+  ^ @entry.around +2
+          ^ @entry.inside
+          ^ @name
+            ^ @class.inside +2
+            ^ @fold +2
+    type string;
+    ^^^^^^^^^^^^ @entry.around
+         ^^^^^^ @entry.inside
+  }
+  extension d;
+  ^^^^^^^^^^^^ @definition.macro
+  ^^^^^^^^^^^^ @entry.around
+            ^ @entry.inside
+            ^ @name
+  container e {
+  ^ @class.around +6
+  ^ @definition.struct +6
+  ^ @entry.around +6
+            ^ @entry.inside
+            ^ @name
+              ^ @class.inside +6
+              ^ @fold +6
+    description "it
+    ^ @entry.around +1
+                ^ @entry.inside +1
+                ^ @fold +1
+      is";
+    leaf f {
+    ^ @definition.field +2
+    ^ @entry.around +2
+         ^ @entry.inside
+         ^ @name
+           ^ @fold +2
+      type c;
+      ^^^^^^^ @entry.around
+           ^ @entry.inside
+    }
+  }
+  rpc g {
+  ^ @definition.function +4
+  ^ @entry.around +4
+  ^ @function.around +4
+      ^ @entry.inside
+      ^ @name
+        ^ @fold +4
+        ^ @function.inside +4
+    input {
+          ^ @fold +2
+      leaf h { type c; }
+      ^^^^^^^^^^^^^^^^^^ @definition.field
+      ^^^^^^^^^^^^^^^^^^ @entry.around
+           ^ @entry.inside
+           ^ @name
+               ^^^^^^^ @entry.around
+                    ^ @entry.inside
+    }
+  }
+}

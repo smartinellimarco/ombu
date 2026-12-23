@@ -1,0 +1,51 @@
+$ = Message
+^ @variable.builtin
+  ^ @operator
+    ^^^^^^^ @type
+
+/// what is sent
+^^^^^^^^^^^^^^^^ @comment.line.documentation
+struct Message {
+^^^^^^ @keyword.storage.type
+               ^ @punctuation.bracket
+    /// who gets it
+    ^^^^^^^^^^^^^^^ @comment.line.documentation
+    to: []Address,
+    ^^ @variable.other.member
+      ^ @punctuation.delimiter
+        ^^ @punctuation.bracket
+          ^^^^^^^ @type
+                 ^ @punctuation.delimiter
+    body: bytes,
+    ^^^^ @variable.other.member
+          ^^^^^ @type.builtin
+    size: int,
+    ^^^^ @variable.other.member
+          ^^^ @type.builtin
+    ratio: float,
+    ^^^^^ @variable.other.member
+           ^^^^^ @type.builtin
+    urgent: ?bool,
+    ^^^^^^ @variable.other.member
+            ^ @operator
+             ^^^^ @type.builtin
+    headers: {:}any,
+    ^^^^^^^ @variable.other.member
+             ^^^ @punctuation.bracket
+                ^^^ @type.builtin
+
+    struct Address {
+        name: bytes,
+        ^^^^ @variable.other.member
+    }
+    ^ @punctuation.bracket
+}
+
+union Date {
+^^^^^ @keyword.storage.type
+      ^^^^ @type
+    day: bytes,
+    ^^^ @type.enum.variant
+    now,
+    ^^^ @type.enum.variant
+}

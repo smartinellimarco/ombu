@@ -1,7 +1,7 @@
 names = ["dosini", "cfg", "conf"]
 files = [
-    "*.ini", "*.desktop", "mimeapps.list", ".editorconfig", ".npmrc", "hgrc", "npmrc",
-    "rclone.conf", ".aws/config", "*.cfg", "*.directory", ".wslconfig", ".buckconfig",
+    "*.ini", ".npmrc", "hgrc", "npmrc",
+    "rclone.conf", ".aws/config", "*.cfg", ".wslconfig", ".buckconfig",
     ".buckconfig.local", ".buckconfig.d/*", "/etc/buckconfig", "/etc/buckconfig.d/*", "aerc/*.conf",
     "*.cnf", "*.url", "*.lektorproject", ".codespellrc", ".coveragerc", ".flake8", ".gitreview",
     ".perlcriticrc", ".pylintrc", "pylintrc", "pip.conf", "setup.cfg", "pudb.cfg", ".pypirc",

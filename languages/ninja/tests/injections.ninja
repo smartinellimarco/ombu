@@ -1,0 +1,7 @@
+# TODO: split it
+  ^^^^ @comment
+rule cc
+  command = clang -c $in -o $out && echo done
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @bash
+  description = echo $out
+                ^^^^ @ninja

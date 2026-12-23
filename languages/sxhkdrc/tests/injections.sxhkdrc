@@ -1,0 +1,5 @@
+# TODO: the sound
+  ^^^^ @comment
+super + a
+	echo a && b
+ ^^^^^^^^^^^ @bash

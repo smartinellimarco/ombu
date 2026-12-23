@@ -1,0 +1,13 @@
+$if Bash
+    set bell-style none
+    $if term=xterm
+        "\ep": "a"
+
+        "\en": "b"
+    $endif
+$else
+    # nothing
+$endif
+$if mode=vi
+           ^ 4 eof
+$endif

@@ -1,0 +1,24 @@
+# the first
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^^^ @comment.inside
+# of two
+^^^^^^^^ @comment.inside
+super + Return
+^ @definition.function +1
+^ @entry.around +1
+^ @fold +1
+^^^^^^^^^^^^^^ @name
+	kitty
+ ^^^^^ @entry.inside
+
+super + a
+^ @definition.function +2
+^ @entry.around +2
+^ @fold +2
+^^^^^^^^^ @name
+	b \
+ ^ @entry.inside +1
+		c
+  ^ @parameter.around
+  ^ @parameter.inside

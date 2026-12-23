@@ -1,0 +1,7 @@
+files = ["*.hjson"]
+comments = { line = ["#", "//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "hjson"
+license = "MIT"

@@ -1,0 +1,10 @@
+include README.md \
+    LICENSE \
+    NOTICE
+include docs \
+            ^ 4
+
+prune build
+include *.md \
+              ^ 4 eof
+    *.py
