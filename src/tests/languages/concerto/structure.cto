@@ -1,0 +1,30 @@
+namespace a
+
+// b
+^^^^ @comment.around
+^^^^ @comment.inside
+concept C {
+^ @class.around +3
+^ @definition.class +3
+        ^ @name
+          ^ @fold +3
+  o String d
+  ^ @class.inside +1
+  ^^^^^^^^^^ @entry.around
+           ^ @entry.inside
+  --> E f
+  ^^^^^^^ @entry.around
+        ^ @entry.inside
+}
+@g(1, "h")
+^ @class.around +1
+^ @definition.enum +1
+   ^ @parameter.inside
+   ^^ @parameter.around
+      ^^^ @parameter.around
+      ^^^ @parameter.inside
+enum I { o J }
+     ^ @name
+         ^^^ @class.inside
+         ^^^ @entry.around
+           ^ @entry.inside

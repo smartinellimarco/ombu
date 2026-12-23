@@ -1,0 +1,10 @@
+namespace a
+
+concept B {
+  o String c
+  o Integer d
+}
+
+enum E {
+  o F
+}
