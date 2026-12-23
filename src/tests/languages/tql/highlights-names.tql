@@ -1,0 +1,57 @@
+---
+^^^ @punctuation.special
+a: 1
+---
+// c
+^^^^ @comment.line
+let $x = 1 + 2s
+^^^ @keyword.storage.type
+    ^^ @variable
+       ^ @operator
+         ^ @constant.numeric
+           ^ @operator
+             ^^ @constant.numeric
+from "a.json" {
+^^^^ @function
+     ^^^^^^^^ @string
+              ^ @punctuation.bracket
+  read_json
+}
+where src_ip == 10.0.0.1 and not (x in 10.0.0.0/8)
+      ^^^^^^ @variable
+                ^^^^^^^^ @constant.numeric
+                         ^^^ @keyword.operator
+                             ^^^ @keyword.operator
+                                    ^^ @keyword.operator
+                                       ^^^^^^^^^^ @constant.numeric
+x.y = foo(1, a=2).bar()
+^ @variable.other.member
+ ^ @punctuation.delimiter
+      ^^^ @function
+             ^ @variable.parameter
+                  ^^^ @function.method
+if a == null { drop b } else { pass }
+^^ @keyword.control.conditional
+        ^^^^ @constant.builtin
+                        ^^^^ @keyword.control.conditional
+match x { 1 | 2 => { a } _ if b => { c } }
+^^^^^ @keyword.control.conditional
+            ^ @operator
+                ^^ @operator
+                         ^ @variable.builtin
+$y = this[0]
+     ^^^^ @variable.builtin
+@name = f"hi {x}"
+^ @variable.builtin
+        ^^^^^ @string
+             ^ @punctuation.special
+               ^ @punctuation.special
+z = {a: 1, "b": [1, true], ...r}
+     ^ @variable.other.member
+      ^ @punctuation.delimiter
+           ^^^ @variable.other.member
+                    ^^^^ @constant.builtin.boolean
+                           ^^^ @operator
+map xs, x => x + 1
+        ^ @variable.parameter
+             ^ @variable.parameter

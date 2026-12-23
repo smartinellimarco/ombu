@@ -1,0 +1,30 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+let $b = [1, 2]
+^^^^^^^^^^^^^^^ @entry.around
+         ^^^^^^ @entry.inside
+          ^ @entry.inside
+          ^^ @entry.around
+             ^ @entry.around
+             ^ @entry.inside
+c d, e {
+  ^ @parameter.inside
+  ^^ @parameter.around
+     ^ @parameter.around
+     ^ @parameter.inside
+       ^ @class.around +2
+       ^ @fold +2
+  f(1, g)
+  ^^^^^^^ @class.inside
+   ^^^^^^ @parameter.around
+   ^^^^^^ @parameter.inside
+}
+h = {i: 1, j: 2}
+     ^^^^ @entry.around
+     ^^^^ @entry.inside
+     ^^^^^ @entry.around
+        ^ @entry.inside
+           ^^^^ @entry.around
+           ^^^^ @entry.inside
+              ^ @entry.inside
