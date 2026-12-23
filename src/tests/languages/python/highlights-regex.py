@@ -1,0 +1,19 @@
+import re
+
+re_test = re.compile(r"^(?P<year>\d{4}) (?P<day>\d) \w\s{,3}$")
+                                     ^ @string
+re_test = re.compile(
+    # comment
+      ^ @comment.line
+    r"^(?P<year>\d{4}){1}"
+      ^ @string
+    # comment
+      ^ @comment.line
+    r"(?P<day>\d) \w\s{,3}"
+      ^ @string
+    # comment
+      ^ @comment.line
+)
+# interpolation
+print("foo %s bar %d" % ("arg1", 2))
+           ^ @string

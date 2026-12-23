@@ -1,0 +1,24 @@
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+
+((comment) @injection.content
+ (#set! injection.language "comment"))
+
+((call
+  function: (attribute
+    object: (identifier) @_module
+    attribute: (identifier) @_name)
+  arguments: (argument_list
+    .
+    (comment)*
+    .
+    [
+      (string
+        (string_content) @injection.content)
+      (concatenated_string
+        (string
+          (string_content) @injection.content))
+    ]))
+  (#any-of? @_module "re" "regex")
+  (#any-of? @_name
+    "compile" "findall" "finditer" "fullmatch" "match" "search" "split" "sub" "subn")
+  (#set! injection.language "regex"))
