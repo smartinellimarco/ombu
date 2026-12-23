@@ -50,8 +50,22 @@
   (dict_literal)
   (function_call)
   (list_literal)
+  (render_expression)
+  (statement)
   (tuple_literal)
 ] @indent
+
+(statement
+  [
+    "%}"
+    "-%}"
+  ] @outdent)
+
+(render_expression
+  [
+    "-}}"
+    "}}"
+  ] @outdent)
 
 [
   "]"

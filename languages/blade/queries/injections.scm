@@ -49,5 +49,5 @@
 ; @servers and @task are Envoy's
 ((envoy
   (text) @injection.content)
-  (#set! injection.combined)
+  (#set! injection.combined "parent")
   (#set! injection.language "bash"))

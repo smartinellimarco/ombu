@@ -20,4 +20,10 @@
   (directive_end)
 ] @outdent
 
+(php_statement
+  [
+    "!!}"
+    "}}"
+  ] @outdent)
+
 (php_only) @opaque
