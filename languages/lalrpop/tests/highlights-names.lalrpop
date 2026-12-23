@@ -1,0 +1,227 @@
+#![allow(clippy::all)]
+   ^^^^^ @attribute
+         ^^^^^^ @attribute
+                 ^^^ @attribute
+use std::str::FromStr;
+^^^ @keyword.control.import
+    ^^^ @namespace
+         ^^^ @namespace
+              ^^^^^^^ @type
+use crate::ast::{Expr, Op};
+^^^ @keyword.control.import
+    ^^^^^ @keyword
+           ^^^ @namespace
+                 ^^^^ @type
+                       ^^ @type
+
+#[LALR]
+  ^^^^ @attribute
+// The grammar of a sum
+^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+grammar<'input, T>(scale: i32, names: &'input mut Vec<T>) where T: Clone + 'input;
+^^^^^^^ @keyword.storage.modifier
+        ^^^^^^ @label
+                ^ @type.parameter
+                   ^^^^^ @variable.parameter
+                          ^^^ @type.builtin
+                               ^^^^^ @variable.parameter
+                                      ^ @operator
+                                       ^^^^^^ @label
+                                              ^^^ @keyword.storage.modifier
+                                                  ^^^ @type
+                                                      ^ @type
+                                                          ^^^^^ @keyword
+                                                                ^ @type
+                                                                   ^^^^^ @type
+                                                                         ^ @operator
+                                                                           ^^^^^^ @label
+
+match {
+^^^^^ @keyword.control.conditional
+    "let", r"[0-9]+" => NUM,
+    ^^^^^ @string
+           ^^ @string
+              ^ @constant.character
+               ^ @operator
+                ^ @constant.character
+                  ^ @operator
+                   ^ @string
+                     ^^ @operator
+                        ^^^ @constant
+    r#"b"[^"]*""# => "bytes",
+    ^^^ @string
+       ^^ @string.regexp
+          ^ @operator
+           ^ @constant.character
+             ^ @operator
+              ^^^ @string
+                  ^^ @operator
+                     ^^^^^^^ @string
+    r"\s*" => { }
+    ^^ @string
+      ^^ @constant.character.escape
+        ^ @operator
+         ^ @string
+           ^^ @operator
+} else {
+  ^^^^ @keyword.control.conditional
+    _
+    ^ @constant.builtin
+}
+
+extern {
+^^^^^^ @keyword.storage.modifier
+    type Location = usize;
+    ^^^^ @keyword.storage.type
+         ^^^^^^^^ @type
+                  ^ @operator
+                    ^^^^^ @type.builtin
+
+    enum Token<'input> {
+    ^^^^ @keyword.storage.type
+         ^^^^^ @type
+               ^^^^^^ @label
+        "+" => Token::Plus,
+        ^^^ @string
+            ^^ @operator
+               ^^^^^ @namespace
+                      ^^^^ @type.enum.variant
+        ID => Token::Id(<&'input str>),
+        ^^ @constant
+           ^^ @operator
+              ^^^^^ @namespace
+                     ^^ @type.enum.variant
+                         ^ @operator
+                          ^^^^^^ @label
+                                 ^^^ @type.builtin
+        "x" => Token::Pair { at: _, .. },
+        ^^^ @string
+            ^^ @operator
+               ^^^^^ @namespace
+                      ^^^^ @type.enum.variant
+                             ^^ @variable.other.member
+                                 ^ @constant.builtin
+                                    ^^ @operator
+    }
+}
+
+/* All of them */
+^^^^^^^^^^^^^^^^^ @comment.block
+#[inline]
+  ^^^^^^ @attribute
+pub Comma<E>: Vec<E> = <v:(<E> ",")*> <last:E?> => { let mut v = v; v.extend(last); v };
+^^^ @keyword.storage.modifier
+    ^^^^^ @function
+          ^ @type.parameter
+              ^^^ @type
+                  ^ @type.parameter
+                     ^ @operator
+                        ^ @variable
+                            ^ @type.parameter
+                               ^^^ @string
+                                   ^ @operator
+                                       ^^^^ @variable
+                                            ^ @type.parameter
+                                             ^ @operator
+                                                ^^ @operator
+                                                     ^^^ @keyword.storage.type
+                                                         ^^^ @keyword.storage.modifier.mut
+                                                             ^ @variable.mutable
+                                                               ^ @operator
+                                                                 ^ @variable.mutable
+                                                                    ^ @variable.mutable
+                                                                      ^^^^^^ @function.method
+                                                                             ^^^^ @variable
+                                                                                    ^ @variable.mutable
+
+pub(crate) Expr: Box<Expr> = {
+^^^ @keyword.storage.modifier
+    ^^^^^ @type
+           ^^^^ @function
+                 ^^^ @type
+                     ^^^^ @type
+                           ^ @operator
+    #[precedence(level = "1")] #[assoc(side = "left")]
+      ^^^^^^^^^^ @attribute
+                 ^^^^^ @attribute
+                       ^ @operator
+                         ^^^ @string
+                                 ^^^^^ @attribute
+                                       ^^^^ @attribute
+                                            ^ @operator
+                                              ^^^^^^ @string
+    <l:Expr> "+" <r:Expr> => Box::new(Expr::Op(l, Op::Add, r)),
+     ^ @variable
+       ^^^^ @function
+             ^^^ @string
+                  ^ @variable
+                    ^^^^ @function
+                          ^^ @operator
+                             ^^^ @type
+                                  ^^^ @function
+                                      ^^^^ @type
+                                            ^^ @type.enum.variant
+                                               ^ @variable
+                                                  ^^ @type
+                                                      ^^^ @type.enum.variant
+                                                           ^ @variable
+    <mut n:NUM> if Mode == "fast" => Expr::Number(n * scale, "a\n"),
+     ^^^ @keyword.storage.modifier
+         ^ @variable
+           ^^^ @constant
+                ^^ @keyword.control.conditional
+                   ^^^^ @variable
+                        ^^ @operator
+                           ^^^^^^ @string
+                                  ^^ @operator
+                                     ^^^^ @type
+                                           ^^^^^^ @type.enum.variant
+                                                  ^ @variable
+                                                    ^ @operator
+                                                      ^^^^^ @variable
+                                                             ^^ @string
+                                                               ^^ @constant.character.escape
+                                                                 ^ @string
+    <(a, b): Pair> <start: @L> Comma<"x"> `odd` =>? Err(start),
+      ^ @variable
+         ^ @variable
+             ^^^^ @function
+                    ^^^^^ @variable
+                           ^^ @constant.builtin
+                               ^^^^^ @function.macro
+                                     ^^^ @string
+                                          ^^^^^ @function
+                                                ^^^ @operator
+                                                    ^^^ @type.enum.variant
+                                                        ^^^^^ @variable
+    <Num> => foo(<>),
+     ^^^ @function
+          ^^ @operator
+             ^^^ @function
+                 ^^ @variable.builtin
+    ! => vec![],
+    ^ @constant.builtin
+      ^^ @operator
+         ^^^^ @function.macro
+    => (),
+    ^^ @operator
+};
+
+Pos: #Comma<Expr># = @R => <>;
+^^^ @function
+      ^^^^^ @function.macro
+            ^^^^ @function
+                   ^ @operator
+                     ^^ @constant.builtin
+                        ^^ @operator
+                           ^^ @variable.builtin
+At: dyn Fn(i32) -> [String] = "a" =>@L;
+^^ @function
+    ^^^ @keyword.storage.modifier
+        ^^ @type
+           ^^^ @type.builtin
+                ^^ @operator
+                    ^^^^^^ @type.builtin
+                            ^ @operator
+                              ^^^ @string
+                                  ^^^^ @constant.builtin

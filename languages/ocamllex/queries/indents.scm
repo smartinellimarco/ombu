@@ -1,0 +1,30 @@
+[
+  (lexer_case)
+  (lexer_entry)
+  (named_regexp)
+  (parenthesized_regexp)
+  (refill_handler)
+] @indent
+
+(lexer_case
+  (action) @indent)
+
+(lexer_case
+  (action
+    "}" @outdent))
+
+[
+  (parenthesized_regexp
+    ")" @outdent)
+  (refill_handler
+    "}" @outdent)
+]
+
+; | "a"
+; | "b" { ... }
+((regexp_alternative
+  "|" @outdent)
+  (#has-ancestor? @outdent lexer_case)
+  (#not-has-ancestor? @outdent parenthesized_regexp))
+
+(comment) @opaque

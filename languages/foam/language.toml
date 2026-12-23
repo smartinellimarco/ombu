@@ -1,0 +1,20 @@
+names = ["openfoam", "foamdict"]
+files = [
+    "*Dict", "fvConstraints", "fvModels", "fvSchemes", "fvSolution",
+    { glob = "*.foam", contains = '(?m)^FoamFile\b' },
+    { glob = "*Properties", contains = '(?m)^FoamFile\b' },
+    { glob = "0/{*,*/*}", contains = '(?m)^FoamFile\b' },
+    { glob = "0.orig/{*,*/*}", contains = '(?m)^FoamFile\b' },
+    { glob = "constant/{*,*/*}", contains = '(?m)^FoamFile\b' },
+    { glob = "polyMesh/*", contains = '(?m)^FoamFile\b' },
+    { glob = "system/{*,*/*}", contains = '(?m)^FoamFile\b' },
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["system/controlDict", "Allrun"]
+servers = ["foam-ls"]
+language-id = "foam"
+
+[grammar]
+name = "foam"
+license = "MIT"

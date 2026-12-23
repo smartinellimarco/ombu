@@ -1,0 +1,9 @@
+files = ["*.lalrpop"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["<", ">"], ["\"", "\""], ["`", "`"]]
+roots = ["Cargo.toml", "Cargo.lock"]
+
+[grammar]
+name = "lalrpop"
+license = "MIT"

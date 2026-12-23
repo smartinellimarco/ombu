@@ -1,0 +1,133 @@
+; Sends a bit
+^^^^^^^^^^^^^ @comment.line
+// and waits
+^^^^^^^^^^^^ @comment.line
+/* for the clock */
+^^^^^^^^^^^^^^^^^^^ @comment.block
+.define public SPEED (0x10 * -2 + 0b11)
+^^^^^^^ @keyword.directive
+        ^^^^^^ @keyword
+               ^^^^^ @constant
+                      ^^^^ @constant.numeric.integer
+                           ^ @operator
+                             ^ @operator
+                              ^ @constant.numeric.integer
+                                ^ @operator
+                                  ^^^^ @constant.numeric.integer
+.pio_version RP2350
+^^^^^^^^^^^^ @keyword.directive
+             ^^^^^^ @constant.builtin
+
+.program blink
+^^^^^^^^ @keyword.directive
+         ^^^^^ @namespace
+.side_set 1 opt pindirs
+^^^^^^^^^ @keyword.directive
+          ^ @constant.numeric.integer
+            ^^^ @constant.builtin
+                ^^^^^^^ @constant.builtin
+.lang_opt python out_init = pico.PIO.OUT_HIGH
+^^^^^^^^^ @keyword.directive
+          ^^^^^^ @string.special
+                 ^^^^^^^^ @variable.other.member
+                          ^ @operator
+                            ^^^^^^^^^^^^^^^^^ @string
+.lang_opt python bits = 8
+^^^^^^^^^ @keyword.directive
+          ^^^^^^ @string.special
+                 ^^^^ @variable.other.member
+                      ^ @operator
+                        ^ @constant.numeric.integer
+.fifo txrx
+^^^^^ @keyword.directive
+      ^^^^ @constant.builtin
+.mov_status txfifo < 3
+^^^^^^^^^^^ @keyword.directive
+            ^^^^^^ @constant.builtin
+                   ^ @operator
+                     ^ @constant.numeric.integer
+.clock_div 1.5
+^^^^^^^^^^ @keyword.directive
+           ^^^ @constant.numeric.float
+.wrap_target
+^^^^^^^^^^^^ @keyword.directive
+public entry:
+^^^^^^ @keyword
+       ^^^^^ @label
+    pull ifempty noblock side 0 [SPEED - 1]
+    ^^^^ @function.builtin
+         ^^^^^^^ @keyword.storage.modifier
+                 ^^^^^^^ @keyword.storage.modifier
+                         ^^^^ @keyword
+                              ^ @constant.numeric.integer
+                                 ^^^^^ @constant
+                                       ^ @operator
+                                         ^ @constant.numeric.integer
+again: OUT PINS, 1
+^^^^^ @label
+       ^^^ @function.builtin
+           ^^^^ @variable.builtin
+                 ^ @constant.numeric.integer
+    jmp !x again
+    ^^^ @function.builtin
+        ^ @operator
+         ^ @variable.builtin
+           ^^^^^ @label
+    jmp x-- entry
+    ^^^ @function.builtin
+        ^ @variable.builtin
+         ^^ @operator
+            ^^^^^ @label
+    jmp x != y (entry)
+    ^^^ @function.builtin
+        ^ @variable.builtin
+          ^^ @operator
+             ^ @variable.builtin
+                ^^^^^ @label
+    mov isr, ::osr
+    ^^^ @function.builtin
+        ^^^ @variable.builtin
+             ^^ @operator
+               ^^^ @variable.builtin
+    mov rxfifo[y], isr
+    ^^^ @function.builtin
+        ^^^^^^ @variable.builtin
+               ^ @variable.builtin
+                   ^^^ @variable.builtin
+    wait 1 irq next 3
+    ^^^^ @function.builtin
+         ^ @constant.numeric.integer
+           ^^^ @variable.builtin
+               ^^^^ @keyword.storage.modifier
+                    ^ @constant.numeric.integer
+    wait 0 jmppin + 2
+    ^^^^ @function.builtin
+         ^ @constant.numeric.integer
+           ^^^^^^ @variable.builtin
+                  ^ @operator
+                    ^ @constant.numeric.integer
+    irq wait 0 rel
+    ^^^ @function.builtin
+        ^^^^ @keyword.storage.modifier
+             ^ @constant.numeric.integer
+               ^^^ @keyword.storage.modifier
+    set pindirs, one
+    ^^^ @function.builtin
+        ^^^^^^^ @variable.builtin
+                 ^^^ @constant.numeric.integer
+.wrap
+^^^^^ @keyword.directive
+
+% c-sdk {
+^ @keyword.directive
+  ^^^^^ @string.special
+static inline int speed(void) { return blink_SPEED; }
+^^^^^^ @keyword.storage.modifier
+       ^^^^^^ @keyword.storage.modifier
+              ^^^ @type.builtin
+                  ^^^^^ @function
+                        ^^^^ @type.builtin
+                                ^^^^^^ @keyword.control.return
+                                       ^^^^^^^^^^^ @variable
+%}
+^^ @keyword.directive

@@ -1,0 +1,32 @@
+*store.txt*	For Store
+^ @fold +1
+^^^^^^^^^^^ @definition.constant
+ ^^^^^^^^^ @name
+
+==============================================================================
+^ @definition.section +1
+^ @fold +2
+1. Usage						*store-usage*
+^^^^^^^^ @name
+              ^^^^^^^^^^^^^ @definition.constant
+               ^^^^^^^^^^^ @name
+
+:Store {name}					*:Store*
+^ @fold +4
+                  ^^^^^^^^ @definition.constant
+                   ^^^^^^ @name
+			Keeps {name}. >vim
+                 ^ @fold +2
+                 ^ @function.around +2
+	:Store a
+^ @function.inside +1
+	:Store b
+<
+- One of them,
+^ @entry.around +1
+^ @fold +2
+  ^ @entry.inside +1
+  in two lines
+- Another
+^^^^^^^^^ @entry.around
+  ^^^^^^^ @entry.inside

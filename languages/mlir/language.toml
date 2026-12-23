@@ -1,0 +1,9 @@
+files = ["*.mlir"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+roots = [".git"]
+servers = ["mlir-lsp-server"]
+
+[grammar]
+name = "mlir"
+license = "MIT"

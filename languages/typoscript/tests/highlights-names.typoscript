@@ -1,0 +1,151 @@
+# The page of the store
+^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+/* and
+^^^^^^ @comment.block
+   its menu */
+   ^^^^^^^^^^^ @comment.block
+@import 'EXT:store/Configuration/TypoScript/setup.typoscript'
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+<INCLUDE_TYPOSCRIPT: source="FILE:EXT:store/a.ts" condition="[1]">
+^^^^^^^^^^^^^^^^^^^^^ @keyword.control.import
+                     ^^^^^^ @attribute
+                           ^ @operator
+                            ^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+                                                  ^^^^^^^^^ @attribute
+                                                           ^ @operator
+                                                            ^^^^^ @string.special.path
+                                                                 ^ @operator
+page = PAGE
+^^^^ @variable.builtin
+     ^ @operator
+       ^^^^ @type
+page.10 {
+^^^^ @variable.builtin
+     ^^ @variable.other.member
+    value = Welcome to {$store.name ?? $name} today
+    ^^^^^ @variable.other.member
+          ^ @operator
+            ^^^^^^^^^^ @string
+                         ^^^^^^^^^^ @variable
+                                    ^^ @operator
+                                        ^^^^ @variable
+                                              ^^^^^ @string
+    value.wrap = <b>|</b> # it is text
+    ^^^^^ @variable.other.member
+          ^^^^ @variable.other.member
+               ^ @operator
+                 ^^^^^^^^^^^^^^^^^^^^^ @string
+    typeNum = 10
+    ^^^^^^^ @variable.other.member
+            ^ @operator
+              ^^ @constant.numeric.integer
+    ratio = -1.5
+    ^^^^^ @variable.other.member
+          ^ @operator
+            ^^^^ @constant.numeric.float
+    hidden = false
+    ^^^^^^ @variable.other.member
+           ^ @operator
+             ^^^^^ @constant.builtin.boolean
+    items := addToList(1, {$more}, a(b))
+    ^^^^^ @variable.other.member
+          ^^ @operator
+             ^^^^^^^^^ @function.builtin
+                       ^ @string
+                            ^^^^ @variable
+                                   ^ @string
+                                     ^ @string
+    items := remove() // the last one
+    ^^^^^ @variable.other.member
+          ^^ @operator
+             ^^^^^^ @function
+                      ^^^^^^^^^^^^^^^ @comment.line
+    other >
+    ^^^^^ @variable.other.member
+          ^ @operator
+    30 < lib.menu.10
+    ^^ @variable.other.member
+       ^ @operator
+         ^^^ @variable.builtin
+             ^^^^ @variable.other.member
+                  ^^ @variable.other.member
+    40 =< .menu
+    ^^ @variable.other.member
+       ^^ @operator
+           ^^^^ @variable.other.member
+    50.dataProcessing.a\.b = [|]
+    ^^ @variable.other.member
+       ^^^^^^^^^^^^^^ @variable.other.member
+                      ^^^^ @variable.other.member
+                           ^ @operator
+                             ^^^ @string
+    text.value (
+    ^^^^ @variable.other.member
+         ^^^^^ @variable.other.member
+        Hello, {$name}
+        ^^^^^^^ @string
+                 ^^^^ @variable
+        (it is open)
+        ^^^^^^^^^^^^ @string
+    )
+    one ( line )
+    ^^^ @variable.other.member
+        ^^^^^^^^ @string
+}
+
+[page["uid"] == 1 && not (site("identifier") matches "/^a{1}\d/")]
+^ @keyword.control.conditional
+ ^^^^ @variable.builtin
+      ^^^^^ @string
+             ^^ @operator
+                ^ @constant.numeric.integer
+                  ^^ @operator
+                     ^^^ @keyword.operator
+                          ^^^^ @function.builtin
+                               ^^^^^^^^^^^^ @string
+                                             ^^^^^^^ @keyword.operator
+                                                     ^^^^^^^ @string
+                                                            ^^ @constant.character.escape
+                                                              ^^ @string
+                                                                 ^ @keyword.control.conditional
+    config.no_cache = 1
+    ^^^^^^ @variable.builtin
+           ^^^^^^^^ @variable.other.member
+                    ^ @operator
+                      ^ @constant.numeric.integer
+[ELSE]
+^^^^^^ @keyword.control.conditional
+    config.no_cache = 0
+    ^^^^^^ @variable.builtin
+           ^^^^^^^^ @variable.other.member
+                    ^ @operator
+                      ^ @constant.numeric.integer
+[end]
+ ^^^ @keyword.control.conditional
+[request?.getQueryParams()['a'] in [1, 2.5, null, true] ? {a: 'b'} : -date("j") ~ "{$b}"]
+^ @keyword.control.conditional
+ ^^^^^^^ @variable.builtin
+          ^^^^^^^^^^^^^^ @function.method
+                           ^^^ @string
+                                ^^ @keyword.operator
+                                    ^ @constant.numeric.integer
+                                       ^^^ @constant.numeric.float
+                                            ^^^^ @constant.builtin
+                                                  ^^^^ @constant.builtin.boolean
+                                                        ^ @operator
+                                                           ^ @variable.other.member
+                                                              ^^^ @string
+                                                                     ^ @operator
+                                                                      ^^^^ @function.builtin
+                                                                           ^^^ @string
+                                                                                ^ @operator
+                                                                                  ^^^^^^ @string
+                                                                                        ^ @keyword.control.conditional
+lib.a = 1
+^^^ @variable.builtin
+    ^ @variable.other.member
+      ^ @operator
+        ^ @constant.numeric.integer
+[global]
+ ^^^^^^ @keyword.control.conditional

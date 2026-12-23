@@ -1,0 +1,42 @@
+
+store.o:     file format elf64-x86-64
+
+SYMBOL TABLE:
+^ @fold +2
+0000000000000000 g     F .text	0000000000000022 count
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+0000000000000000         *UND*	0000000000000000 put
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+
+Contents of section .rodata:
+^ @fold +1
+ 2000 01000200 73746f72 65002573 0a000000  ....store.%s....
+
+Disassembly of section .text:
+^ @class.around +8
+^ @definition.section +8
+^ @fold +8
+                       ^^^^^ @name
+
+0000000000401000 <count>:
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+^ @class.inside +6
+                  ^^^^^ @name
+  401000:	55                   	push   %rbp
+  ^ @function.inside +1
+                                       ^^^^ @parameter.around
+                                       ^^^^ @parameter.inside
+  401001:	c3                   	ret
+
+0000000000401010 <main>:
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+                  ^^^^ @name
+main():
+^ @function.inside +1
+  401010:	c3                   	ret

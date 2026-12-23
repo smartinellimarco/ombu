@@ -1,0 +1,11 @@
+Dump of assembler code for function main:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @objdump
+   0x0000000000401136 <+0>:	push   %rbp
+   ^^^^^^^^^^^^^^^^^^^^^^^^^ @objdump
+                            ^^^^^^^^^^^ @gas
+=> 0x0000000000401141 <+11>:	call   0x401030 <puts@plt>
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @objdump
+                             ^^^^^^^^^^^^^^^ @gas
+                                             ^^^^^^^^^^ @objdump
+End of assembler dump.
+^^^^^^^^^^^^^^^^^^^^^^ @objdump

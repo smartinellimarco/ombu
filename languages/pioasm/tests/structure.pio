@@ -1,0 +1,33 @@
+.define LIMIT 3
+^^^^^^^^^^^^^^^ @definition.constant
+        ^^^^^ @name
+
+; It is one,
+^ @comment.around +1
+^ @comment.inside +1
+; and more
+.program blink
+^ @class.around +4
+^ @definition.module +4
+^ @fold +4
+         ^^^^^ @name
+.define SPEED 2
+^ @class.inside +2
+^^^^^^^^^^^^^^^ @definition.constant
+        ^^^^^ @name
+again:
+^^^^^ @name
+^^^^^^ @definition.function
+    jmp again
+
+.program other
+^ @class.around +4
+^ @definition.module +4
+^ @fold +4
+         ^^^^^ @name
+    nop
+    ^ @class.inside +3
+% c-sdk {
+^ @fold +2
+int a;
+%}

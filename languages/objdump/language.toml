@@ -1,0 +1,13 @@
+names = ["c-objdump", "c++-objdump", "d-objdump", "cppobjdump"]
+files = [
+    "*.objdump", "*.c-objdump", "*.d-objdump", "*.{c++,cpp,cxx}-objdump", "*.c++objdump", "*.cppobjdump",
+    { glob = "*.asm", contains = '(?m)^Disassembly of section .*:$' },
+    { glob = "*.dis", contains = '(?m)^Disassembly of section .*:$' },
+    { glob = "*.dump", contains = '(?m)^Disassembly of section .*:$' },
+    { glob = "*.lst", contains = '(?m)^Disassembly of section .*:$' },
+]
+comments = { line = ["#"] }
+
+[grammar]
+name = "objdump"
+license = "MIT"

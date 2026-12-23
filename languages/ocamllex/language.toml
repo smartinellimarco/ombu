@@ -1,0 +1,14 @@
+names = ["mll"]
+files = ["*.mll"]
+comments = { block = [["(*", "*)"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+roots = ["dune-project", "dune-workspace", "*.opam"]
+servers = ["ocamllsp"]
+language-id = "ocaml.ocamllex"
+
+[grammar]
+name = "ocamllex"
+git = "https://github.com/314eter/tree-sitter-ocamllex"
+rev = "64d543e98b4092e2efe5d0c93d78ff4db9cbff39"
+license = "MIT"

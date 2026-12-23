@@ -1,0 +1,16 @@
+# TODO: more
+^^^^^^^^^^^^ @comment
+plugin.tx_store._CSS_DEFAULT_STYLE (
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @typoscript
+    .store { color: {$color}; }
+    ^^^^^^^^^^^^^^^^ @css
+                    ^^^^^^^^ @typoscript
+                            ^^^ @css
+)
+^ @typoscript
+plugin.tx_store.text (
+^^^^^^^^^^^^^^^^^^^^^^ @typoscript
+    a { color: red; }
+    ^^^^^^^^^^^^^^^^^ @typoscript
+)
+^ @typoscript

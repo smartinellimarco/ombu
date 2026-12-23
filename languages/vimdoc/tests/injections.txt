@@ -1,0 +1,18 @@
+*store.txt*	For Store
+^^^^^^^^^^^^^^^^^^^^^ @vimdoc
+
+Keeps it: >lua
+^^^^^^^^^^^^^^ @vimdoc
+    local a = 1
+    ^^^^^^^^^^^ @lua
+
+    local b = 2
+    ^^^^^^^^^^^ @lua
+<
+^ @vimdoc
+Or: >
+^^^^^ @vimdoc
+    :Store a
+    ^^^^^^^^ @vimdoc
+<
+^ @vimdoc

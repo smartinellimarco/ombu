@@ -1,0 +1,57 @@
+# It is one,
+^ @comment.around +1
+^ @comment.inside +1
+# and more
+@import 'a.typoscript'
+^ @fold +1
+@import 'b.typoscript'
+
+page = PAGE
+^^^^ @name
+^^^^^^^^^^^ @definition.constant
+^^^^^^^^^^^ @entry.around
+       ^^^^ @entry.inside
+page {
+^ @class.around +8
+^ @definition.module +8
+^^^^ @name
+     ^ @fold +8
+    10 = TEXT
+    ^ @class.inside +6
+    ^^^^^^^^^ @entry.around
+         ^^^^ @entry.inside
+    10.value = Hello
+    ^^^^^^^^^^^^^^^^ @entry.around
+               ^^^^^ @entry.inside
+    20.value (
+    ^ @entry.around +3
+    ^ @fold +3
+              ^ @entry.inside +2
+        many
+        lines
+    )
+    items := addToList(1, 2)
+                       ^ @parameter.around
+                       ^ @parameter.inside
+                          ^ @parameter.around
+                          ^ @parameter.inside
+}
+
+[page["uid"] == 1]
+^ @fold +6
+    lib.menu {
+    ^ @class.around +2
+    ^ @definition.module +2
+    ^^^^^^^^ @name
+             ^ @fold +2
+        a = 1
+        ^^^^^ @class.inside
+        ^^^^^ @entry.around
+            ^ @entry.inside
+    }
+[else]
+^ @fold +1
+    a = 2
+    ^^^^^ @entry.around
+        ^ @entry.inside
+[end]

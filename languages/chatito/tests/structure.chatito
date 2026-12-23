@@ -1,0 +1,18 @@
+%[ask]('training': '20')
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+  ^^^ @name
+       ^^^^^^^^^^^^^^^^ @parameter.around
+       ^^^^^^^^^^^^^^^^ @parameter.inside
+    is there ~[any]
+^^^^^^^^^^^^^^^^^^^ @function.inside
+
+~[any]
+^ @definition.constant +2
+^ @fold +2
+^ @function.around +2
+  ^^^ @name
+    any
+^ @function.inside +1
+    some

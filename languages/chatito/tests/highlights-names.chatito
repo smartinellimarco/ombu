@@ -1,0 +1,44 @@
+# The sentences of a store
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+import ./slots.chatito
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^^^ @string.special.path
+
+%[ask for it]('training': '20', "testing" : "a\n")
+  ^^^^^^^^^^ @function
+              ^^^^^^^^^^ @variable.parameter
+                          ^^^^ @string
+                                ^^^^^^^^^ @variable.parameter
+                                            ^^ @string
+                                              ^^ @constant.character.escape
+                                                ^ @string
+    *[20%] is there a @[size?] @[item] ~[left?], at 3 * 2?
+      ^^^ @constant.numeric.integer
+                        ^^^^ @type
+                            ^ @operator
+                                 ^^^^ @type
+                                         ^^^^ @constant
+                                             ^ @operator
+    *[2] ~[hi] do you have @[item#small]
+      ^ @constant.numeric.integer
+           ^^ @constant
+                             ^^^^ @type
+                                  ^^^^^ @attribute
+    // One more
+    nothing
+
+@[item#small]
+  ^^^^ @type
+       ^^^^^ @attribute
+    pin # 1
+    ~[needle]
+      ^^^^^^ @constant
+
+~[hi]
+  ^^ @constant
+    hey
+
+    a @ b ~ [c] ] * d
+  
+    hi @[size]
+         ^^^^ @type

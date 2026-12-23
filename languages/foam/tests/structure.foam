@@ -1,0 +1,66 @@
+/* It is one,
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+   and more */
+FoamFile
+^ @class.around +4
+^ @definition.module +4
+^ @fold +4
+^^^^^^^^ @name
+{
+    format      ascii;
+    ^ @class.inside +1
+    ^^^^^^^^^^^^^^^^^^ @entry.around
+                ^^^^^ @entry.inside
+    class       dictionary;
+    ^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+                ^^^^^^^^^^ @entry.inside
+}
+
+solvers
+^ @class.around +8
+^ @definition.module +8
+^ @fold +8
+^^^^^^^ @name
+{
+    p
+    ^ @name
+    ^ @class.around +3
+    ^ @definition.module +3
+    ^ @fold +3
+    ^ @class.inside +5
+    {
+        solver  PCG;
+        ^^^^^^^^^^^^ @class.inside
+        ^^^^^^^^^^^^ @entry.around
+                ^^^ @entry.inside
+    }
+
+    "U.*" { solver PBiCG; }
+    ^^^^^ @name
+    ^^^^^^^^^^^^^^^^^^^^^^^ @class.around
+    ^^^^^^^^^^^^^^^^^^^^^^^ @definition.module
+            ^^^^^^^^^^^^^ @class.inside
+            ^^^^^^^^^^^^^ @entry.around
+                   ^^^^^ @entry.inside
+}
+
+#ifeq $a b
+^ @fold +2
+sizes (1 2);
+^^^^^^^^^^^^ @entry.around
+      ^^^^^ @entry.inside
+       ^ @entry.around
+       ^ @entry.inside
+         ^ @entry.around
+         ^ @entry.inside
+#endif
+
+code
+^ @entry.around +3
+#{
+^ @entry.inside +2
+^ @fold +2
+    int a;
+#};

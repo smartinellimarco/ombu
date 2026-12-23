@@ -1,0 +1,184 @@
+/* A case
+^^^^^^^^^ @comment.block
+   of two tanks */
+   ^^^^^^^^^^^^^^^ @comment.block
+FoamFile
+^^^^^^^^ @namespace
+{
+    format      ascii;
+    ^^^^^^ @variable.other.member
+                ^^^^^ @string
+    class       volVectorField;
+    ^^^^^ @variable.other.member
+                ^^^^^^^^^^^^^^ @string
+    object      U;
+    ^^^^^^ @variable.other.member
+                ^ @string
+}
+
+#includeEtc "caseDicts/setConstraintTypes"
+^^^^^^^^^^^ @keyword.control.import
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+#include "$FOAM_CASE/settings"
+^^^^^^^^ @keyword.control.import
+         ^ @string.special.path
+          ^^^^^^^^^^^^^^^^^^^ @variable
+                             ^ @string.special.path
+#includeFunc patchAverage(patch = outlet, fields = (p U), sets)
+^^^^^^^^^^^^ @keyword.control.import
+             ^^^^^^^^^^^^ @function
+                          ^^^^^ @variable.parameter
+                                ^ @operator
+                                  ^^^^^^ @string
+                                        ^ @operator
+                                          ^^^^^^ @variable.parameter
+                                                 ^ @operator
+                                                    ^ @string
+                                                      ^ @string
+                                                        ^ @operator
+                                                          ^^^^ @string
+
+speed           $!background/U.x;
+^^^^^ @variable.other.member
+                ^^^^^^^^^^^^^^^^ @variable
+dimensions      [0 1 -1 0 0 0 0];
+^^^^^^^^^^ @variable.other.member
+                 ^ @constant.numeric.integer
+                   ^ @constant.numeric.integer
+                     ^^ @constant.numeric.integer
+                        ^ @constant.numeric.integer
+                          ^ @constant.numeric.integer
+                            ^ @constant.numeric.integer
+                              ^ @constant.numeric.integer
+pressure        [kg/m/s^2] 1.5e-05;
+^^^^^^^^ @variable.other.member
+                 ^^^^^^^^ @type.builtin
+                           ^^^^^^^ @constant.numeric.float
+adjust          yes; // of the time step
+^^^^^^ @variable.other.member
+                ^^^ @constant.builtin.boolean
+                     ^^^^^^^^^^^^^^^^^^^ @comment.line
+internalField   uniform (0 -10.5 0);
+^^^^^^^^^^^^^ @variable.other.member
+                ^^^^^^^ @constant.builtin
+                         ^ @constant.numeric.integer
+                           ^^^^^ @constant.numeric.float
+                                 ^ @constant.numeric.integer
+points          nonuniform List<vector> 2((0 0 0) (1 0 0));
+^^^^^^ @variable.other.member
+                ^^^^^^^^^^ @constant.builtin
+                           ^^^^^^^^^^^^ @type
+                                        ^ @constant.numeric.integer
+                                           ^ @constant.numeric.integer
+                                             ^ @constant.numeric.integer
+                                               ^ @constant.numeric.integer
+                                                   ^ @constant.numeric.integer
+                                                     ^ @constant.numeric.integer
+                                                       ^ @constant.numeric.integer
+faces           (100{0});
+^^^^^ @variable.other.member
+                 ^^^ @constant.numeric.integer
+                     ^ @constant.numeric.integer
+width           #calc "$speed * 2 + ${L}\n";
+^^^^^ @variable.other.member
+                ^^^^^ @keyword.directive
+                      ^ @string
+                       ^^^^^^ @variable
+                              ^^^^^^ @string
+                                    ^^^^ @variable
+                                        ^^ @constant.character.escape
+                                          ^ @string
+
+boundaryField
+^^^^^^^^^^^^^ @namespace
+{
+    inlet
+    ^^^^^ @namespace
+    {
+        type        fixedValue;
+        ^^^^ @variable.other.member
+                    ^^^^^^^^^^ @type
+        value       $internalField;
+        ^^^^^ @variable.other.member
+                    ^^^^^^^^^^^^^^ @variable
+    }
+
+    "(left|right).*"
+    ^^^^^^^^^^^^^^^^ @string
+    {
+        type        zeroGradient;
+        ^^^^ @variable.other.member
+                    ^^^^^^^^^^^^ @type
+    }
+
+    $outlets { type noSlip; }
+    ^^^^^^^^ @variable
+               ^^^^ @variable.other.member
+                    ^^^^^^ @type
+}
+
+#ifeq $solver steady
+^^^^^ @keyword.control.conditional
+      ^^^^^^^ @variable
+              ^^^^^^ @string
+steps           10;
+^^^^^ @variable.other.member
+                ^^ @constant.numeric.integer
+#else
+^^^^^ @keyword.control.conditional
+steps           a:b;
+^^^^^ @variable.other.member
+                ^^^ @string
+#endif
+^^^^^^ @keyword.control.conditional
+
+divSchemes
+^^^^^^^^^^ @namespace
+{
+    div(phi,U)  Gauss linearUpwind grad(U);
+    ^^^^^^^^^^ @function
+                ^^^^^ @string
+                      ^^^^^^^^^^^^ @string
+                                   ^^^^^^^ @string
+}
+
+flow
+^^^^ @namespace
+{
+    code
+    ^^^^ @variable.other.member
+    #{
+        const scalar t = 1;
+        ^^^^^ @keyword.storage.modifier
+              ^^^^^^ @type
+                     ^ @variable
+                       ^ @operator
+                         ^ @constant.numeric.integer
+    #};
+}
+
+blocks
+^^^^^^ @variable.other.member
+(
+    hex (0 1 2 3 4 5 6 7) (20 20 1) simpleGrading (1 1 1)
+    ^^^ @string
+         ^ @constant.numeric.integer
+           ^ @constant.numeric.integer
+             ^ @constant.numeric.integer
+               ^ @constant.numeric.integer
+                 ^ @constant.numeric.integer
+                   ^ @constant.numeric.integer
+                     ^ @constant.numeric.integer
+                       ^ @constant.numeric.integer
+                           ^^ @constant.numeric.integer
+                              ^^ @constant.numeric.integer
+                                 ^ @constant.numeric.integer
+                                    ^^^^^^^^^^^^^ @string
+                                                   ^ @constant.numeric.integer
+                                                     ^ @constant.numeric.integer
+                                                       ^ @constant.numeric.integer
+    wall { type wall; }
+    ^^^^ @namespace
+           ^^^^ @variable.other.member
+                ^^^^ @type
+);

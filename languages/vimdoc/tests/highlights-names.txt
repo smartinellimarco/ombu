@@ -1,0 +1,79 @@
+*store.txt*	For Store version 1.	Last change: 2026 Jan 1
+^^^^^^^^^^^ @label
+
+		 STORE REFERENCE MANUAL    by Ada
+
+
+Type |gO| to see the table of contents.
+     ^^^^ @markup.link.text
+
+1. Usage		|store-usage|
+^^^ @markup.list.numbered
+          ^^^^^^^^^^^^^ @markup.link.text
+2. Mappings		|store-mappings|
+^^^ @markup.list.numbered
+             ^^^^^^^^^^^^^^^^ @markup.link.text
+
+==============================================================================
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @markup.heading.1
+1. Usage						*store-usage* *store*
+^^^^^^^^ @markup.heading.1
+              ^^^^^^^^^^^^^ @label
+                            ^^^^^^^ @label
+
+The 'store' option keeps {items} in `memory`, see |store-mappings|, and
+    ^^^^^^^ @markup.link.text
+                         ^^^^^^^ @variable.parameter
+                                    ^^^^^^^^ @markup.raw.inline
+                                                  ^^^^^^^^^^^^^^^^ @markup.link.text
+https://example.org/a. Press <CR> or CTRL-W s to go on.
+^^^^^^^^^^^^^^^^^^^^^ @markup.link.url
+                             ^^^^ @string.special
+                                     ^^^^^^ @string.special
+
+Note: It is not a {tag?}. Warning: this is slow. Deprecated
+^^^^^ @info
+                  ^^^^^^ @variable.parameter
+                          ^^^^^^^^ @warning
+                                                 ^^^^^^^^^^ @warning
+
+- One of them: >lua
+^^ @markup.list.unnumbered
+                ^^^ @label
+    local a = 1
+    ^^^^^ @keyword
+          ^ @variable
+            ^ @operator
+              ^ @constant.numeric.integer
+<
+- Another
+^^ @markup.list.unnumbered
+  1. First
+  ^^^ @markup.list.numbered
+
+------------------------------------------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @markup.heading.2
+2. Mappings					*store-mappings*
+^^^^^^^^^^^ @markup.heading.2
+                ^^^^^^^^^^^^^^^^ @label
+
+COMMAND NAMES					*store-commands*
+^^^^^^^^^^^^^ @markup.heading.3
+                  ^^^^^^^^^^^^^^^^ @label
+
+:Store {name} [force]				*:Store*
+       ^^^^^^ @variable.parameter
+                         ^^^^^^^^ @label
+			Keeps {name} (the first). >
+         ^^^^^^ @variable.parameter
+	:Store a
+ ^^^^^^^^ @markup.raw.block
+<
+Key	Action	Mode ~
+^^^^^^^^^^^^^^^ @markup.heading.4
+                ^ @markup.heading.4
+<C-a>	Adds	n
+^^^^^ @string.special
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @keyword.directive

@@ -232,6 +232,10 @@ command = "fennel-ls"
 command = "fish-lsp"
 args = ["start"]
 
+[foam-ls]
+command = "foam-ls"
+args = ["--stdio"]
+
 [forc]
 command = "forc"
 args = ["lsp"]
@@ -367,12 +371,12 @@ command = "just-lsp"
 [kcl-language-server]
 command = "kcl-language-server"
 
+[kdl-lsp]
+command = "kdl-lsp"
+
 [kittycad]
 command = "kcl-language-server"
 args = ["server", "--stdio"]
-
-[kdl-lsp]
-command = "kdl-lsp"
 
 [koka]
 command = "koka"
@@ -413,6 +417,10 @@ config = { Lua = { hint = { enable = true, arrayIndex = "Enable", setType = true
 command = "luau-lsp"
 args = ["lsp"]
 
+[m68k-lsp-server]
+command = "m68k-lsp-server"
+args = ["--stdio"]
+
 [markdoc-ls]
 command = "markdoc-ls"
 args = ["--stdio"]
@@ -442,6 +450,9 @@ command = "millet-ls"
 [mint]
 command = "mint"
 args = ["tool", "ls"]
+
+[mlir-lsp-server]
+command = "mlir-lsp-server"
 
 [mm-lsp-server]
 command = "mm-lsp-server"
@@ -807,6 +818,9 @@ args = []
 [vim-language-server]
 command = "vim-language-server"
 args = ["--stdio"]
+
+[vimdoc-language-server]
+command = "vimdoc-language-server"
 
 [vlang-language-server]
 command = "v-analyzer"

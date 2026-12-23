@@ -1,0 +1,13 @@
+names = ["help", "vimhelp"]
+files = [{ glob = "*.txt", contains = '\A\*[^\s*]+\*|(?m)^[ \t]*vim:.*\b(ft|filetype)=help\b' }]
+indent = { width = 8, unit = "\t" }
+language-id = "help"
+text-width = 78
+roots = ["doc", ".git"]
+servers = ["vimdoc-language-server"]
+
+[grammar]
+name = "vimdoc"
+git = "https://github.com/neovim/tree-sitter-vimdoc"
+rev = "cf5f03718e699c0e37e4f26a4417fb744c714ba2"
+license = "Apache-2.0"

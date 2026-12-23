@@ -1,0 +1,52 @@
+use a::b;
+^ @fold +1
+use a::c;
+grammar(a: i32, b: i32);
+        ^^^^^^ @parameter.around
+        ^^^^^^ @parameter.inside
+                ^^^^^^ @parameter.around
+                ^^^^^^ @parameter.inside
+
+// One of them,
+^ @comment.around +1
+^ @comment.inside +1
+// and more
+Pair<A, B>: (A, B) = {
+^ @class.around +5
+^ @definition.function +5
+^^^^ @name
+     ^ @parameter.around
+     ^ @parameter.inside
+        ^ @parameter.around
+        ^ @parameter.inside
+                     ^ @class.inside +5
+                     ^ @fold +5
+    <a:A> <b:B> => {
+    ^ @entry.around +2
+    ^ @entry.inside +2
+                ^ @function.around +2
+                   ^ @fold +2
+                   ^ @function.inside +2
+        (a, b)
+         ^ @entry.around
+            ^ @entry.around
+    },
+    Other,
+    ^^^^^ @entry.around
+    ^^^^^ @entry.inside
+};
+
+extern {
+^ @fold +5
+    type Error = E;
+    ^^^^^^^^^^^^^^^ @definition.type
+         ^^^^^ @name
+    enum Token {
+    ^ @definition.enum +2
+    ^ @fold +2
+         ^^^^^ @name
+        "a" => Token::A,
+        ^^^^^^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^^^^^^ @entry.inside
+    }
+}

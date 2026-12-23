@@ -1,0 +1,21 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -527,6 +527,7 @@
+                                                        unsigned length) {
+   Scanner *scanner = (Scanner *)payload;
+   scanner->in_string = (length > 0) && *buffer;
++  quoted_string_id_clear(scanner);
+ }
+ 
+ bool tree_sitter_ocamllex_external_scanner_scan(void *payload, TSLexer *lexer,
+@@ -537,7 +538,8 @@
+     skip(lexer);
+   }
+ 
+-  if (valid_symbols[OCAML]) {
++  // Both are valid only when the parser is recovering from an error
++  if (valid_symbols[OCAML] && !valid_symbols[NULL_CHARACTER]) {
+     lexer->result_symbol = OCAML;
+     return scan_ocaml(scanner, lexer);
+   }

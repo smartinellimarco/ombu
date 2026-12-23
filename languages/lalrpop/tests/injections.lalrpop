@@ -1,0 +1,23 @@
+use a::b;
+^^^^^^^^^ @rust
+grammar;
+^^^^^^^^ @lalrpop
+
+// TODO: more
+^^^^^^^^^^^^^ @comment
+A = {
+^^^^^ @lalrpop
+    r"[a-z]+" => Some(<>),
+    ^^ @lalrpop
+      ^^^^^^ @regex
+            ^^^^^ @lalrpop
+                 ^^^^^ @rust
+                      ^^ @lalrpop
+                        ^ @rust
+                         ^ @lalrpop
+    r#"""# => { 1 },
+    ^^^^^^^^^^ @lalrpop
+              ^^^^^ @rust
+                   ^ @lalrpop
+};
+^^ @lalrpop

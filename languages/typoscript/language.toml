@@ -1,0 +1,11 @@
+names = ["typo3"]
+files = [
+    "*.tsconfig", "*.typoscript", "ext_typoscript_constants.txt", "ext_typoscript_setup.txt",
+]
+comments = { line = ["#", "//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["composer.json", "ext_emconf.php"]
+
+[grammar]
+name = "typoscript"
+license = "MIT"

@@ -1,0 +1,146 @@
+
+store.o:     file format elf64-x86-64
+^^^^^^^ @string.special.path
+             ^^^^^^^^^^^ @markup.heading
+                         ^^^^^^^^^^^^ @type
+architecture: i386:x86-64, flags 0x00000011:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @markup.heading
+HAS_RELOC, HAS_SYMS
+start address 0x0000000000000000
+              ^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+
+Sections:
+^^^^^^^^^ @markup.heading
+Idx Name          Size      VMA               Algn
+  0 .text         00000042  0000000000000000  2**4
+  ^ @constant.numeric.integer
+    ^^^^^ @namespace
+                  ^^^^^^^^ @constant.numeric.integer
+                            ^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                  CONTENTS, ALLOC, LOAD
+
+SYMBOL TABLE:
+^^^^^^^^^^^^^ @markup.heading
+0000000000000000 g     F .text	0000000000000022 count
+^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                         ^^^^^ @namespace
+                               ^^^^^^^^^^^^^^^^ @constant.numeric.integer
+0000000000000000         *UND*	0000000000000000 put
+^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                         ^^^^^ @namespace
+                               ^^^^^^^^^^^^^^^^ @constant.numeric.integer
+
+RELOCATION RECORDS FOR [.text]:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @markup.heading
+OFFSET           TYPE              VALUE
+0000000000000031 R_X86_64_PLT32    put-0x4
+^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                 ^^^^^^^^^^^^^^ @type
+
+Contents of section .rodata:
+^^^^^^^^^^^^^^^^^^^ @markup.heading
+                    ^^^^^^^ @namespace
+ 2000 01000200 73746f72 65002573 0a000000  ....store.%s....
+ ^^^^ @constant.numeric.integer
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment
+                                           ^^^^^^^^^^^^^^^^ @string
+ 2010 beefcafe                             ....
+ ^^^^ @constant.numeric.integer
+      ^^^^^^^^ @comment
+                                           ^^^^ @string
+
+Disassembly of section .text:
+^^^^^^^^^^^^^^^^^^^^^^ @markup.heading
+                       ^^^^^ @namespace
+
+0000000000401000 <count(int) const>:
+^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                  ^^^^^^^^^^^^^^^^ @function
+count():
+^^^^^^^ @function
+/src/store.c:12 (discriminator 3)
+^^^^^^^^^^^^ @string.special.path
+             ^^ @constant.numeric.integer
+                 ^^^^^^^^^^^^^ @keyword
+                               ^ @constant.numeric.integer
+int count(int more) {
+^^^^^^^^^^^^^^^^^^^^^ @comment
+  401000:	55                   	push   %rbp
+  ^^^^^^ @constant.numeric.integer
+          ^^ @comment
+                                ^^^^ @keyword.operator
+                                       ^^^^ @variable.builtin
+  401001:	48 83 ec 08          	sub    $0x8,%rsp
+  ^^^^^^ @constant.numeric.integer
+          ^^^^^^^^^^^ @comment
+                                ^^^ @keyword.operator
+                                        ^^^ @constant.numeric.integer
+                                            ^^^^ @variable.builtin
+  401005:	e8 26 00 00 00       	call   401030 <std::ostream::operator<<(int)@plt+0x4>
+  ^^^^^^ @constant.numeric.integer
+          ^^^^^^^^^^^^^^ @comment
+                                ^^^^ @keyword.operator
+                                       ^^^^^^ @constant.numeric.integer
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function
+                                                                                ^ @operator
+                                                                                 ^^^ @constant.numeric.integer
+			401006: R_X86_64_PLT32	put-0x4
+   ^^^^^^ @constant.numeric.integer
+           ^^^^^^^^^^^^^^ @type
+                          ^^^ @function
+                             ^ @operator
+                              ^^^ @constant.numeric.integer
+  40100a:	48 8d 05 f3 0f 00 00 	lea    0xff3(%rip),%rax        # 402004 <name+0x4>
+  ^^^^^^ @constant.numeric.integer
+          ^^^^^^^^^^^^^^^^^^^^ @comment
+                                ^^^ @keyword.operator
+                                       ^^^^^ @constant.numeric.integer
+                                             ^^^^ @variable.builtin
+                                                   ^^^^ @variable.builtin
+                                                               ^^ @comment.line
+                                                                 ^^^^^^ @constant.numeric.integer
+                                                                         ^^^^ @function
+                                                                             ^ @operator
+                                                                              ^^^ @constant.numeric.integer
+  401011:	06                   	(bad)
+  ^^^^^^ @constant.numeric.integer
+          ^^ @comment
+                                ^^^^^ @constant.builtin
+	...
+ ^^^ @comment
+
+0000000000401030 <operator->> (File Offset: 0x1030):
+^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function
+  401030:	00 00 
+  ^^^^^^ @constant.numeric.integer
+          ^^^^^ @comment
+  401032:	fadd   %st(1),%st
+  ^^^^^^ @constant.numeric.integer
+          ^^^^ @keyword.operator
+                 ^^^ @variable.builtin
+                     ^ @constant.numeric.integer
+                        ^^^ @variable.builtin
+
+00008000 <arm>:
+^^^^^^^^ @constant.numeric.integer
+          ^^^ @function
+    8000:	e3a00001 	mov	r0, #1
+    ^^^^ @constant.numeric.integer
+          ^^^^^^^^ @comment
+                    ^^^ @keyword.operator
+                        ^^ @variable.builtin
+                             ^ @constant.numeric.integer
+    8004:	f7ff fffe 	bl	0 <put>	; 0x8010
+    ^^^^ @constant.numeric.integer
+          ^^^^^^^^^ @comment
+                     ^^ @keyword.operator
+                        ^ @constant.numeric.integer
+                           ^^^ @function
+                                ^^ @comment.line
+                                  ^^^^^^ @constant.numeric.integer
+    8008:	d503201f 	nop	// more
+    ^^^^ @constant.numeric.integer
+          ^^^^^^^^ @comment
+                    ^^^ @keyword.operator
+                        ^^^^^^^ @comment.line

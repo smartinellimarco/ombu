@@ -1,0 +1,19 @@
+names = ["68k", "68000", "asm68k", "motorola-68k"]
+files = [
+    "*.x68", "*.X68", "*.68k", "*.a68",
+    { glob = "*.asm", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },
+    { glob = "*.i", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },
+    { glob = "*.inc", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },
+    { glob = "*.s", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },
+]
+comments = { line = [";", "*"] }
+indent = { width = 8, unit = "        " }
+roots = ["Makefile"]
+servers = ["m68k-lsp-server"]
+language-id = "asm68k"
+
+[grammar]
+name = "m68k"
+git = "https://github.com/grahambates/tree-sitter-m68k"
+rev = "ab9f2ad96db56619d05a6474a52e3dbdd705a637"
+license = "MIT"

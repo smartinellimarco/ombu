@@ -1,0 +1,14 @@
+names = ["mly", "ocamlyacc"]
+files = ["*.mly", { glob = "*.vy", contains = '(?m)^%%' }]
+comments = { line = ["//"], block = [["(*", "*)"], ["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+roots = ["dune-project", "dune-workspace", "*.opam"]
+servers = ["ocamllsp"]
+language-id = "ocaml.menhir"
+
+[grammar]
+name = "menhir"
+git = "https://github.com/tmcgilchrist/tree-sitter-menhir"
+rev = "aeee5448c00e923d0e722fc56d2bdf4ad68cb8fc"
+license = "MIT"

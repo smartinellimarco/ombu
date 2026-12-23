@@ -1,0 +1,12 @@
+names = ["re2go", "re2rust"]
+files = [
+    { glob = "*.re", contains = '/\*!([a-z]+:)*re2c|(?m)^\s*%\{([a-z]+[: \n]|\n)' },
+    { glob = "*.in.cc", contains = '/\*!([a-z]+:)*re2c' },
+    { glob = "*.l", contains = '/\*!([a-z]+:)*re2c' },
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "re2c"
+license = "MIT"

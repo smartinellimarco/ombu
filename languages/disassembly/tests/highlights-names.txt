@@ -1,0 +1,119 @@
+Dump of assembler code for function store::count(int):
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @markup.heading
+                                    ^^^^^^^^^^^^^^^^^ @function
+Address range 0x401136 to 0x401180:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment
+store.cc:
+^^^^^^^^^ @comment
+5	  int sum = more;
+^^^^^^^^^^^^^^^^^^^ @comment
+   0x0000000000401136 <+0>:	push   %rbp
+   ^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                       ^ @operator
+                        ^ @constant.numeric.integer
+                            ^^^^ @keyword.operator
+                                   ^^^^ @variable.builtin
+   0x0000000000401137 <+1>:	48 89 e5	mov    %rsp,%rbp
+   ^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                       ^ @operator
+                        ^ @constant.numeric.integer
+                            ^^^^^^^^ @comment
+                                     ^^^ @keyword.operator
+                                            ^^^^ @variable.builtin
+                                                 ^^^^ @variable.builtin
+=> 0x000000000040113a <+4>:	lea    0xec3(%rip),%rdi        # 0x402004
+^^ @keyword.control
+   ^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                       ^ @operator
+                        ^ @constant.numeric.integer
+                            ^^^ @keyword.operator
+                                   ^^^^^ @constant.numeric.integer
+                                         ^^^^ @variable.builtin
+                                               ^^^^ @variable.builtin
+                                                           ^^ @comment.line
+                                                             ^^^^^^^^ @constant.numeric.integer
+   0x0000000000401141 <+11>:	call   0x401030 <puts@plt>
+   ^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                       ^ @operator
+                        ^^ @constant.numeric.integer
+                             ^^^^ @keyword.operator
+                                    ^^^^^^^^ @constant.numeric.integer
+                                              ^^^^^^^^ @function
+   0x0000000000401146 <+16>:	(bad)
+   ^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                       ^ @operator
+                        ^^ @constant.numeric.integer
+                             ^^^^^ @constant.builtin
+End of assembler dump.
+^^^^^^^^^^^^^^^^^^^^^^ @comment
+
+=> 0x401147 <main+17>:	mov    $0x0,%eax
+^^ @keyword.control
+   ^^^^^^^^ @constant.numeric.integer
+             ^^^^ @function
+                 ^ @operator
+                  ^^ @constant.numeric.integer
+                       ^^^ @keyword.operator
+                               ^^^ @constant.numeric.integer
+                                   ^^^^ @variable.builtin
+0x40056c <std::ostream::operator>>(int)+30>     mov    %rsp,%rbp
+^^^^^^^^ @constant.numeric.integer
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function
+                                       ^ @operator
+                                        ^^ @constant.numeric.integer
+                                                ^^^ @keyword.operator
+                                                       ^^^^ @variable.builtin
+                                                            ^^^^ @variable.builtin
+0x0000000000400510     80 3d 1d 0b 20 00 00    cmpb   $0x0,0x200b1d(%rip)        # 0x601034 <done>
+^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                       ^^^^^^^^^^^^^^^^^^^^ @comment
+                                               ^^^^ @keyword.operator
+                                                       ^^^ @constant.numeric.integer
+                                                           ^^^^^^^^ @constant.numeric.integer
+                                                                    ^^^^ @variable.builtin
+                                                                                 ^^ @comment.line
+                                                                                   ^^^^^^^^ @constant.numeric.integer
+                                                                                             ^^^^ @function
+8000202:	4c05      	ldr	r4, [pc, #20]	; (8000218 <done+0x18>)
+^^^^^^^ @constant.numeric.integer
+         ^^^^ @comment
+                    ^^^ @keyword.operator
+                        ^^ @variable.builtin
+                             ^^ @variable.builtin
+                                  ^^ @constant.numeric.integer
+                                      ^^^ @comment.line
+                                         ^^^^^^^ @constant.numeric.integer
+                                                  ^^^^ @function
+                                                      ^ @operator
+                                                       ^^^^ @constant.numeric.integer
+                                                            ^ @comment.line
+
+store`main:
+^^^^^ @namespace
+      ^^^^ @function
+    0x100003f60 <+0>:  pushq  %rbp
+    ^^^^^^^^^^^ @constant.numeric.integer
+                 ^ @operator
+                  ^ @constant.numeric.integer
+                       ^^^^^ @keyword.operator
+                              ^^^^ @variable.builtin
+->  0x100003f61 <+1>:  movq   %rsp, %rbp
+^^ @keyword.control
+    ^^^^^^^^^^^ @constant.numeric.integer
+                 ^ @operator
+                  ^ @constant.numeric.integer
+                       ^^^^ @keyword.operator
+                              ^^^^ @variable.builtin
+                                    ^^^^ @variable.builtin
+    0x100003f64 <+4>:  callq  0x100003f80 ; symbol stub for: puts
+    ^^^^^^^^^^^ @constant.numeric.integer
+                 ^ @operator
+                  ^ @constant.numeric.integer
+                       ^^^^^ @keyword.operator
+                              ^^^^^^^^^^^ @constant.numeric.integer
+                                          ^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+
+0x00007FFFFFFFCF78: 13 D3 FF FF FF 7F 00 00  2F 68 6F 6D 65 00 00 00  ......../home...
+^^^^^^^^^^^^^^^^^^ @constant.numeric.integer
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment
+                                                                      ^^^^^^^^^^^^^^^^ @string

@@ -1,0 +1,17 @@
+page = PAGE
+page {
+    10 = TEXT
+    10 {
+        value = Hello
+    }
+    20 = TEXT
+}
+
+[page["uid"] == 1]
+    page {
+        10 = TEXT
+    }
+[else]
+    page.10 = TEXT
+[end]
+page.20 = TEXT

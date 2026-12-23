@@ -1,0 +1,12 @@
+FoamFile
+^^^^^^^^ @foam
+{
+^ @foam
+}
+^ @foam
+
+code #{ int a = 1; #}; // TODO: more
+^^^^^^^ @foam
+        ^^^^^^^^^^^ @cpp
+                   ^^^^ @foam
+                       ^^^^^^^^^^^^^ @comment

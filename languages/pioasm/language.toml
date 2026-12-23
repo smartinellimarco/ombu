@@ -1,0 +1,9 @@
+names = ["pio"]
+files = ["*.pio"]
+comments = { line = [";", "//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["CMakeLists.txt"]
+
+[grammar]
+name = "pioasm"
+license = "MIT"

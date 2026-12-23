@@ -1,0 +1,26 @@
+; TODO: more
+^^^^^^^^^^^^ @comment
+% c-sdk {
+^^^^^^^^^ @pioasm
+int speed = 10 % 3;
+^^^^^^^^^^^^^^^^^^^ @c
+%}
+^^ @pioasm
+% python {
+^^^^^^^^^^ @pioasm
+speed = 10
+^^^^^^^^^^ @python
+%}
+^^ @pioasm
+% go {
+^^^^^^ @pioasm
+x := 1
+^^^^^^ @go
+%}
+^^ @pioasm
+% other {
+^^^^^^^^^ @pioasm
+x = 1
+^^^^^ @pioasm
+%}
+^^ @pioasm

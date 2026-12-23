@@ -1,0 +1,5 @@
+[
+  (dictionary)
+  (metadata)
+  (region)
+] @fold

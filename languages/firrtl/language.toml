@@ -1,0 +1,8 @@
+names = ["fir"]
+files = ["*.fir"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "firrtl"
+license = "MIT"

@@ -1,0 +1,14 @@
+files = [
+    "*.gap", "*.gi", "gaprc", ".gaprc",
+    { glob = "*.g", contains = '\b(Declare\w+|BindGlobal|Install\w+|SetPackageInfo|\w*Load\w*|Read\w*) *\(|:= *function *\(' },
+    { glob = "*.gd", contains = '\b(Declare\w+|BindGlobal|KeyDependentOperation) *\(' },
+]
+shebangs = ["gap"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "gap"
+git = "https://github.com/gap-system/tree-sitter-gap"
+rev = "96fe2e49745ecd62b80cd19dca01fb52b83f93a1"
+license = "MIT"

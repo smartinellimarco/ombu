@@ -1,0 +1,33 @@
+grammar(
+    a: i32,
+    b: i32
+);
+
+match {
+    "a",
+} else {
+    _
+}
+
+Pair<A>: (A, A) = {
+    <a:A> <b:A> => {
+        let c = a;
+        (c, b)
+    },
+    #[inline]
+    Other =>
+        3,
+    (
+        "a"
+        "b"
+    )+ => 4,
+};
+
+One: i32 =
+    "a" => 1;
+
+extern {
+    enum Token {
+        "a" => Token::A,
+    }
+}
