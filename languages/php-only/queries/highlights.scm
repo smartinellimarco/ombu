@@ -406,6 +406,7 @@
 ] @keyword.control.conditional
 
 [
+  "as"
   "break"
   "continue"
   "do"
@@ -416,9 +417,6 @@
   "foreach"
   "while"
 ] @keyword.control.repeat
-
-(foreach_statement
-  "as" @keyword.control.repeat)
 
 [
   "catch"
