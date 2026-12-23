@@ -6,7 +6,7 @@ let r = Regex::new(r"a+");
                      ^^ @regex
 println!("{x:?} of {}", y);
          ^ @rust
-           ^ @rust
+           ^ @rust_format_args
                         ^ @rust
 html! { <p></p> }
          ^ @html

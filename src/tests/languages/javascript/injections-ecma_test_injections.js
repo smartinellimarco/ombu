@@ -16,5 +16,5 @@ css`color: ${color};`;
 
 // content after a substitution is part of the injected document
 `#graphql query B { b ${frag} c }`;
-          ^ @graphql
+          ^ @comment
                               ^ @javascript

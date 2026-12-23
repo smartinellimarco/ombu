@@ -122,5 +122,7 @@ mod tests {
               ^ @function.inside +2
               ^ @test.inside +2
         assert_eq!(1 + 1, 2);
+                   ^^^^^ @entry.around
+                          ^ @entry.around
     }
 }
