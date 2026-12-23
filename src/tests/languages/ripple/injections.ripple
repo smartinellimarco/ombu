@@ -1,0 +1,8 @@
+// TODO
+   ^^^^ @comment
+component A() {
+  <style>
+    .a { color: red; }
+         ^^^^^ @css
+  </style>
+}

@@ -1,0 +1,22 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+component B(c: string, d: number) {
+^ @definition.function +4
+^ @function.around +4
+          ^ @name
+            ^^^^^^^^^ @parameter.inside
+            ^^^^^^^^^^ @parameter.around
+                       ^^^^^^^^^ @parameter.around
+                       ^^^^^^^^^ @parameter.inside
+                                  ^ @fold +4
+  <e f="g">
+  ^ @fold +2
+  ^ @function.inside +2
+  ^ @xml-element.around +2
+           ^ @xml-element.inside +2
+    <h />
+    ^^^^^ @xml-element.around
+    ^^^^^ @xml-element.inside
+  </e>
+}

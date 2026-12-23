@@ -1,0 +1,50 @@
+import { track } from 'ripple';
+^^^^^^ @keyword.control.import
+         ^^^^^ @variable
+                 ^^^^ @keyword.control.import
+                      ^^^^^^^^ @string
+// c
+^^^^ @comment.line
+export component Counter({ start, ...rest }: { start: number }) {
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^ @keyword.function
+                 ^^^^^^^ @constructor
+                           ^^^^^ @variable.parameter
+                                  ^^^ @operator
+                                                      ^^^^^^ @type.builtin
+                                                                ^ @punctuation.bracket
+  let count = track(start);
+  ^^^ @keyword.storage.type
+      ^^^^^ @variable
+            ^ @operator
+              ^^^^^ @function.builtin
+  const double = track(() => @count * 2);
+                          ^^ @operator
+                             ^ @operator
+                              ^^^^^ @variable
+                                    ^ @operator
+                                      ^ @constant.numeric
+  @count++;
+        ^^ @operator
+  <div class="a" {...rest} onClick={() => { @count = 1; }}>
+  ^ @punctuation.bracket
+   ^^^ @tag
+       ^^^^^ @attribute
+                 ^ @punctuation.special
+                           ^^^^^^^ @attribute
+                                                          ^ @punctuation.bracket
+    <h1>{"Hi " + @double}</h1>
+                         ^^ @punctuation.bracket
+                           ^^ @tag
+    <Foo a={1} />
+     ^^^ @constructor
+               ^^ @punctuation.bracket
+  </div>
+  const obj = #{ a: 1 };
+              ^^ @punctuation.bracket
+}
+fragment foo(x: string) { <b>{x}</b> }
+^^^^^^^^ @keyword.function
+         ^^^ @function
+             ^ @variable.parameter
+                              ^ @variable.parameter
