@@ -1,0 +1,56 @@
+# c
+^^^ @comment.line
+default target = "all"
+^^^^^^^ @keyword
+               ^ @operator
+                 ^^^^^ @string
+let x = "a{y}b"
+^^^ @keyword.storage.type
+    ^ @variable
+          ^ @punctuation.special
+           ^ @variable
+            ^ @punctuation.special
+let y = env "CC" | match {
+        ^^^ @function.builtin
+                 ^ @operator
+                   ^^^^^ @keyword.control.conditional
+                         ^ @punctuation.bracket
+  "a" => "b"
+      ^^ @operator
+}
+let z = glob "*.c" | join " "
+        ^^^^ @function.builtin
+                     ^^^^ @function.builtin
+let l = ["a", "c"]
+        ^ @punctuation.bracket
+            ^ @punctuation.delimiter
+include "other.werk"
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^^^^^ @string.special.path
+build "%.o" {
+^^^^^ @keyword.function
+  from "%.c"
+  ^^^^ @keyword
+  env "A" = "b"
+  ^^^ @keyword
+  env-remove "B"
+  ^^^^^^^^^^ @keyword
+  run "cc <in*>"
+  ^^^ @keyword
+          ^ @punctuation.special
+           ^^^ @variable
+              ^ @punctuation.special
+  run {
+    copy "a" to "b"
+    ^^^^ @keyword
+             ^^ @keyword
+    info "hi"
+    ^^^^ @function.builtin
+  }
+}
+task all {
+^^^^ @keyword.function
+     ^^^ @function
+  build "a.o"
+  ^^^^^ @keyword
+}

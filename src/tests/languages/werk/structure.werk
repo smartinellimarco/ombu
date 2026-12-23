@@ -1,0 +1,29 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+let b = ["c", "d"]
+^^^^^^^^^^^^^^^^^^ @definition.constant
+^^^^^^^^^^^^^^^^^^ @entry.around
+    ^ @name
+        ^^^^^^^^^^ @entry.inside
+         ^^^ @entry.inside
+         ^^^^ @entry.around
+              ^^^ @entry.around
+              ^^^ @entry.inside
+build "e" {
+^ @definition.function +3
+^ @fold +3
+^ @function.around +3
+      ^^^ @name
+  from "f"
+  ^ @function.inside +1
+  run "g"
+}
+task h {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+     ^ @name
+  build "e"
+  ^^^^^^^^^ @function.inside
+}

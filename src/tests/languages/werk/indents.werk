@@ -1,0 +1,9 @@
+let a = b | match {
+  "c" => "d"
+}
+build "e" {
+  run {
+    shell "f"
+    copy "g" to "h"
+  }
+}

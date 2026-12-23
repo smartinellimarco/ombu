@@ -1,0 +1,10 @@
+# TODO
+  ^^^^ @comment
+task a {
+  run "if true; then b; fi"
+       ^^ @bash
+  run {
+    shell "exit 1"
+           ^^^^ @bash
+  }
+}
