@@ -1,4 +1,4 @@
-names = ["py", "python3", "py3", "python2"]
+names = ["py", "python3", "py3", "python2", "plpythonu", "plpython3u"]
 files = [
     "*.py", "*.pyi", "*.py3", "*.pyw", "*.ptl", "*.rpy", "*.ipy", "*.pyt", ".python_history",
     ".pythonstartup", ".pythonrc", "*.gyp", "*.gypi", "*.lmi", "*.pyde", "*.pyp", "*.tac", "*.vpy",

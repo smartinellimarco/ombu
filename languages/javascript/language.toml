@@ -1,4 +1,4 @@
-names = ["js", "node", "mjs", "cjs"]
+names = ["js", "node", "mjs", "cjs", "plv8"]
 files = [
     "*.js", "*.mjs", "*.cjs", "*.rules", "*.es6", "*.pac", "*.gs", ".node_repl_history", "jakefile",
     "*.jsm", "*.jsb", "*.jscad", "*.jsfl", "*.jslib", "*.jss", "*.jake", "*.es", "*.javascript",

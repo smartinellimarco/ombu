@@ -1,19 +1,81 @@
 (create_table
-  (object_reference
-    name: (_) @name)) @definition.struct
+  name: [
+    (identifier) @name
+    (quoted_identifier) @name
+    (qualified_name
+      "."
+      .
+      (_) @name)
+  ]) @definition.struct
 
 (create_view
-  (object_reference
-    name: (_) @name)) @definition.struct
+  name: [
+    (identifier) @name
+    (quoted_identifier) @name
+    (qualified_name
+      "."
+      .
+      (_) @name)
+  ]) @definition.struct
 
-(create_materialized_view
-  (object_reference
-    name: (_) @name)) @definition.struct
+((create_routine
+  [
+    "event"
+    "function"
+    "proc"
+    "procedure"
+    "trigger"
+  ]
+  name: [
+    (identifier) @name
+    (quoted_identifier) @name
+    (qualified_name
+      "."
+      .
+      (_) @name)
+  ]) @definition.function)
 
-(create_function
-  (object_reference
-    name: (_) @name)) @definition.function
+((create_routine
+  "package"
+  name: [
+    (identifier) @name
+    (quoted_identifier) @name
+    (qualified_name
+      "."
+      .
+      (_) @name)
+  ]) @definition.module)
 
-(create_type
-  (object_reference
-    name: (_) @name)) @definition.type
+(routine
+  name: [
+    (identifier) @name
+    (quoted_identifier) @name
+    (qualified_name
+      "."
+      .
+      (_) @name)
+  ]) @definition.function
+
+((create_statement
+  (keyword) @_kind
+  name: [
+    (identifier) @name
+    (quoted_identifier) @name
+    (qualified_name
+      "."
+      .
+      (_) @name)
+  ]) @definition.type
+  (#match? @_kind "^(?i:domain|type)$"))
+
+((create_statement
+  (keyword) @_kind
+  name: [
+    (identifier) @name
+    (quoted_identifier) @name
+    (qualified_name
+      "."
+      .
+      (_) @name)
+  ]) @definition.module
+  (#match? @_kind "^(?i:database|schema)$"))

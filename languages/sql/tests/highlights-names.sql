@@ -2,24 +2,43 @@
 ^^^^^^^ @comment.line
 CREATE TABLE IF NOT EXISTS app.users (
 ^^^^^^ @keyword
-             ^^ @keyword
-                ^^^ @keyword.operator
+       ^^^^^ @keyword
+             ^^^^^^^^^^^^^ @keyword
                            ^^^ @namespace
-                              ^ @punctuation.delimiter
                                ^^^^^ @type
-                                     ^ @punctuation.bracket
     id BIGINT PRIMARY KEY,
     ^^ @variable.other.member
        ^^^^^^ @type.builtin
-              ^^^^^^^ @keyword
-                         ^ @punctuation.delimiter
-    name VARCHAR(20) DEFAULT 'a'
+              ^^^^^^^^^^^ @keyword
+    name VARCHAR(20) DEFAULT 'a' NOT NULL,
+    ^^^^ @variable.other.member
          ^^^^^^^ @type.builtin
                  ^^ @constant.numeric.integer
-                     ^^^^^^^ @attribute
+                     ^^^^^^^ @keyword
                              ^^^ @string
+                                 ^^^ @keyword.operator
+                                     ^^^^ @constant.builtin
+    at timestamp with time zone,
+    ^^ @variable.other.member
+       ^^^^^^^^^ @type.builtin
+                 ^^^^ @keyword
+                      ^^^^ @type.builtin
+                           ^^^^ @type.builtin
+    CONSTRAINT fk FOREIGN KEY (id) REFERENCES app.b (id) ON DELETE SET NULL
+    ^^^^^^^^^^ @keyword
+               ^^ @variable
+                  ^^^^^^^^^^^ @keyword
+                               ^^ @variable
+                                   ^^^^^^^^^^ @keyword
+                                              ^^^ @namespace
+                                                  ^ @type
+                                                     ^^ @variable
+                                                         ^^ @keyword
+                                                            ^^^^^^ @keyword
+                                                                   ^^^ @keyword
+                                                                       ^^^^ @constant.builtin
 );
-SELECT u.id AS x, count(*), CAST(a AS int), 1.5, app.g(NULL) FROM app.users u
+SELECT u.id AS x, count(*), CAST(a AS int), 1.5, app.g(NULL), a FROM app.users u, c
 ^^^^^^ @keyword
        ^ @type
          ^^ @variable.other.member
@@ -28,34 +47,164 @@ SELECT u.id AS x, count(*), CAST(a AS int), 1.5, app.g(NULL) FROM app.users u
                   ^^^^^ @function.builtin
                         ^ @operator
                             ^^^^ @function.builtin
-                                 ^ @variable.other.member
+                                 ^ @variable
+                                   ^^ @keyword
                                       ^^^ @type.builtin
                                             ^^^ @constant.numeric.float
+                                                 ^^^ @namespace
                                                      ^ @function
                                                        ^^^^ @constant.builtin
-                                                                      ^^^^^ @type
-                                                                            ^ @variable
-LEFT JOIN b ON b.id = u.id AND u.name LIKE '%a' WHERE a IN (1, 2) ORDER BY 1 DESC LIMIT 1;
-^^^^ @keyword
+                                                              ^ @variable
+                                                                ^^^^ @keyword
+                                                                     ^^^ @namespace
+                                                                         ^^^^^ @type
+                                                                               ^ @type
+                                                                                  ^ @type
+LEFT JOIN b ON b.id = u.id AND u.name LIKE '%a' WHERE a IN (1, 2) ORDER BY 1 DESC NULLS FIRST LIMIT 1;
+^^^^^^^^^ @keyword
           ^ @type
+            ^^ @keyword
+               ^ @type
+                 ^^ @variable.other.member
                     ^ @operator
+                      ^ @type
+                        ^^ @variable.other.member
                            ^^^ @keyword.operator
+                               ^ @type
+                                 ^^^^ @variable.other.member
                                       ^^^^ @keyword.operator
+                                           ^^^^ @string
+                                                ^^^^^ @keyword
+                                                      ^ @variable
                                                         ^^ @keyword.operator
-                                                                             ^^^^ @attribute
+                                                            ^ @constant.numeric.integer
+                                                               ^ @constant.numeric.integer
+                                                                  ^^^^^^^^ @keyword
+                                                                           ^ @constant.numeric.integer
+                                                                             ^^^^ @keyword
+                                                                                  ^^^^^ @keyword
+                                                                                        ^^^^^ @keyword
+                                                                                              ^^^^^ @keyword
+                                                                                                    ^ @constant.numeric.integer
 WITH t AS (SELECT true) INSERT INTO a (b, c) VALUES (1, 'x');
 ^^^^ @keyword
      ^ @type
+       ^^ @keyword
+           ^^^^^^ @keyword
                   ^^^^ @constant.builtin.boolean
+                        ^^^^^^ @keyword
+                               ^^^^ @keyword
+                                    ^ @type
                                        ^ @variable.other.member
-CREATE FUNCTION f(a int) RETURNS int LANGUAGE plpgsql AS $$ BEGIN RETURN 1; END; $$;
-                ^ @function
-                  ^ @variable.parameter
-                         ^^^^^^^ @keyword
-                                              ^^^^^^^ @string.special.symbol
-                                                         ^^ @punctuation.special
-                                                            ^^^^^ @keyword
-                                                                  ^^^^^^ @keyword.control.return
-UPDATE a SET b = CASE WHEN c THEN 1 ELSE 2 END;
+                                          ^ @variable.other.member
+                                             ^^^^^^ @keyword
+                                                     ^ @constant.numeric.integer
+                                                        ^^^ @string
+UPDATE a SET b = CASE WHEN c THEN 1 ELSE 2 END WHERE d > DATE '2020-01-01' AND e IS NOT NULL;
+^^^^^^ @keyword
+       ^ @type
+         ^^^ @keyword
+             ^ @variable.other.member
+               ^ @operator
                  ^^^^ @keyword.control.conditional
                       ^^^^ @keyword.control.conditional
+                           ^ @variable
+                             ^^^^ @keyword.control.conditional
+                                  ^ @constant.numeric.integer
+                                    ^^^^ @keyword.control.conditional
+                                         ^ @constant.numeric.integer
+                                           ^^^ @keyword.control.conditional
+                                               ^^^^^ @keyword
+                                                     ^ @variable
+                                                       ^ @operator
+                                                         ^^^^ @type.builtin
+                                                              ^^^^^^^^^^^^ @string
+                                                                           ^^^ @keyword.operator
+                                                                               ^ @variable
+                                                                                 ^^ @keyword.operator
+                                                                                    ^^^ @keyword.operator
+                                                                                        ^^^^ @constant.builtin
+SELECT sum(a) OVER (PARTITION BY b ORDER BY c ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW);
+^^^^^^ @keyword
+       ^^^ @function.builtin
+           ^ @variable
+              ^^^^ @keyword
+                    ^^^^^^^^^^^^ @keyword
+                                 ^ @variable
+                                   ^^^^^^^^ @keyword
+                                            ^ @variable
+                                              ^^^^ @keyword
+                                                   ^^^^^^^ @keyword.operator
+                                                           ^^^^^^^^^ @keyword
+                                                                     ^^^^^^^^^ @keyword
+                                                                               ^^^ @keyword.operator
+                                                                                   ^^^^^^^ @keyword
+                                                                                           ^^^ @keyword
+SELECT EXTRACT(year FROM a), current_date, date FROM b UNION ALL SELECT 1;
+^^^^^^ @keyword
+       ^^^^^^^ @function.builtin
+               ^^^^ @variable
+                    ^^^^ @keyword
+                         ^ @variable
+                             ^^^^^^^^^^^^ @function.builtin
+                                           ^^^^ @variable
+                                                ^^^^ @keyword
+                                                     ^ @type
+                                                       ^^^^^ @keyword
+                                                             ^^^ @keyword
+                                                                 ^^^^^^ @keyword
+                                                                        ^ @constant.numeric.integer
+DELETE FROM a WHERE EXISTS (SELECT 1 FROM b);
+^^^^^^ @keyword
+       ^^^^ @keyword
+            ^ @type
+              ^^^^^ @keyword
+                    ^^^^^^ @keyword.operator
+                            ^^^^^^ @keyword
+                                   ^ @constant.numeric.integer
+                                     ^^^^ @keyword
+                                          ^ @type
+CREATE VIEW app.v AS SELECT 1;
+^^^^^^ @keyword
+       ^^^^ @keyword
+            ^^^ @namespace
+                ^ @type
+                  ^^ @keyword
+                     ^^^^^^ @keyword
+                            ^ @constant.numeric.integer
+CREATE UNIQUE INDEX i ON app.users (name);
+^^^^^^ @keyword
+       ^^^^^^ @keyword
+              ^^^^^ @keyword
+                    ^ @variable
+                      ^^ @keyword
+                         ^^^ @namespace
+                             ^^^^^ @type
+                                    ^^^^ @variable
+ALTER TABLE app.users ADD COLUMN age int, DROP CONSTRAINT fk;
+^^^^^ @keyword
+      ^^^^^ @keyword
+            ^^^ @namespace
+                ^^^^^ @type
+                      ^^^ @keyword
+                          ^^^^^^ @keyword
+                                 ^^^ @variable.other.member
+                                     ^^^ @type.builtin
+                                          ^^^^ @keyword
+                                               ^^^^^^^^^^ @keyword
+                                                          ^^ @variable
+DROP TABLE IF EXISTS app.users CASCADE;
+^^^^ @keyword
+     ^^^^^ @keyword
+           ^^^^^^^^^ @keyword
+                     ^^^ @namespace
+                         ^^^^^ @type
+                               ^^^^^^^ @keyword
+GRANT SELECT ON app.users TO someone;
+^^^^^ @keyword
+      ^^^^^^ @keyword
+             ^^ @keyword
+                ^^^ @namespace
+                    ^^^^^ @type
+                          ^^ @keyword
+                             ^^^^^^^ @variable

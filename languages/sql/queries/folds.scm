@@ -1,5 +1,27 @@
-; From Helix (MPL-2.0).
+[
+  (arguments)
+  (array)
+  (block)
+  (case_expression)
+  (case_statement)
+  (column_definitions)
+  (create_routine)
+  (declarations)
+  (dollar_string)
+  (for_statement)
+  (group)
+  (if_statement)
+  (loop_statement)
+  (parameters)
+  (query)
+  (repeat_statement)
+  (routine)
+  (struct)
+  (values_clause)
+  (while_statement)
+] @fold
 
-; From nvim-treesitter (Apache-2.0).
+((comment) @fold
+  (#match? @fold "^/"))
 
-(statement) @fold
+(comment)+ @fold

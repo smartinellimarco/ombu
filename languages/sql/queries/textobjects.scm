@@ -1,33 +1,66 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+; A file of SQL is a list of statements, and one of them is what a function is elsewhere
+(source_file
+  [
+    (alter_statement)
+    (block)
+    (command)
+    (copy_statement)
+    (create_index)
+    (create_statement)
+    (drop_statement)
+    (query)
+    (transaction)
+    (utility_statement)
+  ] @function.around)
 
-(statement) @function.around
+(create_routine
+  body: (block) @function.inside) @function.around
 
-(create_function
-  (function_body) @function.inside)
+(create_routine
+  (dollar_string
+    (dollar_content) @function.inside)) @function.around
+
+(routine
+  body: (block) @function.inside) @function.around
 
 (create_table
   (column_definitions) @class.inside) @class.around
 
-(list
-  ((_) @parameter.inside
+(create_view) @class.around
+
+(arguments
+  ((term) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(function_arguments
-  ((_) @parameter.inside
+(parameters
+  ((parameter) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(invocation
-  parameter: (_) @parameter.inside @parameter.around)
+(group
+  ((term) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
 
-(column_definition) @entry.inside @entry.around
+(select_clause
+  ((term) @entry.inside
+    .
+    ","? @entry.around) @entry.around)
 
-[
-  (comment)
-  (marginalia)
-] @comment.inside
+(values_clause
+  ((term) @entry.inside
+    .
+    ","? @entry.around) @entry.around)
+
+(column_definitions
+  ([
+    (column_definition)
+    (constraint)
+  ] @entry.inside
+    .
+    ","? @entry.around) @entry.around)
+
+(comment) @comment.inside
 
 (comment)+ @comment.around
-
-(marginalia) @comment.around
