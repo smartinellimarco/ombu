@@ -1,0 +1,10 @@
+let f lower:0 x -> (x - lower) / 1.8
+^^^ @keyword.storage.type
+    ^ @function
+      ^^^^^ @variable.parameter
+            ^ @constant.numeric.integer
+              ^ @variable.parameter
+                ^^ @operator
+                      ^ @operator
+                               ^ @operator
+                                 ^ @constant.numeric.float

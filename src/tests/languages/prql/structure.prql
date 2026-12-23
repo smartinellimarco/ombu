@@ -1,0 +1,12 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+let b c d -> (c + d) / 2
+^^^^^^^^^^^^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+    ^ @name
+      ^ @parameter.around
+      ^ @parameter.inside
+        ^ @parameter.around
+        ^ @parameter.inside
+             ^^^^^^^^^^^ @function.inside

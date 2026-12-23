@@ -1,0 +1,9 @@
+from a
+derive {
+    b = 1,
+}
+group {c} (
+    aggregate {
+        average d,
+    }
+)

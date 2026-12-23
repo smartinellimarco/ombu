@@ -1,0 +1,7 @@
+# TODO
+  ^^^^ @comment
+from a
+derive {
+  x = s"SELECT 1",
+        ^^^^^^ @sql
+}

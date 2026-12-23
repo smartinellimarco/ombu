@@ -1,0 +1,49 @@
+# c
+^^^ @comment.line
+prql target:sql.postgres
+^^^^ @keyword.directive
+     ^^^^^^ @keyword.directive
+            ^^^^^^^^^^^^ @constant.builtin
+from e = employees
+^^^^ @keyword
+     ^ @variable.other.member
+         ^^^^^^^^^ @type
+filter salary > 100 && name == "a"
+^^^^^^ @keyword
+       ^^^^^^ @variable
+              ^ @operator
+                ^^^ @constant.numeric.integer
+                               ^^^ @string
+derive {
+^^^^^^ @keyword
+  x = s"SELECT {a}",
+  ^ @variable.other.member
+      ^^ @string
+  d = @2020-01-01,
+      ^^^^^ @string.special
+}
+group {title} (
+^^^^^ @keyword
+  aggregate { average gross }
+  ^^^^^^^^^ @keyword
+              ^^^^^^^ @function.builtin
+)
+join side:left p=positions (==id)
+^^^^ @keyword
+     ^^^^ @variable.parameter
+          ^^^^ @constant.builtin
+               ^ @variable.other.member
+                 ^^^^^^^^^ @type
+                            ^^ @operator
+sort {-x}
+^^^^ @keyword
+      ^ @operator
+select {e.a, b}
+^^^^^^ @keyword
+        ^ @type
+          ^ @variable.other.member
+loop (
+^^^^ @keyword.control.repeat
+  filter n < 2.5
+             ^ @constant.numeric.float
+)
