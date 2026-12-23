@@ -7,4 +7,7 @@ servers = ["racket"]
 formatter = { command = "raco", args = ["fmt"] }
 
 [grammar]
-of = "scheme"
+name = "racket"
+git = "https://github.com/6cdh/tree-sitter-racket"
+rev = "530640107e733f2fcac6ba63c505331d886b45d4"
+license = "MIT"

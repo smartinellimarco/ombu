@@ -1,2 +1,1 @@
-; inherits: scheme
-
+; inherits: _scheme

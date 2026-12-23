@@ -1,4 +1,4 @@
-; inherits: scheme
+; inherits: _scheme
 ((list
   .
   (symbol) @_head @anchor) @align
