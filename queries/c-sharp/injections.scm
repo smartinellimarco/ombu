@@ -1,0 +1,42 @@
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+
+([
+  (comment)
+  (documentation_comment)
+] @injection.content
+  (#set! injection.language "comment"))
+
+; What a `#else` leaves out of the tree
+((preproc_else) @injection.content
+  (#offset! @injection.content 1 0 0 0)
+  (#set! injection.language "c-sharp"))
+
+((invocation_expression
+  function: (member_access_expression
+    expression: (identifier) @_class)
+  arguments: (argument_list
+    (argument)
+    .
+    (argument
+      [
+        (string_literal
+          (string_literal_content) @injection.content)
+        (verbatim_string_literal
+          (string_literal_content) @injection.content)
+      ])))
+  (#eq? @_class "Regex")
+  (#set! injection.language "regex"))
+
+((object_creation_expression
+  type: (identifier) @_class
+  arguments: (argument_list
+    .
+    (argument
+      [
+        (string_literal
+          (string_literal_content) @injection.content)
+        (verbatim_string_literal
+          (string_literal_content) @injection.content)
+      ])))
+  (#eq? @_class "Regex")
+  (#set! injection.language "regex"))
