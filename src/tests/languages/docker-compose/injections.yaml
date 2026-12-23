@@ -1,0 +1,11 @@
+services:
+  a:
+    command: echo 1
+             ^^^^ @bash
+    healthcheck:
+      test: ["CMD-SHELL", "echo 1"]
+                           ^^^^ @bash
+    build:
+      dockerfile_inline: |
+        FROM b
+        ^^^^ @dockerfile

@@ -1,0 +1,20 @@
+services:
+^ @entry.around +2
+^ @fold +2
+  a:
+  ^ @name
+  ^ @definition.module +1
+  ^ @entry.around +1
+  ^ @entry.inside +1
+  ^ @fold +1
+    image: b
+    ^^^^^^^^ @entry.around
+    ^^^^^^^^ @entry.inside
+           ^ @entry.inside
+volumes:
+^ @entry.around +1
+^ @fold +1
+  c:
+  ^ @name
+  ^^ @definition.module
+  ^^ @entry.inside

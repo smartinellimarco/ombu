@@ -1,0 +1,7 @@
+services:
+^^^^^^^^ @variable.other.member
+  web:
+    image: nginx
+           ^^^^^ @string
+    ports: ["80:80"]
+            ^^^^^^^ @string
