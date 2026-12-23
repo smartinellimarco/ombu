@@ -1,0 +1,10 @@
+One
+^^^ @definition.section
+^^^ @name
+[ ] two
+^ @entry.around +1
+    ^ @entry.inside +1
+    three
+[x] four
+^^^^^^^^ @entry.around
+    ^^^^ @entry.inside
