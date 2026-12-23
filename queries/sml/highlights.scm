@@ -1,0 +1,181 @@
+; From Helix (MPL-2.0).
+
+(vid) @variable
+
+(wildcard_pat) @variable.builtin
+
+; Modules and types
+[
+  (fctid)
+  (sigid)
+  (strid)
+] @namespace
+
+(tycon) @type
+
+((tycon) @type.builtin
+  (#any-of? @type.builtin "array"
+    "bool" "char" "exn" "int" "list" "option" "order" "real" "ref" "string" "substring" "unit" "vector"
+    "word"))
+
+(tyvar) @type.parameter
+
+((vid) @type.enum.variant
+  (#match? @type.enum.variant "^[A-Z]"))
+
+(conbind
+  name: (vid) @type.enum.variant)
+
+(exbind
+  name: (vid) @type.enum.variant)
+
+; Members and functions
+(lab) @variable.other.member
+
+(fmrule
+  name: (_) @function)
+
+(app_exp
+  .
+  (vid_exp
+    (longvid
+      (vid) @function
+      .)))
+
+(valdesc
+  .
+  (vid) @function
+  (fn_ty))
+
+(fmrule
+  args: (vid_pat
+    (longvid
+      (vid) @variable.parameter)))
+
+; Literals
+(string_scon) @string
+
+(char_scon) @constant.character
+
+(integer_scon) @constant.numeric.integer
+
+(real_scon) @constant.numeric.float
+
+(word_scon) @constant.numeric.integer
+
+[
+  (unit_exp)
+  (unit_pat)
+] @constant.builtin
+
+((vid) @constant.builtin
+  (#eq? @constant.builtin "nil"))
+
+((vid) @constant.builtin.boolean
+  (#any-of? @constant.builtin.boolean "false" "true"))
+
+((vid) @operator
+  (#match? @operator "^[!%&$#+/:<=>?@~`^|*-]+$"))
+
+(line_comment) @comment.line
+
+(block_comment) @comment.block
+
+; Keywords
+[
+  "and"
+  "as"
+  "do"
+  "end"
+  "in"
+  "infix"
+  "infixr"
+  "let"
+  "local"
+  "nonfix"
+  "of"
+  "op"
+  "rec"
+  "sharing"
+  "sig"
+  "struct"
+  "where"
+  "with"
+] @keyword
+
+[
+  "abstype"
+  "datatype"
+  "eqtype"
+  "exception"
+  "functor"
+  "signature"
+  "structure"
+  "type"
+  "val"
+  "withtype"
+] @keyword.storage.type
+
+[
+  "fn"
+  "fun"
+] @keyword.function
+
+[
+  "andalso"
+  "orelse"
+] @keyword.operator
+
+[
+  "case"
+  "else"
+  "if"
+  "then"
+] @keyword.control.conditional
+
+(case_exp
+  "of" @keyword.control.conditional)
+
+"while" @keyword.control.repeat
+
+(iter_exp
+  "do" @keyword.control.repeat)
+
+[
+  "handle"
+  "raise"
+] @keyword.control.exception
+
+[
+  "include"
+  "open"
+] @keyword.control.import
+
+; Signs
+[
+  "#"
+  "*"
+  "->"
+  "..."
+  "="
+  "=>"
+  "|"
+] @operator
+
+[
+  ","
+  "."
+  ":"
+  ":>"
+  ";"
+] @punctuation.delimiter
+
+[
+  "#["
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @punctuation.bracket
