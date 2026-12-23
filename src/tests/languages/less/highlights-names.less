@@ -1,0 +1,43 @@
+@import "foo";
+^^^^^^^ @keyword.control.import
+@a: 10px;
+^^ @variable
+    ^^ @constant.numeric.integer
+      ^^ @type
+.b:hover, a > #c .@{e}-f {
+^ @punctuation.delimiter
+ ^ @label
+   ^^^^^ @attribute
+          ^ @tag
+            ^ @operator
+              ^ @punctuation.delimiter
+               ^ @label
+                  ^^ @punctuation.special
+                    ^ @variable
+  .m(1; 2);
+   ^ @function
+  &:extend(.g all);
+  ^ @variable.builtin
+   ^^^^^^^ @function.builtin
+  color: darken(#fff, 10%) !important;
+  ^^^^^ @variable.other.member
+       ^ @punctuation.delimiter
+         ^^^^^^ @function
+                ^^^^ @constant.numeric
+                           ^^^^^^^^^^ @keyword.storage.modifier
+  width: (@a + 5) * 2;
+          ^^ @variable
+             ^ @operator
+}
+// note
+^^^^^^^ @comment.line
+/* note */
+^^^^^^^^^^ @comment.block
+@media print { a { b: c } }
+^^^^^^ @keyword.directive
+       ^^^^^ @constant.builtin
+                      ^ @constant.builtin
+@keyframes k { from { a: 1 } }
+^^^^^^^^^^ @keyword.directive
+           ^ @label
+               ^^^^ @keyword
