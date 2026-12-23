@@ -1,0 +1,6 @@
+<Project Sdk="a">
+ ^^^^^^^ @tag
+         ^^^ @attribute
+             ^^^ @string
+  <PropertyGroup><Nullable>enable</Nullable></PropertyGroup>
+</Project>
