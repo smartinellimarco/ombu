@@ -1,0 +1,5 @@
+steps:
+  - name: a
+    commands:
+      - echo 1
+        ^^^^ @bash

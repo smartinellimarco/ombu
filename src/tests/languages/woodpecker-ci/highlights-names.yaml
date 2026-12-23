@@ -1,0 +1,8 @@
+when:
+^^^^ @keyword
+  event: push
+         ^^^^ @string
+steps:
+^^^^^ @keyword
+  - name: a
+    ^^^^ @variable.other.member

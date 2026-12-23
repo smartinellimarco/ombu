@@ -1,0 +1,28 @@
+steps:
+^ @entry.around +2
+^ @fold +2
+  - name: a
+  ^ @definition.function +1
+  ^ @entry.around +1
+  ^ @entry.inside +1
+  ^ @fold +1
+    ^ @entry.inside +1
+    ^^^^^^^ @entry.around
+          ^ @entry.inside
+          ^ @name
+    image: b
+    ^^^^^^^^ @entry.around
+           ^ @entry.inside
+services:
+^ @entry.around +2
+^ @fold +2
+  c:
+  ^ @name
+  ^ @definition.function +1
+  ^ @entry.around +1
+  ^ @entry.inside +1
+  ^ @fold +1
+    image: d
+    ^^^^^^^^ @entry.around
+    ^^^^^^^^ @entry.inside
+           ^ @entry.inside
