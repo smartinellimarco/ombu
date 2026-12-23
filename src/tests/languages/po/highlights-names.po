@@ -1,0 +1,16 @@
+# a
+^^^ @comment.line
+#: a.c:10
+   ^^^^^^ @string.special.path
+#, fuzzy
+   ^^^^^ @keyword.directive
+msgid "a\\n"
+^^^^^ @keyword
+      ^^ @string
+        ^^ @constant.character.escape
+msgid_plural "b"
+^^^^^^^^^^^^ @keyword
+msgstr[0] "c"
+      ^ @punctuation.bracket
+       ^ @constant.numeric.integer
+        ^ @punctuation.bracket
