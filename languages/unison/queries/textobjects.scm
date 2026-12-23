@@ -2,7 +2,7 @@
 
 (term_declaration
   (term_definition
-    (block_term) @function.inside)) @function.around
+    body: (block) @function.inside)) @function.around
 
 [
   (ability_declaration)
@@ -27,9 +27,10 @@
 (record
   (record_field
     (field_name)
-    type: (_)+ @entry.inside) @entry.around)
+    (term_type) @entry.inside) @entry.around)
 
 (test_watch_expression
+  (watch_kind)
   (_) @test.inside) @test.around
 
 (comment) @comment.inside

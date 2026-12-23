@@ -56,7 +56,7 @@ List.map f xs =
     ^ @variable
       ^^ @operator
                        ^^ @function
-                                  ^ @variable.parameter
+                                  ^ @function
              | otherwise -> acc
                ^^^^^^^^^ @keyword.control.conditional
   go [] xs
@@ -82,7 +82,7 @@ g x =
   handle !x with cases
   ^^^^^^ @keyword
          ^ @operator
-          ^ @variable.parameter
+          ^ @function
             ^^^^ @keyword
     { get -> k } -> k 1
   do

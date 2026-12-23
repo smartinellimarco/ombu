@@ -9,10 +9,10 @@ b c =
   ^ @parameter.around
   ^ @parameter.inside
   d = 1
+  ^ @function.inside +1
   ^^^^^ @function.around
       ^ @function.inside
   [c, 2]
-  ^^^^^^ @function.inside
    ^ @entry.around
       ^ @entry.around
 

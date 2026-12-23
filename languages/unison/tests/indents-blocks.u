@@ -1,0 +1,27 @@
+classify n =
+  if n == 0 then
+    "none"
+  else if n < 10 then
+    "few"
+  else
+    "many"
+
+structural ability Store a where
+  get : a
+  put : a ->{Store a} ()
+
+run store =
+  handle
+    store put
+    store get
+  with cases
+    { get -> k } -> k 1
+    { value } ->
+      value
+
+later = do
+  first = [
+    1,
+    2
+  ]
+  first

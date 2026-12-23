@@ -1,0 +1,26 @@
+use base List
+^ @fold +1
+use base Nat
+
+double : Nat -> Nat
+^ @definition.function +3
+^ @function.around +3
+double n =
+^ @fold +2
+^^^^^^ @name
+       ^ @parameter.around
+       ^ @parameter.inside
+  half = n
+  ^ @function.inside +1
+  ^^^^^^^^ @function.around
+         ^ @function.inside
+  half + n
+
+later = do
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+^^^^^ @name
+        ^ @fold +1
+        ^ @function.inside +1
+  1

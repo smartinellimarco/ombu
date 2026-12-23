@@ -1,0 +1,338 @@
+use base.List ++ foldLeft
+^^^ @keyword.control.import
+    ^^^^^^^^^ @namespace
+              ^^ @operator
+                 ^^^^^^^^ @variable
+use .shop.cart `.`
+^^^ @keyword.control.import
+    ^^^^^^^^^^ @namespace
+               ^^^ @operator
+scale = 2
+^^^^^ @variable
+      ^ @operator
+        ^ @constant.numeric.integer
+
+{- one {- two -} three -}
+^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.block
+unique[a1b2c3] type shop.Day
+^^^^^^ @keyword.storage.modifier
+       ^^^^^^ @constant
+               ^^^^ @keyword.storage.type
+                    ^^^^^ @namespace
+                         ^^^ @type
+  = Mon
+  ^ @operator
+    ^^^ @type.enum.variant
+  | Tue Nat (Tree a)
+  ^ @operator
+    ^^^ @type.enum.variant
+        ^^^ @type
+structural type Never =
+^^^^^^^^^^ @keyword.storage.modifier
+           ^^^^ @keyword.storage.type
+                ^^^^^ @type
+                      ^ @operator
+type Shape a where
+^^^^ @keyword.storage.type
+     ^^^^^ @type
+           ^ @type.parameter
+             ^^^^^ @keyword
+  Shape.Dot : Shape a
+  ^^^^^^ @namespace
+        ^^^ @type.enum.variant
+              ^^^^^ @type
+                    ^ @type.parameter
+  Shape.Line : a -> '{IO, Random} Shape a
+  ^^^^^^ @namespace
+        ^^^^ @type.enum.variant
+               ^ @type.parameter
+                 ^^ @operator
+                    ^ @operator
+                      ^^ @type
+                          ^^^^^^ @type
+                                  ^^^^^ @type
+                                        ^ @type.parameter
+
+namespace shop.tests
+^^^^^^^^^ @keyword
+          ^^^^^^^^^^ @namespace
+
+Map.insertAll : ∀ k v. [(k, v)] -> Map k v ->{e} Map k v
+^^^^ @namespace
+    ^^^^^^^^^ @function
+                ^ @keyword
+                  ^ @type.parameter
+                    ^ @type.parameter
+                         ^ @type.parameter
+                            ^ @type.parameter
+                                ^^ @operator
+                                   ^^^ @type
+                                       ^ @type.parameter
+                                         ^ @type.parameter
+                                           ^^ @operator
+                                              ^ @type.parameter
+                                                 ^^^ @type
+                                                     ^ @type.parameter
+                                                       ^ @type.parameter
+Map.insertAll pairs m = cases
+^^^^ @namespace
+    ^^^^^^^^^ @function
+              ^^^^^ @variable.parameter
+                    ^ @variable.parameter
+                      ^ @operator
+                        ^^^^^ @keyword.control.conditional
+  Entry k v, rest@(x +: _) | k Nat.< 3 && isOk() -> v ; go rest
+  ^^^^^ @type.enum.variant
+        ^ @variable
+          ^ @variable
+             ^^^^ @variable
+                 ^ @operator
+                   ^ @variable
+                     ^^ @operator
+                        ^ @variable.builtin
+                           ^ @operator
+                             ^ @variable
+                               ^^^^^ @operator
+                                     ^ @constant.numeric.integer
+                                       ^^ @operator
+                                          ^^^^ @function
+                                              ^^ @constant.builtin
+                                                 ^^ @operator
+                                                    ^ @variable
+                                                        ^^ @function
+                                                           ^^^^ @variable
+                           | otherwise           -> m
+                           ^ @operator
+                             ^^^^^^^^^ @keyword.control.conditional
+                                                 ^^ @operator
+                                                    ^ @variable.parameter
+  [a, _, "b"] ++ tail -> tail
+   ^ @variable
+      ^ @variable.builtin
+         ^^^ @string
+              ^^ @operator
+                 ^^^^ @variable
+                      ^^ @operator
+                         ^^^^ @variable
+  { Store.get key -> resume } -> handle resume None with store m
+    ^^^^^^ @namespace
+          ^^^ @variable
+              ^^^ @variable
+                  ^^ @operator
+                     ^^^^^^ @variable
+                              ^^ @operator
+                                 ^^^^^^ @keyword
+                                        ^^^^^^ @function
+                                               ^^^^ @type.enum.variant
+                                                    ^^^^ @keyword
+                                                         ^^^^^ @function
+                                                               ^ @variable.parameter
+  { value } -> !value
+    ^^^^^ @variable
+            ^^ @operator
+               ^ @operator
+                ^^^^^ @function
+
+a |> f = f a
+^ @variable.parameter
+  ^^ @operator
+     ^ @variable.parameter
+       ^ @operator
+         ^ @function
+           ^ @variable.parameter
+(Nat.**) base power = base `Nat.pow` power
+ ^^^^^^ @operator
+         ^^^^ @variable.parameter
+              ^^^^^ @variable.parameter
+                    ^ @operator
+                      ^^^^ @variable.parameter
+                            ^^^^ @namespace
+                                ^^^ @function
+                                     ^^^^^ @variable.parameter
+compose f g = x y -> f (g x y)
+^^^^^^^ @function
+        ^ @variable.parameter
+          ^ @variable.parameter
+            ^ @operator
+              ^ @variable.parameter
+                ^ @variable.parameter
+                  ^^ @operator
+                     ^ @function
+                        ^ @function
+                          ^ @variable.parameter
+                            ^ @variable.parameter
+later = 'let
+^^^^^ @function
+      ^ @operator
+        ^ @operator
+         ^^^ @keyword
+  (first, second) = pair
+   ^^^^^ @variable
+          ^^^^^^ @variable
+                  ^ @operator
+                    ^^^^ @variable
+  total = first
+  ^^^^^ @variable
+        ^ @operator
+          ^^^^^ @variable
+    |> increment
+    ^^ @operator
+       ^^^^^^^^^ @variable
+    Int.+ +3
+    ^^^^ @operator
+          ^^ @constant.numeric.integer
+  if total > 10 then 1.5e3
+  ^^ @keyword.control.conditional
+     ^^^^^ @variable
+           ^ @operator
+             ^^ @constant.numeric.integer
+                ^^^^ @keyword.control.conditional
+                     ^^^^^ @constant.numeric.float
+  else if total == 0 then -2.0
+  ^^^^ @keyword.control.conditional
+       ^^ @keyword.control.conditional
+          ^^^^^ @variable
+                ^^ @operator
+                   ^ @constant.numeric.integer
+                     ^^^^ @keyword.control.conditional
+                          ^^^^ @constant.numeric.float
+  else
+  ^^^^ @keyword.control.conditional
+    [, 1, , 0xff, 0xs12ab, ?x, ?\n,]
+       ^ @constant.numeric.integer
+            ^^^^ @constant.numeric.integer
+                  ^^^^^^^ @constant.numeric.integer
+                           ^^ @constant.character
+                               ^^^ @constant.character
+
+(+++) : Text -> Text
+ ^^^ @operator
+        ^^^^ @type
+             ^^ @operator
+                ^^^^ @type
+person = { name : "Ada", age : 36 }
+^^^^^^ @variable
+       ^ @operator
+           ^^^^ @variable.other.member
+                  ^^^^^ @string
+                         ^^^ @variable.other.member
+                               ^^ @constant.numeric.integer
+older p = p@age.set (p@age + 1)
+^^^^^ @function
+      ^ @variable.parameter
+        ^ @operator
+          ^ @variable.parameter
+           ^ @operator
+            ^^^^ @variable.other.member
+                ^^^ @variable.other.member
+                     ^ @variable.parameter
+                      ^ @operator
+                       ^^^ @variable.other.member
+                           ^ @operator
+                             ^ @constant.numeric.integer
+both p = p@{ age : @age + 1 }
+^^^^ @function
+     ^ @variable.parameter
+       ^ @operator
+         ^ @variable.parameter
+          ^ @operator
+             ^^^ @variable.other.member
+                   ^ @operator
+                    ^^^ @variable.other.member
+                        ^ @operator
+                          ^ @constant.numeric.integer
+ages = map (@age) people
+^^^^ @variable
+     ^ @operator
+       ^^^ @function
+            ^ @operator
+             ^^^ @variable.other.member
+                  ^^^^^^ @variable
+grown : { age : Nat | rest } -> Boolean
+^^^^^ @function
+          ^^^ @variable.other.member
+                ^^^ @type
+                    ^ @operator
+                      ^^^^ @type.parameter
+                             ^^ @operator
+                                ^^^^^^^ @type
+hashes = (foo#a1b2.1, ##Nat.toText, termLink Nat.+, typeLink Day)
+^^^^^^ @variable
+       ^ @operator
+          ^^^ @variable
+             ^^^^^^^ @constant
+                      ^^^^^^^^^^^^ @constant
+                                    ^^^^^^^^ @keyword
+                                             ^^^^ @namespace
+                                                    ^^^^^^^^ @keyword
+                                                             ^^^ @type
+typed = (total : Nat)
+^^^^^ @variable
+      ^ @operator
+         ^^^^^ @variable
+                 ^^^ @type
+story = """
+^^^^^ @variable
+      ^ @operator
+        ^^^ @string
+  He said "hi"
+  ^^^^^^^^^^^^ @string
+  """
+  ^^^ @string
+
+@rewrite term x + 1 ==> increment x
+^^^^^^^^ @keyword.directive
+         ^^^^ @keyword
+              ^ @variable
+                ^ @operator
+                  ^ @constant.numeric.integer
+                    ^^^ @operator
+                        ^^^^^^^^^ @function
+                                  ^ @variable
+simplify x = @rewrite
+^^^^^^^^ @function
+         ^ @variable.parameter
+           ^ @operator
+             ^^^^^^^^ @keyword.directive
+  term x + 1 ==> increment x
+  ^^^^ @keyword
+       ^ @variable.parameter
+         ^ @operator
+           ^ @constant.numeric.integer
+             ^^^ @operator
+                 ^^^^^^^^^ @function
+                           ^ @variable.parameter
+  case Some y ==> y
+  ^^^^ @keyword.control.conditional
+       ^^^^ @type.enum.variant
+            ^ @variable
+              ^^^ @operator
+                  ^ @variable
+  signature a . [a] ==> List a
+  ^^^^^^^^^ @keyword
+            ^ @type.parameter
+                 ^ @type.parameter
+                    ^^^ @operator
+                        ^^^^ @type
+                             ^ @type.parameter
+
+> x = older person
+^ @keyword.directive
+  ^ @variable
+    ^ @operator
+      ^^^^^ @function
+            ^^^^^^ @variable
+test.io> shop.works = do check (1 == 1)
+^^^^^^^^ @keyword.directive
+         ^^^^^ @namespace
+              ^^^^^ @function
+                    ^ @operator
+                      ^^ @keyword
+                         ^^^^^ @function
+                                ^ @constant.numeric.integer
+                                  ^^ @operator
+                                     ^ @constant.numeric.integer
+---
+^^^ @comment.block
+what is below = is not read
+^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.block
