@@ -1,0 +1,8 @@
+<!ELEMENT note (
+  to,
+  from
+)>
+<!ATTLIST to
+  id CDATA #REQUIRED
+  kind CDATA #IMPLIED
+>

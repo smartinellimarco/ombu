@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+  ^^^ @keyword.directive
+      ^^^^^^^ @attribute
+               ^^^ @string
+<!-- says -->
+^^^^^^^^^^^^^ @comment.block
+<!ENTITY % inline "b | i">
+^^ @punctuation.bracket
+  ^^^^^^ @keyword.directive
+         ^ @operator
+           ^^^^^^ @function.macro
+                  ^^^^^^^ @string
+                         ^ @punctuation.bracket
+<!ELEMENT note (to, from?, (a | %inline;)*)>
+  ^^^^^^^ @keyword.directive
+          ^^^^ @tag
+                ^^ @tag
+                  ^ @punctuation.delimiter
+                        ^ @operator
+                              ^ @operator
+                                ^^^^^^^^ @function.macro
+                                         ^ @operator
+<!ELEMENT br EMPTY>
+             ^^^^^ @constant.builtin
+<!ATTLIST to id CDATA #REQUIRED kind (x | y) "x">
+  ^^^^^^^ @keyword.directive
+          ^^ @tag
+             ^^ @attribute
+                ^^^^^ @type.builtin
+                      ^^^^^^^^^ @keyword.storage.modifier
+                                      ^ @constant
+                                             ^^^ @string
+<!ENTITY logo SYSTEM "a.gif" NDATA gif>
+         ^^^^ @constant
+              ^^^^^^ @keyword
+                      ^^^^^ @string.special.url
+                             ^^^^^ @keyword
+                                   ^^^ @label
+<!NOTATION gif PUBLIC "-//x">
+  ^^^^^^^^ @keyword.directive
+           ^^^ @label
+               ^^^^^^ @keyword
+                      ^^^^^^ @string.special
+<![INCLUDE[
+^^^ @punctuation.bracket
+   ^^^^^^^ @keyword.directive
+<!ELEMENT b (#PCDATA)>
+             ^^^^^^^ @type.builtin
+]]>
+^^^ @punctuation.bracket

@@ -1,0 +1,11 @@
+<!ELEMENT a (b)>
+^^^^^^^^^^^^^^^^ @definition.class
+          ^ @name
+<!ATTLIST a
+^ @fold +1
+           ^ @entry.around +1
+           ^ @entry.inside +1
+  c CDATA #IMPLIED>
+<!-- d -->
+^^^^^^^^^^ @comment.around
+^^^^^^^^^^ @comment.inside
