@@ -1,0 +1,20 @@
+// a
+^ @comment.around +1
+^^^^ @comment.inside
+// b
+^^^^ @comment.inside
+node 1 a=2 {
+^ @class.around +2
+^ @definition.struct +2
+^ @fold +2
+^^^^ @name
+    ^^ @parameter.around
+     ^ @parameter.inside
+      ^^^^ @parameter.around
+       ^^^ @entry.around
+         ^ @entry.inside
+         ^ @parameter.inside
+           ^ @class.inside +2
+           ^ @fold +2
+  child
+}

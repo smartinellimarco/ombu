@@ -1,0 +1,26 @@
+// a
+^^^^ @comment.line
+/* b */
+^^^^^^^ @comment.block
+node 1 -1.5e3 "a\n" key="b" true null (date)"x" {
+^^^^ @tag
+     ^ @constant.numeric.integer
+       ^^^^^^ @constant.numeric.float
+              ^^ @string
+                ^^ @constant.character.escape
+                    ^^^ @attribute
+                       ^ @operator
+                        ^^^ @string
+                            ^^^^ @constant.builtin.boolean
+                                 ^^^^ @constant.builtin
+                                      ^ @punctuation.bracket
+                                       ^^^^ @type.builtin
+                                           ^ @punctuation.bracket
+                                                ^ @punctuation.bracket
+  child; (color)c
+  ^^^^^ @tag
+       ^ @punctuation.delimiter
+  /- d
+  ^^^ @comment.block
+}
+^ @punctuation.bracket
