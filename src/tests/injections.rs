@@ -101,7 +101,9 @@ fn where_two_stretches_meet_the_later_pattern_wins_and_the_other_keeps_the_rest(
     let html = r#"((string_content) @injection.content (#set! injection.language "html"))"#;
     let around =
         r#"((string) @injection.content (#set! injection.language "html") (#set! injection.include-children))"#;
-    let expected: [(&[&str], &[(&str, &[(usize, usize)])]); 3] = [
+    type Layers<'a> = &'a [(&'a str, &'a [(usize, usize)])];
+
+    let expected: [(&[&str], Layers); 3] = [
         (&[html, json], &[("json", &[(5, 8)])]),
         (&[json, around], &[("html", &[(4, 9)])]),
         (&[around, json], &[("html", &[(4, 5), (8, 9)]), ("json", &[(5, 8)])]),
