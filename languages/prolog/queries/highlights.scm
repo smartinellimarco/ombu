@@ -1,6 +1,6 @@
 ; From Helix (MPL-2.0).
 
-(variable_term) @variable
+(variable) @variable
 
 (atom) @string.special.symbol
 
@@ -10,11 +10,17 @@
 ((atom) @keyword.control
   (#any-of? @keyword.control "!" "fail"))
 
+; module:goal
+((infix
+  left: (atom) @namespace
+  operator: (operator) @_of)
+  (#eq? @_of ":"))
+
 ; A goal, and the clause that says how it holds
-(functional_notation
+(compound
   function: (atom) @function)
 
-(functional_notation
+(compound
   function: (atom) @function.builtin
   (#any-of? @function.builtin "abs"
     "abolish" "absolute_file_name" "append" "apply" "arg" "assert" "asserta" "assertion" "assertz" "atom"
@@ -32,107 +38,207 @@
     "succ" "succ_or_zero" "sum_list" "sumlist" "tab" "tell" "term_to_atom" "throw" "told" "trace" "true"
     "union" "var" "var_number" "with_output_to" "write" "write_canonical" "write_term" "writeln" "writeq"))
 
-(clause_term
+[
+  (clause
+    (atom) @function)
+  (rule
+    head: [
+      (atom) @function
+      (conjunction
+        .
+        (atom) @function)
+    ])
+]
+
+; A goal with no arguments is one where a clause, or what controls it, asks for a goal
+([
+  (rule
+    body: [
+      (atom) @function
+      (braces
+        (atom) @function)
+      (parenthesized
+        (atom) @function)
+    ])
+  (conjunction
+    [
+      (atom) @function
+      (braces
+        (atom) @function)
+      (parenthesized
+        (atom) @function)
+    ])
+]
+  (#not-any-of? @function "!" "fail" "false" "true"))
+
+([
+  (infix
+    left: [
+      (atom) @function
+      (braces
+        (atom) @function)
+      (parenthesized
+        (atom) @function)
+    ]
+    operator: (operator) @_of)
+  (infix
+    operator: (operator) @_of
+    right: [
+      (atom) @function
+      (braces
+        (atom) @function)
+      (parenthesized
+        (atom) @function)
+    ])
+]
+  (#any-of? @_of "*->" "->" ";")
+  (#not-any-of? @function "!" "fail" "false" "true"))
+
+((infix
+  operator: (operator) @_of
+  right: (atom) @function)
+  (#eq? @_of ":")
+  (#not-has-parent? @_of "items"))
+
+((prefix
+  operator: (operator) @_of
   (atom) @function)
+  (#eq? @_of "\\+")
+  (#not-any-of? @function "!" "fail" "false" "true"))
 
-((clause_term
-  (operator_notation
-    .
+((atom) @function.builtin
+  (#any-of? @function.builtin "garbage_collect" "halt" "listing" "nl" "repeat" "seen" "told" "trace"))
+
+; name/2
+((infix
+  left: [
     (atom) @function
-    .
-    (binary_operator) @_neck))
-  (#any-of? @_neck "-->" ":-" "=>"))
-
-((operator_notation
-  (atom) @function
-  .
-  (binary_operator) @_of
-  .
-  (integer))
+    (infix
+      right: (atom) @function)
+    (parenthesized
+      (atom) @function)
+  ]
+  operator: (operator) @_of
+  right: (integer))
   (#any-of? @_of "/" "//"))
 
-(clause_term
-  (functional_notation
-    (arg_list
-      (variable_term) @variable.parameter)))
+[
+  (clause
+    (compound
+      arguments: (arguments
+        (variable) @variable.parameter)))
+  (rule
+    head: [
+      (compound
+        arguments: (arguments
+          (variable) @variable.parameter))
+      (conjunction
+        .
+        (compound
+          arguments: (arguments
+            (variable) @variable.parameter)))
+    ])
+]
 
-((clause_term
-  (operator_notation
-    .
-    (functional_notation
-      (arg_list
-        (variable_term) @variable.parameter))
-    .
-    (binary_operator) @_neck))
-  (#any-of? @_neck "-->" ":-" "=>"))
-
-((variable_term) @variable.builtin
+((variable) @variable.builtin
   (#eq? @variable.builtin "_"))
 
+; Dicts: point{x: 1}, Point.x
+(dict
+  tag: (atom) @type)
+
+((dict
+  (items
+    (infix
+      left: (atom) @variable.other.member
+      operator: (operator) @_of)))
+  (#eq? @_of ":"))
+
+(member
+  "."
+  (atom) @variable.other.member)
+
+(member
+  "."
+  (compound
+    function: (atom) @function.method))
+
 ; Directives
-(directive_head) @keyword.directive
+((directive
+  (neck) @_neck
+  [
+    (atom) @keyword.directive
+    (compound
+      function: (atom) @keyword.directive)
+  ])
+  (#eq? @_neck ":-"))
 
-(directive_term
-  (functional_notation
-    function: (atom) @keyword.directive))
-
-(directive_term
-  (functional_notation
+(directive
+  (compound
     function: (atom) @keyword.control.import)
   (#any-of? @keyword.control.import "autoload"
     "consult" "ensure_loaded" "include" "load_files" "reexport" "use_foreign_library" "use_module"))
 
-((directive_term
-  (functional_notation
+((directive
+  (compound
     function: (atom) @_module
-    (arg_list
+    arguments: (arguments
       .
       (atom) @namespace)))
   (#any-of? @_module "autoload" "module" "use_module"))
 
-((functional_notation
+((compound
   function: (atom) @_library
-  (arg_list
+  arguments: (arguments
     .
     (atom) @namespace))
   (#eq? @_library "library"))
 
 ; Literals
-(double_quoted_list_notation) @string
+(string) @string
+
+(escape_sequence) @constant.character.escape
+
+(character) @constant.character
 
 (integer) @constant.numeric.integer
 
-(float_number) @constant.numeric.float
+(float) @constant.numeric.float
+
+(shebang) @keyword.directive
 
 ; Signs
 [
-  (binary_operator)
-  (prefix_operator)
-  (prexif_operator)
-  (semicolon)
+  (neck)
+  (operator)
 ] @operator
 
-([
-  (binary_operator)
-  (prefix_operator)
-  (prexif_operator)
-] @keyword.operator
+((operator) @keyword.operator
   (#match? @keyword.operator "^[a-z]"))
 
+(directive
+  (neck) @keyword.directive)
+
+((directive
+  (prefix
+    operator: (operator) @keyword.directive))
+  (#match? @keyword.directive "^[a-z]"))
+
 [
-  (comma)
-  (end)
+  ","
+  "."
   "|"
 ] @punctuation.delimiter
 
 [
-  (close)
-  (close_curly)
-  (close_list)
-  (open)
-  (open_ct)
-  (open_curly)
-  (open_list)
+  "("
+  ")"
+  "["
+  "[]"
+  "]"
+  "{"
+  "{}"
+  "}"
 ] @punctuation.bracket
 
 (comment) @comment.line

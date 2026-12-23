@@ -6,8 +6,7 @@
 ] @local.scope
 
 (funcdef
-  .
-  (identifier) @local.definition.function
+  name: (identifier) @local.definition.function
   (#set! local.scope "parent"))
 
 [
@@ -16,6 +15,15 @@
   (funcdefargs
     (variable) @local.definition.variable.parameter)
 ]
+
+(binding
+  (variable) @local.definition.variable)
+
+(arraypatterns
+  (variable) @local.definition.variable)
+
+(objectpattern
+  (variable) @local.definition.variable)
 
 [
   (funcname)

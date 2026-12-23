@@ -1,13 +1,18 @@
-(normal_command
-  "("
+(arguments
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(pair
+(named_argument
   value: (_) @entry.inside) @entry.around
 
-(list
+(dictionary
+  ((pair
+    value: (_) @entry.inside) @entry.around
+    .
+    ","? @entry.around))
+
+(array
   ((_) @entry.inside
     .
     ","? @entry.around) @entry.around)

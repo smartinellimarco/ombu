@@ -1,7 +1,7 @@
 ; From Helix (MPL-2.0).
 
 (funcdef
-  (query) @function.inside) @function.around
+  body: (_) @function.inside) @function.around
 
 (funcdefargs
   [
@@ -12,6 +12,11 @@
 (objectkeyval
   (_)
   (objectval) @entry.inside) @entry.around
+
+(args
+  ((_) @parameter.inside
+    .
+    ";"? @parameter.around) @parameter.around)
 
 (comment) @comment.inside
 

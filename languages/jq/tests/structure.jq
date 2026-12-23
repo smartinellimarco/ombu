@@ -15,3 +15,7 @@ def b(c; $d): {e: 1, f: c};
                      ^^^^ @entry.around
                         ^ @entry.inside
 b(1; 2)
+  ^ @parameter.inside
+  ^^ @parameter.around
+     ^ @parameter.around
+     ^ @parameter.inside

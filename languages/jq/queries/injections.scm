@@ -3,23 +3,22 @@
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
-((query
-  function: (funcname) @_function
-  function: (args
+((function_call
+  (funcname) @_function
+  (args
     .
-    (query
-      (string) @injection.content)))
+    (string
+      (string_content) @injection.content)))
   (#any-of? @_function "capture" "gsub" "match" "scan" "split" "splits" "sub" "test")
-  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.combined "parent")
   (#set! injection.language "regex"))
 
-((query
-  function: (funcname) @_function
-  function: (args
+; `…`
+((function_call
+  (funcname) @_function
+  (args
     .
-    (args
-      (query
-        (string) @injection.content))))
+    (raw_string) @injection.content))
   (#any-of? @_function "capture" "gsub" "match" "scan" "split" "splits" "sub" "test")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "regex"))

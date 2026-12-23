@@ -1,21 +1,24 @@
-(clause_term) @local.scope
+(clause) @local.scope
 
-(clause_term
-  (functional_notation
-    (arg_list
-      (variable_term) @local.definition.variable.parameter)))
+[
+  (clause
+    (compound
+      arguments: (arguments
+        (variable) @local.definition.variable.parameter)))
+  (rule
+    head: [
+      (compound
+        arguments: (arguments
+          (variable) @local.definition.variable.parameter))
+      (conjunction
+        .
+        (compound
+          arguments: (arguments
+            (variable) @local.definition.variable.parameter)))
+    ])
+]
 
-((clause_term
-  (operator_notation
-    .
-    (functional_notation
-      (arg_list
-        (variable_term) @local.definition.variable.parameter))
-    .
-    (binary_operator) @_neck))
-  (#any-of? @_neck "-->" ":-" "=>"))
+(variable) @local.reference
 
-(variable_term) @local.reference
-
-((variable_term) @_
+((variable) @_
   (#eq? @_ "_"))

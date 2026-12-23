@@ -7,6 +7,7 @@
 
 [
   (for_statement)
+  (group_statement)
   (if_statement)
   (try_statement)
   (while_statement)
@@ -15,6 +16,7 @@
 (ERROR
   [
     "FOR"
+    "GROUP"
     "IF"
     "TRY"
     "WHILE"
@@ -27,9 +29,3 @@
   "EXCEPT"
   "FINALLY"
 ] @outdent
-
-(for_statement
-  right: (_
-    (arguments
-      (continuation
-        (ellipses) @outdent))))

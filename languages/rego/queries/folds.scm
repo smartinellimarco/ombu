@@ -1,10 +1,11 @@
 [
   (array)
-  (array_compr)
+  (block)
+  (comprehension)
   (object)
-  (object_compr)
+  (raw_string)
   (rule)
-  (rule_body)
   (set)
-  (set_compr)
 ] @fold
+
+(comment)+ @fold

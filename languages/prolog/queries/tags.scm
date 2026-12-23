@@ -1,18 +1,19 @@
-(clause_term
-  [
-    (atom) @name
-    (functional_notation
-      function: (atom) @name)
-  ]) @definition.function
-
-((clause_term
-  (operator_notation
-    .
+[
+  (clause
     [
       (atom) @name
-      (functional_notation
+      (compound
         function: (atom) @name)
-    ]
-    .
-    (binary_operator) @_neck)) @definition.function
-  (#any-of? @_neck "-->" ":-" "=>"))
+    ])
+  (clause
+    (rule
+      head: [
+        (atom) @name
+        (compound
+          function: (atom) @name)
+        (conjunction
+          .
+          (compound
+            function: (atom) @name))
+      ]))
+] @definition.function

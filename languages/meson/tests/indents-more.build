@@ -1,0 +1,30 @@
+a = b + {
+  'c' : [
+    'd',
+  ],
+  'e' : f ? {
+    'g' : 1,
+  } : {},
+}
+
+h = i(
+  j.k({
+    'l' : (
+      m
+    ),
+  }),
+)
+
+if n
+  if o not in p
+    q += '''
+  r
+    s'''
+  elif t
+    u()
+  endif
+endif
+
+testcase v('w')
+  x()
+endtestcase

@@ -1,19 +1,33 @@
-(rule
-  (rule_body
-    (query) @function.inside)) @function.around
+(rule) @function.around
 
-(rule_args
-  (term) @parameter.inside @parameter.around)
+(block
+  (query) @function.inside)
 
-(fn_args
-  (expr) @parameter.inside @parameter.around)
+(parameters
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
+
+(arguments
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
 
 (object
-  (object_item
-    value: (_) @entry.inside) @entry.around)
+  ((pair
+    value: (_) @entry.inside) @entry.around
+    .
+    ","? @entry.around))
 
 (array
-  (term) @entry.inside @entry.around)
+  ((_) @entry.inside
+    .
+    ","? @entry.around) @entry.around)
+
+(set
+  ((_) @entry.inside
+    .
+    ","? @entry.around) @entry.around)
 
 (comment) @comment.inside
 

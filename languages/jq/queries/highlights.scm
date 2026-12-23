@@ -13,10 +13,10 @@
 ]
 
 [
-  (query
-    label: (variable) @label)
-  (query
-    break_statement: (variable) @label)
+  (break
+    (variable) @label)
+  (label
+    (variable) @label)
 ]
 
 ; Functions
@@ -44,8 +44,7 @@
     "walk" "while" "with_entries" "y0" "y1" "yn"))
 
 (funcdef
-  .
-  (identifier) @function)
+  name: (identifier) @function)
 
 [
   (funcdefargs
@@ -54,28 +53,42 @@
     (variable) @variable.parameter)
 ]
 
-; @csv, @base64 "…". The grammar doesn't read their `@`
-((funcname) @attribute
-  (#any-of? @attribute "base32"
-    "base32d" "base64" "base64d" "csv" "html" "json" "sh" "text" "tsv" "uri" "urid"))
-
+; @csv, @base64 "…"
 (format) @attribute
 
 ; Literals
-(string) @string
+[
+  (raw_string)
+  (string)
+] @string
 
-(objectkeyval
-  .
+(string
+  (format) @attribute)
+
+[
+  (objectkeyval
+    .
+    (string) @variable.other.member)
+  (objectpattern
+    .
+    (string) @variable.other.member)
+]
+
+(index
   (string) @variable.other.member)
+
+(escape_sequence) @constant.character.escape
+
+(string_interp) @none
 
 (number) @constant.numeric.integer
 
-[
-  "false"
-  "true"
-] @constant.builtin.boolean
+((number) @constant.numeric.float
+  (#match? @constant.numeric.float "[.]|^[0-9]+[eE]"))
 
-"null" @constant.builtin
+(boolean) @constant.builtin.boolean
+
+(null) @constant.builtin
 
 ; Keywords
 [
@@ -146,6 +159,8 @@
   "|="
   (recurse)
 ] @operator
+
+(identity) @variable.builtin
 
 [
   ","

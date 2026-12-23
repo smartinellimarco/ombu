@@ -1,19 +1,17 @@
 [
+  (access_expression)
   (array)
-  (array_type)
-  (attribute_type)
-  (attribute_type_entry)
   (block)
   (case_statement)
-  (composite_type)
-  (function_call)
+  (function_call "(")
   (hash)
+  (include_statement "(")
   (interpolation)
   (parameter_list)
   (parenthesized_expression)
+  (resource_collector "{")
   (resource_declaration)
   (resource_default)
-  (resource_reference)
   (selector)
 ] @rainbow.scope
 

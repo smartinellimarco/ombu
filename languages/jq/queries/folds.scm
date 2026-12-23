@@ -1,4 +1,9 @@
 [
+  (array)
   (funcdef)
-  (objectkeyvals)
+  (if)
+  (object)
+  (parenthesized)
 ] @fold
+
+(comment)+ @fold

@@ -1,11 +1,9 @@
 (rule) @local.scope
 
-(rule_args
-  (term
-    (ref
-      .
-      (var) @local.definition.variable.parameter)))
+(parameters
+  (var) @local.definition.variable.parameter)
 
-(ref
-  .
-  (var) @local.reference)
+(var) @local.reference
+
+(member
+  name: (var) @_)

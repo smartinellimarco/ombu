@@ -48,13 +48,13 @@ class foo::bar(String $a = 'x', Integer $b = 1) inherits foo {
                            ^^^^^^^ @keyword.control.conditional
   $y = $a ? { 'a' => 1, default => 2.5 }
           ^ @operator
-                        ^^^^^^^ @variable.other.member
+                        ^^^^^^^ @keyword.control.conditional
                                    ^^^ @constant.numeric.float
   [1, 2].each |$i| { notice($i) }
          ^^^^ @function.method
               ^ @punctuation.bracket
-                ^ @variable
-                             ^ @variable
+                ^ @variable.parameter
+                             ^ @variable.parameter
   unless $a =~ /x/ { }
   ^^^^^^ @keyword.control.conditional
             ^^ @operator

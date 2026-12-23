@@ -5,27 +5,27 @@
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin "build_machine" "host_machine" "meson" "target_machine"))
 
-(normal_command
-  command: (identifier) @function)
+(member
+  name: (identifier) @variable.other.member)
 
-(expression_statement
-  function: (normal_command
-    command: (identifier) @function.method))
+; Calls
+(call
+  function: [
+    (identifier) @function
+    (member
+      name: (identifier) @function.method)
+  ])
 
-(expression_statement
-  property: (identifier) @variable.other.member)
-
-((normal_command
-  command: (identifier) @keyword.control.import)
+((call
+  function: (identifier) @keyword.control.import)
   (#any-of? @keyword.control.import "import" "subdir"))
 
-((normal_command
-  command: (identifier) @keyword.control.exception)
+((call
+  function: (identifier) @keyword.control.exception)
   (#any-of? @keyword.control.exception "assert" "error" "warning"))
 
-; Named arguments
-(pair
-  key: (identifier) @variable.parameter)
+(named_argument
+  name: (identifier) @variable.parameter)
 
 ; Literals
 (string) @string
@@ -33,17 +33,14 @@
 (pair
   key: (string) @variable.other.member)
 
-(formatunit
+(placeholder
   "@" @punctuation.special)
-
-(formatunit
-  (identifier) @variable)
 
 (escape_sequence) @constant.character.escape
 
 (number) @constant.numeric.integer
 
-(bool) @constant.builtin.boolean
+(boolean) @constant.builtin.boolean
 
 (comment) @comment.line
 
@@ -65,36 +62,43 @@
 [
   "endforeach"
   "foreach"
-  (keyword_break)
-  (keyword_continue)
+  (break)
+  (continue)
 ] @keyword.control.repeat
 
-((identifier) @keyword.control.repeat
-  (#any-of? @keyword.control.repeat "break" "continue"))
+[
+  "endtestcase"
+  "testcase"
+] @keyword.control.exception
 
 ; Signs
 [
   "!="
+  "%"
+  "*"
   "+"
   "+="
-  "-="
+  "-"
   "/"
-  "/="
   "<"
+  "<="
   "="
   "=="
   ">"
   ">="
 ] @operator
 
-(ternaryoperator
-  "?" @operator)
-
 [
   ","
   "."
   ":"
 ] @punctuation.delimiter
+
+(ternary
+  [
+    ":"
+    "?"
+  ] @operator)
 
 [
   "("
@@ -104,6 +108,3 @@
   "{"
   "}"
 ] @punctuation.bracket
-
-(ternaryoperator
-  ":" @operator)

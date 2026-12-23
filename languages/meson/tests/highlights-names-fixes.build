@@ -1,0 +1,91 @@
+area = 0x10 * 2 - 6 / 3 + 7 % 4
+^^^^ @variable
+     ^ @operator
+       ^^^^ @constant.numeric.integer
+            ^ @operator
+              ^ @constant.numeric.integer
+                ^ @operator
+                  ^ @constant.numeric.integer
+                    ^ @operator
+                      ^ @constant.numeric.integer
+                        ^ @operator
+                          ^ @constant.numeric.integer
+                            ^ @operator
+                              ^ @constant.numeric.integer
+if area <= 12 and area >= -1 or not ['a', 'b'].contains(name)
+^^ @keyword.control.conditional
+        ^^ @operator
+           ^^ @constant.numeric.integer
+              ^^^ @keyword.operator
+                       ^^ @operator
+                           ^ @constant.numeric.integer
+                             ^^ @keyword.operator
+                                ^^^ @keyword.operator
+                                     ^^^ @string
+                                          ^^^ @string
+                                               ^^^^^^^^ @function.method
+                                                        ^^^^ @variable
+  units += [{'file' : 'socket@.target', 'on' : area > 1 ? 'yes' : 'no'}]
+  ^^^^^ @variable
+        ^^ @operator
+             ^ @variable.other.member
+              ^^^^ @variable.other.member
+                      ^^^^^^^^^^^^^^^^ @string
+                                         ^^ @variable.other.member
+                                                    ^ @operator
+                                                        ^ @operator
+                                                          ^^^^^ @string
+                                                                ^ @operator
+                                                                  ^^^^ @string
+endif
+^^^^^ @keyword.control.conditional
+extra = base + {'path' : prefix / ('man' + section)}
+^^^^^ @variable
+        ^^^^ @variable
+                 ^^^^ @variable.other.member
+                         ^^^^^^ @variable
+                                   ^^^^^ @string
+                                           ^^^^^^^ @variable
+text = '@@0@@ a@b @name@'.format(1)
+^^^^ @variable
+       ^^ @string
+         ^ @punctuation.special
+          ^ @constant.numeric.integer
+            ^ @string
+              ^^^ @string
+                        ^ @string
+                          ^^^^^^ @function.method
+note = '''it's
+^^^^ @variable
+       ^^^^^^^ @string
+@1@ ''done'''
+    ^^^^^^^^^ @string
+part = 16.to_string(format : 'hex')[0]
+^^^^ @variable
+       ^^ @constant.numeric.integer
+          ^^^^^^^^^ @function.method
+                    ^^^^^^ @variable.parameter
+                             ^^^^^ @string
+foreach key, value : extra
+^^^^^^^ @keyword.control.repeat
+        ^^^ @variable
+             ^^^^^ @variable
+  if key not in ['x']
+             ^^ @keyword.operator
+                 ^^^ @string
+    continue
+    ^^^^^^^^ @keyword.control.repeat
+  endif
+  break
+  ^^^^^ @keyword.control.repeat
+endforeach
+^^^^^^^^^^ @keyword.control.repeat
+testcase expect_error('no')
+^^^^^^^^ @keyword.control.exception
+         ^^^^^^^^^^^^ @function
+  run_target(name, \
+  ^^^^^^^^^^ @function
+    command : [])
+    ^^^^^^^ @variable.parameter
+endtestcase
+^^^^^^^^^^^ @keyword.control.exception

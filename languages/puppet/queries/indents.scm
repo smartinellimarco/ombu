@@ -1,19 +1,25 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 [
+  (access_expression
+    "[" @anchor)
   (array)
-  (attribute_type_entry)
   (block)
-  (case_statement)
-  (composite_type)
-  (function_call)
+  (case_statement
+    "{" @anchor)
+  (function_call
+    "(" @anchor)
   (hash)
+  (include_statement)
   (parameter_list)
-  (resource_collector)
-  (resource_declaration)
-  (resource_default)
-  (resource_reference)
-  (selector)
+  (parenthesized_expression)
+  (resource_body)
+  (resource_collector
+    "{" @anchor)
+  (resource_declaration
+    "{" @anchor)
+  (resource_default
+    "{" @anchor)
+  (selector
+    "{" @anchor)
 ] @indent
 
 [
@@ -24,5 +30,6 @@
 
 [
   (comment)
+  (heredoc_body)
   (string)
 ] @opaque

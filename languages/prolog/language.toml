@@ -11,7 +11,4 @@ servers = ["swipl"]
 
 [grammar]
 name = "prolog"
-git = "https://codeberg.org/foxy/tree-sitter-prolog"
-rev = "d8d415f6a1cf80ca138524bcc395810b176d40fa"
-path = "grammars/prolog"
-license = "AGPL-3.0-or-later"
+license = "MIT"

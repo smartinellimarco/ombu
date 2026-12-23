@@ -2,65 +2,84 @@
 
 (var) @variable
 
-((var) @variable.builtin
-  (#any-of? @variable.builtin "data" "input" "self"))
-
-(ref_arg_dot
-  (var) @variable.other.member)
-
-(object_item
-  key: (scalar
-    (string) @variable.other.member))
+(member
+  name: (var) @variable.other.member)
 
 ; Packages
-[
-  (import)
-  (package)
-] @keyword.control.import
+(package
+  (var) @namespace)
 
-((package)
-  .
-  (ref
+(package
+  (_
     (var) @namespace))
 
-((package)
-  .
-  (ref
-    (ref_arg
-      (ref_arg_dot
+(package
+  (_
+    (_
+      (var) @namespace)))
+
+(package
+  (_
+    (_
+      (_
         (var) @namespace))))
 
-((import)
-  .
-  (ref
-    (ref_arg
-      (ref_arg_dot
+(import
+  (member
+    (var) @namespace))
+
+(import
+  (member
+    (member
+      (var) @namespace)))
+
+(import
+  (member
+    (member
+      (member
         (var) @namespace))))
 
 ; Rules, and the ones with parameters
 (rule_head
-  .
-  (var) @function)
+  name: [
+    (index
+      (var) @function)
+    (member
+      name: (var) @function)
+    (var) @function
+  ])
 
-(rule_args
-  (term
-    (ref
-      .
-      (var) @variable.parameter)))
+(parameters
+  (var) @variable.parameter)
 
-(fn_name
-  (var) @function)
+; Calls
+(call
+  function: [
+    (member
+      name: (var) @function)
+    (var) @function
+  ])
 
-((fn_name
-  .
-  (var) @function.builtin
-  .)
+(call
+  function: (member
+    .
+    [
+      (member
+        (var) @namespace)
+      (var) @namespace
+    ]))
+
+((var) @variable.builtin
+  (#any-of? @variable.builtin "_" "data" "input" "self"))
+
+((call
+  function: (var) @function.builtin)
   (#any-of? @function.builtin "abs"
-    "all" "any" "ceil" "concat" "count" "endswith" "floor" "format_int" "indexof" "intersection" "is_array"
-    "is_boolean" "is_null" "is_number" "is_object" "is_set" "is_string" "lower" "max" "min" "opa" "print"
-    "product" "replace" "round" "sort" "split" "sprintf" "startswith" "substring" "sum" "to_number" "trace"
-    "trim" "trim_left" "trim_prefix" "trim_right" "trim_space" "trim_suffix" "type_name" "union" "upper"
-    "walk"))
+    "all" "any" "cast_array" "ceil" "concat" "contains" "count" "endswith" "floor" "format_int"
+    "indexof" "intersection" "is_array" "is_boolean" "is_null" "is_number" "is_object" "is_set"
+    "is_string" "lower" "max" "min" "print" "product" "replace" "round" "set" "sort" "split" "sprintf"
+    "startswith" "substring" "sum" "to_number" "trace" "trim" "trim_left" "trim_prefix" "trim_right"
+    "trim_space" "trim_suffix" "type_name" "union" "upper" "walk"))
 
 ; Literals
 [
@@ -68,10 +87,18 @@
   (string)
 ] @string
 
-[
-  (interpolation_escape)
-  (string_escape)
-] @constant.character.escape
+(pair
+  key: (string) @variable.other.member)
+
+(escape_sequence) @constant.character.escape
+
+(interpolation) @none
+
+(interpolation
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
 
 (number) @constant.numeric.integer
 
@@ -80,64 +107,74 @@
 
 (boolean) @constant.builtin.boolean
 
-(scalar
-  "null" @constant.builtin)
-
-(object_item
-  key: (scalar
-    (string) @variable.other.member))
+(null) @constant.builtin
 
 ; Keywords
 [
-  (as)
-  (contains)
-  (default)
-  (with)
+  "as"
+  "contains"
+  "default"
+  "with"
 ] @keyword
 
 [
-  (else)
-  (if)
+  "import"
+  "package"
+] @keyword.control.import
+
+[
+  "else"
+  "if"
 ] @keyword.control.conditional
 
 [
-  (every)
-  (some)
+  "every"
+  "some"
 ] @keyword.control.repeat
 
 [
-  (and)
-  (in)
-  (not)
-  (or)
+  "and"
+  "in"
+  "not"
+  "or"
 ] @keyword.operator
 
 ; Signs
 [
-  (arith_operator)
-  (assignment)
-  (assignment_operator)
-  (bin_operator)
-  (bool_operator)
-  (unification)
+  "!="
+  "%"
+  "&"
+  "*"
+  "+"
+  "-"
+  "/"
+  ":="
+  "<"
+  "<="
+  "="
+  "=="
+  ">"
+  ">="
+  "|"
 ] @operator
 
 [
-  ":"
   ","
   "."
+  ":"
   ";"
 ] @punctuation.delimiter
 
-"|" @punctuation.delimiter
+(comprehension
+  "|" @punctuation.delimiter)
 
 [
-  (close_bracket)
-  (close_curly)
-  (close_paren)
-  (open_bracket)
-  (open_curly)
-  (open_paren)
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
 ] @punctuation.bracket
 
 (comment) @comment.line

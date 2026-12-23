@@ -33,3 +33,5 @@ function h() { i(1) }
 ^^^^^^^^^^^^^^^^^^^^^ @function.around
          ^ @name
                ^^^^ @function.inside
+                 ^ @parameter.around
+                 ^ @parameter.inside

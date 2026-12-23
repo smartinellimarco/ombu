@@ -12,8 +12,8 @@
       (_)* @class.inside
       "}"))
   (resource_declaration
-    title: (_)
-    (attribute)* @class.inside)
+    (resource_body
+      (attribute)* @class.inside))
 ] @class.around
 
 [
@@ -34,7 +34,19 @@
 (attribute
   value: (_) @entry.inside) @entry.around
 
-(parameter_list
+[
+  (lambda
+    ((parameter) @parameter.inside
+      .
+      ","? @parameter.around) @parameter.around)
+  (parameter_list
+    ((_) @parameter.inside
+      .
+      ","? @parameter.around) @parameter.around)
+]
+
+(function_call
+  "("
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)

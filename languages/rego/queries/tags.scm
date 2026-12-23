@@ -1,4 +1,9 @@
 (rule
   (rule_head
-    .
-    (var) @name)) @definition.function
+    name: [
+      (index
+        (var) @name)
+      (member
+        name: (var) @name)
+      (var) @name
+    ])) @definition.function

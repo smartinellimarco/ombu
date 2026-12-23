@@ -1,33 +1,94 @@
 ; From Helix (MPL-2.0).
 
 [
-  (clause_term)
-  (curly_bracketed_notation)
-  (directive_term)
-  (functional_notation)
-  (list_notation)
+  (arguments)
+  (braces)
+  (clause)
+  (dict)
+  (directive)
+  (list)
+  (parenthesized)
 ] @indent
+
+; foo(a,
+;     b)
+((arguments
+  .
+  "("
+  .
+  (_) @anchor) @align
+  (#same-line? @align @anchor))
+
+; X = (   a
+;     ->  b
+;     )
+([
+  (braces
+    "{" @anchor
+    .
+    (_) @_first)
+  (dict
+    "{" @anchor
+    .
+    (_) @_first)
+  (list
+    "[" @anchor
+    .
+    (_) @_first)
+  (parenthesized
+    "(" @anchor
+    .
+    (_) @_first)
+] @align @indent.always
+  (#same-line? @anchor @_first))
+
+; [ a,
+;   b
+; ]
+(items) @align @anchor
+
+((conjunction) @align @anchor
+  (#not-has-parent? @align clause conjunction directive rule))
+
+; (  a ->
+;    b
+((infix
+  left: (_) @anchor
+  operator: (operator) @_of) @align
+  (#any-of? @_of "*->" "->")
+  (#same-line? @anchor @_of))
+
+(rule
+  (neck) @outdent)
+
+[
+  ")"
+  "]"
+  "|"
+  "}"
+] @outdent
 
 ; (   a
 ; ->  b
 ; ;   c
 ; )
-(_
-  (open) @anchor
-  (close)) @indent
+((operator) @outdent
+  (#any-of? @outdent "*->" "->" ";" "|"))
+
+(source_file
+  [
+    (clause)
+    (comment)
+    (directive)
+  ] @margin)
 
 [
-  (close)
-  (close_curly)
-  (close_list)
-  (semicolon)
-] @outdent
-
-((binary_operator) @outdent
-  (#any-of? @outdent "*->" "->"))
-
-(ERROR
-  (binary_operator) @indent @extend)
+  (character)
+  (string)
+] @opaque
 
 ((comment) @opaque
   (#match? @opaque "^/[*]"))
+
+(ERROR
+  (neck) @indent @extend)

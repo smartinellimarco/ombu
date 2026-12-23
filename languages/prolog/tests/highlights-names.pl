@@ -30,7 +30,7 @@ foo(X, Y) :- X > 1, !, Y is X + 2.5, \+ bar(X), format("a", [Y]).
                                                              ^ @variable.parameter
 foo(_, "s") :- ( a -> b ; c ).
     ^ @variable.builtin
-                 ^ @string.special.symbol
+                 ^ @function
                    ^^ @operator
                         ^ @operator
 bar([H|T], 'q a').
@@ -40,4 +40,4 @@ bar([H|T], 'q a').
 x --> [a], y, {z}.
 ^ @function
   ^^^ @operator
-           ^ @string.special.symbol
+           ^ @function

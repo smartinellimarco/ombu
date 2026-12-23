@@ -1,17 +1,12 @@
 (source_file
-  (operatorunit
-    .
-    (identifier) @name
-    .
+  (assignment
+    left: (identifier) @name
     "=") @definition.variable)
 
-((normal_command
-  command: (identifier) @_command
-  .
-  "("
-  .
-  (variableunit
+((call
+  function: (identifier) @_command
+  arguments: (arguments
+    .
     (string) @name)) @definition.module
-  (#any-of? @_command "custom_target"
-    "executable" "library" "project" "run_target" "shared_library" "shared_module" "static_library"
-    "both_libraries"))
+  (#any-of? @_command "both_libraries" "custom_target" "executable" "library" "project" "run_target"
+    "shared_library" "shared_module" "static_library"))

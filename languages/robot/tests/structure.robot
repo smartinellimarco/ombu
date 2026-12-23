@@ -6,7 +6,7 @@ A
 ^ @fold +2
 ^ @test.around +2
     B    c    d
-^ @test.inside +1
+    ^ @test.inside +1
          ^ @parameter.around
          ^ @parameter.inside
               ^ @parameter.around
@@ -20,6 +20,6 @@ E
 ^ @fold +1
 ^ @function.around +1
     F    ${g}
-^^^^^^^^^^^^^ @function.inside
+    ^^^^^^^^^ @function.inside
          ^^^^ @parameter.around
          ^^^^ @parameter.inside

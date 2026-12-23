@@ -12,12 +12,12 @@ c(d) := e {
           ^ @fold +3
     f(d, [1, 2])
     ^ @function.inside +1
-      ^ @parameter.around
       ^ @parameter.inside
+      ^^ @parameter.around
          ^^^^^^ @parameter.around
          ^^^^^^ @parameter.inside
-          ^ @entry.around
           ^ @entry.inside
+          ^^ @entry.around
              ^ @entry.around
              ^ @entry.inside
     e := {"g": 1}

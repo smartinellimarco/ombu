@@ -3,12 +3,12 @@
   (test_case_definition)
 ] @local.scope
 
-((keyword_setting
-  name: (_) @_name
+((setting
+  name: (setting_name) @_name
   (arguments
     (argument
       .
-      (scalar_variable
+      (_
         (variable_name) @local.definition.variable.parameter))))
   (#match? @_name "^(?i)arguments$"))
 

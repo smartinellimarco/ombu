@@ -1,8 +1,11 @@
 ; From Helix (MPL-2.0).
 
 [
-  (clause_term)
+  (arguments)
+  (clause)
   (comment)
-  (directive_term)
-  (list_notation)
+  (dict)
+  (directive)
+  (list)
+  (parenthesized)
 ] @fold

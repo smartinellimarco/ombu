@@ -26,7 +26,7 @@ My Test
     ^^^^^^^^^^^^ @function.method
                       ^^^ @variable
     ${x} =    Get Text    id:a
-        ^^ @operator
+         ^ @operator
               ^^^^^^^^ @function.method
     IF    ${x} == 1
     ^^ @keyword.control.conditional
@@ -46,7 +46,7 @@ My Test
 
 *** Keywords ***
 Do ${this}
-^^^ @function
+^^ @function
     [Arguments]    ${a}    ${b}=1
                      ^ @variable.parameter
     # note

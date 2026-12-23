@@ -1,3 +1,2 @@
 (funcdef
-  .
-  (identifier) @name) @definition.function
+  name: (identifier) @name) @definition.function
