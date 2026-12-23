@@ -1,0 +1,40 @@
+<p>{{/* note */}}</p>
+     ^^^^^^^^^^ @comment.block
+{{- define "row" }}x{{ end }}
+^^^ @punctuation.special
+    ^^^^^^ @keyword.function
+           ^^^^^ @function
+                 ^^ @punctuation.special
+                       ^^^ @keyword.function
+{{ if and .Name (eq $x 1) }}{{ else }}{{ end }}
+   ^^ @keyword.control.conditional
+      ^^^ @function.builtin
+          ^ @punctuation.delimiter
+           ^^^^ @variable.other.member
+                 ^^ @function.builtin
+                    ^^ @variable
+                       ^ @constant.numeric.integer
+                               ^^^^ @keyword.control.conditional
+                                         ^^^ @keyword.control.conditional
+{{ range $i, $e := .Items }}{{ break }}{{ end }}
+   ^^^^^ @keyword.control.repeat
+             ^^ @variable
+                ^^ @operator
+                    ^^^^^ @variable.other.member
+                               ^^^^^ @keyword.control.repeat
+                                          ^^^ @keyword.control.repeat
+{{ template "row" . }}{{ with $.A }}{{ end }}
+   ^^^^^^^^ @keyword.control.import
+            ^^^^^ @function
+                  ^ @variable.builtin
+                         ^^^^ @keyword.control.conditional
+                              ^ @variable.builtin
+                                ^ @variable.other.member
+{{ "a\n" | printf "%s" true nil 1.5 'a' }}
+     ^^ @constant.character.escape
+         ^ @operator
+           ^^^^^^ @function.builtin
+                       ^^^^ @constant.builtin.boolean
+                            ^^^ @constant.builtin
+                                ^^^ @constant.numeric.float
+                                    ^^^ @constant.character

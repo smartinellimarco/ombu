@@ -1,0 +1,16 @@
+{{ define "row" }}
+^ @definition.function +5
+^ @fold +5
+^ @function.around +5
+          ^^^^^ @name
+                  ^ @function.inside +4
+<td>{{ .Name }}</td>
+{{ if and .A .B }}
+^ @fold +2
+          ^^ @parameter.around
+          ^^ @parameter.inside
+             ^^ @parameter.around
+             ^^ @parameter.inside
+a
+{{ end }}
+{{ end }}

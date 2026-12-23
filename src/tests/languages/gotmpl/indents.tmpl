@@ -1,0 +1,9 @@
+{{ define "row" }}
+ {{ if .A }}
+  a
+ {{ else }}
+  {{ range .B }}
+   b
+  {{ end }}
+ {{ end }}
+{{ end }}
