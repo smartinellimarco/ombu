@@ -1,0 +1,13 @@
+declare A
+    b : int
+end
+
+rule "c"
+    when
+        D( e == 1 )
+//                                       ^ 8
+    then
+        f(
+            1
+        );
+end

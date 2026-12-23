@@ -1,0 +1,83 @@
+package com.a;
+^^^^^^^ @keyword.control.import
+        ^^^ @namespace
+import java.util.List;
+^^^^^^ @keyword.control.import
+                 ^^^^ @type
+global java.util.List out;
+^^^^^^ @keyword.storage.type
+                 ^^^^ @type
+                      ^^^ @variable
+// c
+^^^^ @comment.line
+/* d */
+^^^^^^^ @comment.block
+declare Foo
+^^^^^^^ @keyword.storage.type
+        ^^^ @type
+  @role(event)
+  ^ @attribute
+   ^^^^ @attribute
+  name : String
+  ^^^^ @variable.other.member
+       ^ @punctuation.delimiter
+         ^^^^^^ @type
+  age : int = 3
+        ^^^ @type.builtin
+            ^ @operator
+              ^ @constant.numeric
+end
+^^^ @keyword.storage.type
+function int add(int a) { return a; }
+^^^^^^^^ @keyword.function
+             ^^^ @function
+                     ^ @variable.parameter
+                          ^^^^^^ @keyword.control.return
+                                 ^ @variable.parameter
+query "q"(int x)
+      ^^^ @function
+              ^ @variable.parameter
+  Foo(age > x)
+  ^^^ @type
+          ^ @operator
+            ^ @variable.parameter
+end
+^^^ @keyword.function
+rule "Hello" extends "Base"
+^^^^ @keyword.function
+     ^^^^^^^ @function
+             ^^^^^^^ @keyword
+                     ^^^^^^ @function
+  salience 10
+  ^^^^^^^^ @variable.other.member
+  no-loop true
+          ^^^^ @constant.builtin.boolean
+  when
+  ^^^^ @keyword
+    $m : Message( status == Message.HELLO )
+    ^^ @variable.parameter
+         ^^^^^^^ @type
+                  ^^^^^^ @variable
+                                    ^^^^^ @constant
+    exists( Bar() )
+    ^^^^^^ @keyword.operator
+    Number( this > 3 ) from accumulate( Foo( $a : age ), sum($a) )
+            ^^^^ @variable.builtin
+                       ^^^^ @keyword
+                            ^^^^^^^^^^ @keyword
+                                                         ^^^ @function
+                                                             ^^ @variable.parameter
+  then
+  ^^^^ @keyword
+    System.out.println( $m );
+               ^^^^^^^ @function.method
+                        ^^ @variable.parameter
+    insert( new Foo("a") );
+    ^^^^^^ @function.builtin
+            ^^^ @keyword.operator
+                ^^^ @type
+    if (x == null) { }
+    ^^ @keyword.control.conditional
+             ^^^^ @constant.builtin
+end
+^^^ @keyword.function

@@ -1,0 +1,26 @@
+import a.B;
+^ @fold +1
+import a.C;
+
+// d
+^^^^ @comment.around
+^^^^ @comment.inside
+rule "e"
+^ @definition.function +5
+^ @fold +5
+^ @function.around +5
+     ^^^ @name
+  when
+  ^ @function.inside +3
+    F( g == 1, h == 2 )
+       ^^^^^^ @parameter.inside
+       ^^^^^^^ @parameter.around
+               ^^^^^^ @parameter.around
+               ^^^^^^ @parameter.inside
+  then
+    i(1, 2);
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^ @parameter.around
+         ^ @parameter.inside
+end
