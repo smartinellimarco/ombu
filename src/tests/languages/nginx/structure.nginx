@@ -1,0 +1,25 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+http {
+^ @class.around +5
+     ^ @class.inside +5
+     ^ @fold +5
+    bb cc dd;
+    ^^^^^^^^^ @entry.around
+       ^^ @parameter.around
+       ^^ @parameter.inside
+       ^^^^^ @entry.inside
+          ^^ @parameter.around
+          ^^ @parameter.inside
+    ee {
+    ^ @class.around +2
+       ^ @class.inside +2
+       ^ @fold +2
+        ff "g";
+        ^^^^^^^ @entry.around
+           ^^^ @entry.inside
+           ^^^ @parameter.around
+           ^^^ @parameter.inside
+    }
+}

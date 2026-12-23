@@ -1,0 +1,52 @@
+# c
+^^^ @comment.line
+user www-data;
+^^^^ @variable.other.member
+     ^^^^^^^^ @string
+             ^ @punctuation.delimiter
+worker_processes auto;
+^^^^^^^^^^^^^^^^ @variable.other.member
+                 ^^^^ @constant.builtin
+include /etc/nginx/mime.types;
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+http {
+^^^^ @keyword
+     ^ @punctuation.bracket
+    log_format main '$remote_addr';
+                    ^ @string
+    server {
+    ^^^^^^ @keyword
+        listen 443 ssl;
+               ^^^ @constant.numeric.integer
+        server_name *.a.com;
+                    ^ @string.regexp
+        location ~ x { proxy_pass http://bb; }
+        ^^^^^^^^ @keyword
+                 ^ @operator
+                                  ^^^^^^^ @markup.link.url
+                                         ^^ @markup.link.url
+        if ($request_method = POST) { return 405; }
+        ^^ @keyword.control.conditional
+           ^ @punctuation.bracket
+            ^^^^^^^^^^^^^^^ @variable
+                                  ^ @punctuation.bracket
+                                      ^^^^^^ @keyword.control.return
+                                             ^^^ @constant.numeric.integer
+        rewrite ^/a $1 last;
+        ^^^^^^^ @keyword.control
+                ^ @string.regexp
+                    ^^ @variable
+        set $a b;
+        ^^^ @keyword.storage.type
+        client_max_body_size 10m;
+                             ^^^ @constant.numeric
+        gzip on;
+             ^^ @constant.builtin.boolean
+        allow 127.0.0.1;
+              ^^^^^^^^^ @constant.numeric
+        content_by_lua_block { ngx() }
+        ^^^^^^^^^^^^^^^^^^^^ @keyword
+                               ^^^ @function
+    }
+}

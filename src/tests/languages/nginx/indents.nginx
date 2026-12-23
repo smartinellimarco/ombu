@@ -1,0 +1,12 @@
+http {
+    aa bb;
+    server {
+        location / {
+            cc
+                dd;
+        }
+        content_by_lua_block {
+            e()
+        }
+    }
+}

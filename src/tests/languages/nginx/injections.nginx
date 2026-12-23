@@ -1,0 +1,9 @@
+# TODO
+  ^^^^ @comment
+http {
+    access_by_lua_block {
+        local a = f("b")
+        ^^^^^ @lua
+                    ^^^ @lua
+    }
+}
