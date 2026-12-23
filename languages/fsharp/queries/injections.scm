@@ -6,7 +6,7 @@
 ] @injection.content
   (#set! injection.language "comment"))
 
-((xml_doc) @injection.content
+; Each comment on its own, as one with a mistake would take the ones after it with it
+((xml_doc)+ @injection.content
   (#offset! @injection.content 0 3 0 0)
-  (#set! injection.language "xml")
-  (#set! injection.combined))
+  (#set! injection.language "xml"))

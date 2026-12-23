@@ -6,6 +6,11 @@
 ] @injection.content
   (#set! injection.language "comment"))
 
+((documentation_comment)+ @injection.content
+  (#match? @injection.content "^///")
+  (#offset! @injection.content 0 3 0 0)
+  (#set! injection.language "xml"))
+
 ; What a `#else` leaves out of the tree
 ((preproc_else) @injection.content
   (#offset! @injection.content 1 0 0 0)
