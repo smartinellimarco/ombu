@@ -78,6 +78,10 @@ command = "bitbake-language-server"
 command = "blueprint-compiler"
 args = ["lsp"]
 
+[bsc]
+command = "bsc"
+args = ["--lsp", "--stdio"]
+
 [buck2]
 command = "buck2"
 args = ["lsp"]
@@ -243,6 +247,10 @@ args = ["--lowercase_intrinsics"]
 command = "fsautocomplete"
 config = { AutomaticWorkspaceInit = true }
 
+[gdshader-lsp]
+command = "gdshader-lsp"
+args = ["--stdio"]
+
 [ghostty-ls]
 command = "ghostty-ls"
 
@@ -307,6 +315,10 @@ args = ["serve"]
 [herb-language-server]
 command = "herb-language-server"
 args = ["--stdio"]
+
+[hh_client]
+command = "hh_client"
+args = ["lsp"]
 
 [hoon-language-server]
 command = "hoon-language-server"
@@ -590,6 +602,10 @@ args = ["language-server", "--stdio"]
 [robotframework_ls]
 command = "robotframework_ls"
 
+[roc_ls]
+command = "roc"
+args = ["experimental-lsp"]
+
 [ron-lsp]
 command = "ron-lsp"
 
@@ -656,6 +672,10 @@ command = "sqls"
 
 [starpls]
 command = "starpls"
+
+[steep]
+command = "steep"
+args = ["langserver"]
 
 [styx]
 command = "styx"
@@ -730,6 +750,10 @@ args = ["lsp"]
 
 [ts_query_ls]
 command = "ts_query_ls"
+
+[turtle-language-server]
+command = "turtle-language-server"
+args = ["--stdio"]
 
 [twiggy-language-server]
 command = "twiggy-language-server"
@@ -819,6 +843,10 @@ command = "wgsl-analyzer"
 [wikitext-lsp]
 command = "wikitext-lsp"
 args = ["--stdio"]
+
+[wing]
+command = "wing"
+args = ["lsp"]
 
 [yaml-language-server]
 command = "yaml-language-server"

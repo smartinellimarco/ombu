@@ -1,7 +1,8 @@
 names = ["nginxconf"]
 files = [
     "sites-available/*.conf", "sites-enabled/*.conf", "nginx.conf", "conf.d/*.conf", "*.nginx",
-    "*.nginxconf", "*.vhost", "nginx/**/*.conf",
+    "*.nginxconf", "nginx/**/*.conf",
+    { glob = "*.vhost", contains = '(?m)^\s*server\s*\{' },
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }

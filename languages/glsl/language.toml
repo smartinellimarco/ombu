@@ -4,6 +4,7 @@ files = [
     "*.rahit", "*.rchit", "*.rmiss", "*.rint", "*.rcall", "*.mesh", "*.vs", "*.geo",
     { glob = "*.fs", contains = '(?m)^\s*(#version|precision|uniform|varying|vec[234])\b' },
     { glob = "*.task", contains = '(?m)^\s*#version\b' },
+    { glob = "*.gs", contains = '(?m)^\s*#version\b' },
 ]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }

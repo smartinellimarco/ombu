@@ -1,8 +1,8 @@
 names = ["vlang"]
 files = [
     "*.vv",
-    { glob = "*.v", contains = '(?m)\$(if|else)\s|^\s*(pub )?fn\s+[^\s()]+\(.*?\).*?\{|^\s*for\s*\{|^(module|import)\s+[\w.]+\s*$' },
     { glob = "*.vsh", contains = '(?m)^\s*(import|fn|module)\s|^#!' },
+    { glob = "*.v", contains = '(?m)\$(if|else)\s|^\s*(pub )?fn\s+[^\s()]+\(.*?\).*?\{|^\s*for\s*\{|^(module|import)\s+[\w.]+[ \t]*\n\s*(\n|import|fn|pub|struct|const|//|/\*)' },
 ]
 shebangs = ["v run"]
 comments = { line = ["//"], block = [["/*", "*/"]] }

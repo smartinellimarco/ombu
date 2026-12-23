@@ -1,7 +1,7 @@
 names = ["mysql", "pgsql", "postgresql", "postgres", "sqlite", "plsql", "tsql"]
 files = [
     "*.sql", "*.dsql", "*.ddl", "*.mysql", "*.pgsql", "*.psql", "*.plsql", "*.tab", "*.udf",
-    "*.viw", "*.prc",
+    "*.viw", "*.prc", "*.pkb", "*.pks", "*.pck",
 ]
 comments = { line = ["--"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }

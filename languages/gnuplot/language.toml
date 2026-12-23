@@ -1,7 +1,8 @@
 names = ["gp"]
 files = [
-    "*.gnuplot", "*.plot", "*.plt", "*.gp", "*.gnu", "*.gpi", ".gnuplot_history",
+    "*.gnuplot", "*.plot", "*.gp", "*.gnu", "*.gpi", ".gnuplot_history",
     { glob = "*.p", contains = '(?m)^(s?plot\b|set\s+(term|terminal|out|output|[xy]tics|[xy]label|[xy]range|style)\b)' },
+    { glob = "*.plt", contains = '(?m)^\s*(s?plot|set|unset|reset|load|replot|fit)\b' },
 ]
 shebangs = ["gnuplot"]
 comments = { line = ["#"] }

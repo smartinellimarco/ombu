@@ -1,6 +1,6 @@
 files = [
-    "*.prolog", "*.yap",
-    { glob = "*.pl", contains = "(?m)^[^#]*:-" },
+    "*.prolog", "*.yap", "*.ecl", "*.plt",
+    { glob = "*.pl", contains = '(?m)^[^#]*:-' },
     { glob = "*.pro", contains = '(?m)^[^\[#]+:-' },
 ]
 shebangs = ["swipl", "yap"]

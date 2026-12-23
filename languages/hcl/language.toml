@@ -1,5 +1,5 @@
 names = ["tf", "nomad", "terraform", "opentofu"]
-files = ["*.hcl", "*.tf", "*.nomad", "*.tofu"]
+files = ["*.hcl", "*.tf", "*.nomad", "*.tofu", "*.tftpl"]
 comments = { line = ["#"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = [".terraform", "*.tf"]

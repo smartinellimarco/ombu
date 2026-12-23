@@ -5,11 +5,11 @@ files = [
     ".tmux.conf", "tmux.conf", ".sh_history", ".bash_history", ".bash_login", ".bash_logout",
     ".bash_profile", ".bashrc", ".profile", "APKBUILD", ".bash_aliases", "bash_completion",
     "bash-completion/completions/*", "bash_completion.d/*", "bin/activate", ".Renviron",
-    ".xprofile", ".xsession", ".xsessionrc", ".yashrc", ".yash_profile", ".hushlogin",
-    ".xinitrc", "xinitrc", ".xserverrc", "xserverrc", "direnvrc", ".envrc", ".envrc.*",
-    "*.bats", "*.command", "*.sbatch", "*.slurm", "*.tmux", "*.sh.in", ".bash_functions",
-    ".cshrc", ".kshrc", ".login", "9fs", "bash_aliases", "bash_logout", "bash_profile",
-    "bashrc", "cshrc", "gradlew", "kshrc", "mvnw", "xsession",
+    ".xprofile", ".xsession", ".xsessionrc", ".yashrc", ".yash_profile", ".hushlogin", ".xinitrc",
+    "xinitrc", ".xserverrc", "xserverrc", "direnvrc", ".envrc", ".envrc.*", "*.bats", "*.command",
+    "*.sbatch", "*.slurm", "*.tmux", "*.sh.in", ".bash_functions", ".cshrc", ".kshrc", ".login",
+    "9fs", "bash_aliases", "bash_logout", "bash_profile", "bashrc", "cshrc", "gradlew", "kshrc",
+    "mvnw", "xsession", "*.pacscript", "profile",
 ]
 shebangs = ["sh", "bash", "dash", "ash", "ksh", "mksh", "pdksh"]
 comments = { line = ["#"] }

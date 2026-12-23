@@ -1,4 +1,4 @@
-files = ["*.gn", "*.gni", ".gn"]
+files = ["*.gn", "*.gni", ".gn", "BUILD.gn"]
 shebangs = ["gn"]
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }

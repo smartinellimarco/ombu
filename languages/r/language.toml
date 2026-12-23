@@ -1,7 +1,7 @@
 names = ["rscript", "splus"]
 files = [
     "*.r", "*.R", ".Rprofile", "Rprofile.site", ".RHistory", "radian/profile", ".radian_profile",
-    "*.rsx", ".Rhistory", ".Rapp.history", "Rprofile",
+    "*.rsx", ".Rhistory", ".Rapp.history", "Rprofile", "*.Rhistory",
 ]
 shebangs = ["r", "R", "Rscript"]
 comments = { line = ["#", "#'"] }

@@ -1,4 +1,4 @@
-files = ["*.regex", ".Rbuildignore"]
+files = ["*.regex", ".Rbuildignore", "*.regexp"]
 
 [grammar]
 name = "regex"

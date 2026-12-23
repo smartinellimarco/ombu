@@ -1,4 +1,7 @@
-files = ["*.c", "*.cats", "*.idc", "*.h.in"]
+files = [
+    "*.c", "*.cats", "*.idc", "*.h.in", "*.xpm", "*.xbm",
+    { glob = "*.pm", contains = '/\* XPM \*/' },
+]
 shebangs = ["tcc"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }

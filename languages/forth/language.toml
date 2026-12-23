@@ -1,8 +1,9 @@
 files = [
-    "*.forth", "*.fth", "*.4th", "*.fr", "*.frt", "*.ft",
-    { glob = "*.fs", contains = "(?m)^(: |new-device)" },
-    { glob = "*.f", contains = "(?m)^: " },
-    { glob = "*.for", contains = "(?m)^: " },
+    "*.forth", "*.fth", "*.4th", "*.frt", "*.ft",
+    { glob = "*.fs", contains = '(?m)^(: |new-device)' },
+    { glob = "*.f", contains = '(?m)^: ' },
+    { glob = "*.for", contains = '(?m)^: ' },
+    { glob = "*.fr", contains = '(?m)^(: |\\ |also |previous |new-device)' },
 ]
 comments = { line = ['\'] }
 indent = { width = 3, unit = "   " }

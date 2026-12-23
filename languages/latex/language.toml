@@ -1,8 +1,10 @@
 names = ["tex", "xelatex", "pdflatex"]
 files = [
-    "*.tex", "*.dtx", "*.ins", "*.sty", "*.cls", "*.bbx", "*.cbx", "*.ltx", "*.latex", "*.tikz",
-    "*.pgf", "*.lbx", "*.mkii", "*.mkiv", "*.mkvi", "*.clo", "*.bbl", "*.aux", "*.toc", "*.lof",
-    "*.lot", "*.nav", "*.beamer", "*.pdf_tex", "*.eps_tex",
+    "*.tex", "*.dtx", "*.ins", "*.sty", "*.bbx", "*.cbx", "*.ltx", "*.latex", "*.tikz", "*.pgf",
+    "*.lbx", "*.mkii", "*.mkiv", "*.mkvi", "*.clo", "*.bbl", "*.aux", "*.lof", "*.lot", "*.nav",
+    "*.beamer", "*.pdf_tex", "*.eps_tex",
+    { glob = "*.cls", contains = '\\\w+' },
+    { glob = "*.toc", contains = '\\\w+' },
 ]
 comments = { line = ["%"] }
 indent = { width = 4, unit = "\t" }

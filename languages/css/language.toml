@@ -1,4 +1,4 @@
-files = ["*.css"]
+files = ["*.css", "*.pcss", "*.postcss"]
 comments = { block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["package.json"]

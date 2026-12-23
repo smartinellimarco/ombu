@@ -1,4 +1,4 @@
-files = ["*.bas"]
+files = ["*.bas", "*.BAS"]
 comments = { line = ["REM"] }
 indent = { width = 2, unit = "  " }
 

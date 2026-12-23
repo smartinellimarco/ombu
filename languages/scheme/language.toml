@@ -1,5 +1,10 @@
 names = ["scm", "guile"]
-files = ["*.ss", "*.scm", "*.sld", "*.sch", "*.sls", "*.sps", ".guile"]
+files = [
+    "*.scm", "*.sld", "*.sps", ".guile",
+    { glob = "*.sch", contains = '(?m)^\s*\((define|library|import|module|load)\b' },
+    { glob = "*.sls", contains = '(?m)^\s*(#!r6rs|\((define|library|import|module|load)\b)' },
+    { glob = "*.ss", contains = '(?m)^\s*(#lang|#!|\((define|library|import|module|load|let)\b)' },
+]
 shebangs = ["scheme", "guile", "chicken", "csi", "gosh", "bigloo", "r6rs"]
 comments = { line = [";"], block = [["#|", "|#"]] }
 indent = { width = 2, unit = "  " }

@@ -1,6 +1,6 @@
 names = ["cperl", "pl"]
 files = [
-    "*.pl", "*.pm", "*.t", "*.psgi", "latexmkrc", ".latexmkrc", "*.al", "*.perl", "*.ph", "*.plx",
+    "*.pl", "*.pm", "*.t", "*.psgi", "latexmkrc", ".latexmkrc", "*.perl", "*.ph", "*.plx",
     "Makefile.PL", "Rexfile", "cpanfile",
 ]
 shebangs = ["perl", "cperl"]

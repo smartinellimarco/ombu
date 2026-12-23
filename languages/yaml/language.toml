@@ -5,7 +5,7 @@ files = [
     ".puppeteerrc", ".bundle/config", "*.reek", "*.rviz", "*.syntax", "*.yaml-tmlanguage",
     "*.yaml.sed", "*.yml.mysql", "*.cff", "*.eyaml", "*.mplstyle", "*.ksy", "*.kyaml", ".eslintrc",
     ".gemrc", ".releaserc", "glide.lock", "pixi.lock", "buf.lock", ".condarc", "condarc",
-    ".mambarc", "mambarc",
+    ".mambarc", "mambarc", "*.YAML-tmLanguage",
     { glob = "*", contains = '\A%YAML\s' },
 ]
 comments = { line = ["#"] }

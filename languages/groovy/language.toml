@@ -1,7 +1,7 @@
 names = ["gradle"]
 files = [
     "*.gradle", "*.groovy", "*.jenkinsfile", "Jenkinsfile", "Jenkinsfile.*", "*.gvy", "*.grt",
-    "*.gtpl",
+    "*.gtpl", "*.gsp",
 ]
 shebangs = ["groovy"]
 comments = { line = ["//"] }
