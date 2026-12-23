@@ -1,0 +1,24 @@
+library a;
+// b
+^^^^ @comment.around
+^^^^ @comment.inside
+type C = struct {
+^ @class.around +2
+^ @definition.struct +2
+     ^ @name
+                ^ @class.inside +2
+                ^ @fold +2
+  d bool;
+  ^^^^^^ @entry.around
+};
+protocol E {
+^ @class.around +2
+^ @definition.interface +2
+^ @fold +2
+         ^ @name
+  F(struct { g bool; });
+  ^ @name
+  ^^^^^^^^^^^^^^^^^^^^^ @definition.method
+  ^^^^^^^^^^^^^^^^^^^^^ @function.around
+             ^^^^^^ @entry.around
+};

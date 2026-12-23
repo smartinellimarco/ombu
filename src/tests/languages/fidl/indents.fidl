@@ -1,0 +1,11 @@
+library a;
+
+type B = struct {
+    c bool;
+};
+
+protocol D {
+    E(struct {
+        f bool;
+    }) -> ();
+};

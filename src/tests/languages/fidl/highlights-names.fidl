@@ -1,0 +1,66 @@
+// c
+^^^^ @comment.line
+/// doc
+^^^^^^^ @comment.line.documentation
+library a.b;
+^^^^^^^ @keyword.control.import
+        ^ @namespace
+         ^ @punctuation.delimiter
+using c.d as e;
+^^^^^ @keyword.control.import
+      ^ @namespace
+          ^^ @keyword.control.import
+             ^ @namespace
+const X uint32 = 0x1;
+^^^^^ @keyword.storage.type
+      ^ @constant
+        ^^^^^^ @type.builtin
+               ^ @operator
+                 ^^^ @constant.numeric.integer
+const S string = "a\n";
+        ^^^^^^ @type.builtin
+                 ^^ @string
+                   ^^ @constant.character.escape
+@discoverable("x")
+^ @attribute
+ ^^^^^^^^^^^^ @attribute
+type T = strict struct {
+^^^^ @keyword.storage.type
+     ^ @type
+         ^^^^^^ @keyword.storage.modifier
+                ^^^^^^ @keyword.storage.type
+  a vector<uint8>:MAX;
+  ^ @variable.other.member
+    ^^^^^^ @type.builtin
+          ^ @punctuation.bracket
+           ^^^^^ @type.builtin
+                  ^^^ @constant
+  b box<E>;
+        ^ @type
+  c uint32 = 1;
+};
+type E = flexible enum : uint32 { A = 1; };
+                                  ^ @type.enum.variant
+type U = table { 1: a string:32; 2: reserved; };
+         ^^^^^ @keyword.storage.type
+                                    ^^^^^^^^ @keyword.storage.modifier
+open protocol P {
+^^^^ @keyword.storage.modifier
+     ^^^^^^^^ @keyword.storage.type
+              ^ @type
+  compose Q;
+  ^^^^^^^ @keyword
+          ^ @type
+  strict F(struct { a bool; }) -> (resource struct { b bool; }) error int32;
+         ^ @function.method
+                               ^^ @operator
+                                                                ^^^^^ @keyword
+};
+service W { p client_end:<Proto, optional>; };
+^^^^^^^ @keyword.storage.type
+        ^ @type
+              ^^^^^^^^^^ @type.builtin
+                          ^^^^^ @type
+                                 ^^^^^^^^ @keyword.storage.modifier
+const Y bool = true;
+               ^^^^ @constant.builtin.boolean
