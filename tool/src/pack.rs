@@ -27,7 +27,11 @@ pub fn pack(table: &Table) -> Result<()> {
     for (name, entry) in &table.entries {
         let mut entry = serde_json::to_value(entry)?;
 
-        if let Some((_, source)) = table.source(name) {
+        if let Some((owner, source)) = table.source(name) {
+            let from = match source.upstream() {
+                Some(it) => format!("{}#{}", it.git, it.rev),
+                None => format!("{}/tree/main/languages/{owner}", env!("CARGO_PKG_REPOSITORY")),
+            };
             let file = format!("{name}.tar.gz");
             let package = package(table, name, &source.name).with_context(|| name.clone())?;
 
@@ -36,7 +40,7 @@ pub fn pack(table: &Table) -> Result<()> {
             entry["grammar"] = json!({
                 "name": source.name,
                 "license": source.license,
-                "source": format!("{}#{}", source.git, source.rev),
+                "source": from,
                 "package": file,
                 "size": package.len(),
                 "sha256": sha256(&package),

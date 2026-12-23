@@ -88,15 +88,22 @@ pub enum Grammar {
 }
 
 // The name is the one its parser exports: `tree_sitter_` and it. The licence is an SPDX expression
-// (https://spdx.org/licenses).
+// (https://spdx.org/licenses). One with no `git` is written here.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Source {
     pub name: String,
-    pub git: String,
-    pub rev: String,
-    pub path: Option<String>,
+    git: Option<String>,
+    rev: Option<String>,
+    path: Option<String>,
     pub license: String,
+}
+
+// A commit of a repository, and the folder in it.
+pub struct Upstream<'a> {
+    pub git: &'a str,
+    pub rev: &'a str,
+    pub path: &'a str,
 }
 
 pub struct Table {
@@ -105,6 +112,14 @@ pub struct Table {
     pub servers: BTreeMap<String, toml::Table>,
     known: HashMap<String, String>,
     files: Detector,
+}
+
+impl Source {
+    pub fn upstream(&self) -> Option<Upstream<'_>> {
+        let (git, rev) = (self.git.as_deref()?, self.rev.as_deref()?);
+
+        Some(Upstream { git, rev, path: self.path.as_deref().unwrap_or_default() })
+    }
 }
 
 impl Files {
@@ -192,6 +207,12 @@ impl Table {
 
             if entry.grammar.is_some() && self.source(name).is_none() {
                 wrong.push(format!("{name}: its grammar is of a language with none"));
+            }
+
+            if let Some(Grammar::Own(Source { git, rev, .. })) = &entry.grammar
+                && git.is_some() != rev.is_some()
+            {
+                wrong.push(format!("{name}: a git needs a rev, and a rev a git"));
             }
         }
 

@@ -5,11 +5,13 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use anyhow::{Context, Result, bail};
-use tree_sitter_generate::{ALLOC_HEADER, ARRAY_HEADER, OptLevel, PARSER_HEADER, generate_parser_for_grammar};
+use tree_sitter_generate::{
+    ALLOC_HEADER, ARRAY_HEADER, OptLevel, PARSER_HEADER, generate_parser_for_grammar, load_grammar_file,
+};
 
 use crate::pack::sha256;
 use crate::root;
-use crate::table::{Source, Table};
+use crate::table::{Source, Table, Upstream};
 
 // What every grammar is built with, besides its own source.
 const HOW: &str =
@@ -56,80 +58,106 @@ pub fn build(table: &Table, names: &[String]) -> Result<()> {
 }
 
 fn one(grammar: &Source, ours: &Path, sources: &Path, out: &Path) -> Result<()> {
-    let Source { name, git: git_url, rev, path, .. } = grammar;
-    let folder = sources.join(format!("{name}-{rev}"));
+    let name = &grammar.name;
     let wasm = out.join(format!("{name}.wasm"));
     let stamp = out.join(format!("{name}.from"));
-    let patches = files(&ours.join("patches"))?;
-    let mut from = format!("{git_url}\n{rev}\n{}\n{HOW}", path.as_deref().unwrap_or_default());
-
-    for patch in &patches {
-        from += &std::fs::read_to_string(patch)?;
-    }
-
-    from += &std::fs::read_to_string(ours.join("LICENSE")).unwrap_or_default();
-
-    let from = sha256(from.as_bytes());
+    let from = from(grammar, ours)?;
 
     if wasm.exists() && std::fs::read_to_string(&stamp).is_ok_and(|built| built == from) {
         return Ok(());
     }
 
-    if !folder.join(".git/FETCH_HEAD").exists() {
-        std::fs::create_dir_all(&folder)?;
-        git(&folder, &["init", "-q"])?;
-        git(&folder, &["fetch", "-q", "--depth", "1", git_url, rev])?;
+    let upstream = grammar.upstream();
+    let (at, folder) = match &upstream {
+        Some(it) => (format!("{}\n{}", it.git, it.rev), sources.join(format!("{name}-{}", it.rev))),
+        None => (env!("CARGO_PKG_REPOSITORY").to_string(), sources.join(name)),
+    };
+    let inside = folder.join(upstream.as_ref().map_or("", |it| it.path));
+    let source = inside.join("src");
+
+    match &upstream {
+        Some(it) => fetch(it, &folder, &files(&ours.join("patches"))?)?,
+        None => std::fs::create_dir_all(&source)?,
     }
 
-    git(&folder, &["checkout", "-qf", "FETCH_HEAD"])?;
-
-    for patch in patches {
-        git(&folder, &["apply", patch.to_str().context("a path is text")?])?;
+    if ours.join("grammar.js").exists() {
+        generate(&source, &extended(&source, ours, upstream.is_some())?)?;
+    } else if !source.join("parser.c").exists() {
+        generate(&source, &std::fs::read_to_string(source.join("grammar.json"))?)?;
     }
 
-    let grammar = folder.join(path.as_deref().unwrap_or_default());
-    let source = grammar.join("src");
-    let scanner = source.join("scanner.c");
-    let libc = Path::new(env!("CARGO_MANIFEST_DIR")).join("libc");
-    let sdk = PathBuf::from(std::env::var("WASI_SDK").context("WASI_SDK is the folder of the WASI SDK")?);
-    let mut clang = Command::new(sdk.join("bin/clang"));
-
-    if !source.join("parser.c").exists() {
-        generate(&source)?;
+    if ours.join("scanner.c").exists() {
+        std::fs::copy(ours.join("scanner.c"), source.join("scanner.c"))?;
     }
 
-    let license = license(&[&grammar, &folder, ours])?;
+    let license = match &upstream {
+        Some(_) => license(&[&inside, &folder, ours])?,
+        None => license(&[&root()])?,
+    };
 
-    std::fs::write(out.join(format!("{name}.license")), format!("{name}\n{git_url}\n{rev}\n\n{license}"))?;
-
-    clang
-        .args(["--target=wasm32-wasip1", "-fPIC", "-shared", "-Os", "-w", "-nostdlib", "-fno-exceptions"])
-        .args(["-fvisibility=hidden", "-fno-builtin", "-Wl,--no-entry"])
-        .arg(format!("-Wl,--allow-undefined-file={}", libc.join("runtime.txt").display()))
-        .arg(format!("-Wl,--export=tree_sitter_{name}"))
-        // Without it an `assert` has the folder of who builds it.
-        .arg(format!("-ffile-prefix-map={}=.", folder.display()))
-        .arg("-I")
-        .arg(&source)
-        .arg("-o")
-        .arg(&wasm)
-        .arg(source.join("parser.c"))
-        .arg(libc.join("libc.c"));
-
-    if scanner.exists() {
-        clang.arg(scanner);
-    }
-
-    run(&mut clang)?;
+    std::fs::write(out.join(format!("{name}.license")), format!("{name}\n{at}\n\n{license}"))?;
+    compile(name, &folder, &source, &wasm)?;
     std::fs::write(stamp, from)?;
 
     Ok(())
 }
 
-// Some repositories leave out what the tool generates. It comes from `grammar.json`, which is data.
-fn generate(source: &Path) -> Result<()> {
-    let grammar = std::fs::read_to_string(source.join("grammar.json"))?;
-    let (_, parser) = generate_parser_for_grammar(&grammar, None, OptLevel::default(), &mut Vec::new())?;
+// All that a build comes from, in one number.
+fn from(grammar: &Source, ours: &Path) -> Result<String> {
+    let mut from = HOW.to_string();
+
+    if let Some(it) = grammar.upstream() {
+        from += &format!("{}\n{}\n{}\n", it.git, it.rev, it.path);
+    }
+
+    for patch in files(&ours.join("patches"))? {
+        from += &std::fs::read_to_string(patch)?;
+    }
+
+    for file in ["LICENSE", "grammar.js", "scanner.c"] {
+        from += &std::fs::read_to_string(ours.join(file)).unwrap_or_default();
+    }
+
+    Ok(sha256(from.as_bytes()))
+}
+
+fn fetch(upstream: &Upstream, folder: &Path, patches: &[PathBuf]) -> Result<()> {
+    if !folder.join(".git/FETCH_HEAD").exists() {
+        std::fs::create_dir_all(folder)?;
+        git(folder, &["init", "-q"])?;
+        git(folder, &["fetch", "-q", "--depth", "1", upstream.git, upstream.rev])?;
+    }
+
+    git(folder, &["checkout", "-qf", "FETCH_HEAD"])?;
+
+    for patch in patches {
+        git(folder, &["apply", patch.to_str().context("a path is text")?])?;
+    }
+
+    Ok(())
+}
+
+// A `grammar.js` of ours says what is different in the grammar of the repository, which it has as
+// `upstream`: `grammar(upstream, { ... })`. It comes from `grammar.json`, which is data, so no code of
+// theirs runs: https://tree-sitter.github.io/tree-sitter/creating-parsers/3-writing-the-grammar.html
+fn extended(source: &Path, ours: &Path, has_upstream: bool) -> Result<String> {
+    let code = std::fs::read_to_string(ours.join("grammar.js"))?;
+    let file = source.join("ombu.js");
+    let mut upstream = String::new();
+
+    if has_upstream {
+        let theirs = std::fs::read_to_string(source.join("grammar.json"))?;
+
+        upstream = format!("const upstream = {{ grammar: {{ precedences: [], reserved: {{}}, ...{theirs} }} }};");
+    }
+
+    std::fs::write(&file, format!("{upstream}\n{code}"))?;
+
+    Ok(load_grammar_file(&file, Some("native"))?)
+}
+
+fn generate(source: &Path, grammar: &str) -> Result<()> {
+    let (_, parser) = generate_parser_for_grammar(grammar, None, OptLevel::default(), &mut Vec::new())?;
     let headers = source.join("tree_sitter");
 
     std::fs::create_dir_all(&headers)?;
@@ -139,6 +167,33 @@ fn generate(source: &Path) -> Result<()> {
     std::fs::write(source.join("parser.c"), parser)?;
 
     Ok(())
+}
+
+fn compile(name: &str, folder: &Path, source: &Path, wasm: &Path) -> Result<()> {
+    let libc = Path::new(env!("CARGO_MANIFEST_DIR")).join("libc");
+    let sdk = PathBuf::from(std::env::var("WASI_SDK").context("WASI_SDK is the folder of the WASI SDK")?);
+    let scanner = source.join("scanner.c");
+    let mut clang = Command::new(sdk.join("bin/clang"));
+
+    clang
+        .args(["--target=wasm32-wasip1", "-fPIC", "-shared", "-Os", "-w", "-nostdlib", "-fno-exceptions"])
+        .args(["-fvisibility=hidden", "-fno-builtin", "-Wl,--no-entry"])
+        .arg(format!("-Wl,--allow-undefined-file={}", libc.join("runtime.txt").display()))
+        .arg(format!("-Wl,--export=tree_sitter_{name}"))
+        // Without it an `assert` has the folder of who builds it.
+        .arg(format!("-ffile-prefix-map={}=.", folder.display()))
+        .arg("-I")
+        .arg(source)
+        .arg("-o")
+        .arg(wasm)
+        .arg(source.join("parser.c"))
+        .arg(libc.join("libc.c"));
+
+    if scanner.exists() {
+        clang.arg(scanner);
+    }
+
+    run(&mut clang)
 }
 
 fn files(folder: &Path) -> Result<Vec<PathBuf>> {

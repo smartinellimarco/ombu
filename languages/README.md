@@ -7,7 +7,9 @@ lua/
   language.toml   what an editor has to know of it, and where its grammar comes from
   queries/        what its tree says: one file per kind
   tests/          files of code that say what the queries find in them
-  patches/        what was changed in the grammar, if anything
+  grammar.js      what is different in the grammar of its repository, or a whole one
+  scanner.c       the scanner of a whole one
+  patches/        what was changed in the scanner of its repository
 ```
 
 A folder with no `language.toml` has queries that others inherit.
@@ -28,7 +30,7 @@ A folder with no `language.toml` has queries that others inherit.
 | `formatter` | the program that formats it from stdin to stdout |
 | `format-on-save` | the language has one format, its own, and its files are kept in it |
 | `text-width`, `rulers` | the columns its text is kept in, where that is a rule of it |
-| `grammar` | `name`, what its parser exports after `tree_sitter_`, `git`, `rev`, the `path` inside of the repository and its `license`. Or `of`, the language whose grammar it has |
+| `grammar` | `name`, what its parser exports after `tree_sitter_`, `git`, `rev`, the `path` inside of the repository and its `license`. One that is written here has no `git`. Or `of`, the language whose grammar it has |
 
 A name, a shebang or a glob with no `contains` is of one language only.
 
@@ -38,6 +40,21 @@ first 50 KB of the file goes before the one with none. A file no glob knows is w
 
 `servers.toml` has how each server is started, and what it is told in `config`. It has a few more than the
 languages name, for who prefers them.
+
+## grammar.js
+
+A [grammar of tree-sitter](https://tree-sitter.github.io/tree-sitter/creating-parsers/3-writing-the-grammar.html).
+When the language has a `git`, `upstream` is the grammar of that repository, and the file says what is
+different:
+
+```js
+module.exports = grammar(upstream, {
+  name: "lua",
+  rules: { number: ($, original) => choice(original, /0b[01]+/) },
+});
+```
+
+`upstream` is read from its `src/grammar.json`, so nothing it is written with is needed.
 
 ## Queries
 

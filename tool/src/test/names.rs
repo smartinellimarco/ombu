@@ -24,6 +24,14 @@ pub fn injections(fixture: &Fixture, syntax: &Arc<Syntax>, path: &Path, library:
 }
 
 fn wrong(fixture: &Fixture, path: &Path, name_at: impl Fn(usize) -> String) -> Result<Vec<String>> {
+    if fixture.checks.is_empty() {
+        if accepts() {
+            fixture.write(path, &all(fixture, name_at))?;
+        }
+
+        return Ok(vec!["it says nothing".to_string()]);
+    }
+
     let mut wrong = Vec::new();
     let mut lines = Vec::new();
 
@@ -56,6 +64,35 @@ fn wrong(fixture: &Fixture, path: &Path, name_at: impl Fn(usize) -> String) -> R
     }
 
     Ok(wrong)
+}
+
+// What a file that says nothing yet has to say: every name in it, but the ones of punctuation.
+fn all(fixture: &Fixture, name_at: impl Fn(usize) -> String) -> Vec<Said> {
+    let mut out: Vec<Said> = Vec::new();
+
+    for (line, text) in fixture.text.lines(LineType::LF).enumerate() {
+        let code = text.to_string();
+        let mut last = "none".to_string();
+
+        for (column, c) in code.trim_end().chars().enumerate() {
+            let name = name_at(fixture.place(line, column));
+
+            if name == last && name != "none" {
+                out.last_mut().unwrap().to += 1;
+            } else if name != "none" && !c.is_whitespace() {
+                out.push(Said { line, from: column, to: column + 1, what: format!("@{name}") });
+            } else {
+                last = "none".to_string();
+                continue;
+            }
+
+            last = name;
+        }
+    }
+
+    out.retain(|said| !said.what.starts_with("@punctuation"));
+
+    out
 }
 
 fn shown<'a>(captures: &'a [Capture], at: usize) -> &'a str {
