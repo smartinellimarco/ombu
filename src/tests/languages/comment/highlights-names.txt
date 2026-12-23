@@ -1,0 +1,13 @@
+TODO(ana): a #12 https://a.b
+^^^^ @info
+    ^ @punctuation.bracket
+     ^^^ @constant
+        ^ @punctuation.bracket
+         ^ @punctuation.delimiter
+             ^^^ @constant.numeric.integer
+                 ^^^^^^^^^^^ @markup.link.url
+NOTE HACK FIXME: b HINT NAME: c
+^^^^ @info
+     ^^^^ @warning
+          ^^^^^ @error
+                   ^^^^ @hint
