@@ -1,0 +1,23 @@
+= A =
+^ @class.around +4
+^ @fold +4
+^^^^^ @definition.section
+ ^^^ @name
+* b
+^ @class.inside +3
+^^^ @entry.around
+ ^^ @entry.inside
+{{C|d|e=f}}
+   ^^ @parameter.around
+    ^ @parameter.inside
+     ^^^^ @parameter.around
+        ^ @parameter.inside
+== G ==
+^ @class.around +1
+^ @fold +1
+^^^^^^^ @definition.section
+  ^^^ @name
+<b>h</b>
+^^^^^^^^ @class.inside
+^^^^^^^^ @xml-element.around
+   ^ @xml-element.inside

@@ -1,0 +1,7 @@
+<!-- TODO -->
+     ^^^^ @comment
+
+<syntaxhighlight lang="python">
+import a
+^^^^^^ @python
+</syntaxhighlight>

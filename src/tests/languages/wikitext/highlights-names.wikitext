@@ -1,0 +1,65 @@
+= H1 =
+^ @markup.heading.marker
+ ^^^^ @markup.heading.1
+== H2 ==
+^^ @markup.heading.marker
+  ^^^^ @markup.heading.2
+'''bold''' ''it''
+^^^ @punctuation.bracket
+   ^^^^ @markup.bold
+           ^^ @punctuation.bracket
+             ^^ @markup.italic
+[[Link|text]] [[File:a.png|thumb|100px|caption]] [https://a.b label]
+^^ @punctuation.bracket
+  ^^^^ @markup.link.url
+      ^ @punctuation.delimiter
+       ^^^^ @markup.link.text
+           ^^ @punctuation.bracket
+                ^^^^^^^^^^ @string.special.path
+                           ^^^^^ @attribute
+                                                 ^ @punctuation.bracket
+                                                  ^^^^^^^^^^^ @markup.link.url
+                                                              ^^^^^ @markup.link.text
+                                                                   ^ @punctuation.bracket
+* a
+^ @markup.list.unnumbered
+
+# c
+^ @markup.list.numbered
+
+{{Tpl|a|b=c}} {{#if:x|y}}
+^^ @punctuation.bracket
+  ^^^ @function
+        ^ @variable.parameter
+         ^ @operator
+           ^^ @punctuation.bracket
+                ^ @function.builtin
+                 ^^ @function.builtin
+                   ^ @punctuation.delimiter
+
+{| class="a"
+^^ @punctuation.bracket
+   ^^^^^ @attribute
+         ^^^ @string
+|+ cap
+  ^^^^ @markup.bold
+! h1
+ ^^^ @markup.bold
+|-
+^^ @punctuation.delimiter
+| a || b
+    ^^ @punctuation.delimiter
+|}
+^^ @punctuation.bracket
+
+<ref>x</ref> <nowiki>x</nowiki>
+^ @punctuation.bracket
+ ^^^ @tag
+             ^ @punctuation.bracket
+                     ^ @markup.raw.block
+
+<!-- c -->
+^^^^^^^^^^ @comment.block
+
+~~~~
+^^^^ @variable.builtin
