@@ -144,7 +144,7 @@ klog = { git = "https://github.com/Ansimorph/tree-sitter-klog/", rev = "0b215fe7
 koka = { git = "https://github.com/koka-community/tree-sitter-koka", rev = "fd3b482274d6988349ba810ea5740e29153b1baf" }
 kotlin = { git = "https://github.com/fwcd/tree-sitter-kotlin", rev = "d6af96d2e23ef0a8ff5ab512864378cf08fba311" }
 koto = { git = "https://github.com/koto-lang/tree-sitter-koto", rev = "e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7" }
-latex = { git = "https://github.com/latex-lsp/tree-sitter-latex", rev = "8c75e93cd08ccb7ce1ccab22c1fbd6360e3bcea6" }
+latex = { git = "https://github.com/latex-lsp/tree-sitter-latex", rev = "1d8222213289185a99ca1098c4cd67742e4d71e6" }
 ld = { git = "https://github.com/mtoohey31/tree-sitter-ld", rev = "0e9695ae0ede47b8744a8e2ad44d4d40c5d4e4c9" }
 ldif = { git = "https://github.com/kepet19/tree-sitter-ldif", rev = "0a917207f65ba3e3acfa9cda16142ee39c4c1aaa" }
 lean = { git = "https://github.com/Julian/tree-sitter-lean", rev = "eb87b4b1387e7962652075f5d1506119a8dfdea4" }

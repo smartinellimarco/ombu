@@ -4,6 +4,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use anyhow::{Context, Result, bail};
+use tree_sitter_generate::{ALLOC_HEADER, ARRAY_HEADER, OptLevel, PARSER_HEADER, generate_parser_for_grammar};
 
 // Builds the grammars of a table as `grammars.toml` to wasm:
 //
@@ -69,6 +70,10 @@ fn build(name: &str, grammar: &toml::Value, sources: &Path, out: &Path) -> Resul
     let sdk = PathBuf::from(std::env::var("WASI_SDK").context("WASI_SDK is the folder of the WASI SDK")?);
     let mut clang = Command::new(sdk.join("bin/clang"));
 
+    if !source.join("parser.c").exists() {
+        generate(&source)?;
+    }
+
     clang
         .args(["--target=wasm32-wasip1", "-fPIC", "-shared", "-Os", "-w", "-nostdlib", "-fno-exceptions"])
         .args(["-fvisibility=hidden", "-fno-builtin", "-Wl,--no-entry"])
@@ -86,6 +91,21 @@ fn build(name: &str, grammar: &toml::Value, sources: &Path, out: &Path) -> Resul
     }
 
     run(&mut clang)
+}
+
+// Some repositories leave out what the tool generates. It comes from `grammar.json`, which is data.
+fn generate(source: &Path) -> Result<()> {
+    let grammar = std::fs::read_to_string(source.join("grammar.json"))?;
+    let (_, parser) = generate_parser_for_grammar(&grammar, None, OptLevel::default(), &mut Vec::new())?;
+    let headers = source.join("tree_sitter");
+
+    std::fs::create_dir_all(&headers)?;
+    std::fs::write(headers.join("alloc.h"), ALLOC_HEADER)?;
+    std::fs::write(headers.join("array.h"), ARRAY_HEADER)?;
+    std::fs::write(headers.join("parser.h"), PARSER_HEADER)?;
+    std::fs::write(source.join("parser.c"), parser)?;
+
+    Ok(())
 }
 
 // The sources are someone else's: nothing of theirs runs here but the compiler over them.
