@@ -11,8 +11,12 @@ module.exports = grammar(upstream, {
   conflicts: ($, original) => original.concat([[$.postcss_statement, $._prelude], ]),
 
   rules: {
+    // The last one of a `style="a: b"` needs no `;`
     stylesheet: $ =>
-      repeat(choice($._top_level_item, ";", alias(choice("<!--", "-->"), $.comment))),
+      seq(
+        repeat(choice($._top_level_item, ";", alias(choice("<!--", "-->"), $.comment))),
+        optional(alias($.last_declaration, $.declaration)),
+      ),
 
     block: $ =>
       seq("{", repeat(choice($._block_item, ";")), optional(alias($.last_declaration, $.declaration)), "}"),
