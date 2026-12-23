@@ -33,18 +33,9 @@ The packages of a release are for the index of the same release, which has the S
 
 ## Using the engine
 
-```rust
-let language = Language::load(Path::new("lua.wasm"), queries)?;
-let languages = Languages::from([("lua".to_string(), Some(Arc::new(language)))]);
-let parsed = Syntax::parse(&text, "lua", &Syntax::default(), &languages, &AtomicBool::new(false))?;
-
-for capture in parsed.syntax.captures(&text, "highlights", 0, text.len()) {
-    println!("{} {}..{}", capture.name, capture.from, capture.to);
-}
-```
-
-`parsed.missing` has the languages the text has inside and that weren't given. After an edit,
-`Syntax::shift` moves the trees with the text, and the next parse reads again only what changed.
+The crate is in `engine`, and its README has an example. Any other program that runs tree-sitter can use
+the packages too: the grammars are plain WebAssembly ones, and the queries need the predicates that
+`languages/README.md` lists.
 
 ## Adding a language, or fixing one
 

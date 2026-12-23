@@ -2,6 +2,7 @@
 name        = "ombu"
 description = "Syntax trees over a text in many languages: layers, queries, locals and nodes, with grammars in wasm"
 license     = "MIT"
+readme      = "README.md"
 version.workspace      = true
 edition.workspace      = true
 rust-version.workspace = true

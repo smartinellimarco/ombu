@@ -17,18 +17,27 @@ A folder with no `language.toml` has queries that others inherit.
 | Field | What |
 |---|---|
 | `names` | what else the language is called, in lower case: `rs` for `rust` |
-| `files` | globs of its files. One with a `/` is over the whole path, the others over the name |
-| `shebangs` | the programs of a `#!` line that run it |
+| `files` | globs of its files, from the end of their path. `{ glob = "*.v", contains = "..." }` is only the ones with that regex in their text |
+| `shebangs` | the programs of a `#!` line that run it, with no version: `python` is `python3.12` too |
 | `comments` | `line`, the signs of a line comment, the usual one first, and `block`, pairs of signs |
 | `indent` | the `unit` of a level and the `width` of a tab |
 | `pairs` | what closes what, where it isn't the usual |
 | `roots` | the files that are at the top of a project |
-| `servers` | the language servers, by the names of `servers.toml`, best first |
+| `servers` | the language servers, by the names of `servers.toml`, best first. One can have `only-features` or `except-features` |
 | `language-id` | how the protocol of the servers calls it, where it isn't its name |
 | `formatter` | the program that formats it from stdin to stdout |
+| `format-on-save` | the language has one format, its own, and its files are kept in it |
+| `text-width`, `rulers` | the columns its text is kept in, where that is a rule of it |
 | `grammar` | `name`, what its parser exports after `tree_sitter_`, `git`, `rev`, the `path` inside of the repository and its `license`. Or `of`, the language whose grammar it has |
 
-A name, a glob or a shebang is of one language only.
+A name, a shebang or a glob with no `contains` is of one language only.
+
+Of the globs that match a file the longest wins, and of the ones as long, the one whose `contains` is in the
+first 50 KB of the file goes before the one with none. A file no glob knows is what its `#!` says.
+`../tool/src/detector.rs` is this rule in code.
+
+`servers.toml` has how each server is started, and what it is told in `config`. It has a few more than the
+languages name, for who prefers them.
 
 ## Queries
 
