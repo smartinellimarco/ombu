@@ -7,6 +7,4 @@ servers = ["asm-lsp"]
 
 [grammar]
 name = "gas"
-git = "https://github.com/sirius94/tree-sitter-gas"
-rev = "5d6c0a0b4d7b6f35913906ba922fe38064a9bede"
-license = "GPL-3.0-only"
+license = "MIT"

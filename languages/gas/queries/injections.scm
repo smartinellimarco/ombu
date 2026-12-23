@@ -1,4 +1,9 @@
-; From Helix (MPL-2.0).
-
-((comment) @injection.content
+([
+  (block_comment)
+  (comment)
+] @injection.content
   (#set! injection.language "comment"))
+
+((preproc_def
+  value: (preproc_arg) @injection.content)
+  (#set! injection.language "gas"))

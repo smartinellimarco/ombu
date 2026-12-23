@@ -1,5 +1,10 @@
-; From Helix (MPL-2.0).
+[
+  (block_comment)
+  (comment)
+] @comment.inside
 
-(comment) @comment.inside
+(block_comment) @comment.around
 
 (comment)+ @comment.around
+
+(operand) @parameter.inside @parameter.around

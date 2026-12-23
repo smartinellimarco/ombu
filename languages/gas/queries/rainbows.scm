@@ -1,9 +1,13 @@
 [
-  (expression "(")
-  (instruction "(")
+  (group)
+  (preproc_params)
 ] @rainbow.scope
 
 [
   "("
   ")"
+  "["
+  "]"
+  "{"
+  "}"
 ] @rainbow.bracket
