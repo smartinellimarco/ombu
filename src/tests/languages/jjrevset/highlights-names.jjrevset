@@ -1,0 +1,13 @@
+trunk()..@ & ~description(exact:"a") | x@origin | remote_bookmarks(remote=o)
+^^^^^ @function
+       ^^ @operator
+         ^ @variable.builtin
+           ^ @operator
+             ^ @operator
+                          ^^^^^ @label
+                                ^^^ @string
+                                     ^ @operator
+                                       ^ @variable
+                                         ^^^^^^ @variable
+                                                                   ^^^^^^ @variable.parameter
+                                                                         ^ @operator
