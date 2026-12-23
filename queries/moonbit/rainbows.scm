@@ -1,0 +1,40 @@
+[
+  (anonymous_matrix_lambda_expression)
+  (arguments)
+  (array_access_expression)
+  (array_expression)
+  (array_pattern)
+  (attribute_properties)
+  (block_expression)
+  (constructor_pattern)
+  (derive_directive)
+  (dot_apply_expression)
+  (dot_dot_apply_expression)
+  (enum_constructor_payload)
+  (enum_definition)
+  (import_declaration)
+  (interpolator)
+  (map_expression)
+  (map_pattern)
+  (match_expression)
+  (parameters)
+  (parenthesized_expression)
+  (struct_definition)
+  (struct_expression)
+  (struct_pattern)
+  (trait_definition)
+  (trait_method_declaration)
+  (tuple_expression)
+  (tuple_pattern)
+  (tuple_type)
+  (type_parameters)
+] @rainbow.scope
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @rainbow.bracket
