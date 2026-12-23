@@ -1,0 +1,10 @@
+@if a {
+ ^ @entry.around +2
+ ^ @fold +2
+  b
+  ^ @entry.inside
+}
+<Comp c="d">e</Comp>
+^^^^^^^^^^^^^^^^^^^^ @class.around
+      ^^^^^ @parameter.around
+            ^ @class.inside

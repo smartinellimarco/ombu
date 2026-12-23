@@ -1,0 +1,33 @@
+@use "a.rs.html" as Comp
+^ @keyword.control.import
+ ^^^ @keyword.control.import
+     ^^^^^^^^^^^ @string.special.path
+                 ^^ @keyword.control.import
+                    ^^^^ @namespace
+<p>@name @(1 + 2)</p>
+   ^ @punctuation.special
+          ^ @punctuation.bracket
+@if n > 1 {
+^ @keyword.control.conditional
+          ^ @punctuation.bracket
+  x
+} else {
+  ^^^^ @keyword.control.conditional
+  b
+}
+@for i in 0..3 { @#i }
+^ @keyword.control.repeat
+                  ^ @punctuation.special
+@while x { @break }
+           ^ @keyword.control.repeat
+            ^^^^^ @keyword.control.repeat
+<Comp a="b" c=@n d=1 e=true>x</Comp>
+^ @punctuation.bracket
+ ^^^^ @tag
+      ^ @attribute
+       ^ @operator
+        ^^^ @string
+                   ^ @constant.numeric.integer
+                       ^^^^ @constant.builtin.boolean
+@child_content()
+ ^^^^^^^^^^^^^ @keyword
