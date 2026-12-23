@@ -1,0 +1,16 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+b = { c ~ (d | e) }
+^ @name
+^^^^^^^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^^^^^^^ @function.around
+      ^ @entry.around
+      ^ @entry.inside
+      ^^^^^^^^^^^ @function.inside
+          ^^^^^^^ @entry.around
+          ^^^^^^^ @entry.inside
+           ^ @entry.around
+           ^ @entry.inside
+               ^ @entry.around
+               ^ @entry.inside

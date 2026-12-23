@@ -1,0 +1,32 @@
+//! m
+^^^^^ @comment.line.documentation
+// c
+^^^^ @comment.line
+/* d */
+^^^^^^^ @comment.block
+num = @{ ASCII_DIGIT+ ~ ("." ~ '0'..'9'*)? }
+^^^ @function
+    ^ @operator
+      ^ @keyword.storage.modifier
+       ^ @punctuation.bracket
+         ^^^^^^^^^^^ @constant.builtin
+                    ^ @operator
+                      ^ @operator
+                         ^^^ @string
+                               ^^^ @constant.character
+                                  ^^ @operator
+                                       ^ @operator
+                                         ^ @operator
+s = ${ PUSH("a") ~ (!"a" ~ ANY)* ~ POP }
+    ^ @keyword.storage.modifier
+       ^^^^ @function.builtin
+                    ^ @operator
+                           ^^^ @function.builtin
+                                   ^^^ @function.builtin
+t = _{ ^"abc" ~ &c | PEEK[0..2] ~ EOI }
+       ^ @operator
+                ^ @operator
+                 ^ @function
+                   ^ @operator
+                     ^^^^ @function.builtin
+                                  ^^^ @function.builtin
