@@ -1,0 +1,42 @@
+; note
+^^^^^^ @comment.line
+(def foo 1)
+ ^^^ @keyword.storage.type
+     ^^^ @variable
+         ^ @constant.numeric.integer
+(defn bar [x & y]
+ ^^^^ @keyword.function
+      ^^^ @function
+           ^ @variable.parameter
+             ^ @operator
+  (if (= x 1) "a\n" :kw))
+   ^^ @keyword.control.conditional
+       ^ @function.builtin
+         ^ @variable.parameter
+              ^^ @string
+                ^^ @constant.character.escape
+                    ^ @string.special.symbol
+(use (.git (linux/alpine)))
+ ^^^ @keyword.control.import
+      ^^^^ @string.special.path
+{:a 1 :b [true null _]}
+ ^ @string.special.symbol
+          ^^^^ @constant.builtin.boolean
+               ^^^^ @constant.builtin
+                    ^ @constant.builtin
+(-> ($ go build ./cmd/) (with-image x))
+ ^^ @function.macro
+     ^ @function.macro
+                ^^^^^^ @string.special.path
+                         ^^^^^^^^^^ @function.builtin
+(each xs (fn [z] (go z)))
+ ^^^^ @keyword.control.repeat
+      ^^ @variable
+          ^^ @keyword.function
+              ^ @variable.parameter
+                  ^^ @function
+                     ^ @variable.parameter
+^{:m 1} foo:bar
+^ @operator
+        ^^^ @variable
+           ^^^^ @variable.other.member

@@ -1,0 +1,16 @@
+; a
+^^^ @comment.around
+^^^ @comment.inside
+(defn b [c]
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+      ^ @name
+         ^ @entry.around
+         ^ @entry.inside
+         ^ @parameter.around
+         ^ @parameter.inside
+  (d {:e 1}))
+  ^^^^^^^^^^ @function.inside
+      ^^^^ @entry.around
+         ^ @entry.inside

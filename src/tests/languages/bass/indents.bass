@@ -1,0 +1,8 @@
+(defn a [b]
+  (c b
+     d)
+  (if e
+    {:f 1
+     :g 2}
+    [h
+     i]))
