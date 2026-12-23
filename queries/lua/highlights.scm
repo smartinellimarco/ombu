@@ -103,7 +103,6 @@
 
 ; Keywords
 [
-  "in"
   "local"
   "global"
 ] @keyword
@@ -126,6 +125,9 @@
     "do"
     "end"
   ] @keyword.control.repeat)
+
+(for_generic_clause
+  "in" @keyword.control.repeat)
 
 (while_statement
   [

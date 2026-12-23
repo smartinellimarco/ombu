@@ -21,6 +21,8 @@ the two projects disagree, or a language has a choice, these are the rules:
 - `keyword.control.*` is for what decides what runs next: a condition, a loop, a return, an exception,
   an import. `keyword.storage.*` declares, `keyword.function` declares a function, and `keyword` is
   the rest.
+- What belongs to a loop is `keyword.control.repeat`: its `in`, its `do`, a `break` and a `continue`.
+- A variant of an enum is `type.enum.variant`, where it is defined, built and matched.
 - The brackets of an interpolation are `punctuation.special`, and what is inside keeps its own colors.
 - A comment that documents is `comment.line.documentation` or `comment.block.documentation`.
 - Nothing is colored as an error: a text half typed doesn't flash.
