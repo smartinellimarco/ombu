@@ -18,7 +18,7 @@ build() {
          ^ @parameter.around
          ^ @parameter.inside
   else
-  ^ @fold +5
+  ^ @fold +4
     list=(
          ^ @fold +3
       a

@@ -1,7 +1,6 @@
 //! A crate.
-^ @comment.around +1
-^ @comment.inside +1
-^ @fold +1
+^^^^^^^^^^^^ @comment.around
+^^^^^^^^^^^^ @comment.inside
 use std::io;
 ^ @fold +1
 use std::fmt;

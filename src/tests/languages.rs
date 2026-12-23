@@ -178,7 +178,8 @@ fn shown<'a>(captures: &'a [Capture], at: usize) -> &'a str {
 type Stretch = (usize, usize, usize, usize, String);
 
 // The line and the columns of each capture, and how many lines below it ends. A name caught many times
-// in a match is one stretch, from the first to the last.
+// in a match is one stretch, from the first to the last. The line break a stretch ends with is still
+// of its last line.
 fn structure(text: &Rope, syntax: &Arc<Syntax>) -> BTreeSet<Stretch> {
     let mut found = BTreeSet::new();
 
@@ -193,6 +194,7 @@ fn structure(text: &Rope, syntax: &Arc<Syntax>) -> BTreeSet<Stretch> {
         }
 
         for ((_, name), (from, to)) in spans {
+            let to = if text.slice(from..to).to_string().ends_with('\n') { to - 1 } else { to };
             let line = text.byte_to_line_idx(from, LineType::LF);
             let below = text.byte_to_line_idx(to, LineType::LF) - line;
             let column = |at: usize| text.slice(text.line_to_byte_idx(line, LineType::LF)..at).chars().count();

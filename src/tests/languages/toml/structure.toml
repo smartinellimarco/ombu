@@ -5,9 +5,9 @@
 # two
 ^^^^^ @comment.inside
 [package]
-^ @class.around +7
-^ @definition.section +7
-^ @fold +7
+^ @class.around +6
+^ @definition.section +6
+^ @fold +6
  ^^^^^^^ @name
 name = "a"
 ^^^^^^^^^^ @entry.around
@@ -25,9 +25,9 @@ list = [
 ]
 
 [[bin]]
-^ @class.around +2
-^ @definition.section +2
-^ @fold +2
+^ @class.around +1
+^ @definition.section +1
+^ @fold +1
   ^^^ @name
 path = { a = 1 }
 ^^^^^^^^^^^^^^^^ @entry.around
