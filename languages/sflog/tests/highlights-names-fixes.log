@@ -1,0 +1,82 @@
+61.0 APEX_CODE,FINEST;DATA_ACCESS,INFO
+^^^^ @constant
+     ^^^^^^^^^ @variable.other.member
+               ^^^^^^ @constant.builtin
+                      ^^^^^^^^^^^ @variable.other.member
+                                  ^^^^ @constant.builtin
+Execute Anonymous:
+^^^^^^^ @keyword
+        ^^^^^^^^^ @keyword
+                 ^ @keyword
+Execute Anonymous: a();
+                   ^ @function.method
+09:14:02.4 (4409394)|EXECUTION_STARTED
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^^ @keyword
+*** Skipped 1024 bytes of detailed log
+^^^ @warning
+    ^^^^^^^ @warning
+            ^^^^ @warning
+                 ^^^^^ @warning
+                       ^^ @warning
+                          ^^^^^^^^ @warning
+                                   ^^^ @warning
+09:14:02.4 (4409394)|METHOD_ENTRY|[143]||System.Math.mod(Integer, Integer)
+                     ^^^^^^^^^^^^ @keyword
+                                 ^ @punctuation.bracket
+                                   ^^^ @constant.numeric.integer
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^ @string
+                                                                  ^^^^^^^^ @string
+09:14:02.4 (4409394)|WF_CRITERIA_BEGIN|[Case: 00001001 5005w000001abcd]|Escalate
+                     ^^^^^^^^^^^^^^^^^ @keyword
+                                        ^^^^^ @string
+                                              ^^^^^^^^ @string
+                                                       ^^^^^^^^^^^^^^^ @string
+                                                                        ^^^^^^^^ @string
+09:14:02.4 (4409394)|VALIDATION_FORMULA|(A && B)|A=1
+                     ^^^^^^^^^^^^^^^^^^ @keyword
+                                        ^^ @string
+                                           ^^ @string
+                                              ^^ @string
+                                                 ^^^ @string
+09:14:02.5 (5300000)|USER_DEBUG|[14]|DEBUG|one
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^ @keyword
+                                 ^^ @constant.numeric.integer
+                                     ^^^^^ @constant.builtin
+                                           ^^^ @string
+1,2
+^^^ @string
+123
+^^^ @string
+
+  four
+  ^^^^ @string
+09:14:02.7 (7000000)|LIMIT_USAGE_FOR_NS|(default)|
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^^^ @keyword
+                                         ^^^^^^^ @namespace
+  Maximum CPU time: 9800 out of 10000 ******* CLOSE TO LIMIT
+  ^^^^^^^ @variable.other.member
+          ^^^ @variable.other.member
+              ^^^^ @variable.other.member
+                    ^^^^ @constant.numeric.integer
+                         ^^^ @keyword.operator
+                             ^^ @keyword.operator
+                                ^^^^^ @constant.numeric.integer
+                                      ^^^^^^^ @warning
+                                              ^^^^^ @warning
+                                                    ^^ @warning
+                                                       ^^^^^ @warning
+
+09:14:02.8 (8000000)|LIMIT_USAGE_FOR_NS|(fflib)|
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                                         ^^^^^ @namespace
+09:14:02.9 (9000000)|CUMULATIVE_LIMIT_USAGE_END
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ @keyword

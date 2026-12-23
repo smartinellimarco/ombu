@@ -1,0 +1,15 @@
+61.0 APEX_CODE,FINEST;SYSTEM,DEBUG
+Execute Anonymous: a();
+^ @fold +1
+Execute Anonymous: b();
+09:14:02.4 (4500000)|CODE_UNIT_STARTED|[EXTERNAL]|01q000000000001|C on D
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+                                                                  ^^^^^^ @name
+09:14:02.7 (7000000)|LIMIT_USAGE_FOR_NS|(default)|
+^ @entry.around +2
+^ @entry.inside +2
+^ @fold +2
+  Number of SOQL queries: 1 out of 100
+  Maximum CPU time: 12 out of 10000

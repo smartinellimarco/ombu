@@ -1,0 +1,10 @@
+FIND {acme}
+IN ALL FIELDS
+RETURNING
+    Account(
+        Id,
+        Name
+        WHERE Name = 'a'
+    ),
+    Lead(Id)
+LIMIT 1

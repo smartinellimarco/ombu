@@ -1,0 +1,49 @@
+// open accounts
+^ @comment.around +1
+^^^^^^^^^^^^^^^^ @comment.inside
+// of a city
+^^^^^^^^^^^^ @comment.inside
+SELECT Id, Name,
+       ^^ @entry.inside
+       ^^^ @entry.around
+           ^^^^ @entry.inside
+           ^^^^^ @entry.around
+    TYPEOF Owner
+    ^ @entry.around +3
+    ^ @entry.inside +3
+    ^ @fold +3
+        WHEN User THEN Phone, Email
+                       ^^^^^ @entry.inside
+                       ^^^^^^ @entry.around
+                              ^^^^^ @entry.around
+                              ^^^^^ @entry.inside
+        ELSE Name
+             ^^^^ @entry.around
+             ^^^^ @entry.inside
+    END,
+    (
+    ^ @entry.around +3
+    ^ @entry.inside +3
+    ^ @fold +3
+    ^ @function.around +3
+        SELECT Id
+        ^ @function.inside +1
+               ^^ @entry.around
+               ^^ @entry.inside
+        FROM Contacts
+    )
+FROM Account
+WHERE BillingCity IN (
+                     ^ @fold +3
+    'Rosario',
+    ^^^^^^^^^ @entry.inside
+    ^^^^^^^^^^ @entry.around
+    'Funes'
+    ^^^^^^^ @entry.around
+    ^^^^^^^ @entry.inside
+)
+ORDER BY Name DESC, Id
+         ^^^^^^^^^ @entry.inside
+         ^^^^^^^^^^ @entry.around
+                    ^^ @entry.around
+                    ^^ @entry.inside

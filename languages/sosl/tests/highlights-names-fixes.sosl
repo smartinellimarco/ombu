@@ -1,0 +1,18 @@
+FIND {acme}
+^^^^ @keyword
+      ^^^^ @string
+RETURNING Account(Id WHERE NOT Site = null AND NOT Active__c = false)
+^^^^^^^^^ @keyword
+          ^^^^^^^ @type
+                  ^^ @variable.other.member
+                     ^^^^^ @keyword
+                           ^^^ @keyword.operator
+                               ^^^^ @variable.other.member
+                                    ^ @operator
+                                      ^^^^ @constant.builtin
+                                           ^^^ @keyword.operator
+                                                   ^^^^^^^^^ @variable.other.member
+                                                               ^^^^^ @constant.builtin.boolean
+WITH USER_MODE
+^^^^ @keyword
+     ^^^^^^^^^ @keyword

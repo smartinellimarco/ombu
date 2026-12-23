@@ -1,0 +1,15 @@
+names = ["apexcode"]
+files = [
+    "*.apex", "*.trigger",
+    { glob = "*.cls", contains = '(?im)^\s*(@\w+(\s*\([^)]*\))?\s*)*((public|private|protected|global|abstract|virtual|(with|without|inherited)\s+sharing)\s+)+(class|interface|enum)\s+\w+' },
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["sfdx-project.json"]
+
+[grammar]
+name = "apex"
+git = "https://github.com/aheber/tree-sitter-sfapex"
+rev = "06b8d2dc9258066df4139592c876bf5c37ce9fe5"
+path = "apex"
+license = "MIT"

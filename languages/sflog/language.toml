@@ -1,0 +1,9 @@
+names = ["apexlog"]
+files = [{ glob = "*.log", contains = '\A\d+\.\d+ (APEX_CODE|APEX_PROFILING|CALLOUT|DB|NBA|SYSTEM|VALIDATION|VISUALFORCE|WAVE|WORKFLOW),' }]
+
+[grammar]
+name = "sflog"
+git = "https://github.com/aheber/tree-sitter-sfapex"
+rev = "06b8d2dc9258066df4139592c876bf5c37ce9fe5"
+path = "sflog"
+license = "MIT"

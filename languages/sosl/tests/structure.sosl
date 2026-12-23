@@ -1,0 +1,19 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+FIND {acme}
+RETURNING
+    Account(
+    ^ @entry.around +3
+    ^ @entry.inside +3
+    ^ @fold +3
+        Id, Name
+        ^^ @entry.inside
+        ^^^ @entry.around
+            ^^^^ @entry.around
+            ^^^^ @entry.inside
+        LIMIT 10
+    ),
+    Lead
+    ^^^^ @entry.around
+    ^^^^ @entry.inside

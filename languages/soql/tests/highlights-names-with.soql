@@ -1,0 +1,26 @@
+SELECT FIELDS(STANDARD), FIELDS(ALL)
+^^^^^^ @keyword
+       ^^^^^^ @function.builtin
+              ^^^^^^^^ @constant.builtin
+                                ^^^ @constant.builtin
+FROM Knowledge__kav
+^^^^ @keyword
+     ^^^^^^^^^^^^^^ @type
+USING LOOKUP Case.Account BIND Region__c = 'south'
+^^^^^ @keyword
+      ^^^^^^ @keyword
+             ^^^^ @variable.other.member
+                  ^^^^^^^ @variable.other.member
+                          ^^^^ @keyword
+                               ^^^^^^^^^ @variable.other.member
+                                         ^ @operator
+                                           ^^^^^^^ @string
+WITH RecordVisibilityContext (maxDescriptorPerRecord = 100, supportsDomains = true, supportsDelegates = false)
+^^^^ @keyword
+     ^^^^^^^^^^^^^^^^^^^^^^^ @function.builtin
+                              ^^^^^^^^^^^^^^^^^^^^^^ @variable.parameter
+                                                       ^^^ @constant.numeric.integer
+                                                            ^^^^^^^^^^^^^^^ @variable.parameter
+                                                                              ^^^^ @constant.builtin.boolean
+                                                                                    ^^^^^^^^^^^^^^^^^ @variable.parameter
+                                                                                                        ^^^^^ @constant.builtin.boolean

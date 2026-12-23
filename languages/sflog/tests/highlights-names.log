@@ -1,0 +1,91 @@
+61.0 APEX_CODE,FINEST;CALLOUT,INFO;DB,INFO;SYSTEM,DEBUG
+^^^^ @constant
+     ^^^^^^^^^ @variable.other.member
+               ^^^^^^ @constant.builtin
+                      ^^^^^^^ @variable.other.member
+                              ^^^^ @constant.builtin
+                                   ^^ @variable.other.member
+                                           ^^^^^^ @variable.other.member
+                                                  ^^^^^ @constant.builtin
+Execute Anonymous: Integer i = 1;
+^^^^^^^ @keyword
+        ^^^^^^^^^ @keyword
+                 ^ @keyword
+                   ^^^^^^^ @type.builtin
+                           ^ @variable
+                             ^ @operator
+                               ^ @constant.numeric.integer
+Execute Anonymous: System.debug(i);
+                   ^^^^^^ @type
+                          ^^^^^ @function.method
+09:14:02.4 (4409394)|USER_INFO|[EXTERNAL]|005000000000001|ana@example.com|GMT-03:00
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^ @keyword
+                              ^ @punctuation.bracket
+                                ^^^^^^^^ @constant.builtin
+                                          ^^^^^^^^^^^^^^^ @string
+                                                          ^^^^^^^^^^^^^^^ @string
+                                                                          ^^^^^^^^^ @string
+09:14:02.4 (4500000)|CODE_UNIT_STARTED|[EXTERNAL]|01q000000000001|InvoiceTrigger on Invoice trigger event BeforeInsert
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^^ @keyword
+                                                  ^^^^^^^^^^^^^^^ @string
+                                                                  ^^^^^^^^^^^^^^ @string
+                                                                                 ^^ @string
+                                                                                    ^^^^^^^ @string
+                                                                                            ^^^^^^^ @string
+                                                                                                    ^^^^^ @string
+                                                                                                          ^^^^^^^^^^^^ @string
+09:14:02.5 (5200000)|SOQL_EXECUTE_BEGIN|[12]|Aggregations:0|SELECT Id FROM Invoice__c WHERE Total__c > 10
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^^^ @keyword
+                                         ^^ @constant.numeric.integer
+                                             ^^^^^^^^^^^^^^ @string
+                                                            ^^^^^^ @keyword
+                                                                   ^^ @variable.other.member
+                                                                      ^^^^ @keyword
+                                                                           ^^^^^^^^^^ @type
+                                                                                      ^^^^^ @keyword
+                                                                                            ^^^^^^^^ @variable.other.member
+                                                                                                     ^ @operator
+                                                                                                       ^^ @constant.numeric.integer
+09:14:02.5 (5300000)|USER_DEBUG|[14]|DEBUG|{"rows": 3}
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^ @keyword
+                                 ^^ @constant.numeric.integer
+                                            ^ @variable.other.member
+                                             ^^^^ @variable.other.member
+                                                    ^ @constant.numeric.integer
+09:14:02.6 (6000000)|EXCEPTION_THROWN|[15]|System.DmlException: no rows
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^ @keyword.control.exception
+                                       ^^ @constant.numeric.integer
+                                           ^^^^^^^^^^^^^^^^^^^^ @string
+                                                                ^^ @string
+                                                                   ^^^^ @string
+09:14:02.7 (7000000)|LIMIT_USAGE_FOR_NS|(default)|
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^^^ @keyword
+                                         ^^^^^^^ @namespace
+  Number of SOQL queries: 1 out of 100
+  ^^^^^^ @variable.other.member
+         ^^ @variable.other.member
+            ^^^^ @variable.other.member
+                 ^^^^^^^ @variable.other.member
+                            ^^^ @keyword.operator
+                                ^^ @keyword.operator
+                                   ^^^ @constant.numeric.integer
+  Maximum CPU time: 12 out of 10000
+  ^^^^^^^ @variable.other.member
+          ^^^ @variable.other.member
+              ^^^^ @variable.other.member
+                              ^^^^^ @constant.numeric.integer
+
+09:14:02.8 (8000000)|CODE_UNIT_FINISHED|InvoiceTrigger on Invoice trigger event BeforeInsert
+^^^^^^^^^^ @constant.numeric
+            ^^^^^^^ @constant.numeric.integer
+                     ^^^^^^^^^^^^^^^^^^ @keyword

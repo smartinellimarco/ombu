@@ -1,0 +1,31 @@
+// accounts
+SELECT
+    Id,
+    Name,
+    TYPEOF Owner
+        WHEN User THEN Phone
+        ELSE Name
+    END,
+    (
+        SELECT Id
+        FROM Contacts
+        WHERE Email != null
+    )
+FROM Account
+WHERE
+    Name = 'a'
+    AND (
+        Phone = null
+        OR Fax = null
+                     ^ 8
+    )
+    AND BillingCity IN (
+        'b',
+        'c'
+    )
+GROUP BY
+    Name
+HAVING
+    COUNT(Id) > 1
+ORDER BY Name
+LIMIT 1

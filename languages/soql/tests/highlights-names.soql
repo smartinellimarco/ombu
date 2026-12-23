@@ -1,0 +1,143 @@
+// accounts of the quarter
+^^ @comment.line
+   ^^^^^^^^ @comment.line
+            ^^ @comment.line
+               ^^^ @comment.line
+                   ^^^^^^^ @comment.line
+SELECT Id, Account.Owner.Name, c.LastName, COUNT(Id) total, toLabel(Status__c),
+^^^^^^ @keyword
+       ^^ @variable.other.member
+           ^^^^^^^ @variable.other.member
+                   ^^^^^ @variable.other.member
+                         ^^^^ @variable.other.member
+                               ^ @variable.other.member
+                                 ^^^^^^^^ @variable.other.member
+                                           ^^^^^ @function.builtin
+                                                     ^^^^^ @variable
+                                                            ^^^^^^^ @function.builtin
+                                                                    ^^^^^^^^^ @variable.other.member
+    FORMAT(convertCurrency(Amount)) amount,
+    ^^^^^^ @function.builtin
+           ^^^^^^^^^^^^^^^ @function.builtin
+                           ^^^^^^ @variable.other.member
+                                    ^^^^^^ @variable
+    TYPEOF What
+    ^^^^^^ @keyword.control.conditional
+           ^^^^ @variable.other.member
+        WHEN Account THEN Phone, Owner.Name
+        ^^^^ @keyword.control.conditional
+             ^^^^^^^ @type
+                     ^^^^ @keyword.control.conditional
+                          ^^^^^ @variable.other.member
+        ELSE Name
+        ^^^^ @keyword.control.conditional
+    END,
+    ^^^ @keyword.control.conditional
+    (SELECT Id, Subject FROM Tasks WHERE IsClosed = TRUE LIMIT 5)
+                ^^^^^^^ @variable.other.member
+                        ^^^^ @keyword
+                             ^^^^^ @type
+                                   ^^^^^ @keyword
+                                         ^^^^^^^^ @variable.other.member
+                                                  ^ @operator
+                                                    ^^^^ @constant.builtin.boolean
+                                                         ^^^^^ @keyword
+                                                               ^ @constant.numeric.integer
+FROM Contact c, c.Account AS a
+     ^^^^^^^ @type
+             ^ @variable
+                          ^^ @keyword
+                             ^ @variable
+USING SCOPE mine
+^^^^^ @keyword
+      ^^^^^ @keyword
+            ^^^^ @constant.builtin
+WHERE (Amount > 1.5 OR Amount <= USD5000 OR Amount < EUR10.5)
+              ^ @operator
+                ^^^ @constant.numeric.float
+                    ^^ @keyword.operator
+                              ^^ @operator
+                                 ^^^^^^^ @constant.numeric.integer
+                                                   ^ @operator
+                                                     ^^^^^^^ @constant.numeric.float
+    AND CreatedDate = LAST_N_DAYS:30
+    ^^^ @keyword.operator
+        ^^^^^^^^^^^ @variable.other.member
+                      ^^^^^^^^^^^ @constant.builtin
+                                  ^^ @constant.numeric.integer
+    AND Birthdate != TODAY
+        ^^^^^^^^^ @variable.other.member
+                  ^^ @operator
+                     ^^^^^ @constant.builtin
+    AND CloseDate > 2024-01-31
+        ^^^^^^^^^ @variable.other.member
+                    ^^^^^^^^^^ @constant.numeric
+    AND SystemModstamp >= 2024-01-31T10:00:00Z
+        ^^^^^^^^^^^^^^ @variable.other.member
+                       ^^ @operator
+                          ^^^^^^^^^^^^^^^^^^^^ @constant.numeric
+    AND NOT (Name LIKE 'Ac%\'me' OR Email = null)
+        ^^^ @keyword.operator
+                  ^^^^ @keyword.operator
+                       ^^^^^^^^^ @string
+                                    ^^^^^ @variable.other.member
+                                            ^^^^ @constant.builtin
+    AND Id NOT IN (SELECT ContactId FROM Case)
+               ^^ @keyword.operator
+                          ^^^^^^^^^ @variable.other.member
+                                         ^^^^ @type
+    AND Kind__c INCLUDES ('a;b', 'c')
+        ^^^^^^^ @variable.other.member
+                ^^^^^^^^ @keyword.operator
+                          ^^^^^ @string
+                                 ^^^ @string
+    AND Age__c IN (18, 21)
+        ^^^^^^ @variable.other.member
+                   ^^ @constant.numeric.integer
+                       ^^ @constant.numeric.integer
+    AND DISTANCE(Location__c, GEOLOCATION(37.7, -122.4), 'mi') < 20
+        ^^^^^^^^ @function.builtin
+                 ^^^^^^^^^^^ @variable.other.member
+                              ^^^^^^^^^^^ @function.builtin
+                                          ^^^^ @constant.numeric.float
+                                                ^^^^^^ @constant.numeric.float
+                                                         ^^^^ @string
+                                                                 ^^ @constant.numeric.integer
+WITH DATA CATEGORY Geography__c ABOVE usa__c AND Product__c AT (tv__c, radio__c)
+^^^^ @keyword
+     ^^^^ @keyword
+          ^^^^^^^^ @keyword
+                   ^^^^^^^^^^^^ @type
+                                ^^^^^ @keyword.operator
+                                      ^^^^^^ @constant
+                                                 ^^^^^^^^^^ @type
+                                                            ^^ @keyword.operator
+                                                                ^^^^^ @constant
+                                                                       ^^^^^^^^ @constant
+GROUP BY LeadSource, CALENDAR_YEAR(CreatedDate)
+^^^^^ @keyword
+      ^^ @keyword
+         ^^^^^^^^^^ @variable.other.member
+                     ^^^^^^^^^^^^^ @function.builtin
+HAVING COUNT(Id) > 1
+^^^^^^ @keyword
+                   ^ @constant.numeric.integer
+ORDER BY Name ASC NULLS FIRST, CreatedDate DESC NULLS LAST
+^^^^^ @keyword
+              ^^^ @keyword
+                  ^^^^^ @keyword
+                        ^^^^^ @keyword
+                                           ^^^^ @keyword
+                                                      ^^^^ @keyword
+LIMIT 100
+      ^^^ @constant.numeric.integer
+OFFSET 20
+^^^^^^ @keyword
+FOR VIEW, REFERENCE
+^^^ @keyword
+    ^^^^ @keyword
+          ^^^^^^^^^ @keyword
+UPDATE TRACKING, VIEWSTAT
+^^^^^^ @keyword
+       ^^^^^^^^ @keyword
+                 ^^^^^^^^ @keyword

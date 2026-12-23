@@ -1,0 +1,11 @@
+files = ["*.soql"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+roots = ["sfdx-project.json"]
+
+[grammar]
+name = "soql"
+git = "https://github.com/aheber/tree-sitter-sfapex"
+rev = "06b8d2dc9258066df4139592c876bf5c37ce9fe5"
+path = "soql"
+license = "MIT"

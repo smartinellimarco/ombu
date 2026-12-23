@@ -1,0 +1,24 @@
+SELECT Id
+^^^^^^ @keyword
+       ^^ @variable.other.member
+FROM Account
+^^^^ @keyword
+     ^^^^^^^ @type
+WHERE Active__c = true
+^^^^^ @keyword
+      ^^^^^^^^^ @variable.other.member
+                ^ @operator
+                  ^^^^ @constant.builtin.boolean
+    AND NOT (Name LIKE 'x%' OR NOT Site = null)
+    ^^^ @keyword.operator
+        ^^^ @keyword.operator
+             ^^^^ @variable.other.member
+                  ^^^^ @keyword.operator
+                       ^^^^ @string
+                            ^^ @keyword.operator
+                                   ^^^^ @variable.other.member
+                                          ^^^^ @constant.builtin
+    AND CreatedDate > 2024-01-31T10:00:00.000+0100
+        ^^^^^^^^^^^ @variable.other.member
+                    ^ @operator
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @constant.numeric

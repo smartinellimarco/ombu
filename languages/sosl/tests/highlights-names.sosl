@@ -1,0 +1,81 @@
+// people by name
+^^ @comment.line
+   ^^^^^^ @comment.line
+          ^^ @comment.line
+             ^^^^ @comment.line
+FIND {Joe Smith OR "Jo* Smythe"}
+^^^^ @keyword
+      ^^^ @string
+          ^^^^^ @string
+                ^^ @string
+                   ^^^^ @string
+                        ^^^^^^^ @string
+IN NAME FIELDS
+^^ @keyword
+   ^^^^ @constant.builtin
+        ^^^^^^ @keyword
+RETURNING Contact(Id, LastName, toLabel(Title) title WHERE CreatedDate = THIS_YEAR ORDER BY LastName DESC LIMIT 10 OFFSET 5), Lead, Account(FIELDS(ALL)), Case(Id USING ListView = Mine)
+^^^^^^^^^ @keyword
+          ^^^^^^^ @type
+                  ^^ @variable.other.member
+                      ^^^^^^^^ @variable.other.member
+                                ^^^^^^^ @function.builtin
+                                        ^^^^^ @variable.other.member
+                                               ^^^^^ @variable
+                                                     ^^^^^ @keyword
+                                                           ^^^^^^^^^^^ @variable.other.member
+                                                                       ^ @operator
+                                                                         ^^^^^^^^^ @constant.builtin
+                                                                                   ^^^^^ @keyword
+                                                                                         ^^ @keyword
+                                                                                                     ^^^^ @keyword
+                                                                                                          ^^^^^ @keyword
+                                                                                                                ^^ @constant.numeric.integer
+                                                                                                                   ^^^^^^ @keyword
+                                                                                                                          ^ @constant.numeric.integer
+                                                                                                                              ^^^^ @type
+                                                                                                                                    ^^^^^^^ @type
+                                                                                                                                            ^^^^^^ @function.builtin
+                                                                                                                                                   ^^^ @constant.builtin
+                                                                                                                                                          ^^^^ @type
+                                                                                                                                                                  ^^^^^ @keyword
+                                                                                                                                                                        ^^^^^^^^ @keyword
+                                                                                                                                                                                   ^^^^ @variable
+WITH DATA CATEGORY Location__c AT America__c
+^^^^ @keyword
+     ^^^^ @keyword
+          ^^^^^^^^ @keyword
+                   ^^^^^^^^^^^ @type
+                               ^^ @keyword.operator
+                                  ^^^^^^^^^^ @constant
+WITH DIVISION = 'Global'
+     ^^^^^^^^ @keyword
+                ^^^^^^^^ @string
+WITH HIGHLIGHT
+     ^^^^^^^^^ @keyword
+WITH METADATA = 'LABELS'
+     ^^^^^^^^ @keyword
+                ^^^^^^^^ @string
+WITH NETWORK IN ('NetworkId1', 'NetworkId2')
+     ^^^^^^^ @keyword
+             ^^ @keyword.operator
+                 ^^^^^^^^^^^^ @string
+                               ^^^^^^^^^^^^ @string
+WITH PricebookId = '01sD0000000Mw2'
+     ^^^^^^^^^^^ @keyword
+                   ^^^^^^^^^^^^^^^^ @string
+WITH SNIPPET (target_length = 120)
+     ^^^^^^^ @keyword
+              ^^^^^^^^^^^^^ @variable.parameter
+                              ^^^ @constant.numeric.integer
+WITH SPELL_CORRECTION = false
+     ^^^^^^^^^^^^^^^^ @keyword
+                        ^^^^^ @constant.builtin.boolean
+USING ADVANCED SEARCH
+      ^^^^^^^^ @keyword
+               ^^^^^^ @keyword
+LIMIT 20
+      ^^ @constant.numeric.integer
+UPDATE VIEWSTAT
+^^^^^^ @keyword
+       ^^^^^^^^ @keyword
