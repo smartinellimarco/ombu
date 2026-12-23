@@ -1,0 +1,18 @@
+# a
+^^^ @comment.line
+a/*.o
+^ @string.special.path
+ ^ @punctuation.delimiter
+  ^ @string.regexp
+!**/b?
+^ @operator
+ ^^ @string.regexp
+     ^ @string.regexp
+[!a-z[:alpha:]]\*
+^ @punctuation.bracket
+ ^ @operator
+  ^ @constant.character
+   ^ @operator
+     ^^^^^^^^^ @type
+              ^ @punctuation.bracket
+               ^^ @constant.character.escape
