@@ -1,0 +1,67 @@
+# c
+^^^ @comment.line
+mainmenu "Linux"
+^^^^^^^^ @keyword
+         ^^^^^^^ @markup.heading
+source "a/Kconfig"
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^ @string.special.path
+config FOO
+^^^^^^ @keyword
+       ^^^ @constant
+	bool "Foo" if BAR
+ ^^^^ @type.builtin
+      ^^^^^ @string
+            ^^ @keyword.control.conditional
+               ^^^ @constant
+	default y if X && !Y
+ ^^^^^^^ @keyword
+         ^ @constant.builtin.boolean
+                ^^ @operator
+                    ^ @constant
+	depends on NET && (A = "x")
+ ^^^^^^^^^^ @keyword
+                   ^ @punctuation.bracket
+                      ^ @operator
+	select BAZ
+ ^^^^^^ @keyword
+	range 1 0x10
+ ^^^^^ @keyword
+       ^ @constant.numeric.integer
+         ^^^^ @constant.numeric.integer
+	help
+ ^^^^ @keyword
+	  Long text
+   ^^^^^^^^^ @string
+
+menuconfig M
+	def_bool $(success,test -n a)
+ ^^^^^^^^ @type.builtin
+          ^^ @punctuation.special
+            ^^^^^^^^^^^^^^^^^ @string
+                             ^ @punctuation.special
+choice
+^^^^^^ @keyword
+	prompt "c"
+ ^^^^^^ @keyword
+	optional
+ ^^^^^^^^ @keyword
+endchoice
+^^^^^^^^^ @keyword
+menu "Menu"
+^^^^ @keyword
+     ^^^^^^ @markup.heading
+if X
+^^ @keyword.control.conditional
+config Z
+	int
+endif
+^^^^^ @keyword.control.conditional
+endmenu
+^^^^^^^ @keyword
+comment "a comment"
+^^^^^^^ @keyword
+        ^^^^^^^^^^^ @markup.heading
+x := $(shell,a)
+^ @variable
+  ^^ @operator

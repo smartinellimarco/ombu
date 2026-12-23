@@ -1,0 +1,13 @@
+config A
+	bool "b"
+#                                       ^ 4
+
+menu "c"
+config D
+	int
+#                                       ^ 4
+
+endmenu
+choice
+	prompt "e"
+endchoice

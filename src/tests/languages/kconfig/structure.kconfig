@@ -1,0 +1,26 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+config B
+^ @class.around +4
+^ @definition.constant +4
+^ @fold +4
+       ^ @name
+	bool "c"
+ ^ @class.inside +3
+	help
+ ^ @fold +2
+	  d
+
+menu "e"
+^ @definition.section +3
+^ @fold +3
+     ^^^ @name
+config F
+^ @class.around +1
+^ @definition.constant +1
+^ @fold +1
+       ^ @name
+	int
+ ^^^ @class.inside
+endmenu
