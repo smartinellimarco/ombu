@@ -1,0 +1,107 @@
+use std::sync::Arc;
+
+use tree_sitter::ffi::TSNode;
+
+use crate::syntax::Syntax;
+
+// A node of a syntax, which it keeps alive.
+#[derive(Clone)]
+pub struct Node {
+    syntax: Arc<Syntax>,
+    layer: usize,
+    raw: TSNode,
+}
+
+// A tree doesn't change once it is parsed, and a syntax that moves is another one.
+unsafe impl Send for Node {}
+
+impl Node {
+    // The smallest node over a range, in the deepest layer that holds it whole.
+    pub fn at(syntax: &Arc<Syntax>, from: usize, to: usize) -> Option<Node> {
+        let holds = |&i: &usize| syntax.layers[i].holds(from, to);
+        let layer = (0..syntax.layers.len()).filter(holds).max_by_key(|&i| syntax.layers[i].depth)?;
+        let root = syntax.layers[layer].tree.root_node();
+        let node = root.descendant_for_byte_range(from, to).unwrap_or(root);
+
+        Some(Node { syntax: syntax.clone(), layer, raw: node.into_raw() })
+    }
+
+    pub fn kind(&self) -> &str {
+        self.node().kind()
+    }
+
+    pub fn from(&self) -> usize {
+        self.node().start_byte()
+    }
+
+    pub fn to(&self) -> usize {
+        self.node().end_byte()
+    }
+
+    pub fn is_named(&self) -> bool {
+        self.node().is_named()
+    }
+
+    pub fn language(&self) -> &str {
+        self.syntax.layers[self.layer].language.name()
+    }
+
+    pub fn parent(&self) -> Option<Node> {
+        if let Some(parent) = self.node().parent() {
+            return Some(self.with(self.layer, parent));
+        }
+
+        self.syntax.host(self.layer)
+    }
+
+    pub fn children(&self) -> Vec<Node> {
+        let node = self.node();
+        let mut out = Vec::new();
+
+        for child in node.children(&mut node.walk()) {
+            out.push(self.with(self.layer, child));
+        }
+
+        for (i, layer) in self.syntax.layers.iter().enumerate() {
+            if layer.parent == Some(self.layer) && self.syntax.host(i).as_ref() == Some(self) {
+                out.push(self.with(i, layer.tree.root_node()));
+            }
+        }
+
+        out
+    }
+
+    pub fn next(&self) -> Option<Node> {
+        Some(self.with(self.layer, self.node().next_sibling()?))
+    }
+
+    pub fn prev(&self) -> Option<Node> {
+        Some(self.with(self.layer, self.node().prev_sibling()?))
+    }
+
+    fn with(&self, layer: usize, node: tree_sitter::Node) -> Node {
+        Node { syntax: self.syntax.clone(), layer, raw: node.into_raw() }
+    }
+
+    fn node(&self) -> tree_sitter::Node<'_> {
+        unsafe { tree_sitter::Node::from_raw(self.raw) }
+    }
+}
+
+impl PartialEq for Node {
+    fn eq(&self, other: &Node) -> bool {
+        self.layer == other.layer && self.node() == other.node()
+    }
+}
+
+impl Syntax {
+    // The node a layer hangs from: the smallest one of the layer above over all it spans.
+    fn host(self: &Arc<Syntax>, layer: usize) -> Option<Node> {
+        let parent = self.layers[layer].parent?;
+        let span = self.layers[layer].tree.root_node().byte_range();
+        let root = self.layers[parent].tree.root_node();
+        let node = root.descendant_for_byte_range(span.start, span.end).unwrap_or(root);
+
+        Some(Node { syntax: self.clone(), layer: parent, raw: node.into_raw() })
+    }
+}

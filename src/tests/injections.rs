@@ -1,0 +1,143 @@
+use std::collections::HashMap;
+use std::sync::atomic::AtomicBool;
+
+use ropey::Rope;
+
+use super::{captures, fresh, language, languages};
+use crate::{Languages, Syntax};
+
+const JSON: &[(&str, &str)] = &[("highlights", "(number) @json.number (string) @json.string")];
+
+// A string takes the language the comment before it says.
+const TAGGED: &str = r#"
+((comment content: (comment_content) @injection.language)
+  . (variable_declaration (assignment_statement
+    (expression_list (string content: (string_content) @injection.content)))))"#;
+
+fn layers(syntax: &Syntax) -> Vec<(String, Vec<(usize, usize)>)> {
+    let mut out = Vec::new();
+
+    for layer in &syntax.layers {
+        let ranges = layer.ranges.iter().map(|range| (range.start_byte, range.end_byte)).collect();
+
+        out.push((layer.language.name().to_string(), ranges));
+    }
+
+    out.remove(0);
+
+    out
+}
+
+#[test]
+fn a_name_the_languages_lack_is_answered_and_one_said_to_be_none_is_left_alone() {
+    let lua = language("lua", &[("injections", TAGGED)]);
+    let text = Rope::from_str("-- json\nlocal a = '[1]'\n--  yaml \nlocal b = 'x: 1'");
+    let ask = |languages: &Languages| {
+        Syntax::parse(&text, "lua", &Syntax::default(), languages, &AtomicBool::new(false)).unwrap()
+    };
+
+    assert_eq!(ask(&HashMap::new()).missing, ["lua"]);
+
+    let mut known = languages(&[&lua]);
+
+    assert_eq!(ask(&known).missing, ["json", "yaml"]);
+
+    known.insert("json".into(), Some(language("json", JSON)));
+    known.insert("yaml".into(), None);
+
+    let parsed = ask(&known);
+
+    assert!(parsed.missing.is_empty());
+    assert_eq!(layers(&parsed.syntax), [("json".into(), vec![(19, 22)])]);
+    assert_eq!(captures(&parsed.syntax, &text, "highlights"), ["json.number:1"]);
+}
+
+#[test]
+fn a_file_of_a_language_that_is_none_has_no_layers() {
+    let known = HashMap::from([("lua".to_string(), None)]);
+    let (text, syntax) = fresh("x = 1", "lua", &known);
+
+    assert!(syntax.layers.is_empty());
+    assert!(syntax.captures(&text, "highlights", 0, 5).is_empty());
+}
+
+#[test]
+fn inside_a_stretch_only_its_language_speaks_and_the_holes_are_of_the_one_above() {
+    let source = "((string_content) @injection.content (#set! injection.language \"json\"))";
+    let marks = "(string) @string (string_content) @content (escape_sequence) @escape";
+    let with = |setting: &str| {
+        let injections = source.replace("))", &format!(") {setting})"));
+        let lua = language("lua", &[("injections", &injections), ("highlights", marks)]);
+        let (text, syntax) = fresh(r"x = '[1,\n2]'", "lua", &languages(&[&lua, &language("json", JSON)]));
+
+        (layers(&syntax)[0].1.clone(), captures(&syntax, &text, "highlights"))
+    };
+
+    assert_eq!(
+        with(""),
+        (
+            vec![(5, 8), (10, 12)],
+            vec![
+                r"string:'[1,\n2]'".into(),
+                r"content:[1,\n2]".into(),
+                "json.number:1".into(),
+                r"escape:\n".into(),
+                "json.number:2".into()
+            ]
+        )
+    );
+    assert_eq!(
+        with("(#set! injection.include-children)"),
+        (
+            vec![(5, 12)],
+            vec![r"string:'[1,\n2]'".into(), r"content:[1,\n2]".into(), "json.number:1".into(), "json.number:2".into()]
+        )
+    );
+}
+
+#[test]
+fn on_one_node_the_later_pattern_wins_and_the_outer_one_over_what_is_inside() {
+    let same = r#"
+((string_content) @injection.content (#set! injection.language "html"))
+((string_content) @injection.content (#set! injection.language "json"))"#;
+    let inside = r#"
+((string_content) @injection.content (#set! injection.language "json"))
+((string) @injection.content (#set! injection.language "html") (#set! injection.include-children))"#;
+
+    for (source, expected) in [(same, ("json", (5, 8))), (inside, ("html", (4, 9)))] {
+        let lua = language("lua", &[("injections", source)]);
+        let known = languages(&[&lua, &language("json", JSON), &language("html", &[])]);
+        let (_, syntax) = fresh("x = '[1]'", "lua", &known);
+
+        assert_eq!(layers(&syntax), [(expected.0.into(), vec![expected.1])]);
+    }
+}
+
+#[test]
+fn a_combined_pattern_reads_every_match_as_one_text() {
+    let source =
+        r#"((string_content) @injection.content (#set! injection.language "json") (#set! injection.combined))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let known = languages(&[&lua, &language("json", &[("folds", "(array) @a")])]);
+    let (text, syntax) = fresh("x = '[1,' y = '2]'", "lua", &known);
+
+    assert_eq!(layers(&syntax), [("json".into(), vec![(5, 8), (15, 17)])]);
+    assert_eq!(captures(&syntax, &text, "folds"), ["a:[1,' y = '2]"]);
+}
+
+#[test]
+fn a_layer_has_layers_and_a_language_inside_itself_ends() {
+    let lua = r#"((string_content) @injection.content (#set! injection.language "json"))"#;
+    let json = r#"((string_content) @injection.content (#set! injection.language "lua"))"#;
+    let known = languages(&[&language("lua", &[("injections", lua)]), &language("json", &[("injections", json)])]);
+    let (_, syntax) = fresh(r#"x = '["y = 1"]'"#, "lua", &known);
+
+    assert_eq!(layers(&syntax), [("json".into(), vec![(5, 14)]), ("lua".into(), vec![(7, 12)])]);
+    assert_eq!(syntax.layers[2].depth, 2);
+
+    let itself = r#"
+((document) @injection.content (#set! injection.language "json") (#set! injection.include-children))"#;
+    let (_, syntax) = fresh("[1]", "json", &languages(&[&language("json", &[("injections", itself)])]));
+
+    assert_eq!(syntax.layers.len(), 2);
+}
