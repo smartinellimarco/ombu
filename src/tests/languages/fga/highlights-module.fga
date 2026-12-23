@@ -1,0 +1,8 @@
+module m
+^^^^^^ @keyword.control.import
+       ^ @namespace
+
+extend type b
+^^^^^^ @keyword.storage.modifier
+  relations
+    define q: r

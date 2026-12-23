@@ -1,0 +1,7 @@
+schema: "1.2"
+        ^ @string
+contents:
+^^^^^^^^ @keyword
+  - a.fga
+  ^ @markup.list.unnumbered
+    ^^^^^ @string.special.path

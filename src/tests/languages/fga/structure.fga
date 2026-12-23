@@ -1,0 +1,35 @@
+model
+  schema 1.1
+
+# a
+^^^ @comment.around
+^^^ @comment.inside
+type b
+^ @class.around +2
+^ @definition.class +2
+^ @fold +2
+     ^ @name
+  relations
+  ^ @class.inside +1
+    define c: [d, e]
+    ^^^^^^^^^^^^^^^^ @definition.field
+    ^^^^^^^^^^^^^^^^ @entry.around
+           ^ @name
+              ^^^^^^ @entry.inside
+               ^ @entry.inside
+               ^^ @entry.around
+                  ^ @entry.around
+                  ^ @entry.inside
+
+condition f(g: int, h: string) {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+          ^ @name
+            ^^^^^^ @parameter.inside
+            ^^^^^^^ @parameter.around
+                    ^^^^^^^^^ @parameter.around
+                    ^^^^^^^^^ @parameter.inside
+                               ^ @function.inside +2
+  g == h
+}

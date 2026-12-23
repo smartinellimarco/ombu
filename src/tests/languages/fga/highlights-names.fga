@@ -1,0 +1,47 @@
+# c
+^^^ @comment.line
+model
+^^^^^ @keyword
+  schema 1.1
+  ^^^^^^ @keyword
+         ^^^ @constant.numeric
+
+type user
+^^^^ @keyword.storage.type
+     ^^^^ @type
+
+type a
+  relations
+  ^^^^^^^^^ @keyword
+    define x: [user, group#member, user:*, user with c] or y
+    ^^^^^^ @keyword.storage.type
+           ^ @variable.other.member
+            ^ @punctuation.delimiter
+              ^ @punctuation.bracket
+               ^^^^ @type
+                     ^^^^^^^^^^^^ @type
+                                   ^^^^^^ @type
+                                                ^^^^ @keyword.operator
+                                                     ^ @function
+                                                        ^^ @keyword.operator
+                                                           ^ @variable
+    define y: x from z but not w
+              ^ @variable.other.member
+                ^^^^ @keyword.operator
+                     ^ @variable
+                       ^^^^^^^ @keyword.operator
+
+condition c(a: int, b: list<string>) {
+^^^^^^^^^ @keyword.function
+          ^ @function
+            ^ @variable.parameter
+               ^^^ @type.builtin
+                       ^^^^ @type.builtin
+                           ^ @punctuation.bracket
+  a < 100 && b[0] == "x" || true
+  ^ @variable.parameter
+    ^ @operator
+      ^^^ @constant.numeric.integer
+                     ^^^ @string
+                            ^^^^ @constant.builtin.boolean
+}
