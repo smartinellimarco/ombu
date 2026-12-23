@@ -1,8 +1,8 @@
 [Unit]
-^ @_
- ^^^^ @_
-     ^ @_
+^ @punctuation.bracket
+ ^^^^ @markup.heading
+     ^ @punctuation.bracket
 Description=a b
-^^^^^^^^^^^ @_
-           ^ @_
-            ^^^ @_
+^^^^^^^^^^^ @variable.other.member
+           ^ @operator
+            ^^^ @string

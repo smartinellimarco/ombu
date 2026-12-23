@@ -1,2 +1,14 @@
 a,b
+^ @parameter.inside
+^^ @parameter.around
+^^^ @entry.around
+^^^ @entry.inside
+  ^ @parameter.around
+  ^ @parameter.inside
 1,2
+^ @parameter.inside
+^^ @parameter.around
+^^^ @entry.around
+^^^ @entry.inside
+  ^ @parameter.around
+  ^ @parameter.inside

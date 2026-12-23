@@ -1,15 +1,15 @@
 2024-01-02 10:20:30 INFO a 10 "b" true
-^^^^^^^^^^ @_
-           ^^^^^^^^ @_
-                    ^^^^ @_
-                           ^^ @_
-                              ^^^ @_
-                                  ^^^^ @_
+^^^^^^^^^^ @constant.numeric
+           ^^^^^^^^ @constant.numeric
+                    ^^^^ @info
+                           ^^ @constant.numeric
+                              ^^^ @string
+                                  ^^^^ @constant.builtin
 10:20:31 ERROR b
-         ^^^^^ @_
+         ^^^^^ @error
 10:20:31 WARN b
-         ^^^^ @_
+         ^^^^ @warning
 10:20:31 DEBUG b
-         ^^^^^ @_
+         ^^^^^ @hint
 10:20:31 TRACE b
-         ^^^^^ @_
+         ^^^^^ @comment
