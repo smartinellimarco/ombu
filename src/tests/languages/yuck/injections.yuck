@@ -1,0 +1,4 @@
+(label :text {replace(a, "[a-z]+", "b")})
+                          ^^^^^ @regex
+; TODO
+  ^^^^ @comment
