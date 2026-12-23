@@ -1,0 +1,14 @@
+[changelog]
+body = """
+{% if a %}{% endif %}
+   ^^ @tera
+"""
+[git]
+tag_pattern = "v[0-9]*"
+                 ^ @regex
+                     ^ @regex
+commit_parsers = [{ message = "^feat", group = "a" }]
+                               ^ @regex
+                                                ^ @toml
+commit_preprocessors = [{ pattern = "a", replace_command = "echo 1" }]
+                                                            ^^^^ @bash
