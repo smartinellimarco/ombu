@@ -36,9 +36,9 @@ impl Syntax {
         let mut out = Vec::new();
 
         for layer in &self.layers {
-            let grammar = layer.tree.language();
+            let grammar = layer.language.name();
 
-            if layer.parent.is_some_and(|parent| self.layers[parent].tree.language().name() == grammar.name()) {
+            if layer.parent.is_some_and(|parent| self.layers[parent].language.name() == grammar) {
                 continue;
             }
 
