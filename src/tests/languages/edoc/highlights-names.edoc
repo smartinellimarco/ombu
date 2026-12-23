@@ -1,0 +1,25 @@
+Hello `code' <strong>b</strong> {@link foo/1}.
+      ^^^^^^ @markup.raw.inline
+             ^^^^^^^^ @tag
+                     ^ @markup.bold
+                                ^ @punctuation.special
+                                 ^^^^^ @function.macro
+                                       ^^^ @function
+                                          ^ @operator
+                                           ^ @constant.numeric.integer
+
+== Head ==
+^^ @markup.heading.marker
+   ^^^^ @markup.heading.1
+
+@param X the x
+^^^^^^ @keyword
+       ^ @variable.parameter
+@see lists:map/2
+     ^^^^^ @namespace
+          ^ @operator
+
+```
+^^^ @punctuation.bracket
+a() -> ok.
+'''
