@@ -1,0 +1,8 @@
+(A) 2024-01-02 a +work @home due:2024-01-03
+^^^ @keyword
+    ^^^^^^^^^^ @constant.numeric
+                 ^^^^^ @string.special.symbol
+                       ^^^^^ @type
+                             ^^^^^^^^^^^^^^ @variable.other.member
+x 2024-01-02 b
+^ @comment
