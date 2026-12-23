@@ -1,0 +1,9 @@
+# TODO
+  ^^^^ @comment
+a:
+  RUN echo "b"
+      ^^^^ @bash
+  IF [ $c ]
+     ^ @bash
+    RUN d
+  END

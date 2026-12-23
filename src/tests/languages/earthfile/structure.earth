@@ -1,0 +1,16 @@
+VERSION 0.8
+a:
+^ @name
+^ @definition.function +3
+^ @fold +3
+^ @function.around +3
+  # b
+  ^^^ @comment.around
+  ^^^ @comment.inside
+     ^ @function.inside +2
+  RUN c
+  ENTRYPOINT ["d", "e"]
+              ^^^ @entry.inside
+              ^^^^ @entry.around
+                   ^^^ @entry.around
+                   ^^^ @entry.inside

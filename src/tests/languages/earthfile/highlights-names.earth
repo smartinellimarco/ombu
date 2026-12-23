@@ -1,0 +1,85 @@
+VERSION 0.8
+^^^^^^^ @keyword
+        ^^^ @constant.numeric.float
+IMPORT ./a AS b
+^^^^^^ @keyword.control.import
+       ^^^ @string.special.path
+           ^^ @keyword.control.import
+              ^ @namespace
+ARG --global x=1
+^^^ @keyword
+    ^^^^^^^^ @variable.parameter
+             ^ @variable
+               ^ @string
+FROM alpine:3.18
+^^^^ @keyword
+     ^^^^^^ @type
+           ^ @punctuation.delimiter
+# c
+^^^ @comment.line
+build:
+^^^^^ @function
+  ARG y="a$x\n"
+        ^^ @string
+          ^ @punctuation.special
+           ^ @variable
+            ^^ @constant.character.escape
+  COPY --dir --chown=a:b src+dep/out ./
+  ^^^^ @keyword
+       ^^^^^ @variable.parameter
+             ^^^^^^^ @variable.parameter
+                     ^ @string
+                         ^^^ @string
+                            ^ @operator
+                             ^^^ @string
+                                 ^^^ @string
+  RUN --secret A=b echo "hi" && \
+    make
+  IF [ "$x" = 1 ]
+  ^^ @keyword.control.conditional
+    RUN a
+  ELSE IF [ $x ]
+  ^^^^^^^ @keyword.control.conditional
+    RUN b
+  ELSE
+  ^^^^ @keyword.control.conditional
+    RUN c
+  END
+  ^^^ @keyword.control.conditional
+  FOR f IN a b
+  ^^^ @keyword.control.repeat
+        ^^ @keyword.control.repeat
+    RUN d
+  END
+  ^^^ @keyword.control.repeat
+  TRY
+  ^^^ @keyword.control.exception
+    RUN t
+  FINALLY
+  ^^^^^^^ @keyword.control.exception
+    SAVE ARTIFACT out AS LOCAL ./out
+    ^^^^^^^^^^^^^ @keyword
+                      ^^^^^^^^ @keyword
+  END
+  ^^^ @keyword.control.exception
+  WAIT
+  ^^^^ @keyword.control
+    BUILD ./x+y --z=1
+    ^^^^^ @keyword
+              ^ @function
+                  ^ @variable.parameter
+  END
+  ^^^ @keyword.control
+  LET v=$(date)
+  ^^^ @keyword
+  ENTRYPOINT ["/a", "b"]
+  ^^^^^^^^^^ @keyword
+             ^ @punctuation.bracket
+  LABEL a=b
+  ^^^^^ @keyword
+        ^ @variable.other.member
+  USER root
+  ^^^^ @keyword
+       ^^^^ @string.special
+  LOCALLY
+  ^^^^^^^ @keyword

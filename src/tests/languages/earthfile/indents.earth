@@ -1,0 +1,17 @@
+VERSION 0.8
+
+a:
+  FROM b
+  IF c
+    RUN d && \
+      e
+  ELSE
+    FOR f IN g
+      RUN h
+    END
+  END
+#                                       ^ 2
+
+i:
+  RUN j
+#                                       ^ 2
