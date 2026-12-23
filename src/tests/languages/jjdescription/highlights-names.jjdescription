@@ -1,0 +1,22 @@
+feat(core)!: add it
+^^^^ @keyword
+    ^ @punctuation.bracket
+     ^^^^ @variable.parameter
+         ^ @punctuation.bracket
+          ^ @punctuation.special
+           ^ @punctuation.delimiter
+             ^^^^^^ @markup.heading
+
+Why.
+
+JJ: Change ID: qpvuntsm
+^^^ @comment.line
+               ^^^^^^^^ @constant
+JJ:     C src/a.c
+        ^ @diff.plus
+          ^^^^^^^ @string.special.path
+JJ:     R src/{b.c => c.c}
+        ^ @diff.delta.moved
+JJ: ignore-rest
+^^^^^^^^^^^^^^^ @keyword.directive
+diff --git a/x b/x

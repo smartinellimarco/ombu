@@ -1,0 +1,13 @@
+add
+
+JJ: TODO
+    ^^^^ @comment
+JJ: ignore-rest
+diff --git a/x b/x
+--- a/x
++++ b/x
+@@ -1 +1 @@
+-a
+^^ @diff
++b
+^^ @diff
