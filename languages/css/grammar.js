@@ -1,0 +1,166 @@
+const sep1 = (separator, rule) => seq(rule, repeat(seq(separator, rule)));
+
+const sep = (separator, rule) => optional(sep1(separator, rule));
+
+// What an at-rule says before its block: @container name (width > 10px) and style(--a: b)
+const prelude = $ => sep1(",", repeat1($._prelude));
+
+module.exports = grammar(upstream, {
+  name: "css",
+
+  conflicts: ($, original) => original.concat([[$.postcss_statement, $._prelude], ]),
+
+  rules: {
+    stylesheet: $ =>
+      repeat(choice($._top_level_item, ";", alias(choice("<!--", "-->"), $.comment))),
+
+    block: $ =>
+      seq("{", repeat(choice($._block_item, ";")), optional(alias($.last_declaration, $.declaration)), "}"),
+
+    // At-rules
+
+    import_statement: $ => seq("@import", $._value, optional(prelude($)), ";"),
+
+    at_rule: $ => seq($.at_keyword, optional(prelude($)), choice(";", $.block)),
+
+    _prelude: $ =>
+      choice(
+        $._query,
+        $.plain_value,
+        $.string_value,
+        $.color_value,
+        $.integer_value,
+        $.float_value,
+        $.important,
+        $.important_value,
+        $.page_selector,
+        alias($._parenthesized_selector, $.selector_query),
+        alias(choice($._any, $._syntax), $.plain_value),
+      ),
+
+    // @page :first
+    page_selector: $ => seq(":", alias($.identifier, $.class_name)),
+
+    // @custom-variant dark (&:where(.dark, .dark *))
+    _parenthesized_selector: $ => seq("(", sep1(",", alias($._nested_pseudo_class, $.pseudo_class_selector)), ")"),
+
+    _nested_pseudo_class: $ =>
+      seq(
+        $.nesting_selector,
+        ":",
+        $.class_name,
+        optional(alias($.pseudo_class_arguments, $.arguments)),
+      ),
+
+    // <length>, <color>#
+    _syntax: _ => /<[a-zA-Z-]+>[+#]?/,
+
+    // @utility tab-*
+    _any: _ => /[a-zA-Z0-9-]*-?\*/,
+
+    keyframe_block: $ =>
+      seq(
+        sep1(",", choice($.from, $.to, seq(optional($.plain_value), choice($.integer_value, $.float_value)))),
+        $.block,
+      ),
+
+    scope_statement: $ =>
+      seq(
+        "@scope",
+        optional(seq("(", sep1(",", $._selector), ")")),
+        optional(seq("to", "(", sep1(",", $._selector), ")")),
+        $.block,
+      ),
+
+    // Queries
+
+    _query: ($, original) =>
+      choice(original, alias($.range_query, $.feature_query), $.call_expression, alias(/\\0[a-z]+/, $.keyword_query)),
+
+    // (400px <= width <= 700px)
+    range_query: $ => seq("(", $._range_value, repeat1(seq(choice("<", "<=", ">", ">=", "="), $._range_value)), ")"),
+
+    _range_value: $ =>
+      choice(
+        alias($.identifier, $.feature_name),
+        $.call_expression,
+        seq(choice($.integer_value, $.float_value), optional(seq("/", choice($.integer_value, $.float_value)))),
+      ),
+
+    // Selectors
+
+    attribute_selector: $ =>
+      seq(
+        optional($._selector),
+        token(prec(1, "[")),
+        alias(choice($.identifier, $.namespace_selector), $.attribute_name),
+        optional(
+          seq(
+            choice("=", "~=", "^=", "|=", "*=", "$="),
+            $._value,
+            optional(alias(token(prec(1, /[iIsS]/)), $.attribute_flag)),
+          ),
+        ),
+        "]",
+      ),
+
+    // Declarations. The value of a `--name` can be nothing, or a block.
+
+    declaration: $ => prec(1, seq($._declaration, ";")),
+
+    last_declaration: $ => prec(1, $._declaration),
+
+    _declaration: $ =>
+      seq(
+        alias(choice($.identifier, $._hack, $._names), $.property_name),
+        ":",
+        optional(choice(sep1(optional(","), $._value), $.block)),
+        optional($.important),
+      ),
+
+    // *zoom: 1
+    _hack: _ => /\*[a-zA-Z-]+/,
+
+    // --color-*: initial
+    _names: _ => /--[a-zA-Z0-9-_]*\*/,
+
+    important: _ => /!\s*[iI][mM][pP][oO][rR][tT][aA][nN][tT]/,
+
+    // Values
+
+    _value: ($, original) =>
+      choice(
+        original,
+        prec(-1, $.escape_sequence),
+        prec(-1, alias(/\\0\//, $.escape_sequence)),
+        prec(-1, alias($._syntax, $.plain_value)),
+      ),
+
+    parenthesized_value: $ => seq("(", repeat1(choice($._value, ":", ",")), ")"),
+
+    grid_value: $ => seq("[", repeat(choice($._value, ",")), "]"),
+
+    call_expression: $ =>
+      seq(alias(choice($.identifier, token(prec(1, /progid:[a-zA-Z.]+/))), $.function_name), $.arguments),
+
+    arguments: $ => seq(token.immediate("("), sep(choice(",", ";"), repeat(choice($._value, ":"))), ")"),
+
+    float_value: $ =>
+      seq(token(/[-+]?(\d*\.\d+([eE][-+]?\d+)?|\d+[eE][-+]?\d+)/), optional($.unit)),
+
+    escape_sequence: _ => token(seq("\\", choice(/[0-9a-fA-F]{1,6}\s?/, /[^0-9a-fA-F\r\n]/, /\r?\n/))),
+
+    // A `:` with a blank after it divides, and `hover:underline` is one word
+    plain_value: _ =>
+      token(
+        seq(
+          repeat(choice(/[-_]/, /\/[^\*\s,;!{}()\[\]]/)),
+          /[a-zA-Z]/,
+          repeat(choice(/[^/\s,;:!{}()\[\]]/, /:+[^:\s,;!{}()\[\]]/, /\/[^\*\s,;!{}()\[\]]/)),
+        ),
+      ),
+
+    identifier: _ =>
+      /--([a-zA-Z0-9-_\u{A0}-\u{10FFFF}]|\\[^\r\n])*|-?[a-zA-Z_\u{A0}-\u{10FFFF}][a-zA-Z0-9-_\u{A0}-\u{10FFFF}]*/u,
+  },
+});

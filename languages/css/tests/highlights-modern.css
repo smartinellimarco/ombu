@@ -1,0 +1,122 @@
+@import "a.css" layer(base) supports(display: grid) screen;
+^^^^^^^ @keyword.control.import
+        ^^^^^^^ @string
+                ^^^^^ @function
+                      ^^^^ @constant.builtin
+                            ^^^^^^^^ @function
+                                     ^^^^^^^ @constant.builtin
+                                              ^^^^ @constant.builtin
+                                                    ^^^^^^ @constant.builtin
+@layer base, components;
+^^^^^^ @keyword.directive
+       ^^^^ @constant.builtin
+             ^^^^^^^^^^ @constant.builtin
+@container card (400px <= inline-size < 30em) and style(--x: 1) { }
+^^^^^^^^^^ @keyword.directive
+           ^^^^ @constant.builtin
+                 ^^^ @constant.numeric.integer
+                    ^^ @type
+                       ^^ @operator
+                          ^^^^^^^^^^^ @variable.other.member
+                                      ^ @operator
+                                        ^^ @constant.numeric.integer
+                                          ^^ @type
+                                              ^^^ @keyword.operator
+                                                  ^^^^^ @function
+                                                        ^^^ @variable
+                                                             ^ @constant.numeric.integer
+@page :first { margin: 1in; @top-left { content: "a" } }
+^^^^^ @keyword.directive
+       ^^^^^ @attribute
+               ^^^^^^ @variable.other.member
+                       ^ @constant.numeric.integer
+                        ^^ @type
+                            ^^^^^^^^^ @keyword.directive
+                                        ^^^^^^^ @variable.other.member
+                                                 ^^^ @string
+@keyframes a { 33.3% { top: 0 } }
+^^^^^^^^^^ @keyword.directive
+           ^ @label
+               ^^^^ @constant.numeric.float
+                   ^ @type
+                       ^^^ @variable.other.member
+                            ^ @constant.numeric.integer
+@property --x { syntax: "<length>"; }
+^^^^^^^^^ @keyword.directive
+          ^^^ @constant.builtin
+                ^^^^^^ @variable.other.member
+                        ^^^^^^^^^^ @string
+@function --neg(--v <length>) returns <length> { result: calc(-1 * var(--v)); }
+^^^^^^^^^ @keyword.directive
+          ^^^^^ @function
+                ^^^ @variable
+                    ^^^^^^^^ @constant.builtin
+                              ^^^^^^^ @constant.builtin
+                                      ^^^^^^^^ @constant.builtin
+                                                 ^^^^^^ @variable.other.member
+                                                         ^^^^ @function
+                                                              ^^ @constant.numeric.integer
+                                                                 ^ @operator
+                                                                   ^^^ @function
+                                                                       ^^^ @variable
+@custom-variant dark (&:where(.dark, .dark *));
+^^^^^^^^^^^^^^^ @keyword.directive
+                ^^^^ @constant.builtin
+                      ^ @variable.builtin
+                        ^^^^^ @attribute
+                               ^^^^ @label
+                                      ^^^^ @label
+                                           ^ @operator
+@theme { --breakpoint-*: initial; }
+^^^^^^ @keyword.directive
+         ^^^^^^^^^^^^^^ @variable
+                         ^^^^^^^ @constant.builtin
+.a {
+ ^ @label
+  --empty: ;
+  ^^^^^^^ @variable
+  --block: { a: b };
+  ^^^^^^^ @variable
+             ^ @variable.other.member
+                ^ @constant.builtin
+  --spacing-1\.5: 1px;
+  ^^^^^^^^^^^^^^ @variable
+                  ^ @constant.numeric.integer
+                   ^^ @type
+  *zoom: 1;
+  ^^^^^ @variable.other.member
+         ^ @constant.numeric.integer
+  width: 0\9 ! important;
+  ^^^^^ @variable.other.member
+         ^ @constant.numeric.integer
+          ^^^ @constant.character.escape
+             ^^^^^^^^^^^ @keyword.storage.modifier
+  color: if(style(--x: 1): red; else: blue);
+  ^^^^^ @variable.other.member
+         ^^ @function
+            ^^^^^ @function
+                  ^^^ @variable
+                       ^ @constant.numeric.integer
+                           ^^^ @constant.builtin
+                                ^^^^ @keyword.control.conditional
+                                      ^^^^ @constant.builtin
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#8000');
+  ^^^^^^ @variable.other.member
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function
+                                                     ^^^^^^^^^^^^^^^^^^^^^ @constant.builtin
+  .y & { top: 1 }
+   ^ @label
+     ^ @variable.builtin
+         ^^^ @variable.other.member
+              ^ @constant.numeric.integer
+  > b { top: 1 }
+  ^ @operator
+    ^ @tag
+        ^^^ @variable.other.member
+             ^ @constant.numeric.integer
+}
+[type="a" i] { }
+ ^^^^ @attribute
+     ^ @operator
+      ^^^ @string
+          ^ @keyword.storage.modifier

@@ -6,3 +6,19 @@
 "to" @keyword
 
 (important_value) @keyword.storage.modifier
+
+[
+  "<"
+  "<="
+  ">="
+] @operator
+
+(page_selector
+  (class_name) @attribute)
+
+(attribute_flag) @keyword.storage.modifier
+
+; if(style(--a: b): red; else: blue)
+((arguments
+  (plain_value) @keyword.control.conditional)
+  (#eq? @keyword.control.conditional "else"))
