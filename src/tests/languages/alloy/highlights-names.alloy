@@ -1,0 +1,26 @@
+// c
+^^^^ @comment.line
+/* d */
+^^^^^^^ @comment.block
+prometheus.scrape "default" {
+^^^^^^^^^^ @keyword
+                  ^^^^^^^^^ @string
+                            ^ @punctuation.bracket
+  targets = [{"a" = "b", c = 2}, x.y.z]
+  ^^^^^^^ @variable.other.member
+          ^ @operator
+              ^^^ @string
+                    ^^^ @string
+                       ^ @punctuation.delimiter
+                             ^ @constant.numeric
+                                 ^ @variable
+  honor = true
+          ^^^^ @constant.builtin.boolean
+  n = null
+      ^^^^ @constant.builtin
+  s = sys.env("X")
+      ^^^ @function
+              ^^^ @string
+  basic_auth { }
+  ^^^^^^^^^^ @type
+}

@@ -1,0 +1,29 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+b "c" {
+^ @class.around +5
+^ @definition.class +5
+^ @fold +5
+  ^^^ @name
+  d = e("f", 1)
+  ^ @class.inside +3
+  ^^^^^^^^^^^^^ @entry.around
+      ^^^^^^^^^ @entry.inside
+        ^^^ @parameter.inside
+        ^^^^ @parameter.around
+             ^ @parameter.around
+             ^ @parameter.inside
+  g {
+  ^ @class.around +2
+  ^ @fold +2
+    h = [1, 2]
+    ^^^^^^^^^^ @class.inside
+    ^^^^^^^^^^ @entry.around
+        ^^^^^^ @entry.inside
+         ^ @entry.inside
+         ^^ @entry.around
+            ^ @entry.around
+            ^ @entry.inside
+  }
+}
