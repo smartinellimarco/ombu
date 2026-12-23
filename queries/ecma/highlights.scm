@@ -426,3 +426,6 @@
   "throw"
   "try"
 ] @keyword.control.exception
+
+(meta_property
+  "meta" @variable.builtin)

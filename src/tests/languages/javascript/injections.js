@@ -21,7 +21,7 @@ styled.div`color: ${ x };`;
            ^^^^^ @css
 styled(A).attrs({})`color: red;`;
                     ^^^^^ @css
-a.innerHTML = "<p>";
+a.innerHTML = "<p></p>";
                 ^ @html
 a.querySelector("p.a");
                  ^ @css

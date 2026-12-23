@@ -209,3 +209,11 @@
 
 (export_specifier
   "type" @keyword.control.import)
+
+"?." @punctuation.delimiter
+
+(flow_maybe_type
+  "?" @punctuation.special)
+
+(import_attribute
+  "assert" @keyword.control.import)

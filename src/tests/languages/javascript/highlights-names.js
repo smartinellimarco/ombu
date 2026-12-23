@@ -114,7 +114,7 @@ ns.call(typeof v, { key: v, short, m() {}, "k": /a+/g });
                     ^^^ @variable.other.member
                             ^^^^^ @variable.other.member
                                    ^ @function.method
-                                                  ^ @string.regexp
+                                                  ^ @operator
                                                     ^ @constant.character
 outer: do {} while (v ? true : null);
 ^^^^^ @label

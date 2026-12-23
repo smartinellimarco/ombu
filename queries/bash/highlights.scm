@@ -287,3 +287,17 @@
   (regex)
   (extglob_pattern)
 ] @string.regexp
+
+((word) @variable
+  (#has-parent? @variable
+    "binary_expression" "parenthesized_expression" "postfix_expression" "ternary_expression"
+    "unary_expression")
+  (#has-ancestor? @variable
+    "arithmetic_expansion" "c_style_for_statement" "compound_statement")
+  (#not-has-ancestor? @variable "test_command"))
+
+(parenthesized_expression
+  "," @punctuation.delimiter)
+
+(for_statement
+  value: (concatenation) @string)

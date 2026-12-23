@@ -343,3 +343,11 @@
 (layer_name) @label
 
 "..." @operator
+
+(nesting_value) @variable.builtin
+
+(scope_end
+  "to" @keyword)
+
+(counter_style_statement
+  (name) @label)

@@ -19,3 +19,8 @@
     (function_expression)
     (generator_function)
   ])
+
+"static get" @keyword.storage.modifier
+
+(export_specifier
+  "default" @keyword.control.import)
