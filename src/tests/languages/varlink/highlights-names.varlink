@@ -1,0 +1,31 @@
+# c
+^^^ @comment.line
+interface org.a.b
+^^^^^^^^^ @keyword.control.import
+          ^^^^^^^ @namespace
+
+type T (a: int, b: ?string, c: []bool, d: [string]object)
+^^^^ @keyword.storage.type
+     ^ @type
+        ^ @variable.other.member
+         ^ @punctuation.delimiter
+           ^^^ @type.builtin
+              ^ @punctuation.delimiter
+                   ^ @operator
+                               ^ @punctuation.bracket
+                                ^ @punctuation.bracket
+                                                  ^^^^^^ @type.builtin
+type E (one, two)
+        ^^^ @type.enum.variant
+method Foo(a: T) -> (b: (x: int, y: float))
+^^^^^^ @keyword.function
+       ^^^ @function
+           ^ @variable.parameter
+              ^ @type
+                 ^^ @operator
+                     ^ @variable.other.member
+                                    ^^^^^ @type.builtin
+error Bad (reason: string)
+^^^^^ @keyword.storage.type
+      ^^^ @type
+           ^^^^^^ @variable.other.member

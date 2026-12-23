@@ -1,0 +1,8 @@
+interface a.b
+
+type C (
+  d: int,
+  e: (
+    f: bool
+  )
+)

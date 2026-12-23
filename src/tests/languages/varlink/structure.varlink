@@ -1,0 +1,22 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+interface b.c
+^^^^^^^^^^^^^ @definition.interface
+          ^^^ @name
+
+type D (e: int, f: bool)
+^^^^^^^^^^^^^^^^^^^^^^^^ @class.around
+^^^^^^^^^^^^^^^^^^^^^^^^ @definition.type
+     ^ @name
+       ^^^^^^^^^^^^^^^^^ @class.inside
+        ^^^^^^ @parameter.inside
+        ^^^^^^^ @parameter.around
+                ^^^^^^^ @parameter.around
+                ^^^^^^^ @parameter.inside
+method G(h: int) -> ()
+^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+^^^^^^^^^^^^^^^^^^^^^^ @function.around
+       ^ @name
+         ^^^^^^ @parameter.around
+         ^^^^^^ @parameter.inside
