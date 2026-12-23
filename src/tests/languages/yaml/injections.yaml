@@ -1,0 +1,20 @@
+# TODO
+  ^^^^ @comment
+run: npm ci
+     ^^^ @bash
+script:
+  - echo "a"
+    ^^^^ @bash
+  - 'ls -l'
+     ^^ @bash
+  - |-
+    cat x
+    ^^^ @bash
+command: "ls"
+          ^^ @bash
+steps:
+  - run: >
+      make all
+      ^^^^ @bash
+  - other: make all
+           ^^^^ @yaml

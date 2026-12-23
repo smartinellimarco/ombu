@@ -1,0 +1,28 @@
+%YAML 1.2
+^^^^^ @keyword.directive
+      ^^^ @keyword.directive
+---
+^^^ @punctuation.special
+name: plain # note
+^^^^ @variable.other.member
+      ^^^^^ @string
+            ^^^^^^ @comment.line
+"quoted": 'x'
+ ^^^^^^ @variable.other.member
+base: &anchor
+^^^^ @variable.other.member
+       ^^^^^^ @label
+  n: [1, 1.5, true, null, "a\n"]
+  ^ @variable.other.member
+      ^ @constant.numeric.integer
+         ^^^ @constant.numeric.float
+              ^^^^ @constant.builtin.boolean
+                    ^^^^ @constant.builtin
+                            ^^ @constant.character.escape
+other: *anchor
+^^^^^ @variable.other.member
+        ^^^^^^ @label
+tagged: !!str 5
+        ^^^^^ @type
+{ a: b }: c
+  ^ @variable.other.member
