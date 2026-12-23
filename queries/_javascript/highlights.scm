@@ -21,6 +21,3 @@
   ])
 
 "static get" @keyword.storage.modifier
-
-(export_specifier
-  "default" @keyword.control.import)

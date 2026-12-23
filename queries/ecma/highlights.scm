@@ -372,7 +372,6 @@
   "class"
   "const"
   "let"
-  "using"
   "var"
 ] @keyword.storage.type
 

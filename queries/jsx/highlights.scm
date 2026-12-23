@@ -1,1 +1,1 @@
-; inherits: ecma,_javascript,_jsx
+; inherits: javascript

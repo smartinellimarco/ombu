@@ -217,3 +217,5 @@
 
 (import_attribute
   "assert" @keyword.control.import)
+
+"using" @keyword.storage.type
