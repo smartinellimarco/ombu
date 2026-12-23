@@ -12,7 +12,7 @@ do_d() {
 ^ @function.around +2
 ^^^^ @name
     e
-    ^ @function.inside
+^^^^^ @function.inside
 }
 python do_f() {
 ^ @definition.function +2
@@ -20,7 +20,7 @@ python do_f() {
 ^ @function.around +2
        ^^^^ @name
     g(1, 2)
-    ^^^^^^^ @function.inside
+^^^^^^^^^^^ @function.inside
       ^ @parameter.inside
       ^^ @parameter.around
          ^ @parameter.around
