@@ -1,0 +1,17 @@
+(* a *)
+^^^^^^^ @comment.around
+^^^^^^^ @comment.inside
+fun b(c, d): e.
+^^^^^^^^^^^^^^^ @definition.function
+    ^ @name
+let f(g: h) =
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+    ^ @name
+  out(i, j(k, l)).
+  ^^^^^^^^^^^^^^^ @function.inside
+           ^ @parameter.inside
+           ^^ @parameter.around
+              ^ @parameter.around
+              ^ @parameter.inside

@@ -1,0 +1,77 @@
+(* c *)
+^^^^^^^ @comment.block
+free c: channel.
+^^^^ @keyword.storage.type
+     ^ @constant
+      ^ @punctuation.delimiter
+        ^^^^^^^ @type.builtin
+               ^ @punctuation.delimiter
+free s: bitstring [private].
+        ^^^^^^^^^ @type.builtin
+                   ^^^^^^^ @attribute
+type key.
+^^^^ @keyword.storage.type
+     ^^^ @type
+fun enc(bitstring, key): bitstring.
+^^^ @keyword.storage.type
+    ^^^ @function
+                   ^^^ @type
+reduc forall m: bitstring, k: key; dec(enc(m, k), k) = m.
+^^^^^ @keyword.storage.type
+      ^^^^^^ @keyword.operator
+             ^ @variable.parameter
+                                   ^^^ @function
+                                           ^ @variable.parameter
+                                                     ^ @operator
+event ev(bitstring).
+^^^^^ @keyword.storage.type
+      ^^ @function
+query x: bitstring; event(ev(x)) ==> inj-event(ev(x)).
+^^^^^ @keyword
+                    ^^^^^ @keyword.operator
+                          ^^ @function
+                                 ^^^ @operator
+                                     ^^^^^^^^^ @keyword.operator
+                                                  ^ @variable.parameter
+query attacker(s).
+      ^^^^^^^^ @function.builtin
+               ^ @constant
+let P(k: key) =
+^^^ @keyword
+    ^ @function
+      ^ @variable.parameter
+  in(c, x: bitstring);
+  ^^ @function.builtin
+     ^ @constant
+  new n: nonce;
+  ^^^ @keyword
+         ^^^^^ @type
+  let y = dec(x, k) in
+      ^ @variable
+                 ^ @variable.parameter
+                    ^^ @keyword
+  if x = y && a <> b then out(c, (x, y))
+  ^^ @keyword.control.conditional
+     ^ @variable
+           ^^ @operator
+                ^^ @operator
+                     ^^^^ @keyword.control.conditional
+                          ^^^ @function.builtin
+                                  ^ @variable
+  else 0.
+  ^^^^ @keyword.control.conditional
+       ^ @constant.builtin
+set traceDisplay = long.
+^^^ @keyword
+    ^^^^^^^^^^^^ @variable.other.member
+                   ^^^^ @constant.builtin
+process
+^^^^^^^ @keyword
+  (!P(k) | phase 1; insert t(k))
+   ^ @operator
+    ^ @function
+         ^ @operator
+           ^^^^^ @keyword
+                 ^ @constant.numeric.integer
+                    ^^^^^^ @keyword
+                           ^ @type
