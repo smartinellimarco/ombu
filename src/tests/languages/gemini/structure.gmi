@@ -1,0 +1,6 @@
+# a
+^^^ @definition.section
+ ^^ @name
+* b
+^^^ @entry.around
+  ^ @entry.inside

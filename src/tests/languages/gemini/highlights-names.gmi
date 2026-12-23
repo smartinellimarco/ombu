@@ -1,0 +1,26 @@
+# T
+^ @markup.heading.marker
+ ^^ @markup.heading.1
+## U
+^^ @markup.heading.marker
+  ^^ @markup.heading.2
+### V
+^^^ @markup.heading.marker
+   ^^ @markup.heading.3
+text
+* a
+^^ @markup.list.unnumbered
+> q
+^ @punctuation.special
+ ^^ @markup.quote
+=> gemini://a.b Label
+^^ @punctuation.special
+   ^^^^^^^^^^^^ @markup.link.url
+               ^^^^^^ @markup.link.text
+```lang
+^^^ @punctuation.bracket
+   ^^^^ @label
+pre
+^^^ @markup.raw.block
+```
+^^^ @punctuation.bracket
