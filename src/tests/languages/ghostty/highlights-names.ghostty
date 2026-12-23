@@ -1,0 +1,42 @@
+# c
+^^^ @comment.line
+font-family = "JetBrains Mono"
+^^^^^^^^^^^ @variable.other.member
+            ^ @operator
+              ^^^^^^^^^^^^^^^^ @string
+font-size = 13
+            ^^ @constant.numeric
+theme = light:a,dark:b
+        ^^^^^ @variable.parameter
+             ^ @punctuation.delimiter
+              ^ @string
+               ^ @punctuation.delimiter
+background = #282c34
+             ^^^^^^^ @constant.numeric
+palette = 0=#1d1f21
+          ^ @constant.numeric.integer
+config-file = ?x/y
+^^^^^^^^^^^ @keyword.control.import
+              ^ @operator
+               ^^^ @string.special.path
+custom-shader = a.glsl
+^^^^^^^^^^^^^ @variable.other.member
+keybind = ctrl+shift+a=new_split:right
+          ^^^^ @constant.builtin
+              ^ @operator
+                     ^ @constant
+                       ^^^^^^^^^ @function
+                                 ^^^^^ @string
+keybind = global:cmd+k>x=ignore
+          ^^^^^^ @keyword.storage.modifier
+                      ^ @operator
+keybind = clear
+          ^^^^^ @function.builtin
+keybind = foo/ctrl+a=ignore
+          ^^^^ @namespace
+cursor-style-blink = false
+                     ^^^^^ @constant.builtin.boolean
+adjust-cell-height = 10%
+                     ^^^ @constant.numeric
+env = A=b
+      ^ @variable
