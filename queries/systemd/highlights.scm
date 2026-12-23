@@ -1,0 +1,2 @@
+; inherits: ini
+

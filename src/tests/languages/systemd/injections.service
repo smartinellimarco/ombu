@@ -1,0 +1,6 @@
+# TODO
+  ^^^^ @_
+[Service]
+ExecStart=/bin/echo $HOME
+               ^^^^ @_
+                    ^^^^^ @_
