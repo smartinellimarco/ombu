@@ -1,0 +1,20 @@
+(lang dune 3.0)
+ ^^^^ @keyword.directive
+           ^^^ @constant.numeric
+; a
+^^^ @comment.line
+(library
+ ^^^^^^^ @keyword
+ (name foo)
+  ^^^^ @variable.other.member
+       ^^^ @string
+ (wrapped false)
+  ^^^^^^^ @variable.other.member
+          ^^^^^ @constant.builtin.boolean
+ (flags (:standard -w +a))
+         ^^^^^^^^^ @constant.builtin
+                   ^^ @string
+ (action (run %{bin:x} "a")))
+          ^^^ @function
+              ^ @string
+                       ^^^ @string
