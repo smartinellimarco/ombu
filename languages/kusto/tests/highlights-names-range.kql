@@ -1,0 +1,31 @@
+range Day from startofday(ago(3d)) to now() step 1d
+^^^^^ @keyword
+      ^^^ @variable.other.member
+          ^^^^ @keyword
+               ^^^^^^^^^^ @function.builtin
+                          ^^^ @function.builtin
+                              ^^ @constant.numeric
+                                   ^^ @keyword
+                                      ^^^ @function.builtin
+                                            ^^^^ @keyword
+                                                 ^^ @constant.numeric
+| extend Total = (10 - 1) + 2, Low = 1 <= 2, High = 3 >= 2, Less = 1 < 2
+^ @operator
+  ^^^^^^ @keyword
+         ^^^^^ @variable.other.member
+               ^ @operator
+                  ^^ @constant.numeric.integer
+                     ^ @operator
+                       ^ @constant.numeric.integer
+                          ^ @operator
+                            ^ @constant.numeric.integer
+                               ^^^ @variable.other.member
+                                       ^^ @operator
+                                             ^^^^ @variable.other.member
+                                                    ^ @constant.numeric.integer
+                                                      ^^ @operator
+                                                            ^^^^ @variable.other.member
+                                                                     ^ @operator
+| distinct Day
+  ^^^^^^^^ @keyword
+           ^^^ @variable

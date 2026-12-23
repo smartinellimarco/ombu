@@ -1,0 +1,170 @@
+// slow requests of the last days
+^^ @comment.line
+   ^^^^ @comment.line
+        ^^^^^^^^ @comment.line
+                 ^^ @comment.line
+                    ^^^ @comment.line
+                        ^^^^ @comment.line
+                             ^^^^ @comment.line
+let period = 7d;
+^^^ @keyword.storage.type
+    ^^^^^^ @variable
+           ^ @operator
+             ^^ @constant.numeric
+let slow = (duration: long, unit: string) {
+    ^^^^ @function
+            ^^^^^^^^ @variable.parameter
+                      ^^^^ @type.builtin
+                            ^^^^ @variable.parameter
+                                  ^^^^^^ @type.builtin
+    iff(duration > 5000 and unit == "ms", true, false)
+    ^^^ @function.builtin
+                 ^ @operator
+                   ^^^^ @constant.numeric.integer
+                        ^^^ @keyword.operator
+                                 ^^ @operator
+                                    ^^^^ @string
+                                          ^^^^ @constant.builtin.boolean
+                                                ^^^^^ @constant.builtin.boolean
+};
+let names = datatable(code: int, name: string) [1, "one", 2, 'two'];
+    ^^^^^ @variable
+            ^^^^^^^^^ @function.builtin
+                      ^^^^ @variable.other.member
+                            ^^^ @type.builtin
+                                 ^^^^ @variable.other.member
+                                                ^ @constant.numeric.integer
+                                                   ^^^^^ @string
+                                                          ^ @constant.numeric.integer
+                                                             ^^^^^ @string
+let total = toscalar(Requests | summarize count() by Name);
+    ^^^^^ @variable
+            ^^^^^^^^ @function.builtin
+                     ^^^^^^^^ @type
+                              ^ @operator
+                                ^^^^^^^^^ @keyword
+                                          ^^^^^ @function.builtin
+                                                  ^^ @keyword
+                                                     ^^^^ @variable
+let options = dynamic({"level": 3, "tags": null});
+    ^^^^^^^ @variable
+              ^^^^^^^ @type.builtin
+                       ^ @variable.other.member
+                        ^^^^^ @variable.other.member
+                                ^ @constant.numeric.integer
+                                    ^^^^ @variable.other.member
+                                           ^^^^ @constant.builtin
+Requests
+| where Timestamp > ago(period) and Region in (Regions) or not(Closed)
+  ^^^^^ @keyword
+        ^^^^^^^^^ @variable
+                    ^^^ @function.builtin
+                                    ^^^^^^ @variable
+                                           ^^ @keyword.operator
+                                               ^^^^^^^ @variable
+                                                        ^^ @keyword.operator
+                                                           ^^^ @keyword.operator
+                                                               ^^^^^^ @variable
+| where Message has "error" and Message !contains 'retry' and Path startswith "/api"
+        ^^^^^^^ @variable
+                ^^^ @keyword.operator
+                    ^^^^^^^ @string
+                                        ^ @keyword.operator
+                                         ^^^^^^^^ @keyword.operator
+                                                  ^^^^^^^ @string
+                                                              ^^^^ @variable
+                                                                   ^^^^^^^^^^ @keyword.operator
+                                                                              ^^^^^^ @string
+| where Duration between (10 .. 20) and Code != -1
+        ^^^^^^^^ @variable
+                 ^^^^^^^ @keyword.operator
+                          ^^ @constant.numeric.integer
+                                ^^ @constant.numeric.integer
+                                        ^^^^ @variable
+                                             ^^ @operator
+                                                ^ @operator
+| extend Host = tostring(Request.headers.host), First = Items[0]
+  ^^^^^^ @keyword
+         ^^^^ @variable.other.member
+                ^^^^^^^^ @function.builtin
+                         ^^^^^^^ @variable
+                                 ^^^^^^^ @variable.other.member
+                                         ^^^^ @variable.other.member
+                                                ^^^^^ @variable.other.member
+                                                        ^^^^^ @variable
+                                                              ^ @constant.numeric.integer
+| extend Slow = slow(Duration, "ms"), Ratio = (Duration * 100) / 4h
+         ^^^^ @variable.other.member
+                                      ^^^^^ @variable.other.member
+                                                        ^ @operator
+                                                          ^^^ @constant.numeric.integer
+                                                               ^ @operator
+                                                                 ^^ @constant.numeric
+| extend Id = extract("id=([0-9]+)", 1, Message, typeof(long))
+         ^^ @variable.other.member
+              ^^^^^^^ @function.builtin
+                      ^^^^ @string
+                            ^ @constant.character
+                              ^ @constant.character
+                                ^ @operator
+                                  ^ @string
+                                                 ^^^^^^ @function.builtin
+| where Host in ("a", "b")
+        ^^^^ @variable
+                 ^^^ @string
+                      ^^^ @string
+| project-away Items
+  ^^^^^^^ @keyword
+         ^ @keyword
+          ^^^^ @keyword
+| join kind=leftouter (names | project code, name) on $left.Code == $right.code
+  ^^^^ @keyword
+       ^^^^ @variable.parameter
+            ^^^^^^^^^ @constant.builtin
+                                       ^^^^ @variable
+                                             ^^^^ @variable
+                                                   ^^ @keyword
+                                                      ^^^^^ @variable
+                                                            ^^^^ @variable.other.member
+                                                                    ^^^^^^ @variable
+| join Servers on Host
+       ^^^^^^^ @type
+| mv-expand Tag = Tags
+  ^^ @keyword
+     ^^^^^^ @keyword
+            ^^^ @variable.other.member
+                  ^^^^ @variable
+| mv-apply Item = Items to typeof(string) on (where Item != "" | distinct Item)
+     ^^^^^ @keyword
+           ^^^^ @variable.other.member
+                        ^^ @keyword
+                                                    ^^^^ @variable
+                                                            ^^ @string
+                                                                 ^^^^^^^^ @keyword
+| evaluate bag_unpack(Bag, columnsConflict = "replace_source")
+  ^^^^^^^^ @keyword
+           ^^^^^^^^^^ @function.builtin
+                      ^^^ @variable
+                           ^^^^^^^^^^^^^^^ @variable.parameter
+                                             ^^^^^^^^^^^^^^^^ @string
+| summarize Count = count(), Max = max(Duration) by bin(Timestamp, 1h), Host
+            ^^^^^ @variable.other.member
+                             ^^^ @variable.other.member
+                                   ^^^ @function.builtin
+                                                    ^^^ @function.builtin
+                                                                   ^^ @constant.numeric
+| union Others
+  ^^^^^ @keyword
+        ^^^^^^ @type
+| project unit, slow = Other.slow, period = 1
+          ^^^^ @variable
+                ^^^^ @variable.other.member
+                       ^^^^^ @variable
+                                   ^^^^^^ @variable.other.member
+| order by Count desc
+  ^^^^^ @keyword
+           ^^^^^ @variable
+                 ^^^^ @keyword
+| sort by Host asc
+  ^^^^ @keyword
+               ^^^ @keyword

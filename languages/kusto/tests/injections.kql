@@ -1,0 +1,9 @@
+// TODO
+   ^^^^ @comment
+Logs
+| extend a = extract("^b+", 1, c)
+                      ^^^ @regex
+| extend d = replace_regex(c, "e+", "f")
+                               ^^ @regex
+| where e matches regex @"^g$"
+                          ^ @regex

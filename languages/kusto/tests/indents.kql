@@ -1,0 +1,28 @@
+let slow =
+    Requests
+    | where Duration > 10
+    | extend
+        Host = tostring(Name),
+        Id = extract(
+            "id",
+            1
+        );
+let over = (limit: int) {
+    slow
+    | where Duration > limit
+        and Host in (
+            "a",
+            "b"
+        )
+};
+let kinds = dynamic([
+    "a",
+    "b"
+]);
+over(10)
+| project Host
+
+.create function with (folder = "a") f(b: long) {
+    T
+    | where c > b
+}

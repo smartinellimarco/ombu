@@ -1,0 +1,11 @@
+names = ["kql"]
+files = [
+    "*.kql",
+    { glob = "*.csl", contains = '(?m)^(\|\s*(where|extend|project|limit|summarize)|\.\w+|let\s+\w+\s*=)' },
+]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "kusto"
+license = "MIT"

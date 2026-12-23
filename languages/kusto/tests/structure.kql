@@ -1,0 +1,63 @@
+// a
+^ @comment.around +1
+^ @fold +1
+^^^^ @comment.inside
+// b
+^^^^ @comment.inside
+let c = (d: int, e: string) {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+    ^ @name
+         ^^^^^^ @parameter.inside
+         ^^^^^^^ @parameter.around
+                 ^^^^^^^^^ @parameter.around
+                 ^^^^^^^^^ @parameter.inside
+                            ^ @fold +2
+    f(d, e)
+    ^^^^^^^ @function.inside
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^ @parameter.around
+         ^ @parameter.inside
+};
+let g = dynamic({"h": 1, "i": [2, 3]});
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.variable
+    ^ @name
+                 ^^^^^^^ @entry.around
+                      ^ @entry.inside
+                         ^^^^^^^^^^^ @entry.around
+                              ^^^^^^ @entry.inside
+                               ^ @entry.inside
+                               ^^ @entry.around
+                                  ^ @entry.around
+                                  ^ @entry.inside
+let j = 4;
+^^^^^^^^^ @definition.variable
+    ^ @name
+K
+^ @fold +2
+| where l == 5
+| project m
+T | join (U
+^ @fold +4
+          ^ @fold +1
+| where n) on o
+| extend p = toscalar(V
+                      ^ @fold +1
+                      ^ @parameter.around +1
+                      ^ @parameter.inside +1
+| count)
+.create table W (q: string)
+                 ^ @parameter.around
+                 ^ @parameter.inside
+
+.create function r(s: long) {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+                 ^ @name
+                            ^ @fold +2
+    X | take s
+    ^^^^^^^^^^ @function.inside
+}

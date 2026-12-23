@@ -1,0 +1,234 @@
+#connect cluster('help')
+^ @keyword.directive
+ ^^^^^^^ @keyword.directive
+         ^^^^^^^ @keyword.directive
+                ^^ @keyword.directive
+                  ^^^^ @keyword.directive
+                      ^^ @keyword.directive
+set query_take_max_records = 10;
+^^^ @keyword.directive
+    ^^^^^^^^^^^^^^^^^^^^^^ @variable.builtin
+                           ^ @operator
+                             ^^ @constant.numeric.integer
+declare query_parameters(limit: long = 5);
+^^^^^^^ @keyword.storage.type
+        ^^^^^^^^^^^^^^^^ @keyword.storage.type
+                         ^^^^^ @variable.parameter
+                                ^^^^ @type.builtin
+                                       ^ @constant.numeric.integer
+alias database Other = cluster("east").database("logs");
+^^^^^ @keyword.storage.type
+      ^^^^^^^^ @keyword.storage.type
+               ^^^^^ @namespace
+                       ^^^^^^^ @function.builtin
+                               ^^^^^^ @string
+                                       ^^^^^^^^ @function.builtin
+                                                ^^^^^^ @string
+['old requests'] | take 5
+ ^ @type
+  ^^^ @type
+      ^^^^^^^^ @type
+                 ^ @operator
+                   ^^^^ @keyword
+cluster("east").database("logs").Requests | count
+                                 ^^^^^^^^ @type
+                                            ^^^^^ @keyword
+union withsource=Source kind=outer Requests, (Servers), Log*
+^^^^^ @keyword
+      ^^^^^^^^^^ @variable.parameter
+                 ^^^^^^ @variable.other.member
+                        ^^^^ @variable.parameter
+                             ^^^^^ @constant.builtin
+                                              ^^^^^^^ @type
+                                                        ^^^ @type
+                                                           ^ @type
+| top 5 by Duration desc nulls last
+  ^^^ @keyword
+        ^^ @keyword
+           ^^^^^^^^ @variable
+                    ^^^^ @keyword
+                         ^^^^^ @keyword
+                               ^^^^ @keyword
+| parse kind=regex Message with * "id=" Id:long rest
+  ^^^^^ @keyword
+             ^^^^^ @constant.builtin
+                   ^^^^^^^ @variable
+                           ^^^^ @keyword
+                                ^ @operator
+                                  ^^^^^ @string
+                                        ^^ @variable.other.member
+                                                ^^^^ @variable.other.member
+| parse-kv Message as (user: string) with (pair_delimiter=",")
+       ^ @keyword
+        ^^ @keyword
+                   ^^ @keyword
+                       ^^^^ @variable.other.member
+                             ^^^^^^ @type.builtin
+                                           ^^^^^^^^^^^^^^ @variable.parameter
+                                                          ^^^ @string
+| mv-expand with_itemindex=Index Tags limit 3
+  ^^ @keyword
+     ^^^^^^ @keyword
+            ^^^^^^^^^^^^^^ @variable.parameter
+                           ^^^^^ @variable.other.member
+                                 ^^^^ @variable
+                                      ^^^^^ @keyword
+                                            ^ @constant.numeric.integer
+| make-series Total = count() default=0 on Timestamp from ago(1d) to now() step 1h
+  ^^^^ @keyword
+       ^^^^^^ @keyword
+              ^^^^^ @variable.other.member
+                      ^^^^^ @function.builtin
+                              ^^^^^^^ @keyword
+                                      ^ @constant.numeric.integer
+                                        ^^ @keyword
+                                           ^^^^^^^^^ @variable
+                                                     ^^^^ @keyword
+                                                          ^^^ @function.builtin
+                                                              ^^ @constant.numeric
+                                                                  ^^ @keyword
+                                                                     ^^^ @function.builtin
+                                                                           ^^^^ @keyword
+                                                                                ^^ @constant.numeric
+| lookup kind=leftouter (Servers) on $left.a == $right.b
+  ^^^^^^ @keyword
+              ^^^^^^^^^ @constant.builtin
+                                     ^^^^^ @variable
+                                           ^ @variable.other.member
+                                             ^^ @operator
+                                                ^^^^^^ @variable
+                                                       ^ @variable.other.member
+| project-rename Host = Name
+  ^^^^^^^ @keyword
+          ^^^^^^ @keyword
+                 ^^^^ @variable.other.member
+                        ^^^^ @variable
+| project-away Temp*, *_id
+          ^^^^ @keyword
+               ^^^^ @variable.other.member
+                   ^ @variable.other.member
+                       ^^^ @variable.other.member
+| extend (Low, High) = bounds(Duration)
+  ^^^^^^ @keyword
+          ^^^ @variable.other.member
+               ^^^^ @variable.other.member
+                       ^^^^^^ @function
+| extend Text = @'a\b', Hidden = h"key", Escaped = "a\"b", Long = "a" 'b'
+         ^^^^ @variable.other.member
+                ^^^^^^ @string
+                        ^^^^^^ @variable.other.member
+                                 ^^^^^^ @string
+                                         ^^^^^^^ @variable.other.member
+                                                   ^^ @string
+                                                     ^^ @constant.character.escape
+                                                       ^^ @string
+                                                           ^^^^ @variable.other.member
+                                                                  ^^^ @string
+                                                                      ^^^ @string
+| extend Raw = ```
+         ^^^ @variable.other.member
+               ^^^ @string
+two lines
+^^^ @string
+    ^^^^^ @string
+```, Tilde = ~~~a~~~
+     ^^^^^ @variable.other.member
+             ^^^^^^^ @string
+| extend Ratio = 1.5e3 * -0x1F, Empty = int(null), Yes = bool(true), Day = datetime(2024-01-31 10:00)
+         ^^^^^ @variable.other.member
+                 ^^^^^ @constant.numeric.float
+                         ^ @operator
+                          ^^^^ @constant.numeric.integer
+                                ^^^^^ @variable.other.member
+                                        ^^^ @type.builtin
+                                            ^^^^ @constant.builtin
+                                                   ^^^ @variable.other.member
+                                                         ^^^^ @type.builtin
+                                                              ^^^^ @constant.builtin.boolean
+                                                                     ^^^ @variable.other.member
+                                                                           ^^^^^^^^ @type.builtin
+                                                                                    ^^^^^^^^^^ @constant.numeric
+                                                                                               ^^^^^ @constant.numeric
+| where Name =~ "ana" or Path matches regex "^/api" and Code !in~ ("a", "b") and Path has_any ("c")
+  ^^^^^ @keyword
+             ^^ @operator
+                ^^^^^ @string
+                      ^^ @keyword.operator
+                         ^^^^ @variable
+                              ^^^^^^^ @keyword.operator
+                                      ^^^^^ @keyword.operator
+                                            ^ @string
+                                             ^ @operator
+                                              ^^^^^ @string
+                                                    ^^^ @keyword.operator
+                                                        ^^^^ @variable
+                                                             ^ @keyword.operator
+                                                              ^^ @keyword.operator
+                                                                ^ @keyword.operator
+                                                                        ^^^ @string
+                                                                                      ^^^^^^^ @keyword.operator
+                                                                                               ^^^ @string
+| where Duration !between (1ms .. 2.5h) and Tags["a"] != 1
+                  ^^^^^^^ @keyword.operator
+                           ^^^ @constant.numeric
+                                  ^^^^ @constant.numeric
+                                                      ^^ @operator
+                                                         ^ @constant.numeric.integer
+| search Name:"ana" and *
+  ^^^^^^ @keyword
+| serialize
+  ^^^^^^^^^ @keyword
+| invoke limit_to(5)
+  ^^^^^^ @keyword
+         ^^^^^^^^ @function
+| partition by Host (top 1 by Total)
+  ^^^^^^^^^ @keyword
+               ^^^^ @variable
+                              ^^^^^ @variable
+| fork (count) Slow = (where Duration > 10)
+  ^^^^ @keyword
+               ^^^^ @variable
+                                      ^ @operator
+| scan with (step first: Code > 1; step then output=all: Code == 2 => Total = first.Total;)
+  ^^^^ @keyword
+                  ^^^^^ @variable
+                                        ^^^^ @variable
+                                             ^^^^^^ @variable.parameter
+                                                    ^^^ @constant.builtin
+                                                                 ^ @constant.numeric.integer
+                                                                   ^^ @operator
+| render timechart with (title="Total")
+  ^^^^^^ @keyword
+         ^^^^^^^^^ @constant.builtin
+                         ^^^^^ @variable.parameter
+                               ^^^^^^^ @string
+Edges
+^^^^^ @type
+| make-graph From --> To with Nodes on Id
+       ^^^^^ @keyword
+             ^^^^ @variable
+                  ^^^ @operator
+                      ^^ @variable
+                              ^^^^^ @variable
+                                       ^^ @variable
+| graph-match (a)-[follows*1..3]->(b)<--(c) where a.Name == "ana" project b.Name
+        ^^^^^ @keyword
+               ^ @variable
+                 ^^ @operator
+                   ^^^^^^^ @variable
+                               ^^^ @operator
+                                   ^ @variable
+                                     ^^^ @operator
+                                         ^ @variable
+                                                    ^^^^ @variable.other.member
+range Day from 1 to 10 step 1
+^^^^^ @keyword
+print Total = 1, not(true)
+^^^^^ @keyword
+                 ^^^ @keyword.operator
+search in (Requests, Log*) "error"
+                           ^^^^^^^ @string
+T | evaluate pivot(Name) : (Day: datetime, *)
+^ @type
+    ^^^^^^^^ @keyword
+             ^^^^^ @function.builtin

@@ -1,0 +1,87 @@
+.show tables
+^ @keyword.directive
+ ^^^^ @keyword.directive
+      ^^^^^^ @keyword
+
+.show table Requests details
+      ^^^^^ @keyword
+            ^^^^^^^^ @type
+                     ^^^^^^^ @keyword
+| where Name == "a"
+^ @operator
+  ^^^^^ @keyword
+        ^^^^ @variable
+             ^^ @operator
+                ^^^ @string
+
+.create table Requests (Name: string, ['the day']: datetime) with (docstring = "all of them", folder = 'web')
+ ^^^^^^ @keyword.directive
+                        ^^^^ @variable.other.member
+                              ^^^^^^ @type.builtin
+                                       ^ @variable
+                                        ^^^ @variable
+                                            ^^^ @variable
+                                                   ^^^^^^^^ @type.builtin
+                                                             ^^^^ @keyword
+                                                                   ^^^^^^^^^ @variable.parameter
+                                                                             ^ @operator
+                                                                               ^^^^ @string
+                                                                                    ^^ @string
+                                                                                       ^^^^^ @string
+                                                                                              ^^^^^^ @variable.parameter
+                                                                                                       ^^^^^ @string
+
+.create-or-alter function with (folder = "web") slow(limit: long = 5) {
+       ^ @keyword.directive
+        ^^ @keyword.directive
+           ^^^^^ @keyword.directive
+                 ^^^^^^^^ @keyword
+                                         ^^^^^ @string
+                                                ^^^^ @function
+                                                     ^^^^^ @variable.other.member
+                                                            ^^^^ @type.builtin
+                                                                   ^ @constant.numeric.integer
+    Requests
+    | where Duration > limit
+            ^^^^^^^^ @variable
+                     ^ @operator
+                       ^^^^^ @variable
+}
+
+.alter table Requests policy retention softdelete = 7d recoverability = disabled
+                      ^^^^^^ @keyword
+                             ^^^^^^^^^ @keyword
+                                       ^^^^^^^^^^ @variable.parameter
+                                                    ^^ @constant.numeric
+                                                       ^^^^^^^^^^^^^^ @variable.parameter
+                                                                        ^^^^^^^^ @variable
+
+.set-or-append async Slow <| Requests | where Duration > 10
+ ^^^ @keyword.directive
+        ^^^^^^ @keyword.directive
+               ^^^^^ @keyword
+                     ^^^^ @variable
+                          ^^ @operator
+                                                         ^^ @constant.numeric.integer
+
+.ingest inline into table Requests <|
+ ^^^^^^ @keyword.directive
+        ^^^^^^ @keyword.directive
+               ^^^^ @keyword
+ana,2024-01-31
+^^^^^^^^^^^^^^ @string
+eva,2024-02-01
+^^^^^^^^^^^^^^ @string
+
+.execute database script <|
+ ^^^^^^^ @keyword.directive
+         ^^^^^^^^ @keyword
+                  ^^^^^^ @keyword.directive
+.create table Servers (Name: string)
+              ^^^^^^^ @type
+.drop table Old ifexists
+ ^^^^ @keyword.directive
+            ^^^ @type
+                ^^^^^^^^ @keyword
+
+Requests
