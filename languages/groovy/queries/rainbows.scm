@@ -1,30 +1,47 @@
-; From Helix (MPL-2.0).
-
 [
-  (argument_list "(")
+  (arguments)
+  (array_initializer)
+  (block)
+  (cast_expression)
+  (catch_clause)
+  (class_body)
   (closure)
-  (for_in_loop)
-  (for_parameters)
-  (generic_parameters)
-  (generics)
-  (index)
+  (dimension)
+  (enum_body)
+  (for_statement "(")
+  (index_expression)
   (interpolation "{")
   (list)
   (map)
-  (parameter_list "(")
+  (parameters "(")
   (parenthesized_expression)
-  (switch_block)
-  (try_statement "(")
+  (resources)
+  (switch_body)
+  (tuple)
+  (type_arguments)
+  (type_parameters)
+  (variables)
+  (array_type)
 ] @rainbow.scope
 
 [
   "("
   ")"
+  "?["
   "["
   "]"
   "{"
   "}"
 ] @rainbow.bracket
 
-(generic_parameters ["<" ">"] @rainbow.bracket)
-(generics ["<" ">"] @rainbow.bracket)
+(type_arguments
+  [
+    "<"
+    ">"
+  ] @rainbow.bracket)
+
+(type_parameters
+  [
+    "<"
+    ">"
+  ] @rainbow.bracket)

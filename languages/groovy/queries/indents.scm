@@ -1,14 +1,22 @@
-; From nvim-treesitter (Apache-2.0).
-
 [
-  (argument_list)
-  (case)
+  (arguments)
+  (array_initializer)
+  (block)
+  (class_body)
   (closure)
-  (for_parameters)
+  (command_expression)
+  (dimension)
+  (enum_body)
+  (index_expression)
   (list)
   (map)
-  (parameter_list)
-  (switch_block)
+  (parameters)
+  (parenthesized_expression)
+  (resources)
+  (switch_body)
+  (switch_case)
+  (tuple)
+  (variables)
 ] @indent
 
 [
@@ -17,28 +25,105 @@
   "}"
 ] @outdent
 
-; The cases of a switch are one level in, and what they do another
-(case) @extend
-
-((for_in_loop
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "closure"))
-
-((for_loop
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "closure"))
-
-((while_loop
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "closure"))
-
-((if_statement
-  body: (_) @_body
-  !else_body) @indent
-  (#not-kind-eq? @_body "closure"))
-
 [
-  (groovy_doc)
+  (block_comment)
   (string)
-  (comment)
 ] @opaque
+
+; What goes below a `case`, before it has anything
+(switch_case
+  [
+    "->"
+    ":"
+  ] @indent @extend)
+
+((binary_expression) @indent
+  (#not-has-ancestor? @indent "parenthesized_expression"))
+
+((ternary_expression) @indent
+  (#not-has-ancestor? @indent "parenthesized_expression"))
+
+; A body of one statement, without braces
+(if_statement
+  consequence: (_) @indent
+  (#not-kind-eq? @indent "block")) @anchor
+
+(if_statement
+  alternative: (_) @indent
+  (#not-kind-eq? @indent "block" "if_statement")) @anchor
+
+(while_statement
+  body: (_) @indent
+  (#not-kind-eq? @indent "block")) @anchor
+
+(for_statement
+  body: (_) @indent
+  (#not-kind-eq? @indent "block")) @anchor
+
+; A chain that goes on in the next line
+([
+  (member_expression
+    object: (_) @_object
+    .
+    _ @_dot)
+  (call_expression
+    function: (member_expression
+      object: (_) @_object
+      .
+      _ @_dot))
+  (call_expression
+    function: (call_expression
+      function: (member_expression
+        object: (_) @_object
+        .
+        _ @_dot)))
+] @indent
+  (#one-line? @_object)
+  (#not-same-line? @_object @_dot))
+
+([
+  (member_expression
+    object: (call_expression
+      [
+        (arguments
+          ")" @_end)
+        (closure
+          "}" @_end)
+      ])
+    .
+    _ @_dot)
+  (call_expression
+    function: (member_expression
+      object: (call_expression
+        [
+          (arguments
+            ")" @_end)
+          (closure
+            "}" @_end)
+        ])
+      .
+      _ @_dot))
+  (call_expression
+    function: (call_expression
+      function: (member_expression
+        object: (call_expression
+          [
+            (arguments
+              ")" @_end)
+            (closure
+              "}" @_end)
+          ])
+        .
+        _ @_dot)))
+] @indent
+  (#not-same-line? @_end @_dot))
+
+; What goes below its sign
+((variable
+  "=" @_sign
+  value: (_) @_value) @indent
+  (#not-same-line? @_sign @_value))
+
+((assignment_expression
+  right: (_) @_value) @indent
+  (#not-same-line? @indent @_value))

@@ -1,0 +1,65 @@
+plugins {
+^^^^^^^ @function
+  id 'java'
+  ^^ @function
+     ^^^^^^ @string
+  id("a.b") version "1.0" apply false
+  ^^ @function
+     ^^^^^ @string
+            ^^^^^^^ @function
+                    ^^^^^ @string
+                          ^^^^^ @function
+                                ^^^^^ @constant.builtin.boolean
+}
+sourceCompatibility = JavaVersion.VERSION_17
+^^^^^^^^^^^^^^^^^^^ @variable
+                    ^ @operator
+                      ^^^^^^^^^^^ @type
+                                  ^^^^^^^^^^ @constant
+dependencies {
+^^^^^^^^^^^^ @function
+  implementation project(':core')
+  ^^^^^^^^^^^^^^ @function
+                 ^^^^^^^ @function
+                         ^^^^^^^ @string
+  testImplementation(libs.junit) { exclude group: 'x', module: "y$z" }
+  ^^^^^^^^^^^^^^^^^^ @function
+                     ^^^^ @variable
+                          ^^^^^ @variable.other.member
+                                   ^^^^^^^ @function
+                                           ^^^^^ @variable.parameter
+                                                  ^^^ @string
+                                                       ^^^^^^ @variable.parameter
+                                                               ^^ @string
+                                                                  ^ @variable
+                                                                   ^ @string
+}
+tasks.register('hello', Copy) {
+^^^^^ @variable
+      ^^^^^^^^ @function.method
+               ^^^^^^^ @string
+                        ^^^^ @type
+  dependsOn tasks.named("classes")
+  ^^^^^^^^^ @function
+            ^^^^^ @variable
+                  ^^^^^ @function.method
+                        ^^^^^^^^^ @string
+  from "$buildDir/a"
+  ^^^^ @function
+       ^ @string
+         ^^^^^^^^ @variable
+                 ^^^ @string
+  doLast { println it.name }
+  ^^^^^^ @function
+           ^^^^^^^ @function.builtin
+                   ^^ @variable.builtin
+                      ^^^^ @variable.other.member
+}
+task clean(type: Delete) { delete rootProject.buildDir }
+^^^^ @function
+     ^^^^^ @function
+           ^^^^ @variable.parameter
+                 ^^^^^^ @type
+                           ^^^^^^ @function
+                                  ^^^^^^^^^^^ @variable
+                                              ^^^^^^^^ @variable.other.member

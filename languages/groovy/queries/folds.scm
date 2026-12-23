@@ -1,11 +1,15 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 [
-  (argument_list)
+  (arguments)
+  (array_initializer)
+  (block)
+  (block_comment)
+  (class_body)
   (closure)
-  (comment)
-  (groovy_doc)
+  (enum_body)
   (list)
   (map)
-  (switch_block)
+  (parameters)
+  (switch_body)
 ] @fold
+
+(import_statement)+ @fold

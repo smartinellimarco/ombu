@@ -8,7 +8,7 @@ class B {
         ^ @class.inside +2
         ^ @fold +2
   def c(d, e) { [1, 2] }
-  ^^^^^^^^^^^^^^^^^^^^^^ @definition.function
+  ^^^^^^^^^^^^^^^^^^^^^^ @definition.method
   ^^^^^^^^^^^^^^^^^^^^^^ @function.around
       ^ @name
         ^ @parameter.inside

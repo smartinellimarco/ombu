@@ -1,211 +1,319 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 (identifier) @variable
 
-((identifier) @constant
-  (#match? @constant "^[A-Z][A-Z\\d_]+$"))
-
-((identifier) @type
-  (#match? @type "^[A-Z].*[a-z]"))
-
 ; Types
-(builtintype) @type.builtin
 
-[
-  (array_type
-    (identifier) @type)
-  (class_definition
-    name: (identifier) @type)
-  (class_definition
-    superclass: (identifier) @type)
-  (declaration
-    type: (identifier) @type)
-  (function_declaration
-    type: (identifier) @type)
-  (function_definition
-    type: (identifier) @type)
-  (parameter
-    type: (identifier) @type)
-  (type_with_generics
-    (identifier) @type)
-  (generics
-    (identifier) @type)
-]
+(type_identifier) @type
 
-[
-  (generic_param
-    name: (identifier) @type.parameter)
-  (generic_param
-    superclass: (identifier) @type)
-]
+(primitive_type) @type.builtin
+
+((type_identifier) @type.builtin
+  (#any-of? @type.builtin
+    "BigDecimal" "BigInteger" "Boolean" "Byte" "Character" "Class" "Double" "Float" "Integer" "List"
+    "Long" "Map" "Number" "Object" "Set" "Short" "String"))
+
+(type_parameter
+  name: (type_identifier) @type.parameter)
+
+(wildcard_type
+  "?" @type.builtin)
+
+; Without its import read, a name with a capital is a class
+((identifier) @type
+  (#match? @type "^[A-Z]"))
+
+((identifier) @constant
+  (#match? @constant "^_*[A-Z][A-Z0-9_]+$"))
+
+; Packages
+
+(qualified_name
+  (identifier) @namespace)
+
+(scoped_type
+  (identifier) @namespace)
+
+((import_statement
+  (qualified_name
+    (identifier) @type))
+  (#match? @type "^[A-Z]"))
+
+((import_statement
+  alias: (identifier) @type)
+  (#match? @type "^[A-Z]"))
+
+(wildcard) @operator
 
 ; Members and parameters
-(dotted_identifier
-  (_)
-  (identifier) @variable.other.member)
 
-[
-  (map_item
-    key: (identifier) @variable.other.member)
-  (map_item
-    key: (string) @variable.other.member)
-]
+((member_expression
+  member: (identifier) @variable.other.member)
+  (#not-match? @variable.other.member "^[A-Z]"))
 
-[
-  (argument_list
-    (map_item
-      key: (identifier) @variable.parameter))
-  (parameter
-    name: (identifier) @variable.parameter)
-]
+(member_expression
+  member: [
+    "class"
+    (super)
+    (this)
+  ] @variable.other.member)
 
-"this" @variable.builtin
+(class_body
+  (variable_declaration
+    (variable
+      name: (identifier) @variable.other.member)))
+
+(enum_body
+  (variable_declaration
+    (variable
+      name: (identifier) @variable.other.member)))
+
+((class_body
+  (variable_declaration
+    (variable
+      name: (identifier) @constant)))
+  (#match? @constant "^_*[A-Z][A-Z0-9_]+$"))
+
+(entry
+  key: [
+    (identifier)
+    (number)
+    (string)
+  ] @variable.other.member)
+
+(arguments
+  (entry
+    key: (identifier) @variable.parameter))
+
+(annotation
+  (arguments
+    (assignment_expression
+      left: (identifier) @variable.parameter)))
+
+(parameter
+  name: (identifier) @variable.parameter)
+
+(lambda_expression
+  parameters: (identifier) @variable.parameter)
+
+(catch_clause
+  name: (identifier) @variable.parameter)
+
+(enum_constant
+  name: (identifier) @type.enum.variant)
 
 ((identifier) @variable.builtin
-  (#any-of? @variable.builtin "it" "super"))
+  (#eq? @variable.builtin "it")
+  (#is-not? local))
 
-(label
-  name: (identifier) @label)
+[
+  (super)
+  (this)
+] @variable.builtin
 
 ; Functions
-[
-  (function_call
-    function: (identifier) @function)
-  (juxt_function_call
-    function: (identifier) @function)
-]
 
-[
-  (function_call
-    function: (dotted_identifier
-      (identifier) @function.method
-      .))
-  (juxt_function_call
-    function: (dotted_identifier
-      (identifier) @function.method
-      .))
-]
+(call_expression
+  function: (identifier) @function)
 
-(unary_op
-  "new"
-  (function_call
-    function: (identifier) @constructor))
+(command_expression
+  function: (identifier) @function)
 
-[
-  (function_declaration
-    function: (identifier) @function)
-  (function_definition
-    function: (identifier) @function)
-]
+(command_expression
+  (identifier) @function
+  .
+  arguments: (_))
+
+(call_expression
+  function: (member_expression
+    member: (identifier) @function.method))
+
+(call_expression
+  function: (call_expression
+    function: (identifier) @function))
+
+(command_expression
+  function: (member_expression
+    member: (identifier) @function.method))
+
+(member_expression
+  [
+    ".&"
+    "::"
+  ]
+  member: (identifier) @function.method)
+
+((call_expression
+  function: (identifier) @function.builtin)
+  (#any-of? @function.builtin "print" "printf" "println" "sprintf"))
+
+((command_expression
+  function: (identifier) @function.builtin)
+  (#any-of? @function.builtin "print" "printf" "println" "sprintf"))
+
+(method_declaration
+  name: (_) @function)
+
+(class_body
+  (method_declaration
+    name: (_) @function.method))
+
+(enum_body
+  (method_declaration
+    name: (_) @function.method))
+
+(constructor_declaration
+  name: (_) @constructor)
+
+(new_expression
+  type: [
+    (generic_type
+      (type_identifier) @constructor)
+    (scoped_type
+      (type_identifier) @constructor
+      .)
+    (type_identifier) @constructor
+  ])
 
 (annotation
   "@" @attribute
-  (identifier) @attribute)
+  name: (qualified_name
+    (identifier) @attribute))
 
-"@interface" @keyword.storage.type
+; A block of a specification of Spock is a label
+(labeled_statement
+  label: (identifier) @label)
 
-; Packages
-[
-  (groovy_import
-    (qualified_name
-      (identifier) @namespace))
-  (groovy_package
-    (qualified_name
-      (identifier) @namespace))
-]
+(break_statement
+  label: (identifier) @label)
 
-((groovy_import
-  (qualified_name
-    (identifier) @type
-    .))
-  (#match? @type "^[A-Z]"))
-
-(wildcard_import) @operator
+(continue_statement
+  label: (identifier) @label)
 
 ; Literals
+
 (string) @string
+
+(string
+  [
+    "$/"
+    "/"
+    "/$"
+  ]) @string.regexp
+
+(interpolation) @none
 
 (escape_sequence) @constant.character.escape
 
-(number_literal) @constant.numeric.integer
+(number) @constant.numeric.integer
 
-((number_literal) @constant.numeric.float
-  (#match? @constant.numeric.float "^[0-9_]*[.]|^[0-9][0-9_]*([eE]|[fFdDgG]$)"))
+((number) @constant.numeric.float
+  (#match? @constant.numeric.float "^[0-9][0-9_]*([.]|[eE]|[fFdD]$)"))
 
-(boolean_literal) @constant.builtin.boolean
+(boolean) @constant.builtin.boolean
 
 (null) @constant.builtin
 
+(shebang) @keyword.directive
+
+(line_comment) @comment.line
+
+(block_comment) @comment.block
+
+((block_comment) @comment.block.documentation
+  (#match? @comment.block.documentation "^/\\*\\*[^*/]"))
+
 ; Keywords
+
 [
+  "assert"
+  "extends"
+  "implements"
+  "permits"
+  "throws"
+] @keyword
+
+(method_declaration
+  "default" @keyword)
+
+(wildcard_type
+  "super" @keyword)
+
+(synchronized_statement
+  "synchronized" @keyword)
+
+[
+  "!in"
+  "!instanceof"
+  "as"
+  "in"
+  "instanceof"
+  "new"
+] @keyword.operator
+
+(for_statement
+  "in" @keyword.control.repeat)
+
+[
+  "@interface"
   "class"
   "def"
+  "enum"
   "interface"
-  "pipeline"
+  "record"
+  "trait"
+  "var"
 ] @keyword.storage.type
 
-"extends" @keyword.storage.type
+(member_expression
+  member: "class" @variable.other.member)
 
-[
-  (access_modifier)
-  (modifier)
-] @keyword.storage.modifier
+(modifier) @keyword.storage.modifier
+
+(import_statement
+  "static" @keyword.storage.modifier)
+
+(initializer
+  "static" @keyword.storage.modifier)
 
 [
   "import"
   "package"
 ] @keyword.control.import
 
+(import_statement
+  "as" @keyword.control.import)
+
 [
   "case"
-  "default"
   "else"
   "if"
   "switch"
+  "when"
 ] @keyword.control.conditional
 
+(switch_case
+  "default" @keyword.control.conditional)
+
 [
+  "break"
+  "continue"
   "do"
   "for"
   "while"
-  (break)
-  (continue)
 ] @keyword.control.repeat
 
-(for_in_loop
-  "in" @keyword.control.repeat)
+"await" @keyword.control
 
 "return" @keyword.control.return
 
 [
-  "assert"
   "catch"
   "finally"
+  "throw"
   "try"
 ] @keyword.control.exception
 
-[
-  "!in"
-  "!instanceof"
-  "as"
-  "instanceof"
-  "new"
-] @keyword.operator
+; Punctuation
 
-(binary_op
-  "in" @keyword.operator)
-
-; These are only names for the grammar
-((identifier) @keyword.storage.modifier
-  (#any-of? @keyword.storage.modifier "abstract" "implements" "throws"))
-
-((identifier) @keyword.storage.type
-  (#any-of? @keyword.storage.type "enum" "trait"))
-
-((identifier) @keyword.control.exception
-  (#eq? @keyword.control.exception "throw"))
-
-; Signs
 [
   "!"
   "!="
@@ -218,8 +326,6 @@
   "*"
   "**"
   "**="
-  "*."
-  "*:"
   "*="
   "+"
   "++"
@@ -228,11 +334,9 @@
   "--"
   "-="
   "->"
-  ".&"
   ".."
+  "..."
   "..<"
-  ".@"
-  "/"
   "/="
   "<"
   "<.."
@@ -244,6 +348,7 @@
   "="
   "=="
   "==="
+  "==>"
   "==~"
   "=~"
   ">"
@@ -252,10 +357,10 @@
   ">>="
   ">>>"
   ">>>="
-  "?"
-  "?."
   "?:"
   "?="
+  "??"
+  "??="
   "^"
   "^="
   "|"
@@ -264,65 +369,56 @@
   "~"
 ] @operator
 
+(binary_expression
+  "/" @operator)
+
 [
   ","
   "."
+  ".&"
+  ".@"
+  "*."
   ":"
+  "::"
   ";"
+  "?."
+  "?.@"
+  "??."
 ] @punctuation.delimiter
-
-(ternary_op
-  ":" @operator)
 
 [
   "("
   ")"
+  "?["
   "["
   "]"
   "{"
   "}"
 ] @punctuation.bracket
 
-[
-  (generic_parameters
-    [
-      "<"
-      ">"
-    ] @punctuation.bracket)
-  (generics
-    [
-      "<"
-      ">"
-    ] @punctuation.bracket)
-]
+(type_arguments
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
-(string
-  "/" @string)
+(type_parameters
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(ternary_expression
+  [
+    ":"
+    "?"
+  ] @operator)
+
+(interpolation
+  "$" @punctuation.special)
 
 (interpolation
   [
-    "$"
     "{"
     "}"
   ] @punctuation.special)
-
-(shebang) @keyword.directive
-
-(comment) @comment.line
-
-((comment) @comment.block
-  (#match? @comment.block "^/[*]"))
-
-(groovy_doc) @comment.block.documentation
-
-[
-  (groovy_doc_tag)
-  "@param"
-  "@throws"
-] @attribute
-
-(groovy_doc_param
-  (identifier) @variable.parameter)
-
-(groovy_doc_throws
-  (identifier) @type)

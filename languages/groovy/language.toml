@@ -1,7 +1,7 @@
 names = ["gradle"]
 files = [
     "*.gradle", "*.groovy", "*.jenkinsfile", "Jenkinsfile", "Jenkinsfile.*", "*.gvy", "*.grt",
-    "*.gtpl", "*.gsp",
+    "*.gtpl",
 ]
 shebangs = ["groovy"]
 comments = { line = ["//"] }
@@ -10,6 +10,4 @@ servers = ["groovy-language-server"]
 
 [grammar]
 name = "groovy"
-git = "https://github.com/murtaza64/tree-sitter-groovy"
-rev = "2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c"
 license = "MIT"
