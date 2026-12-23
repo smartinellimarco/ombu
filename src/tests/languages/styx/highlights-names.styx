@@ -1,0 +1,37 @@
+// c
+^^^^ @comment.line
+/// doc
+^^^^^^^ @comment.line.documentation
+@schema {
+^^^^^^^ @attribute
+  a string
+  ^ @variable.other.member
+    ^^^^^^ @string
+}
+name "x\n"
+^^^^ @variable.other.member
+     ^^ @string
+       ^^ @constant.character.escape
+list (a b)
+     ^ @punctuation.bracket
+         ^ @punctuation.bracket
+obj { a 1, b true }
+    ^ @punctuation.bracket
+        ^ @constant.numeric
+         ^ @punctuation.delimiter
+             ^^^^ @constant.builtin.boolean
+raw r#"a"#
+    ^^^^^^ @string
+tag @opt
+    ^^^^ @type
+u @
+  ^ @constant.builtin
+doc <<EOF,sql
+          ^^^ @label
+  select 1
+  ^^^^^^ @keyword
+  EOF
+server host>localhost
+       ^^^^ @variable.other.member
+           ^ @operator
+            ^^^^^^^^^ @string

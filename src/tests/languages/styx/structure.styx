@@ -1,0 +1,22 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+b {
+^ @name
+^ @definition.field +3
+^ @entry.around +3
+  ^ @entry.inside +3
+  ^ @fold +3
+  c (d e)
+  ^^^^^^^ @entry.around
+    ^^^^^ @entry.inside
+     ^ @entry.around
+     ^ @entry.inside
+       ^ @entry.around
+       ^ @entry.inside
+  f g>h
+  ^^^^^ @entry.around
+    ^^^ @entry.inside
+    ^^^ @parameter.around
+      ^ @parameter.inside
+}

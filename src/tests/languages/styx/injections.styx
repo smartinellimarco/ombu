@@ -1,0 +1,6 @@
+// TODO
+   ^^^^ @comment
+doc <<EOF,sql
+  select 1
+  ^^^^^^ @sql
+  EOF

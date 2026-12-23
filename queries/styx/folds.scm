@@ -1,0 +1,5 @@
+[
+  (heredoc)
+  (object)
+  (sequence)
+] @fold
