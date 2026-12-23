@@ -119,12 +119,13 @@ impl Library {
         Library { folder, grammars, known, loaded: Mutex::default() }
     }
 
-    // `SQL`, `rs`, `python3` and `#!/usr/bin/env ruby` say which language they are.
+    // `SQL`, `rs`, `python3`, `a.py` and `#!/usr/bin/env ruby` say which language they are.
     fn named(&self, said: &str) -> Option<&String> {
         let word = said.trim().rsplit(['/', ' ']).next()?.to_lowercase();
         let program = word.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.');
+        let extension = word.rsplit('.').next()?;
 
-        self.known.get(&word).or_else(|| self.known.get(program))
+        [word.as_str(), program, extension].iter().find_map(|name| self.known.get(*name))
     }
 
     fn load(&self, name: &str) -> anyhow::Result<Option<Arc<Language>>> {
