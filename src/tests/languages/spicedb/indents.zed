@@ -1,0 +1,8 @@
+caveat ipcheck(user_ip ipaddress) {
+  user_ip.in_cidr("a")
+}
+
+definition doc {
+  relation viewer: user
+  permission view = viewer
+}

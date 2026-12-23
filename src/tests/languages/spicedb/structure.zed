@@ -1,0 +1,16 @@
+definition doc {
+^ @class.around +3
+^ @definition.type +3
+^ @fold +3
+           ^^^ @name
+  relation viewer: user
+  ^^^^^^^^^^^^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^^^^^^^^^^^^ @entry.around
+           ^^^^^^ @name
+                   ^^^^ @entry.inside
+  permission view = viewer
+  ^^^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+  ^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+             ^^^^ @name
+                    ^^^^^^ @function.inside
+}

@@ -1,0 +1,34 @@
+// note
+^^^^^^^ @comment.line
+/** doc */
+^^^^^^^^^^ @comment.block.documentation
+caveat ipcheck(user_ip ipaddress) {
+^^^^^^ @keyword.storage.type
+       ^^^^^^^ @function
+               ^^^^^^^ @variable.parameter
+                       ^^^^^^^^^ @type.builtin
+  user_ip.in_cidr("a")
+}
+definition doc/res {
+^^^^^^^^^^ @keyword.storage.type
+           ^^^^^^^ @type
+  relation viewer: user | user:* | group#member with ipcheck
+  ^^^^^^^^ @keyword.storage.type
+           ^^^^^^ @variable.other.member
+                 ^ @punctuation.delimiter
+                   ^^^^ @type
+                        ^ @operator
+                               ^ @constant.builtin
+                                        ^ @operator
+                                                ^^^^ @keyword.operator
+                                                     ^^^^^^^ @function
+  permission view = viewer + parent->view
+  ^^^^^^^^^^ @keyword.storage.type
+             ^^^^ @function
+                  ^ @operator
+                    ^^^^^^ @variable.other.member
+                           ^ @operator
+                                   ^^ @operator
+  permission none = nil
+                    ^^^ @constant.builtin
+}
