@@ -1,0 +1,18 @@
+open("a", O_RDONLY|O_CLOEXEC) = 3
+^^^^ @function.builtin
+    ^ @punctuation.bracket
+     ^^^ @string
+        ^ @punctuation.delimiter
+          ^^^^^^^^ @constant
+                              ^ @operator
+                                ^ @constant.numeric.integer
+fstat(3, {st_mode=S_IFREG, ...}) = -1 ENOENT (No such file)
+          ^^^^^^^ @variable.other.member
+                                   ^^ @constant.numeric.integer
+                                      ^^^^^^ @keyword.control.exception
+read(3, NULL, 0x7f) = 0
+        ^^^^ @constant.builtin
++++ exited with 0 +++
+^^^ @punctuation.special
+    ^^^^^^ @keyword
+           ^^^^ @keyword
