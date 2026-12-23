@@ -1,0 +1,17 @@
+struct A {
+    b: bool,
+}
+
+entity c(
+    d: bool,
+) -> bool {
+    let e = match d {
+        true => {
+            f
+        },
+        false => g,
+    };
+    h(
+        e
+    )
+}

@@ -1,0 +1,100 @@
+// c
+^^^^ @comment.line
+/// doc
+^^^^^^^ @comment.line.documentation
+/* d */
+^^^^^^^ @comment.block
+#[wal_trace(clk)]
+^ @attribute
+  ^^^^^^^^^ @attribute
+use lib::a::B;
+^^^ @keyword.control.import
+    ^^^ @namespace
+       ^^ @punctuation.delimiter
+         ^ @namespace
+            ^ @type
+enum E<T> { A, B{x: int<8>} }
+^^^^ @keyword.storage.type
+     ^ @type.enum
+      ^ @punctuation.bracket
+       ^ @type.parameter
+            ^ @type.enum.variant
+                    ^^^ @type.builtin
+                       ^ @punctuation.bracket
+                        ^ @constant.numeric.integer
+struct port S<#uint N> { a: &T, b: inv &bool }
+^^^^^^ @keyword.storage.type
+       ^^^^ @keyword.storage.modifier
+            ^ @type
+               ^^^^ @type.builtin
+                    ^ @type.parameter
+                         ^ @variable.other.member
+                            ^ @operator
+                             ^ @type.parameter
+                                   ^^^ @keyword.storage.modifier
+                                        ^^^^ @type.builtin
+extern fn g(a: bool) -> bool;
+^^^^^^ @keyword.storage.modifier
+       ^^ @keyword.function
+          ^ @function
+            ^ @variable.parameter
+                     ^^ @operator
+entity ent(clk: clock, x: int<8>) -> int<9> {
+^^^^^^ @keyword.function
+       ^^^ @function
+           ^^^ @variable.parameter
+                ^^^^^ @type.builtin
+    reg(clk) r: int<8> reset(rst: 0) = r + 1;
+    ^^^ @keyword.storage.type
+        ^^^ @variable.parameter
+             ^ @variable
+                       ^^^^^ @keyword
+                                         ^ @operator
+    decl y;
+    ^^^^ @keyword.storage.type
+    let y = x + 0x1F;
+    ^^^ @keyword.storage.type
+        ^ @variable
+            ^ @variable.parameter
+                ^^^^ @constant.numeric.integer
+    let z = match a { 0 => true, E::B$(x) => false, _ => !b, };
+            ^^^^^ @keyword.control.conditional
+                        ^^ @operator
+                           ^^^^ @constant.builtin.boolean
+                                 ^ @type.enum
+                                    ^ @type.enum.variant
+                                     ^^ @punctuation.bracket
+                                                    ^ @variable.builtin
+                                                         ^ @operator
+    let i = inst(2) p$(clk, x: 1);
+            ^^^^ @keyword.operator
+                    ^ @function
+    set o = &y;
+    ^^^ @keyword
+    if a && b { trunc(x) } else { Some(z) }
+    ^^ @keyword.control.conditional
+         ^^ @operator
+                ^^^^^ @function
+                           ^^^^ @keyword.control.conditional
+                                  ^^^^ @type.enum.variant
+}
+pipeline(3) p(clk: clock) -> bool {
+^^^^^^^^ @keyword.function
+    reg;
+    ^^^ @keyword
+    'foo
+     ^^^ @label
+    let b = stage(-1).a;
+            ^^^^^ @keyword
+}
+impl T for S { fn h(self) -> bool { self.a `max` "a" } }
+^^^^ @keyword.storage.type
+       ^^^ @keyword
+                    ^^^^ @variable.builtin
+                                         ^ @variable.other.member
+                                            ^^^ @function
+                                                 ^^^ @string
+fn t<T>(a: T) where T: X { a.b::<8>() }
+              ^^^^^ @keyword
+                             ^ @function.method
+                              ^^^ @punctuation.bracket

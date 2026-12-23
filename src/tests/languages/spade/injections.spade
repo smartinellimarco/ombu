@@ -1,0 +1,5 @@
+// TODO
+   ^^^^ @comment
+/// *a*
+    ^ @markdown_inline
+fn b() { }
