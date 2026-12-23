@@ -1,0 +1,6 @@
+[user]
+	name = Ana
+	email = a@b.c
+                 ^ 4
+[remote "origin"]
+	url = b

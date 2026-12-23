@@ -1,0 +1,24 @@
+# a
+^^^ @comment.line
+[user]
+^ @punctuation.bracket
+ ^^^^ @markup.heading
+     ^ @punctuation.bracket
+	name = Ana
+ ^^^^ @variable.other.member
+      ^ @operator
+        ^^^ @string
+	path = ~/.x
+        ^^^^ @string.special.path
+[include]
+ ^^^^^^^ @keyword.control.import
+	n = 10
+     ^^ @constant.numeric.integer
+[url "git@a.b:"]
+     ^ @string.special
+	insteadOf = https://a.b/
+             ^^^^^^^^^^^^ @string.special.url
+	c = true
+     ^^^^ @constant.builtin.boolean
+	d = "a\n"
+       ^^ @constant.character.escape

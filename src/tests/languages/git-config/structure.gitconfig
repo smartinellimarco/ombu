@@ -1,0 +1,21 @@
+[user]
+^ @class.around +2
+^ @fold +2
+^^^^^^ @definition.section
+ ^^^^ @name
+	name = Ana
+ ^ @class.inside +1
+ ^^^^^^^^^^ @entry.around
+        ^^^ @entry.inside
+	email = a@b.c
+ ^^^^^^^^^^^^^ @entry.around
+         ^^^^^ @entry.inside
+[remote "origin"]
+^ @class.around +1
+^ @fold +1
+^^^^^^^^^^^^^^^^^ @definition.section
+ ^^^^^^ @name
+	url = b
+ ^^^^^^^ @class.inside
+ ^^^^^^^ @entry.around
+       ^ @entry.inside

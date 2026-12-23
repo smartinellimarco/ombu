@@ -1,0 +1,12 @@
+[alias]
+	a = !git log
+      ^^^ @bash
+	b = "!git log"
+       ^^^ @bash
+	c = log --oneline
+[core]
+	pager = less -R
+         ^^^^ @bash
+[diff "x"]
+	xfuncname = "^a"
+              ^ @regex
