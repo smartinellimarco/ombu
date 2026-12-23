@@ -19,7 +19,7 @@ ombu <command> [language ...]
     build   the grammars to wasm, in `grammars`. It needs git, and the WASI SDK in the folder WASI_SDK
     test    the queries over the files of each language. ACCEPT=1 writes them again with what is found
     type    edits at random over the same files. SEED is a number, for others
-    pack    a package per language and the index of all of them, in `dist`
+    pack    a package per language and the index, in `dist`. It is always all of them
 
 With no language it is all of them.";
 
@@ -33,7 +33,7 @@ fn main() -> Result<()> {
         "build" => grammars::build(&table, &names),
         "test" => test::over(table, names, test::queries),
         "type" => test::over(table, names, test::typed),
-        "pack" => pack::pack(&table, &names),
+        "pack" => pack::pack(&table),
         _ => bail!("{HELP}"),
     }
 }

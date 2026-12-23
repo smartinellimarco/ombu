@@ -18,14 +18,14 @@ use crate::table::Table;
 //     LICENSE              the one of the grammar
 //     queries/*.scm        whole, with the ones they inherit
 //     queries/LICENSE
-pub fn pack(table: &Table, names: &[String]) -> Result<()> {
+pub fn pack(table: &Table) -> Result<()> {
     let dist = root().join("dist");
     let mut languages = Map::new();
 
     std::fs::create_dir_all(&dist)?;
 
-    for name in names {
-        let mut entry = serde_json::to_value(&table.entries[name])?;
+    for (name, entry) in &table.entries {
+        let mut entry = serde_json::to_value(entry)?;
 
         if let Some((_, source)) = table.source(name) {
             let file = format!("{name}.tar.gz");
@@ -39,7 +39,7 @@ pub fn pack(table: &Table, names: &[String]) -> Result<()> {
                 "source": format!("{}#{}", source.git, source.rev),
                 "package": file,
                 "size": package.len(),
-                "sha256": hex(&Sha256::digest(&package)),
+                "sha256": sha256(&package),
             });
         }
 
@@ -86,6 +86,6 @@ fn put(out: &mut Builder<GzEncoder<Vec<u8>>>, name: &str, bytes: &[u8]) -> Resul
     Ok(())
 }
 
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+pub fn sha256(bytes: &[u8]) -> String {
+    Sha256::digest(bytes).iter().map(|byte| format!("{byte:02x}")).collect()
 }

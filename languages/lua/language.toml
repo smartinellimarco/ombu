@@ -3,7 +3,7 @@ files = [
     ".busted", ".lua_history", "config.ld", "rock_manifest",
 ]
 shebangs = ["lua", "luajit"]
-comments = { line = ["--", "---"], block = [["--[[", "--]]"]] }
+comments = { line = ["--", "---"], block = [["--[[", "]]"]] }
 indent = { width = 2, unit = "  " }
 roots = [".luarc.json", ".luacheckrc", ".stylua.toml", "selene.toml"]
 servers = ["lua-language-server"]

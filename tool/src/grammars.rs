@@ -7,11 +7,17 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use anyhow::{Context, Result, bail};
 use tree_sitter_generate::{ALLOC_HEADER, ARRAY_HEADER, OptLevel, PARSER_HEADER, generate_parser_for_grammar};
 
+use crate::pack::sha256;
 use crate::root;
 use crate::table::{Source, Table};
 
+// What every grammar is built with, besides its own source.
+const HOW: &str =
+    concat!(include_str!("grammars.rs"), include_str!("../libc/libc.c"), include_str!("../libc/runtime.txt"));
+
 // Builds the grammars of some languages to wasm, and next to each `lua.wasm` a `lua.license` for who
-// hands the build on. One that is there is left as it is.
+// hands the build on, and a `lua.from` that says what it was built from. One built from the same is left
+// as it is.
 pub fn build(table: &Table, names: &[String]) -> Result<()> {
     let mut todo = BTreeMap::new();
 
@@ -53,8 +59,19 @@ fn one(grammar: &Source, ours: &Path, sources: &Path, out: &Path) -> Result<()> 
     let Source { name, git: git_url, rev, path, .. } = grammar;
     let folder = sources.join(format!("{name}-{rev}"));
     let wasm = out.join(format!("{name}.wasm"));
+    let stamp = out.join(format!("{name}.from"));
+    let patches = files(&ours.join("patches"))?;
+    let mut from = format!("{git_url}\n{rev}\n{}\n{HOW}", path.as_deref().unwrap_or_default());
 
-    if wasm.exists() {
+    for patch in &patches {
+        from += &std::fs::read_to_string(patch)?;
+    }
+
+    from += &std::fs::read_to_string(ours.join("LICENSE")).unwrap_or_default();
+
+    let from = sha256(from.as_bytes());
+
+    if wasm.exists() && std::fs::read_to_string(&stamp).is_ok_and(|built| built == from) {
         return Ok(());
     }
 
@@ -66,7 +83,7 @@ fn one(grammar: &Source, ours: &Path, sources: &Path, out: &Path) -> Result<()> 
 
     git(&folder, &["checkout", "-qf", "FETCH_HEAD"])?;
 
-    for patch in files(&ours.join("patches"))? {
+    for patch in patches {
         git(&folder, &["apply", patch.to_str().context("a path is text")?])?;
     }
 
@@ -103,7 +120,10 @@ fn one(grammar: &Source, ours: &Path, sources: &Path, out: &Path) -> Result<()> 
         clang.arg(scanner);
     }
 
-    run(&mut clang)
+    run(&mut clang)?;
+    std::fs::write(stamp, from)?;
+
+    Ok(())
 }
 
 // Some repositories leave out what the tool generates. It comes from `grammar.json`, which is data.
