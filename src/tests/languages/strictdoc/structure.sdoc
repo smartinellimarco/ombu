@@ -1,0 +1,18 @@
+[DOCUMENT]
+TITLE: A
+
+[TEXT]
+^ @class.around +4
+^ @fold +4
+UID: B
+^ @class.inside +3
+^^^^^^ @definition.struct
+^^^^^^ @entry.around
+     ^ @entry.inside
+     ^ @name
+STATEMENT: >>>
+^ @entry.around +2
+           ^ @entry.inside +2
+           ^ @fold +2
+c
+<<<

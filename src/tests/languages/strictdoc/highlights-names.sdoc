@@ -1,0 +1,48 @@
+[DOCUMENT]
+^^^^^^^^^^ @markup.heading
+TITLE: Doc
+^^^^^ @variable.other.member
+     ^ @punctuation.delimiter
+       ^^^ @markup.heading
+UID: D-1
+     ^^^ @string.special.symbol
+VERSION: 1.0
+         ^^^ @string
+OPTIONS:
+  MARKUP: HTML
+          ^^^^ @constant.builtin
+  AUTO_LEVELS: Off
+               ^^^ @constant.builtin.boolean
+
+[GRAMMAR]
+^^^^^^^^^ @markup.heading
+ELEMENTS:
+- TAG: REQUIREMENT
+^ @markup.list.unnumbered
+       ^^^^^^^^^^^ @type
+  FIELDS:
+  - TITLE: UID
+           ^^^ @label
+    TYPE: String
+          ^^^^^^ @constant.builtin
+    REQUIRED: True
+              ^^^^ @constant.builtin.boolean
+
+[REQUIREMENT]
+^ @markup.heading
+UID: R-1
+STATUS: Active
+^^^^^^ @variable.other.member
+STATEMENT: >>>
+           ^^^ @punctuation.special
+See [LINK: R-2] ok
+    ^^^^^^^^^^^ @markup.link.url
+<<<
+^^^ @punctuation.special
+RELATIONS:
+- TYPE: Parent
+        ^^^^^^ @constant.builtin
+  VALUE: R-0
+         ^^^ @string.special.symbol
+  ROLE: Refines
+        ^^^^^^^ @type

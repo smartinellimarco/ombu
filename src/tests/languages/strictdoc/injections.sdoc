@@ -1,0 +1,10 @@
+[DOCUMENT]
+TITLE: Doc
+
+[REQUIREMENT]
+STATEMENT: >>>
+See *this* ok
+    ^^^^^^ @rst
+<<<
+TITLE: A *b*
+         ^^^ @rst
