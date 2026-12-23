@@ -1,0 +1,14 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+b {
+^ @entry.around +3
+  ^ @entry.inside +3
+  ^ @fold +3
+  c: 1
+  ^^^^ @entry.around
+     ^ @entry.inside
+  d: [2, 3]
+  ^^^^^^^^^ @entry.around
+     ^^^^^^ @entry.inside
+}

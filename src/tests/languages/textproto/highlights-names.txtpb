@@ -1,0 +1,21 @@
+# note
+^^^^^^ @comment.line
+name: "a«\n"»
+^^^^ @variable.other.member
+    ^ @punctuation.delimiter
+      ^^^ @string
+b {
+  ^ @punctuation.bracket
+  c: 1
+     ^ @constant.numeric.integer
+  d: [2.5, -3]
+      ^ @constant.numeric.float
+         ^ @punctuation.delimiter
+           ^ @operator
+  e: FOO
+     ^^^ @constant
+  f: true
+     ^^^^ @constant.builtin.boolean
+}
+[com.a]: 1
+ ^^^ @type
