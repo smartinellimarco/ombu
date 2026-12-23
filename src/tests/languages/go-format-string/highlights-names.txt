@@ -1,0 +1,10 @@
+a %+[1]v%%%*d
+^^ @string
+  ^ @punctuation.special
+   ^ @operator
+    ^ @punctuation.bracket
+     ^ @constant.numeric
+      ^ @punctuation.bracket
+       ^ @type
+        ^^ @constant.character.escape
+           ^ @variable.parameter
