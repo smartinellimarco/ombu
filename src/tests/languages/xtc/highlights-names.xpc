@@ -1,0 +1,18 @@
+; c Port : 1/2
+^^^ @comment.line
+    ^^^^^^^^^^ @label
+0/1 P_RESET
+^^^ @label
+    ^^^^^^^ @function
+0/1 PS_IFG [0] 0x1F "a" 192.168.1.1
+           ^ @punctuation.bracket
+            ^ @constant.numeric.integer
+               ^^^^ @constant.numeric.integer
+                    ^^^ @string
+                        ^^^^^^^^^^^ @constant.numeric
+M_STAT [1, 2] ABC <T> -3 0xA<b>1
+         ^ @punctuation.delimiter
+              ^^^ @constant
+                  ^^^ @variable.parameter
+                      ^^ @constant.numeric.integer
+                            ^^^ @variable.parameter

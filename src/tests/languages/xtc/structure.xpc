@@ -1,0 +1,8 @@
+; a
+^^^ @comment.around
+^^^ @comment.inside
+M_B [1, 2] 3
+     ^ @entry.inside
+     ^^ @entry.around
+        ^ @entry.around
+        ^ @entry.inside
