@@ -1,0 +1,13 @@
+model A {
+  b Int
+  c D[] @relation(
+    fields: [e],
+    references: [f]
+  )
+
+  @@index([b])
+}
+
+enum G {
+  H
+}

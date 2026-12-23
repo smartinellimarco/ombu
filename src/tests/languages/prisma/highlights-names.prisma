@@ -1,0 +1,50 @@
+// note
+^^^^^^^ @comment.line
+generator client {
+^^^^^^^^^ @keyword.storage.type
+          ^^^^^^ @namespace
+  provider = "prisma-client-js"
+  ^^^^^^^^ @variable.other.member
+           ^ @operator
+             ^^^^^^^^^^^^^^^^^^ @string
+  url = env("X")
+        ^^^ @function.builtin
+}
+/// doc
+^^^^^^^ @comment.line.documentation
+model User {
+^^^^^ @keyword.storage.type
+      ^^^^ @type
+           ^ @punctuation.bracket
+  id Int @id @default(autoincrement())
+  ^^ @variable.other.member
+     ^^^ @type.builtin
+         ^ @attribute
+          ^^ @attribute
+              ^^^^^^^ @attribute
+                      ^^^^^^^^^^^^^ @function.builtin
+  email String? @db.VarChar(255)
+        ^^^^^^ @type.builtin
+              ^ @operator
+                 ^^ @attribute
+                    ^^^^^^^ @attribute
+                            ^^^ @constant.numeric
+  posts Post[] @relation("a", fields: [a], onDelete: Cascade)
+        ^^^^ @type
+            ^^ @punctuation.bracket
+                              ^^^^^^ @variable.parameter
+                                       ^ @variable.other.member
+                                                     ^^^^^^^ @constant.builtin
+  ok Boolean @default(true)
+                      ^^^^ @constant.builtin.boolean
+  @@index([a, b])
+  ^^ @attribute
+    ^^^^^ @attribute
+           ^ @variable.other.member
+}
+enum Role {
+^^^^ @keyword.storage.type
+     ^^^^ @type
+  A
+  ^ @type.enum.variant
+}

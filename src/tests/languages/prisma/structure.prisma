@@ -1,0 +1,21 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+model B {
+^ @class.around +2
+^ @definition.struct +2
+^ @fold +2
+      ^ @name
+        ^ @class.inside +2
+  c Int @d([e, f], g: 1)
+  ^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+  ^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+           ^^^^^^ @parameter.inside
+           ^^^^^^^ @parameter.around
+            ^ @entry.inside
+            ^^ @entry.around
+               ^ @entry.around
+               ^ @entry.inside
+                   ^^^^ @parameter.around
+                   ^^^^ @parameter.inside
+}
