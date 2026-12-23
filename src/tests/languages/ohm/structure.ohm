@@ -1,0 +1,21 @@
+// a
+^^^^ @comment.around
+^^^^ @comment.inside
+B {
+^ @name
+^ @class.around +2
+^ @definition.class +2
+^ @fold +2
+  ^ @class.inside +2
+  c<d> = e<f, "g">
+  ^ @name
+  ^^^^^^^^^^^^^^^^ @definition.function
+  ^^^^^^^^^^^^^^^^ @function.around
+    ^ @parameter.around
+    ^ @parameter.inside
+         ^^^^^^^^^ @function.inside
+           ^ @parameter.inside
+           ^^ @parameter.around
+              ^^^ @parameter.around
+              ^^^ @parameter.inside
+}

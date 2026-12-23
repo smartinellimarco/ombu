@@ -1,0 +1,45 @@
+// c
+^^^^ @comment.line
+/* d */
+^^^^^^^ @comment.block
+My <: Base {
+^^ @type
+   ^^ @operator
+      ^^^^ @type
+           ^ @punctuation.bracket
+  Exp (an expression)
+  ^^^ @function
+      ^^^^^^^^^^^^^^^ @string.special
+    = AddExp | ~"x" any  -- two
+    ^ @operator
+      ^^^^^^ @function
+             ^ @operator
+               ^ @operator
+                ^^^ @string
+                    ^^^ @function.builtin
+                         ^^ @punctuation.delimiter
+                            ^^^ @label
+  list<a, b>
+  ^^^^ @function
+      ^ @punctuation.bracket
+       ^ @variable.parameter
+    := listOf<a, ","> &end #space
+    ^^ @operator
+       ^^^^^^ @function.builtin
+              ^ @variable.parameter
+                 ^^^ @string
+                      ^ @operator
+                       ^^^ @function.builtin
+                           ^ @operator
+  digit += "a".."f" | "\n"
+        ^^ @operator
+           ^^^ @string
+              ^^ @operator
+                       ^^ @constant.character.escape
+  e := ... | "b"
+       ^^^ @operator
+  x = letter* (y+) z?
+            ^ @operator
+                ^ @operator
+                    ^ @operator
+}
