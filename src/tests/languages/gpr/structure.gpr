@@ -1,0 +1,24 @@
+with "a";
+^ @fold +1
+with "b";
+-- c
+^^^^ @comment.around
+^^^^ @comment.inside
+project D is
+^ @class.around +3
+^ @definition.module +3
+^ @fold +3
+        ^ @name
+   for E use ("f", "g");
+   ^^^^^^^^^^^^^^^^^^^^^ @entry.around
+             ^^^^^^^^^^ @entry.inside
+              ^^^ @entry.inside
+              ^^^^ @entry.around
+                   ^^^ @entry.around
+                   ^^^ @entry.inside
+   H := "i";
+   ^ @name
+   ^^^^^^^^^ @definition.variable
+   ^^^^^^^^^ @entry.around
+        ^^^ @entry.inside
+end D;

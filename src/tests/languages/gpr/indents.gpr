@@ -1,0 +1,15 @@
+project A is
+   for B use (
+      "c",
+      "d"
+   );
+   package E is
+      case F is
+         when "g" =>
+            for H use "i";
+--                                      ^ 12
+         when others =>
+            null;
+      end case;
+   end E;
+end A;

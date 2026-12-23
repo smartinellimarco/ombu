@@ -1,0 +1,59 @@
+-- c
+^^^^ @comment.line
+with "a.gpr";
+^^^^ @keyword.control.import
+     ^^^^^^^ @string.special.path
+limited with "b";
+^^^^^^^ @keyword.storage.modifier
+aggregate library project A.B extends "c.gpr" is
+^^^^^^^^^^^^^^^^^ @keyword.storage.modifier
+                  ^^^^^^^ @keyword.storage.type
+                          ^ @namespace
+                           ^ @punctuation.delimiter
+                              ^^^^^^^ @keyword
+                                      ^^^^^^^ @string.special.path
+                                              ^^ @keyword
+   type T is ("a", "b");
+   ^^^^ @keyword.storage.type
+        ^ @type
+             ^ @punctuation.bracket
+   X : T := external ("X", "a");
+   ^ @variable
+       ^ @type
+         ^^ @operator
+            ^^^^^^^^ @function.builtin
+                      ^^^ @string
+   Y := X & "z";
+          ^ @operator
+   for Source_Dirs use ("src", "b/" & X);
+   ^^^ @keyword
+       ^^^^^^^^^^^ @variable.other.member
+                   ^^^ @keyword
+   package Compiler is
+   ^^^^^^^ @keyword.storage.type
+           ^^^^^^^^ @namespace
+      case X is
+      ^^^^ @keyword.control.conditional
+             ^^ @keyword.control.conditional
+         when "a" | "b" =>
+         ^^^^ @keyword.control.conditional
+                  ^ @operator
+                        ^^ @operator
+            for Default_Switches ("Ada") use ("-g");
+         when others =>
+              ^^^^^^ @keyword.control.conditional
+            null;
+            ^^^^ @keyword
+      end case;
+      ^^^ @keyword.control.conditional
+   end Compiler;
+   ^^^ @keyword
+       ^^^^^^^^ @namespace
+   package Naming renames C.Naming;
+                  ^^^^^^^ @keyword
+                          ^ @namespace
+   Z := A'Object_Dir;
+        ^ @namespace
+         ^ @operator
+          ^^^^^^^^^^ @variable.other.member
+end A.B;
