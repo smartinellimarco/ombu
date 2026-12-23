@@ -12,11 +12,26 @@ pub struct Indents<'a> {
     pub tab: usize,
 }
 
-// The levels a line is in, and the column they count from when it is aligned to something.
-#[derive(Clone, Copy)]
+// Where a line goes: in the first column whatever is around it, as the text of a long string says, or as
+// deep as its code. `opener` is the line that opened the string.
+pub enum Place {
+    Margin,
+    Text { opener: usize },
+    Code(Depth),
+}
+
+// The levels a line is in, and what they count from when it is aligned to something.
+#[derive(Clone, Copy, Default)]
 pub struct Depth {
     pub levels: isize,
-    pub column: Option<usize>,
+    pub aligned: Option<Aligned>,
+}
+
+// The column of an alignment, and the line that opened it.
+#[derive(Clone, Copy)]
+pub struct Aligned {
+    pub column: usize,
+    opener: usize,
 }
 
 // What ended above a blank line and goes on in it: where it starts, and if its opener is all there is.
@@ -29,31 +44,51 @@ const OPENERS: &[&str] = &["(", "[", "{"];
 const CLOSERS: &[&str] = &[")", "]", "}"];
 
 impl Indents<'_> {
-    // The columns the line `row` goes in: as many levels from a line above as the syntax says. `size` is
-    // a level, in columns.
+    // The columns the line `row` goes in. `size` is a level, in columns.
     pub fn columns_of(&self, row: usize, size: usize) -> usize {
-        let depth = self.depth(row);
+        match self.place(row) {
+            Place::Margin => 0,
+            Place::Text { .. } => self.columns_above(row),
+            Place::Code(depth) => self.columns_from_above(row, depth, size),
+        }
+    }
 
-        for above in (0..row).rev() {
+    fn columns_above(&self, row: usize) -> usize {
+        let text = (0..row).rev().find(|&above| self.first(above) < self.end(above));
+
+        text.map_or(0, |above| self.columns(self.first(above)))
+    }
+
+    // As many levels from a line above as the syntax says. A line above that is inside of something else
+    // doesn't tell, and neither do the ones up to where that opened.
+    fn columns_from_above(&self, row: usize, depth: Depth, size: usize) -> usize {
+        let last = depth.aligned.map_or(0, |aligned| aligned.opener);
+        let column = depth.aligned.map(|aligned| aligned.column);
+        let mut above = row;
+
+        while above > last {
+            above -= 1;
+
             let text = self.first(above);
 
             if text == self.end(above) {
                 continue;
             }
 
-            let Some(depth) = depth else { return self.columns(text) };
-            let Some(its) = self.depth(above) else { continue };
-
-            if its.column == depth.column {
-                return add(self.columns(text), depth.levels - its.levels, size);
+            match self.place(above) {
+                Place::Margin => {}
+                Place::Text { opener } => above = opener + 1,
+                Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
+                    return add(self.columns(text), depth.levels - its.levels, size);
+                }
+                Place::Code(its) => above = its.aligned.map_or(above, |aligned| aligned.opener + 1),
             }
         }
 
-        depth.map_or(0, |depth| add(depth.column.unwrap_or(0), depth.levels, size))
+        add(column.unwrap_or(0), depth.levels, size)
     }
 
-    // None when the line is inside a long string.
-    pub fn depth(&self, row: usize) -> Option<Depth> {
+    pub fn place(&self, row: usize) -> Place {
         let at = self.first(row);
         let last = self.text_before(at);
         let ahead = self.text_after(at);
@@ -74,7 +109,7 @@ impl Indents<'_> {
 
         let goes_on = if is_blank { self.goes_on(&found, row, last, at) } else { None };
         let mut opened = HashSet::new();
-        let mut depth = Depth { levels: 0, column: None };
+        let mut depth = Depth::default();
         let mut closes = false;
         let mut reaches = last;
 
@@ -93,11 +128,11 @@ impl Indents<'_> {
             let holds = top < row && c.from <= ahead && (c.to > at || is_unfinished);
 
             if c.name == "opaque" && top < row && c.to > at {
-                return None;
+                return Place::Text { opener: top };
             }
 
             if c.name == "margin" && c.from == at && c.to > at {
-                return Some(Depth { levels: 0, column: Some(0) });
+                return Place::Margin;
             }
 
             // Some closers take the blanks before them.
@@ -105,7 +140,7 @@ impl Indents<'_> {
                 closes = true;
             }
 
-            if !holds || depth.column.is_some() {
+            if !holds || depth.aligned.is_some() {
                 continue;
             }
 
@@ -120,16 +155,16 @@ impl Indents<'_> {
 
             // What opens on the same line, further in, already says how far to go.
             if c.name == "align" && !opened.contains(&top) {
-                depth.column = anchor.map(|anchor| self.columns(anchor));
+                depth.aligned = anchor.map(|anchor| Aligned { column: self.columns(anchor), opener: top });
             }
         }
 
         // What closes something aligned stays aligned.
-        if closes && (depth.levels > 0 || depth.column.is_none()) {
+        if closes && (depth.levels > 0 || depth.aligned.is_none()) {
             depth.levels -= 1;
         }
 
-        Some(depth)
+        Place::Code(depth)
     }
 
     // To a blank line, what ended above goes on when it is unfinished, or when it extends: to the line

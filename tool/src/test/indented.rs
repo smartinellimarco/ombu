@@ -5,7 +5,7 @@ use anyhow::Result;
 use ombu::{Edit, Syntax};
 use ropey::Rope;
 
-use crate::indents::Indents;
+use crate::indents::{Indents, Place};
 use crate::library::Library;
 use crate::table::Entry;
 
@@ -73,8 +73,13 @@ pub fn indents(library: &Library, language: &str, path: &Path) -> Result<Vec<Str
 impl Report<'_> {
     fn the_line(&mut self, text: &Rope, syntax: &Arc<Syntax>, line: usize, size: usize) {
         let indents = Indents { text, syntax, tab: TAB };
-        let Some(depth) = indents.depth(line) else { return };
-        let found = depth.column.unwrap_or(0) as isize + depth.levels * size as isize;
+        let found = match indents.place(line) {
+            Place::Margin => 0,
+            Place::Text { .. } => return,
+            Place::Code(depth) => {
+                depth.aligned.map_or(0, |aligned| aligned.column) as isize + depth.levels * size as isize
+            }
+        };
         let want = indents.columns(indents.first(line));
 
         if found != want as isize {
@@ -87,7 +92,11 @@ impl Report<'_> {
         let next = line + 1;
         let is_said = self.file.carets.iter().any(|it| it.line == line && it.column >= self.file.code[line].len());
 
-        if is_said || next == self.file.code.len() || !self.file.is_code(next, entry) || indents.depth(next).is_none() {
+        if is_said
+            || next == self.file.code.len()
+            || !self.file.is_code(next, entry)
+            || matches!(indents.place(next), Place::Text { .. })
+        {
             return;
         }
 
