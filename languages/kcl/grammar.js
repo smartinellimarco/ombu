@@ -14,7 +14,7 @@ const quoted = ($, quote, inside) => seq(quote, repeat(choice($.interpolation, $
 const PREC = { if: 1, or: 2, and: 3, not: 4, compare: 5, "|": 6, "^": 7, "&": 8, shift: 9, add: 10, multiply: 11, unary: 12, power: 13, as: 14, postfix: 15 };
 
 module.exports = grammar({
-  name: "kcl",
+  name: "kcl_lang",
 
   externals: $ => [$._newline, $._indent, $._dedent, $._recovering],
 

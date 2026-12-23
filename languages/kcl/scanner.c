@@ -12,11 +12,11 @@ typedef struct {
   unsigned length;
 } Scanner;
 
-void *tree_sitter_kcl_external_scanner_create(void) { return calloc(1, sizeof(Scanner)); }
+void *tree_sitter_kcl_lang_external_scanner_create(void) { return calloc(1, sizeof(Scanner)); }
 
-void tree_sitter_kcl_external_scanner_destroy(void *payload) { free(payload); }
+void tree_sitter_kcl_lang_external_scanner_destroy(void *payload) { free(payload); }
 
-unsigned tree_sitter_kcl_external_scanner_serialize(void *payload, char *buffer) {
+unsigned tree_sitter_kcl_lang_external_scanner_serialize(void *payload, char *buffer) {
   Scanner *scanner = payload;
   unsigned size = scanner->length * sizeof(uint16_t);
 
@@ -25,14 +25,14 @@ unsigned tree_sitter_kcl_external_scanner_serialize(void *payload, char *buffer)
   return size;
 }
 
-void tree_sitter_kcl_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+void tree_sitter_kcl_lang_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
   Scanner *scanner = payload;
 
   scanner->length = length / sizeof(uint16_t);
   memcpy(scanner->indents, buffer, length);
 }
 
-bool tree_sitter_kcl_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid) {
+bool tree_sitter_kcl_lang_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid) {
   Scanner *scanner = payload;
   bool is_new_line = false;
   bool has_comment = false;

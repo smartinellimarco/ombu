@@ -32,7 +32,8 @@ A folder with no `language.toml` has queries that others inherit.
 | `text-width`, `rulers` | the columns its text is kept in, where that is a rule of it |
 | `grammar` | `name`, what its parser exports after `tree_sitter_`, `git`, `rev`, the `path` inside of the repository and its `license`. One that is written here has no `git`. Or `of`, the language whose grammar it has |
 
-A name, a shebang or a glob with no `contains` is of one language only.
+A name, a shebang, the name of a grammar or a glob with no `contains` is of one language only, and a
+`rev` is a commit.
 
 Of the globs that match a file the longest wins, and of the ones as long, the one whose `contains` is in the
 first 50 KB of the file goes before the one with none. A file no glob knows is what its `#!` says.

@@ -1,6 +1,6 @@
 # TODO: one
 ^^^^^^^^^^^ @comment
 a = regex.match(b, "^a+$")
-^^^^^^^^^^^^^^^^^^^^ @kcl
+^^^^^^^^^^^^^^^^^^^^ @kcl_lang
                     ^^^^ @regex
-                        ^^ @kcl
+                        ^^ @kcl_lang

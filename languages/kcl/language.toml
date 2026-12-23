@@ -6,5 +6,5 @@ servers = ["kcl-language-server"]
 formatter = { command = "kcl", args = ["fmt", "-"] }
 
 [grammar]
-name = "kcl"
+name = "kcl_lang"
 license = "MIT"

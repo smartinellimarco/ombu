@@ -192,8 +192,12 @@ impl Table {
             let names = std::iter::once(name).chain(&entry.names).map(|word| ("name", word.as_str()));
             let files = entry.files.iter().filter(|file| file.contains().is_none()).map(|file| ("file", file.glob()));
             let shebangs = entry.shebangs.iter().map(|word| ("shebang", word.as_str()));
+            let grammar = match &entry.grammar {
+                Some(Grammar::Own(source)) => Some(("grammar", source.name.as_str())),
+                _ => None,
+            };
 
-            for said in names.chain(files).chain(shebangs) {
+            for said in names.chain(files).chain(shebangs).chain(grammar) {
                 if let Some(other) = owners.insert(said, name) {
                     wrong.push(format!("the {} {} is of {other} and of {name}", said.0, said.1));
                 }
@@ -209,10 +213,15 @@ impl Table {
                 wrong.push(format!("{name}: its grammar is of a language with none"));
             }
 
-            if let Some(Grammar::Own(Source { git, rev, .. })) = &entry.grammar
-                && git.is_some() != rev.is_some()
-            {
-                wrong.push(format!("{name}: a git needs a rev, and a rev a git"));
+            if let Some(Grammar::Own(Source { git, rev, .. })) = &entry.grammar {
+                if git.is_some() != rev.is_some() {
+                    wrong.push(format!("{name}: a git needs a rev, and a rev a git"));
+                }
+
+                // A tag can be moved
+                if rev.as_ref().is_some_and(|rev| rev.len() != 40 || !rev.bytes().all(|b| b.is_ascii_hexdigit())) {
+                    wrong.push(format!("{name}: its rev isn't a commit"));
+                }
             }
         }
 
