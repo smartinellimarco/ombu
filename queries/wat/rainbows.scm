@@ -1,0 +1,40 @@
+[
+  (annotation)
+  (export)
+  (export_desc_func)
+  (export_desc_global)
+  (export_desc_memory)
+  (export_desc_table)
+  (expr)
+  (func_locals_many)
+  (func_locals_one)
+  (func_type_params_many)
+  (func_type_params_one)
+  (func_type_results)
+  (global_type_mut)
+  (if_block)
+  (import)
+  (import_desc_func_type)
+  (import_desc_global_type)
+  (import_desc_memory_type)
+  (import_desc_table_type)
+  (import_desc_type_use)
+  (module)
+  (module_field_data)
+  (module_field_elem)
+  (module_field_export)
+  (module_field_func)
+  (module_field_global)
+  (module_field_import)
+  (module_field_memory)
+  (module_field_start)
+  (module_field_table)
+  (module_field_type)
+  (type_field)
+  (type_use)
+] @rainbow.scope
+
+[
+  "("
+  ")"
+] @rainbow.bracket
