@@ -35,6 +35,7 @@
     .
     (_) @_next)
   (tuple_or_parenthesized
+    "("
     .
     (path)?
     .
