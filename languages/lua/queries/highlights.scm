@@ -111,7 +111,10 @@
 
 "return" @keyword.control.return
 
-(break_statement) @keyword.control.repeat
+[
+  (break_statement)
+  (continue_statement)
+] @keyword.control.repeat
 
 (do_statement
   [
@@ -178,7 +181,18 @@
 (unary_expression
   operator: _ @operator)
 
-"=" @operator
+[
+  "%="
+  "&&="
+  "*="
+  "+="
+  "-="
+  "..="
+  "/="
+  "="
+  "^="
+  "||="
+] @operator
 
 [
   "and"
@@ -192,6 +206,9 @@
   ":"
   ";"
   "::"
+  "?."
+  "?:"
+  "?"
 ] @punctuation.delimiter
 
 [
