@@ -1,0 +1,20 @@
+# note
+  ^^^^ @comment.line
+[package]
+ ^^^^^^^ @type
+name = "a\n"
+^^^^ @variable.other.member
+         ^^ @constant.character.escape
+"quoted".key = 'x'
+ ^^^^^^ @variable.other.member
+         ^^^ @variable.other.member
+when = 1979-05-27T07:32:00Z
+       ^^^^^^^^^^^^^^^^^^^^ @constant.numeric
+n = [1, 1.5, true, inf]
+     ^ @constant.numeric.integer
+        ^^^ @constant.numeric.float
+             ^^^^ @constant.builtin.boolean
+                   ^^^ @constant.numeric.float
+[[bin.x]]
+  ^^^ @type
+      ^ @type

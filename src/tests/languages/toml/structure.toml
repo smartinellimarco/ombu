@@ -1,0 +1,36 @@
+# one
+^ @comment.around +1
+^ @fold +1
+^^^^^ @comment.inside
+# two
+^^^^^ @comment.inside
+[package]
+^ @class.around +7
+^ @definition.section +7
+^ @fold +7
+ ^^^^^^^ @name
+name = "a"
+^^^^^^^^^^ @entry.around
+       ^^^ @entry.inside
+list = [
+^ @entry.around +3
+       ^ @entry.inside +3
+       ^ @fold +3
+  1,
+  ^ @entry.around
+  ^ @entry.inside
+  2,
+  ^ @entry.around
+  ^ @entry.inside
+]
+
+[[bin]]
+^ @class.around +2
+^ @definition.section +2
+^ @fold +2
+  ^^^ @name
+path = { a = 1 }
+^^^^^^^^^^^^^^^^ @entry.around
+       ^^^^^^^^^ @entry.inside
+         ^^^^^ @entry.around
+             ^ @entry.inside
