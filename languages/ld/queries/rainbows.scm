@@ -11,6 +11,7 @@
   (input_section_spec "(")
   (input_section_spec_no_keep "(")
   (low_level_library)
+  (macro_call)
   (memory)
   (opt_exp_with_type "(")
   (overlay_section)

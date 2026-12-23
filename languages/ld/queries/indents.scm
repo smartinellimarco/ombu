@@ -21,3 +21,5 @@
 "}" @outdent
 
 (comment) @opaque
+
+(preprocessor) @margin

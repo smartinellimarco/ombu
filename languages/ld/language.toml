@@ -1,6 +1,6 @@
-names = ["linker-script", "lds"]
+names = ["linker-script", "linkerscript", "lds"]
 files = [
-    "*.ld", "*.lds", "ld.script",
+    "*.ld", "*.lds", "*.lds.S", "*.lds.h", "*.ld.S", "ld.script",
     { glob = "*.x", contains = 'OUTPUT_ARCH\(|OUTPUT_FORMAT\(|SECTIONS' },
 ]
 comments = { block = [["/*", "*/"]] }

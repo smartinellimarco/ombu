@@ -228,3 +228,8 @@
 ] @punctuation.bracket
 
 (comment) @comment.block
+
+(preprocessor) @keyword.directive
+
+(macro_call
+  name: (NAME) @function.macro)
