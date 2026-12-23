@@ -1,0 +1,19 @@
+{{ name|striptags|title }}
+   ^^^^ @variable
+        ^^^^^ @function
+                  ^^^^^ @function
+
+{{ listx|join(', ') }}
+   ^^^^^ @variable
+         ^^^^ @function
+              ^^^^ @string
+
+{{ listx|join(str) }}
+   ^^^^^ @variable
+         ^^^^ @function
+              ^^^ @variable
+
+{{ foo.bar|random }}
+   ^^^ @variable
+       ^^^ @variable.other.member
+           ^^^^^^ @function

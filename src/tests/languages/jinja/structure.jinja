@@ -1,0 +1,24 @@
+{% macro a(b, c=1) %}
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+         ^ @name
+           ^ @parameter.inside
+           ^^ @parameter.around
+              ^^^ @parameter.around
+              ^^^ @parameter.inside
+                     ^ @function.inside +1
+  <p>
+  ^ @fold +3
+{% endmacro %}
+{% block d %}
+^ @class.around +2
+^ @definition.module +2
+^ @fold +2
+         ^ @name
+             ^ @class.inside +1
+  x
+{% endblock %}
+{# e #}
+^^^^^^^ @comment.around
+^^^^^^^ @comment.inside

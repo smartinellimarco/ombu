@@ -1,0 +1,13 @@
+{% if loop.index is divisibleby 3 %}
+      ^^^^ @variable.builtin
+           ^^^^^ @variable.other.member
+                    ^^^^^^^^^^ @function.builtin
+
+{% if loop.index is divisibleby(3) %}
+      ^^^^ @variable.builtin
+           ^^^^^ @variable.other.member
+
+{% if foo.bar.baz is divisibleby 3 %}
+      ^^^ @variable
+          ^^^ @variable.other.member
+              ^^^ @variable.other.member

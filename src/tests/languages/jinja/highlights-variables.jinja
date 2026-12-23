@@ -1,0 +1,21 @@
+{{ foo }}
+   ^^^ @variable
+
+{{ foo.bar }}
+   ^^^ @variable
+       ^^^ @variable.other.member
+
+{{ foo['bar'] }}
+   ^^^ @variable
+       ^^^^^ @string
+
+{{ foo.bar.baz }}
+   ^^^ @variable
+       ^^^ @variable.other.member
+           ^^^ @variable.other.member
+
+{{ foo.bar + baz.qux }}
+   ^^^ @variable
+       ^^^ @variable.other.member
+             ^^^ @variable
+                 ^^^ @variable.other.member

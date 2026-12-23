@@ -1,0 +1,29 @@
+{% if a %}
+  {% for b in c %}
+    x
+  {% else %}
+    y
+  {% endfor %}
+{% elif d %}
+  z
+{% else %}
+  {% block e %}
+    w
+  {% endblock %}
+{% endif %}
+{{ f(
+  1,
+  2
+) }}
+{% set g = {
+  "h": [
+    1
+  ]
+} %}
+<ul>
+  {%- for i in j %}
+    <li>
+      k
+    </li>
+  {%- endfor %}
+</ul>
