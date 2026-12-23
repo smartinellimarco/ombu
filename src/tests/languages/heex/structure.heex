@@ -1,0 +1,14 @@
+<%!-- a --%>
+^^^^^^^^^^^^ @comment.around
+^^^^^^^^^^^^ @comment.inside
+<div b="c">
+^ @fold +2
+^ @xml-element.around +2
+     ^^^^^ @entry.around
+       ^^^ @entry.inside
+  <.d e={f}/>
+  ^^^^^^^^^^^ @xml-element.around
+  ^^^^^^^^^^^ @xml-element.inside
+      ^^^^^ @entry.around
+        ^^^ @entry.inside
+</div>

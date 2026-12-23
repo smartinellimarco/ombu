@@ -1,0 +1,27 @@
+<%!-- note --%>
+^^^^^^^^^^^^^^^ @comment.block
+<div class={@a} id="x" :if={@b}>
+^ @punctuation.bracket
+ ^^^ @tag
+     ^^^^^ @attribute
+          ^ @operator
+           ^ @punctuation.special
+              ^ @punctuation.special
+                   ^^^ @string
+                       ^^^ @keyword.directive
+  <.link href={~p"/"}>Hi {@name}</.link>
+    ^^^^ @function
+                                   ^^^^ @function
+  <Foo.bar><:slot :let={y}>{y}</:slot></Foo.bar>
+   ^^^ @type
+      ^ @punctuation.delimiter
+       ^^^ @function
+             ^^^^ @tag
+  <%= if @a do %>
+  ^^^ @punctuation.special
+               ^^ @punctuation.special
+    <br/>
+  <% end %>
+  &amp;
+  ^^^^^ @constant.character.escape
+</div>
