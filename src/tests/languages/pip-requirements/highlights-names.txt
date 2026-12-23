@@ -1,0 +1,22 @@
+# a
+^^^ @comment.line
+-r b.txt
+^^ @attribute
+   ^^^^^ @string.special.path
+flask[async]>=2.0,<3 ; python_version < "3.9" and os_name == "a"
+^^^^^ @type
+     ^ @punctuation.bracket
+      ^^^^^ @variable.parameter
+           ^ @punctuation.bracket
+            ^^ @operator
+              ^^^ @string.special
+                 ^ @punctuation.delimiter
+                     ^ @punctuation.delimiter
+                       ^^^^^^^^^^^^^^ @variable.builtin
+                                        ^^^^^ @string
+                                              ^^^ @keyword.operator
+--index-url https://a.b/${A}
+            ^^^^^^^^^^^^ @string.special.url
+                        ^^ @punctuation.special
+                          ^ @constant
+                           ^ @punctuation.special
