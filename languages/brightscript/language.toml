@@ -1,0 +1,10 @@
+names = ["brs", "brighterscript"]
+files = ["*.brs", "*.bs"]
+comments = { line = ["'"] }
+indent = { width = 4, unit = "    " }
+roots = ["bsconfig.json", "manifest"]
+servers = ["bsc"]
+
+[grammar]
+name = "brightscript"
+license = "MIT"

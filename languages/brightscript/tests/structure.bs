@@ -1,0 +1,113 @@
+' a
+^ @comment.around +1
+^ @fold +1
+^^^ @comment.inside
+' b
+^^^ @comment.inside
+import "c.bs"
+^ @fold +1
+import "d.bs"
+#const e = true
+^^^^^^^^^^^^^^^ @definition.constant
+       ^ @name
+function F(g, h as Object) as Object
+^ @definition.function +7
+^ @fold +7
+^ @function.around +7
+         ^ @name
+           ^ @parameter.inside
+           ^^ @parameter.around
+              ^^^^^^^^^^^ @parameter.around
+              ^^^^^^^^^^^ @parameter.inside
+    i = [1, 2]
+    ^ @function.inside +5
+         ^ @entry.inside
+         ^^ @entry.around
+            ^ @entry.around
+            ^ @entry.inside
+    j = { k: 1, l: 2 }
+          ^^^^^ @entry.around
+             ^ @entry.inside
+                ^^^^ @entry.around
+                   ^ @entry.inside
+    n = sub(o)
+        ^ @fold +2
+        ^ @function.around +2
+            ^ @parameter.around
+            ^ @parameter.inside
+        p(o, i)
+        ^^^^^^^ @function.inside
+          ^ @parameter.inside
+          ^^ @parameter.around
+             ^ @parameter.around
+             ^ @parameter.inside
+    end sub
+    return j
+end function
+sub Q()
+^ @definition.function +4
+^ @fold +4
+^ @function.around +4
+    ^ @name
+    while true
+    ^ @fold +2
+    ^ @function.inside +2
+        r()
+    end while
+end sub
+namespace S.T
+^ @definition.module +22
+^ @fold +22
+          ^^^ @name
+    class U
+    ^ @class.around +8
+    ^ @definition.class +8
+    ^ @fold +8
+          ^ @name
+        v as string
+        ^ @name
+        ^ @class.inside +6
+        ^^^^^^^^^^^ @definition.field
+
+        function W()
+        ^ @definition.method +4
+        ^ @fold +4
+        ^ @function.around +4
+                 ^ @name
+            x = `
+            ^ @function.inside +2
+                ${y}
+            `
+        end function
+    end class
+
+    enum Z
+    ^ @class.around +3
+    ^ @definition.enum +3
+    ^ @fold +3
+         ^ @name
+        a = 1
+        ^ @class.inside +1
+        ^^^^^ @entry.around
+        ^^^^^ @entry.inside
+        b
+        ^ @entry.around
+        ^ @entry.inside
+    end enum
+
+    interface C
+    ^ @class.around +2
+    ^ @definition.interface +2
+    ^ @fold +2
+              ^ @name
+        d as string
+        ^^^^^^^^^^^ @class.inside
+    end interface
+
+    const f = 1
+    ^^^^^^^^^^^ @definition.constant
+          ^ @name
+    type g = string
+    ^^^^^^^^^^^^^^^ @definition.type
+         ^ @name
+end namespace

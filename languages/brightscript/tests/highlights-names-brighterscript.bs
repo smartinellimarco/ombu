@@ -1,0 +1,127 @@
+import "pkg:/source/town.bs"
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+const LIMIT = 10
+^^^^^ @keyword.storage.type
+      ^^^^^ @constant
+            ^ @operator
+              ^^ @constant.numeric.integer
+type Id = string or integer
+^^^^ @keyword.storage.type
+     ^^ @type
+          ^^^^^^ @type.builtin
+                 ^^ @keyword.operator
+                    ^^^^^^^ @type.builtin
+
+namespace Town.Houses
+^^^^^^^^^ @keyword.storage.type
+          ^^^^ @namespace
+               ^^^^^^ @namespace
+    enum Kind
+    ^^^^ @keyword.storage.type
+         ^^^^ @type
+        flat = "flat"
+        ^^^^ @type.enum.variant
+               ^^^^^^ @string
+        house
+        ^^^^^ @type.enum.variant
+    end enum
+    ^^^ @keyword.storage.type
+
+    interface Shape extends Base
+    ^^^^^^^^^ @keyword.storage.type
+              ^^^^^ @type
+                    ^^^^^^^ @keyword.storage.modifier
+                            ^^^^ @type
+        name as string
+        ^^^^ @variable.other.member
+             ^^ @keyword.operator
+        function area(side as float) as float
+        ^^^^^^^^ @keyword.function
+                 ^^^^ @function.method
+                      ^^^^ @variable.parameter
+                              ^^^^^ @type.builtin
+    end interface
+
+    @suite("houses")
+    ^^^^^^ @attribute
+           ^^^^^^^^ @string
+    class House extends Shape
+    ^^^^^ @keyword.storage.type
+          ^^^^^ @type
+        public name as string = "a"
+        ^^^^^^ @keyword.storage.modifier
+                       ^^^^^^ @variable
+                                ^^^ @string
+        private rooms = [] as Room[]
+        ^^^^^^^ @keyword.storage.modifier
+                ^^^^^ @variable.other.member
+                              ^^^^ @type
+        type as Kind
+        ^^^^ @variable.other.member
+
+        sub new(name as string)
+        ^^^ @keyword.function
+            ^^^ @constructor
+                ^^^^ @variable.parameter
+            super()
+            ^^^^^ @variable.builtin
+            m.name = name
+            ^ @variable.builtin
+        end sub
+        ^^^ @keyword.function
+
+        override function area(callback as function) as float
+        ^^^^^^^^ @keyword.storage.modifier
+                               ^^^^^^^^ @variable.parameter
+                                           ^^^^^^^^ @type.builtin
+            for each room in m.rooms
+            ^^^ @keyword.control.repeat
+                ^^^^ @keyword.control.repeat
+                     ^^^^ @variable
+                          ^^ @keyword.control.repeat
+                if room = invalid then continue for
+                ^^ @keyword.control.conditional
+                          ^^^^^^^ @constant.builtin
+                                  ^^^^ @keyword.control.conditional
+                                       ^^^^^^^^ @keyword.control.repeat
+            end for
+            ^^^ @keyword.control.repeat
+            text = `the ${m.name} of \n ${LIMIT}`
+            ^^^^ @variable
+                   ^^^^ @string
+                        ^ @punctuation.special
+                         ^ @punctuation.special
+                                  ^^ @string
+                                     ^^ @constant.character.escape
+                                                ^ @string
+            html = tag`a`
+            ^^^^ @variable
+                   ^^^ @function.macro
+                      ^^^ @string
+            found = /a+/i.exec(text)
+            ^^^^^ @variable
+                    ^^ @string.regexp
+                      ^ @operator
+                       ^^ @string.regexp
+                          ^^^^ @function.method
+            node@.show(text)
+            ^^^^ @variable
+                  ^^^^ @function.method
+            size = found ? Kind.flat : room ?? 0
+            ^^^^ @variable
+                         ^ @operator
+                                ^^^^ @variable.other.member
+                                     ^ @operator
+                                            ^^ @operator
+                                               ^ @constant.numeric.integer
+            print LINE_NUM
+            ^^^^^ @keyword
+                  ^^^^^^^^ @constant.builtin
+            return new Town.Room(size)
+            ^^^^^^ @keyword.control.return
+                   ^^^ @keyword.operator
+                            ^^^^ @constructor
+        end function
+    end class
+end namespace
