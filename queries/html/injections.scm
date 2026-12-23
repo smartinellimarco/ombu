@@ -1,0 +1,74 @@
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+
+((comment) @injection.content
+  (#set! injection.language "comment"))
+
+((script_element
+  (start_tag) @_start
+  (raw_text) @injection.content)
+  (#not-match? @_start "\\s(lang|type)\\s*=")
+  (#set! injection.language "javascript"))
+
+; <script type="text/typescript">, <script lang="ts">
+((script_element
+  (start_tag
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @injection.language)))
+  (raw_text) @injection.content)
+  (#any-of? @_name "lang" "type"))
+
+((script_element
+  (start_tag
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @_type)))
+  (raw_text) @injection.content)
+  (#eq? @_name "type")
+  (#any-of? @_type "" "application/ecmascript" "module" "text/babel" "text/ecmascript" "text/jsx")
+  (#set! injection.language "javascript"))
+
+((script_element
+  (start_tag
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @_type)))
+  (raw_text) @injection.content)
+  (#eq? @_name "type")
+  (#match? @_type "^(importmap|speculationrules|.*\\+json)$")
+  (#set! injection.language "json"))
+
+((style_element
+  (raw_text) @injection.content)
+  (#set! injection.language "css"))
+
+((attribute
+  (attribute_name) @_name
+  (quoted_attribute_value
+    (attribute_value) @injection.content))
+  (#eq? @_name "style")
+  (#set! injection.language "css"))
+
+((attribute
+  (attribute_name) @_name
+  (quoted_attribute_value
+    (attribute_value) @injection.content))
+  (#match? @_name "^on[a-z]+$")
+  (#set! injection.language "javascript"))
+
+((attribute
+  (attribute_name) @_name
+  (quoted_attribute_value
+    (attribute_value) @injection.content))
+  (#eq? @_name "pattern")
+  (#set! injection.language "regex"))
+
+((element
+  (start_tag
+    (tag_name) @_tag)
+  (text) @injection.content)
+  (#any-of? @_tag "py-repl" "py-script")
+  (#set! injection.language "python"))

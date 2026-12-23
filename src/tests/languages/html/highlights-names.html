@@ -1,0 +1,30 @@
+<!doctype html>
+  ^^^^^^^ @keyword.directive
+<!-- note -->
+^^^^ @comment.block
+<div class="a" id=b>text &nbsp;</div>
+^ @punctuation.bracket
+ ^^^ @tag
+     ^^^^^ @attribute
+          ^ @punctuation.delimiter
+            ^ @string
+                  ^ @string
+                   ^ @punctuation.bracket
+                         ^^^^^^ @constant.character.escape
+                               ^^ @punctuation.bracket
+<h1>One</h1><h2>Two</h2><title>T</title>
+    ^^^ @markup.heading.1
+                ^^^ @markup.heading.2
+                               ^ @markup.heading
+<a href="b.html">link</a><b>bold</b><em>it</em><code>raw</code><s>no</s>
+         ^^^^^^ @markup.link.url
+                 ^^^^ @markup.link.text
+                            ^^^^ @markup.bold
+                                        ^^ @markup.italic
+                                                     ^^^ @markup.raw.inline
+                                                                  ^^ @markup.strikethrough
+<img src=c.png />
+         ^^^^^ @markup.link.url
+               ^^ @punctuation.bracket
+<p></q></p>
+     ^ @tag

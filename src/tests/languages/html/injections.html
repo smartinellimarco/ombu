@@ -1,0 +1,23 @@
+<!-- TODO -->
+     ^^^^ @comment
+<script>let a;</script>
+        ^^^ @javascript
+<script type="module">let a;</script>
+                      ^^^ @javascript
+<script type="text/typescript">let a: B;</script>
+                               ^^^ @typescript
+<script lang="ts">let a: B;</script>
+                  ^^^ @typescript
+<script type="importmap">{ "a": 1 }</script>
+                            ^ @json
+<script type="application/ld+json">{ "a": 1 }</script>
+                                      ^ @json
+<script type="text/x-template"><p></p></script>
+                                ^ @html
+<style>p { color: red }</style>
+       ^ @css
+<p style="color: red" onclick="go()"></p>
+          ^^^^^ @css
+                               ^^ @javascript
+<input pattern="a+">
+                 ^ @regex

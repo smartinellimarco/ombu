@@ -1,0 +1,28 @@
+<!-- one -->
+^^^^^^^^^^^^ @comment.around
+^^^^^^^^^^^^ @comment.inside
+<div class="a">
+^ @fold +7
+^ @xml-element.around +7
+     ^^^^^^^^^ @entry.around
+           ^^^ @entry.inside
+  <h1>Title</h1>
+  ^ @xml-element.inside +5
+  ^^^^^^^^^^^^^^ @definition.section
+  ^^^^^^^^^^^^^^ @xml-element.around
+      ^^^^^ @name
+      ^^^^^ @xml-element.inside
+  <br>
+  ^ @fold +1
+  ^ @xml-element.around +1
+  <img src="b" />
+  ^^^^^^^^^^^^^^^ @xml-element.around
+       ^^^^^^^ @entry.around
+           ^^^ @entry.inside
+  <script>
+  ^ @fold +2
+  ^ @xml-element.around +2
+          ^ @xml-element.inside +2
+    let a;
+  </script>
+</div>
