@@ -1,12 +1,12 @@
 [
+  (arguments)
   (array)
   (block)
   (condition)
-  (gettext_string)
-  (layout_definition)
-  (menu_definition)
-  (menu_item)
-  (menu_section)
+  (group_definition)
+  (menu_block)
+  (parenthesized_expression)
+  (try_expression)
 ] @indent
 
 [

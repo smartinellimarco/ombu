@@ -1,19 +1,22 @@
 [
+  (arguments)
   (array)
   (block)
+  (cast_expression)
   (condition)
   (decorator)
-  (function)
-  (gettext_string)
-  (layout_definition)
-  (menu_definition)
-  (menu_item)
-  (menu_section)
+  (group_definition)
+  (menu_block)
+  (parenthesized_expression)
+  (try_expression)
+  (type_literal)
 ] @rainbow.scope
 
 [
   "("
   ")"
+  "<"
+  ">"
   "["
   "]"
   "{"

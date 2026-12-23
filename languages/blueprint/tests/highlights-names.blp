@@ -3,48 +3,163 @@
 using Gtk 4.0;
 ^^^^^ @keyword.control.import
       ^^^ @namespace
-          ^ @constant.numeric.float
+          ^^^ @constant.numeric.float
+translation-domain "lamps";
+^^^^^^^^^^^^^^^^^^ @keyword.control.import
+                   ^^^^^^^ @string
+
 template $MyWin : Adw.ApplicationWindow {
 ^^^^^^^^ @keyword.storage.type
-         ^^^^^^ @type
-                ^ @punctuation.delimiter
-                  ^^^ @type
+          ^^^^^ @type
+                  ^^^ @namespace
+                      ^^^^^^^^^^^^^^^^^ @type
   title: _("Hi\n");
   ^^^^^ @variable.other.member
          ^ @function.builtin
            ^^^ @string
               ^^ @constant.character.escape
+                ^ @string
   default-width: 100;
+  ^^^^^^^^^^^^^ @variable.other.member
                  ^^^ @constant.numeric.integer
-  xalign: 1.5;
-          ^^^ @constant.numeric.float
+  xalign: -1.5;
+  ^^^^^^ @variable.other.member
+          ^^^^ @constant.numeric.float
   visible: true;
+  ^^^^^^^ @variable.other.member
            ^^^^ @constant.builtin.boolean
   halign: center;
+  ^^^^^^ @variable.other.member
           ^^^^^^ @constant.builtin
-  label: bind other.text inverted;
+  input-hints: lowercase | spellcheck;
+  ^^^^^^^^^^^ @variable.other.member
+               ^^^^^^^^^ @constant.builtin
+                         ^ @operator
+                           ^^^^^^^^^^ @constant.builtin
+  model: lamps;
+  ^^^^^ @variable.other.member
+         ^^^^^ @variable
+  item-type: typeof<Gio.File>;
+  ^^^^^^^^^ @variable.other.member
+             ^^^^^^ @keyword.operator
+                    ^^^ @namespace
+                        ^^^^ @type
+  label: bind template.selected-item as <$Lamp>.name inverted;
+  ^^^^^ @variable.other.member
          ^^^^ @keyword.operator
-              ^^^^^ @variable
-                    ^^^^ @variable.other.member
-                         ^^^^^^^^ @keyword.operator
+              ^^^^^^^^ @variable.builtin
+                       ^^^^^^^^^^^^^ @variable.other.member
+                                     ^^ @keyword.operator
+                                          ^^^^ @type
+                                                ^^^^ @variable.other.member
+                                                     ^^^^^^^^ @keyword.operator
+  sensitive: bind $is_lit(template.power, 10) as <bool>;
+  ^^^^^^^^^ @variable.other.member
+             ^^^^ @keyword.operator
+                   ^^^^^^ @function
+                          ^^^^^^^^ @variable.builtin
+                                   ^^^^^ @variable.other.member
+                                          ^^ @constant.numeric.integer
+                                              ^^ @keyword.operator
+                                                  ^^^^ @type.builtin
+  text: bind try { item.text, "none" };
+  ^^^^ @variable.other.member
+        ^^^^ @keyword.operator
+             ^^^ @keyword.control.exception
+                   ^^^^ @variable.builtin
+                        ^^^^ @variable.other.member
+                              ^^^^^^ @string
+
   [titlebar]
-  ^ @attribute
    ^^^^^^^^ @attribute
   Gtk.HeaderBar header {
-  ^^^ @type
+  ^^^ @namespace
+      ^^^^^^^^^ @type
                 ^^^^^^ @variable
-    styles ["flat"]
+    styles ["flat", "dim"]
     ^^^^^^ @keyword
-    clicked => $on_click() swapped;
+            ^^^^^^ @string
+                    ^^^^^ @string
+    clicked => $on_click(other) swapped;
     ^^^^^^^ @label
             ^^ @operator
-               ^ @punctuation.special
                 ^^^^^^^^ @function
-                           ^^^^^^^ @keyword.operator
+                         ^^^^^ @variable
+                                ^^^^^^^ @keyword.operator
+    notify::text => $on_text();
+    ^^^^^^ @label
+            ^^^^ @label
+                 ^^ @operator
+                     ^^^^^^^ @function
     layout { row: 1; }
     ^^^^^^ @keyword
+             ^^^ @variable.other.member
+                  ^ @constant.numeric.integer
   }
+
+  [action response=ok default]
+   ^^^^^^ @attribute
+          ^^^^^^^^ @attribute
+                  ^ @operator
+                   ^^ @attribute
+                      ^^^^^^^ @attribute
+  Button {}
+  ^^^^^^ @type
+
+  child: Box {
+  ^^^^^ @variable.other.member
+         ^^^ @type
+    accessibility { labelled-by: [a, b]; }
+    ^^^^^^^^^^^^^ @keyword
+                    ^^^^^^^^^^^ @variable.other.member
+                                  ^ @variable
+                                     ^ @variable
+  };
+
+  Adw.Breakpoint {
+  ^^^ @namespace
+      ^^^^^^^^^^ @type
+    condition ("max-width: 500sp")
+    ^^^^^^^^^ @keyword
+               ^^^^^^^^^^^^^^^^^^ @string
+    setters { header.visible: false; }
+    ^^^^^^^ @keyword
+              ^^^^^^ @variable
+                     ^^^^^^^ @variable.other.member
+                              ^^^^^ @constant.builtin.boolean
+  }
+
+  Adw.AlertDialog {
+  ^^^ @namespace
+      ^^^^^^^^^^^ @type
+    responses [cancel: _("Cancel"), delete: C_("verb", "Delete") destructive disabled,]
+    ^^^^^^^^^ @keyword
+               ^^^^^^ @variable.other.member
+                       ^ @function.builtin
+                         ^^^^^^^^ @string
+                                    ^^^^^^ @variable.other.member
+                                            ^^ @function.builtin
+                                               ^^^^^^ @string
+                                                       ^^^^^^^^ @string
+                                                                 ^^^^^^^^^^^ @keyword.storage.modifier
+                                                                             ^^^^^^^^ @keyword.storage.modifier
+  }
+
+  Scale { marks [mark (-1, bottom, _("low"))] }
+  ^^^^^ @type
+          ^^^^^ @keyword
+                 ^^^^ @function
+                       ^^ @constant.numeric.integer
+                           ^^^^^^ @constant.builtin
+                                   ^ @function.builtin
+                                     ^^^^^ @string
+  factory: BuilderListItemFactory { template ListItem {} };
+  ^^^^^^^ @variable.other.member
+           ^^^^^^^^^^^^^^^^^^^^^^ @type
+                                    ^^^^^^^^ @keyword.storage.type
+                                             ^^^^^^^^ @type
 }
+
 menu main {
 ^^^^ @keyword.storage.type
      ^^^^ @variable
@@ -52,7 +167,19 @@ menu main {
   ^^^^^^^ @keyword
     item { label: "a"; }
     ^^^^ @keyword
+           ^^^^^ @variable.other.member
+                  ^^^ @string
+    item (_("Quit"), "app.quit")
+    ^^^^ @keyword
+          ^ @function.builtin
+            ^^^^^^ @string
+                     ^^^^^^^^^^ @string
   }
+  submenu more { label: "b"; }
+  ^^^^^^^ @keyword
+          ^^^^ @variable
+                 ^^^^^ @variable.other.member
+                        ^^^ @string
 }
 /* d */
 ^^^^^^^ @comment.block

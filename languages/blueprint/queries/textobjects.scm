@@ -3,9 +3,9 @@
     (block) @class.inside)
   (object_definition
     (block) @class.inside)
+  (menu_definition
+    (menu_block) @class.inside)
 ] @class.around
-
-(menu_definition) @class.around
 
 [
   (property_definition)
@@ -13,7 +13,6 @@
 ] @entry.around
 
 (property_definition
-  (property_name)
   ":"
   .
   (_) @entry.inside)
@@ -22,6 +21,11 @@
   ((_) @entry.inside
     .
     ","? @entry.around) @entry.around)
+
+(arguments
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
 
 (comment) @comment.inside
 

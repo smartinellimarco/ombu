@@ -2,8 +2,6 @@
   (array)
   (block)
   (comment)
-  (layout_definition)
-  (menu_definition)
-  (menu_item)
-  (menu_section)
+  (group_definition)
+  (menu_block)
 ] @fold
