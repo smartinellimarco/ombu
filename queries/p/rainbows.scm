@@ -1,0 +1,47 @@
+[
+  (anon_event_handler)
+  (cast_expr)
+  (compound_stmt)
+  (ctor_expr)
+  (ctor_stmt)
+  (enum_type_def_decl)
+  (foreach_stmt)
+  (foreign_fun_decl)
+  (fun_call_expr)
+  (fun_call_stmt)
+  (function_body)
+  (if_stmt)
+  (implementation_decl)
+  (insert_stmt)
+  (keyword_expr)
+  (machine_body)
+  (map_or_seq_lvalue)
+  (map_type)
+  (named_tuple_expr)
+  (named_tuple_type)
+  (p_fun_decl)
+  (paren_expr)
+  (paren_module_expr)
+  (primitive_module_expr)
+  (proof_body)
+  (receive_stmt)
+  (refinement_test_decl)
+  (safety_test_decl)
+  (seq_access_expr)
+  (seq_type)
+  (set_type)
+  (state_decl)
+  (string_expr)
+  (tuple_type)
+  (unnamed_tuple_expr)
+  (while_stmt)
+] @rainbow.scope
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @rainbow.bracket
