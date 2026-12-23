@@ -2,7 +2,7 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use ropey::Rope;
+use ropey::{LineType, Rope};
 use tree_sitter::{InputEdit, Node, Range};
 
 use crate::kept::Fact;
@@ -28,14 +28,18 @@ pub(crate) struct Injection {
 struct Content {
     from: usize,
     to: usize,
+    kind: u16,
     holes: Vec<(usize, usize)>,
 }
 
-// The stretches that read as one: those of a match, or those of every match of a combined pattern.
+// The stretches that read as one: those of a match, or of the matches of a combined pattern, all of
+// them, those of one same node, or those whose lines follow one another from the first.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 enum Group {
     Match(usize),
     Pattern(usize, Arc<str>),
+    Parent(usize, Arc<str>, usize),
+    Lines(usize, Arc<str>, usize),
 }
 
 struct Stretch<'a> {
@@ -58,7 +62,7 @@ impl Fact for Injection {
                 holes(f.node, says("injection.include-unnamed-children"))
             };
 
-            contents.push(Content { from: f.from, to: f.to, holes });
+            contents.push(Content { from: f.from, to: f.to, kind: f.node.kind_id(), holes });
         }
 
         out.push(Injection { contents, pattern: found.pattern, name: name.into() });
@@ -84,11 +88,12 @@ impl Fact for Injection {
 // it.
 pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: &mut BTreeSet<String>) -> Vec<Part> {
     let Some(query) = layer.language.query("injections") else { return Vec::new() };
+    let root = layer.tree.root_node();
     let mut stretches = Vec::new();
 
     for (i, injection) in layer.injections.facts().iter().enumerate() {
         match languages.get(&*injection.name) {
-            Some(Some(_)) => stretches.extend(stretches_of(query, i, injection)),
+            Some(Some(_)) => stretches.extend(stretches_of(query, root, i, injection)),
             Some(None) => {}
             None => {
                 missing.insert(injection.name.to_string());
@@ -97,6 +102,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     }
 
     stretches.sort_by_key(|s| (Reverse(s.pattern), s.content.from, Reverse(s.content.to)));
+    join_lines(&mut stretches, text);
 
     let mut taken: BTreeMap<usize, usize> = BTreeMap::new();
     let mut parts: BTreeMap<Group, Part> = BTreeMap::new();
@@ -104,7 +110,14 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     for Stretch { group, name, content, .. } in stretches {
         let mut free = Vec::new();
 
-        for (from, to) in pieces(content, &layer.ranges) {
+        // A comment has the break of its line or doesn't, as each grammar likes. What is read with others
+        // has it.
+        let to = match group {
+            Group::Match(_) => content.to,
+            _ => text::after_break(text, content.to),
+        };
+
+        for (from, to) in pieces(content, to, &layer.ranges) {
             free.extend(left(&taken, from, to));
         }
 
@@ -144,19 +157,52 @@ fn named(query: &Query, m: &Match, text: &Rope) -> Option<String> {
     query.setting(m.pattern, "injection.language")?.value.clone()
 }
 
-fn stretches_of<'a>(query: &Query, i: usize, injection: &'a Injection) -> Vec<Stretch<'a>> {
+fn stretches_of<'a>(query: &Query, root: Node, i: usize, injection: &'a Injection) -> Vec<Stretch<'a>> {
     let Injection { contents, pattern, name } = injection;
-    let group = match query.setting(*pattern, "injection.combined") {
-        Some(_) => Group::Pattern(*pattern, name.clone()),
-        None => Group::Match(i),
-    };
+    let combined = query.setting(*pattern, "injection.combined").map(|setting| setting.value.as_deref());
     let mut out = Vec::new();
 
     for content in contents {
-        out.push(Stretch { pattern: *pattern, group: group.clone(), name, content });
+        let group = match combined {
+            Some(Some("lines")) => Group::Lines(*pattern, name.clone(), content.from),
+            Some(Some("parent")) => Group::Parent(*pattern, name.clone(), content.parent(root)),
+            Some(_) => Group::Pattern(*pattern, name.clone()),
+            None => Group::Match(i),
+        };
+
+        out.push(Stretch { pattern: *pattern, group, name, content });
     }
 
     out
+}
+
+// The lines that follow one another take the group of the first.
+fn join_lines(stretches: &mut [Stretch], text: &Rope) {
+    let line = |at| text.byte_to_line_idx(at, LineType::LF);
+
+    for i in 1..stretches.len() {
+        let (before, after) = stretches.split_at_mut(i);
+        let (last, next) = (&before[i - 1], &mut after[0]);
+        let (Group::Lines(a, x, _), Group::Lines(b, y, _)) = (&last.group, &next.group) else { continue };
+        let follows = line(next.content.from) <= line(last.content.to.saturating_sub(1)) + 1;
+
+        if a == b && x == y && follows {
+            next.group = last.group.clone();
+        }
+    }
+}
+
+impl Content {
+    // The node it is in. Its kind tells it from a child as long as it is.
+    fn parent(&self, root: Node) -> usize {
+        let mut node = root.descendant_for_byte_range(self.from, self.to);
+
+        while let Some(inner) = node.filter(|node| node.kind_id() != self.kind) {
+            node = inner.parent();
+        }
+
+        node.and_then(|node| node.parent()).map_or(0, |parent| parent.id())
+    }
 }
 
 // What is left from `from` to `to` without what is taken.
@@ -192,8 +238,8 @@ fn holes(node: Node, only_named: bool) -> Vec<(usize, usize)> {
     holes
 }
 
-fn pieces(content: &Content, within: &[Range]) -> Vec<(usize, usize)> {
-    let &Content { from, to, ref holes } = content;
+fn pieces(content: &Content, to: usize, within: &[Range]) -> Vec<(usize, usize)> {
+    let &Content { from, ref holes, .. } = content;
     let mut out = Vec::new();
     let first = within.partition_point(|range| range.end_byte <= from);
 

@@ -108,3 +108,18 @@ pub(crate) fn moved(at: usize, edit: &InputEdit) -> usize {
 
     at.min(edit.new_end_byte.max(edit.start_byte))
 }
+
+// Where the break of a line that ends at `at` does. What has it already ends where it does.
+pub(crate) fn after_break(text: &Rope, at: usize) -> usize {
+    if at > 0 && text.byte(at - 1) == b'\n' {
+        return at;
+    }
+
+    let mut next = text.slice(at..).chars();
+
+    match (next.next(), next.next()) {
+        (Some('\n'), _) => at + 1,
+        (Some('\r'), Some('\n')) => at + 2,
+        _ => at,
+    }
+}

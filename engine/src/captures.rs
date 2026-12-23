@@ -6,6 +6,7 @@ use ropey::Rope;
 use crate::layer::Layer;
 use crate::query::Setting;
 use crate::syntax::Syntax;
+use crate::text;
 
 pub struct Capture<'a> {
     pub name: &'a str,
@@ -35,7 +36,7 @@ impl Syntax {
             }
 
             for (order, capture) in captures.into_iter().enumerate() {
-                if !is_covered(&inside, capture.from, capture.to) {
+                if !is_covered(&inside, text, capture.from, capture.to) {
                     found.push((layer.depth, order, capture));
                 }
             }
@@ -135,11 +136,12 @@ impl Layer {
 
 // Inside a stretch of another language only that language speaks. What spans the whole stretch is
 // about it, and stays under.
-fn is_covered(inside: &[(usize, usize)], from: usize, to: usize) -> bool {
+fn is_covered(inside: &[(usize, usize)], text: &Rope, from: usize, to: usize) -> bool {
     let next = inside.partition_point(|&(start, _)| start <= from);
     let Some(&(start, end)) = next.checked_sub(1).and_then(|i| inside.get(i)) else { return false };
+    let is_whole = from == start && text::after_break(text, to) >= end;
 
-    to <= end && (start, end) != (from, to)
+    to <= end && !is_whole
 }
 
 fn pair(setting: &Setting) -> (&str, Option<&str>) {

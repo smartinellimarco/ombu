@@ -120,7 +120,9 @@ the stretch is:
 
 | Setting | What |
 |---|---|
-| `injection.combined` | all the ones of the pattern are one text |
+| `injection.combined` | all the ones of the pattern are one text, as the HTML of a template is |
+| `injection.combined "parent"` | the ones in one same node are, as the pieces of a string with an interpolation |
+| `injection.combined "lines"` | the ones whose lines follow one another are, as those of a `///` comment |
 | `injection.include-children` | the text of its children is of it too |
 | `injection.include-unnamed-children` | the one of the children with no name is |
 

@@ -129,6 +129,28 @@ fn a_combined_pattern_reads_every_match_as_one_text() {
 
     assert_eq!(layers(&syntax), [("json".into(), vec![(5, 8), (15, 17)])]);
     assert_eq!(captures(&syntax, &text, "folds"), ["a:[1,' y = '2]"]);
+    assert_eq!(syntax.captures(&text, "folds", 10, 11).len(), 1, "between its stretches too");
+}
+
+#[test]
+fn a_pattern_combined_by_its_parent_reads_what_one_node_has_as_one_text() {
+    let source = r#"((arguments (number) @injection.content) (#set! injection.language "json") (#set! injection.combined "parent"))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let (_, syntax) = fresh("f(1, 2) g(3)", "lua", &languages(&[&lua, &language("json", &[])]));
+
+    assert_eq!(layers(&syntax), [("json".into(), vec![(2, 3), (5, 6)]), ("json".into(), vec![(10, 11)])]);
+}
+
+#[test]
+fn a_pattern_combined_by_lines_reads_the_ones_that_follow_one_another_with_their_breaks() {
+    let source = r#"((comment_content) @injection.content (#set! injection.language "json") (#set! injection.combined "lines"))"#;
+    let lua = language("lua", &[("injections", source), ("highlights", "(comment_content) @doc")]);
+    let known = languages(&[&lua, &language("json", &[("folds", "(array) @a")])]);
+    let (text, syntax) = fresh("-- [1,\n-- 2]\n\n-- [3]", "lua", &known);
+
+    assert_eq!(layers(&syntax), [("json".into(), vec![(2, 7), (9, 13)]), ("json".into(), vec![(16, 20)])]);
+    assert_eq!(captures(&syntax, &text, "folds"), ["a:[1,\n-- 2]", "a:[3]"]);
+    assert_eq!(captures(&syntax, &text, "highlights").len(), 3, "what has it whole is about it");
 }
 
 #[test]
