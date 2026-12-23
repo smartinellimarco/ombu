@@ -1,0 +1,17 @@
+//- TODO
+    ^^^^ @comment
+p= a
+   ^ @javascript
+script.
+  let a = 1;
+  ^^^ @javascript
+style.
+  a { color: red }
+  ^ @css
+div
+  :markdown-it
+    # x
+    ^^^ @markdown
+  a(:b="c", href="d")
+        ^ @javascript
+                  ^ @pug

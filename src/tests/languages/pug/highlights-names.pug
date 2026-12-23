@@ -1,0 +1,65 @@
+doctype html
+^^^^^^^ @keyword.directive
+        ^^^^ @keyword.directive
+include a.pug
+^^^^^^^ @keyword.control.import
+       ^^^^^^ @string.special.path
+//- hidden
+^^^^^^^^^^ @comment.line
+mixin foo(a, b)
+^^^^^ @keyword.function
+      ^^^ @function
+         ^ @punctuation.bracket
+          ^ @variable.parameter
+           ^ @punctuation.delimiter
+  p= a
+   ^ @punctuation.special
+html(lang="en")
+^^^^ @tag
+     ^^^^ @attribute
+         ^ @operator
+          ^^^^ @string
+  title #{title} x
+        ^^ @punctuation.special
+               ^ @punctuation.special
+  body.a#c
+      ^^ @label
+        ^^ @label
+    if user
+    ^^ @keyword.control.conditional
+      p hi
+    else
+    ^^^^ @keyword.control.conditional
+      p b
+    each v in [1, 2]
+    ^^^^ @keyword.control.repeat
+           ^^ @keyword.control.repeat
+      li= v
+    while n < 3
+    ^^^^^ @keyword.control.repeat
+      li= n
+    case x
+    ^^^^ @keyword.control.conditional
+      when 1
+      ^^^^ @keyword.control.conditional
+        p a
+    +foo("a")
+    ^ @operator
+     ^^^ @function
+    block content
+    ^^^^^ @keyword
+          ^^^^^^^ @label
+    - var q = 1
+    ^ @punctuation.special
+    p!= raw
+     ^^ @punctuation.special
+    img(src='b')/
+                ^ @punctuation.bracket
+    :markdown-it
+    ^ @punctuation.delimiter
+     ^^^^^^^^^^^ @function.macro
+      # x
+    | piped
+    ^ @punctuation.delimiter
+    a(href="x"): span
+               ^ @punctuation.delimiter

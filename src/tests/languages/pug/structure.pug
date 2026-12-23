@@ -1,0 +1,33 @@
+mixin a(b, c)
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+      ^ @name
+        ^ @parameter.inside
+        ^^ @parameter.around
+           ^ @parameter.around
+           ^ @parameter.inside
+  p= b
+^^^^^^ @function.inside
+  ^^^^ @xml-element.around
+// d
+^^^^ @comment.around
+^^^^ @comment.inside
+e(f="g", h)
+^ @fold +1
+^ @xml-element.around +1
+  ^^^^^ @entry.around
+  ^^^^^ @parameter.inside
+  ^^^^^^ @parameter.around
+    ^^^ @entry.inside
+         ^ @parameter.around
+         ^ @parameter.inside
+  i j
+^^^^^ @xml-element.inside
+  ^^^ @xml-element.around
+block k
+^ @definition.section +1
+^ @fold +1
+      ^ @name
+  l m
+  ^^^ @xml-element.around
