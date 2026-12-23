@@ -62,8 +62,8 @@ The [queries of tree-sitter](https://tree-sitter.github.io/tree-sitter/using-par
 A first line of `; inherits: a,b` puts before a file the ones of the same kind of `a` and `b`. The
 later pattern wins over the earlier, and the inner node over the outer.
 
-Besides `#eq?`, `#match?`, `#any-of?`, `#is-not? local` and their `any-` and `not-`, which are of
-tree-sitter, there are these, each with a `not-` too:
+Besides `#eq?`, `#match?`, `#any-of?` and `#is-not? local`, which are of tree-sitter, there are these.
+All have a `not-` too, and when a capture has many nodes, it is true when it is of each of them:
 
 | Predicate | True when |
 |---|---|

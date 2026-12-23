@@ -12,7 +12,7 @@ module.exports = grammar(upstream, {
 
   // `# escape=` says which sign continues a line, and only the scanner can remember it. It also knows that
   // a comment after one doesn't end the instruction.
-  externals: ($, original) => original.concat([$.line_continuation, $._escape_directive, $._skipped_newline]),
+  externals: ($, original) => original.concat([$.line_continuation, $._escape_directive, $._skipped_newline, $._blank]),
 
   extras: ($, original) => original.concat([$._skipped_newline]),
 
@@ -99,6 +99,7 @@ module.exports = grammar(upstream, {
     _shell_text: $ =>
       choice(
         $.heredoc_marker,
+        $._blank,
         ...[/[^\\\n<`]+/, /<+/, "`", /\\[^\n]?/].map(text => token.immediate(prec(1, text))),
       ),
   },

@@ -11,17 +11,18 @@ diff --git a/src/scanner.c b/src/scanner.c
      unsigned heredoc_count;
      char *heredocs[MAX_HEREDOCS];
  } scanner_state;
-@@ -21,6 +24,9 @@
+@@ -21,6 +24,10 @@
      HEREDOC_END,
      HEREDOC_NL,
      ERROR_SENTINEL,
 +    LINE_CONTINUATION,
 +    ESCAPE_DIRECTIVE,
 +    SKIPPED_NEWLINE,
++    BLANK,
  };
  
  void *tree_sitter_dockerfile_external_scanner_create() {
-@@ -50,6 +56,8 @@
+@@ -50,6 +57,8 @@
      unsigned pos = 0;
      buffer[pos++] = state->in_heredoc;
      buffer[pos++] = state->stripping_heredoc;
@@ -30,7 +31,7 @@ diff --git a/src/scanner.c b/src/scanner.c
  
      for (unsigned i = 0; i < state->heredoc_count; i++) {
          // Add the ending null byte to the length since we'll have to copy it as
-@@ -86,11 +94,15 @@
+@@ -86,11 +95,15 @@
      if (length == 0) {
          state->in_heredoc = false;
          state->stripping_heredoc = false;
@@ -46,12 +47,10 @@ diff --git a/src/scanner.c b/src/scanner.c
  
          unsigned heredoc_count = 0;
          for (unsigned i = 0; i < MAX_HEREDOCS; i++) {
-@@ -118,6 +130,71 @@
-     while (lexer->lookahead != '\0' && lexer->lookahead != '\n' &&
-            iswspace(lexer->lookahead))
+@@ -120,6 +133,71 @@
          lexer->advance(lexer, true);
-+}
-+
+ }
+ 
 +static void skip_blanks(TSLexer *lexer) {
 +    while (lexer->lookahead == ' ' || lexer->lookahead == '\t' ||
 +           lexer->lookahead == '\r')
@@ -115,10 +114,12 @@ diff --git a/src/scanner.c b/src/scanner.c
 +    lexer->advance(lexer, false);
 +    lexer->result_symbol = ESCAPE_DIRECTIVE;
 +    return true;
- }
- 
++}
++
  static bool scan_marker(scanner_state *state, TSLexer *lexer) {
-@@ -131,6 +208,10 @@
+     skip_whitespace(lexer);
+ 
+@@ -131,6 +209,10 @@
          return false;
      lexer->advance(lexer, false);
  
@@ -129,7 +130,7 @@ diff --git a/src/scanner.c b/src/scanner.c
      bool stripping = false;
      if (lexer->lookahead == '-') {
          stripping = true;
-@@ -186,6 +267,10 @@
+@@ -186,6 +268,10 @@
          lexer->advance(lexer, false);
      }
  
@@ -140,13 +141,21 @@ diff --git a/src/scanner.c b/src/scanner.c
      if (del_idx == 0) {
          lexer->result_symbol = HEREDOC_MARKER;
          return true;
-@@ -286,7 +371,30 @@
+@@ -286,7 +372,38 @@
  bool tree_sitter_dockerfile_external_scanner_scan(void *payload, TSLexer *lexer,
                                                    const bool *valid_symbols) {
      scanner_state *state = payload;
 +    bool is_content = valid_symbols[ERROR_SENTINEL] ? state->in_heredoc
 +                                                    : valid_symbols[HEREDOC_LINE];
  
++    // In a command it is what divides its words
++    if (valid_symbols[BLANK] && !valid_symbols[ERROR_SENTINEL] &&
++        (lexer->lookahead == ' ' || lexer->lookahead == '\t')) {
++        skip_blanks(lexer);
++        lexer->result_symbol = BLANK;
++        return true;
++    }
++
 +    if (!is_content) {
 +        skip_whitespace(lexer);
 +
