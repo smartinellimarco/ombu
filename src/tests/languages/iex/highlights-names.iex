@@ -1,0 +1,7 @@
+iex> 1 + 1
+^^^^ @punctuation.special
+2
+iex(2)> raise "x"
+^^^^^^^ @punctuation.special
+** (RuntimeError) x
+^^^^^^^^^^^^^^^^^^^ @keyword.control.exception

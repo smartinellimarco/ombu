@@ -1,0 +1,4 @@
+iex> 1
+^ @entry.around +1
+^^^^^^ @entry.inside
+1

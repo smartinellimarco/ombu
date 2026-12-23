@@ -1,0 +1,11 @@
+iex> 1 + 1
+     ^ @elixir
+2
+iex(2)> x = %{
+            ^^ @elixir
+...>   a: 1
+       ^^ @elixir
+...> }
+     ^ @elixir
+%{a: 1}
+  ^^ @elixir
