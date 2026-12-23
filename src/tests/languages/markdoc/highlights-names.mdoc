@@ -1,0 +1,29 @@
+# Hi {% $a.b[0] %}
+     ^^ @punctuation.special
+        ^ @punctuation.special
+         ^ @variable
+           ^ @variable.other.member
+             ^ @constant.numeric.integer
+                ^^ @punctuation.special
+{% callout type="note" x=true #id .cls %}
+   ^^^^^^^ @tag
+           ^^^^ @attribute
+               ^ @operator
+                ^^^^^^ @string
+                         ^^^^ @constant.builtin.boolean
+                              ^ @label
+                               ^^ @label
+                                   ^^^ @label
+text
+{% /callout %}
+   ^ @punctuation.special
+    ^^^^^^^ @tag
+{% if equals($x, 1) %}a{% else /%}b{% /if %}
+   ^^ @keyword.control.conditional
+      ^^^^^^ @function.builtin
+                          ^^^^ @keyword.control.conditional
+                               ^ @punctuation.special
+                                       ^^ @keyword.control.conditional
+{% image src=[1, {a: null}] /%}
+                  ^ @variable.other.member
+                     ^^^^ @constant.builtin
