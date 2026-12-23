@@ -1,0 +1,4 @@
+// TODO
+   ^^^^ @comment
+a.matches("b+")
+           ^ @regex

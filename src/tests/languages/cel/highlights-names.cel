@@ -1,0 +1,31 @@
+// note
+^^^^^^^ @comment.line
+a.b.c(1, 2u) && size("x") > 1.5
+^ @variable
+  ^ @variable.other.member
+    ^ @function.method
+      ^ @constant.numeric.integer
+         ^^ @constant.numeric.integer
+             ^^ @operator
+                ^^^^ @function.builtin
+                     ^^^ @string
+                          ^ @operator
+                            ^^^ @constant.numeric.float
+|| (!x ? true : -y) in A.B{f: 0x1F, g: r"a"} == null
+^^ @operator
+    ^ @operator
+       ^ @operator
+         ^^^^ @constant.builtin.boolean
+              ^ @operator
+                ^ @operator
+                    ^^ @keyword.operator
+                       ^ @namespace
+                         ^ @type
+                           ^ @variable.other.member
+                              ^^^^ @constant.numeric.integer
+                                       ^ @string
+                                             ^^ @operator
+                                                ^^^^ @constant.builtin
+|| l.exists(i, i > int(1))
+     ^^^^^^ @function.builtin
+                   ^^^ @function.builtin
