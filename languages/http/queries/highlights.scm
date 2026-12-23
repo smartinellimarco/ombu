@@ -87,3 +87,6 @@
 
 (header
   ":" @punctuation.delimiter)
+
+(variable
+  argument: (_) @variable.parameter)

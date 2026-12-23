@@ -251,3 +251,8 @@
   "("
   ")"
 ] @punctuation.bracket
+
+; tall:bias=50
+(layout_options) @variable.parameter
+
+(ease) @function.builtin

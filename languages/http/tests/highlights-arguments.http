@@ -1,0 +1,10 @@
+GET https://a.b/{{$dotenv X}}
+^^^ @keyword
+    ^^^^^^^^^^^^ @string.special.url
+                  ^^^^^^^ @variable.builtin
+                          ^ @variable.parameter
+Accept: {{$randomInt 1 5}}
+^^^^^^ @variable.other.member
+          ^^^^^^^^^^ @variable.builtin
+                     ^ @variable.parameter
+                       ^ @variable.parameter

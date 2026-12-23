@@ -1,0 +1,7 @@
+Emacs.empty:
+^^^^^ @namespace
+      ^^^^^ @variable.other.member
+Emacs.a: 1
+^^^^^ @namespace
+      ^ @variable.other.member
+         ^ @constant.numeric.integer

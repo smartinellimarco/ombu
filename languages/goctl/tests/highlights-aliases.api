@@ -1,0 +1,15 @@
+type (
+^^^^ @keyword.storage.type
+    B = int
+    ^ @type
+      ^ @operator
+        ^^^ @type.builtin
+    C []string
+    ^ @type
+        ^^^^^^ @type.builtin
+)
+type E = []string
+^^^^ @keyword.storage.type
+     ^ @type
+       ^ @operator
+           ^^^^^^ @type.builtin
