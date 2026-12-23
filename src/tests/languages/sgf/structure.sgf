@@ -1,0 +1,13 @@
+(;A[b]C[d][e]
+^ @class.around +1
+^ @fold +1
+ ^ @class.inside +1
+  ^^^^ @entry.around
+   ^^^ @entry.inside
+      ^^^^^^^ @entry.around
+       ^^^^^^ @entry.inside
+(;B[f]))
+^^^^^^^ @class.around
+ ^^^^^ @class.inside
+  ^^^^ @entry.around
+   ^^^ @entry.inside

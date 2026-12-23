@@ -1,0 +1,13 @@
+(;FF[4]PB[Black]C[a b]
+^ @punctuation.bracket
+ ^ @punctuation.delimiter
+  ^^ @variable.other.member
+    ^ @punctuation.bracket
+     ^ @constant.numeric
+      ^ @punctuation.bracket
+          ^^^^^ @string
+                  ^^^ @comment.block
+;B[pd]AB[aa][bb])
+ ^ @keyword
+   ^^ @constant
+         ^^ @constant
