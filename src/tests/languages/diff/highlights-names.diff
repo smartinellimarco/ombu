@@ -1,0 +1,24 @@
+diff --git a/x b/x
+^^^^^^^^^^^ @markup.bold
+index 1234567..89abcde 100644
+^^^^^ @keyword
+      ^^^^^^^ @constant
+               ^^^^^^^ @constant
+                       ^^^^^^ @constant.numeric.integer
+similarity index 90%
+^^^^^^^^^^^^^^^^^ @label
+                 ^^ @constant.numeric.integer
+rename from a
+^^^^^^^^^^^^ @label
+            ^ @string.special.path
+--- a/x
+^^^^ @diff.minus
++++ b/x
+^^^^ @diff.plus
+@@ -1,2 +1,2 @@ int main
+^^^^^^^^^^^^^^^^^^^^^^^^ @attribute
+ a
+-b
+^^ @diff.minus
++c
+^^ @diff.plus
