@@ -1,0 +1,6 @@
+a.txt			b.txt
+        ^^^^^ @entry.inside
+fotos/one\ two.jpg	fotos/2026/one.jpg
+                   ^^^^^^^^^^^^^^^^^^ @entry.inside
+last
+^^^^ @entry.inside

@@ -1,0 +1,12 @@
+a.txt			b.txt
+^^^^^ @comment
+        ^^^^^ @string
+fotos/one\ two.jpg	fotos/2026/one.jpg
+^^^^^^ @string.special.path
+      ^^^ @comment
+         ^^ @constant.character.escape
+           ^^^^^^^ @comment
+                   ^^^^^^^^^^^ @string.special.path
+                              ^^^^^^^ @string
+last
+^^^^ @string

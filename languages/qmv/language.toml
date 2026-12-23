@@ -1,2 +1,6 @@
-files = ["/tmp/qmv*"]
-indent = { width = 8, unit = "        " }
+files = ["/tmp/qcp*", "/tmp/qmv*", "T/qcp*", "T/qmv*"]
+indent = { width = 8, unit = "\t" }
+
+[grammar]
+name = "qmv"
+license = "MIT"
