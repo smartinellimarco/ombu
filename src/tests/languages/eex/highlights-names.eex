@@ -1,0 +1,9 @@
+<%# note %>
+^^^^^^^^ @comment.block
+<%= if @a do %>
+^^^ @punctuation.special
+             ^^ @punctuation.special
+<% end %>
+^^ @punctuation.special
+<%% q %>
+^^^ @constant.character.escape

@@ -1,0 +1,14 @@
+<%# TODO %>
+    ^^^^ @comment
+<%= if @a do %>
+    ^^ @elixir
+       ^^ @elixir
+          ^^ @elixir
+  <b><%= @b %></b>
+   ^ @html
+         ^^ @elixir
+<% else %>
+   ^^^^ @elixir
+  x
+<% end %>
+   ^^^ @elixir
