@@ -1,0 +1,16 @@
+^(%a+)[^a-z_]*.%.$
+^ @operator
+ ^ @punctuation.bracket
+  ^^ @constant.character.escape
+    ^ @operator
+     ^ @punctuation.bracket
+      ^ @punctuation.bracket
+       ^ @operator
+        ^ @constant.character
+         ^ @operator
+          ^ @constant.character
+            ^ @punctuation.bracket
+             ^ @operator
+              ^ @constant.character
+               ^^ @constant.character.escape
+                 ^ @operator
