@@ -8,7 +8,6 @@
   (curly_group)
   (curly_group_key_value)
   (displayed_equation)
-  (generic_environment)
   (listing_environment)
   (luacode_environment)
   (math_environment)
@@ -18,6 +17,13 @@
   (sagesilent_environment)
   (verbatim_environment)
 ] @indent
+
+; What is in the document starts at the margin
+((generic_environment
+  (begin
+    name: (_
+      (_) @_name))) @indent
+  (#not-eq? @_name "document"))
 
 [
   "]"
@@ -29,10 +35,15 @@
   (source_code)
 ] @opaque
 
-[
-  (end)
-  "\\]"
-] @outdent
+"\\]" @outdent
+
+((end
+  name: (_
+    (_) @_name)) @outdent
+  (#not-eq? @_name "document"))
 
 (ERROR
-  (begin) @indent @extend)
+  (begin
+    name: (_
+      (_) @_name)) @indent @extend
+  (#not-eq? @_name "document"))
