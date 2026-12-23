@@ -38,3 +38,6 @@
   (function_item
     (function
       name: (identifier) @name)) @definition.method)
+
+(macro_definition
+  name: (identifier) @name) @definition.macro

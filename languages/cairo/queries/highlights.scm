@@ -419,6 +419,43 @@
   ]
   "!" @function.macro)
 
+"macro" @keyword.function
+
+(macro_definition
+  name: (identifier) @function.macro)
+
+(metavariable) @variable.parameter
+
+((metavariable) @variable.builtin
+  (#any-of? @variable.builtin "$callsite" "$defsite"))
+
+(fragment_specifier) @type
+
+[
+  (token_repetition)
+  (token_repetition_pattern)
+] @punctuation.delimiter
+
+(token_repetition
+  [
+    "$"
+    "("
+    ")"
+    "*"
+    "+"
+    "?"
+  ] @punctuation.special)
+
+(token_repetition_pattern
+  [
+    "$"
+    "("
+    ")"
+    "*"
+    "+"
+    "?"
+  ] @punctuation.special)
+
 (attribute
   (identifier) @attribute
   arguments: (token_tree (identifier) @type)

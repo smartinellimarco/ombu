@@ -19,7 +19,11 @@
   (tuple_expression)
   (array_expression)
 
+  (macro_definition)
+  (token_repetition)
+  (token_repetition_pattern)
   (token_tree)
+  (token_tree_pattern)
 ] @indent
 
 [

@@ -37,7 +37,11 @@
   (inner_attribute_item)
 
   ; macros
+  (macro_definition)
+  (token_repetition)
+  (token_repetition_pattern)
   (token_tree)
+  (token_tree_pattern)
 
   ; closures
   (closure_parameters)
