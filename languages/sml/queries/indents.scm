@@ -1,14 +1,31 @@
 [
+  (datbind)
+  (datdesc)
+  (fctapp_strexp)
+  (fctbind)
+  (fvalbind)
   (let_exp)
+  (let_strexp)
   (list_exp)
+  (list_pat)
   (local_dec)
+  (local_strdec)
   (paren_exp)
+  (paren_pat)
+  (paren_ty)
   (record_exp)
+  (record_pat)
   (record_ty)
   (sequence_exp)
   (sig_sigexp)
+  (sigbind)
+  (strbind)
   (struct_strexp)
   (tuple_exp)
+  (tuple_pat)
+  (typbind)
+  (valdesc)
+  (vec_exp)
 ] @indent
 
 (fmrule
@@ -21,22 +38,146 @@
   .
   (_) @indent)
 
-(mrule
-  "=>" @anchor
+; case a of
+;   B => c
+; | D => e
+(case_exp
+  "case" @anchor) @align @indent.always
+
+; datatype a =
+;     B
+;   | C
+((datbind
+  "=" @_is
   .
-  (_) @indent)
+  (conbind) @_first) @indent.always
+  (#not-same-line? @_is @_first))
+
+; datatype a = B
+;            | C
+((datbind
+  "=" @anchor
+  .
+  (conbind) @_first) @align
+  (#same-line? @anchor @_first))
+
+; | A =>
+;     b
+((mrule
+  .
+  (_) @anchor
+  "=>"
+  .
+  (_) @_body) @align @indent.always
+  (#not-has-parent? @align fn_exp)
+  (#not-same-line? @anchor @_body))
+
+(fn_exp
+  (mrule
+    "=>" @anchor
+    .
+    (_) @indent))
+
+; if a
+; then b
+; else c
+((cond_exp) @align @anchor
+  (#not-has-parent? @align cond_exp))
 
 (cond_exp
+  "then"
+  .
+  (cond_exp) @align @anchor)
+
+((cond_exp
   [
     "then"
     "else"
   ] @anchor
   .
   (_) @indent)
+  (#not-kind-eq? @indent cond_exp))
 
-(case_exp
-  "of" @anchor
-  (mrule) @indent)
+; f (a,
+;    b)
+([
+  (fctapp_strexp
+    "("
+    .
+    (_) @anchor)
+  (list_exp
+    .
+    "["
+    .
+    (_) @anchor)
+  (list_pat
+    .
+    "["
+    .
+    (_) @anchor)
+  (paren_exp
+    .
+    "("
+    .
+    (_) @anchor)
+  (record_exp
+    .
+    "{"
+    .
+    (_) @anchor)
+  (record_pat
+    .
+    "{"
+    .
+    (_) @anchor)
+  (record_ty
+    .
+    "{"
+    .
+    (_) @anchor)
+  (sequence_exp
+    .
+    "("
+    .
+    (_) @anchor)
+  (tuple_exp
+    .
+    "("
+    .
+    (_) @anchor)
+  (tuple_pat
+    .
+    "("
+    .
+    (_) @anchor)
+] @align
+  (#same-line? @align @anchor))
+
+; let val a = b
+;     val c = d
+; in
+((let_exp
+  "let" @anchor
+  .
+  (decs) @_first) @align @indent.always
+  (#same-line? @anchor @_first))
+
+[
+  (abstype_dec)
+  (conj_exp)
+  (datatype_dec)
+  (datatype_spec)
+  (decs)
+  (disj_exp)
+  (exception_dec)
+  (exception_spec)
+  (fun_dec)
+  (structure_spec)
+  (type_dec)
+  (type_spec)
+  (val_dec)
+  (val_spec)
+] @align @anchor
 
 [
   ")"
@@ -45,3 +186,16 @@
   "in"
   "}"
 ] @outdent
+
+[
+  (case_exp
+    "|" @outdent)
+  (datbind
+    "|" @outdent)
+]
+
+[
+  (block_comment)
+  (quotation_exp)
+  (string_scon)
+] @opaque

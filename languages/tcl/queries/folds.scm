@@ -1,8 +1,8 @@
-; From Helix (MPL-2.0).
-
 [
+  (arguments)
   (braced_word)
   (braced_word_simple)
+  (switch)
 ] @fold
 
 (comment)+ @fold

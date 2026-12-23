@@ -20,3 +20,9 @@ namespace eval b {
         puts $d
     }
 }
+switch $e {
+^ @fold +2
+    f { g }
+    ^^^^^^^ @entry.around
+      ^^^^^ @entry.inside
+}

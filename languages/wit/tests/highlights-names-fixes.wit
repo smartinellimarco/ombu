@@ -1,0 +1,59 @@
+package local:shop;
+^^^^^^^ @keyword.storage.type
+        ^^^^^ @namespace
+              ^^^^ @namespace
+
+interface stock {
+^^^^^^^^^ @keyword.storage.type
+          ^^^^^ @namespace
+  resource shelf {
+  ^^^^^^^^ @keyword.storage.type
+           ^^^^^ @type
+    @since(version = 0.2.0)
+    ^^^^^^ @attribute
+           ^^^^^^^ @variable.parameter
+                   ^ @operator
+                     ^^^^^ @constant.numeric
+    constructor(size: u32);
+    ^^^^^^^^^^^ @constructor
+                ^^^^ @variable.parameter
+                      ^^^ @type.builtin
+    /// How many are left
+    ^^^ @comment.line.documentation
+        ^^^ @comment.line.documentation
+            ^^^^ @comment.line.documentation
+                 ^^^ @comment.line.documentation
+                     ^^^^ @comment.line.documentation
+    @since(version = 0.2.0)
+    count: func() -> u32;
+    ^^^^^ @function.method
+           ^^^^ @keyword.function
+                  ^^ @operator
+    @unstable(feature = labels)
+    ^^^^^^^^^ @attribute
+              ^^^^^^^ @variable.parameter
+                        ^^^^^^ @constant
+    @deprecated(version = 0.3.1)
+    ^^^^^^^^^^^ @attribute
+                          ^^^^^ @constant.numeric
+    label: static func(text: string) -> own<shelf>;
+    ^^^^^ @function.method
+           ^^^^^^ @keyword.storage.modifier
+                       ^^^^ @variable.parameter
+                             ^^^^^^ @type.builtin
+                                        ^^^ @type.builtin
+                                           ^ @punctuation.bracket
+                                                 ^ @punctuation.bracket
+    width: get() -> u32;
+    ^^^^^ @function.method
+           ^^^ @keyword.function
+    width: static set(value: u32) -> result<_, string>;
+                  ^^^ @keyword.function
+                      ^^^^^ @variable.parameter
+                                     ^^^^^^ @type.builtin
+                                            ^ @type.builtin
+  }
+  total: get() -> u64;
+  ^^^^^ @function
+                  ^^^ @type.builtin
+}

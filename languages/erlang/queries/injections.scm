@@ -12,7 +12,18 @@
   (#set! injection.language "markdown")
   (#offset! @injection.content 0 1 0 -1))
 
+; %% @doc
 ((comment) @injection.content
-  (#match? @injection.content "^%+ @")
+  (#match? @injection.content "^% @")
   (#set! injection.language "edoc")
-  (#set! injection.combined))
+  (#offset! @injection.content 0 2 0 1))
+
+((comment) @injection.content
+  (#match? @injection.content "^%% @")
+  (#set! injection.language "edoc")
+  (#offset! @injection.content 0 3 0 1))
+
+((comment) @injection.content
+  (#match? @injection.content "^%%% @")
+  (#set! injection.language "edoc")
+  (#offset! @injection.content 0 4 0 1))

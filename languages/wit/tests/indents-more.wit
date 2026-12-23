@@ -1,0 +1,31 @@
+package a:b@0.1.0;
+
+interface c {
+  resource d {
+    /// e
+    @since(version = 0.2.0)
+    f: func(
+      /// g
+      h: list<u8>,
+    ) -> result<
+      u8,
+      string
+    >;
+  }
+
+  variant i {
+    j(tuple<
+      u8,
+      u8,
+    >),
+  }
+}
+
+world k {
+  export l: interface {
+    m: func();
+  }
+  include n with {
+    o as p,
+  }
+}

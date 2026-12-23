@@ -1,12 +1,19 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 [
-  (arguments)
+  (arguments
+    "{" @anchor)
+  (array_index)
   (braced_word)
   (braced_word_simple)
   (command)
   (command_substitution)
   (expr)
+  (expr_cmd)
+  (namespace)
+  (regexp)
+  (regsub)
+  (set)
+  (switch
+    "{" @anchor)
 ] @indent
 
 [
@@ -14,4 +21,7 @@
   "}"
 ] @outdent
 
-(quoted_word) @opaque
+[
+  (comment)
+  (quoted_word)
+] @opaque

@@ -121,6 +121,9 @@
 (bit_type_list
   (atom) @type.builtin)
 
+(bit_type_unit
+  "unit" @type.builtin)
+
 (try_class
   class: (atom) @type)
 

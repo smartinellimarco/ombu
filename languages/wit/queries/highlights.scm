@@ -101,6 +101,7 @@
   "list"
   "map"
   "option"
+  "own"
   "result"
   "s16"
   "s32"
@@ -176,7 +177,11 @@
   feature: (id) @constant)
 
 ; Keywords
-"func" @keyword.function
+[
+  "func"
+  "get"
+  "set"
+] @keyword.function
 
 [
   "enum"
@@ -232,3 +237,6 @@
   "{"
   "}"
 ] @punctuation.bracket
+
+(line_comment
+  "/" @comment.line.documentation)

@@ -3,8 +3,16 @@
 [
   (body)
   (definitions)
+  (future)
+  (handle)
+  (list)
+  (map)
   (nested_package_definition)
+  (option)
   (param_list)
+  (result)
+  (result_list)
+  (stream)
   (tuple)
 ] @indent
 

@@ -16,20 +16,44 @@
 (array_index
   (simple_word) @variable.other.member)
 
-[
-  (foreach
-    (arguments
-      (simple_word) @variable))
-  (global
-    (simple_word) @variable)
-]
+(global
+  (simple_word) @variable)
 
 (argument
   name: (_) @variable.parameter)
 
+(arguments
+  (simple_word) @variable.parameter)
+
+(foreach
+  (arguments
+    [
+      (argument
+        name: (_) @variable)
+      (simple_word) @variable
+    ]))
+
+(handler
+  (arguments
+    [
+      (argument
+        name: (_) @variable)
+      (simple_word) @variable
+    ]))
+
+(catch
+  (simple_word) @variable)
+
+(catch
+  body: (simple_word) @function)
+
 ; Commands
 (command
   name: (simple_word) @function)
+
+(command
+  name: (simple_word) @operator
+  (#match? @operator "^[^A-Za-z0-9_]+$"))
 
 ((command
   name: (simple_word) @function.builtin)
@@ -48,11 +72,7 @@
 
 ((command
   name: (simple_word) @keyword.control.repeat)
-  (#any-of? @keyword.control.repeat "break" "continue" "dict for" "for" "lmap"))
-
-((command
-  name: (simple_word) @keyword.control.conditional)
-  (#eq? @keyword.control.conditional "switch"))
+  (#any-of? @keyword.control.repeat "break" "continue"))
 
 ((command
   name: (simple_word) @keyword.control.return)
@@ -74,7 +94,7 @@
   (#any-of? @_name "append" "incr" "lappend" "lassign" "lset" "unset" "variable"))
 
 ((simple_word) @variable.parameter
-  (#has-parent? @variable.parameter "ERROR" "regexp" "regsub" "word_list")
+  (#has-parent? @variable.parameter "ERROR" "regexp" "regsub" "switch" "word_list")
   (#match? @variable.parameter "^-[A-Za-z]"))
 
 [
@@ -85,6 +105,32 @@
 
 (procedure
   name: (_) @function)
+
+(function_call
+  name: (simple_word) @function.builtin)
+
+; if {$done} return
+([
+  (elseif
+    consequence: (simple_word) @keyword.control.repeat)
+  (else
+    consequence: (simple_word) @keyword.control.repeat)
+  (foreach
+    body: (simple_word) @keyword.control.repeat)
+  (if
+    consequence: (simple_word) @keyword.control.repeat)
+]
+  (#any-of? @keyword.control.repeat "break" "continue"))
+
+([
+  (elseif
+    consequence: (simple_word) @keyword.control.return)
+  (else
+    consequence: (simple_word) @keyword.control.return)
+  (if
+    consequence: (simple_word) @keyword.control.return)
+]
+  (#eq? @keyword.control.return "return"))
 
 (namespace
   (word_list
@@ -104,6 +150,17 @@
   (braced_word_simple)
   (quoted_word)
 ] @string
+
+(switch_arm
+  pattern: (simple_word) @string)
+
+((switch_arm
+  pattern: (simple_word) @keyword.control.conditional)
+  (#eq? @keyword.control.conditional "default"))
+
+((switch_arm
+  body: (simple_word) @operator)
+  (#eq? @operator "-"))
 
 (command_substitution) @none
 
@@ -139,24 +196,36 @@
   "else"
   "elseif"
   "if"
+  "switch"
+  "then"
 ] @keyword.control.conditional
 
 [
+  "for"
   "foreach"
+  "lmap"
   "while"
 ] @keyword.control.repeat
 
 [
   "catch"
-  "error"
   "finally"
   "on"
+  "trap"
   "try"
 ] @keyword.control.exception
 
+((handler
+  code: (simple_word) @keyword.control.exception)
+  (#any-of? @keyword.control.exception "break" "continue" "error" "ok" "return"))
+
 [
   "eq"
+  "ge"
+  "gt"
   "in"
+  "le"
+  "lt"
   "ne"
   "ni"
 ] @keyword.operator
@@ -194,7 +263,10 @@
 
 (unpack) @operator
 
-";" @punctuation.delimiter
+[
+  ","
+  ";"
+] @punctuation.delimiter
 
 [
   "("

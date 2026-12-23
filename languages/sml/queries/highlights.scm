@@ -52,8 +52,30 @@
     (longvid
       (vid) @variable.parameter)))
 
+; Foreign functions
+[
+  "_address"
+  "_build_const"
+  "_command_line_const"
+  "_const"
+  "_export"
+  "_import"
+  "_prim"
+  "_symbol"
+] @keyword.directive
+
+(attribute) @attribute
+
+(foreign_exp
+  "*" @constant.builtin)
+
+(overload_dec
+  name: (vid) @function)
+
 ; Literals
 (string_scon) @string
+
+(quotation_exp) @string.special
 
 (char_scon) @constant.character
 
@@ -104,6 +126,7 @@
 ] @keyword
 
 [
+  "_overload"
   "abstype"
   "datatype"
   "eqtype"

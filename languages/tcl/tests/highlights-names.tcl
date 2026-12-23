@@ -23,7 +23,8 @@ proc foo {a {b 1} args} {
     set y(1) "s $x \n [bar]"
           ^ @constant.numeric
              ^^^ @string
-                  ^^^ @constant.character.escape
+                  ^ @string
+                   ^^ @constant.character.escape
                        ^^^ @function
     if {$x > 1 && $y ne "a"} {
     ^^ @keyword.control.conditional
