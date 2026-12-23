@@ -1,0 +1,25 @@
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+
+(comment
+  (comment_content) @injection.content
+  (#set! injection.language "comment"))
+
+(block_comment
+  (comment_content) @injection.content
+  (#set! injection.language "comment"))
+
+(block_documentation_comment
+  (comment_content) @injection.content
+  (#set! injection.language "markdown"))
+
+((generalized_string
+  function: (identifier) @_name
+  (string_content) @injection.content)
+  (#any-of? @_name "re" "rex")
+  (#set! injection.language "regex"))
+
+((generalized_string
+  function: (identifier) @_name
+  (string_content) @injection.content)
+  (#eq? @_name "sql")
+  (#set! injection.language "sql"))
