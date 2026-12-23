@@ -1,0 +1,10 @@
+{{ define "a" }}
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+          ^^^ @name
+                ^ @function.inside +1
+b: c
+^^^^ @entry.around
+   ^ @entry.inside
+{{ end }}

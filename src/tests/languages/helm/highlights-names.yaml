@@ -1,0 +1,11 @@
+a: {{ include "b" . | nindent 4 }}
+   ^^ @punctuation.special
+      ^^^^^^^ @function.builtin
+              ^^^ @string
+                  ^ @variable.builtin
+                    ^ @operator
+                      ^^^^^^^ @function
+                                ^^ @punctuation.special
+{{ if .Values.c }}{{ end }}
+   ^^ @keyword.control.conditional
+       ^^^^^^ @variable.other.member
