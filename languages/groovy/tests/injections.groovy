@@ -24,3 +24,11 @@ powershell 'Write-Host d'
 ^^^^^^^^^^^^ @groovy
             ^^^^^^^^^^^^ @powershell
                         ^ @groovy
+/** The {@code a}. */
+^^^ @javadoc
+    ^^^^ @html
+        ^^^^^^^^^ @javadoc
+                 ^^ @html
+                   ^^ @javadoc
+int a
+^^^^^ @groovy

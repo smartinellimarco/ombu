@@ -65,3 +65,8 @@
       (string_content) @injection.content)))
   (#eq? @_step "bat")
   (#set! injection.language "batch"))
+
+; /** ... */
+((block_comment) @injection.content
+  (#match? @injection.content "^/[*][*][^*/]")
+  (#set! injection.language "javadoc"))

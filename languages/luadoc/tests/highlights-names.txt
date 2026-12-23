@@ -1,0 +1,180 @@
+@class (exact) app.Store<T: table>: app.Base, { [string]: T } What keeps the values
+^^^^^^ @keyword
+        ^^^^^ @keyword.storage.modifier
+               ^^^^^^^^^ @type
+                         ^ @type.parameter
+                            ^^^^^ @type.builtin
+                                    ^^^^^^^^ @type
+                                                 ^^^^^^ @type.builtin
+                                                          ^ @type.parameter
+@field private items table<string, T[]> # by their name
+^^^^^^ @keyword
+       ^^^^^^^ @keyword.storage.modifier
+               ^^^^^ @variable.other.member
+                     ^^^^^ @type.builtin
+                           ^^^^^^ @type.builtin
+                                   ^ @type.parameter
+@field [1] string
+^^^^^^ @keyword
+        ^ @constant.numeric.integer
+           ^^^^^^ @type.builtin
+@field size? integer
+^^^^^^ @keyword
+       ^^^^ @variable.other.member
+           ^ @operator
+             ^^^^^^^ @type.builtin
+@field on fun(self: app.Store, event: "open"|'close', ...: any): ok: boolean, err: string?
+^^^^^^ @keyword
+       ^^ @variable.other.member
+          ^^^ @keyword.function
+              ^^^^ @variable.builtin
+                    ^^^^^^^^^ @type
+                               ^^^^^ @variable.parameter
+                                      ^^^^^^ @string
+                                            ^ @operator
+                                             ^^^^^^^ @string
+                                                      ^^^ @variable.parameter
+                                                           ^^^ @type.builtin
+                                                                 ^^ @variable
+                                                                     ^^^^^^^ @type.builtin
+                                                                              ^^^ @variable
+                                                                                   ^^^^^^ @type.builtin
+                                                                                         ^ @operator
+@param name string The name
+^^^^^^ @keyword
+       ^^^^ @variable.parameter
+            ^^^^^^ @type.builtin
+@param opts? { deep: boolean, limit?: integer|0x10|-1.5; [integer]: true }
+^^^^^^ @keyword
+       ^^^^ @variable.parameter
+           ^ @operator
+               ^^^^ @variable.other.member
+                     ^^^^^^^ @type.builtin
+                              ^^^^^ @variable.other.member
+                                   ^ @operator
+                                      ^^^^^^^ @type.builtin
+                                             ^ @operator
+                                              ^^^^ @constant.numeric.integer
+                                                  ^ @operator
+                                                   ^^^^ @constant.numeric.float
+                                                          ^^^^^^^ @type.builtin
+                                                                    ^^^^ @constant.builtin.boolean
+@param ... any
+^^^^^^ @keyword
+       ^^^ @variable.parameter
+           ^^^ @type.builtin
+@return string? name, integer count The rest
+^^^^^^^ @keyword
+        ^^^^^^ @type.builtin
+              ^ @operator
+                ^^^^ @variable
+                      ^^^^^^^ @type.builtin
+                              ^^^^^ @variable
+@return (string, app.Error)
+^^^^^^^ @keyword
+         ^^^^^^ @type.builtin
+                 ^^^^^^^^^ @type
+@generic K, V: number, R...
+^^^^^^^^ @keyword
+         ^ @type.parameter
+            ^ @type.parameter
+               ^^^^^^ @type.builtin
+                       ^ @type.parameter
+                        ^^^ @operator
+@overload async fun<R>(cb: fun(R...)): R, nil
+^^^^^^^^^ @keyword
+          ^^^^^ @keyword
+                ^^^ @keyword.function
+                    ^ @type.parameter
+                       ^^ @variable.parameter
+                           ^^^ @keyword.function
+                                ^^^ @variable.parameter
+                                       ^ @type.parameter
+                                          ^^^ @type.builtin
+@alias app.Level | "debug" | "info"
+^^^^^^ @keyword
+       ^^^^^^^^^ @type
+                 ^ @operator
+                   ^^^^^^^ @string
+                           ^ @operator
+                             ^^^^^^ @string
+| 'a' # the first
+^ @operator
+  ^^^ @string
+|> 'b' # the one by default
+^^ @operator
+   ^^^ @string
+@alias app.Get<T> fun(key: keyof T): T["name"] & { [K in keyof T]?: `K` }
+^^^^^^ @keyword
+       ^^^^^^^ @type
+               ^ @type.parameter
+                  ^^^ @keyword.function
+                      ^^^ @variable.parameter
+                           ^^^^^ @keyword.operator
+                                 ^ @type.parameter
+                                     ^ @type.parameter
+                                       ^^^^^^ @string
+                                               ^ @operator
+                                                    ^ @type.parameter
+                                                      ^^ @keyword.operator
+                                                         ^^^^^ @keyword.operator
+                                                               ^ @type.parameter
+                                                                 ^ @operator
+                                                                     ^ @type.parameter
+@type [string, number][]
+^^^^^ @keyword
+       ^^^^^^ @type.builtin
+               ^^^^^^ @type.builtin
+@cast value +string, -nil, +?
+^^^^^ @keyword
+      ^^^^^ @variable
+            ^ @operator
+             ^^^^^^ @type.builtin
+                     ^ @operator
+                      ^^^ @type.builtin
+                           ^^ @operator
+@operator add(app.Store): app.Store
+^^^^^^^^^ @keyword
+          ^^^ @function.builtin
+              ^^^^^^^^^ @type
+                          ^^^^^^^^^ @type
+@enum (key) app.Color
+^^^^^ @keyword
+       ^^^ @keyword.storage.modifier
+            ^^^^^^^^^ @type
+@diagnostic disable-next-line: undefined-field, missing-return
+^^^^^^^^^^^ @keyword
+            ^^^^^^^^^^^^^^^^^ @keyword
+                               ^^^^^^^^^^^^^^^ @constant
+                                                ^^^^^^^^^^^^^^ @constant
+@module 'app.store'
+^^^^^^^ @keyword
+        ^^^^^^^^^^^ @namespace
+@see app.Store.get and the rest
+^^^^ @keyword
+     ^^^^^^^^^^^^^ @markup.link.text
+@see https://luals.github.io/wiki
+^^^^ @keyword
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @markup.link.url
+@source src/store.c:10:2
+^^^^^^^ @keyword
+        ^^^^^^^^^^^^^^^^ @string.special.path
+@version >5.2, JIT
+^^^^^^^^ @keyword
+         ^^^^ @constant.numeric.float
+               ^^^ @constant.numeric.float
+@as app.Store
+^^^ @keyword
+    ^^^^^^^^^ @type
+@vararg string
+^^^^^^^ @keyword
+        ^^^^^^ @type.builtin
+@language sql
+^^^^^^^^^ @keyword
+          ^^^ @label
+@async
+^^^^^^ @keyword
+@deprecated use the other one
+^^^^^^^^^^^ @keyword
+@meta _
+^^^^^ @keyword

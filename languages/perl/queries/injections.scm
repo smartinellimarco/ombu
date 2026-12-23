@@ -18,3 +18,43 @@
 ((heredoc_content
   (heredoc_end) @injection.language) @injection.content
   (#not-any-of? @injection.language "EOF" "EOL" "EOT" "END"))
+
+; printf("%d", $n)
+((function_call_expression
+  function: (function) @_name
+  [
+    (interpolated_string_literal
+      (string_content) @injection.content)
+    (list_expression
+      .
+      (interpolated_string_literal
+        (string_content) @injection.content))
+    (list_expression
+      .
+      (string_literal
+        (string_content) @injection.content))
+    (string_literal
+      (string_content) @injection.content)
+  ])
+  (#any-of? @_name "printf" "sprintf")
+  (#set! injection.language "printf"))
+
+((ambiguous_function_call_expression
+  function: (function) @_name
+  .
+  [
+    (interpolated_string_literal
+      (string_content) @injection.content)
+    (list_expression
+      .
+      (interpolated_string_literal
+        (string_content) @injection.content))
+    (list_expression
+      .
+      (string_literal
+        (string_content) @injection.content))
+    (string_literal
+      (string_content) @injection.content)
+  ])
+  (#any-of? @_name "printf" "sprintf")
+  (#set! injection.language "printf"))

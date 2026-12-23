@@ -23,3 +23,18 @@
   (string_content) @injection.content)
   (#eq? @_name "sql")
   (#set! injection.language "sql"))
+
+; fmt"{name}"
+((generalized_string
+  function: (identifier) @_name
+  (string_content) @injection.content)
+  (#any-of? @_name "fmt")
+  (#set! injection.language "nim-format-string"))
+
+; &"{name}"
+((prefix_expression
+  operator: (operator) @_operator
+  (interpreted_string_literal
+    (string_content) @injection.content))
+  (#eq? @_operator "&")
+  (#set! injection.language "nim-format-string"))

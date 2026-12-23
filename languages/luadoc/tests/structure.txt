@@ -1,0 +1,12 @@
+@param on fun(event: string, ...: any)
+              ^^^^^^^^^^^^^ @parameter.inside
+              ^^^^^^^^^^^^^^ @parameter.around
+                             ^^^^^^^^ @parameter.around
+                             ^^^^^^^^ @parameter.inside
+@field opts { a: string, b?: integer; c: T }
+              ^^^^^^^^^^ @entry.around
+                 ^^^^^^ @entry.inside
+                         ^^^^^^^^^^^^ @entry.around
+                             ^^^^^^^ @entry.inside
+                                      ^^^^ @entry.around
+                                         ^ @entry.inside

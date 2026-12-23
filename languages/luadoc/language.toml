@@ -1,0 +1,5 @@
+names = ["emmylua", "luacats", "luals"]
+
+[grammar]
+name = "luadoc"
+license = "MIT"

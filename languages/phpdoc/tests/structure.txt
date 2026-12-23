@@ -1,0 +1,17 @@
+/**
+ * @method void a(int $b, $c)
+                  ^^^^^^ @parameter.inside
+                  ^^^^^^^ @parameter.around
+                          ^^ @parameter.around
+                          ^^ @parameter.inside
+ * @var array{d: int, e: string}
+              ^^^^^^^ @entry.around
+                 ^^^ @entry.inside
+                      ^^^^^^^^^ @entry.around
+                         ^^^^^^ @entry.inside
+ * @Table(name="f", size=1)
+          ^^^^^^^^ @parameter.inside
+          ^^^^^^^^^ @parameter.around
+                    ^^^^^^ @parameter.around
+                    ^^^^^^ @parameter.inside
+ */

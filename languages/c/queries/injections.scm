@@ -11,3 +11,67 @@
 ]
   (#set! injection.language "c")
   (#set! injection.include-children))
+
+; printf("%d", n)
+((call_expression
+  function: (identifier) @_name
+  arguments: (argument_list
+    .
+    [
+      (string_literal
+        (string_content) @injection.content)
+      (concatenated_string
+        (string_literal
+          (string_content) @injection.content))
+    ]))
+  (#any-of? @_name "printf" "printf_s" "scanf" "scanf_s" "vprintf" "vscanf" "vwprintf" "vwscanf" "wprintf" "wscanf")
+  (#set! injection.language "printf"))
+
+; fprintf(out, "%d", n)
+((call_expression
+  function: (identifier) @_name
+  arguments: (argument_list
+    .
+    (_)
+    .
+    [
+      (string_literal
+        (string_content) @injection.content)
+      (concatenated_string
+        (string_literal
+          (string_content) @injection.content))
+    ]))
+  (#any-of? @_name
+    "asprintf" "dprintf" "fprintf" "fprintf_s" "fscanf" "fscanf_s" "fwprintf" "fwscanf" "sprintf" "sscanf"
+    "sscanf_s" "swscanf" "syslog" "vasprintf" "vdprintf" "vfprintf" "vfscanf" "vsprintf" "vsscanf")
+  (#set! injection.language "printf"))
+
+; snprintf(text, size, "%d", n)
+((call_expression
+  function: (identifier) @_name
+  arguments: (argument_list
+    .
+    (_)
+    .
+    (_)
+    .
+    [
+      (string_literal
+        (string_content) @injection.content)
+      (concatenated_string
+        (string_literal
+          (string_content) @injection.content))
+    ]))
+  (#any-of? @_name "snprintf" "sprintf_s" "swprintf" "vsnprintf" "vsprintf_s" "vswprintf")
+  (#set! injection.language "printf"))
+
+; /** ... */ and /*! ... */
+((comment) @injection.content
+  (#match? @injection.content "^/[*][*!][^*/]")
+  (#set! injection.language "doxygen"))
+
+; /// and //!
+((comment) @injection.content
+  (#match? @injection.content "^//[/!]([^/]|$)")
+  (#set! injection.combined)
+  (#set! injection.language "doxygen"))

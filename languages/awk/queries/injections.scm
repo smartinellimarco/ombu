@@ -35,3 +35,18 @@
   (#eq? @_name "system")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "bash"))
+
+((printf_statement
+  (exp_list
+    .
+    (string) @injection.content))
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "printf"))
+
+((func_call
+  "sprintf"
+  (args
+    .
+    (string) @injection.content))
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "printf"))

@@ -1,0 +1,132 @@
+/**
+ * \brief Keeps the \e values of \p items, as Store::get() and `size` say.
+   ^^^^^^ @keyword
+                    ^^ @keyword
+                       ^^^^^^ @markup.italic
+                                 ^^ @keyword
+                                    ^^^^^ @markup.raw.inline
+                                              ^^^^^^^^^^^^ @function
+                                                               ^^^^^^ @markup.raw.inline
+ *
+ * More of it: see \ref Store "the store", #size, http://a.b/c, a@b.c, 3/4 and 2 * 3.
+                   ^^^^ @keyword
+                        ^^^^^ @label
+                              ^^^^^^^^^^^ @string
+                                           ^^^^^ @markup.link.text
+                                                  ^^^^^^^^^^^^^ @markup.link.url
+ * It is <b>bold</b>, 100\% and \\n; x < y.
+         ^^^ @tag
+                ^^^^ @tag
+                         ^^ @constant.character.escape
+                                ^^ @constant.character.escape
+ *
+ * \param[in,out] items,other the items, one by one
+   ^^^^^^ @keyword
+         ^^^^^^^^ @keyword.storage.modifier
+                  ^^^^^ @variable.parameter
+                        ^^^^^ @variable.parameter
+ * @param ... the rest
+   ^^^^^^ @keyword
+          ^^^ @variable.parameter
+ * @tparam T what it keeps
+   ^^^^^^^ @keyword
+           ^ @type
+ * \return the \c std::vector<int>.
+   ^^^^^^^ @keyword
+               ^^ @keyword
+                  ^^^^^^^^^^^^^^^^ @markup.raw.inline
+ * \retval 0 when it is there
+   ^^^^^^^ @keyword
+           ^ @constant.numeric.integer
+ * \retval true if so
+   ^^^^^^^ @keyword
+           ^^^^ @constant.builtin.boolean
+ * \throws app::Error when it is closed
+   ^^^^^^^ @keyword
+           ^^^^^^^^^^ @type
+ * \fn int main(int argc, char **argv)
+   ^^^ @keyword
+       ^^^ @type.builtin
+           ^^^^ @function
+                ^^^ @type.builtin
+                    ^^^^ @variable.parameter
+                          ^^^^ @type.builtin
+                               ^^ @operator
+                                 ^^^^ @variable.parameter
+ * \defgroup store The store
+   ^^^^^^^^^ @keyword
+             ^^^^^ @label
+                   ^^^^^^^^^ @markup.heading
+ * @{
+   ^^ @keyword
+ * \addtogroup other
+   ^^^^^^^^^^^ @keyword
+               ^^^^^ @label
+ * @{
+   ^^ @keyword
+ * \snippet{lineno} src/a.cpp first
+   ^^^^^^^^ @keyword
+           ^^^^^^^^ @attribute
+                    ^^^^^^^^^ @string.special.path
+ * \mainpage The manual
+   ^^^^^^^^^ @keyword
+             ^^^^^^^^^^ @markup.heading
+ * \code{.py}
+   ^^^^^ @keyword
+        ^^^^^ @attribute
+ * a = [1]
+   ^ @variable
+     ^ @operator
+        ^ @constant.numeric.integer
+ * \endcode
+   ^^^^^^^^ @keyword
+ * \code
+   ^^^^^ @keyword
+ *   int a = *b; // one
+     ^^^ @type.builtin
+         ^ @variable
+           ^ @operator
+             ^ @operator
+              ^ @variable
+                 ^^^^^^ @markup.raw.block
+ *   if (a) { return; }
+     ^^ @keyword.control.conditional
+         ^ @variable
+              ^^^^^^ @keyword.control.return
+ * \endcode
+   ^^^^^^^^ @keyword
+ * \f$ a^2 \f$ and \f[ \frac{1}{2} \f]
+   ^^^ @keyword
+       ^ @markup.raw.block
+        ^ @operator
+         ^^ @markup.raw.block
+           ^^^ @keyword
+                   ^^^ @keyword
+                       ^ @function
+                        ^^^^ @markup.raw.block
+                             ^ @markup.raw.block
+                                ^ @markup.raw.block
+                                   ^^^ @keyword
+ * ```c
+      ^ @label
+ * int a;
+   ^^^ @type.builtin
+       ^ @variable
+ * ```
+ * \dot
+   ^^^^ @keyword
+ * digraph { a -> b }
+   ^^^^^^^ @keyword.storage.type
+             ^ @variable
+               ^^ @operator
+                  ^ @variable
+ * \enddot
+   ^^^^^^^ @keyword
+ * @}
+   ^^ @keyword
+ */
+int size; //!< its size
+/// \param x a /// \return b // c
+    ^^^^^^ @keyword
+           ^ @variable.parameter
+                   ^^^^^^^ @keyword

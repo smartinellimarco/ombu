@@ -1,12 +1,30 @@
 a = <<~SQL
+^^^^^^^^^^ @ruby
   select #{b} from c
-  ^^^^^^ @sql
+  ^^^^^^^ @sql
+         ^^^^ @ruby
+              ^^^^^^ @sql
 SQL
+^^^ @ruby
 /^a/
- ^ @regex
+^ @ruby
+ ^^ @regex
+   ^ @ruby
 `ls -l`
- ^^ @bash
+^ @ruby
+ ^^^^^ @bash
+      ^ @ruby
 system("ls -l")
-        ^^ @bash
+^^^^^^^^ @ruby
+        ^^^^^ @bash
+             ^^ @ruby
 # TODO
-  ^^^^ @comment
+^^^^^^ @comment
+format("%d", 1)
+^^^^^^^^ @ruby
+        ^^ @printf
+          ^^^^^ @ruby
+"%s" % a
+^ @ruby
+ ^^ @printf
+   ^^^^^ @ruby

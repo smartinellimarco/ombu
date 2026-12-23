@@ -1,0 +1,193 @@
+/**
+ * Keeps the *values* of `$items`, as {@see App\Store::get()} and {@link https://a.b the site} say.
+              ^^^^^^ @markup.italic
+                          ^^^^^^ @markup.raw.inline
+                                       ^^^^ @keyword
+                                            ^^^^^^^^^ @type
+                                                       ^^^ @function.method
+                                                                   ^^^^^ @keyword
+                                                                         ^^^^^^^^^^^ @markup.link.url
+                                                                                     ^^^^^^^^ @markup.link.text
+ * {@inheritdoc} { x } * mail@a.b
+    ^^^^^^^^^^^ @keyword
+ *
+ * @template TKey of array-key
+   ^^^^^^^^^ @keyword
+             ^^^^ @type.parameter
+                  ^^^ @keyword.operator
+                     ^^^^^^^^^ @type.builtin
+ * @template-covariant T of \Countable&Item = Item The values
+   ^^^^^^^^^^^^^^^^^^^ @keyword
+                       ^ @type.parameter
+                         ^^^ @keyword.operator
+                            ^^^^^^^^^^ @type
+                                      ^ @operator
+                                       ^^^^ @type
+                                            ^ @operator
+                                              ^^^^ @type
+ * @phpstan-type Row array{id: int, 'name'?: string, 0: self::A, ...}
+   ^^^^^^^^^^^^^ @keyword
+                 ^^^ @type
+                     ^^^^^ @type.builtin
+                           ^^ @variable.other.member
+                               ^^^ @type.builtin
+                                    ^^^^^^ @string
+                                          ^ @operator
+                                             ^^^^^^ @type.builtin
+                                                     ^ @constant.numeric.integer
+                                                        ^^^^ @type.builtin
+                                                              ^ @constant
+                                                                 ^^^ @operator
+ * @phpstan-import-type Row from Table as Line
+   ^^^^^^^^^^^^^^^^^^^^ @keyword
+                        ^^^ @type
+                            ^^^^^ @keyword.operator
+                                 ^^^^^ @type
+                                       ^^^ @keyword.operator
+                                          ^^^^ @type
+ * @extends Base<TKey, T>
+   ^^^^^^^^ @keyword
+            ^^^^ @type
+                 ^^^^ @type.parameter
+                       ^ @type.parameter
+ * @property-read string $name Its name
+   ^^^^^^^^^^^^^^ @keyword
+                  ^^^^^^ @type.builtin
+                         ^^^^^ @variable.other.member
+ * @method static self make(string $name, ?int &...$sizes = null) Builds one
+   ^^^^^^^ @keyword
+           ^^^^^^^ @keyword.storage.modifier
+                  ^^^^ @type.builtin
+                       ^^^^ @function.method
+                            ^^^^^^ @type.builtin
+                                   ^^^^^ @variable.parameter
+                                          ^ @operator
+                                           ^^^ @type.builtin
+                                               ^^^^ @operator
+                                                   ^^^^^^ @variable.parameter
+                                                          ^ @operator
+                                                            ^^^^ @constant
+ * @method T|null find(array<TKey, T> $where = [], $or = self::ALL)
+   ^^^^^^^ @keyword
+           ^ @type.parameter
+            ^ @operator
+             ^^^^ @type.builtin
+                  ^^^^ @function.method
+                       ^^^^^ @type.builtin
+                             ^^^^ @type.parameter
+                                   ^ @type.parameter
+                                      ^^^^^^ @variable.parameter
+                                             ^ @operator
+                                               ^^ @constant
+                                                   ^^^ @variable.parameter
+                                                       ^ @operator
+                                                         ^^^^ @type.builtin
+                                                               ^^^ @constant
+ *
+ * @param int<0, max>|non-empty-string|null  $id  The "id" of it,
+   ^^^^^^ @keyword
+          ^^^ @type.builtin
+              ^ @constant.numeric.integer
+                 ^^^ @constant.builtin
+                     ^ @operator
+                      ^^^^^^^^^^^^^^^^ @type.builtin
+                                      ^ @operator
+                                       ^^^^ @type.builtin
+                                             ^^^ @variable.parameter
+ *     in more than a line
+ * @param callable(T $item, int=): ?bool $each
+   ^^^^^^ @keyword
+          ^^^^^^^^ @type.builtin
+                   ^ @type.parameter
+                     ^^^^^ @variable.parameter
+                            ^^^ @type.builtin
+                               ^ @operator
+                                   ^ @operator
+                                    ^^^^ @type.builtin
+                                         ^^^^^ @variable.parameter
+ * @param \Closure(): static[] ...$more
+   ^^^^^^ @keyword
+          ^^^^^^^^ @type
+                      ^^^^^^ @type.builtin
+                               ^^^ @operator
+                                  ^^^^^ @variable.parameter
+ * @param bool|null &$found
+   ^^^^^^ @keyword
+          ^^^^ @type.builtin
+              ^ @operator
+               ^^^^ @type.builtin
+                    ^ @operator
+                     ^^^^^^ @variable.parameter
+ * @param $plain
+   ^^^^^^ @keyword
+          ^^^^^^ @variable.parameter
+ * @return ($id is not null ? T : list<T['key']>) What it found
+   ^^^^^^^ @keyword
+            ^^^ @variable
+                ^^ @keyword.operator
+                   ^^^ @keyword.operator
+                       ^^^^ @type.builtin
+                            ^ @operator
+                              ^ @type.parameter
+                                ^ @operator
+                                  ^^^^ @type.builtin
+                                       ^ @type.parameter
+                                         ^^^^^ @string
+ * @return $this
+   ^^^^^^^ @keyword
+           ^^^^^ @variable.builtin
+ * @throws \App\Error when it is closed
+   ^^^^^^^ @keyword
+           ^^^^^^^^^^ @type
+ * @var Foo::BAR_*|'a'|-1.5 $kind
+   ^^^^ @keyword
+        ^^^ @type
+             ^^^^^ @constant
+                  ^ @operator
+                   ^^^ @string
+                      ^ @operator
+                       ^^^^ @constant.numeric.float
+                            ^^^^^ @variable
+ * @phpstan-assert-if-true !null $this->item()
+   ^^^^^^^^^^^^^^^^^^^^^^^ @keyword
+                           ^ @operator
+                            ^^^^ @type.builtin
+                                 ^^^^^ @variable.builtin
+                                        ^^^^ @function.method
+ * @see Store::$items, Store::LIMIT and find()
+   ^^^^ @keyword
+        ^^^^^ @type
+               ^^^^^^ @variable.other.member
+ * @author Ada Lovelace <ada@example.org>
+   ^^^^^^^ @keyword
+           ^^^^^^^^^^^^^ @string
+                         ^^^^^^^^^^^^^^^ @string.special.url
+ * @since 1.2.3 It was added
+   ^^^^^^ @keyword
+          ^^^^^ @constant.numeric.float
+ * @deprecated use the other one
+   ^^^^^^^^^^^ @keyword
+ * @internal
+   ^^^^^^^^^ @keyword
+ * @ORM\Column(type="string", length=10, options={"a": 1, "b": Foo::BAR}, join=@ORM\Join(name="x"))
+   ^^^^^^^^^^^ @keyword
+               ^^^^ @variable.parameter
+                   ^ @operator
+                    ^^^^^^^^ @string
+                              ^^^^^^ @variable.parameter
+                                    ^ @operator
+                                     ^^ @constant.numeric.integer
+                                         ^^^^^^^ @variable.parameter
+                                                ^ @operator
+                                                  ^^^ @string
+                                                       ^ @constant.numeric.integer
+                                                          ^^^ @string
+                                                               ^^^ @type
+                                                                    ^^^ @constant
+                                                                          ^^^^ @variable.parameter
+                                                                              ^ @operator
+                                                                               ^^^^^^^^^ @attribute
+                                                                                         ^^^^ @variable.parameter
+                                                                                             ^ @operator
+                                                                                              ^^^ @string
+ */

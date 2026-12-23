@@ -1,0 +1,70 @@
+/**
+^^^ @doxygen
+ * \code
+ ^^^^^^^ @doxygen
+ * int a = 1; // one
+ ^^ @doxygen
+   ^^^^^^^^^^^ @cpp
+              ^^^^^^ @comment
+ * \endcode
+ ^^^^^^^^^^ @doxygen
+ * \code{.py}
+ ^^^^^^^^^^^^ @doxygen
+ * a = [1]
+ ^^ @doxygen
+   ^^^^^^^ @python
+ * \endcode
+ ^^^^^^^^^^ @doxygen
+ * \code
+ ^^^^^^^ @doxygen
+ * { a; }
+ ^^ @doxygen
+   ^^^^^^ @cpp
+ * \endcode
+ ^^^^^^^^^^ @doxygen
+ * ```lua
+ ^^^^^^^^ @doxygen
+ * local a
+ ^^ @doxygen
+   ^^^^^^^ @lua
+ * ```
+ ^^^^^ @doxygen
+ * \dot "Title" width=3cm
+ ^^^^^^^^^^^^^^^^^^^^^^^^ @doxygen
+ * digraph { a -> b }
+ ^^ @doxygen
+   ^^^^^^^^^^^^^^^^^^ @dot
+ * \enddot
+ ^^^^^^^^^ @doxygen
+ * \startuml{a.png}
+ ^^^^^^^^^^^^^^^^^^ @doxygen
+ * A -> B
+ ^^^^^^^^ @doxygen
+ * \enduml
+ ^^^^^^^^^ @doxygen
+ * \htmlonly <b>a</b> \endhtmlonly
+ ^^^^^^^^^^^ @doxygen
+             ^^^^^^^^^ @html
+                      ^^^^^^^^^^^^ @doxygen
+ * \verbatim
+ ^^^^^^^^^^^ @doxygen
+ * <b>
+ ^^^^^ @doxygen
+ * \endverbatim
+ ^^^^^^^^^^^^^^ @doxygen
+ * \fn int f(int a)
+ ^^^^^^ @doxygen
+       ^^^^^^^^^^^^ @cpp
+ * \f$ a^2 \f$
+ ^^^^^ @doxygen
+       ^^^^ @latex
+           ^^^ @doxygen
+ */
+ ^^ @doxygen
+/// \code
+^^^^^^^^^ @doxygen
+/// { a; }
+^^^^ @doxygen
+    ^^^^^^ @cpp
+/// \endcode
+^^^^^^^^^^^^ @doxygen

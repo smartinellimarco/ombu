@@ -23,3 +23,15 @@
   (#any-of? @_name
     "compile" "findall" "finditer" "fullmatch" "match" "search" "split" "sub" "subn")
   (#set! injection.language "regex"))
+
+; "%d" % n
+((binary_operator
+  left: [
+    (string
+      (string_content) @injection.content)
+    (concatenated_string
+      (string
+        (string_content) @injection.content))
+  ]
+  operator: "%")
+  (#set! injection.language "printf"))

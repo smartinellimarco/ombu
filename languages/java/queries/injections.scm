@@ -25,3 +25,34 @@
       (string_fragment) @injection.content)))
   (#any-of? @_method "matches" "replaceAll" "replaceFirst" "split")
   (#set! injection.language "regex"))
+
+; String.format("%d", n), and with a Locale before
+((method_invocation
+  name: (identifier) @_name
+  arguments: (argument_list
+    .
+    (field_access)?
+    .
+    (string_literal
+      (string_fragment) @injection.content)))
+  (#any-of? @_name "format" "printf")
+  (#set! injection.language "printf"))
+
+; "%d".formatted(n)
+((method_invocation
+  object: (string_literal
+    (string_fragment) @injection.content)
+  name: (identifier) @_name)
+  (#eq? @_name "formatted")
+  (#set! injection.language "printf"))
+
+; /** ... */
+((block_comment) @injection.content
+  (#match? @injection.content "^/[*][*][^*/]")
+  (#set! injection.language "javadoc"))
+
+; ///, of Java 23
+((line_comment) @injection.content
+  (#match? @injection.content "^///(\\s|$)")
+  (#set! injection.combined)
+  (#set! injection.language "javadoc"))

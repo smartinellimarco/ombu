@@ -62,3 +62,32 @@
         (string_content) @injection.content))))
   (#any-of? @_function "prepare" "query")
   (#set! injection.language "sql"))
+
+; sprintf('%d', $n)
+((function_call_expression
+  function: (name) @_name
+  arguments: (arguments
+    .
+    (argument
+      (_
+        (string_content) @injection.content))))
+  (#any-of? @_name "printf" "sprintf" "vprintf" "vsprintf")
+  (#set! injection.language "printf"))
+
+; fprintf($out, '%d', $n)
+((function_call_expression
+  function: (name) @_name
+  arguments: (arguments
+    .
+    (_)
+    .
+    (argument
+      (_
+        (string_content) @injection.content))))
+  (#any-of? @_name "fprintf" "sscanf" "vfprintf")
+  (#set! injection.language "printf"))
+
+; /** ... */
+((comment) @injection.content
+  (#match? @injection.content "^/[*][*][^*/]")
+  (#set! injection.language "phpdoc"))

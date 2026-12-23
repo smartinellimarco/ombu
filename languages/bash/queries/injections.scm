@@ -84,3 +84,50 @@
     (string_content) @injection.content))
   (#any-of? @_command "eval" "trap")
   (#set! injection.language "bash"))
+
+; printf '%d' 1, and with `-v name` before
+((command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (raw_string) @injection.content)
+  (#eq? @_command "printf")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "printf"))
+
+((command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (string
+    (string_content) @injection.content))
+  (#eq? @_command "printf")
+  (#set! injection.language "printf"))
+
+((command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (word) @_into
+  .
+  (_)
+  .
+  argument: (raw_string) @injection.content)
+  (#eq? @_command "printf")
+  (#eq? @_into "-v")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "printf"))
+
+((command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (word) @_into
+  .
+  (_)
+  .
+  argument: (string
+    (string_content) @injection.content))
+  (#eq? @_command "printf")
+  (#eq? @_into "-v")
+  (#set! injection.language "printf"))

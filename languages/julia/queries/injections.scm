@@ -88,3 +88,20 @@
   (content) @injection.content)
   (#any-of? @injection.language "html" "js" "json" "sql" "toml")
   (#set! injection.combined))
+
+; @printf("%d", n)
+((macrocall_expression
+  (macro_identifier
+    (identifier) @_name)
+  [
+    (argument_list
+      .
+      (string_literal
+        (content) @injection.content))
+    (macro_argument_list
+      .
+      (string_literal
+        (content) @injection.content))
+  ])
+  (#any-of? @_name "printf" "sprintf")
+  (#set! injection.language "printf"))

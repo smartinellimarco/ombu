@@ -1,0 +1,12 @@
+/**
+^^^ @phpdoc
+ * A *text* of `it`
+ ^^ @phpdoc
+   ^^^^^^^^^^^^^^^^ @markdown_inline
+ * @param int $a the {@see b} one
+ ^^^^^^^^^^^^^^^^ @phpdoc
+                 ^^^^ @markdown_inline
+                     ^^^^^^^^^ @phpdoc
+                              ^^^ @markdown_inline
+ */
+ ^^ @phpdoc

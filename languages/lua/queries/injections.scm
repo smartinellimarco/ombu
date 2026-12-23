@@ -98,3 +98,16 @@
     .))
   (#any-of? @_name "vim.treesitter.query.set" "vim.treesitter.query.parse")
   (#set! injection.language "tsq"))
+
+; ---@param a string
+((comment
+  content: (comment_content) @injection.content)
+  (#match? @injection.content "^-\\s*(@[A-Za-z]|\\|[>+]?[\\s\"'`])")
+  (#offset! @injection.content 0 1 0 0)
+  (#set! injection.language "luadoc"))
+
+; --[[@as string]]
+((comment
+  content: (comment_content) @injection.content)
+  (#match? @injection.content "^@[a-z]")
+  (#set! injection.language "luadoc"))

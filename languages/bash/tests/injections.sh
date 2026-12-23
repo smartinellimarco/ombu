@@ -1,16 +1,32 @@
 # TODO
-  ^^^^ @comment
+^^^^^^ @comment
 awk '{ print $1 }' f
-       ^^^^^ @awk
+^^^^^ @bash
+     ^^^^^^^^^^^^ @awk
+                 ^^^ @bash
 jq '.a' f.json
-     ^ @jq
+^^^^ @bash
+    ^^ @jq
+      ^^^^^^^^ @bash
 python3 -c 'import os'
-                   ^^ @python
+^^^^^^^^^^^^ @bash
+            ^^^^^^^^^ @python
+                     ^ @bash
 alias ll='ls -l'
-             ^^ @bash
+^^^^^^^^^^^^^^^^ @bash
 psql <<SQL
+^^^^^^^^^^ @bash
 select 1
-       ^ @sql
+^^^^^^^^ @sql
 SQL
+^^^ @bash
 trap 'rm x' EXIT
-      ^^ @bash
+^^^^^^^^^^^^^^^^ @bash
+printf '%-5s' a
+^^^^^^^^ @bash
+        ^^^^ @printf
+            ^^^ @bash
+printf -v b "%d" 1
+^^^^^^^^^^^^^ @bash
+             ^^ @printf
+               ^^^ @bash

@@ -34,3 +34,20 @@
     .))
   (#any-of? @_method "exec" "spawn" "system")
   (#set! injection.language "bash"))
+
+; format("%d", n)
+((call
+  method: (identifier) @_name
+  arguments: (argument_list
+    .
+    (string
+      (string_content) @injection.content)))
+  (#any-of? @_name "format" "printf" "sprintf")
+  (#set! injection.language "printf"))
+
+; "%d" % n
+((binary
+  left: (string
+    (string_content) @injection.content)
+  operator: "%")
+  (#set! injection.language "printf"))
