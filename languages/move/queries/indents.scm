@@ -1,6 +1,7 @@
 ; From Helix (MPL-2.0).
 
 [
+  (address_block)
   (annotation)
   (arg_list)
   (binary_expression)
@@ -16,6 +17,7 @@
   (module_body)
   (named_fields)
   (positional_fields)
+  (proof_body)
   (spec_body)
   (use_module_members)
   (vector_literal)

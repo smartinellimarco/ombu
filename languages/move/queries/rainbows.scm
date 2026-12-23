@@ -25,6 +25,11 @@
   (use_module_members)
   (vector_literal)
   (while_expression)
+  (address_block)
+  (for_expression)
+  (proof_body)
+  (proof_if)
+  (quantifier_trigger)
 ] @rainbow.scope
 
 [

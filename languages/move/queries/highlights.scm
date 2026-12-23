@@ -111,8 +111,10 @@
   member: (identifier) @type.enum.variant)
   (#match? @type "^[A-Z]"))
 
-(vector_literal
-  "vector[" @type.builtin)
+[
+  "vector<"
+  "vector["
+] @type.builtin
 
 ; Literals
 (bool_literal) @constant.builtin.boolean
@@ -147,6 +149,9 @@
 (annotation_item
   name: (identifier) @attribute)
 
+(annotation_item
+  value: (identifier) @constant)
+
 ; Keywords
 [
   "const"
@@ -158,6 +163,7 @@
 
 [
   "entry"
+  "inline"
   "macro"
   "mut"
   "native"
@@ -178,9 +184,13 @@
 [
   "break"
   "continue"
+  "for"
   "loop"
   "while"
 ] @keyword.control.repeat
+
+(for_expression
+  "in" @keyword.control.repeat)
 
 [
   "abort"
@@ -191,9 +201,17 @@
 
 [
   "as"
+  "choose"
   "copy"
+  "is"
   "move"
 ] @keyword.operator
+
+(quantifier_expression
+  [
+    "exists"
+    "forall"
+  ] @keyword.operator)
 
 (use_member
   "as" @keyword.control.import)
@@ -202,10 +220,19 @@
   "as" @keyword.control.import)
 
 [
+  "acquires"
+  "address"
   "friend"
   "has"
+  "pure"
+  "reads"
+  "script"
   "spec"
+  "writes"
 ] @keyword
+
+(primitive_type
+  "address" @type.builtin)
 
 ; What only a spec says
 [
@@ -220,14 +247,21 @@
   "global"
   "include"
   "internal"
+  "induct"
+  "lemma"
   "local"
   "post"
   "pragma"
+  "proof"
   "schema"
+  "split"
   "succeeds_if"
   "to"
+  "unfold"
+  "update"
   "where"
   "with"
+  "witness"
 ] @keyword
 
 (quantifier_binding
@@ -238,11 +272,23 @@
   (binary_operator)
   (unary_op)
   "!"
+  "%="
   "&"
+  "&="
   "*"
+  "*="
+  "+"
+  "+="
+  "-="
   "->"
+  ".."
+  "/="
+  "<<="
   "="
   "=>"
+  ">>="
+  "^="
+  "|="
 ] @operator
 
 [
@@ -266,10 +312,9 @@
   (lambda_bindings
     "|" @punctuation.bracket)
   (type_arguments
-    [
-      "<"
-      ">"
-    ] @punctuation.bracket)
+    ">" @punctuation.bracket)
+  (type_arguments
+    "<" @punctuation.bracket)
   (type_parameters
     [
       "<"
