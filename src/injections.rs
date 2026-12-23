@@ -31,9 +31,10 @@ struct Stretch {
 }
 
 // What a layer has in other languages, as its `injections` say
-// (https://tree-sitter.github.io/tree-sitter/3-syntax-highlighting.html#language-injection): the
-// outer stretch wins over one inside it, and on one node the later pattern does. A name the
-// languages don't have is noted, and its stretch is left to whoever else wants it.
+// (https://tree-sitter.github.io/tree-sitter/3-syntax-highlighting.html#language-injection). Where two
+// stretches meet the later pattern wins, and the other keeps what is left of it; of one pattern, the
+// outer does. A name the languages don't have is noted, and its stretch is left to whoever else wants
+// it.
 pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: &mut BTreeSet<String>) -> Vec<Part> {
     let Some(query) = layer.language.query("injections") else { return Vec::new() };
     let mut stretches = Vec::new();
@@ -50,21 +51,25 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
         }
     }
 
-    stretches.sort_by_key(|s| (s.from, Reverse(s.to), Reverse(s.pattern)));
+    stretches.sort_by_key(|s| (Reverse(s.pattern), s.from, Reverse(s.to)));
 
     let mut taken: BTreeMap<usize, usize> = BTreeMap::new();
     let mut parts: BTreeMap<Group, Part> = BTreeMap::new();
 
     for stretch in stretches {
-        let is_free = |&(from, to): &(usize, usize)| taken.range(..to).next_back().is_none_or(|(_, &end)| end <= from);
+        let mut free = Vec::new();
 
-        if stretch.pieces.is_empty() || !stretch.pieces.iter().all(is_free) {
+        for (from, to) in stretch.pieces {
+            free.extend(left(&taken, from, to));
+        }
+
+        if free.is_empty() {
             continue;
         }
 
         let part = parts.entry(stretch.group).or_insert_with(|| Part { name: stretch.name, ranges: Vec::new() });
 
-        for (from, to) in stretch.pieces {
+        for (from, to) in free {
             taken.insert(from, to);
             part.ranges.push(text::range(text, from, to));
         }
@@ -117,6 +122,27 @@ fn stretches_of(query: &Query, m: &Match, name: &str, layer: &Layer) -> Vec<Stre
             name: name.to_string(),
             pieces: pieces(f.from, f.to, &holes, &layer.ranges),
         });
+    }
+
+    out
+}
+
+// What is left from `from` to `to` without what is taken.
+fn left(taken: &BTreeMap<usize, usize>, from: usize, to: usize) -> Vec<(usize, usize)> {
+    let before = taken.range(..=from).next_back().map_or(from, |(_, &end)| end);
+    let mut at = from.max(before);
+    let mut out = Vec::new();
+
+    for (&open, &close) in taken.range(from + 1..).take_while(|(open, _)| **open < to) {
+        if at < open {
+            out.push((at, open));
+        }
+
+        at = close;
+    }
+
+    if at < to {
+        out.push((at, to));
     }
 
     out

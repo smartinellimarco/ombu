@@ -96,20 +96,24 @@ fn inside_a_stretch_only_its_language_speaks_and_the_holes_are_of_the_one_above(
 }
 
 #[test]
-fn on_one_node_the_later_pattern_wins_and_the_outer_one_over_what_is_inside() {
-    let same = r#"
-((string_content) @injection.content (#set! injection.language "html"))
-((string_content) @injection.content (#set! injection.language "json"))"#;
-    let inside = r#"
-((string_content) @injection.content (#set! injection.language "json"))
-((string) @injection.content (#set! injection.language "html") (#set! injection.include-children))"#;
+fn where_two_stretches_meet_the_later_pattern_wins_and_the_other_keeps_the_rest() {
+    let json = r#"((string_content) @injection.content (#set! injection.language "json"))"#;
+    let html = r#"((string_content) @injection.content (#set! injection.language "html"))"#;
+    let around =
+        r#"((string) @injection.content (#set! injection.language "html") (#set! injection.include-children))"#;
+    let expected: [(&[&str], &[(&str, &[(usize, usize)])]); 3] = [
+        (&[html, json], &[("json", &[(5, 8)])]),
+        (&[json, around], &[("html", &[(4, 9)])]),
+        (&[around, json], &[("html", &[(4, 5), (8, 9)]), ("json", &[(5, 8)])]),
+    ];
 
-    for (source, expected) in [(same, ("json", (5, 8))), (inside, ("html", (4, 9)))] {
-        let lua = language("lua", &[("injections", source)]);
+    for (patterns, expected) in expected {
+        let lua = language("lua", &[("injections", &patterns.concat())]);
         let known = languages(&[&lua, &language("json", JSON), &language("html", &[])]);
         let (_, syntax) = fresh("x = '[1]'", "lua", &known);
+        let expected: Vec<_> = expected.iter().map(|(name, ranges)| (name.to_string(), ranges.to_vec())).collect();
 
-        assert_eq!(layers(&syntax), [(expected.0.into(), vec![expected.1])]);
+        assert_eq!(layers(&syntax), expected);
     }
 }
 
