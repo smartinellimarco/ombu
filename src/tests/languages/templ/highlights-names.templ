@@ -1,0 +1,84 @@
+package main
+
+templ hello(name string) {
+^^^^^ @keyword.storage.type
+      ^^^^^ @function
+            ^^^^ @variable.parameter
+	<div class="a" id={ name } if x { hidden }>
+ ^ @punctuation.bracket
+  ^^^ @tag
+      ^^^^^ @attribute
+           ^ @punctuation.delimiter
+            ^^^ @string
+                   ^ @punctuation.special
+                     ^^^^ @variable.parameter
+                          ^ @punctuation.special
+                            ^^ @keyword.control.conditional
+                                           ^ @punctuation.bracket
+		{ name }
+    ^^^^ @variable.parameter
+		if name == "x" {
+  ^^ @keyword.control.conditional
+          ^^ @operator
+             ^^^ @string
+			<br/>
+    ^^ @tag
+      ^^ @punctuation.bracket
+		} else {
+			@button("a") {
+   ^ @punctuation.special
+    ^^^^^^ @function
+				<a href="b">c</a>
+             ^ @markup.link.url
+                ^ @markup.link.text
+			}
+		}
+		for _, i := range is {
+  ^^^ @keyword.control.repeat
+           ^^ @operator
+              ^^^^^ @keyword.control.repeat
+			<li></li>
+		}
+		switch x {
+  ^^^^^^ @keyword.control.conditional
+			case 1:
+   ^^^^ @keyword.control.conditional
+        ^ @constant.numeric.integer
+				@layout.d()
+    ^ @punctuation.special
+     ^^^^^^ @namespace
+            ^ @function
+		}
+		{ children... }
+  ^ @punctuation.bracket
+		<!-- d -->
+  ^^^^^^^^^^ @comment.block
+		{{ y := 1 }}
+  ^^ @punctuation.special
+     ^ @variable
+		<!DOCTYPE html>
+  ^^^^^^^^^^^^^^ @keyword.directive
+	</div>
+}
+
+css red() {
+^^^ @keyword.storage.type
+    ^^^ @function
+	color: #ff0000;
+ ^^^^^ @variable.other.member
+        ^^^^^^^ @string
+	background: { x };
+             ^ @punctuation.special
+               ^ @variable
+}
+
+script s(a string) {
+^^^^^^ @keyword.storage.type
+       ^ @function
+	alert(a);
+}
+
+func f() int { return 1 }
+     ^ @function
+         ^^^ @type.builtin
+               ^^^^^^ @keyword.control.return

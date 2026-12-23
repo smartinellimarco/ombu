@@ -1,0 +1,18 @@
+package main
+
+templ a() {
+	<!-- TODO -->
+      ^^^^ @comment
+	<script>let b = 1;</script>
+         ^^^ @javascript
+	<style>c { d: e }</style>
+        ^ @css
+	<p style="color: red" onclick="f()"></p>
+           ^^^^^ @css
+                                ^ @javascript
+}
+
+script b() {
+	let c;
+ ^^^ @javascript
+}
