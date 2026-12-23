@@ -1,0 +1,13 @@
+2024-01-02 (8h!)
+^^^^^^^^^^ @markup.heading
+           ^ @constant.numeric
+A day #work
+^^^^^ @comment
+      ^^^^^ @label
+    1h b
+    ^^ @diff.plus
+       ^ @comment
+    -30m c
+    ^^^^ @diff.minus
+    8:00 - 9:00 d
+    ^^^^^^^^^^^ @diff.delta
