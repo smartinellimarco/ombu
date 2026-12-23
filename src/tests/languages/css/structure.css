@@ -1,0 +1,49 @@
+/* one */
+^ @comment.around +1
+^ @fold +1
+^^^^^^^^^ @comment.inside
+/* two */
+^^^^^^^^^ @comment.inside
+@import "a.css";
+^ @fold +1
+@import "b.css";
+@media screen {
+^ @class.around +6
+^ @fold +6
+              ^ @class.inside +6
+  p, a {
+  ^ @definition.class +4
+  ^ @fold +4
+  ^ @function.around +4
+  ^^^^ @name
+       ^ @function.inside +4
+    color: red;
+    ^^^^^^^^^^^ @entry.around
+           ^^^ @entry.inside
+    margin: 0 1px;
+    ^^^^^^^^^^^^^^ @entry.around
+            ^^^^^ @entry.inside
+    width: min(1px, 2px);
+    ^^^^^^^^^^^^^^^^^^^^^ @entry.around
+           ^^^^^^^^^^^^^ @entry.inside
+               ^^^ @parameter.inside
+               ^^^^ @parameter.around
+                    ^^^ @parameter.around
+                    ^^^ @parameter.inside
+  }
+}
+@keyframes go {
+^ @class.around +4
+^ @definition.function +4
+^ @fold +4
+           ^^ @name
+              ^ @class.inside +4
+  from {
+  ^ @fold +2
+  ^ @function.around +2
+       ^ @function.inside +2
+    top: 0;
+    ^^^^^^^ @entry.around
+         ^ @entry.inside
+  }
+}

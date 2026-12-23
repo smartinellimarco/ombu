@@ -1,0 +1,48 @@
+/* note */
+^^^^^^^^^^ @comment.block
+@import "a.css" screen;
+^^^^^^^ @keyword.control.import
+                ^^^^^^ @constant.builtin
+@media screen and (min-width: 10px) { }
+^^^^^^ @keyword.directive
+       ^^^^^^ @constant.builtin
+              ^^^ @keyword.operator
+                   ^^^^^^^^^ @variable.other.member
+                              ^^ @constant.numeric.integer
+                                ^^ @type
+div.a#b > *:hover::before, [href^="x"] {
+^^^ @tag
+    ^ @label
+     ^ @punctuation.delimiter
+      ^ @label
+        ^ @operator
+          ^ @operator
+            ^^^^^ @attribute
+                 ^^ @punctuation.delimiter
+                   ^^^^^^ @attribute
+                            ^^^^ @attribute
+                                ^^ @operator
+  color: red !important;
+  ^^^^^ @variable.other.member
+         ^^^ @constant.builtin
+             ^^^^^^^^^^ @keyword.storage.modifier
+  --size: #fff;
+  ^^^^^^ @variable
+          ^^^^ @constant.numeric
+  width: calc(var(--size) * 1.5);
+         ^^^^ @function
+              ^^^ @function
+                  ^^^^^^ @variable
+                          ^ @operator
+                            ^^^ @constant.numeric.float
+  &:not(.c) { content: "\201C" }
+         ^ @label
+                        ^^^^^ @constant.character.escape
+}
+@keyframes go { from { top: 0 } to { top: 50% } }
+^^^^^^^^^^ @keyword.directive
+           ^^ @label
+                ^^^^ @keyword
+                                ^^ @keyword
+                                          ^^ @constant.numeric.integer
+                                            ^ @type
