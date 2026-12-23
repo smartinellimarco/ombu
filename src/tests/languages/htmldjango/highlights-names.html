@@ -1,0 +1,44 @@
+{# note #}
+^^^^^^^^^^ @comment.block
+{% extends "base.html" %}
+^^ @punctuation.special
+   ^^^^^^^ @keyword.control.import
+           ^^^^^^^^^^^ @string.special.path
+                       ^^ @punctuation.special
+{% load static %}
+   ^^^^ @keyword.control.import
+        ^^^^^^ @namespace
+{% block content %}
+   ^^^^^ @keyword
+         ^^^^^^^ @label
+<p>{{ a.b|default:"x"|mine }}</p>
+   ^^ @punctuation.special
+      ^^^ @variable
+         ^ @operator
+          ^^^^^^^ @function.builtin
+                 ^ @punctuation.delimiter
+                  ^^^ @string
+                     ^ @operator
+                      ^^^^ @function
+{% if a == 1 and not b %}x{% else %}z{% endif %}
+   ^^ @keyword.control.conditional
+        ^^ @operator
+           ^ @constant.numeric.integer
+             ^^^ @keyword.operator
+                 ^^^ @keyword.operator
+                             ^^^^ @keyword.control.conditional
+                                        ^^^^^ @keyword.control.conditional
+{% for x in xs %}{{ forloop.first }}{% empty %}n{% endfor %}
+   ^^^ @keyword.control.repeat
+         ^^ @keyword.operator
+                    ^^^^^^^^^^^^^ @variable.builtin
+                                       ^^^^^ @keyword.control.repeat
+{% url 'name' arg=1 as u %}
+   ^^^ @keyword
+       ^^^^^^ @string
+              ^^^ @variable.parameter
+                    ^^ @keyword
+{% mytag %}
+   ^^^^^ @function
+{% endblock %}
+   ^^^^^^^^ @keyword
