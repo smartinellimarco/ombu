@@ -1,12 +1,15 @@
-(module_field_func
-  (instr_list) @function.inside) @function.around
+(function
+  (body) @function.inside) @function.around
 
 (module
-  (module_field)+ @class.inside) @class.around
+  (_)+ @class.inside) @class.around
+
+(type_definition
+  (_) @class.inside .) @class.around
 
 [
-  (func_type_params_one)
-  (func_type_params_many)
+  (parameters)
+  (locals)
 ] @parameter.inside @parameter.around
 
 (comment_line) @comment.inside
@@ -14,3 +17,9 @@
 (comment_line)+ @comment.around
 
 (comment_block) @comment.inside @comment.around
+
+((command
+  "("
+  .
+  _ @_assert) @test.around
+  (#match? @_assert "^assert"))

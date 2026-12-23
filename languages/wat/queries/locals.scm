@@ -1,13 +1,12 @@
-(module_field_func) @local.scope
+(function) @local.scope
 
-(func_type_params_one
-  (identifier) @local.definition.variable.parameter)
+(parameters
+  name: (identifier) @local.definition.variable.parameter)
 
-(func_locals_one
-  (identifier) @local.definition.variable)
+(locals
+  name: (identifier) @local.definition.variable)
 
-((instr_plain
-  (op_index) @_op
-  (index
-    (identifier) @local.reference))
+((opcode) @_op
+  .
+  (identifier) @local.reference
   (#match? @_op "^local[.]"))

@@ -1,13 +1,21 @@
-; From Helix (MPL-2.0).
-
 [
-  (block_block)
-  (block_if)
-  (block_loop)
+  (array_type)
+  (block)
+  (command)
   (comment_block)
-  (expr)
+  (data)
+  (elements)
+  (expression)
+  (function)
+  (if)
+  (loop)
   (module)
-  (module_field_data)
-  (module_field_func)
-  (module_field_type)
+  (recursive_types)
+  (table)
+  (try)
+  (type_definition)
 ] @fold
+
+(comment_line)+ @fold
+
+(import)+ @fold

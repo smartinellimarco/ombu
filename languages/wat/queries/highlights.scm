@@ -1,138 +1,134 @@
-; From Helix (MPL-2.0).
-
 ; Names, by what is named
 (identifier) @variable
 
 [
-  (module_field_func
-    identifier: (identifier) @function)
-  (import_desc_func_type
+  (function
+    name: (identifier) @function)
+  (start
     (identifier) @function)
-  (import_desc_type_use
+  (elements
+    "func"
     (identifier) @function)
-  (export_desc_func
-    (index
-      (identifier) @function))
-  (module_field_start
-    (index
-      (identifier) @function))
-  (module_field_elem
-    (index
-      (identifier) @function))
 ]
 
-[
-  (module_field_type
-    identifier: (identifier) @type)
-  (type_use
-    (index
-      (identifier) @type))
-]
-
-(module
+((reference
   .
   "("
   .
-  "module"
-  .
-  (identifier) @namespace)
-
-(func_type_params_one
-  (identifier) @variable.parameter)
+  "func"
+  (identifier) @function))
 
 [
-  (block_block
+  (type_definition
+    name: (identifier) @type)
+  (subtype
+    (identifier) @type)
+  (reference_type
+    (identifier) @type)
+  (exact_type
+    (identifier) @type)
+  (continuation_type
+    (identifier) @type)
+]
+
+(reference
+  .
+  "("
+  .
+  "type"
+  (identifier) @type)
+
+(module
+  (identifier) @namespace)
+
+(command
+  (identifier) @namespace)
+
+(parameters
+  name: (identifier) @variable.parameter)
+
+(struct_field
+  name: (identifier) @variable.other.member)
+
+[
+  (block
     (identifier) @label)
-  (block_if
+  (loop
     (identifier) @label)
-  (block_loop
+  (if
     (identifier) @label)
-  (expr1_block
+  (try
     (identifier) @label)
-  (expr1_if
-    (identifier) @label)
-  (expr1_loop
+  (handler
     (identifier) @label)
 ]
 
-((instr_plain
-  (op_index) @_op
-  (index
-    (identifier) @function))
+; What an instruction names says what it is
+((opcode) @_op
+  .
+  (identifier) @function
   (#any-of? @_op "call" "ref.func" "return_call"))
 
-((instr_plain
-  (op_index) @_op
-  (index
-    (identifier) @label))
-  (#any-of? @_op "br" "br_if"))
+((opcode) @_op
+  .
+  (identifier) @type
+  (#match? @_op "^(call_ref|return_call_ref|struct[.].*|array[.].*|cont[.].*|resume.*|switch)$"))
 
-(instr_plain
-  "br_table"
-  (index
-    (identifier) @label))
+((opcode) @_op
+  .
+  (identifier) @type
+  .
+  (identifier) @variable.other.member
+  (#match? @_op "^struct[.]"))
+
+((opcode) @_op
+  (identifier) @label
+  (#match? @_op "^br"))
 
 ; Types
 [
-  (num_type_f32)
-  (num_type_f64)
-  (num_type_i32)
-  (num_type_i64)
-  (num_type_v128)
-  (ref_kind)
-  (ref_type)
-  (elem_kind)
+  (heap_type)
+  (number_type)
+  (shape)
+] @type.builtin
+
+((reference_type) @type.builtin
+  (#match? @type.builtin "^[a-z]"))
+
+(reference_type
+  "ref" @type.builtin)
+
+[
+  "array"
+  "cont"
+  "struct"
 ] @type.builtin
 
 ; Instructions
-[
-  (op_index)
-  (op_index_opt)
-  (op_index_opt_offset_opt_align_opt)
-  (op_nullary)
-  (op_simd_offset_opt_align_opt)
-  (pat00)
-  (pat01)
-  ".shuffle"
-  "br_table"
-  "call_indirect"
-  "extract_lane"
-  "func.bind"
-  "ref.extern"
-  "ref.null"
-  "replace_lane"
-  "select"
-  "table.copy"
-  "table.init"
-  "v128.const"
-] @keyword.operator
-
-[
-  "f32x4"
-  "f64x2"
-  "i16x8"
-  "i32x4"
-  "i64x2"
-  "i8x16"
-] @type.builtin
-
-[
-  "align"
-  "offset"
-] @variable.parameter
+(opcode) @keyword.operator
 
 ; What a module has
 [
+  "binary"
   "data"
   "declare"
+  "definition"
   "elem"
+  "field"
   "global"
+  "instance"
   "item"
   "local"
   "memory"
   "module"
+  "offset"
+  "pagesize"
+  "quote"
+  "rec"
   "start"
+  "sub"
   "table"
+  "tag"
   "type"
 ] @keyword.storage.type
 
@@ -142,9 +138,15 @@
   "result"
 ] @keyword.function
 
+(heap_type
+  "func" @type.builtin)
+
 [
+  "exact"
+  "final"
   "mut"
-  (share)
+  "null"
+  "shared"
 ] @keyword.storage.modifier
 
 [
@@ -155,7 +157,6 @@
 [
   "block"
   "end"
-  "let"
 ] @keyword.control
 
 [
@@ -164,34 +165,72 @@
   "then"
 ] @keyword.control.conditional
 
-(block_if
+(if
   "end" @keyword.control.conditional)
 
 "loop" @keyword.control.repeat
 
-(block_loop
+(loop
   "end" @keyword.control.repeat)
 
-; Literals
 [
-  (name)
-  (string)
-] @string
+  "catch"
+  "catch_all"
+  "catch_all_ref"
+  "catch_ref"
+  "delegate"
+  "do"
+  "on"
+  "switch"
+  "try"
+  "try_table"
+] @keyword.control.exception
+
+(try
+  "end" @keyword.control.exception)
+
+(memory_argument
+  [
+    "align"
+    "offset"
+  ] @variable.parameter)
+
+; Scripts
+[
+  "assert_exception"
+  "assert_exhaustion"
+  "assert_invalid"
+  "assert_invalid_custom"
+  "assert_malformed"
+  "assert_malformed_custom"
+  "assert_return"
+  "assert_return_arithmetic_nan"
+  "assert_return_canonical_nan"
+  "assert_suspension"
+  "assert_trap"
+  "assert_unlinkable"
+] @function.builtin
+
+[
+  "either"
+  "get"
+  "input"
+  "invoke"
+  "output"
+  "register"
+  "script"
+  "thread"
+  "wait"
+] @keyword
+
+; Literals
+(string) @string
 
 (escape_sequence) @constant.character.escape
 
-[
-  (align_offset_value)
-  (dec_nat)
-  (hex_nat)
-] @constant.numeric.integer
+(integer) @constant.numeric.integer
 
-[
-  (dec_float)
-  (hex_float)
-  (nan)
-  "inf"
-] @constant.numeric.float
+(float) @constant.numeric.float
 
 "=" @operator
 
@@ -202,6 +241,12 @@
 
 ; (@name "x")
 (annotation) @attribute
+
+(annotation
+  "(@" @punctuation.bracket)
+
+(annotation
+  (string) @string)
 
 (comment_line) @comment.line
 

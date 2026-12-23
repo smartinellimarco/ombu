@@ -6,7 +6,4 @@ servers = ["wasm-language-tools"]
 
 [grammar]
 name = "wat"
-git = "https://github.com/wasm-lsp/tree-sitter-wasm"
-rev = "2ca28a9f9d709847bf7a3de0942a84e912f59088"
-path = "wat"
-license = "Apache-2.0 WITH LLVM-exception"
+license = "MIT"

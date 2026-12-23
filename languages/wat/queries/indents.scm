@@ -1,35 +1,42 @@
 [
-  (block_block)
-  (block_if)
-  (block_loop)
-  (expr)
+  (array_type)
+  (block)
+  (command)
+  (data)
+  (elements)
+  (else)
+  (expression)
+  (function)
+  (function_type)
+  (global)
+  (handler)
+  (if)
+  (import)
+  (loop)
+  (memory)
   (module)
+  (recursive_types)
+  (struct_type)
+  (subtype)
+  (table)
+  (then)
+  (try)
+  (type_definition)
 ] @indent
 
 [
   ")"
-  "else"
   "end"
 ] @outdent
 
-[
-  (module_field_data)
-  (module_field_elem)
-  (module_field_func)
-  (module_field_global)
-  (module_field_import)
-  (module_field_type)
-] @indent
+(if
+  "else" @outdent)
 
-; (then …) and (else …)
-(if_block) @indent.always
-
-(if_block
-  "(" @outdent
-  .
+(try
   [
-    "else"
-    "then"
-  ])
+    "catch"
+    "catch_all"
+    "delegate"
+  ] @outdent)
 
 (comment_block) @opaque

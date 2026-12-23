@@ -1,8 +1,11 @@
-(module_field_func
-  identifier: (identifier) @name) @definition.function
+(function
+  name: (identifier) @name) @definition.function
 
-(module_field_type
-  identifier: (identifier) @name) @definition.type
+(type_definition
+  name: (identifier) @name) @definition.type
 
-(module_field_global
-  identifier: (identifier) @name) @definition.variable
+(global
+  name: (identifier) @name) @definition.variable
+
+(module
+  name: (identifier) @name) @definition.module
