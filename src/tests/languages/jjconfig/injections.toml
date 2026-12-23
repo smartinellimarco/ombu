@@ -1,0 +1,13 @@
+[templates]
+log = "if(a, b)"
+       ^^ @jjtemplate
+[revset-aliases]
+"x" = "trunk()"
+       ^^^^^ @jjrevset
+[aliases]
+y = ["util", "exec", "--", "bash", "-c", """
+echo 1
+^^^^ @bash
+"""]
+z = ["util", "exec", "--", "python", "-c", "import os"]
+                                            ^^^^^^ @python
