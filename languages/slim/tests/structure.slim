@@ -1,0 +1,27 @@
+/ a
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+  b
+.c
+^ @fold +4
+^ @xml-element.around +4
+  ^ @xml-element.inside +4
+  h1 Title
+  ^^^^^^^^ @definition.section
+  ^^^^^^^^ @xml-element.around
+     ^^^^^ @name
+  p d="e" f
+  ^^^^^^^^^ @xml-element.around
+    ^^^^^ @entry.around
+      ^^^ @entry.inside
+  - g.each do |h, i|
+  ^ @fold +1
+               ^ @parameter.inside
+               ^^ @parameter.around
+                  ^ @parameter.around
+                  ^ @parameter.inside
+    = h
+| j
+^ @fold +1
+  k

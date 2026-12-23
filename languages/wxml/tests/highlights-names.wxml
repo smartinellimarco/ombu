@@ -1,0 +1,102 @@
+<!-- The cart -->
+^^^^^^^^^^^^^^^^^ @comment.block
+<import src="./row.wxml" />
+ ^^^^^^ @keyword.control.import
+        ^^^ @attribute
+            ^ @string
+             ^^^^^^^^^^ @markup.link.url
+                       ^ @string
+<wxs module="format">
+ ^^^ @tag
+     ^^^^^^ @attribute
+            ^^^^^^^^ @string
+  var price = 1;
+  ^^^ @keyword.storage.type
+      ^^^^^ @variable
+            ^ @operator
+              ^ @constant.numeric.integer
+</wxs>
+  ^^^ @tag
+<view class="cart {{open ? 'is-open' : ''}}" wx:if="{{items.length > 0}}" hidden>
+ ^^^^ @tag
+      ^^^^^ @attribute
+            ^^^^^^ @string
+                    ^^^^ @variable
+                         ^ @operator
+                           ^^^^^^^^^ @string
+                                     ^ @operator
+                                       ^^ @string
+                                           ^ @string
+                                             ^^^^^ @keyword.control.conditional
+                                                   ^ @string
+                                                      ^^^^^ @variable
+                                                            ^^^^^^ @variable.other.member
+                                                                   ^ @operator
+                                                                     ^ @constant.numeric.integer
+                                                                        ^ @string
+                                                                          ^^^^^^ @attribute
+  <block wx:for="{{items}}" wx:for-item="item" wx:key="id">
+   ^^^^^ @tag
+         ^^^^^^ @keyword.control.repeat
+                ^ @string
+                   ^^^^^ @variable
+                          ^ @string
+                            ^^^^^^^^^^^ @keyword.control.repeat
+                                        ^^^^^^ @string
+                                               ^^^^^^ @keyword.control.repeat
+                                                      ^^^^ @string
+    <template is="row" data="{{item, total: count + 1, ...style}}" />
+     ^^^^^^^^ @tag
+              ^^ @attribute
+                 ^^^^^ @string
+                       ^^^^ @attribute
+                            ^ @string
+                               ^^^^ @variable
+                                     ^^^^^ @variable.other.member
+                                            ^^^^^ @variable
+                                                  ^ @operator
+                                                    ^ @constant.numeric.integer
+                                                       ^^^ @operator
+                                                          ^^^^^ @variable
+                                                                 ^ @string
+    <text id='{{ item.id }}'>{{format.money(item.price)}} &nbsp; each</text>
+     ^^^^ @tag
+          ^^ @attribute
+             ^ @string
+                 ^^^^ @variable
+                      ^^ @variable.other.member
+                           ^ @string
+                               ^^^^^^ @variable
+                                      ^^^^^ @function.method
+                                            ^^^^ @variable
+                                                 ^^^^^ @variable.other.member
+                                                          ^^^^^^ @constant.character.escape
+                                                                       ^^^^ @tag
+  </block>
+    ^^^^^ @tag
+  <button bindtap="submit" capture-catch:tap="stop" disabled="{{!ready}}" url="/pages/a">Go</button>
+   ^^^^^^ @tag
+          ^^^^^^^ @attribute
+                  ^ @string
+                   ^^^^^^ @function
+                         ^ @string
+                           ^^^^^^^^^^^^^^^^^ @attribute
+                                             ^ @string
+                                              ^^^^ @function
+                                                  ^ @string
+                                                    ^^^^^^^^ @attribute
+                                                             ^ @string
+                                                                ^ @operator
+                                                                 ^^^^^ @variable
+                                                                        ^ @string
+                                                                          ^^^ @attribute
+                                                                              ^ @string
+                                                                               ^^^^^^^^ @markup.link.url
+                                                                                       ^ @string
+                                                                                             ^^^^^^ @tag
+</view>
+  ^^^^ @tag
+<view wx:else>Nothing</view>
+ ^^^^ @tag
+      ^^^^^^^ @keyword.control.conditional
+                       ^^^^ @tag

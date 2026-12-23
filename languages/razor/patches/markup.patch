@@ -1,0 +1,327 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -40,6 +40,26 @@
+     TYPE_OPERAND_END,
+     DESTRUCTOR_IF,
+     DESTRUCTOR_ENDIF,
++    RAZOR_COMMENT,
++    TRANSITION,
++    DIRECTIVE_START,
++    TEMPLATE_START,
++    MARKUP_TEXT,
++    SECTION_TEXT,
++    LINE_TEXT,
++    RAW_TEXT,
++    DOUBLE_QUOTED_TEXT,
++    SINGLE_QUOTED_TEXT,
++    DIRECTIVE_ATTRIBUTE_NAME,
++    TEXT_ATTRIBUTE_NAME,
++    IMPLICIT_DOT,
++    IMPLICIT_QUESTION,
++    IMPLICIT_BANG,
++    LINE_END,
++    ELSE,
++    CATCH,
++    FINALLY,
++    WHILE,
+ };
+ 
+ typedef enum {
+@@ -275,19 +295,19 @@
+     return true;
+ }
+ 
+-void *tree_sitter_c_sharp_external_scanner_create() {
++void *tree_sitter_razor_external_scanner_create() {
+     Scanner *scanner = ts_calloc(1, sizeof(Scanner));
+     array_init(&scanner->interpolation_stack);
+     return scanner;
+ }
+ 
+-void tree_sitter_c_sharp_external_scanner_destroy(void *payload) {
++void tree_sitter_razor_external_scanner_destroy(void *payload) {
+     Scanner *scanner = (Scanner *)payload;
+     array_delete(&scanner->interpolation_stack);
+     ts_free(scanner);
+ }
+ 
+-unsigned tree_sitter_c_sharp_external_scanner_serialize(void *payload, char *buffer) {
++unsigned tree_sitter_razor_external_scanner_serialize(void *payload, char *buffer) {
+     Scanner *scanner = (Scanner *)payload;
+ 
+     if (scanner->interpolation_stack.size * 6 + 3 > TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
+@@ -313,7 +333,7 @@
+     return size;
+ }
+ 
+-void tree_sitter_c_sharp_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
++void tree_sitter_razor_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+     Scanner *scanner = (Scanner *)payload;
+ 
+     scanner->quote_count = 0;
+@@ -832,7 +852,222 @@
+     return true;
+ }
+ 
+-bool tree_sitter_c_sharp_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
++// ---- Razor: the markup, and the `@` that goes from it to C# ----
++//
++// Each of these returns FOUND with a token, LEFT when what it read is for the grammar to lex, and NOTHING
++// when the scan goes on.
++
++typedef enum { NOTHING, FOUND, LEFT } RazorResult;
++
++#define MAX_WORD 24
++
++static inline bool is_blank(int32_t c) { return c == ' ' || c == '\t'; }
++
++static inline RazorResult found(TSLexer *lexer, enum TokenType token) {
++    lexer->result_symbol = token;
++    return FOUND;
++}
++
++static bool is_one_of(const char *word, size_t length, const char *const *names) {
++    for (; length <= MAX_WORD && *names; names++) {
++        if (buf_equals(word, length, *names)) return true;
++    }
++    return false;
++}
++
++// After its `@`.
++static RazorResult scan_razor_comment(TSLexer *lexer) {
++    int32_t previous = 0;
++    advance(lexer);
++    while (!lexer->eof(lexer)) {
++        int32_t c = lexer->lookahead;
++        advance(lexer);
++        if (previous == '*' && c == '@') {
++            lexer->mark_end(lexer);
++            return found(lexer, RAZOR_COMMENT);
++        }
++        previous = c;
++    }
++    return LEFT;
++}
++
++// After a word. A variable can have the name of a directive: `@model.Name`.
++static bool is_directive(TSLexer *lexer, const char *word, size_t length) {
++    static const char *const BLOCKS[] = {"code", "functions", NULL};
++    static const char *const LINES[] = {
++        "addTagHelper", "attribute", "implements", "inherits", "inject", "layout", "model", "namespace", "page",
++        "preservewhitespace", "removeTagHelper", "rendermode", "section", "tagHelperPrefix", "typeparam", "using", NULL};
++
++    if (is_one_of(word, length, BLOCKS)) {
++        while (iswspace(lexer->lookahead)) advance(lexer);
++        return lexer->lookahead == '{';
++    }
++    if (!is_one_of(word, length, LINES)) return false;
++
++    bool spaced = is_blank(lexer->lookahead);
++    while (is_blank(lexer->lookahead)) advance(lexer);
++    bool ends = lexer->eof(lexer) || is_line_break(lexer->lookahead);
++
++    if (buf_equals(word, length, "page")) return ends || lexer->lookahead == '"';
++    if (buf_equals(word, length, "using")) return spaced && lexer->lookahead != '(';
++    return spaced && !ends;
++}
++
++// After an `@` in a tag: the name of an attribute, as `@onclick:preventDefault`, or C#.
++static RazorResult scan_attribute_at(TSLexer *lexer) {
++    static const char *const STATEMENTS[] = {"await", "for", "foreach", "if", "switch", "while", NULL};
++    static const char *const TEXTS[] = {"culture", "event", "format", "formname", NULL};
++    char word[MAX_WORD];
++    size_t length = consume_identifier_into(lexer, word, sizeof(word));
++    bool is_text = is_one_of(word, length, TEXTS);
++
++    if (is_one_of(word, length, STATEMENTS)) return found(lexer, TRANSITION);
++
++    while (lexer->lookahead == '-' || lexer->lookahead == ':') {
++        bool modifies = lexer->lookahead == ':';
++        advance(lexer);
++        length = consume_identifier_into(lexer, word, sizeof(word));
++        is_text = modifies && is_one_of(word, length, TEXTS);
++    }
++
++    if (lexer->lookahead == '.' || lexer->lookahead == '(' || lexer->lookahead == '[') return found(lexer, TRANSITION);
++
++    lexer->mark_end(lexer);
++    return found(lexer, is_text ? TEXT_ATTRIBUTE_NAME : DIRECTIVE_ATTRIBUTE_NAME);
++}
++
++// At an `@`. NOTHING is one that is text.
++static RazorResult scan_at(TSLexer *lexer, const bool *valid_symbols) {
++    advance(lexer);
++    if (lexer->lookahead == '*') return scan_razor_comment(lexer);
++
++    lexer->mark_end(lexer);
++    if (lexer->lookahead == '@') return LEFT;
++    if (lexer->lookahead == ':' && !valid_symbols[RAW_TEXT]) return LEFT;
++    if (lexer->lookahead == '<' && valid_symbols[TEMPLATE_START]) return found(lexer, TEMPLATE_START);
++    if (lexer->lookahead == '(' || lexer->lookahead == '{') return found(lexer, TRANSITION);
++    if (!is_id_start(lexer->lookahead)) return NOTHING;
++    if (valid_symbols[DIRECTIVE_ATTRIBUTE_NAME]) return scan_attribute_at(lexer);
++
++    char word[MAX_WORD];
++    size_t length = consume_identifier_into(lexer, word, sizeof(word));
++    bool directive = valid_symbols[DIRECTIVE_START] && is_directive(lexer, word, length);
++    return found(lexer, directive ? DIRECTIVE_START : TRANSITION);
++}
++
++// What goes on with an implicit expression, `@a.b?.c!.d(1)[2]`, has no space before it. Any other sign is
++// text, and it is left in `previous`.
++static RazorResult scan_implicit(TSLexer *lexer, int32_t *previous) {
++    int32_t sign = lexer->lookahead;
++
++    if (sign == '(' || sign == '[') return LEFT;
++    if (sign != '.' && sign != '?' && sign != '!') return NOTHING;
++
++    advance(lexer);
++    lexer->mark_end(lexer);
++    *previous = sign;
++
++    if (sign == '.') return is_id_start(lexer->lookahead) ? found(lexer, IMPLICIT_DOT) : NOTHING;
++
++    bool goes_on = lexer->lookahead == '[' || (sign == '!' && lexer->lookahead == '(');
++    if (lexer->lookahead == '.') {
++        advance(lexer);
++        goes_on = is_id_start(lexer->lookahead);
++        if (!goes_on) lexer->mark_end(lexer);
++    }
++    if (!goes_on) return NOTHING;
++    return found(lexer, sign == '?' ? IMPLICIT_QUESTION : IMPLICIT_BANG);
++}
++
++// Up to a tag, an entity or an `@` that isn't of an email. The spaces of its end aren't of it.
++static RazorResult scan_markup_text(TSLexer *lexer, const bool *valid_symbols, int32_t previous) {
++    bool raw = valid_symbols[RAW_TEXT];
++    bool line = valid_symbols[LINE_TEXT];
++    bool section = valid_symbols[SECTION_TEXT];
++    int32_t quote = valid_symbols[DOUBLE_QUOTED_TEXT] ? '"' : valid_symbols[SINGLE_QUOTED_TEXT] ? '\'' : 0;
++    bool has_text = previous != 0;
++
++    if (!has_text && is_id_start(lexer->lookahead)) {
++        char word[MAX_WORD];
++        size_t length = consume_identifier_into(lexer, word, sizeof(word));
++        if ((valid_symbols[ELSE] && buf_equals(word, length, "else")) ||
++            (valid_symbols[CATCH] && buf_equals(word, length, "catch")) ||
++            (valid_symbols[FINALLY] && buf_equals(word, length, "finally")) ||
++            (valid_symbols[WHILE] && buf_equals(word, length, "while"))) {
++            return LEFT;
++        }
++        lexer->mark_end(lexer);
++        has_text = true;
++        previous = length <= MAX_WORD ? word[length - 1] : 'a';
++    }
++
++    while (!lexer->eof(lexer)) {
++        int32_t c = lexer->lookahead;
++        if (quote && c == quote) break;
++        if (line && is_line_break(c)) break;
++        if (section && (c == '{' || c == '}')) break;
++        if (c == '@' && !iswalnum(previous)) break;
++
++        advance(lexer);
++        if (c == '@' && !iswalnum(lexer->lookahead)) break;
++        if (c == '&' && !raw && !quote && (iswalpha(lexer->lookahead) || lexer->lookahead == '#')) break;
++        if (c == '<' && !raw && !quote &&
++            (iswalpha(lexer->lookahead) || lexer->lookahead == '/' || lexer->lookahead == '!')) {
++            break;
++        }
++        if (c == '<' && raw && lexer->lookahead == '/') {
++            char word[MAX_WORD];
++            advance(lexer);
++            size_t length = consume_identifier_into(lexer, word, sizeof(word));
++            if (buf_equals(word, length, "script") || buf_equals(word, length, "style")) break;
++        }
++        if (!iswspace(c)) {
++            lexer->mark_end(lexer);
++            has_text = true;
++        }
++        previous = c;
++    }
++
++    if (!has_text) return LEFT;
++    return found(lexer, raw                                 ? RAW_TEXT
++                        : line                              ? LINE_TEXT
++                        : section                           ? SECTION_TEXT
++                        : valid_symbols[DOUBLE_QUOTED_TEXT] ? DOUBLE_QUOTED_TEXT
++                        : valid_symbols[SINGLE_QUOTED_TEXT] ? SINGLE_QUOTED_TEXT
++                                                            : MARKUP_TEXT);
++}
++
++static RazorResult scan_razor(TSLexer *lexer, const bool *valid_symbols) {
++    int32_t previous = 0;
++    bool has_text = valid_symbols[MARKUP_TEXT] || valid_symbols[SECTION_TEXT] || valid_symbols[LINE_TEXT] ||
++                    valid_symbols[RAW_TEXT] || valid_symbols[DOUBLE_QUOTED_TEXT] || valid_symbols[SINGLE_QUOTED_TEXT];
++
++    if (valid_symbols[IMPLICIT_DOT]) {
++        RazorResult result = scan_implicit(lexer, &previous);
++        if (result != NOTHING) return result;
++    }
++    if (valid_symbols[LINE_END] && !previous) {
++        while (is_blank(lexer->lookahead)) skip(lexer);
++        if (lexer->eof(lexer) || is_line_break(lexer->lookahead)) {
++            lexer->mark_end(lexer);
++            return found(lexer, LINE_END);
++        }
++    }
++    if (!has_text && !valid_symbols[TRANSITION]) return previous ? LEFT : NOTHING;
++
++    if (!previous) {
++        while (iswspace(lexer->lookahead) || lexer->lookahead == 0xFEFF) skip(lexer);
++        if (lexer->lookahead == '@') {
++            RazorResult result = scan_at(lexer, valid_symbols);
++            if (result != NOTHING) return result;
++            previous = '@';
++        }
++    }
++    if (!has_text) return previous ? LEFT : NOTHING;
++    return scan_markup_text(lexer, valid_symbols, previous);
++}
++
++bool tree_sitter_razor_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+     Scanner *scanner = (Scanner *)payload;
+ 
+     uint8_t brace_advanced = 0;
+@@ -867,6 +1102,11 @@
+                      valid_symbols[INTERPOLATION_START_QUOTE] || valid_symbols[INTERPOLATION_END_QUOTE] ||
+                      valid_symbols[INTERPOLATION_OPEN_BRACE] || valid_symbols[INTERPOLATION_CLOSE_BRACE] ||
+                      valid_symbols[INTERPOLATION_STRING_CONTENT];
++
++    if (!error_recovery && !in_string && !valid_symbols[OPT_SEMI] && !valid_symbols[SKIPPED_TEXT_NEVER]) {
++        RazorResult result = scan_razor(lexer, valid_symbols);
++        if (result != NOTHING) return result == FOUND;
++    }
+ 
+     // A `#` alone on its line falls through to its newline.
+     if (valid_symbols[PREPROC_INVALID_TEXT] && !error_recovery) {
+@@ -965,6 +1205,16 @@
+         }
+     }
+ 
++    // A comment of Razor where no string can start, which is where the ones that start with `@` are read.
++    if (valid_symbols[RAZOR_COMMENT] && !valid_symbols[INTERPOLATION_REGULAR_START] && !error_recovery &&
++        !in_string && !newline_valid && !valid_symbols[OPT_SEMI] && !valid_symbols[SKIPPED_TEXT_NEVER]) {
++        while (iswspace(lexer->lookahead)) skip(lexer);
++        if (lexer->lookahead == '@') {
++            advance(lexer);
++            return lexer->lookahead == '*' && scan_razor_comment(lexer) == FOUND;
++        }
++    }
++
+     // A `<` that can only be less-than: see `type_argument_list_is_ruled_out`. Any other `<` is
+     // left to the grammar. Not where the zero-width OPT_SEMI is due (it comes first), and
+     // whitespace is skipped only outside string holes, whose closing brace token takes the
+@@ -1126,6 +1376,11 @@
+         if (lexer->lookahead == '@') {
+             is_verbatim = true;
+             advance(lexer);
++            if (lexer->lookahead == '*') return scan_razor_comment(lexer) == FOUND;
++            if (lexer->lookahead == '<' && valid_symbols[TEMPLATE_START]) {
++                lexer->mark_end(lexer);
++                return found(lexer, TEMPLATE_START) == FOUND;
++            }
+         }
+ 
+         while (lexer->lookahead == '$' && quote_count == 0) {

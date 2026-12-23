@@ -1,0 +1,30 @@
+<div
+  class="a"
+  id={
+    @id
+  }
+>
+  <br>
+  <img src="a.png">
+  <Card
+    title="b"
+  />
+  {#if @a}
+    <p>One</p>
+  {#else}
+    <p>Two</p>
+  {/if}
+  {#case @kind}
+    {#match :a}
+      <p>One</p>
+    {#match _}
+      <p>Two</p>
+  {/case}
+  <Table>
+    <:col>
+      Name
+    </:col>
+  </Table>
+  {!-- this
+         one --}
+</div>

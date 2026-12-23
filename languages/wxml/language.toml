@@ -1,0 +1,9 @@
+files = ["*.wxml"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+roots = ["project.config.json", "package.json"]
+
+[grammar]
+name = "wxml"
+license = "MIT"

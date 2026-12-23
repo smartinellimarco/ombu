@@ -1,0 +1,43 @@
+/ TODO
+^ @slim
+  ^^^^ @comment
+p style="color: red" = go 1
+^^^^^^^^^ @slim
+         ^^^^^^^^^^ @css
+                   ^^^^ @slim
+                       ^^^^ @ruby
+- if a
+^^^^^ @slim
+     ^ @ruby
+  <b>#{b}</b>
+  ^^^ @html
+     ^^ @slim
+       ^ @ruby
+        ^ @slim
+         ^^^^ @html
+css:
+^^^^ @slim
+  p { color: #{c}; }
+  ^^^^^^^^^^^ @css
+             ^^ @slim
+               ^ @ruby
+                ^ @slim
+                 ^^^ @css
+scss:
+^^^^^ @slim
+  p { a { color: red } }
+  ^^^^^^^^^^^^^^^^^^^^^^ @scss
+javascript:
+^^^^^^^^^^^ @slim
+  let d = 1;
+  ^^^^^^^^^^ @javascript
+ruby:
+^^^^^ @slim
+  e = 1
+  ^^^^^ @ruby
+markdown:
+^^^^^^^^^ @slim
+  # Title
+  ^^ @markdown
+    ^^^^^ @markdown_inline
+script alert(1)

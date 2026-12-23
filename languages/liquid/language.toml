@@ -1,0 +1,10 @@
+names = ["html+liquid", "shopify"]
+files = ["*.liquid"]
+comments = { block = [["{% comment %}", "{% endcomment %}"]] }
+indent = { width = 2, unit = "  " }
+roots = [".shopifyignore", ".theme-check.yml", ".theme-check.yaml", "shopify.theme.toml", "_config.yml"]
+servers = ["shopify-theme-language-server"]
+
+[grammar]
+name = "liquid"
+license = "MIT"

@@ -1,0 +1,187 @@
+@page "/orders/{id:int}"
+ ^^^^ @keyword.directive
+      ^^^^^^^^^^^^^^^^^^ @string.special.path
+@using System.Linq
+ ^^^^^ @keyword.control.import
+       ^^^^^^ @namespace
+              ^^^^ @namespace
+@using static System.Math
+ ^^^^^ @keyword.control.import
+       ^^^^^^ @keyword.storage.modifier
+              ^^^^^^ @namespace
+                     ^^^^ @type
+@inherits Base<Order>
+ ^^^^^^^^ @keyword.directive
+          ^^^^ @type
+               ^^^^^ @type
+@inject ILogger<Orders> Logger
+ ^^^^^^ @keyword.directive
+        ^^^^^^^ @type
+                ^^^^^^ @type
+                        ^^^^^^ @variable.other.member
+@attribute [Authorize(Roles = "admin")]
+ ^^^^^^^^^ @keyword.directive
+            ^^^^^^^^^ @attribute
+                      ^^^^^ @variable.other.member
+                            ^ @operator
+                              ^^^^^^^ @string
+@typeparam TItem where TItem : class
+ ^^^^^^^^^ @keyword.directive
+           ^^^^^ @type.parameter
+                 ^^^^^ @keyword
+                       ^^^^^ @type.parameter
+                               ^^^^^ @keyword.storage.type
+@rendermode InteractiveServer
+ ^^^^^^^^^^ @keyword.directive
+            ^^^^^^^^^^^^^^^^^ @variable
+@addTagHelper *, Shop.Web
+ ^^^^^^^^^^^^ @keyword.directive
+              ^^^^^^^^^^^ @string
+@* The page of an order *@
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.block
+<!-- A note -->
+^^^^^^^^^^^^^^^ @comment.block
+<h1 class="title @Css wide">Order &nbsp; @order.Lines[0]?.Name!.Trim(). Mail a@b.com or @@me</h1>
+ ^^ @tag
+    ^^^^^ @attribute
+          ^^^^^^^ @string
+                  ^^^ @variable
+                      ^^^^^ @string
+                            ^^^^^ @markup.heading.1
+                                  ^^^^^^ @constant.character.escape
+                                          ^^^^^ @variable
+                                                ^^^^^ @variable.other.member
+                                                      ^ @constant.numeric.integer
+                                                        ^ @operator
+                                                          ^^^^ @variable.other.member
+                                                              ^ @operator
+                                                                ^^^^ @function.method
+                                                                      ^^^^^^^^^^^^^^^^^ @markup.heading.1
+                                                                                        ^^ @constant.character.escape
+                                                                                          ^^ @markup.heading.1
+                                                                                              ^^ @tag
+<EditForm Model="order" @onclick="() => Go(1)" @bind-Value:event="oninput" @ref=form disabled>
+ ^^^^^^^^ @type
+          ^^^^^ @attribute
+                ^^^^^^^ @string
+                        ^^^^^^^^ @attribute
+                                     ^^ @operator
+                                        ^^ @function
+                                           ^ @constant.numeric.integer
+                                               ^^^^^^^^^^^^^^^^^ @attribute
+                                                                 ^^^^^^^^^ @string
+                                                                           ^^^^ @attribute
+                                                                                ^^^^ @string
+                                                                                     ^^^^^^^^ @attribute
+@if (order != null && count > 0) {
+ ^^ @keyword.control.conditional
+     ^^^^^ @variable
+           ^^ @operator
+              ^^^^ @constant.builtin
+                   ^^ @operator
+                      ^^^^^ @variable
+                            ^ @operator
+                              ^ @constant.numeric.integer
+  <b>@(count + 1) @await Load("x")</b>
+   ^ @tag
+       ^^^^^ @variable
+             ^ @operator
+               ^ @constant.numeric.integer
+                   ^^^^^ @keyword.control
+                         ^^^^ @function
+                              ^^^ @string
+                                    ^ @tag
+  @: loose <i> text @count
+            ^ @tag
+                     ^^^^^ @variable
+  var name = "a";
+  ^^^ @type.builtin
+      ^^^^ @variable
+           ^ @operator
+             ^^^ @string
+} else if (off) { } else { throw new Exception(); }
+  ^^^^ @keyword.control.conditional
+       ^^ @keyword.control.conditional
+           ^^^ @variable
+                    ^^^^ @keyword.control.conditional
+                           ^^^^^ @keyword.control.exception
+                                 ^^^ @keyword.operator
+                                     ^^^^^^^^^ @constructor
+@foreach (var line in order.Lines) {
+ ^^^^^^^ @keyword.control.repeat
+          ^^^ @type.builtin
+              ^^^^ @variable
+                   ^^ @keyword.control.repeat
+                      ^^^^^ @variable
+                            ^^^^^ @variable.other.member
+  <Line Item="@line" T="string" />
+   ^^^^ @type
+        ^^^^ @attribute
+             ^ @string
+               ^^^^ @variable
+                   ^ @string
+                     ^ @attribute
+                       ^^^^^^^^ @string
+}
+</EditForm>
+  ^^^^^^^^ @type
+@{ RenderFragment part = @<p>@name</p>; }
+   ^^^^^^^^^^^^^^ @type
+                  ^^^^ @variable
+                       ^ @operator
+                           ^ @tag
+                              ^^^^ @variable
+                                    ^ @tag
+@try { } catch (Exception e) { } finally { }
+ ^^^ @keyword.control.exception
+         ^^^^^ @keyword.control.exception
+                ^^^^^^^^^ @type
+                          ^ @variable
+                                 ^^^^^^^ @keyword.control.exception
+@while (true) { break; }
+ ^^^^^ @keyword.control.repeat
+        ^^^^ @constant.builtin.boolean
+                ^^^^^ @keyword.control.repeat
+@section Head {
+ ^^^^^^^ @keyword.directive
+         ^^^^ @label
+  <script>let a = @Json(order);</script>
+   ^^^^^^ @tag
+          ^^^ @keyword.storage.type
+              ^ @variable
+                ^ @operator
+                   ^^^^ @function
+                        ^^^^^ @variable
+                                 ^^^^^^ @tag
+}
+@code {
+ ^^^^ @keyword.directive
+  private int count = 1;
+  ^^^^^^^ @keyword.storage.modifier
+          ^^^ @type.builtin
+              ^^^^^ @variable.other.member
+                    ^ @operator
+                      ^ @constant.numeric.integer
+  [Parameter] public Order Item { get; set; }
+   ^^^^^^^^^ @attribute
+              ^^^^^^ @keyword.storage.modifier
+                     ^^^^^ @type
+                           ^^^^ @variable.other.member
+                                  ^^^ @keyword
+                                       ^^^ @keyword
+  async Task<int> Go(int step) { count += step; return await this.Next(step); }
+  ^^^^^ @keyword.storage.modifier
+        ^^^^ @type
+             ^^^ @type.builtin
+                  ^^ @function.method
+                     ^^^ @type.builtin
+                         ^^^^ @variable.parameter
+                                 ^^^^^ @variable.other.member
+                                       ^^ @operator
+                                          ^^^^ @variable.parameter
+                                                ^^^^^^ @keyword.control.return
+                                                       ^^^^^ @keyword.control
+                                                             ^^^^ @variable.builtin
+                                                                  ^^^^ @function.method
+                                                                       ^^^^ @variable.parameter
+}

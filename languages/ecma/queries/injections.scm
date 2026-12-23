@@ -19,9 +19,9 @@
   ]
   arguments: (template_string
     [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+))
+      (string_fragment) @injection.content
+      (template_substitution)
+    ]+))
   (#any-of? @injection.language
     "bash" "glsl" "graphql" "html" "javascript" "js" "json" "jsx" "markdown" "md" "python" "sh"
     "sql" "svg" "ts" "typescript" "wgsl" "yaml"))
@@ -37,9 +37,9 @@
     .
     (template_string
       [
-          (string_fragment) @injection.content
-          (template_substitution)
-        ]+)))
+        (string_fragment) @injection.content
+        (template_substitution)
+      ]+)))
   (#any-of? @injection.language "css" "graphql" "html" "sql"))
 
 ; /* html */ `...`: a comment names it
@@ -47,9 +47,9 @@
   .
   (template_string
     [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+)
+      (string_fragment) @injection.content
+      (template_substitution)
+    ]+)
   (#match? @injection.language "^/\\*\\s*\\w+\\s*\\*/$")
   (#offset! @injection.language 0 2 0 -2))
 
@@ -62,9 +62,9 @@
   ]
   arguments: (template_string
     [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+))
+      (string_fragment) @injection.content
+      (template_substitution)
+    ]+))
   (#eq? @_tag "$")
   (#set! injection.language "bash"))
 
@@ -73,16 +73,16 @@
   arguments: [
     (template_string
       [
-          (string_fragment) @injection.content
-          (template_substitution)
-        ]+)
+        (string_fragment) @injection.content
+        (template_substitution)
+      ]+)
     (arguments
       .
       (template_string
         [
-            (string_fragment) @injection.content
-            (template_substitution)
-          ]+))
+          (string_fragment) @injection.content
+          (template_substitution)
+        ]+))
     (arguments
       .
       (string
@@ -105,9 +105,9 @@
   function: (identifier) @_tag
   arguments: (template_string
     [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+))
+      (string_fragment) @injection.content
+      (template_substitution)
+    ]+))
   (#eq? @_tag "hbs")
   (#set! injection.language "glimmer"))
 
@@ -116,9 +116,9 @@
   function: (_) @_tag
   arguments: (template_string
     [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+))
+      (string_fragment) @injection.content
+      (template_substitution)
+    ]+))
   (#match? @_tag "^(createGlobalStyle|css|injectGlobal|keyframes|styled)\\b")
   (#set! injection.language "styled")
   (#set! injection.include-children))
@@ -132,9 +132,9 @@
       (string_fragment) @injection.content)
     (template_string
       [
-          (string_fragment) @injection.content
-          (template_substitution)
-        ]+)
+        (string_fragment) @injection.content
+        (template_substitution)
+      ]+)
   ])
   (#any-of? @_name "innerHTML" "outerHTML")
   (#set! injection.language "html"))
@@ -158,14 +158,18 @@
       (object
         (pair
           key: (property_identifier) @_key
-          value: (template_string
-            [
+          value: [
+            (string
+              (string_fragment) @injection.content)
+            (template_string
+              [
                 (string_fragment) @injection.content
                 (template_substitution)
-              ]+))))))
+              ]+)
+          ])))))
   (#eq? @_name "Component")
   (#eq? @_key "template")
-  (#set! injection.language "html"))
+  (#set! injection.language "angular"))
 
 ((decorator
   (call_expression
@@ -175,17 +179,23 @@
         (pair
           key: (property_identifier) @_key
           value: [
+            (string
+              (string_fragment) @injection.content)
             (template_string
               [
-                  (string_fragment) @injection.content
-                  (template_substitution)
-                ]+)
+                (string_fragment) @injection.content
+                (template_substitution)
+              ]+)
             (array
-              (template_string
-                [
+              [
+                (string
+                  (string_fragment) @injection.content)
+                (template_string
+                  [
                     (string_fragment) @injection.content
                     (template_substitution)
-                  ]+))
+                  ]+)
+              ])
           ])))))
   (#eq? @_name "Component")
   (#eq? @_key "styles")

@@ -1,7 +1,7 @@
 names = ["xhtml", "htm"]
 files = [
     "*.html", "*.htm", "*.shtml", "*.xhtml", "*.xht", "*.jsp", "*.asp", "*.aspx", "*.jshtm",
-    "*.volt", "*.cshtml", "*.hta", "*.html.hl", "*.gsp",
+    "*.volt", "*.hta", "*.html.hl", "*.gsp",
 ]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }

@@ -1,0 +1,29 @@
+<view>
+//    ^ 2
+  <text>a</text>
+//              ^ 2
+  <image
+    src="b"
+    mode="c"
+  />
+  <view
+    class="d"
+  >
+    e
+//   ^ 4
+  </view>
+  <wxs module="f">
+//                ^ 4
+    function g() {
+//                ^ 6
+      return 1
+    }
+  </wxs>
+  <input></input>
+</view>
+//     ^ 0
+<view
+  h="i">
+//      ^ 2
+  j
+</view>

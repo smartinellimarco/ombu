@@ -1,0 +1,67 @@
+<div>
+  {% if a %}
+    <p>
+      {{ a }}
+    </p>
+  {%- elsif b -%}
+    b
+  {% else %}
+    {% render 'c',
+      d: e,
+      f: g
+    %}
+  {% endif %}
+  {% case kind %}
+    {% when 1 %}
+      <p>One</p>
+                ^ 6
+    {% when 2 %}
+      <p>Two</p>
+                ^ 6
+    {% else %}
+      <p>Three</p>
+  {% endcase %}
+  {% assign total = items
+    | map: 'price'
+    | sum
+  %}
+  {% liquid
+    assign c = 1
+
+    for x in y
+      if x
+        echo x
+      else
+        continue
+      endif
+    endfor
+
+    case x
+      when 1
+        echo 1
+    endcase
+  %}
+  {{
+    image
+    | image_url: width: 100
+  }}
+  {% comment %}
+     as it
+       is
+  {% endcomment %}
+  {% style %}
+    p {
+      color: red;
+    }
+  {% endstyle %}
+</div>
+{% schema %}
+{
+  "name": "a",
+  "settings": [
+    {
+      "type": "b"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+  ^^^^^^^^^^^^ @keyword.directive
+<extend template="base.shtml">
+ ^^^^^^ @keyword.directive
+        ^^^^^^^^ @attribute
+                 ^ @string
+                  ^^^^^^^^^^ @string.special.path
+                            ^ @string
+<head id="head">
+ ^^^^ @tag
+      ^^ @attribute
+         ^^^^^^ @string
+  <title id="title"><super> - <ctx :text="$page.title"></ctx></title>
+   ^^^^^ @tag
+         ^^ @attribute
+            ^^^^^^^ @string
+                     ^^^^^ @keyword.directive
+                               ^^^ @keyword.directive
+                                   ^^^^^ @keyword.directive
+                                         ^ @string
+                                          ^^^^^ @variable.builtin
+                                                ^^^^^ @variable.other.member
+                                                     ^ @string
+                                                         ^^^ @keyword.directive
+                                                               ^^^^^ @tag
+</head>
+  ^^^^ @tag
+<!-- The posts -->
+^^^^^^^^^^^^^^^^^^ @comment.block
+<ul :loop="$site.page('blog').subpages().slice(0, 10)" class="posts">
+ ^^ @tag
+    ^^^^^ @keyword.control.repeat
+          ^ @string
+           ^^^^^ @variable.builtin
+                 ^^^^ @function.method
+                      ^^^^^^ @string
+                              ^^^^^^^^ @function.method
+                                         ^^^^^ @function.method
+                                               ^ @constant.numeric.integer
+                                                  ^^ @constant.numeric.integer
+                                                     ^ @string
+                                                       ^^^^^ @attribute
+                                                             ^^^^^^^ @string
+  <li :if="$loop.it.custom.get('hide', false).not()">
+   ^^ @tag
+      ^^^ @keyword.control.conditional
+          ^ @string
+           ^^^^^ @variable.builtin
+                 ^^ @variable.other.member
+                    ^^^^^^ @variable.other.member
+                           ^^^ @function.method
+                               ^^^^^^ @string
+                                       ^^^^^ @constant.builtin.boolean
+                                              ^^^ @function.method
+                                                   ^ @string
+    <a href="$loop.it.link()" :html="$loop.it.content()"></a>
+     ^ @tag
+       ^^^^ @attribute
+            ^ @string
+             ^^^^^ @variable.builtin
+                   ^^ @variable.other.member
+                      ^^^^ @function.method
+                            ^ @string
+                              ^^^^^ @keyword.directive
+                                    ^ @string
+                                     ^^^^^ @variable.builtin
+                                           ^^ @variable.other.member
+                                              ^^^^^^^ @function.method
+                                                       ^ @string
+                                                           ^ @tag
+    <span title="$5 &amp; up" data-x="$foo.scale(1.5, 'it\'s')">&copy; now</span>
+     ^^^^ @tag
+          ^^^^^ @attribute
+                ^^^^^^^^^^^^^ @string
+                              ^^^^^^ @attribute
+                                     ^ @string
+                                      ^^^^ @variable
+                                           ^^^^^ @function.method
+                                                 ^^^ @constant.numeric.float
+                                                      ^^^ @string
+                                                         ^^ @constant.character.escape
+                                                           ^^ @string
+                                                              ^ @string
+                                                                ^^^^^^ @constant.character.escape
+                                                                            ^^^^ @tag
+  </li>
+    ^^ @tag
+</ul>
+  ^^ @tag

@@ -1,0 +1,51 @@
+<!-- a -->
+^^^^^^^^^^ @comment.around
+^^^^^^^^^^ @comment.inside
+<h1 b="c" #d>e</h1>
+^^^^^^^^^^^^^^^^^^^ @definition.section
+^^^^^^^^^^^^^^^^^^^ @xml-element.around
+    ^^^^^ @entry.around
+      ^^^ @entry.inside
+          ^^ @definition.variable
+           ^ @name
+             ^ @name
+             ^ @xml-element.inside
+@let f = 1;
+^^^^^^^^^^^ @definition.variable
+     ^ @name
+@if (g) {
+        ^ @fold +2
+  <p [h]="[1, i(2, 3), { j: 4 }]"></p>
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @xml-element.around
+           ^ @entry.inside
+           ^^ @entry.around
+              ^^^^^^^ @entry.inside
+              ^^^^^^^^ @entry.around
+                ^ @parameter.inside
+                ^^ @parameter.around
+                   ^ @parameter.around
+                   ^ @parameter.inside
+                       ^^^^^^^^ @entry.around
+                       ^^^^^^^^ @entry.inside
+                         ^^^^ @entry.around
+                            ^ @entry.inside
+}
+@switch (k) {
+            ^ @fold +3
+  @case (1) {
+            ^ @fold +1
+  }
+}
+{{ l((m, n) => m) }}
+     ^^^^^^^^^^^ @function.around
+     ^^^^^^^^^^^ @parameter.around
+     ^^^^^^^^^^^ @parameter.inside
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^ @parameter.around
+         ^ @parameter.inside
+               ^ @function.inside
+{o, plural,
+^ @fold +2
+  =0 {p}
+}

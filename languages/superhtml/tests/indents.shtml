@@ -1,0 +1,17 @@
+<extend template="base.shtml">
+<head id="head">
+  <super>
+  <title id="title">
+    <super>
+    <ctx :text="$page.title"></ctx>
+  </title>
+</head>
+<div
+  id="content"
+  :if="$page.hasNext()"
+>
+  <p>
+    One
+  </p>
+  <br>
+</div>

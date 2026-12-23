@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+^^^^^^^^^^^^^^^ @keyword.directive
+{!-- note --}
+^^^^^^^^^^^^^ @comment.block
+<!-- note -->
+^^^^^^^^^^^^^ @comment.block
+<div class={"card", active: @on} id="x" title={"a"} {...@rest} disabled>
+ ^^^ @tag
+     ^^^^^ @attribute
+          ^ @operator
+            ^^^^^^ @string
+                    ^^^^^^^^ @string.special.symbol
+                            ^^^ @attribute
+                                 ^^ @attribute
+                                   ^ @operator
+                                    ^^^ @string
+                                        ^^^^^ @attribute
+                                             ^ @operator
+                                               ^^^ @string
+                                                     ^^^ @operator
+                                                        ^^^^^ @attribute
+                                                               ^^^^^^^^ @attribute
+  <Card.Header {=@title} count={^count} size=2 />
+   ^^^^^^^^^^^ @type
+                ^ @operator
+                 ^^^^^^ @attribute
+                         ^^^^^ @attribute
+                              ^ @operator
+                                ^ @operator
+                                 ^^^^^ @variable
+                                        ^^^^ @attribute
+                                            ^ @operator
+                                             ^ @string
+  <Icons.star name='up' /><.link href="/">Go &amp; see</.link>
+   ^^^^^ @type
+         ^^^^ @function
+              ^^^^ @attribute
+                  ^ @operator
+                   ^^^^ @string
+                            ^^^^ @function
+                                 ^^^^ @attribute
+                                     ^ @operator
+                                      ^^^ @string
+                                             ^^^^^ @constant.character.escape
+                                                         ^^^^ @function
+  <Table data={item <- @items}><:col let={row} :if={row.shown}>{row.name}</:col></Table>
+   ^^^^^ @type
+         ^^^^ @attribute
+             ^ @operator
+               ^^^^ @variable
+                    ^^ @operator
+                       ^^^^^^ @attribute
+                                 ^^^ @tag
+                                     ^^^ @attribute
+                                        ^ @operator
+                                          ^^^ @variable
+                                               ^^^ @keyword.control.conditional
+                                                  ^ @operator
+                                                    ^^^ @variable
+                                                        ^^^^^ @variable.other.member
+                                                                ^^^ @variable
+                                                                    ^^^^ @variable.other.member
+                                                                            ^^^ @tag
+                                                                                  ^^^^^ @type
+  <#Markdown>**a** {b}</#Markdown>
+    ^^^^^^^^ @type
+               ^ @markup.bold
+                         ^^^^^^^^ @type
+  <#slot {@default} /><br>
+   ^^^^^ @keyword.directive
+          ^^^^^^^^ @attribute
+                       ^^ @tag
+  {#if @a}1{#elseif @b}2{#else}3{/if}
+    ^^ @keyword.control.conditional
+       ^^ @attribute
+             ^^^^^^ @keyword.control.conditional
+                    ^^ @attribute
+                          ^^^^ @keyword.control.conditional
+                                  ^^ @keyword.control.conditional
+  {#for x <- @xs}{x}{#else}none{/for}
+    ^^^ @keyword.control.repeat
+        ^ @variable
+          ^^ @operator
+             ^^^ @attribute
+                  ^ @variable
+                      ^^^^ @keyword.control.repeat
+                                 ^^^ @keyword.control.repeat
+  {#case @c}{#match 1}one{/case}
+    ^^^^ @keyword.control.conditional
+         ^^ @attribute
+              ^^^^^ @keyword.control.conditional
+                    ^ @constant.numeric.integer
+                           ^^^^ @keyword.control.conditional
+  {#unless %{a: 1} == @m}<a :for={x <- @xs} :on-click="go">b</a>{/unless}
+    ^^^^^^ @keyword.control.conditional
+             ^^^ @string.special.symbol
+                ^ @constant.numeric.integer
+                   ^^ @operator
+                      ^^ @attribute
+                          ^ @tag
+                            ^^^^ @keyword.control.repeat
+                                ^ @operator
+                                  ^ @variable
+                                    ^^ @operator
+                                       ^^^ @attribute
+                                            ^^^^^^^^^ @keyword.directive
+                                                     ^ @operator
+                                                      ^^^^ @string
+                                                              ^ @tag
+                                                                  ^^^^^^ @keyword.control.conditional
+</div>
+  ^^^ @tag

@@ -1,0 +1,65 @@
+---
+^^^ @yaml
+title: Home
+^^^^^^^^^^^ @yaml
+---
+^^^ @yaml
+{% comment %} TODO {% endcomment %}
+^^^^^^^^^^^^^ @liquid
+              ^^^^^ @comment
+                   ^^^^^^^^^^^^^^^^ @liquid
+<div class="a {{ b }}">{% if c %}<b>d</b>{% endif %}</div>
+^^^^^^^^^^^^^^ @html
+              ^^^^^^^ @liquid
+                     ^^ @html
+                       ^^^^^^^^^^ @liquid
+                                 ^^^^^^^^ @html
+                                         ^^^^^^^^^^^ @liquid
+                                                    ^^^^^^ @html
+{% doc %}
+^^^^^^^^^ @liquid
+  @example
+  ^^^^^^^^ @liquid
+  {{ a }}
+  ^^^^^^^ @liquid
+{% enddoc %}
+^^^^^^^^^^^^ @liquid
+{% case e %}
+^^^^^^^^^^^^ @liquid
+  {% when 1 %}f
+  ^^^^^^^^^^^^ @liquid
+              ^ @html
+{% endcase %}
+^^^^^^^^^^^^^ @liquid
+{% style %}
+^^^^^^^^^^^ @liquid
+  p { color: {{ g }}; }
+  ^^^^^^^^^^^ @css
+             ^^^^^^^ @liquid
+                    ^^^ @css
+{% endstyle %}
+^^^^^^^^^^^^^^ @liquid
+{% stylesheet %}
+^^^^^^^^^^^^^^^^ @liquid
+  p { color: red; }
+  ^^^^^^^^^^^^^^^^^ @css
+{% endstylesheet %}
+^^^^^^^^^^^^^^^^^^^ @liquid
+{% javascript %}
+^^^^^^^^^^^^^^^^ @liquid
+  let h = 1;
+  ^^^^^^^^^^ @javascript
+{% endjavascript %}
+^^^^^^^^^^^^^^^^^^^ @liquid
+{% highlight ruby %}
+^^^^^^^^^^^^^^^^^^^^ @liquid
+puts "i"
+^^^^^^^^ @ruby
+{% endhighlight %}
+^^^^^^^^^^^^^^^^^^ @liquid
+{% schema %}
+^^^^^^^^^^^^ @liquid
+{ "j": "{{ k }}" }
+^^^^^^^^^^^^^^^^^^ @json
+{% endschema %}
+^^^^^^^^^^^^^^^ @liquid

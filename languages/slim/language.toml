@@ -1,0 +1,9 @@
+names = ["slime"]
+files = ["*.slim", "*.slime"]
+comments = { line = ["/"] }
+indent = { width = 2, unit = "  " }
+roots = ["Gemfile"]
+
+[grammar]
+name = "slim"
+license = "MIT"

@@ -1,0 +1,61 @@
+@page "/orders"
+@using System.Linq
+
+<EditForm Model="order"
+          OnValidSubmit="Save">
+    <InputText @bind-Value="order.Name"
+               class="wide" />
+    @if (order.IsNew)
+    {
+        <p>New</p>
+        var total = order.Lines.Sum(
+            line => line.Price
+        );
+    }
+    else
+    {
+        @foreach (var line in order.Lines)
+        {
+            <li>
+                @line.Name
+            </li>
+        }
+    }
+    <br>
+    <button
+        class="a"
+    >
+        Save
+    </button>
+</EditForm>
+
+@switch (kind)
+{
+    case 1:
+        <p>One</p>
+        break;
+    default:
+        <p>Other</p>
+        break;
+}
+
+@section Scripts {
+    <script>
+        go({
+            a: 1
+        });
+    </script>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private void Save()
+    {
+        if (Id > 0)
+        {
+            Id++;
+        }
+    }
+}

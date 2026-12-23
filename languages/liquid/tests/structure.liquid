@@ -1,0 +1,44 @@
+---
+^ @fold +2
+a: b
+^^^^ @entry.around
+   ^ @entry.inside
+---
+{% comment %} c {% endcomment %}
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.around
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.inside
+{% if d %}
+^ @fold +6
+  {{ e | f: g, h: i }}
+            ^ @parameter.inside
+            ^^ @parameter.around
+               ^^^^ @parameter.around
+               ^^^^ @parameter.inside
+{% elsif j %}
+^ @fold +1
+  k
+{% else %}
+^ @fold +1
+  l
+{% endif %}
+{% render "m", n: o[1], p: q %}
+               ^^^^^^^ @parameter.inside
+               ^^^^^^^^ @parameter.around
+                        ^^^^ @parameter.around
+                        ^^^^ @parameter.inside
+{% liquid
+^ @fold +4
+  for r in (1..2)
+  ^ @fold +2
+    echo r
+  endfor
+%}
+{% schema %}
+^ @fold +4
+{
+^ @fold +2
+  "s": 1
+  ^^^^^^ @entry.around
+       ^ @entry.inside
+}
+{% endschema %}

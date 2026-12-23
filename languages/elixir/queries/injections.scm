@@ -53,6 +53,12 @@
 ((sigil
   (sigil_name) @_name
   (quoted_content) @injection.content)
+  (#eq? @_name "F")
+  (#set! injection.language "surface"))
+
+((sigil
+  (sigil_name) @_name
+  (quoted_content) @injection.content)
   (#any-of? @_name "J" "j")
   (#set! injection.language "json"))
 

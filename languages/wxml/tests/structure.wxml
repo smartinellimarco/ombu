@@ -1,0 +1,31 @@
+<!-- a -->
+^^^^^^^^^^ @comment.around
+^^^^^^^^^^ @comment.inside
+<template name="b">
+^ @definition.function +3
+^ @fold +3
+^ @xml-element.around +3
+          ^^^^^^^^ @entry.around
+               ^^^ @entry.inside
+                ^ @name
+  <view c="d">e</view>
+  ^ @xml-element.inside +1
+  ^^^^^^^^^^^^^^^^^^^^ @xml-element.around
+        ^^^^^ @entry.around
+          ^^^ @entry.inside
+              ^ @xml-element.inside
+  <image f="{{g: h}}" />
+  ^^^^^^^^^^^^^^^^^^^^^^ @xml-element.around
+         ^^^^^^^^^^^^ @entry.around
+           ^^^^^^^^^^ @entry.inside
+              ^^^^ @entry.around
+                 ^ @entry.inside
+</template>
+<wxs module="i">
+^ @fold +2
+^ @xml-element.around +2
+     ^^^^^^^^^^ @entry.around
+            ^^^ @entry.inside
+  var j;
+  ^^^^^^ @xml-element.inside
+</wxs>

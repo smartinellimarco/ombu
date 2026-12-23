@@ -1,0 +1,14 @@
+names = ["shtml", "zine"]
+files = [{ glob = "*.shtml", contains = "<(extend|super|ctx)\\b|\\s:(html|if|loop|text)=|=\"\\$[a-z]" }]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+roots = ["zine.ziggy"]
+servers = ["superhtml"]
+
+[grammar]
+name = "superhtml"
+git = "https://github.com/kristoff-it/superhtml"
+rev = "b00f3d25e7e8103d18c08961ca39be7c282923ed"
+path = "tree-sitter-superhtml"
+license = "MIT"

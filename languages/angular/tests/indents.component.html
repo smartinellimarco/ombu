@@ -1,0 +1,63 @@
+<!--
+     note
+-->
+<ul class="a">
+  <li *ngFor="let a of b; trackBy: c">{{ a }}</li>
+  @for (a of b; track a) {
+    <li>
+      {{
+        a.name
+          | uppercase
+      }}
+    </li>
+  } @empty {
+    <li></li>
+  }
+</ul>
+<app-form
+  [value]="a"
+  (change)="
+    save({
+      a: 1,
+      b: [
+        2,
+        3
+      ]
+    })
+  "
+  *ngIf="
+    a &&
+    b
+  "
+/>
+@if (
+  a &&
+  b
+) {
+  <p
+    [class]="
+      a
+        ? 'b'
+        : 'c'
+    "
+  >
+    text
+  </p>
+} @else {
+  @switch (a) {
+    @case (1) {
+      one
+    }
+    @default {
+      two
+    }
+  }
+}
+<p>
+  {a, plural,
+    =0 {none}
+    other {
+      some
+    }
+  }
+</p>

@@ -1,0 +1,11 @@
+names = ["sface"]
+files = ["*.sface"]
+comments = { block = [["{!--", "--}"], ["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+roots = ["mix.exs", "mix.lock"]
+servers = ["elixir-ls", "expert"]
+
+[grammar]
+name = "surface"
+license = "MIT"

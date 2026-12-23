@@ -1,0 +1,16 @@
+<super>
+^^^^^^^ @superhtml
+<!-- TODO -->
+^^^^^^^^^^^^^ @comment
+<style>p { color: red }</style>
+^^^^^^^ @superhtml
+       ^^^^^^^^^^^^^^^^ @css
+                       ^^^^^^^^ @superhtml
+<script>let a = 1;</script>
+^^^^^^^^ @superhtml
+        ^^^^^^^^^^ @javascript
+                  ^^^^^^^^^ @superhtml
+<p style="color: red;" class="$page.title"></p>
+^^^^^^^^^^ @superhtml
+          ^^^^^^^^^^^ @css
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ @superhtml

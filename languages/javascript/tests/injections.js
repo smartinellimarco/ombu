@@ -27,7 +27,7 @@ a.innerHTML = "<p></p>";
 a.querySelector("p.a");
                  ^ @css
 @Component({ template: `<p></p>`, styles: [`p {}`] }) class A {}
-                         ^ @html
+                         ^ @angular
                                             ^ @css
 <style jsx>{`p { color: red }`}</style>;
              ^ @css

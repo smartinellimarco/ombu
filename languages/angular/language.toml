@@ -1,0 +1,17 @@
+names = ["htmlangular"]
+files = [
+    "*.component.html", "*.ng.html",
+    { glob = "*.html", contains = '\*ng(For|If|Switch|TemplateOutlet)\b|<ng-(container|content|template)\b|\[\(ngModel\)\]|(?m)^\s*(\}\s*)?@(defer|for|if|switch)\s*(\(.*)?\{\s*$' },
+]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+roots = ["angular.json", "nx.json", "package.json"]
+servers = ["angular", "vscode-html-language-server"]
+language-id = "html"
+
+[grammar]
+name = "angular"
+git = "https://github.com/dlvandenberg/tree-sitter-angular"
+rev = "38a8014ed5452cd6b7cf1399c00177a1f5374256"
+license = "MIT"

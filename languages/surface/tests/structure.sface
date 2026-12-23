@@ -1,0 +1,33 @@
+{!-- a --}
+^^^^^^^^^^ @comment.around
+^^^^^^^^^^ @comment.inside
+<div b="c" :if={@d}>
+^ @fold +4
+^ @xml-element.around +4
+     ^^^^^ @entry.around
+       ^^^ @entry.inside
+           ^^^^^^^^ @entry.around
+               ^^^^ @entry.inside
+  <E f={1} />
+  ^ @xml-element.inside +2
+  ^^^^^^^^^^^ @xml-element.around
+     ^^^^^ @entry.around
+       ^^^ @entry.inside
+  <G.h>i</G.h>
+  ^^^^^^^^^^^^ @xml-element.around
+       ^ @xml-element.inside
+  <J><:k>l</:k></J>
+  ^^^^^^^^^^^^^^^^^ @xml-element.around
+     ^^^^^^^^^^ @xml-element.around
+     ^^^^^^^^^^ @xml-element.inside
+         ^ @xml-element.inside
+</div>
+{#if @m}
+^ @fold +4
+  <#N>
+  ^ @fold +2
+  ^ @xml-element.around +2
+      ^ @xml-element.inside +2
+    o
+  </#N>
+{/if}

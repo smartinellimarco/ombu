@@ -1,0 +1,259 @@
+---
+layout: page
+^^^^^^ @variable.other.member
+        ^^^^ @string
+---
+{% doc %}
+   ^^^ @keyword.directive
+  Draws a card.
+  ^^^^^^^^^^^^^ @comment.block.documentation
+  @param {product} item - What it shows
+  ^^^^^^ @keyword.directive
+          ^^^^^^^ @type
+                   ^^^^ @variable.parameter
+                        ^^^^^^^^^^^^^^^ @comment.block.documentation
+  @param {number} [settings.size]
+  ^^^^^^ @keyword.directive
+          ^^^^^^ @type
+                   ^^^^^^^^ @variable.builtin
+                            ^^^^ @variable.other.member
+  @description Longer
+  ^^^^^^^^^^^^ @keyword.directive
+               ^^^^^^ @comment.block.documentation
+  @example
+  ^^^^^^^^ @keyword.directive
+  {% render 'card', item: product %}
+     ^^^^^^ @keyword.control.import
+            ^^^^^^ @string.special.path
+                    ^^^^ @variable.parameter
+                          ^^^^^^^ @variable
+{% enddoc %}
+   ^^^^^^ @keyword.directive
+{%- comment -%} note {%- endcomment -%}
+    ^^^^^^^^ @comment.block
+                ^^^^^ @comment.block
+                         ^^^^^^^^^^^ @comment.block
+{% # one line %}
+   ^^^^^^^^^^^ @comment.block
+<p class="a {{ size }}">Text</p>
+ ^ @tag
+   ^^^^^ @attribute
+         ^^^ @string
+               ^^^^ @variable
+                      ^ @string
+                              ^ @tag
+{% assign total = cart.items["a"][0].price | times: 1.5, item: -2 | shout: closest.a: b -%}
+   ^^^^^^ @keyword.storage.type
+          ^^^^^ @variable
+                ^ @operator
+                  ^^^^ @variable
+                       ^^^^^ @variable.other.member
+                             ^^^ @string
+                                  ^ @constant.numeric.integer
+                                     ^^^^^ @variable.other.member
+                                           ^ @operator
+                                             ^^^^^ @function.builtin
+                                                    ^^^ @constant.numeric.float
+                                                         ^^^^ @variable.parameter
+                                                               ^^ @constant.numeric.integer
+                                                                  ^ @operator
+                                                                    ^^^^^ @function
+                                                                           ^^^^^^^ @variable.parameter
+                                                                                   ^ @variable.parameter
+                                                                                      ^ @variable
+{% if a == nil and b != blank or c contains "d" %}1{% elsif (e > 1) %}2{% else %}3{% endif %}
+   ^^ @keyword.control.conditional
+      ^ @variable
+        ^^ @operator
+           ^^^ @constant.builtin
+               ^^^ @keyword.operator
+                   ^ @variable
+                     ^^ @operator
+                        ^^^^^ @constant.builtin
+                              ^^ @keyword.operator
+                                 ^ @variable
+                                   ^^^^^^^^ @keyword.operator
+                                            ^^^ @string
+                                                      ^^^^^ @keyword.control.conditional
+                                                             ^ @variable
+                                                               ^ @operator
+                                                                 ^ @constant.numeric.integer
+                                                                          ^^^^ @keyword.control.conditional
+                                                                                     ^^^^^ @keyword.control.conditional
+{% unless item.shown? %}{{- true -}}{% endunless %}
+   ^^^^^^ @keyword.control.conditional
+          ^^^^ @variable.parameter
+               ^^^^^^ @variable.other.member
+                            ^^^^ @constant.builtin.boolean
+                                       ^^^^^^^^^ @keyword.control.conditional
+{% case kind %}{% when "a", "b" or 'c' %}x{% else %}y{% endcase %}
+   ^^^^ @keyword.control.conditional
+        ^^^^ @variable
+                  ^^^^ @keyword.control.conditional
+                       ^^^ @string
+                            ^^^ @string
+                                ^^ @keyword.control.conditional
+                                   ^^^ @string
+                                             ^^^^ @keyword.control.conditional
+                                                        ^^^^^^^ @keyword.control.conditional
+{% for line in (1..total) limit: 4 offset: 2 reversed %}{{ forloop.index }}{% continue %}{% else %}{% break %}{% endfor %}
+   ^^^ @keyword.control.repeat
+       ^^^^ @variable
+            ^^ @keyword.control.repeat
+                ^ @constant.numeric.integer
+                 ^^ @operator
+                   ^^^^^ @variable
+                          ^^^^^ @variable.parameter
+                                 ^ @constant.numeric.integer
+                                   ^^^^^^ @variable.parameter
+                                           ^ @constant.numeric.integer
+                                             ^^^^^^^^ @keyword.control.repeat
+                                                           ^^^^^^^ @variable.builtin
+                                                                   ^^^^^ @variable.other.member
+                                                                              ^^^^^^^^ @keyword.control.repeat
+                                                                                            ^^^^ @keyword.control.repeat
+                                                                                                      ^^^^^ @keyword.control.repeat
+                                                                                                                 ^^^^^^ @keyword.control.repeat
+{% tablerow cell in row, cols: 3 %}{{ cell }}{% endtablerow %}
+   ^^^^^^^^ @keyword.control.repeat
+            ^^^^ @variable
+                 ^^ @keyword.control.repeat
+                    ^^^ @variable
+                         ^^^^ @variable.parameter
+                               ^ @constant.numeric.integer
+                                      ^^^^ @variable
+                                                ^^^^^^^^^^^ @keyword.control.repeat
+{% capture html %}{% cycle "g": "a", "b" %}{% endcapture %}{% increment n %}{% decrement n %}
+   ^^^^^^^ @keyword.storage.type
+           ^^^^ @variable
+                     ^^^^^ @keyword.control.repeat
+                           ^^^ @string
+                                ^^^ @string
+                                     ^^^ @string
+                                              ^^^^^^^^^^ @keyword.storage.type
+                                                              ^^^^^^^^^ @keyword.storage.type
+                                                                        ^ @variable
+                                                                               ^^^^^^^^^ @keyword.storage.type
+                                                                                         ^ @variable
+{% render "card" with product as item, size: 1 %}{% render "row" for rows as row %}{% render block %}
+   ^^^^^^ @keyword.control.import
+          ^^^^^^ @string.special.path
+                 ^^^^ @keyword.control.import
+                      ^^^^^^^ @variable
+                              ^^ @keyword.control.import
+                                 ^^^^ @variable.parameter
+                                       ^^^^ @variable.parameter
+                                             ^ @constant.numeric.integer
+                                                    ^^^^^^ @keyword.control.import
+                                                           ^^^^^ @string.special.path
+                                                                 ^^^ @keyword.control.import
+                                                                     ^^^^ @variable
+                                                                          ^^ @keyword.control.import
+                                                                             ^^^ @variable
+                                                                                      ^^^^^^ @keyword.control.import
+                                                                                             ^^^^^ @variable.builtin
+{% include 'old', a: b %}{% include menus/{{ page.menu }}.html id="top" %}{% include_cached nav.html %}
+   ^^^^^^^ @keyword.control.import
+           ^^^^^ @string.special.path
+                  ^ @variable.parameter
+                     ^ @variable
+                            ^^^^^^^ @keyword.control.import
+                                    ^^^^^^ @string.special.path
+                                             ^^^^ @variable.builtin
+                                                  ^^^^ @variable.other.member
+                                                         ^^^^^ @string.special.path
+                                                               ^^ @variable.parameter
+                                                                 ^ @operator
+                                                                  ^^^^^ @string
+                                                                             ^^^^^^^^^^^^^^ @keyword.control.import
+                                                                                            ^^^^^^^^ @string.special.path
+{% section "header" %}{% sections 'footer-group' %}{% layout none %}{% content_for "blocks", id: x %}
+   ^^^^^^^ @keyword.control.import
+           ^^^^^^^^ @string.special.path
+                         ^^^^^^^^ @keyword.control.import
+                                  ^^^^^^^^^^^^^^ @string.special.path
+                                                      ^^^^^^ @keyword.control.import
+                                                             ^^^^ @constant.builtin
+                                                                       ^^^^^^^^^^^ @keyword.control.import
+                                                                                   ^^^^^^^^ @string
+                                                                                             ^^ @variable.parameter
+                                                                                                 ^ @variable
+{% paginate items by 12, window_size: 2 %}{% form "contact", id: 'f' %}{% endform %}{% endpaginate %}
+   ^^^^^^^^ @keyword.control.repeat
+            ^^^^^ @variable
+                  ^^ @keyword.control.repeat
+                     ^^ @constant.numeric.integer
+                         ^^^^^^^^^^^ @variable.parameter
+                                      ^ @constant.numeric.integer
+                                             ^^^^ @keyword
+                                                  ^^^^^^^^^ @string
+                                                             ^^ @variable.parameter
+                                                                 ^^^ @string
+                                                                          ^^^^^^^ @keyword
+                                                                                       ^^^^^^^^^^^ @keyword.control.repeat
+{% link _posts/2024-01-01-hello.md %}{% seo title=false %}{% gist user/abc %}{% ifchanged %}{% endifchanged %}
+   ^^^^ @keyword.control.import
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.path
+                                        ^^^ @keyword
+                                            ^^^^^ @variable.parameter
+                                                 ^ @operator
+                                                  ^^^^^ @constant.builtin.boolean
+                                                             ^^^^ @keyword
+                                                                  ^^^^^^^^ @string.special.path
+                                                                                ^^^^^^^^^ @keyword.control.conditional
+                                                                                               ^^^^^^^^^^^^ @keyword.control.conditional
+{% raw %}{{ raw }}{% endraw %}{% highlight ruby linenos %}puts 1{% endhighlight %}
+   ^^^ @keyword.directive
+                     ^^^^^^ @keyword.directive
+                                 ^^^^^^^^^ @keyword
+                                           ^^^^ @label
+                                                ^^^^^^^ @variable
+                                                          ^^^^ @function.builtin
+                                                               ^ @constant.numeric.integer
+                                                                   ^^^^^^^^^^^^ @keyword
+{% liquid
+   ^^^^^^ @keyword
+  # a line
+  ^^^^^^^^ @comment.line
+  comment
+  ^^^^^^^ @comment.block
+    more
+    ^^^^ @comment.block
+  endcomment
+  ^^^^^^^^^^ @comment.block
+  assign x = 1
+  ^^^^^^ @keyword.storage.type
+         ^ @variable
+           ^ @operator
+             ^ @constant.numeric.integer
+  if x <> 2
+  ^^ @keyword.control.conditional
+     ^ @variable
+       ^^ @operator
+          ^ @constant.numeric.integer
+    echo x | plus: 1
+    ^^^^ @keyword
+         ^ @variable
+           ^ @operator
+             ^^^^ @function.builtin
+                   ^ @constant.numeric.integer
+  endif
+  ^^^^^ @keyword.control.conditional
+%}
+{% style %}p { color: {{ c }}; }{% endstyle %}{% stylesheet %}{% endstylesheet %}{% javascript %}{% endjavascript %}
+   ^^^^^ @keyword.directive
+           ^ @tag
+               ^^^^^ @variable.other.member
+                         ^ @variable
+                                   ^^^^^^^^ @keyword.directive
+                                                 ^^^^^^^^^^ @keyword.directive
+                                                                 ^^^^^^^^^^^^^ @keyword.directive
+                                                                                    ^^^^^^^^^^ @keyword.directive
+                                                                                                    ^^^^^^^^^^^^^ @keyword.directive
+{% schema %}
+   ^^^^^^ @keyword.directive
+{ "a": 1 }
+  ^^^ @variable.other.member
+       ^ @constant.numeric.integer
+{% endschema %}
+   ^^^^^^^^^ @keyword.directive

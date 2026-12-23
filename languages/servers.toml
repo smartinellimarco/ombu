@@ -403,6 +403,9 @@ args = ["serve"]
 [lemminx]
 command = "lemminx"
 
+[leo-lsp]
+command = "leo-lsp"
+
 [ltex-ls]
 command = "ltex-ls"
 
@@ -597,6 +600,9 @@ args = ["--vanilla", "--no-echo", "-e", "languageserver::run()"]
 [racket]
 command = "racket"
 args = ["-l", "racket-langserver"]
+
+[ralph-lsp]
+command = "ralph-lsp"
 
 [regols]
 command = "regols"

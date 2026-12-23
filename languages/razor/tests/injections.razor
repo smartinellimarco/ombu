@@ -1,0 +1,29 @@
+@* TODO *@
+^^^^^^^^^^ @comment
+<!-- TODO -->
+^^^^^^^^^^^^^ @comment
+<p style="color: red" onclick="go()">@Name</p>
+^^^^^^^^^^ @razor
+          ^^^^^^^^^^ @css
+                    ^^^^^^^^^^^ @razor
+                               ^^^^ @javascript
+                                   ^^^^^^^^^^^ @razor
+<script>let a = @Name;</script>
+^^^^^^^^ @razor
+        ^^^^^^^ @javascript
+                ^^^^^ @razor
+                     ^ @javascript
+                      ^^^^^^^^^ @razor
+<script type="application/ld+json">{ "a": 1 }</script>
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @razor
+                                   ^^^^^^^^^^ @json
+                                             ^^^^^^^^^ @razor
+<style>p { color: red }</style>
+^^^^^^^ @razor
+       ^^^^^^^^^^^^^^^^ @css
+                       ^^^^^^^^ @razor
+@code { // TODO
+^^^^^^^^ @razor
+        ^^^^^^^ @comment
+}
+^ @razor

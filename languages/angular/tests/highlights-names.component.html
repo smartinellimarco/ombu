@@ -1,0 +1,230 @@
+<!-- The page of an order -->
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.block
+<h1 class="title" #heading>Order {{ order.id | uppercase }}</h1>
+ ^^ @tag
+    ^^^^^ @attribute
+          ^^^^^^^ @string
+                   ^^^^^^^ @variable
+                           ^^^^^ @markup.heading.1
+                                    ^^^^^ @variable
+                                          ^^ @variable.other.member
+                                             ^ @operator
+                                               ^^^^^^^^^ @function
+                                                             ^^ @tag
+<a [routerLink]="['/orders', order.id]" [class.wide]="isWide" [style.width.px]="80" (click)="open($event); done = true">Open</a>
+ ^ @tag
+    ^^^^^^^^^^ @attribute
+                  ^^^^^^^^^ @string
+                             ^^^^^ @variable
+                                   ^^ @variable.other.member
+                                         ^^^^^ @attribute
+                                               ^^^^ @attribute
+                                                      ^^^^^^ @variable
+                                                               ^^^^^ @attribute
+                                                                     ^^^^^ @attribute
+                                                                           ^^ @type.builtin
+                                                                                ^^ @constant.numeric.integer
+                                                                                     ^^^^^ @attribute
+                                                                                             ^^^^ @function
+                                                                                                  ^^^^^^ @variable.builtin
+                                                                                                           ^^^^ @variable
+                                                                                                                ^ @operator
+                                                                                                                  ^^^^ @constant.builtin.boolean
+                                                                                                                        ^^^^ @markup.link.text
+                                                                                                                              ^ @tag
+<input [(ngModel)]="order.name" (keydown.enter)="save(heading.value!)" placeholder="At {{ place }} & co" [@fade]="state">
+ ^^^^^ @tag
+         ^^^^^^^ @attribute
+                    ^^^^^ @variable
+                          ^^^^ @variable.other.member
+                                 ^^^^^^^ @attribute
+                                         ^^^^^ @attribute
+                                                 ^^^^ @function
+                                                      ^^^^^^^ @variable
+                                                              ^^^^^ @variable.other.member
+                                                                   ^ @operator
+                                                                       ^^^^^^^^^^^ @attribute
+                                                                                   ^^^^ @string
+                                                                                          ^^^^^ @variable
+                                                                                                   ^^^^^ @string
+                                                                                                          ^^^^^ @attribute
+                                                                                                                  ^^^^^ @variable
+<li *ngFor="let line of lines | slice: 0:5; index as i; trackBy: byId">{{ i + 1 }}. {{ line.price * 1.5 }}</li>
+ ^^ @tag
+    ^ @keyword.control.repeat
+     ^^^^^ @keyword.control.repeat
+            ^^^ @keyword.storage.type
+                ^^^^ @variable
+                     ^^ @keyword.control.repeat
+                        ^^^^^ @variable
+                              ^ @operator
+                                ^^^^^ @function
+                                       ^ @constant.numeric.integer
+                                         ^ @constant.numeric.integer
+                                            ^^^^^ @variable
+                                                  ^^ @keyword
+                                                     ^ @variable
+                                                        ^^^^^^^ @keyword.control.repeat
+                                                                 ^^^^ @variable
+                                                                          ^ @variable
+                                                                            ^ @operator
+                                                                              ^ @constant.numeric.integer
+                                                                                       ^^^^ @variable
+                                                                                            ^^^^^ @variable.other.member
+                                                                                                  ^ @operator
+                                                                                                    ^^^ @constant.numeric.float
+                                                                                                            ^^ @tag
+<p *ngIf="total$ | async as total; else empty">{{ total ?? -1 }}</p>
+ ^ @tag
+   ^ @keyword.control.conditional
+    ^^^^ @keyword.control.conditional
+          ^^^^^^ @variable
+                 ^ @operator
+                   ^^^^^ @function
+                         ^^ @keyword
+                            ^^^^^ @variable
+                                   ^^^^ @keyword.control.conditional
+                                        ^^^^^ @variable
+                                                  ^^^^^ @variable
+                                                        ^^ @operator
+                                                           ^ @operator
+                                                            ^ @constant.numeric.integer
+                                                                  ^ @tag
+<ng-template #empty let-row let-i="index">{{ row }}</ng-template>
+ ^^^^^^^^^^^ @tag
+              ^^^^^ @variable
+                    ^^^^ @keyword.storage.type
+                        ^^^ @variable
+                            ^^^^ @keyword.storage.type
+                                ^ @variable
+                                  ^^^^^^^ @string
+                                             ^^^ @variable
+                                                     ^^^^^^^^^^^ @tag
+@let name = user?.names[0] || 'none\n';
+^^^^ @keyword.storage.type
+     ^^^^ @variable
+          ^ @operator
+            ^^^^ @variable
+                  ^^^^^ @variable.other.member
+                        ^ @constant.numeric.integer
+                           ^^ @operator
+                              ^^^^^ @string
+                                   ^^ @constant.character.escape
+                                     ^ @string
+@if (user.isAdmin && !user.off; as admin) {
+^^^ @keyword.control.conditional
+     ^^^^ @variable
+          ^^^^^^^ @variable.other.member
+                  ^^ @operator
+                     ^ @operator
+                      ^^^^ @variable
+                           ^^^ @variable.other.member
+                                ^^ @keyword
+                                   ^^^^^ @variable
+  <b>{{ admin ? "yes" : null }}</b>
+   ^ @tag
+        ^^^^^ @variable
+              ^ @operator
+                ^^^^^ @string
+                      ^ @operator
+                        ^^^^ @constant.builtin
+                                 ^ @tag
+} @else if (typeof user === undefined) {
+  ^^^^^ @keyword.control.conditional
+        ^^ @keyword.control.conditional
+            ^^^^^^ @keyword.operator
+                   ^^^^ @variable
+                        ^^^ @operator
+                            ^^^^^^^^^ @constant.builtin
+} @else {
+  ^^^^^ @keyword.control.conditional
+  text
+}
+@for (item of items; track item.id; let n = $index, e = $even) {
+^^^^ @keyword.control.repeat
+      ^^^^ @variable
+           ^^ @keyword.control.repeat
+              ^^^^^ @variable
+                     ^^^^^ @keyword.control.repeat
+                           ^^^^ @variable
+                                ^^ @variable.other.member
+                                    ^^^ @keyword.control.repeat
+                                        ^ @variable
+                                          ^ @operator
+                                            ^^^^^^ @variable.builtin
+                                                    ^ @variable
+                                                      ^ @operator
+                                                        ^^^^^ @variable.builtin
+  {{ n }}{{ sum((a, b) => a + b, ...item.all) }}
+     ^ @variable
+            ^^^ @function
+                 ^ @variable.parameter
+                    ^ @variable.parameter
+                       ^^ @operator
+                          ^ @variable.parameter
+                            ^ @operator
+                              ^ @variable.parameter
+                                 ^^^ @operator
+                                    ^^^^ @variable
+                                         ^^^ @variable.other.member
+} @empty {
+  ^^^^^^ @keyword.control.repeat
+}
+@switch (kind) {
+^^^^^^^ @keyword.control.conditional
+         ^^^^ @variable
+  @case (1) { one }
+  ^^^^^ @keyword.control.conditional
+         ^ @constant.numeric.integer
+  @default { &nbsp; }
+  ^^^^^^^^ @keyword.control.conditional
+             ^^^^^^ @constant.character.escape
+}
+@defer (on viewport, timer(5s); prefetch when ready) {
+^^^^^^ @keyword.control
+        ^^ @keyword
+           ^^^^^^^^ @constant.builtin
+                     ^^^^^ @function.builtin
+                           ^^ @constant.numeric.integer
+                                ^^^^^^^^ @keyword
+                                         ^^^^ @keyword
+                                              ^^^^^ @variable
+  <app-map />
+   ^^^^^^^ @tag
+} @placeholder (minimum 500ms) {
+  ^^^^^^^^^^^^ @keyword.control
+                ^^^^^^^ @keyword
+                        ^^^^^ @constant.numeric.integer
+} @loading (after 1s) {
+  ^^^^^^^^ @keyword.control
+            ^^^^^ @keyword
+                  ^^ @constant.numeric.integer
+} @error {
+  ^^^^^^ @keyword.control
+}
+{count, plural, =0 {none} other {{{ count }} of them}}
+ ^^^^^ @variable
+        ^^^^^^ @keyword.control.conditional
+                ^^ @constant
+                          ^^^^^ @constant
+                                    ^^^^^ @variable
+{{ `${order.id} or $any` }} {{ { a: this.b, c } }} {{ /^a+$/i.test(name) }} {{ $any(kind) in kinds }}
+   ^ @string
+      ^^^^^ @variable
+            ^^ @variable.other.member
+                ^^^^^^^^ @string
+                                 ^ @variable.other.member
+                                    ^^^^ @variable.builtin
+                                         ^ @variable.other.member
+                                            ^ @variable
+                                                      ^ @string.regexp
+                                                       ^ @operator
+                                                        ^ @string.regexp
+                                                         ^^ @operator
+                                                           ^^ @string.regexp
+                                                              ^^^^ @function.method
+                                                                   ^^^^ @variable
+                                                                               ^^^^ @function.builtin
+                                                                                    ^^^^ @variable
+                                                                                          ^^ @keyword.operator
+                                                                                             ^^^^^ @variable

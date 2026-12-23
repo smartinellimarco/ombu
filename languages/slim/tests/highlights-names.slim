@@ -1,0 +1,148 @@
+---
+title: Page
+^^^^^ @variable.other.member
+       ^^^^ @string
+---
+doctype html
+^^^^^^^ @keyword.directive
+        ^^^^ @keyword.directive
+/ A note
+^^^^^^^^ @comment.line
+/! A comment of HTML
+^^^^^^^^^^^^^^^^^^^^ @comment.line
+html lang="en"
+^^^^ @tag
+     ^^^^ @attribute
+         ^ @operator
+          ^^^^ @string
+  body#top.page.md:flex class=["a", theme] data-id=item.id *attrs
+  ^^^^ @tag
+      ^^^^^^^^^^^^^^^^^ @label
+                        ^^^^^ @attribute
+                             ^ @operator
+                               ^^^ @string
+                                    ^^^^^ @function.method
+                                           ^^^^^^^ @attribute
+                                                  ^ @operator
+                                                   ^^^^ @function.method
+                                                        ^^ @function.method
+                                                           ^ @operator
+                                                            ^^^^^ @function.method
+    a href="/#{path}/x" title='No' hidden==true Go to #{place.name} now
+    ^ @tag
+      ^^^^ @attribute
+          ^ @operator
+           ^^ @string
+               ^^^^ @function.method
+                    ^^^ @string
+                        ^^^^^ @attribute
+                             ^ @operator
+                              ^^^^ @string
+                                   ^^^^^^ @attribute
+                                         ^^ @operator
+                                           ^^^^ @constant.builtin.boolean
+                                                        ^^^^^ @function.method
+                                                              ^^^^ @function.method
+    h1(id="logo" hidden) = page_logo
+    ^^ @tag
+       ^^ @attribute
+         ^ @operator
+          ^^^^^^ @string
+                 ^^^^^^ @attribute
+                           ^^^^^^^^^ @function.method
+    h2[id=name] Title
+    ^^ @tag
+       ^^ @attribute
+         ^ @operator
+          ^^^^ @function.method
+    span> class="b" / 
+    ^^^^ @tag
+          ^^^^^ @attribute
+               ^ @operator
+                ^^^ @string
+    ul: li.first: a href="#c" One
+    ^^ @tag
+        ^^ @tag
+          ^^^^^^ @label
+                  ^ @tag
+                    ^^^^ @attribute
+                        ^ @operator
+                         ^^^^ @string
+    - items.each_with_index do |(name, price), index|
+      ^^^^^ @function.method
+            ^^^^^^^^^^^^^^^ @function.method
+                            ^^ @keyword.control
+                                 ^^^^ @variable.parameter
+                                       ^^^^^ @variable.parameter
+                                               ^^^^^ @variable.parameter
+      td = price
+      ^^ @tag
+           ^^^^^ @function.method
+    - for item in items do
+      ^^^ @keyword.control.repeat
+          ^^^^ @variable
+               ^^ @keyword.control.repeat
+                  ^^^^^ @function.method
+                        ^^ @keyword.control.repeat
+      *{tag: "p"} text
+      ^ @operator
+        ^^^ @string.special.symbol
+             ^^^ @string
+    - if a && b
+      ^^ @keyword.control.conditional
+         ^ @function.method
+           ^^ @operator
+              ^ @function.method
+      | Text here
+        goes on #{{raw}}
+                   ^^^ @function.method
+    - elsif c
+      ^^^^^ @keyword.control.conditional
+            ^ @function.method
+      ' Other
+    - else
+      ^^^^ @keyword.control.conditional
+      == yield
+         ^^^^^ @keyword.control.return
+    - case kind
+      ^^^^ @keyword.control.conditional
+           ^^^^ @function.method
+    - when 1
+      ^^^^ @keyword.control.conditional
+           ^ @constant.numeric.integer
+      br
+      ^^ @tag
+    = form_for @entry do |f|
+      ^^^^^^^^ @function.method
+               ^^^^^^ @variable.other.member
+                      ^^ @keyword.control
+                          ^ @variable.parameter
+      = f.text_field :name,
+        ^ @function.method
+          ^^^^^^^^^^ @function.method
+                     ^^^^^ @string.special.symbol
+        size: 3
+        ^^^^ @string.special.symbol
+              ^ @constant.numeric.integer
+    <b title="#{x}">bold</b>
+     ^ @tag
+       ^^^^^ @attribute
+             ^ @string
+                ^ @function.method
+                  ^ @string
+                    ^^^^ @markup.bold
+                          ^ @tag
+    svg:rect @click="go()"
+    ^^^^^^^^ @tag
+             ^^^^^^ @attribute
+                   ^ @operator
+                    ^ @string
+                     ^^ @function
+                         ^ @string
+    javascript:
+    ^^^^^^^^^^ @keyword.directive
+      let a = #{b};
+      ^^^ @keyword.storage.type
+          ^ @variable
+            ^ @operator
+                ^ @function.method

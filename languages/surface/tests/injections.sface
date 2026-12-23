@@ -1,0 +1,33 @@
+{!-- TODO --}
+^^^^^^^^^^^^^ @comment
+<p class={"a", b: @c} style="color: red;" :if={@d}>{@e} {=@f}</p>
+^^^^^^^^^ @surface
+         ^^^^^^^^^^^^ @elixir
+                      ^^^^^^^ @surface
+                             ^^^^^^^^^^^ @css
+                                        ^^^^^^^ @surface
+                                               ^^ @elixir
+                                                 ^^^ @surface
+                                                    ^^ @elixir
+                                                      ^^^^ @surface
+                                                          ^^ @elixir
+                                                            ^^^^^ @surface
+{#if @g}
+^^^^ @surface
+     ^^ @elixir
+       ^ @surface
+<script>let a = {b: 1};</script>
+^^^^^^^^ @surface
+        ^^^^^^^^^^^^^^^ @javascript
+                       ^^^^^^^^^ @surface
+<style>p { color: red }</style>
+^^^^^^^ @surface
+       ^^^^^^^^^^^^^^^^ @css
+                       ^^^^^^^^ @surface
+{/if}
+^^^^^ @surface
+<#Markdown># Title {a}</#Markdown>
+^^^^^^^^^^^ @surface
+           ^^ @markdown
+             ^^^^^^^^^ @markdown_inline
+                      ^^^^^^^^^^^^ @surface
