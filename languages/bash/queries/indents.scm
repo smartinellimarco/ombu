@@ -2,6 +2,7 @@
 
 [
   (array)
+  (command)
   (command_substitution)
   (compound_statement)
   (function_definition)

@@ -1,0 +1,17 @@
+files = [
+    "*.zsh", "*.zshenv", "*.zlogin", "*.zlogout", "*.zprofile", "*.zshrc", "*.zsh-theme",
+    "*.zshrc_Apple_Terminal", ".zshenv", ".zlogin", ".zlogout", ".zprofile", ".zshrc", ".zimrc",
+    "zlogin", "zlogout", "zprofile", "zshenv", "zshrc", "*.zunit", ".zsh_history", ".zcompdump",
+]
+shebangs = ["zsh"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["bash-language-server"]
+language-id = "shellscript"
+formatter = { command = "shfmt", args = ["--language-dialect", "zsh", "-"] }
+
+[grammar]
+name = "zsh"
+git = "https://github.com/georgeharker/tree-sitter-zsh"
+rev = "77eee01fa3226133e7ae49c2297de558ebb75df0"
+license = "MIT"
