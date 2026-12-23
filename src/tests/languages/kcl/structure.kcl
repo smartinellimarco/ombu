@@ -1,0 +1,25 @@
+// a
+^ @fold +1
+^^^^ @comment.around
+^^^^ @comment.inside
+import "b"
+fn c(d, e) {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+   ^ @name
+     ^ @parameter.inside
+     ^^ @parameter.around
+        ^ @parameter.around
+        ^ @parameter.inside
+  f = g(d, h = [1, 2])
+  ^^^^^^^^^^^^^^^^^^^^ @function.inside
+        ^ @parameter.inside
+        ^^ @parameter.around
+           ^^^^^^^^^^ @parameter.around
+           ^^^^^^^^^^ @parameter.inside
+                ^ @entry.inside
+                ^^ @entry.around
+                   ^ @entry.around
+                   ^ @entry.inside
+}

@@ -1,0 +1,53 @@
+#!/usr/bin/env zoo
+^^^^^^^^^^^^^^^^^^ @keyword.directive
+// c
+^^^^ @comment.line
+@settings(defaultLengthUnit = mm)
+^ @attribute
+ ^^^^^^^^ @attribute
+          ^^^^^^^^^^^^^^^^^ @variable.other.member
+import "x.step" as y
+^^^^^^ @keyword.control.import
+       ^^^^^^^^ @string.special.path
+                ^^ @keyword.control.import
+export fn cube(@pos, len: number(mm), w? = 10): Solid {
+^^^^^^ @keyword.storage.modifier
+       ^^ @keyword.function
+          ^^^^ @function
+                ^^^ @variable.parameter
+                     ^^^ @variable.parameter
+                        ^ @punctuation.delimiter
+                          ^^^^^^ @type.builtin
+                                 ^^ @type
+                                       ^ @operator
+                                         ^ @operator
+                                                ^^^^^ @type.builtin
+                                                      ^ @punctuation.bracket
+  s = startSketchOn(XY)
+  ^ @variable
+      ^^^^^^^^^^^^^ @function
+                    ^^ @constant
+    |> line(end = [len, 0])
+    ^^ @operator
+            ^^^ @variable.parameter
+                  ^ @punctuation.bracket
+                   ^^^ @variable.parameter
+                      ^ @punctuation.delimiter
+    |> close(%)
+             ^ @variable.builtin
+  return extrude(s, length = -len * 1.5mm)
+  ^^^^^^ @keyword.control.return
+                             ^ @operator
+                                    ^^^^^ @constant.numeric
+}
+x = if a > 1 { 2 } else { 4 }
+    ^^ @keyword.control.conditional
+                   ^^^^ @keyword.control.conditional
+v = o.a
+     ^ @punctuation.delimiter
+      ^ @variable.other.member
+t = true
+    ^^^^ @constant.builtin.boolean
+n = 'q\n'
+    ^^ @string
+      ^^ @constant.character.escape
