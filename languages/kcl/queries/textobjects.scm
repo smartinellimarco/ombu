@@ -1,24 +1,27 @@
-(fn_definition
-  "{"
-  .
-  (_)* @function.inside
-  "}") @function.around
+(lambda) @function.around
 
-(param_list
-  ((_) @parameter.inside
-    .
-    ","? @parameter.around) @parameter.around)
+(schema_statement
+  body: (_) @class.inside) @class.around
 
-(fn_call
-  callee: (_)
-  ((_) @parameter.inside
-    .
-    ","? @parameter.around) @parameter.around)
+(protocol_statement
+  body: (_) @class.inside) @class.around
 
-(array_expr
-  ((_) @entry.inside
-    .
-    ","? @entry.around) @entry.around)
+(mixin_statement
+  body: (_) @class.inside) @class.around
+
+(rule_statement
+  body: (_) @class.inside) @class.around
+
+(parameter) @parameter.inside @parameter.around
+
+(arguments
+  (_) @parameter.inside @parameter.around)
+
+(entry
+  value: (_) @entry.inside) @entry.around
+
+(attribute
+  value: (_) @entry.inside) @entry.around
 
 (comment) @comment.inside
 

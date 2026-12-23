@@ -1,26 +1,18 @@
-(fn_definition) @local.scope
+[
+  (config_comprehension)
+  (lambda)
+  (list_comprehension)
+  (quantifier)
+  (schema_statement)
+] @local.scope
 
-(param
-  (identifier) @local.definition.variable.parameter)
+(parameter
+  name: (identifier) @local.definition.variable.parameter)
 
-(fn_definition
-  (body_item
-    (variable_declaration
-      (non_fn_definition
-        .
-        (identifier) @local.definition.variable))))
+(for_clause
+  name: (identifier) @local.definition.variable)
+
+(quantifier
+  name: (identifier) @local.definition.variable)
 
 (identifier) @local.reference
-
-[
-  (annotation
-    (identifier) @_)
-  (fn_call
-    callee: (identifier) @_)
-  (labeledArg
-    label: (identifier) @_)
-  (member_expr
-    property: (identifier) @_)
-  (type_name
-    (identifier) @_)
-]

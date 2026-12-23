@@ -1,11 +1,23 @@
-(variable_declaration
-  (fn_definition
-    .
-    (identifier) @name)) @definition.function
+(schema_statement
+  name: (_) @name) @definition.class
 
-(kcl_program
-  (body_item
-    (variable_declaration
-      (non_fn_definition
-        .
-        (identifier) @name)) @definition.constant))
+(protocol_statement
+  name: (_) @name) @definition.interface
+
+(mixin_statement
+  name: (_) @name) @definition.class
+
+(rule_statement
+  name: (_) @name) @definition.function
+
+(type_alias
+  name: (_) @name) @definition.type
+
+(module
+  (attribute
+    name: (_) @name
+    value: (lambda)) @definition.function)
+
+(module
+  (attribute
+    name: (_) @name) @definition.constant)

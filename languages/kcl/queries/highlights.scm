@@ -1,117 +1,261 @@
-; From Helix (MPL-2.0).
-
 (identifier) @variable
 
+((identifier) @constructor
+  (#match? @constructor "^_*[A-Z][a-z]"))
+
 ((identifier) @constant
-  (#any-of? @constant "END" "START" "X" "XY" "XZ" "Y" "YZ" "Z"))
+  (#match? @constant "^_*[A-Z][A-Z0-9_]*$"))
 
-; Types
+; Statements
+
+(import_path
+  (identifier) @namespace)
+
+(import_statement
+  alias: (identifier) @namespace)
+
+(type_alias
+  name: (identifier) @type)
+
+((attribute
+  name: (dotted_name
+    (identifier) @variable.other.member))
+  (#has-ancestor? @variable.other.member schema_statement mixin_statement protocol_statement))
+
+(entry
+  key: (dotted_name
+    (identifier) @variable.other.member))
+
+(shorthand) @variable.other.member
+
+(schema_statement
+  name: (_) @type)
+
+(rule_statement
+  name: (_) @type)
+
+(mixin_statement
+  name: (_) @type)
+
+(protocol_statement
+  name: (_) @type)
+
+(bases
+  (dotted_name
+    (identifier) @type))
+
+(_
+  protocol: (dotted_name
+    (identifier) @type))
+
+(mixin_list
+  (dotted_name
+    (identifier) @type))
+
+(decorator
+  "@" @attribute
+  name: (dotted_name
+    (identifier) @attribute))
+
+(index_signature
+  name: (identifier) @variable.parameter)
+
+(parameter
+  name: (identifier) @variable.parameter)
+
+(keyword_argument
+  name: (identifier) @variable.parameter)
+
+; Types: the last name is the type, and the ones before where it is
+
 (type_name
-  (identifier) @type)
-
-((type_name
-  (identifier) @type.builtin)
-  (#any-of? @type.builtin "Edge"
-    "Face" "Helix" "Plane" "Point2d" "Point3d" "Segment" "Sketch" "Solid" "TagDeclarator" "TagIdentifier"
-    "any" "bool" "number" "string" "tag"))
+  (dotted_name
+    (identifier) @namespace))
 
 (type_name
-  units: (identifier) @type)
+  (dotted_name
+    (identifier) @type .))
 
-; Functions
-(fn_definition
-  .
-  (identifier) @function)
+((type_name) @type.builtin
+  (#any-of? @type.builtin "any" "bool" "float" "int" "number_multiplier" "str"))
 
-(fn_call
-  callee: (identifier) @function)
+; Calls
 
-(param
-  (identifier) @variable.parameter)
+(selector
+  name: (identifier) @variable.other.member)
 
-(labeledArg
-  label: (identifier) @variable.parameter)
+(call
+  function: (identifier) @function)
 
-(member_expr
-  property: (identifier) @variable.other.member)
+(call
+  function: (selector
+    name: (identifier) @function.method))
 
-(annotation
-  (identifier) @attribute)
+((call
+  function: (identifier) @constructor)
+  (#match? @constructor "^_*[A-Z]"))
 
-(annotation_kv
-  .
-  (identifier) @variable.other.member)
+((call
+  function: (selector
+    name: (identifier) @constructor))
+  (#match? @constructor "^_*[A-Z]"))
 
-; Keywords
-"fn" @keyword.function
+((call
+  function: (identifier) @function.builtin)
+  (#any-of? @function.builtin
+    "abs" "all_true" "any_true" "bin" "bool" "dict" "float" "hex" "int" "isunique" "len" "list" "max"
+    "min" "multiplyof" "oct" "option" "ord" "pow" "print" "range" "round" "sorted" "str" "sum" "typeof"
+    "zip"))
 
-"sketch" @keyword
+(schema_expression
+  name: (dotted_name
+    (identifier) @namespace))
 
-"var" @keyword.storage.type
+(schema_expression
+  name: (dotted_name
+    (identifier) @constructor .))
 
-"return" @keyword.control.return
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "schema" "self"))
+
+; Words
+
+[
+  "mixin"
+  "protocol"
+  "rule"
+  "schema"
+  "type"
+] @keyword.storage.type
 
 [
   "as"
-  "from"
   "import"
 ] @keyword.control.import
 
-"export" @keyword.storage.modifier
-
 [
+  "elif"
   "else"
-  "else if"
   "if"
 ] @keyword.control.conditional
 
-(shebang) @keyword.directive
+"for" @keyword.control.repeat
 
-; Literals
-(string) @string
+"lambda" @keyword.function
 
-(import_stmt
-  (string) @string.special.path)
+[
+  "all"
+  "and"
+  "any"
+  "filter"
+  "in"
+  "is"
+  "map"
+  "not"
+  "or"
+] @keyword.operator
 
-(escape_sequence) @constant.character.escape
+(as_expression
+  "as" @keyword.operator)
 
-(number) @constant.numeric
+[
+  "assert"
+  "check"
+] @keyword
+
+(_
+  "for" @keyword
+  protocol: (_))
+
+; Values
+
+(integer) @constant.numeric.integer
+
+(float) @constant.numeric.float
 
 (boolean) @constant.builtin.boolean
 
-(pipe_sub) @variable.builtin
+[
+  (none)
+  (undefined)
+] @constant.builtin
+
+(string) @string
+
+(escape_sequence) @constant.character.escape
+
+(interpolation
+  [
+    "${"
+    "}"
+  ] @punctuation.special) @none
+
+(format) @string.special
+
+(schema_statement
+  body: (block
+    .
+    (string) @comment.block.documentation))
+
+(module
+  .
+  (string) @comment.block.documentation)
+
+(comment) @comment.line
 
 ; Signs
-[
-  (binary_operator)
-  (prefix_operator)
-  "="
-  "?"
-  "@"
-  "|"
-] @operator
 
-(annotation
-  "@" @attribute)
+[
+  "!="
+  "%"
+  "%="
+  "&"
+  "&="
+  "*"
+  "**"
+  "**="
+  "*="
+  "+"
+  "+="
+  "-"
+  "-="
+  "->"
+  "/"
+  "//"
+  "//="
+  "/="
+  "<"
+  "<<"
+  "<<="
+  "<="
+  "="
+  "=="
+  ">"
+  ">="
+  ">>"
+  ">>="
+  "?"
+  "^"
+  "^="
+  "|"
+  "|="
+  "~"
+] @operator
 
 [
   ","
   "."
+  "..."
   ":"
-  ";"
-  "?:"
+  "?."
 ] @punctuation.delimiter
 
 [
   "("
   ")"
+  "?["
   "["
   "]"
   "{"
   "}"
 ] @punctuation.bracket
-
-(comment) @comment.line
-
-((comment) @comment.block
-  (#match? @comment.block "^/[*]"))

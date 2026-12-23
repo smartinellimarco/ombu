@@ -1,23 +1,30 @@
 [
-  (annotation)
-  (array_expr)
-  (fn_call)
-  (fn_definition)
-  (if_expr)
-  (param_list)
-  (sketch_block)
+  (arguments)
+  (check_block)
+  (config)
+  (config_comprehension)
+  (if_entry)
+  (if_item)
+  (if_statement)
+  (lambda)
+  (list)
+  (list_comprehension)
+  (mixin_list)
+  (mixin_statement)
+  (parameters)
+  (parenthesized_expression)
+  (protocol_statement)
+  (quantifier)
+  (rule_statement)
+  (schema_statement)
 ] @indent
 
 [
   ")"
   "]"
+  "elif"
+  "else"
   "}"
 ] @outdent
 
-; |> goes below what it takes
-(variable_declaration
-  (non_fn_definition
-    (binary_expr) @indent))
-
-(return_stmt
-  (binary_expr) @indent)
+(string) @opaque

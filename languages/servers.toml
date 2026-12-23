@@ -364,7 +364,10 @@ args = ["--startup-file=no", "--history-file=no", "--quiet", "-e", "using Langua
 [just-lsp]
 command = "just-lsp"
 
-[kcl-lsp]
+[kcl-language-server]
+command = "kcl-language-server"
+
+[kittycad]
 command = "kcl-language-server"
 args = ["server", "--stdio"]
 

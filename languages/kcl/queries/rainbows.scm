@@ -1,20 +1,28 @@
 [
-  (annotation "(")
-  (array_expr)
-  (array_type)
-  (fn_call)
-  (fn_definition)
+  (arguments)
+  (bases)
+  (config)
+  (config_comprehension)
+  (dict_type)
   (function_type)
-  (if_expr)
-  (object_type)
-  (param_list)
-  (sketch_block)
-  (type_name "(")
+  (index_signature)
+  (interpolation)
+  (lambda)
+  (list)
+  (list_comprehension)
+  (list_type)
+  (mixin_list)
+  (parameters)
+  (parenthesized_expression)
+  (quantifier)
+  (subscript)
 ] @rainbow.scope
 
 [
+  "${"
   "("
   ")"
+  "?["
   "["
   "]"
   "{"
