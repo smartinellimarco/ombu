@@ -21,7 +21,7 @@ c = { git = "https://github.com/tree-sitter-grammars/tree-sitter-c", rev = "f320
 c3 = { git = "https://github.com/c3lang/tree-sitter-c3", rev = "a279a2fe3c3ed07b40ded315cf72de8a76236dae" }
 c_sharp = { git = "https://github.com/tree-sitter/tree-sitter-c-sharp", rev = "3db5b2b504ca9d7d2122d7b6867427960285e30b" }
 caddyfile = { git = "https://github.com/caddyserver/tree-sitter-caddyfile", rev = "15437433b7deec0f0431fb4a5bedb64ecae01513" }
-cairo = { git = "https://github.com/tree-sitter-grammars/tree-sitter-cairo", rev = "6238f609bea233040fe927858156dee5515a0745" }
+cairo = { git = "https://github.com/starkware-libs/tree-sitter-cairo", rev = "4c6a25680546761b80a710ead1dd34e76c203125" }
 capnp = { git = "https://github.com/tree-sitter-grammars/tree-sitter-capnp", rev = "7b0883c03e5edd34ef7bcf703194204299d7099f" }
 cel = { git = "https://github.com/bufbuild/tree-sitter-cel", rev = "9f2b65da14c216df53933748e489db0f11121464" }
 chuck = { git = "https://github.com/tymbalodeon/tree-sitter-chuck", rev = "68fb7bdba480915d87177feaa5593a666c0bb602" }
@@ -252,7 +252,7 @@ strace = { git = "https://github.com/sigmaSd/tree-sitter-strace", rev = "ac874dd
 strictdoc = { git = "https://github.com/manueldiagostino/tree-sitter-strictdoc", rev = "bba07bd4d41835e3e5f456a9603ce601b1be1937" }
 styx = { git = "https://github.com/bearcove/styx", rev = "51feb2a67f211e806e5e2764bc5c06738a6c40d7", path = "crates/tree-sitter-styx" }
 supercollider = { git = "https://github.com/madskjeldgaard/tree-sitter-supercollider", rev = "2b03ff49dd19b046add072d0861c4d1ca8a384c8" }
-svelte = { git = "https://github.com/tree-sitter-grammars/tree-sitter-svelte", rev = "ae5199db47757f785e43a14b332118a5474de1a2" }
+svelte = { git = "https://github.com/themixednuts/tree-sitter-htmlx", rev = "c9b9cc35709fff494a3a9e41cd9471b633649e45", path = "crates/tree-sitter-svelte" }
 sway = { git = "https://github.com/FuelLabs/tree-sitter-sway", rev = "9b7845ce06ecb38b040c3940970b4fd0adc331d1" }
 swift = { git = "https://github.com/alex-pinkus/tree-sitter-swift", rev = "7b7909f2f6b9414be0958275f4c8e5d69c3bca43" }
 systemverilog = { git = "https://github.com/gmlarumbe/tree-sitter-systemverilog", rev = "2cb57bd63138f79f9c96ba59f7ac168c44550500" }
