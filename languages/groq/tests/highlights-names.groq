@@ -1,0 +1,113 @@
+// the newest films of a studio
+^^ @comment.line
+   ^^^ @comment.line
+       ^^^^^^ @comment.line
+              ^^^^^ @comment.line
+                    ^^ @comment.line
+                       ^ @comment.line
+                         ^^^^^^ @comment.line
+*[_type == "film" && studio._ref == $studio && !(hidden || year < 1990)]
+^ @variable.builtin
+  ^^^^^ @variable.other.member
+        ^^ @operator
+           ^^^^^^ @string
+                  ^^ @operator
+                     ^^^^^^ @variable.other.member
+                            ^^^^ @variable.other.member
+                                    ^^^^^^^ @variable.parameter
+                                               ^ @operator
+                                                 ^^^^^^ @variable.other.member
+                                                        ^^ @operator
+                                                           ^^^^ @variable.other.member
+                                                                ^ @operator
+                                                                  ^^^^ @constant.numeric.integer
+  | order(year desc, lower(title) asc) {
+  ^ @operator
+    ^^^^^ @function.builtin
+               ^^^^ @keyword
+                     ^^^^^ @function.builtin
+                           ^^^^^ @variable.other.member
+                                  ^^^ @keyword
+  ...,
+  ^^^ @operator
+  _id,
+  ^^^ @variable.other.member
+  title,
+  "url": slug.current,
+  ^ @variable.other.member
+   ^^^ @variable.other.member
+         ^^^^ @variable.other.member
+              ^^^^^^^ @variable.other.member
+  "score": round(rating * 2.5) + 10 - votes / 3 % 2,
+   ^^^^^ @variable.other.member
+           ^^^^^ @function.builtin
+                 ^^^^^^ @variable.other.member
+                        ^ @operator
+                          ^^^ @constant.numeric.float
+                               ^ @operator
+                                 ^^ @constant.numeric.integer
+                                    ^ @operator
+                                      ^^^^^ @variable.other.member
+                                            ^ @operator
+                                              ^ @constant.numeric.integer
+                                                ^ @operator
+                                                  ^ @constant.numeric.integer
+  poster { asset->{ url }, crop },
+  ^^^^^^ @variable.other.member
+           ^^^^^ @variable.other.member
+                ^^ @operator
+                           ^^^^ @variable.other.member
+  director->name,
+  ^^^^^^^^ @variable.other.member
+            ^^^^ @variable.other.member
+  director->{ name },
+  tags[0..2],
+  ^^^^ @variable.other.member
+       ^ @constant.numeric.integer
+        ^^ @operator
+  "same": *[_type == 'film' && director._ref == ^.director._ref && _id in ["a", "b"]][0...3],
+   ^^^^ @variable.other.member
+                     ^^^^^^ @string
+                                                ^ @variable.builtin
+                                                                       ^^ @keyword.operator
+                                                                           ^^^ @string
+                                                                                ^^^ @string
+  "power": 2 ** 8,
+   ^^^^^ @variable.other.member
+             ^^ @operator
+                ^ @constant.numeric.integer
+  "is": @.year >= 2000 && year <= 2010 || year > 1e3 && title != null,
+   ^^ @variable.other.member
+        ^ @variable.builtin
+               ^^ @operator
+                  ^^^^ @constant.numeric.integer
+                               ^^ @operator
+                                  ^^^^ @constant.numeric.integer
+                                               ^ @operator
+                                                 ^^^ @constant.numeric.float
+                                                              ^^ @operator
+                                                                 ^^^^ @constant.builtin
+  "found": title match "star*",
+   ^^^^^ @variable.other.member
+                 ^^^^^ @keyword.operator
+                       ^^^^^^^ @string
+  "dated": defined(year) == true,
+   ^^^^^ @variable.other.member
+           ^^^^^^^ @function.builtin
+                            ^^^^ @constant.builtin.boolean
+  year > 2020 => {
+         ^^^^ @constant.numeric.integer
+              ^^ @operator
+    "new": false
+     ^^^ @variable.other.member
+           ^^^^^ @constant.builtin.boolean
+  },
+  ...select(count(votes) > 5 => {
+     ^^^^^^ @keyword.control.conditional
+            ^^^^^ @function.builtin
+                           ^ @constant.numeric.integer
+    "loved": -1
+     ^^^^^ @variable.other.member
+              ^ @constant.numeric.integer
+  }),
+}

@@ -1,0 +1,28 @@
+*[
+  _type == "film" &&
+  year > 2000
+] | order(
+  year desc
+) {
+  title,
+  "tags": [
+    "a",
+    "b"
+  ],
+  poster {
+    url
+  },
+  year > 2020 => {
+    "new": true
+  },
+  "any": coalesce(
+    a,
+    b
+  ),
+  "both": (
+    a && b
+  ),
+  ...select(a => {
+    b
+  })
+}

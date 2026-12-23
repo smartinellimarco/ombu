@@ -1,0 +1,97 @@
+fn film::short($film) = $film{title, "by": director->name};
+^^ @keyword.function
+   ^^^^ @namespace
+         ^^^^^ @function
+               ^^^^^ @variable.parameter
+                      ^ @operator
+                              ^^^^^ @variable.other.member
+                                     ^ @variable.other.member
+                                      ^^ @variable.other.member
+                                           ^^^^^^^^ @variable.other.member
+                                                   ^^ @operator
+                                                     ^^^^ @variable.other.member
+fn film::all($films) = $films[]->{...};
+         ^^^ @function
+             ^^^^^^ @variable.parameter
+                                  ^^^ @operator
+
+*[_type == "film" && !(in == asc) && _id in path("drafts.**")] | score(title match "\u{1F600}\n") | order(year desc, order) {
+^ @variable.builtin
+  ^^^^^ @variable.other.member
+        ^^ @operator
+           ^^^^^^ @string
+                  ^^ @operator
+                     ^ @operator
+                       ^^ @variable.other.member
+                             ^^^ @variable.other.member
+                                     ^^^ @variable.other.member
+                                         ^^ @keyword.operator
+                                            ^^^^ @function.builtin
+                                                 ^^^^^^^^^^^ @string
+                                                               ^ @operator
+                                                                 ^^^^^ @function.builtin
+                                                                             ^^^^^ @keyword.operator
+                                                                                   ^ @string
+                                                                                    ^^^^^^^^^^^ @constant.character.escape
+                                                                                                    ^^^^^ @function.builtin
+                                                                                                          ^^^^ @variable.other.member
+                                                                                                               ^^^^ @keyword
+                                                                                                                     ^^^^^ @variable.other.member
+  "text": pt::text(body),
+   ^^^^ @variable.other.member
+          ^^ @namespace
+              ^^^^ @function.builtin
+                   ^^^^ @variable.other.member
+  "far": geo::distance(place, $here) / 1.5e3,
+   ^^^ @variable.other.member
+         ^^^ @namespace
+              ^^^^^^^^ @function.builtin
+                       ^^^^^ @variable.other.member
+                              ^^^^^ @variable.parameter
+                                     ^ @operator
+                                       ^^^^^ @constant.numeric.float
+  "seen": select(year > 2020 => "new", year > 1990 => 'it\'s old', null),
+   ^^^^ @variable.other.member
+          ^^^^^^ @keyword.control.conditional
+                      ^ @operator
+                        ^^^^ @constant.numeric.integer
+                             ^^ @operator
+                                ^^^^^ @string
+                                              ^^^^ @constant.numeric.integer
+                                                      ^^^ @string
+                                                         ^^ @constant.character.escape
+                                                           ^ @string
+                                                             ^^^^ @string
+                                                                   ^^^^ @constant.builtin
+  "up": ^.^._id,
+   ^^ @variable.other.member
+        ^^^ @variable.builtin
+  "same": film::short(@),
+   ^^^^ @variable.other.member
+                      ^ @variable.builtin
+  "tags": [...tags, "all"],
+   ^^^^ @variable.other.member
+                    ^^^^^ @string
+  "changed": diff::changedAny(before(), after(), (title, director.(name, age))),
+   ^^^^^^^ @variable.other.member
+             ^^^^ @namespace
+                   ^^^^^^^^^^ @function.builtin
+                              ^^^^^^ @function.builtin
+                                        ^^^^^ @function.builtin
+                                                                         ^^^ @variable.other.member
+  "sign": -2 ** +year,
+   ^^^^ @variable.other.member
+          ^ @operator
+           ^ @constant.numeric.integer
+             ^^ @operator
+                ^ @operator
+  $extra: true,
+  ^^^^^^ @variable.parameter
+          ^^^^ @constant.builtin.boolean
+  order,
+  ...select(loved => {title}, {year}),
+            ^^^^^ @variable.other.member
+}[0..-1]
+  ^ @constant.numeric.integer
+   ^^^ @operator
+      ^ @constant.numeric.integer

@@ -1,0 +1,44 @@
+// a
+^ @comment.around +1
+^ @fold +1
+^^^^ @comment.inside
+// b
+^^^^ @comment.inside
+*[c == "d" && e in ["f", "g"]] | order(h desc, i) {
+^ @fold +9
+                    ^^^ @entry.inside
+                    ^^^^ @entry.around
+                         ^^^ @entry.around
+                         ^^^ @entry.inside
+                                       ^^^^^^ @parameter.inside
+                                       ^^^^^^^ @parameter.around
+                                               ^ @parameter.around
+                                               ^ @parameter.inside
+  j,
+  ^ @entry.inside
+  ^^ @entry.around
+  "k": l,
+  ^^^^^^^ @entry.around
+       ^ @entry.inside
+  m->n,
+  ^^^^ @entry.inside
+  ^^^^^ @entry.around
+  ...,
+  ^^^ @entry.inside
+  ^^^^ @entry.around
+  o > 1 => {
+  ^ @entry.around +2
+           ^ @entry.inside +2
+           ^ @fold +2
+    p
+    ^ @entry.around
+    ^ @entry.inside
+  },
+  "q": coalesce(r, s)
+  ^^^^^^^^^^^^^^^^^^^ @entry.around
+       ^^^^^^^^^^^^^^ @entry.inside
+                ^ @parameter.inside
+                ^^ @parameter.around
+                   ^ @parameter.around
+                   ^ @parameter.inside
+}

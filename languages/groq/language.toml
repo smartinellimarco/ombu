@@ -1,0 +1,7 @@
+files = ["*.groq"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "groq"
+license = "MIT"
