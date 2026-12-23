@@ -1,0 +1,12 @@
+files = ["*.roc"]
+comments = { line = ["#", "##"] }
+indent = { width = 4, unit = "\t" }
+servers = ["roc_ls"]
+formatter = { command = "roc", args = ["fmt", "--stdin"] }
+format-on-save = true
+
+[grammar]
+name = "roc"
+git = "https://github.com/faldor20/tree-sitter-roc"
+rev = "dbff3e8d78c7c2defd727188466fc91d4ee61ca8"
+license = "MIT"
