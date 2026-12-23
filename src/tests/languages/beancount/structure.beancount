@@ -1,0 +1,15 @@
+* A
+^ @class.around +4
+^ @definition.section +4
+^ @fold +4
+  ^ @name
+2020-01-02 * "b"
+^ @class.around +3
+^ @fold +3
+  cd: "e"
+  ^^^^^^^ @entry.around
+      ^^^ @entry.inside
+  Assets:Cash  -10.00 USD
+^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+  Assets:D
+^^^^^^^^^^ @entry.around

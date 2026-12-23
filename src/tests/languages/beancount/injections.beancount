@@ -1,0 +1,4 @@
+; TODO
+  ^^^^ @comment
+2020-01-01 query "a" "SELECT b"
+                      ^^^^^^ @sql

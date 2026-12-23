@@ -1,0 +1,45 @@
+; note
+^^^^^^ @comment.line
+* Head
+^ @markup.heading.marker
+  ^^^^ @markup.heading.1
+## Sub
+^^ @markup.heading.marker
+   ^^^ @markup.heading.2
+option "title" "x"
+^^^^^^ @keyword
+       ^^^^^^^ @string
+plugin "a.b" "c"
+^^^^^^ @keyword.control.import
+       ^^^^^ @namespace
+include "x.beancount"
+^^^^^^^ @keyword.control.import
+        ^^^^^^^^^^^^^ @string.special.path
+2020-01-01 open Assets:Cash USD,EUR
+^^^^^^^^^^ @constant.numeric
+           ^^^^ @keyword
+                ^^^^^^^^^^^ @variable
+                            ^^^ @type
+2020-01-02 * "Payee" "Narration" #tag ^link
+           ^ @keyword
+             ^^^^^^^ @string
+                     ^^^^^^^^^^^ @string
+                                 ^^^^ @label
+                                      ^^^^^ @label
+  key: "v"
+  ^^^ @variable.other.member
+     ^ @punctuation.delimiter
+  Assets:Cash  -10.00 USD {5 EUR} @ 3 USD
+  ^^^^^^^^^^^ @variable
+               ^ @operator
+                ^^^^^ @constant.numeric.float
+                      ^^^ @type
+                          ^ @punctuation.bracket
+                                  ^ @operator
+  ! Expenses:Food  (1 + 2) * 3 USD
+  ^ @operator
+                      ^ @operator
+                           ^ @operator
+2020-01-03 balance Assets:Cash 1 ~ 0.1 USD
+           ^^^^^^^ @keyword
+                                 ^ @operator
