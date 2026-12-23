@@ -1,0 +1,27 @@
+^(?<name>a*?|[^a-z\d]){1,2}.\b\.\p{L}(?:b)(?=c)\k<name>$
+^ @operator
+ ^^^ @punctuation.bracket
+    ^^^^ @label
+        ^ @punctuation.bracket
+          ^^ @operator
+            ^ @operator
+             ^ @punctuation.bracket
+              ^ @operator
+               ^ @constant.character
+                ^ @operator
+                  ^^ @constant.character.escape
+                    ^ @punctuation.bracket
+                      ^ @punctuation.bracket
+                       ^ @constant.numeric.integer
+                        ^ @punctuation.delimiter
+                           ^ @constant.character
+                            ^^ @constant.character.escape
+                              ^^ @constant.character.escape
+                                ^^ @constant.character.escape
+                                   ^ @constant.character
+                                     ^^^ @punctuation.bracket
+                                          ^^ @punctuation.bracket
+                                            ^ @operator
+                                               ^^ @constant.character.escape
+                                                  ^^^^ @label
+                                                       ^ @operator
