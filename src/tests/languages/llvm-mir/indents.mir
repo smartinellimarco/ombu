@@ -1,0 +1,5 @@
+bb.0:
+  B %bb.1
+;                                       ^ 2
+bb.1:
+  RET undef $lr

@@ -1,0 +1,32 @@
+bb.0.entry:
+^^^^^^^^^^ @label
+  successors: %bb.1(0x40000000)
+  ^^^^^^^^^^ @keyword
+              ^^^^^ @label
+                    ^^^^^^^^^^ @constant.numeric.integer
+  liveins: $x0, $w1
+  ^^^^^^^ @keyword
+           ^^^ @variable.builtin
+  ; note
+  ^^^^^^ @comment.line
+  %0:gpr32 = COPY $w1
+  ^^ @variable
+     ^^^^^ @type
+           ^ @operator
+             ^^^^ @keyword.operator
+  renamable $w8 = MOVi32imm 1, implicit $sp :: (load (s32) from %ir.a, align 4)
+  ^^^^^^^^^ @keyword.storage.modifier
+                            ^ @constant.numeric.integer
+                               ^^^^^^^^ @keyword.storage.modifier
+                                            ^^ @punctuation.delimiter
+                                                ^^^^ @keyword
+                                                      ^^^ @type.builtin
+                                                           ^^^^ @keyword
+                                                                ^^^^^ @variable
+                                                                       ^^^^^ @keyword.storage.modifier
+  BL @foo, csr_aarch64, implicit-def dead $lr, debug-location !1
+  ^^ @keyword.operator
+     ^^^^ @variable
+           ^^^^^^^^^^^ @constant
+                                               ^^^^^^^^^^^^^^ @keyword
+                                                              ^^ @label

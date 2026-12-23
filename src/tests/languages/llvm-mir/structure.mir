@@ -1,0 +1,13 @@
+bb.0:
+^ @definition.section +2
+^ @fold +2
+^ @function.around +2
+^^^^ @name
+  ; a
+  ^^^ @comment.around
+  ^^^ @comment.inside
+  B %bb.1, 2
+    ^^^^^ @parameter.around
+    ^^^^^ @parameter.inside
+           ^ @parameter.around
+           ^ @parameter.inside
