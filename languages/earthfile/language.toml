@@ -1,0 +1,11 @@
+files = ["Earthfile"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["Earthfile"]
+servers = ["earthlyls"]
+
+[grammar]
+name = "earthfile"
+git = "https://github.com/glehmann/tree-sitter-earthfile"
+rev = "19724a996d344665aac0a3901badb2e278796bf7"
+license = "MIT"

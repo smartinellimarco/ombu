@@ -1,0 +1,11 @@
+files = ["*.c"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["clangd"]
+debugger = { name = "lldb-dap", transport = "stdio", command = "lldb-dap", templates = [{ name = "binary", request = "launch", completion = [{ name = "binary", completion = "filename" }], args = { console = "internalConsole", program = "{0}" } }, { name = "attach", request = "attach", completion = ["pid"], args = { console = "internalConsole", pid = "{0}" } }, { name = "gdbserver attach", request = "attach", completion = [{ name = "lldb connect url", default = "connect://localhost:3333" }, { name = "file", completion = "filename" }, "pid"], args = { console = "internalConsole", attachCommands = ["platform select remote-gdb-server", "platform connect {0}", "file {1}", "attach {2}"] } }] }
+
+[grammar]
+name = "c"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-c"
+rev = "f3202ac4f1041e0b0a2b908147d5dd0e951da7b1"
+license = "MIT"

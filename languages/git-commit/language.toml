@@ -1,0 +1,12 @@
+files = ["COMMIT_EDITMSG", "MERGE_MSG", "TAG_EDITMSG"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["commit-lsp"]
+text-width = 72
+rulers = [51, 73]
+
+[grammar]
+name = "gitcommit"
+git = "https://github.com/gbprod/tree-sitter-gitcommit"
+rev = "55a265cf763ec15d6e2d96bb206e3f5e30d82bae"
+license = "MIT"

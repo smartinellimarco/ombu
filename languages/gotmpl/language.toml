@@ -1,0 +1,10 @@
+files = ["*.gotmpl"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["gopls"]
+
+[grammar]
+name = "gotmpl"
+git = "https://github.com/ngalaiko/tree-sitter-go-template"
+rev = "06b2fd2ac32a7be71cdcf925eeeb868a68e2acde"
+license = "MIT"

@@ -1,0 +1,7 @@
+files = ["jj/config.toml", "jj/**/*.toml", ".jj/repo/*.toml"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["taplo", "tombi"]
+
+[grammar]
+of = "toml"

@@ -1,0 +1,13 @@
+names = ["tf", "nomad"]
+files = ["*.hcl", "*.tf", "*.nomad"]
+comments = { line = ["#"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["terraform-ls"]
+language-id = "terraform"
+format-on-save = true
+
+[grammar]
+name = "hcl"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-hcl"
+rev = "64ad62785d442eb4d45df3a1764962dafd5bc98b"
+license = "Apache-2.0"

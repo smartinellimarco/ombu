@@ -1,0 +1,8 @@
+files = ["hosts"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "hosts"
+git = "https://github.com/ath3/tree-sitter-hosts"
+rev = "301b9379ce7dfc8bdbe2c2699a6887dcb73953f9"
+license = "Unlicense"

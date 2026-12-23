@@ -1,0 +1,10 @@
+files = ["*.gel", "*.esdl"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["gel.toml", "edgedb.toml"]
+
+[grammar]
+name = "esdl"
+git = "https://github.com/hongquan/tree-sitter-esdl"
+rev = "c824fe2bbbed6b29e50c694420aa2b377782f80a"
+license = "MIT"

@@ -1,0 +1,9 @@
+names = ["mir"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "llvm_mir"
+git = "https://github.com/Flakebi/tree-sitter-llvm-mir"
+rev = "d166ff8c5950f80b0a476956e7a0ad2f27c12505"
+license = "MIT"

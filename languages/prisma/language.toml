@@ -1,0 +1,11 @@
+files = ["*.prisma"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+roots = ["package.json"]
+servers = ["prisma-language-server"]
+
+[grammar]
+name = "prisma"
+git = "https://github.com/victorhqc/tree-sitter-prisma"
+rev = "3556b2c1f20ec9ac91e92d32c43d9d2a0ca3cc49"
+license = "MIT"

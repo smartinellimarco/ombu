@@ -1,0 +1,11 @@
+files = ["*.sml", "*.sig", "*.fun"]
+comments = { block = [["(*", "*)"]] }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+roots = ["millet.toml"]
+servers = ["millet"]
+
+[grammar]
+name = "sml"
+git = "https://github.com/Giorbo/tree-sitter-sml"
+rev = "bd4055d5554614520d4a0706b34dc0c317c6b608"
+license = "MIT"

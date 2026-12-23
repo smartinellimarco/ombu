@@ -1,0 +1,11 @@
+files = ["go.work"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "\t" }
+servers = ["gopls"]
+format-on-save = true
+
+[grammar]
+name = "gowork"
+git = "https://github.com/omertuc/tree-sitter-go-work"
+rev = "949a8a470559543857a62102c84700d291fc984c"
+license = "MIT"

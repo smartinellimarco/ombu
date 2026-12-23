@@ -1,0 +1,10 @@
+files = ["*.cairo"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+servers = ["cairo-language-server"]
+
+[grammar]
+name = "cairo"
+git = "https://github.com/starkware-libs/tree-sitter-cairo"
+rev = "4c6a25680546761b80a710ead1dd34e76c203125"
+license = "Apache-2.0"

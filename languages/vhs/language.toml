@@ -1,0 +1,9 @@
+files = ["*.tape"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "vhs"
+git = "https://github.com/charmbracelet/tree-sitter-vhs"
+rev = "0c6fae9d2cfc5b217bfd1fe84a7678f5917116db"
+license = "MIT"

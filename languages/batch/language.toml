@@ -1,0 +1,10 @@
+names = ["bat", "cmd"]
+files = ["*.bat", "*.cmd", "*.btm"]
+comments = { line = ["REM", "::"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "batch"
+git = "https://github.com/wharflab/tree-sitter-batch"
+rev = "5bfccb9ec37b510ff930ee5c02d716d71f70b44f"
+license = "MIT"

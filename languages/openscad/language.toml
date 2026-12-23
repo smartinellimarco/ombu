@@ -1,0 +1,10 @@
+files = ["*.scad"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "\t" }
+servers = ["openscad-lsp"]
+
+[grammar]
+name = "openscad"
+git = "https://github.com/openscad/tree-sitter-openscad"
+rev = "4c36a4fb569688c97cfa28090031e039a6079244"
+license = "MIT"

@@ -1,0 +1,11 @@
+files = ["*.txtpb", "*.textpb", "*.textproto"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+formatter = { command = "txtpbfmt" }
+format-on-save = true
+
+[grammar]
+name = "textproto"
+git = "https://github.com/PorterAtGoogle/tree-sitter-textproto"
+rev = "568471b80fd8793d37ed01865d8c2208a9fefd1b"
+license = "ISC"

@@ -1,0 +1,9 @@
+files = ["*.spec"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "rpmspec"
+git = "https://gitlab.com/cryptomilk/tree-sitter-rpmspec"
+rev = "282c2f27d9f4056aae6adbf5e09ab22434b323af"
+path = "rpmspec"
+license = "MIT"

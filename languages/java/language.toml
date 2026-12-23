@@ -1,0 +1,11 @@
+files = ["*.java", "*.jav", "*.pde"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["pom.xml", "build.gradle", "build.gradle.kts"]
+servers = ["jdtls"]
+
+[grammar]
+name = "java"
+git = "https://github.com/tree-sitter/tree-sitter-java"
+rev = "e10607b45ff745f5f876bfa3e94fbcc6b44bdc11"
+license = "MIT"

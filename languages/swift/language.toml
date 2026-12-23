@@ -1,0 +1,12 @@
+files = ["*.swift", "*.swiftinterface"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["Package.swift"]
+servers = ["sourcekit-lsp"]
+formatter = { command = "swift-format" }
+
+[grammar]
+name = "swift"
+git = "https://github.com/alex-pinkus/tree-sitter-swift"
+rev = "722a65a4e1d504534a7dde2053cf6d98e746d9b3"
+license = "MIT"

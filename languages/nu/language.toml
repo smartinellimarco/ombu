@@ -1,0 +1,13 @@
+files = ["*.nu", "*.nuon"]
+shebangs = ["nu"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["nu-lsp", "nu-lint"]
+formatter = { command = "nufmt", args = ["--stdin"] }
+format-on-save = false
+
+[grammar]
+name = "nu"
+git = "https://github.com/nushell/tree-sitter-nu"
+rev = "99817023fe9be1c56d1723112b757a9aa6217f3c"
+license = "MIT"

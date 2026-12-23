@@ -1,0 +1,6 @@
+
+[grammar]
+name = "lua_format_string"
+git = "https://codeberg.org/kpbaks/tree-sitter-lua-format-string"
+rev = "b667c8cab109df307e1b4d56b0b43f5c4a353533"
+license = "MIT"

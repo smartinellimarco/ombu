@@ -1,0 +1,13 @@
+files = ["*.php", "*.inc", "*.php4", "*.php5", "*.phtml", "*.ctp"]
+shebangs = ["php"]
+comments = { line = ["//"], block = [["/**", "*/"], ["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["composer.json", "index.php"]
+servers = ["intelephense"]
+
+[grammar]
+name = "php"
+git = "https://github.com/tree-sitter/tree-sitter-php"
+rev = "c1e13490bd656b8869cd47e6f74997ed46750a08"
+path = "php"
+license = "MIT"

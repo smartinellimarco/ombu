@@ -1,0 +1,11 @@
+files = ["*.f", "*.for", "*.f90", "*.f95", "*.f03", "*.F", "*.F90", "*.F95", "*.F03"]
+comments = { line = ["!"] }
+indent = { width = 4, unit = "    " }
+roots = ["fpm.toml"]
+servers = ["fortls"]
+
+[grammar]
+name = "fortran"
+git = "https://github.com/stadelmanma/tree-sitter-fortran"
+rev = "d05165a6f0bd044ba1f89865927a752dd5168e66"
+license = "MIT"

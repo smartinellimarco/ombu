@@ -1,0 +1,9 @@
+files = ["*.ll"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "llvm"
+git = "https://github.com/benwilliamgraham/tree-sitter-llvm"
+rev = "2914786ae6774d4c4e25a230f4afe16aa68fe1c1"
+license = "MIT"

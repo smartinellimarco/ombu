@@ -1,0 +1,7 @@
+files = ["*.strace"]
+
+[grammar]
+name = "strace"
+git = "https://github.com/sigmaSd/tree-sitter-strace"
+rev = "ac874ddfcc08d689fee1f4533789e06d88388f29"
+license = "MIT"

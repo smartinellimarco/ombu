@@ -1,0 +1,9 @@
+files = ["*.dbml"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "dbml"
+git = "https://github.com/dynamotn/tree-sitter-dbml"
+rev = "5066af94a26dabceb2d71fd928ddb7a20f99b8a3"
+license = "MIT"

@@ -1,0 +1,9 @@
+names = ["qmd"]
+files = ["*.qmd"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+roots = ["_quarto.yml"]
+language-id = "qmd"
+
+[grammar]
+of = "markdown"

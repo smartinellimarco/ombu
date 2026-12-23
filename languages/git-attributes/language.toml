@@ -1,0 +1,8 @@
+files = [".gitattributes", ".config/git/attributes"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "gitattributes"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-gitattributes"
+rev = "8aa2846322d8d4f0711156418a51edcb149ff66a"
+license = "MIT"

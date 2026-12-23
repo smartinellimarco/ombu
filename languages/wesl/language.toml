@@ -1,0 +1,9 @@
+files = ["*.wesl"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "wesl"
+git = "https://github.com/wgsl-tooling-wg/tree-sitter-wesl"
+rev = "b600a65818e4dd7f4d32407d1427643c27f3c389"
+license = "MIT OR Apache-2.0"

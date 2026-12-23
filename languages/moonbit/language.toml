@@ -1,0 +1,13 @@
+names = ["mbt"]
+files = ["*.mbt", "*.mbti"]
+comments = { line = ["//", "///"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["moon.mod.json"]
+servers = ["moonbit-lsp"]
+format-on-save = true
+
+[grammar]
+name = "moonbit"
+git = "https://github.com/moonbitlang/tree-sitter-moonbit"
+rev = "98afc8aa436f1dba3eb7f8bcd8a77322a5af7d33"
+license = "Apache-2.0"

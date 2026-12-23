@@ -1,0 +1,53 @@
+files = [
+    "*.json",
+    "*.arb",
+    "*.ipynb",
+    "*.geojson",
+    "*.gltf",
+    "*.webmanifest",
+    "flake.lock",
+    ".babelrc",
+    ".bowerrc",
+    ".jscrc",
+    "*.js.map",
+    "*.ts.map",
+    "*.css.map",
+    ".jslintrc",
+    "*.jsonl",
+    ".vuerc",
+    "composer.lock",
+    ".watchmanconfig",
+    "*.avsc",
+    "*.ldtk",
+    "*.ldtkl",
+    ".swift-format",
+    "*.sublime-build",
+    "*.sublime-color-scheme",
+    "*.sublime-commands",
+    "*.sublime-completions",
+    "*.sublime-keymap",
+    "*.sublime-macro",
+    "*.sublime-menu",
+    "*.sublime-mousemap",
+    "*.sublime-project",
+    "*.sublime-settings",
+    "*.sublime-theme",
+    "*.sublime-workspace",
+    "*.code-workspace",
+    ".pytest_cache/v/cache/*",
+    "devenv.lock",
+    "devbox.lock",
+    "manifest.lock",
+    "deno.lock",
+    "*.tfstate",
+    "*.tfstate.backup",
+]
+indent = { width = 2, unit = "  " }
+servers = ["vscode-json-language-server"]
+format-on-save = true
+
+[grammar]
+name = "json"
+git = "https://github.com/tree-sitter/tree-sitter-json"
+rev = "254c42a6476413b776221e03982ac8ae159eeb72"
+license = "MIT"

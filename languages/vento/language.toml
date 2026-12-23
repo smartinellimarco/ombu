@@ -1,0 +1,9 @@
+files = ["*.vto"]
+comments = { block = [["{{#", "#}}"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "vento"
+git = "https://github.com/ventojs/tree-sitter-vento"
+rev = "4569bc1fb81f050ca4ef3ceefdd31cfeb35c4f0a"
+license = "MIT"

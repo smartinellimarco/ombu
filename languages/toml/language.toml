@@ -1,0 +1,24 @@
+files = [
+    "*.toml",
+    "pdm.lock",
+    "poetry.lock",
+    "Cargo.lock",
+    "uv.lock",
+    "containers.conf",
+    "containers.conf.d/*.conf",
+    "containers.conf.modules/*.conf",
+    "mounts.conf",
+    "policy.conf",
+    "registries.conf",
+    "storage.conf",
+    "staticcheck.conf",
+]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["taplo", "tombi"]
+
+[grammar]
+name = "toml"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-toml"
+rev = "64b56832c2cffe41758f28e05c756a3a98d16f41"
+license = "MIT"

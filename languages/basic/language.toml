@@ -1,0 +1,9 @@
+files = ["*.bas"]
+comments = { line = ["REM"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "basic"
+git = "https://github.com/Ra77a3l3-jar/tree-sitter-basic"
+rev = "a98449c11d6c688b54c1ca132148a62d7e586a2a"
+license = "MIT"

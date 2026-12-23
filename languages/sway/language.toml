@@ -1,0 +1,11 @@
+files = ["*.sw"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+roots = ["Forc.toml", "Forc.lock"]
+servers = ["forc"]
+
+[grammar]
+name = "sway"
+git = "https://github.com/FuelLabs/tree-sitter-sway"
+rev = "9b7845ce06ecb38b040c3940970b4fd0adc331d1"
+license = "Apache-2.0"

@@ -1,0 +1,8 @@
+files = ["*.edoc", "*.edoc.in"]
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "edoc"
+git = "https://github.com/the-mikedavis/tree-sitter-edoc"
+rev = "74774af7b45dd9cefbf9510328fc6ff2374afc50"
+license = "MIT"

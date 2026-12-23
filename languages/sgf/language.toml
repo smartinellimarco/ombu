@@ -1,0 +1,8 @@
+files = ["*.sgf"]
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "sgf"
+git = "https://github.com/lykahb/tree-sitter-sgf"
+rev = "b7e0fb713b29495722e056fdc3dc4f889f6d6ed2"
+license = "MIT"

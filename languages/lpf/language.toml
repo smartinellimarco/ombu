@@ -1,0 +1,8 @@
+files = ["*.lpf"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "lpf"
+git = "https://gitlab.com/TheZoq2/tree-sitter-lpf"
+rev = "db7372e60c722ca7f12ab359e57e6bf7611ab126"
+license = "ISC"

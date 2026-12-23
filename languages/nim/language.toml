@@ -1,0 +1,11 @@
+files = ["*.nim", "*.nims", "*.nimble"]
+comments = { line = ["#"], block = [["#[", "]#"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["[", "]"], ["\"", "\""], ["'", "'"], ["{", "}"]]
+servers = ["nimlangserver"]
+
+[grammar]
+name = "nim"
+git = "https://github.com/alaviss/tree-sitter-nim"
+rev = "ac72ba30d16edf0be021588a9301ede4accd6cf4"
+license = "MPL-2.0"

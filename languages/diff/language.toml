@@ -1,0 +1,9 @@
+files = ["*.diff", "*.patch", "*.rej"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "diff"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-diff"
+rev = "ada384ac7bfc1307f32de474620120add29998fb"
+license = "MIT"

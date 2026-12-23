@@ -1,0 +1,10 @@
+files = ["*.fs", "*.forth", "*.fth", "*.4th"]
+comments = { line = ["\\"] }
+indent = { width = 3, unit = "   " }
+servers = ["forth-lsp"]
+
+[grammar]
+name = "forth"
+git = "https://github.com/AlexanderBrevig/tree-sitter-forth"
+rev = "7190f2173060d19a2174c96bfb5b7c6f9745512b"
+license = "MIT"

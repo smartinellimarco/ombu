@@ -1,0 +1,10 @@
+files = ["*.gren"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 4, unit = "    " }
+roots = ["gren.json"]
+
+[grammar]
+name = "gren"
+git = "https://github.com/gren-lang/tree-sitter-gren"
+rev = "cecd8ce9b18f1803d37682f33b6224978fd04d31"
+license = "MIT"

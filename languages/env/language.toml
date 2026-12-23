@@ -1,0 +1,17 @@
+files = [
+    ".env",
+    ".env.*",
+    ".envrc",
+    ".envrc.*",
+    "_environment",
+    "_environment-*",
+    "_environment.local",
+    "_environment.required",
+    ".bazeliskrc",
+    ".gitlab-ci-local-env",
+]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+of = "bash"

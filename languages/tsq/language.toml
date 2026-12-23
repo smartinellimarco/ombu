@@ -1,0 +1,19 @@
+files = [
+    "queries/*.scm",
+    "injections.scm",
+    "highlights.scm",
+    "indents.scm",
+    "textobjects.scm",
+    "locals.scm",
+    "tags.scm",
+]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["[", "]"], ["\"", "\""]]
+servers = ["ts_query_ls"]
+
+[grammar]
+name = "query"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-query"
+rev = "8e9e223812ff30854fbc912adbec696ba5f0e023"
+license = "Apache-2.0"

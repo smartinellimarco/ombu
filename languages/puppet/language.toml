@@ -1,0 +1,10 @@
+files = ["*.pp"]
+comments = { line = ["#"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["puppet-languageserver"]
+
+[grammar]
+name = "puppet"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-puppet"
+rev = "15f192929b7d317f5914de2b4accd37b349182a6"
+license = "MIT"

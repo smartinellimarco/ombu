@@ -1,0 +1,13 @@
+files = ["*.ml"]
+shebangs = ["ocaml", "ocamlrun", "ocamlscript"]
+comments = { block = [["(*", "*)"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+servers = ["ocamllsp"]
+
+[grammar]
+name = "ocaml"
+git = "https://github.com/tree-sitter/tree-sitter-ocaml"
+rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65"
+path = "grammars/ocaml"
+license = "MIT"

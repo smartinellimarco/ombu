@@ -1,0 +1,10 @@
+files = ["*.jq"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["jq-lsp"]
+
+[grammar]
+name = "jq"
+git = "https://github.com/flurie/tree-sitter-jq"
+rev = "c204e36d2c3c6fce1f57950b12cabcc24e5cc4d9"
+license = "BSD-3-Clause"

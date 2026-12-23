@@ -1,0 +1,12 @@
+names = ["typ"]
+files = ["*.typst", "*.typ"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["$", "$"], ["\"", "\""]]
+servers = ["tinymist"]
+
+[grammar]
+name = "typst"
+git = "https://github.com/uben0/tree-sitter-typst"
+rev = "46cf4ded12ee974a70bf8457263b67ad7ee0379d"
+license = "MIT"

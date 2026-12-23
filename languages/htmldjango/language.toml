@@ -1,0 +1,9 @@
+pairs = [["\"", "\""], ["(", ")"], ["[", "]"], ["{", "}"], ["%", "%"], ["<", ">"]]
+roots = ["manage.py"]
+servers = ["djlsp", "vscode-html-language-server", "superhtml"]
+
+[grammar]
+name = "htmldjango"
+git = "https://github.com/interdependence/tree-sitter-htmldjango"
+rev = "a10318892603d9a0b925df7cc7771a840304b997"
+license = "MIT"

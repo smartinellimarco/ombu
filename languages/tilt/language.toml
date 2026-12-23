@@ -1,0 +1,10 @@
+names = ["tiltfile"]
+files = ["Tiltfile", "*.tiltfile"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["tilt"]
+formatter = { command = "buildifier" }
+format-on-save = true
+
+[grammar]
+of = "python"

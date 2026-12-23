@@ -1,0 +1,10 @@
+files = ["*.ha"]
+comments = { line = ["//"] }
+indent = { width = 8, unit = "\t" }
+servers = [{ except-features = ["code-action", "completion", "format", "inlay-hints", "rename-symbol", "workspace-symbols"], name = "hare-lsp" }]
+
+[grammar]
+name = "hare"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-hare"
+rev = "eed7ddf6a66b596906aa8ca3d40521b8278adc6f"
+license = "MIT"

@@ -1,0 +1,10 @@
+files = ["*.wast"]
+comments = { line = [";;"], block = [["(;", ";)"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "wast"
+git = "https://github.com/wasm-lsp/tree-sitter-wasm"
+rev = "2ca28a9f9d709847bf7a3de0942a84e912f59088"
+path = "wast"
+license = "Apache-2.0 WITH LLVM-exception"

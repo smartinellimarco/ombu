@@ -1,0 +1,11 @@
+files = ["*.gpr"]
+comments = { line = ["--"] }
+indent = { width = 3, unit = "   " }
+roots = ["alire.toml"]
+servers = ["ada-gpr-language-server"]
+
+[grammar]
+name = "gpr"
+git = "https://github.com/brownts/tree-sitter-gpr"
+rev = "cea857d3c18d1385d1f5b66cd09ea1e44173945c"
+license = "MIT"

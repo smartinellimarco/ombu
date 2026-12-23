@@ -1,0 +1,8 @@
+files = ["*.xit"]
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "xit"
+git = "https://github.com/synaptiko/tree-sitter-xit"
+rev = "7d7902456061bc2ad21c64c44054f67b5515734c"
+license = "MIT"

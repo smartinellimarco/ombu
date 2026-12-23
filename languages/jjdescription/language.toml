@@ -1,0 +1,11 @@
+files = ["*.jjdescription"]
+comments = { line = ["JJ:"] }
+indent = { width = 4, unit = "    " }
+text-width = 72
+rulers = [51, 73]
+
+[grammar]
+name = "jjdescription"
+git = "https://github.com/ribru17/tree-sitter-jjdescription"
+rev = "964941cff90d0556f46160bb018755943962c67f"
+license = "MIT"

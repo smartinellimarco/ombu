@@ -1,0 +1,11 @@
+files = ["*.dhall"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 2, unit = "  " }
+servers = ["dhall-lsp-server"]
+formatter = { command = "dhall", args = ["format"] }
+
+[grammar]
+name = "dhall"
+git = "https://github.com/waves/tree-sitter-dhall"
+rev = "62013259b26ac210d5de1abf64cf1b047ef88000"
+license = "MIT AND BSD-3-Clause"

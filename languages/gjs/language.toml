@@ -1,0 +1,12 @@
+files = ["*.gjs"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["<", ">"], ["'", "'"], ["{", "}"], ["(", ")"], ["\"", "\""]]
+roots = ["package.json", "ember-cli-build.js"]
+servers = [{ except-features = ["format", "diagnostics"], name = "typescript-language-server" }, "vscode-eslint-language-server", "ember-language-server"]
+
+[grammar]
+name = "glimmer_javascript"
+git = "https://github.com/ember-tooling/tree-sitter-glimmer-javascript"
+rev = "d9cf7a2f1dad3c6b660148eaf77e955d418fdb8b"
+license = "MIT"

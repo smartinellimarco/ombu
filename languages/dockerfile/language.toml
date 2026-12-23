@@ -1,0 +1,26 @@
+names = ["docker"]
+files = [
+    "*.Dockerfile",
+    "Dockerfile",
+    "Dockerfile.*",
+    "*.dockerfile",
+    "dockerfile",
+    "dockerfile.*",
+    "*.Containerfile",
+    "Containerfile",
+    "Containerfile.*",
+    "*.containerfile",
+    "containerfile",
+    "containerfile.*",
+]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "  " }
+roots = ["Dockerfile", "Containerfile"]
+servers = ["docker-langserver", "docker-language-server"]
+formatter = { command = "dockerfmt" }
+
+[grammar]
+name = "dockerfile"
+git = "https://github.com/camdencheek/tree-sitter-dockerfile"
+rev = "971acdd908568b4531b0ba28a445bf0bb720aba5"
+license = "MIT"

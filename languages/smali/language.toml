@@ -1,0 +1,10 @@
+files = ["*.smali"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["smalisp"]
+
+[grammar]
+name = "smali"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-smali"
+rev = "cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3"
+license = "MIT"

@@ -1,0 +1,8 @@
+files = ["docker-bake.hcl", "docker-bake.override.hcl"]
+comments = { line = ["#"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["docker-language-server"]
+language-id = "dockerbake"
+
+[grammar]
+of = "hcl"

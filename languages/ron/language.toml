@@ -1,0 +1,11 @@
+files = ["*.ron"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["Cargo.toml"]
+servers = ["ron-lsp"]
+
+[grammar]
+name = "ron"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-ron"
+rev = "78938553b93075e638035f624973083451b29055"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,9 @@
+files = ["*.e"]
+comments = { line = ["--"] }
+servers = ["eiffel-language-server"]
+
+[grammar]
+name = "eiffel"
+git = "https://github.com/imustafin/tree-sitter-eiffel"
+rev = "d934fb44f1d22bb76be6b56a7b2425ab3b1daf8b"
+license = "MIT"

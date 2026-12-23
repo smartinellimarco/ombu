@@ -1,0 +1,11 @@
+files = ["*.svelte"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+servers = ["svelteserver"]
+
+[grammar]
+name = "svelte"
+git = "https://github.com/themixednuts/tree-sitter-htmlx"
+rev = "c9b9cc35709fff494a3a9e41cd9471b633649e45"
+path = "crates/tree-sitter-svelte"
+license = "MIT"

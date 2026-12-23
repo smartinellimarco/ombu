@@ -1,0 +1,9 @@
+files = ["*.Kconfig", "Kconfig.*"]
+comments = { line = ["#"] }
+indent = { width = 8, unit = "\t" }
+
+[grammar]
+name = "kconfig"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-kconfig"
+rev = "9ac99fe4c0c27a35dc6f757cef534c646e944881"
+license = "MIT"

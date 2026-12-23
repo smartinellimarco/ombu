@@ -1,0 +1,8 @@
+names = ["requirements", "requirements.txt"]
+files = ["requirements.txt", "constraints.txt"]
+
+[grammar]
+name = "requirements"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-requirements"
+rev = "2c3bb291f497258ba417d052faa14a2dfee6d401"
+license = "MIT"

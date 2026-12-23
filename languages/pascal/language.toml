@@ -1,0 +1,10 @@
+files = ["*.pas", "*.inc", "*.lpr", "*.lfm"]
+comments = { line = ["//"], block = [["{", "}"]] }
+indent = { width = 2, unit = "  " }
+servers = ["pasls"]
+
+[grammar]
+name = "pascal"
+git = "https://github.com/Isopod/tree-sitter-pascal"
+rev = "3a274dce7346b7d5e3238ff7450e0a45c0701d78"
+license = "MIT"

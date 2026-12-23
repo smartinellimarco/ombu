@@ -1,0 +1,6 @@
+files = ["*.mir"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+of = "yaml"

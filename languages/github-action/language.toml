@@ -1,0 +1,7 @@
+files = [".github/workflows/*.yaml", ".github/workflows/*.yml"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["actions-language-server", "yaml-language-server", "zizmor"]
+
+[grammar]
+of = "yaml"

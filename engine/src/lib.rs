@@ -1,0 +1,24 @@
+mod diff;
+mod parsers;
+mod query;
+mod text;
+
+mod kept;
+mod language;
+mod layer;
+mod locals;
+
+mod captures;
+mod injections;
+mod node;
+mod syntax;
+mod whole;
+
+pub use captures::Capture;
+pub use language::Language;
+pub use node::Node;
+pub use syntax::{Languages, Parsed, Syntax};
+pub use text::Edit;
+
+#[cfg(test)]
+mod tests;

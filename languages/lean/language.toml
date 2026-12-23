@@ -1,0 +1,14 @@
+files = ["*.lean"]
+comments = { line = ["--"], block = [["/-", "-/"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["⟨", "⟩"]]
+roots = ["lakefile.lean", "lakefile.toml"]
+servers = ["lean"]
+text-width = 100
+rulers = [101]
+
+[grammar]
+name = "lean"
+git = "https://github.com/Julian/tree-sitter-lean"
+rev = "eb87b4b1387e7962652075f5d1506119a8dfdea4"
+license = "MIT"

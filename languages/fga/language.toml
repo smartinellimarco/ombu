@@ -1,0 +1,9 @@
+files = ["*.fga", "fga.mod"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "fga"
+git = "https://github.com/matoous/tree-sitter-fga"
+rev = "b17d4593107baea124197bc8a034579c90e9ff12"
+license = "MIT"

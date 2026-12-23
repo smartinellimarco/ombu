@@ -1,0 +1,14 @@
+files = ["*.v", "*.vv", "*.vsh"]
+shebangs = ["v run"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+roots = ["v.mod"]
+servers = ["vlang-language-server"]
+format-on-save = true
+
+[grammar]
+name = "v"
+git = "https://github.com/vlang/v-analyzer"
+rev = "1edcc6f0a634c6943cbd9df748fb3c6d5b94c467"
+path = "tree_sitter_v"
+license = "MIT"

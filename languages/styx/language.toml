@@ -1,0 +1,13 @@
+files = ["*.styx"]
+comments = { line = ["//", "///"] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["\"", "\""], ["'", "'"]]
+servers = ["styx"]
+format-on-save = true
+
+[grammar]
+name = "styx"
+git = "https://github.com/bearcove/styx"
+rev = "51feb2a67f211e806e5e2764bc5c06738a6c40d7"
+path = "crates/tree-sitter-styx"
+license = "MIT OR Apache-2.0"

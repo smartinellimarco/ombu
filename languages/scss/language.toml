@@ -1,0 +1,11 @@
+files = ["*.scss"]
+comments = { block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["vscode-css-language-server"]
+format-on-save = true
+
+[grammar]
+name = "scss"
+git = "https://github.com/simeonoff/tree-sitter-scss"
+rev = "db0072fc9af1a2b488b646b4e6360e96541f495d"
+license = "MIT"

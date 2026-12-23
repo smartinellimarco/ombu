@@ -1,0 +1,11 @@
+names = ["makefile", "mk"]
+files = ["Makefile", "makefile", "*.make", "*.mk", "*.mak", "GNUmakefile", "OCamlMakefile"]
+shebangs = ["make", "gmake"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+name = "make"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-make"
+rev = "70613f3d812cbabbd7f38d104d60a409c4008b43"
+license = "MIT"

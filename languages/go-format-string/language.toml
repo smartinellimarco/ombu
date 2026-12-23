@@ -1,0 +1,6 @@
+
+[grammar]
+name = "go_format_string"
+git = "https://codeberg.org/kpbaks/tree-sitter-go-format-string"
+rev = "06587ea641155db638f46a32c959d68796cd36bb"
+license = "MIT"

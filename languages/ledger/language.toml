@@ -1,0 +1,9 @@
+files = ["*.ldg", "*.ledger", "*.journal"]
+comments = { line = [";"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "ledger"
+git = "https://github.com/cbarrete/tree-sitter-ledger"
+rev = "d5f3973cfe2d42f98819336ce6334ada75b7696f"
+license = "MIT"

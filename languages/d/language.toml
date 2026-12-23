@@ -1,0 +1,11 @@
+files = ["*.d", "*.dd"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["serve-d"]
+formatter = { command = "dfmt" }
+
+[grammar]
+name = "d"
+git = "https://github.com/gdamore/tree-sitter-d"
+rev = "64f27931b4e6fdd75af1102c79bacbca68a8dacc"
+license = "MIT"

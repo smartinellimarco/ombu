@@ -1,0 +1,10 @@
+files = ["*.gql", "*.graphql", "*.graphqls"]
+comments = { line = ["#"], block = [["\"\"\"", "\"\"\""]] }
+indent = { width = 2, unit = "  " }
+servers = ["graphql-language-service"]
+
+[grammar]
+name = "graphql"
+git = "https://github.com/joowani/tree-sitter-graphql"
+rev = "b1d368c339806d971818a4ca2099763a6c561f56"
+license = "MIT"

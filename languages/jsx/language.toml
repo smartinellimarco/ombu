@@ -1,0 +1,9 @@
+files = ["*.jsx"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["package.json", "jsconfig.json"]
+servers = ["typescript-language-server"]
+language-id = "javascriptreact"
+
+[grammar]
+of = "javascript"

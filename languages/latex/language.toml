@@ -1,0 +1,12 @@
+names = ["tex"]
+files = ["*.tex", "*.dtx", "*.ins", "*.sty", "*.cls", "*.Rd", "*.bbx", "*.cbx"]
+comments = { line = ["%"] }
+indent = { width = 4, unit = "\t" }
+servers = ["texlab"]
+formatter = { command = "tex-fmt", args = ["--stdin"] }
+
+[grammar]
+name = "latex"
+git = "https://github.com/latex-lsp/tree-sitter-latex"
+rev = "1d8222213289185a99ca1098c4cd67742e4d71e6"
+license = "MIT"

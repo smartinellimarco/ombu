@@ -1,0 +1,11 @@
+names = ["pwsh"]
+files = ["*.ps1", "*.psm1", "*.psd1", "*.pscc", "*.psrc"]
+shebangs = ["pwsh", "powershell"]
+comments = { line = ["#"], block = [["<#", "#>"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "powershell"
+git = "https://github.com/airbus-cert/tree-sitter-powershell"
+rev = "65ea6919e816a7ac142acec7ee72757f89db8439"
+license = "MIT"

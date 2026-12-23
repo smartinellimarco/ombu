@@ -1,0 +1,26 @@
+files = [
+    "*.pl",
+    "*.pm",
+    "*.t",
+    "*.psgi",
+    "*.raku",
+    "*.rakumod",
+    "*.rakutest",
+    "*.rakudoc",
+    "*.nqp",
+    "*.p6",
+    "*.pl6",
+    "*.pm6",
+    "latexmkrc",
+    ".latexmkrc",
+]
+shebangs = ["perl"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["perlnavigator"]
+
+[grammar]
+name = "perl"
+git = "https://github.com/tree-sitter-perl/tree-sitter-perl"
+rev = "72a08a496a23212f23802490ef6f4700d68cfd0e"
+license = "Artistic-2.0"

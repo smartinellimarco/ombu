@@ -1,0 +1,11 @@
+files = ["*.koto"]
+comments = { line = ["#"], block = [["#-", "-#"]] }
+indent = { width = 2, unit = "  " }
+servers = ["koto-ls"]
+formatter = { command = "koto", args = ["--format"] }
+
+[grammar]
+name = "koto"
+git = "https://github.com/koto-lang/tree-sitter-koto"
+rev = "e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7"
+license = "MIT"

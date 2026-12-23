@@ -1,0 +1,7 @@
+files = ["*.proj", "*.vbproj", "*.csproj", "*.fsproj", "*.targets", "*.props"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+
+[grammar]
+of = "xml"

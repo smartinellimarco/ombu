@@ -1,0 +1,9 @@
+files = ["*.p"]
+comments = { block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "p"
+git = "https://github.com/battesonb/tree-sitter-p"
+rev = "701dcc1c72f425f78bc128d2b8031686a60ae058"
+license = "MIT"

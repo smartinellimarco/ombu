@@ -1,0 +1,10 @@
+files = ["*.cmake", "CMakeLists.txt"]
+comments = { line = ["#"], block = [["#[[", "]]"]] }
+indent = { width = 2, unit = "  " }
+servers = ["neocmakelsp", "cmake-language-server"]
+
+[grammar]
+name = "cmake"
+git = "https://github.com/uyha/tree-sitter-cmake"
+rev = "a3ec2b2144daf7132e7ee824d8cab9610523d10f"
+license = "MIT"

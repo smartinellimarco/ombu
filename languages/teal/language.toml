@@ -1,0 +1,10 @@
+files = ["*.tl"]
+comments = { line = ["--"], block = [["--[[", "--]]"]] }
+roots = ["tlconfig.lua"]
+servers = ["teal-language-server"]
+
+[grammar]
+name = "teal"
+git = "https://github.com/euclidianAce/tree-sitter-teal"
+rev = "ac6b42ffb23d5d52b582c02508dd3524ac0ba3df"
+license = "MIT"

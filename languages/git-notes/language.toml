@@ -1,0 +1,8 @@
+files = ["NOTES_EDITMSG", "EDIT_DESCRIPTION"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+text-width = 72
+rulers = [73]
+
+[grammar]
+of = "git-commit"

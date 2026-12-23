@@ -1,0 +1,10 @@
+files = ["*.pxd", "*.pxi", "*.pyx"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+roots = ["pyproject.toml", "setup.py", "poetry.lock"]
+
+[grammar]
+name = "cython"
+git = "https://github.com/b0o/tree-sitter-cython"
+rev = "62f44f5e7e41dde03c5f0a05f035e293bcf2bcf8"
+license = "MIT"

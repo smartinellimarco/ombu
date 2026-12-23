@@ -1,0 +1,15 @@
+files = [
+    "*.jsonc",
+    "{t,j}sconfig.json",
+    "bun.lock",
+    ".devcontainer.json",
+    "devcontainer.json",
+    ".vscode/*.json",
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["vscode-json-language-server"]
+format-on-save = true
+
+[grammar]
+of = "json"

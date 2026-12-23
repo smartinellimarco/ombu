@@ -1,0 +1,11 @@
+files = ["*.adb", "*.ads"]
+comments = { line = ["--"] }
+indent = { width = 3, unit = "   " }
+roots = ["alire.toml"]
+servers = ["ada-language-server"]
+
+[grammar]
+name = "ada"
+git = "https://github.com/briot/tree-sitter-ada"
+rev = "b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0"
+license = "MIT"

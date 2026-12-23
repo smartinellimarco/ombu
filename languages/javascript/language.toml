@@ -1,0 +1,25 @@
+names = ["js"]
+files = [
+    "*.js",
+    "*.mjs",
+    "*.cjs",
+    "*.rules",
+    "*.es6",
+    "*.pac",
+    "*.gs",
+    ".node_repl_history",
+    "jakefile",
+]
+shebangs = ["node"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["package.json", "jsconfig.json"]
+servers = ["typescript-language-server"]
+language-id = "javascript"
+debugger = { name = "js-debug-dap", transport = "tcp", port-arg = "{} 127.0.0.1", quirks = { absolute-paths = true }, templates = [{ name = "source", request = "launch", completion = [{ name = "main", completion = "filename", default = "index.js" }], args = { program = "{0}", skipFiles = ["<node_internals>/**"] } }] }
+
+[grammar]
+name = "javascript"
+git = "https://github.com/tree-sitter/tree-sitter-javascript"
+rev = "58404d8cf191d69f2674a8fd507bd5776f46cb11"
+license = "MIT"

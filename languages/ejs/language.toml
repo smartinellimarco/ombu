@@ -1,0 +1,6 @@
+files = ["*.ejs"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+of = "erb"

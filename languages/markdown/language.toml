@@ -1,0 +1,29 @@
+names = ["md"]
+files = [
+    "*.md",
+    "*.livemd",
+    "*.markdown",
+    "*.mdx",
+    "*.mkd",
+    "*.mkdn",
+    "*.mdwn",
+    "*.mdown",
+    "*.markdn",
+    "*.mdtxt",
+    "*.mdtext",
+    "*.workbook",
+    "PULLREQ_EDITMSG",
+]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["`", "`"], ["‘", "’"], ["«", "»"], ["“", "”"]]
+roots = [".marksman.toml"]
+servers = ["marksman", "markdown-oxide", "rumdl"]
+word-completion = { trigger-length = 4 }
+
+[grammar]
+name = "markdown"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-markdown"
+rev = "41ff24a6c775492c543b09228aeb98d1cd2b3a0f"
+path = "tree-sitter-markdown"
+license = "MIT"

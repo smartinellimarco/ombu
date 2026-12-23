@@ -1,0 +1,9 @@
+files = ["*.ungram", "*.ungrammar"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "ungrammar"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-ungrammar"
+rev = "debd26fed283d80456ebafa33a06957b0c52e451"
+license = "MIT"

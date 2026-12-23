@@ -1,0 +1,10 @@
+files = ["*.qml"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["qmlls"]
+
+[grammar]
+name = "qmljs"
+git = "https://github.com/yuja/tree-sitter-qmljs"
+rev = "de96ed62abded51fcdfcbeaaa120e0dd0d20c697"
+license = "MIT"

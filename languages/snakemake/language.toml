@@ -1,0 +1,12 @@
+files = ["*.smk", "Snakefile"]
+comments = { line = ["#", "##"] }
+indent = { width = 2, unit = "  " }
+roots = ["Snakefile", "config.yaml", "environment.yaml", "workflow/"]
+servers = ["pylsp"]
+formatter = { command = "snakefmt", args = ["-"] }
+
+[grammar]
+name = "snakemake"
+git = "https://github.com/osthomas/tree-sitter-snakemake"
+rev = "68010430c3e51c0e84c1ce21c6551df0e2469f51"
+license = "MIT"

@@ -1,0 +1,9 @@
+files = ["*.zed"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "spicedb"
+git = "https://github.com/jzelinskie/tree-sitter-spicedb"
+rev = "a4e4645651f86d6684c15dfa9931b7841dc52a66"
+license = "MIT"

@@ -1,0 +1,9 @@
+files = ["*.vim", ".vimrc", ".nvimrc", ".exrc"]
+comments = { line = ["\""] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+name = "vim"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-vim"
+rev = "70521bc96d5f09e7ac80effe0d563f45b68cdcfc"
+license = "MIT"

@@ -1,0 +1,14 @@
+names = ["tsp"]
+files = ["*.tsp"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["tspconfig.yaml"]
+servers = ["typespec"]
+language-id = "typespec"
+format-on-save = true
+
+[grammar]
+name = "typespec"
+git = "https://github.com/happenslol/tree-sitter-typespec"
+rev = "6775617c3b7b2fe1bdcd39a14ba7de6c94bb4348"
+license = "MIT"

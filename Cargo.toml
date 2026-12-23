@@ -1,23 +1,18 @@
-[package]
-name        = "gauchito-syntax"
-description = "Syntax trees over a text for the gauchito editor: grammars, queries, layers and nodes"
-version.workspace      = true
-edition.workspace      = true
-rust-version.workspace = true
-license.workspace      = true
-repository.workspace   = true
-homepage.workspace     = true
-publish                = false
+[workspace]
+resolver = "3"
+members = ["engine", "tool"]
 
-[dependencies]
-anyhow             = { workspace = true }
-gauchito-core      = { workspace = true }
-include_dir        = "0.7.4"
-ropey              = { workspace = true }
-streaming-iterator = "0.1.9"
-tree-sitter        = { version = "0.27.3", features = ["wasm"] }
-wasmtime           = { version = "48.0.11", default-features = false }
+[workspace.package]
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.95"
+repository   = "https://github.com/smartinellimarco/ombu"
 
-[dev-dependencies]
-toml                 = "1.2.3"
-tree-sitter-generate = { version = "0.27.3", default-features = false }
+[workspace.dependencies]
+anyhow = "1"
+ombu   = { path = "engine" }
+ropey  = { version = "2.0.0-beta.1", features = ["metric_lines_lf"] }
+
+[profile.release]
+lto           = false
+codegen-units = 16

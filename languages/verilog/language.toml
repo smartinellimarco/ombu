@@ -1,0 +1,7 @@
+files = ["*.v", "*.vh"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["verible-verilog-ls"]
+
+[grammar]
+of = "systemverilog"

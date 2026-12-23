@@ -1,0 +1,13 @@
+files = ["*.mojo", "*.🔥"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+roots = ["pixi.toml", "pixi.lock"]
+servers = ["mojo-lsp-server"]
+formatter = { command = "pixi", args = ["run", "mojo", "format", "-q", "-"] }
+format-on-save = true
+
+[grammar]
+name = "mojo"
+git = "https://github.com/lsh/tree-sitter-mojo"
+rev = "3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64"
+license = "MIT"

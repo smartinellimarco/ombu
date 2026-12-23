@@ -1,0 +1,10 @@
+files = ["*.cpon", "*.cp"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+format-on-save = true
+
+[grammar]
+name = "cpon"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-cpon"
+rev = "594289eadfec719198e560f9d7fd243c4db678d5"
+license = "MIT"

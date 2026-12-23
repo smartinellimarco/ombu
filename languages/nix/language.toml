@@ -1,0 +1,11 @@
+files = ["*.nix"]
+comments = { line = ["#"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["nil", "nixd"]
+formatter = { command = "nixfmt" }
+
+[grammar]
+name = "nix"
+git = "https://github.com/numtide/tree-sitter-nix"
+rev = "70f34e95e30b7ebcc40815d4385d68576c4a15cd"
+license = "MIT"

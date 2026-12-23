@@ -1,0 +1,14 @@
+files = ["*.go"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+roots = ["go.work", "go.mod"]
+servers = ["gopls", "golangci-lint-lsp"]
+format-on-save = true
+code-actions-on-save = ["source.organizeImports"]
+debugger = { name = "go", transport = "tcp", command = "dlv", args = ["dap"], port-arg = "-l 127.0.0.1:{}", templates = [{ name = "source", request = "launch", completion = [{ name = "entrypoint", completion = "filename", default = "." }], args = { mode = "debug", program = "{0}" } }, { name = "binary", request = "launch", completion = [{ name = "binary", completion = "filename" }], args = { mode = "exec", program = "{0}" } }, { name = "test", request = "launch", completion = [{ name = "tests", completion = "directory", default = "." }], args = { mode = "test", program = "{0}" } }, { name = "attach", request = "attach", completion = ["pid"], args = { mode = "local", processId = "{0}" } }, { name = "core", request = "launch", completion = [{ name = "binary", completion = "filename" }, { name = "core", completion = "filename" }], args = { mode = "core", program = "{0}", coreFilePath = "{1}" } }] }
+
+[grammar]
+name = "go"
+git = "https://github.com/stefanvanburen/tree-sitter-go"
+rev = "cdcf601f23c1101bd614b7cd2077ca4801a4ff65"
+license = "MIT"

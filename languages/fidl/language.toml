@@ -1,0 +1,10 @@
+files = ["*.fidl"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+pairs = [["\"", "\""], ["{", "}"], ["(", ")"], ["<", ">"]]
+
+[grammar]
+name = "fidl"
+git = "https://github.com/google/tree-sitter-fidl"
+rev = "bd81f6429a1539b05f52a4344bc9f6ac11d73d1f"
+license = "Apache-2.0"

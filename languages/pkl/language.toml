@@ -1,0 +1,10 @@
+files = ["*.pkl", "*.pcf", "PklProject"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+servers = ["pkl-lsp"]
+
+[grammar]
+name = "pkl"
+git = "https://github.com/apple/tree-sitter-pkl"
+rev = "438dc0ddd3785ffa4d173a91fa956e193957d022"
+license = "Apache-2.0"

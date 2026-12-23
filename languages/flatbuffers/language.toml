@@ -1,0 +1,10 @@
+names = ["flatbuffer", "fbs"]
+files = ["*.fbs"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "flatbuffers"
+git = "https://github.com/yuanchenxi95/tree-sitter-flatbuffers"
+rev = "95e6f9ef101ea97e870bf6eebc0bd1fdfbaf5490"
+license = "MIT"

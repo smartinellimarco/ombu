@@ -1,0 +1,19 @@
+files = [
+    "*.r",
+    "*.R",
+    ".Rprofile",
+    "Rprofile.site",
+    ".RHistory",
+    "radian/profile",
+    ".radian_profile",
+]
+shebangs = ["r", "R"]
+comments = { line = ["#", "#'"] }
+indent = { width = 2, unit = "  " }
+servers = ["r"]
+
+[grammar]
+name = "r"
+git = "https://github.com/r-lib/tree-sitter-r"
+rev = "346d3707b8c9301f1051e8f6e32666e67529f7d2"
+license = "MIT"

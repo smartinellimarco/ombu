@@ -1,0 +1,13 @@
+files = ["*.fish"]
+shebangs = ["fish"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["fish-lsp"]
+formatter = { command = "fish_indent" }
+format-on-save = true
+
+[grammar]
+name = "fish"
+git = "https://github.com/ram02z/tree-sitter-fish"
+rev = "b7f1d682941e0c62dfcd6bf9ef481638351bab16"
+license = "Unlicense"

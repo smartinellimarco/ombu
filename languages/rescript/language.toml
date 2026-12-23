@@ -1,0 +1,12 @@
+files = ["*.res"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["bsconfig.json"]
+servers = ["rescript-language-server"]
+format-on-save = true
+
+[grammar]
+name = "rescript"
+git = "https://github.com/rescript-lang/tree-sitter-rescript"
+rev = "d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7"
+license = "MIT"

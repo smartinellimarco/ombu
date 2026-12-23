@@ -1,0 +1,11 @@
+files = ["*.less"]
+comments = { block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["vscode-css-language-server"]
+format-on-save = true
+
+[grammar]
+name = "less"
+git = "https://github.com/jimliang/tree-sitter-less"
+rev = "e5ae6245f841b5778c79ac93b28fa4f56b679c5d"
+license = "MIT"

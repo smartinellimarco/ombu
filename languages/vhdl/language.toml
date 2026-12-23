@@ -1,0 +1,10 @@
+files = ["*.vhd", "*.vhdl"]
+comments = { line = ["--"] }
+indent = { width = 2, unit = "  " }
+servers = ["vhdl_ls"]
+
+[grammar]
+name = "vhdl"
+git = "https://github.com/jpt13653903/tree-sitter-vhdl"
+rev = "2c1f70a3d2fdfb5828fb87d11df58822a1d642bd"
+license = "MIT"

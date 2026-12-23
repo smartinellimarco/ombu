@@ -1,0 +1,9 @@
+files = ["docker-compose.yaml", "docker-compose.yml", "compose.yaml", "compose.yml"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["docker-compose.yaml", "docker-compose.yml", "compose.yaml", "compose.yml"]
+servers = ["docker-compose-langserver", "yaml-language-server", "docker-language-server"]
+language-id = "dockercompose"
+
+[grammar]
+of = "yaml"

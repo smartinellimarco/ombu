@@ -1,0 +1,8 @@
+files = ["*.rkt", "*.rktd", "*.rktl", "*.scrbl", "*.zuo"]
+shebangs = ["racket", "zuo"]
+comments = { line = [";"], block = [["#|", "|#"]] }
+indent = { width = 2, unit = "  " }
+servers = ["racket"]
+
+[grammar]
+of = "scheme"

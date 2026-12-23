@@ -1,0 +1,11 @@
+files = ["*.ebnf"]
+comments = { block = [["(*", "*)"]] }
+indent = { width = 4, unit = "    " }
+servers = ["ebnfer"]
+
+[grammar]
+name = "ebnf"
+git = "https://github.com/RubixDev/ebnf/"
+rev = "8e635b0b723c620774dfb8abf382a7f531894b40"
+path = "crates/tree-sitter-ebnf"
+license = "MIT"

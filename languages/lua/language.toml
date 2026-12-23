@@ -1,0 +1,12 @@
+files = ["*.lua", "*.rockspec"]
+shebangs = ["lua", "luajit"]
+comments = { line = ["--", "---"], block = [["--[[", "--]]"]] }
+indent = { width = 2, unit = "  " }
+roots = [".luarc.json", ".luacheckrc", ".stylua.toml", "selene.toml", ".git"]
+servers = ["lua-language-server"]
+
+[grammar]
+name = "lua"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-lua"
+rev = "10fe0054734eec83049514ea2e718b2a56acd0c9"
+license = "MIT"

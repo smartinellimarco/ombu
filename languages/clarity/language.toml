@@ -1,0 +1,11 @@
+files = ["*.clar"]
+comments = { line = [";;"] }
+indent = { width = 2, unit = "  " }
+roots = ["Clarinet.toml"]
+servers = ["clarinet"]
+
+[grammar]
+name = "clarity"
+git = "https://github.com/xlittlerag/tree-sitter-clarity"
+rev = "f3b7520fa336e877fc7bb180902e325d465da052"
+license = "MIT"

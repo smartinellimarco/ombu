@@ -1,0 +1,11 @@
+files = ["sites-available/*.conf", "sites-enabled/*.conf", "nginx.conf", "conf.d/*.conf"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+roots = ["nginx.conf"]
+servers = ["nginx-language-server"]
+
+[grammar]
+name = "nginx"
+git = "https://gitlab.com/joncoole/tree-sitter-nginx"
+rev = "9413233132d1787aa8d7e8f295ee20b55ba991de"
+license = "GPL-3.0-only"

@@ -1,0 +1,9 @@
+files = ["*.mermaid", "*.mmd"]
+comments = { line = ["%%"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "mermaid"
+git = "https://github.com/monaqa/tree-sitter-mermaid"
+rev = "90ae195b31933ceb9d079abfa8a3ad0a36fee4cc"
+license = "MIT"

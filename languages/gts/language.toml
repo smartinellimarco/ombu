@@ -1,0 +1,12 @@
+files = ["*.gts"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["<", ">"], ["'", "'"], ["{", "}"], ["(", ")"], ["\"", "\""]]
+roots = ["package.json", "ember-cli-build.js"]
+servers = [{ except-features = ["format", "diagnostics"], name = "typescript-language-server" }, "vscode-eslint-language-server", "ember-language-server"]
+
+[grammar]
+name = "glimmer_typescript"
+git = "https://github.com/ember-tooling/tree-sitter-glimmer-typescript"
+rev = "d4485f6d69392428cd8bbb4cbc035ddea5520ad5"
+license = "MIT"

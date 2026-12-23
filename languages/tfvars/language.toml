@@ -1,0 +1,9 @@
+files = ["*.tfvars"]
+comments = { line = ["#"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["terraform-ls"]
+language-id = "terraform-vars"
+format-on-save = true
+
+[grammar]
+of = "hcl"

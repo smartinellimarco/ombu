@@ -1,0 +1,12 @@
+files = ["*.cr"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["shard.yml", "shard.lock"]
+servers = ["crystalline", "ameba-ls"]
+formatter = { command = "crystal", args = ["tool", "format", "-"] }
+
+[grammar]
+name = "crystal"
+git = "https://github.com/crystal-lang-tools/tree-sitter-crystal"
+rev = "50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49"
+license = "MIT"

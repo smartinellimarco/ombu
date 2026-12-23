@@ -1,0 +1,9 @@
+files = ["*.tql"]
+comments = { line = ["//"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "tql"
+git = "https://github.com/tenzir/tree-sitter-tql"
+rev = "ee34f433e42dfe9222b26c9b75172fee18f8dfac"
+license = "Apache-2.0"

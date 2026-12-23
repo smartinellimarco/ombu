@@ -1,0 +1,10 @@
+files = ["dune-project", "dune"]
+comments = { line = [";"] }
+indent = { width = 1, unit = " " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+roots = ["dune-project"]
+formatter = { command = "dune", args = ["format-dune-file"] }
+format-on-save = true
+
+[grammar]
+of = "scheme"

@@ -1,0 +1,10 @@
+files = ["*.sp", "*.inc"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "  " }
+servers = ["sourcepawn-studio"]
+
+[grammar]
+name = "sourcepawn"
+git = "https://github.com/nilshelmig/tree-sitter-sourcepawn"
+rev = "2ef2d389c29b952f8b23909783f7d3c7972046f5"
+license = "MIT"

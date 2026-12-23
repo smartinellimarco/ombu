@@ -1,0 +1,27 @@
+[package]
+name        = "ombu-tool"
+description = "Builds, tests and packs the languages of ombu"
+license     = "MIT"
+publish     = false
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+repository.workspace   = true
+
+[[bin]]
+name = "ombu"
+path = "src/main.rs"
+
+[dependencies]
+anyhow               = { workspace = true }
+flate2               = "1"
+globset              = "0.4"
+ombu                 = { workspace = true }
+regex                = "1"
+ropey                = { workspace = true }
+serde                = { version = "1", features = ["derive"] }
+serde_json           = { version = "1", features = ["preserve_order"] }
+sha2                 = "0.11"
+tar                  = { version = "0.4", default-features = false }
+toml                 = "1.2.3"
+tree-sitter-generate = { version = "0.27.3", default-features = false }

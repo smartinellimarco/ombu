@@ -1,0 +1,10 @@
+files = ["*.gn", "*.gni"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+formatter = { command = "gn", args = ["format", "--stdin"] }
+
+[grammar]
+name = "gn"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-gn"
+rev = "bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05"
+license = "MIT"

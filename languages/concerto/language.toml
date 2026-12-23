@@ -1,0 +1,9 @@
+files = ["*.cto"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "concerto"
+git = "https://github.com/accordproject/concerto-tree-sitter"
+rev = "920ba23ea93af56b19dfc38fcddf80b3ddc62685"
+license = "Apache-2.0"

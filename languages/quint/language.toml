@@ -1,0 +1,10 @@
+files = ["*.qnt"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["quint-language-server"]
+
+[grammar]
+name = "quint"
+git = "https://github.com/gruhn/tree-sitter-quint"
+rev = "eebbd01edfeff6404778c92efe5554e42e506a18"
+license = "Apache-2.0"

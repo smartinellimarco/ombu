@@ -1,0 +1,6 @@
+
+[grammar]
+name = "comment"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-comment"
+rev = "8694b207ae3beffbb56b41d476396112551505f4"
+license = "MIT"

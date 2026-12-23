@@ -1,0 +1,11 @@
+files = ["*.elv"]
+shebangs = ["elvish"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["elvish"]
+
+[grammar]
+name = "elvish"
+git = "https://github.com/elves/tree-sitter-elvish"
+rev = "5e7210d945425b77f82cbaebc5af4dd3e1ad40f5"
+license = "ISC"

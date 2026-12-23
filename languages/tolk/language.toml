@@ -1,0 +1,10 @@
+files = ["*.tolk"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "tolk"
+git = "https://github.com/ton-blockchain/ton-language-server"
+rev = "342d87c26b5fab1e300015bf2831cafa59fda457"
+path = "server/src/languages/tolk/tree-sitter-tolk"
+license = "MIT"

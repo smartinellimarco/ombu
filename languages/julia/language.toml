@@ -1,0 +1,12 @@
+files = ["*.jl"]
+shebangs = ["julia"]
+comments = { line = ["#"], block = [["#=", "=#"]] }
+indent = { width = 4, unit = "    " }
+roots = ["Manifest.toml", "Project.toml"]
+servers = ["julia"]
+
+[grammar]
+name = "julia"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-julia"
+rev = "8471574fe9e6d6c0e5015c86a742ed3bfd6a44d6"
+license = "MIT"

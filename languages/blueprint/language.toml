@@ -1,0 +1,10 @@
+files = ["*.blp"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["blueprint-compiler"]
+
+[grammar]
+name = "blueprint"
+git = "https://gitlab.com/gabmus/tree-sitter-blueprint"
+rev = "355ef84ef8a958ac822117b652cf4d49bac16c79"
+license = "GPL-3.0-only"

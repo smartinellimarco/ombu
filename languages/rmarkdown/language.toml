@@ -1,0 +1,9 @@
+names = ["rmd"]
+files = ["*.rmd", "*.Rmd"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+servers = ["r"]
+language-id = "rmd"
+
+[grammar]
+of = "markdown"

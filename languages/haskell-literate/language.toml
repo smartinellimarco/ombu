@@ -1,0 +1,13 @@
+names = ["lhs"]
+files = ["*.lhs"]
+shebangs = ["runhaskell", "stack"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 2, unit = "  " }
+roots = ["Setup.hs", "stack.yaml", "cabal.project", "hie.yaml"]
+servers = ["haskell-language-server"]
+
+[grammar]
+name = "haskell_literate"
+git = "https://github.com/LaurentRDC/tree-sitter-haskell-literate"
+rev = "8ad7bd1b1595f4cc1a4ccc775d4a3c460f43a596"
+license = "MIT"

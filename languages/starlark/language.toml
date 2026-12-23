@@ -1,0 +1,19 @@
+names = ["bzl", "bazel", "buck"]
+files = [
+    "*.bzl",
+    "*.bazel",
+    "*.star",
+    "*.bxl",
+    "BUILD",
+    "BUCK",
+    "BUILD.*",
+    "WORKSPACE",
+    "WORKSPACE.bzlmod",
+    "PACKAGE",
+]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["starpls", "buck2"]
+
+[grammar]
+of = "python"

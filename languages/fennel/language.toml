@@ -1,0 +1,12 @@
+files = ["*.fnl", "*.fnlm"]
+shebangs = ["fennel"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+servers = ["fennel-ls"]
+formatter = { command = "fnlfmt", args = ["-"] }
+
+[grammar]
+name = "fennel"
+git = "https://github.com/alexmozaidze/tree-sitter-fennel"
+rev = "7221fb4f80dd74669e009c2094d6e03ab8c69836"
+license = "CC0-1.0"

@@ -1,0 +1,6 @@
+files = ["*.njk"]
+comments = { block = [["{#", "#}"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+of = "jinja"

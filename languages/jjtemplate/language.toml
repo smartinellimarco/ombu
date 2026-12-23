@@ -1,0 +1,7 @@
+files = ["*.jjtemplate"]
+
+[grammar]
+name = "jjtemplate"
+git = "https://github.com/bryceberger/tree-sitter-jjtemplate"
+rev = "4313eda8ac31c60e550e3ad5841b100a0a686715"
+license = "MIT"

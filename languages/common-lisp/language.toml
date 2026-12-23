@@ -1,0 +1,12 @@
+files = ["*.lisp", "*.asd", "*.cl", "*.l", "*.lsp", "*.ny", "*.podsl", "*.ros", "*.sexp"]
+shebangs = ["lisp", "sbcl", "ccl", "clisp", "ecl"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+servers = ["cl-lsp"]
+
+[grammar]
+name = "commonlisp"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-commonlisp"
+rev = "32323509b3d9fe96607d151c2da2c9009eb13a2f"
+license = "MIT"

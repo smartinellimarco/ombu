@@ -1,0 +1,12 @@
+files = ["*.spade"]
+comments = { line = ["//", "///"], block = [["/*", "*/"], ["/**", "*/"]] }
+indent = { width = 4, unit = "    " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["<", ">"]]
+roots = ["swim.toml"]
+servers = ["spade-language-server"]
+
+[grammar]
+name = "spade"
+git = "https://codeberg.org/spade-lang/tree-sitter-spade"
+rev = "5c35cd2687f6260cfa4d5a33275b4a0d27f49aaf"
+license = "MIT"

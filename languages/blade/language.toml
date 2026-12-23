@@ -1,0 +1,8 @@
+files = ["*.blade.php", "*.blade"]
+roots = ["composer.json", "index.php"]
+
+[grammar]
+name = "blade"
+git = "https://github.com/EmranMR/tree-sitter-blade"
+rev = "b5291d1ba207a8ebb8383b2ecb8a8a6535210a50"
+license = "MIT"

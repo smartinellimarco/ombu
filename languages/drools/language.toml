@@ -1,0 +1,11 @@
+files = ["*.drl"]
+comments = { line = ["//"] }
+roots = ["pom.xml", ".git"]
+servers = ["drools-lsp"]
+formatter = { command = "drools-fmt" }
+
+[grammar]
+name = "drools"
+git = "https://github.com/iByteABit256/tree-sitter-drools"
+rev = "f1404d2a3974dfcfd4193246e763edeeb4b399c1"
+license = "AGPL-3.0-only"

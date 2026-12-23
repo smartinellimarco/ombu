@@ -1,0 +1,10 @@
+files = ["*.jinja", "*.jinja2", "*.j2"]
+comments = { block = [["{#", "#}"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "jinja"
+git = "https://github.com/cathaysia/tree-sitter-jinja"
+rev = "f46e979278123e3b6949381896f3917f378af068"
+path = "tree-sitter-jinja"
+license = "Apache-2.0"

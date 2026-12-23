@@ -1,0 +1,25 @@
+files = [
+    "*.html",
+    "*.htm",
+    "*.shtml",
+    "*.xhtml",
+    "*.xht",
+    "*.jsp",
+    "*.asp",
+    "*.aspx",
+    "*.jshtm",
+    "*.volt",
+    "*.rhtml",
+    "*.cshtml",
+]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+servers = ["vscode-html-language-server", "superhtml"]
+format-on-save = true
+
+[grammar]
+name = "html"
+git = "https://github.com/tree-sitter/tree-sitter-html"
+rev = "73a3947324f6efddf9e17c0ea58d454843590cc0"
+license = "MIT"

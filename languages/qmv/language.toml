@@ -1,0 +1,3 @@
+files = ["/tmp/qmv*"]
+indent = { width = 8, unit = "        " }
+soft-wrap = { enable = false }

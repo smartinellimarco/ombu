@@ -1,0 +1,7 @@
+files = ["*.jjrevset"]
+
+[grammar]
+name = "jjrevset"
+git = "https://github.com/bryceberger/tree-sitter-jjrevset"
+rev = "d9af23944b884ec528b505f41d81923bb3136a51"
+license = "MIT"

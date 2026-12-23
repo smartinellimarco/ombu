@@ -1,0 +1,10 @@
+files = ["*.m"]
+shebangs = ["octave-cli", "matlab"]
+comments = { line = ["%"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "matlab"
+git = "https://github.com/acristoffers/tree-sitter-matlab"
+rev = "04fc94a9e317dc012e209b9370ec753e69c89834"
+license = "MIT"

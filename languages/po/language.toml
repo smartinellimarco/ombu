@@ -1,0 +1,8 @@
+files = ["*.po", "*.pot"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "po"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-po"
+rev = "bd860a0f57f697162bf28e576674be9c1500db5e"
+license = "MIT"

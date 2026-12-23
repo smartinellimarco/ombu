@@ -1,0 +1,11 @@
+files = ["*.heex"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+roots = ["mix.exs", "mix.lock"]
+servers = ["elixir-ls", "expert"]
+
+[grammar]
+name = "heex"
+git = "https://github.com/phoenixframework/tree-sitter-heex"
+rev = "5842537f734d7c12685bf27d6005313e3e5a47a0"
+license = "MIT"

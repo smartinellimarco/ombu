@@ -1,0 +1,11 @@
+files = ["*.ncl"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+servers = ["nls"]
+
+[grammar]
+name = "nickel"
+git = "https://github.com/nickel-lang/tree-sitter-nickel"
+rev = "993603d47173b0b6098f92a4d6a89505f719fec2"
+license = "MIT"

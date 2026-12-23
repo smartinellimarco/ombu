@@ -1,0 +1,13 @@
+files = ["*.gd"]
+comments = { line = ["#", "##"] }
+indent = { width = 4, unit = "\t" }
+roots = ["project.godot"]
+servers = ["godot"]
+formatter = { command = "gdformat", args = ["-"] }
+format-on-save = true
+
+[grammar]
+name = "gdscript"
+git = "https://github.com/PrestonKnopp/tree-sitter-gdscript"
+rev = "9686853b696db07118ad110e440d6de0ca6498b4"
+license = "MIT"

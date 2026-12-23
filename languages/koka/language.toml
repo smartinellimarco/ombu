@@ -1,0 +1,10 @@
+files = ["*.kk"]
+comments = { line = ["//"] }
+indent = { width = 8, unit = "  " }
+servers = ["koka"]
+
+[grammar]
+name = "koka"
+git = "https://github.com/koka-community/tree-sitter-koka"
+rev = "fd3b482274d6988349ba810ea5740e29153b1baf"
+license = "MIT"

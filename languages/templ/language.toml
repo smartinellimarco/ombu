@@ -1,0 +1,11 @@
+files = ["*.templ"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "\t" }
+roots = ["go.work", "go.mod"]
+servers = ["templ"]
+
+[grammar]
+name = "templ"
+git = "https://github.com/vrischmann/tree-sitter-templ"
+rev = "2121fb047a93c1778d5786a4bf4107780839e1c5"
+license = "MIT"

@@ -1,0 +1,9 @@
+files = ["*.yuck"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "yuck"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-yuck"
+rev = "6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318"
+license = "MIT"

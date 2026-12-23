@@ -1,0 +1,13 @@
+files = ["*.purs"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 2, unit = "  " }
+roots = ["spago.yaml", "spago.dhall", "bower.json"]
+servers = ["purescript-language-server"]
+formatter = { command = "purs-tidy", args = ["format"] }
+format-on-save = true
+
+[grammar]
+name = "purescript"
+git = "https://github.com/postsolar/tree-sitter-purescript"
+rev = "f541f95ffd6852fbbe88636317c613285bc105af"
+license = "MIT"

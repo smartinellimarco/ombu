@@ -1,0 +1,11 @@
+names = ["sol"]
+files = ["*.sol"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["solc"]
+
+[grammar]
+name = "solidity"
+git = "https://github.com/JoranHonig/tree-sitter-solidity"
+rev = "048fe686cb1fde267243739b8bdbec8fc3a55272"
+license = "MIT"

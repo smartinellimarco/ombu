@@ -1,0 +1,8 @@
+files = ["kanshi/config"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "scfg"
+git = "https://github.com/rockorager/tree-sitter-scfg"
+rev = "d850fd470445d73de318a21d734d1e09e29b773c"
+license = "MIT"

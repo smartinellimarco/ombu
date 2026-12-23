@@ -1,0 +1,9 @@
+files = ["*.json5"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "json5"
+git = "https://github.com/Joakker/tree-sitter-json5"
+rev = "248b8564567087d7866be76569b182f6dd7e14e9"
+license = "MIT"

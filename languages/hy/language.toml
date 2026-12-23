@@ -1,0 +1,9 @@
+files = ["*.hy"]
+comments = { line = [";"] }
+indent = { width = 1, unit = " " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+roots = ["pyproject.toml"]
+servers = ["hyuga"]
+
+[grammar]
+of = "scheme"

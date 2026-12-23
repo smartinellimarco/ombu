@@ -1,0 +1,283 @@
+use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
+
+use ombu::{Capture, Node, Syntax};
+use ropey::{LineType, Rope};
+
+// How far in the lines of a text go, as the `indents` query of its language says: the reference of what
+// its captures mean, which `languages/README.md` tells in words. Columns count a tab as `tab`.
+pub struct Indents<'a> {
+    pub text: &'a Rope,
+    pub syntax: &'a Arc<Syntax>,
+    pub tab: usize,
+}
+
+// The levels a line is in, and the column they count from when it is aligned to something.
+#[derive(Clone, Copy)]
+pub struct Depth {
+    pub levels: isize,
+    pub column: Option<usize>,
+}
+
+// What ended above a blank line and goes on in it: where it starts, and if its opener is all there is.
+struct Unfinished {
+    from: usize,
+    only_opener: bool,
+}
+
+const OPENERS: &[&str] = &["(", "[", "{"];
+const CLOSERS: &[&str] = &[")", "]", "}"];
+
+impl Indents<'_> {
+    // The columns the line `row` goes in: as many levels from a line above as the syntax says. `size` is
+    // a level, in columns.
+    pub fn columns_of(&self, row: usize, size: usize) -> usize {
+        let depth = self.depth(row);
+
+        for above in (0..row).rev() {
+            let text = self.first(above);
+
+            if text == self.end(above) {
+                continue;
+            }
+
+            let Some(depth) = depth else { return self.columns(text) };
+            let Some(its) = self.depth(above) else { continue };
+
+            if its.column == depth.column {
+                return add(self.columns(text), depth.levels - its.levels, size);
+            }
+        }
+
+        depth.map_or(0, |depth| add(depth.column.unwrap_or(0), depth.levels, size))
+    }
+
+    // None when the line is inside a long string.
+    pub fn depth(&self, row: usize) -> Option<Depth> {
+        let at = self.first(row);
+        let last = self.text_before(at);
+        let ahead = self.text_after(at);
+        let is_blank = at == self.end(row);
+        let mut found = self.syntax.captures(self.text, "indents", self.left(self.left(last)), self.right(at));
+        let mut anchors = HashMap::new();
+
+        for c in &mut found {
+            if c.name == "anchor" {
+                anchors.insert(c.group, c.from);
+            }
+
+            // A node that takes the line break after it ends before it.
+            if is_blank && c.to == self.right(at) {
+                c.to = at;
+            }
+        }
+
+        let goes_on = if is_blank { self.goes_on(&found, row, last, at) } else { None };
+        let mut opened = HashSet::new();
+        let mut depth = Depth { levels: 0, column: None };
+        let mut closes = false;
+        let mut reaches = last;
+
+        // `call(`: the call ended where its bracket is, and goes on all the same.
+        if let Some(Unfinished { from, only_opener: true }) = goes_on {
+            reaches = from;
+            opened.insert(self.line(from));
+            depth.levels = 1;
+        }
+
+        // From the innermost out: the first alignment replaces what is outside it.
+        for c in found.iter().rev() {
+            let anchor = anchors.get(&c.group).copied();
+            let top = self.line(anchor.filter(|_| c.name != "align").unwrap_or(c.from));
+            let is_unfinished = goes_on.as_ref().is_some_and(|it| c.from <= it.from && c.to >= reaches);
+            let holds = top < row && c.from <= ahead && (c.to > at || is_unfinished);
+
+            if c.name == "opaque" && top < row && c.to > at {
+                return None;
+            }
+
+            if c.name == "margin" && c.from == at && c.to > at {
+                return Some(Depth { levels: 0, column: Some(0) });
+            }
+
+            // Some closers take the blanks before them.
+            if c.name == "outdent" && c.to > at && (c.from == at || self.text_after(c.from) == at) {
+                closes = true;
+            }
+
+            if !holds || depth.column.is_some() {
+                continue;
+            }
+
+            if c.name == "indent.always" {
+                depth.levels += 1;
+            }
+
+            if c.name == "indent" && !opened.contains(&top) {
+                self.open(top, &mut opened);
+                depth.levels += 1;
+            }
+
+            // What opens on the same line, further in, already says how far to go.
+            if c.name == "align" && !opened.contains(&top) {
+                depth.column = anchor.map(|anchor| self.columns(anchor));
+            }
+        }
+
+        // What closes something aligned stays aligned.
+        if closes && (depth.levels > 0 || depth.column.is_none()) {
+            depth.levels -= 1;
+        }
+
+        Some(depth)
+    }
+
+    // To a blank line, what ended above goes on when it is unfinished, or when it extends: to the line
+    // right under it, or to one deeper than it. A line with text has its place in the tree.
+    fn goes_on(&self, found: &[Capture], row: usize, last: usize, at: usize) -> Option<Unfinished> {
+        let goes_on = self.unfinished(last, at);
+        let mut ended = false;
+
+        for c in found.iter().rev() {
+            if c.to < last || c.to > at {
+                continue;
+            }
+
+            if c.name == "extend.prevent-once" {
+                ended = true;
+            }
+
+            if c.name != "extend" {
+                continue;
+            }
+
+            if ended {
+                ended = false;
+                continue;
+            }
+
+            let is_under = self.line(last) + 1 == row;
+            let is_deeper = self.columns(at) > self.columns(self.first(self.line(c.from)));
+
+            if is_under || is_deeper {
+                let only_opener = goes_on.as_ref().is_some_and(|it| it.only_opener);
+                let from = goes_on.map_or(c.from, |it| it.from.max(c.from));
+
+                return Some(Unfinished { from, only_opener });
+            }
+        }
+
+        goes_on
+    }
+
+    // Where the text that ends at `last` left something open, as a call with no `)`. The parser makes up
+    // a closer of no width, which a line break typed there pushes to `at`, or when it can't, an error
+    // with the opener in it.
+    fn unfinished(&self, last: usize, at: usize) -> Option<Unfinished> {
+        let mut node = Node::at(self.syntax, self.left(last), last).filter(|_| last > 0);
+
+        if let Some(opener) = &node
+            && OPENERS.contains(&opener.kind())
+            && opener.parent().is_some_and(|parent| parent.kind() == "ERROR")
+        {
+            return Some(Unfinished { from: opener.from(), only_opener: true });
+        }
+
+        while let Some(open) = node.filter(|node| node.to() <= at) {
+            if open.children().last().is_some_and(|closer| closer.from() == closer.to()) {
+                return Some(Unfinished { from: open.from(), only_opener: false });
+            }
+
+            node = open.parent();
+        }
+
+        None
+    }
+
+    // The line `row` opened a level, and so did the ones where what it starts by closing was opened: what
+    // is below `}, function () {` counts from there once.
+    fn open(&self, row: usize, opened: &mut HashSet<usize>) {
+        opened.insert(row);
+
+        let mut before = self.opened_at(row);
+
+        while let Some(row) = before.filter(|row| opened.insert(*row)) {
+            before = self.opened_at(row);
+        }
+    }
+
+    fn opened_at(&self, row: usize) -> Option<usize> {
+        let at = self.first(row);
+        let closer = Node::at(self.syntax, at, self.right(at)).filter(|node| CLOSERS.contains(&node.kind()))?;
+        let mut opener = None;
+
+        for child in closer.parent()?.children() {
+            if child.from() < at && OPENERS.contains(&child.kind()) {
+                opener = Some(self.line(child.from()));
+            }
+        }
+
+        opener
+    }
+
+    pub fn line(&self, at: usize) -> usize {
+        self.text.byte_to_line_idx(at, LineType::LF)
+    }
+
+    pub fn start(&self, row: usize) -> usize {
+        self.text.line_to_byte_idx(row, LineType::LF)
+    }
+
+    // Where a line ends, before its line break.
+    pub fn end(&self, row: usize) -> usize {
+        let line = self.text.line(row, LineType::LF).to_string();
+
+        self.start(row) + line.trim_end_matches('\n').trim_end_matches('\r').len()
+    }
+
+    // The first thing on a line that is no blank, or its end.
+    pub fn first(&self, row: usize) -> usize {
+        self.text_after(self.start(row)).min(self.end(row))
+    }
+
+    pub fn columns(&self, at: usize) -> usize {
+        let before = self.text.slice(self.start(self.line(at))..at);
+
+        before.chars().map(|c| if c == '\t' { self.tab } else { 1 }).sum()
+    }
+
+    fn text_before(&self, mut at: usize) -> usize {
+        while at > 0 && self.text.byte(at - 1).is_ascii_whitespace() {
+            at -= 1;
+        }
+
+        at
+    }
+
+    fn text_after(&self, mut at: usize) -> usize {
+        while at < self.text.len() && self.text.byte(at).is_ascii_whitespace() {
+            at += 1;
+        }
+
+        at
+    }
+
+    fn left(&self, at: usize) -> usize {
+        if at == 0 { 0 } else { self.text.floor_char_boundary(at - 1) }
+    }
+
+    // `\r\n` is crossed in one step.
+    fn right(&self, at: usize) -> usize {
+        if at == self.text.len() {
+            return at;
+        }
+
+        let to = self.text.ceil_char_boundary(at + 1);
+
+        if self.text.byte(at) == b'\r' && to < self.text.len() && self.text.byte(to) == b'\n' { to + 1 } else { to }
+    }
+}
+
+fn add(columns: usize, levels: isize, size: usize) -> usize {
+    columns.saturating_add_signed(levels * size as isize)
+}

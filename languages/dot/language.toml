@@ -1,0 +1,10 @@
+files = ["*.dot"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["dot-language-server"]
+
+[grammar]
+name = "dot"
+git = "https://github.com/rydesun/tree-sitter-dot"
+rev = "80327abbba6f47530edeb0df9f11bd5d5c93c14d"
+license = "MIT"

@@ -1,0 +1,10 @@
+files = ["*.move"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+roots = ["Move.toml"]
+
+[grammar]
+name = "move"
+git = "https://github.com/tzakian/tree-sitter-move"
+rev = "8bc0d1692caa8763fef54d48068238d9bf3c0264"
+license = "MIT"

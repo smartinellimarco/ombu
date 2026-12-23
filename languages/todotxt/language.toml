@@ -1,0 +1,9 @@
+files = ["*.todo.txt", "*.todotxt"]
+formatter = { command = "sort" }
+format-on-save = true
+
+[grammar]
+name = "todotxt"
+git = "https://github.com/arnarg/tree-sitter-todotxt"
+rev = "3937c5cd105ec4127448651a21aef45f52d19609"
+license = "MIT"

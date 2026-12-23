@@ -1,0 +1,12 @@
+names = ["pony"]
+files = ["*.pony"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["corral.json", "lock.json"]
+servers = ["pony-lsp"]
+
+[grammar]
+name = "ponylang"
+git = "https://github.com/mfelsche/tree-sitter-ponylang"
+rev = "ef66b151bc2604f431b5668fcec4747db4290e11"
+license = "MIT"

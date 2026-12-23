@@ -1,0 +1,9 @@
+files = ["*.cmm", "*.t32"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "t32"
+git = "https://github.com/xasc/tree-sitter-t32"
+rev = "ee52a02aa28820bd01f448f056fa8a20a55ae254"
+license = "MIT AND BSD-2-Clause"

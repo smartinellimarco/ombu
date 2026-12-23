@@ -1,0 +1,10 @@
+files = ["*.gnuplot", "*.plot", "*.plt"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+pairs = [["(", ")"], ["\"", "\""], ["'", "'"]]
+
+[grammar]
+name = "gnuplot"
+git = "https://github.com/dpezto/tree-sitter-gnuplot"
+rev = "a29b0c5d4f6f67a7dd308810a9ef0dc4931a7bb3"
+license = "MIT"

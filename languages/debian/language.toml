@@ -1,0 +1,23 @@
+files = [
+    "*.dsc",
+    "*.changes",
+    "debian/control",
+    "debian/copyright",
+    "debian/watch",
+    "debian/changelog",
+    "debian/source/format",
+    "debian/source/options",
+    "debian/source/local-options",
+    "debian/tests/control",
+    "debian/upstream/metadata",
+    "debian/rules",
+    "etc/apt/sources.list.d/*.sources",
+]
+comments = { line = ["#"] }
+servers = ["debian-lsp"]
+
+[grammar]
+name = "debian"
+git = "https://gitlab.com/MggMuggins/tree-sitter-debian"
+rev = "9b3f4b78c45aab8a2f25a5f9e7bbc00995bc3dde"
+license = "MIT"

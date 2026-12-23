@@ -1,0 +1,9 @@
+files = ["*.hdl"]
+indent = { width = 4, unit = "    " }
+servers = ["hdls"]
+
+[grammar]
+name = "hdl"
+git = "https://github.com/quantonganh/tree-sitter-hdl"
+rev = "2199fdf1d302100a53002ea2cf540999119836a0"
+license = "MIT"

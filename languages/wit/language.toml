@@ -1,0 +1,10 @@
+files = ["*.wit"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+
+[grammar]
+name = "wit"
+git = "https://github.com/bytecodealliance/tree-sitter-wit"
+rev = "da195e4e3a670187abdddee948a115dbe30ebc21"
+license = "Apache-2.0"

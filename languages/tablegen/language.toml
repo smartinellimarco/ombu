@@ -1,0 +1,9 @@
+files = ["*.td"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "tablegen"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-tablegen"
+rev = "b1170880c61355aaf38fc06f4af7d3c55abdabc4"
+license = "MIT"

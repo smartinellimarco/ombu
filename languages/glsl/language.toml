@@ -1,0 +1,10 @@
+files = ["*.glsl", "*.vert", "*.tesc", "*.tese", "*.geom", "*.frag", "*.comp"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+servers = ["glsl_analyzer", "glsld"]
+
+[grammar]
+name = "glsl"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-glsl"
+rev = "24a6c8ef698e4480fecf8340d771fbcb5de8fbb4"
+license = "MIT"

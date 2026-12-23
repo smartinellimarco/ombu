@@ -1,0 +1,11 @@
+names = ["dts", "dtsi", "fdt"]
+files = ["*.dts", "*.dtsi"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+servers = ["dts-lsp"]
+
+[grammar]
+name = "devicetree"
+git = "https://github.com/joelspadin/tree-sitter-devicetree"
+rev = "e78bf56f206cb47bee28a217423acb651e076848"
+license = "MIT"

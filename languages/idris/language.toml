@@ -1,0 +1,11 @@
+names = ["idr"]
+files = ["*.idr"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 2, unit = "  " }
+servers = ["idris2-lsp"]
+
+[grammar]
+name = "idris"
+git = "https://github.com/kayhide/tree-sitter-idris"
+rev = "5104c80fda9cb767f8d8000452c38ddf09ecb382"
+license = "MIT"

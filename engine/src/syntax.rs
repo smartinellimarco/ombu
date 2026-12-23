@@ -1,0 +1,156 @@
+use std::collections::{BTreeSet, HashMap, VecDeque};
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+
+use anyhow::ensure;
+use ropey::Rope;
+use tree_sitter::{InputEdit, Parser, Point, Range};
+
+use crate::Language;
+use crate::injections::{Part, parts};
+use crate::layer::{Layer, Past};
+use crate::parsers;
+use crate::text::{Edit, input_edit};
+
+// A name and the language it is, or none when there is no such one.
+pub type Languages = HashMap<String, Option<Arc<Language>>>;
+
+const WHOLE: Range = Range {
+    start_byte: 0,
+    end_byte: usize::MAX,
+    start_point: Point { row: 0, column: 0 },
+    end_point: Point { row: usize::MAX, column: usize::MAX },
+};
+
+// The trees of a text: the one of the file first, and after each the ones of what it has in other
+// languages. `text` is what was parsed, and `edits` what moved the trees since.
+#[derive(Clone, Default)]
+pub struct Syntax {
+    pub(crate) layers: Vec<Layer>,
+    text: Rope,
+    edits: Vec<InputEdit>,
+}
+
+pub struct Parsed {
+    pub syntax: Syntax,
+    pub missing: Vec<String>,
+}
+
+struct Todo {
+    name: String,
+    language: Arc<Language>,
+    ranges: Vec<Range>,
+    parent: Option<usize>,
+}
+
+impl Syntax {
+    pub fn parse(
+        text: &Rope,
+        name: &str,
+        old: &Syntax,
+        languages: &Languages,
+        stop: &AtomicBool,
+    ) -> anyhow::Result<Parsed> {
+        // The offsets of tree-sitter are 32 bits.
+        ensure!(text.len() < u32::MAX as usize, "the text is over 4 GiB");
+
+        let mut parser = parsers::take()?;
+        let parsed = Syntax::parse_with(&mut parser, text, name, old, languages, stop)?;
+
+        parsers::give(parser);
+
+        Ok(parsed)
+    }
+
+    // Moves the trees with the text, until the next parse. The edits go in the order they were made, and
+    // each one is over a text that is already `text` up to where it ends: one at a time with the text it
+    // left, or several from left to right with the last.
+    pub fn shift(&mut self, text: &Rope, edits: &[Edit]) {
+        let mut moves = Vec::new();
+
+        for edit in edits {
+            moves.push(input_edit(text, edit));
+        }
+
+        for layer in &mut self.layers {
+            layer.shift(&moves);
+        }
+
+        self.edits.extend(moves);
+    }
+
+    fn parse_with(
+        parser: &mut Parser,
+        text: &Rope,
+        name: &str,
+        old: &Syntax,
+        languages: &Languages,
+        stop: &AtomicBool,
+    ) -> anyhow::Result<Parsed> {
+        let mut layers: Vec<Layer> = Vec::new();
+        let mut missing = BTreeSet::new();
+        let mut todo = VecDeque::new();
+
+        match languages.get(name) {
+            Some(Some(language)) => {
+                let ranges = vec![WHOLE];
+
+                todo.push_back(Todo { name: name.to_string(), language: language.clone(), ranges, parent: None });
+            }
+            Some(None) => {}
+            None => {
+                missing.insert(name.to_string());
+            }
+        }
+
+        let mut before: HashMap<(*const Language, usize), &Layer> = HashMap::new();
+
+        for layer in &old.layers {
+            before.insert((Arc::as_ptr(&layer.language), layer.ranges[0].start_byte), layer);
+        }
+
+        while let Some(Todo { name, language, ranges, parent }) = todo.pop_front() {
+            let past = before.get(&(Arc::as_ptr(&language), ranges[0].start_byte)).map(|layer| Past {
+                layer,
+                text: &old.text,
+                edits: &old.edits,
+            });
+            let mut layer = Layer::parse(parser, &name, &language, ranges, past, text, stop)?;
+
+            layer.parent = parent;
+            layer.depth = parent.map_or(0, |parent| layers[parent].depth + 1);
+            layers.push(layer);
+
+            let made = layers.len() - 1;
+
+            for part in parts(&layers[made], text, languages, &mut missing) {
+                let Some(Some(language)) = languages.get(&part.name) else { continue };
+
+                if !is_inside_itself(&layers, made, language, &part.ranges) {
+                    let Part { name, ranges } = part;
+
+                    todo.push_back(Todo { name, language: language.clone(), ranges, parent: Some(made) });
+                }
+            }
+        }
+
+        let syntax = Syntax { layers, text: text.clone(), edits: Vec::new() };
+
+        Ok(Parsed { syntax, missing: missing.into_iter().collect() })
+    }
+}
+
+// A language that injects itself, or one that injects it back, over the same stretch would never end.
+fn is_inside_itself(layers: &[Layer], parent: usize, language: &Arc<Language>, ranges: &[Range]) -> bool {
+    let mut at = Some(parent);
+
+    while let Some(i) = at {
+        if Arc::ptr_eq(&layers[i].language, language) && layers[i].ranges == ranges {
+            return true;
+        }
+
+        at = layers[i].parent;
+    }
+
+    false
+}

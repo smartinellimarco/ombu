@@ -1,0 +1,10 @@
+files = ["*.pv"]
+comments = { block = [["(*", "*)"]] }
+indent = { width = 8, unit = "        " }
+pairs = [["(", ")"], ["\"", "\""], ["'", "'"]]
+
+[grammar]
+name = "proverif"
+git = "https://codeberg.org/maribu/tree-sitter-proverif"
+rev = "7741807092c4009c1fe4c3648da60ca72b1b80f1"
+license = "ISC"

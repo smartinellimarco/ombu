@@ -1,0 +1,9 @@
+names = ["shellcheck"]
+files = ["shellcheckrc", ".shellcheckrc"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "shellcheckrc"
+git = "https://codeberg.org/kpbaks/tree-sitter-shellcheckrc"
+rev = "ad3da4e8f7fd72dcc5e93a6b89822c59a7cd10ff"
+license = "MIT"

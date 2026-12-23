@@ -1,0 +1,12 @@
+files = ["*.elm"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 4, unit = "    " }
+roots = ["elm.json"]
+servers = ["elm-language-server"]
+format-on-save = true
+
+[grammar]
+name = "elm"
+git = "https://github.com/elm-tooling/tree-sitter-elm"
+rev = "e1e8fea161a1e66f3997855d316be2a43e4e956f"
+license = "MIT"

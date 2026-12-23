@@ -1,0 +1,10 @@
+files = ["*.ohm"]
+comments = { line = ["//"], block = [["/*", "*/"], ["/**", "*/"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["\"", "\""], ["{", "}"], ["(", ")"], ["<", ">"]]
+
+[grammar]
+name = "ohm"
+git = "https://github.com/novusnota/tree-sitter-ohm"
+rev = "9b24a72929be9b587d487f765bb44f5aa77cdbb2"
+license = "MIT"

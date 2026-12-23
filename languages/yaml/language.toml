@@ -1,0 +1,29 @@
+names = ["yml"]
+files = [
+    "*.yml",
+    "*.yaml",
+    ".prettierrc",
+    ".clangd",
+    ".clang-format",
+    ".clang-tidy",
+    ".gem/credentials",
+    ".kube/config",
+    ".kube/kuberc",
+    "yarn.lock",
+    "*.sublime-syntax",
+    "*.bu",
+    ".stylelintrc",
+    ".puppeteerrc",
+    ".bundle/config",
+]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["yaml-language-server", "ansible-language-server"]
+formatter = { command = "yamlfmt", args = ["-"] }
+format-on-save = true
+
+[grammar]
+name = "yaml"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-yaml"
+rev = "a1c4812a73ec5e089de8e441fdea3a921e8d5079"
+license = "MIT"

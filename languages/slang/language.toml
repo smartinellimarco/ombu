@@ -1,0 +1,10 @@
+files = ["*.slang"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "  " }
+servers = ["slangd"]
+
+[grammar]
+name = "slang"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-slang"
+rev = "1dbcc4abc7b3cdd663eb03d93031167d6ed19f56"
+license = "MIT"

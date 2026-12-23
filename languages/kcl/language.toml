@@ -1,0 +1,11 @@
+files = ["*.kcl"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["kcl-lsp"]
+formatter = { command = "zoo", args = ["kcl", "fmt", "-"] }
+
+[grammar]
+name = "kcl"
+git = "https://github.com/KittyCAD/tree-sitter-kcl"
+rev = "f96734a2a1f097f382d99fcf8e83e813ddbefaa3"
+license = "MIT"

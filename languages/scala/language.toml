@@ -1,0 +1,11 @@
+files = ["*.scala", "*.sbt", "*.sc"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["build.sbt", "build.sc", "build.gradle", "build.gradle.kts", "pom.xml", ".scala-build"]
+servers = ["metals"]
+
+[grammar]
+name = "scala"
+git = "https://github.com/tree-sitter/tree-sitter-scala"
+rev = "2fa089df25c34d701f8cf1a3182c1cb6e5db72b3"
+license = "MIT"

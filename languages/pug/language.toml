@@ -1,0 +1,9 @@
+files = ["*.pug"]
+comments = { line = ["//", "//-"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "pug"
+git = "https://github.com/zealot128/tree-sitter-pug"
+rev = "27d9808b06cd63b3ec0f04aa4ea2e1932bd334aa"
+license = "MIT"

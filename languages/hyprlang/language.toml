@@ -1,0 +1,10 @@
+files = ["hypr/*.conf"]
+comments = { line = ["#"] }
+roots = ["hyprland.conf"]
+servers = ["hyprls"]
+
+[grammar]
+name = "hyprlang"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-hyprlang"
+rev = "cecd6b748107d9da1f7b4ca03ef95f1f71d93b8f"
+license = "MIT"

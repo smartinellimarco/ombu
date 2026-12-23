@@ -1,0 +1,11 @@
+files = ["*.dtd", "*.ent"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"]]
+
+[grammar]
+name = "dtd"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-xml"
+rev = "5000ae8f22d11fbe93939b05c1e37cf21117162d"
+path = "dtd"
+license = "MIT"

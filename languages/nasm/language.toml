@@ -1,0 +1,11 @@
+names = ["asm"]
+files = ["*.asm", "*.S", "*.nasm"]
+comments = { line = [";"] }
+indent = { width = 8, unit = "        " }
+servers = ["asm-lsp"]
+
+[grammar]
+name = "nasm"
+git = "https://github.com/naclsn/tree-sitter-nasm"
+rev = "d1b3638d017f2a8585e26dcfc66fe1df94185e30"
+license = "MIT"

@@ -1,0 +1,11 @@
+names = ["tla"]
+files = ["*.tla"]
+comments = { line = ["\\*"], block = [["(*", "*)"]] }
+indent = { width = 4, unit = "    " }
+formatter = { command = "tlafmt", args = ["--stdin"] }
+
+[grammar]
+name = "tlaplus"
+git = "https://github.com/tlaplus-community/tree-sitter-tlaplus"
+rev = "add40814fda369f6efd989977b2c498aaddde984"
+license = "MIT"

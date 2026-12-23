@@ -1,0 +1,9 @@
+files = ["*.cylc", "suite.rc"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "cylc"
+git = "https://github.com/elliotfontaine/tree-sitter-cylc"
+rev = "6d1d81137112299324b526477ce1db989ab58fb8"
+license = "MIT"

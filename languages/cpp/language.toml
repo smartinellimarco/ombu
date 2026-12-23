@@ -1,0 +1,36 @@
+files = [
+    "*.cc",
+    "*.hh",
+    "*.c++",
+    "*.cpp",
+    "*.hpp",
+    "*.h",
+    "*.ipp",
+    "*.tpp",
+    "*.cxx",
+    "*.hxx",
+    "*.ixx",
+    "*.txx",
+    "*.ino",
+    "*.C",
+    "*.H",
+    "*.cu",
+    "*.cuh",
+    "*.cppm",
+    "*.h++",
+    "*.ii",
+    "*.inl",
+    ".hpp.in",
+    ".h.in",
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["clangd"]
+formatter = { command = "clang-format" }
+debugger = { name = "lldb-dap", transport = "stdio", command = "lldb-dap", templates = [{ name = "binary", request = "launch", completion = [{ name = "binary", completion = "filename" }], args = { console = "internalConsole", program = "{0}" } }, { name = "attach", request = "attach", completion = ["pid"], args = { console = "internalConsole", pid = "{0}" } }, { name = "gdbserver attach", request = "attach", completion = [{ name = "lldb connect url", default = "connect://localhost:3333" }, { name = "file", completion = "filename" }, "pid"], args = { console = "internalConsole", attachCommands = ["platform select remote-gdb-server", "platform connect {0}", "file {1}", "attach {2}"] } }] }
+
+[grammar]
+name = "cpp"
+git = "https://github.com/tree-sitter/tree-sitter-cpp"
+rev = "c009222808634c1014f82438d4883753516a2c24"
+license = "MIT"

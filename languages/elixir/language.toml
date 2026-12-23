@@ -1,0 +1,13 @@
+names = ["ex"]
+files = ["*.ex", "*.exs", "mix.lock"]
+shebangs = ["elixir"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["mix.exs", "mix.lock"]
+servers = ["elixir-ls", "expert"]
+
+[grammar]
+name = "elixir"
+git = "https://github.com/elixir-lang/tree-sitter-elixir"
+rev = "2dbaf8faffd060ae5adf5d7bddcdcd66597b7093"
+license = "Apache-2.0"

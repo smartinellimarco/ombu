@@ -1,0 +1,12 @@
+files = ["*.gleam"]
+comments = { line = ["//", "///", "////"] }
+indent = { width = 2, unit = "  " }
+roots = ["gleam.toml"]
+servers = ["gleam"]
+format-on-save = true
+
+[grammar]
+name = "gleam"
+git = "https://github.com/gleam-lang/tree-sitter-gleam"
+rev = "fa6d0d94804f1b342e175865a3dbeb316ee5115e"
+license = "Apache-2.0"

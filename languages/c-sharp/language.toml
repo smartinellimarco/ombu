@@ -1,0 +1,13 @@
+names = ["csharp"]
+files = ["*.cs", "*.csx", "*.cake"]
+comments = { line = ["//", "///"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+roots = ["*.slnx", "*.sln", "*.csproj"]
+servers = ["roslyn-language-server", "omnisharp", "csharp-ls"]
+debugger = { name = "netcoredbg", transport = "tcp", command = "netcoredbg", args = ["--interpreter=vscode"], port-arg = "--server={}", templates = [{ name = "launch", request = "launch", completion = [{ name = "path to dll", completion = "filename" }], args = { type = "coreclr", console = "internalConsole", internalConsoleOptions = "openOnSessionStart", program = "{0}" } }, { name = "attach", request = "attach", completion = ["pid"], args = { processId = "{0}" } }] }
+
+[grammar]
+name = "c_sharp"
+git = "https://github.com/tree-sitter/tree-sitter-c-sharp"
+rev = "3db5b2b504ca9d7d2122d7b6867427960285e30b"
+license = "MIT"

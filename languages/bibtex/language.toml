@@ -1,0 +1,13 @@
+names = ["bib"]
+files = ["*.bib"]
+comments = { line = ["%"] }
+indent = { width = 4, unit = "\t" }
+servers = ["texlab"]
+formatter = { command = "bibtex-tidy", args = ["-", "--curly", "--drop-all-caps", "--remove-empty-fields", "--sort-fields", "--sort=year,author,id", "--strip-enclosing-braces", "--trailing-commas"] }
+format-on-save = true
+
+[grammar]
+name = "bibtex"
+git = "https://github.com/latex-lsp/tree-sitter-bibtex"
+rev = "8d04ed27b3bc7929f14b7df9236797dab9f3fa66"
+license = "MIT"

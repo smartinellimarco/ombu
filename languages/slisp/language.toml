@@ -1,0 +1,10 @@
+names = ["sl"]
+files = ["*.sl"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "slisp"
+git = "https://git.sr.ht/~xguerin/tree-sitter-slisp"
+rev = "b6acec50cdbfe0880b38fb3059de8aa9673d566e"
+license = "BSD-2-Clause"

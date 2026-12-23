@@ -1,0 +1,10 @@
+files = ["*.ab"]
+comments = { line = ["//", "///"] }
+indent = { width = 4, unit = "    " }
+servers = ["amber-lsp"]
+
+[grammar]
+name = "amber"
+git = "https://github.com/amber-lang/tree-sitter-amber"
+rev = "258055584785afd219e36a6497141ebe7230c11a"
+license = "MIT"

@@ -1,0 +1,10 @@
+files = ["*.eex"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+roots = ["mix.exs", "mix.lock"]
+
+[grammar]
+name = "eex"
+git = "https://github.com/connorlay/tree-sitter-eex"
+rev = "f742f2fe327463335e8671a87c0b9b396905d1d1"
+license = "MIT"

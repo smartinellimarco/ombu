@@ -1,0 +1,11 @@
+names = ["proto"]
+files = ["*.proto"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["buf", "pbkit", "protols"]
+
+[grammar]
+name = "proto"
+git = "https://github.com/coder3101/tree-sitter-proto"
+rev = "68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c"
+license = "MIT"

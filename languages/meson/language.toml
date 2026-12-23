@@ -1,0 +1,10 @@
+files = ["meson.build", "meson.options", "meson_options.txt"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["mesonlsp"]
+
+[grammar]
+name = "meson"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-meson"
+rev = "3c4304db4aca0498c5c6e238b5e1c0050bd986da"
+license = "MIT"

@@ -1,0 +1,11 @@
+files = ["*.wikimedia", "*.mediawiki", "*.wikitext"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+servers = ["wikitext-lsp"]
+word-completion = { trigger-length = 4 }
+
+[grammar]
+name = "wikitext"
+git = "https://github.com/santhoshtr/tree-sitter-wikitext"
+rev = "ed3827f9bde7ef77ab8ba71554d66ab2ba0b7fe2"
+license = "MIT"

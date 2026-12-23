@@ -1,0 +1,9 @@
+names = ["robots-txt"]
+files = ["robots.txt"]
+comments = { line = ["#"] }
+
+[grammar]
+name = "robots_txt"
+git = "https://github.com/opa-oz/tree-sitter-robots-txt"
+rev = "0c066107e3548de79316a6a4ec771e2f7cf7c468"
+license = "MIT"

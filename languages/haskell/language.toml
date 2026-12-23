@@ -1,0 +1,13 @@
+names = ["hs"]
+files = ["*.hs", "*.hs-boot", "*.hsc"]
+shebangs = ["runhaskell", "stack"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 2, unit = "  " }
+roots = ["Setup.hs", "stack.yaml", "cabal.project", "hie.yaml"]
+servers = ["haskell-language-server"]
+
+[grammar]
+name = "haskell"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-haskell"
+rev = "98aedbd2d6947a168ba3ba3755d70b0cb6b78395"
+license = "MIT"

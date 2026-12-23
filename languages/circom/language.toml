@@ -1,0 +1,12 @@
+files = ["*.circom"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+roots = ["package.json"]
+servers = ["circom-lsp"]
+format-on-save = false
+
+[grammar]
+name = "circom"
+git = "https://github.com/Decurity/tree-sitter-circom"
+rev = "2b08e767722ba5474f5ae1d10158f78956602e2a"
+license = "MIT"

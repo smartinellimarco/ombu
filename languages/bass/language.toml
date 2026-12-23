@@ -1,0 +1,10 @@
+files = ["*.bass"]
+comments = { line = [";"] }
+indent = { width = 2, unit = "  " }
+servers = ["bass"]
+
+[grammar]
+name = "bass"
+git = "https://github.com/vito/tree-sitter-bass"
+rev = "28dc7059722be090d04cd751aed915b2fee2f89a"
+license = "MIT"

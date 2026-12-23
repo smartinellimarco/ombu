@@ -1,0 +1,11 @@
+files = ["*.vue"]
+comments = { block = [["<!--", "-->"]] }
+indent = { width = 2, unit = "  " }
+roots = ["package.json"]
+servers = ["vuels"]
+
+[grammar]
+name = "vue"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-vue"
+rev = "ce8011a414fdf8091f4e4071752efc376f4afb08"
+license = "MIT"

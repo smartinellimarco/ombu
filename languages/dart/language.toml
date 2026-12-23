@@ -1,0 +1,12 @@
+files = ["*.dart"]
+comments = { line = ["//", "///"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["pubspec.yaml"]
+servers = ["dart"]
+format-on-save = true
+
+[grammar]
+name = "dart"
+git = "https://github.com/UserNobody14/tree-sitter-dart"
+rev = "0038280b774b65c1b89ba7fec50624d8baed9fe1"
+license = "MIT"

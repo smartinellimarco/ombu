@@ -1,0 +1,11 @@
+files = ["*.libsonnet", "*.jsonnet"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["jsonnetfile.json"]
+servers = ["jsonnet-language-server"]
+
+[grammar]
+name = "jsonnet"
+git = "https://github.com/sourcegraph/tree-sitter-jsonnet"
+rev = "ddd075f1939aed8147b7aa67f042eda3fce22790"
+license = "MIT"

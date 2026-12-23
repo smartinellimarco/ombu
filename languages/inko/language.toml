@@ -1,0 +1,12 @@
+files = ["*.inko"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+roots = ["inko.pkg"]
+formatter = { command = "inko", args = ["fmt", "-"] }
+format-on-save = true
+
+[grammar]
+name = "inko"
+git = "https://github.com/inko-lang/tree-sitter-inko"
+rev = "a2bef1fc87e64adbf65f353b86e10275e693b5fe"
+license = "MPL-2.0"

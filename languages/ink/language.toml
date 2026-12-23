@@ -1,0 +1,10 @@
+files = ["*.ink"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+soft-wrap = { enable = true }
+
+[grammar]
+name = "ink"
+git = "https://github.com/wldmr/tree-sitter-ink"
+rev = "a58dd59c5266aa4c834ad0b441ec2b822055da0e"
+license = "MPL-2.0"

@@ -1,0 +1,10 @@
+files = ["*.awk", "*.gawk", "*.nawk", "*.mawk"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["awk-language-server"]
+
+[grammar]
+name = "awk"
+git = "https://github.com/Beaglefoot/tree-sitter-awk"
+rev = "34bbdc7cce8e803096f47b625979e34c1be38127"
+license = "MIT"

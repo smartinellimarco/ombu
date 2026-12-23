@@ -1,0 +1,9 @@
+files = ["*.ep", "*.html.ep"]
+comments = { line = ["%#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "embedded_perl"
+git = "https://github.com/jobindex-open/tree-sitter-embedded-perl"
+rev = "5557a53f1f59a67cbd54c25bacd0c56d43158818"
+license = "MIT"

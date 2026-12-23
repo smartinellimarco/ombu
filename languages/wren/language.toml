@@ -1,0 +1,8 @@
+files = ["*.wren"]
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "wren"
+git = "https://git.sr.ht/~jummit/tree-sitter-wren"
+rev = "6748694be32f11e7ec6b5faeb1b48ca6156d4e06"
+license = "CC0-1.0"

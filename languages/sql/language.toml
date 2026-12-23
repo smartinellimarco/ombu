@@ -1,0 +1,9 @@
+files = ["*.sql", "*.dsql"]
+comments = { line = ["--"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "sql"
+git = "https://github.com/derekstride/tree-sitter-sql"
+rev = "df94628d6880d4850573bd8e632959b118c457de"
+license = "MIT"

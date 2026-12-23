@@ -1,0 +1,9 @@
+files = ["*.persistentmodels"]
+comments = { line = ["--"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "haskell_persistent"
+git = "https://github.com/MercuryTechnologies/tree-sitter-haskell-persistent"
+rev = "577259b4068b2c281c9ebf94c109bd50a74d5857"
+license = "MIT"

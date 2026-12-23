@@ -1,0 +1,13 @@
+files = ["*.cgen", "*.janet", "*.jdn"]
+shebangs = ["janet"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+pairs = [["\"", "\""], ["(", ")"], ["[", "]"], ["{", "}"], ["`", "`"]]
+roots = ["project.janet"]
+formatter = { command = "janet-format" }
+
+[grammar]
+name = "janet_simple"
+git = "https://github.com/sogaiu/tree-sitter-janet-simple"
+rev = "3c1bdcfff374138da03a1db25c75efce623910fe"
+license = "CC0-1.0"

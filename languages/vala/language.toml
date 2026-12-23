@@ -1,0 +1,10 @@
+files = ["*.vala", "*.vapi"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["vala-language-server"]
+
+[grammar]
+name = "vala"
+git = "https://github.com/vala-lang/tree-sitter-vala"
+rev = "dff1b1cf0c80ce625902b90359dbd50be6bfdbde"
+license = "LGPL-2.1-only"

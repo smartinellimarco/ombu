@@ -1,0 +1,12 @@
+names = ["pi"]
+files = ["*.pi", "*.picat"]
+shebangs = ["picat"]
+comments = { line = ["%"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+language-id = "picat"
+
+[grammar]
+name = "picat"
+git = "https://github.com/dlr-ft/tree-sitter-picat"
+rev = "ecb6b07d280f2cef8214bc4b999ad83ac1d9205c"
+license = "MIT"

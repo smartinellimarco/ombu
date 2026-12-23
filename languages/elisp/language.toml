@@ -1,0 +1,9 @@
+files = ["*.el"]
+comments = { line = [";"] }
+pairs = [["(", ")"], ["\"", "\""]]
+
+[grammar]
+name = "elisp"
+git = "https://github.com/Wilfred/tree-sitter-elisp"
+rev = "29b4e49275f4a947ce17c8533bc20a1f97768c70"
+license = "MIT"

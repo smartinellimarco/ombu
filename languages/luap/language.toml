@@ -1,0 +1,6 @@
+
+[grammar]
+name = "luap"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-luap"
+rev = "c134aaec6acf4fa95fe4aa0dc9aba3eacdbbe55a"
+license = "MIT"

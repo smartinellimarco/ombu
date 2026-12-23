@@ -1,0 +1,10 @@
+files = ["*.tact"]
+comments = { line = ["//"] }
+indent = { width = 4, unit = "    " }
+pairs = [["\"", "\""], ["{", "}"], ["(", ")"], ["<", ">"]]
+
+[grammar]
+name = "tact"
+git = "https://github.com/tact-lang/tree-sitter-tact"
+rev = "1c689f0a8bbe5910db628a62bfc26d37f54bf9be"
+license = "MIT"

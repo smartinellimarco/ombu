@@ -1,0 +1,27 @@
+files = [
+    "*.service",
+    "*.automount",
+    "*.device",
+    "*.mount",
+    "*.nspawn",
+    "*.path",
+    "*.scope",
+    "*.slice",
+    "*.socket",
+    "*.swap",
+    "*.target",
+    "*.timer",
+    "systemd/**/*.conf",
+    "*.container",
+    "containers/systemd/**/*.pod",
+    "*.kube",
+    "*.network",
+    "*.volume",
+    "*.build",
+    "*.image",
+]
+comments = { line = ["#"] }
+servers = ["systemd-lsp"]
+
+[grammar]
+of = "ini"

@@ -1,0 +1,69 @@
+names = ["shell", "zsh", "sh"]
+files = [
+    "*.sh",
+    "*.bash",
+    "*.ash",
+    "*.dash",
+    "*.ksh",
+    "*.mksh",
+    "*.zsh",
+    "*.zshenv",
+    "*.zlogin",
+    "*.zlogout",
+    "*.zprofile",
+    "*.zshrc",
+    "*.eclass",
+    "*.ebuild",
+    "*.bazelrc",
+    "*.Renviron",
+    "*.zsh-theme",
+    "*.cshrc",
+    "*.tcshrc",
+    "*.bashrc_Apple_Terminal",
+    "*.zshrc_Apple_Terminal",
+    "i3/config",
+    "sway/config",
+    ".tmux.conf",
+    "tmux.conf",
+    ".sh_history",
+    ".bash_history",
+    ".bash_login",
+    ".bash_logout",
+    ".bash_profile",
+    ".bashrc",
+    ".profile",
+    ".zshenv",
+    ".zlogin",
+    ".zlogout",
+    ".zprofile",
+    ".zshrc",
+    ".zimrc",
+    "APKBUILD",
+    ".bash_aliases",
+    "bash_completion",
+    "bash-completion/completions/*",
+    "bash_completion.d/*",
+    "bin/activate",
+    ".Renviron",
+    ".xprofile",
+    ".xsession",
+    ".xsessionrc",
+    ".yashrc",
+    ".yash_profile",
+    ".hushlogin",
+    ".xinitrc",
+    "xinitrc",
+    ".xserverrc",
+    "xserverrc",
+    "direnvrc",
+]
+shebangs = ["sh", "bash", "dash", "zsh"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["bash-language-server"]
+
+[grammar]
+name = "bash"
+git = "https://github.com/tree-sitter/tree-sitter-bash"
+rev = "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+license = "MIT"

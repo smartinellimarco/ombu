@@ -1,0 +1,6 @@
+files = ["*.nt"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+of = "yaml"

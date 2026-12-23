@@ -1,0 +1,7 @@
+files = ["*.gmi"]
+
+[grammar]
+name = "gemini"
+git = "https://git.sr.ht/~nbsp/tree-sitter-gemini"
+rev = "3cc5e4bdf572d5df4277fc2e54d6299bd59a54b3"
+license = "MIT"

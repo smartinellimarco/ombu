@@ -1,0 +1,8 @@
+names = ["git-cliff"]
+files = ["cliff.toml"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["taplo", "tombi"]
+
+[grammar]
+of = "toml"

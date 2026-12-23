@@ -1,0 +1,7 @@
+files = [".gitlab-ci.yml"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["yaml-language-server", "gitlab-ci-ls"]
+
+[grammar]
+of = "yaml"

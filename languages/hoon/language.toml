@@ -1,0 +1,9 @@
+files = ["*.hoon"]
+comments = { line = ["::"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "hoon"
+git = "https://github.com/urbit-pilled/tree-sitter-hoon"
+rev = "1545137aadcc63660c47db9ad98d02fa602655d0"
+license = "BSD-3-Clause"

@@ -1,0 +1,13 @@
+files = ["*.tsx"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["package.json", "tsconfig.json"]
+servers = ["typescript-language-server"]
+language-id = "typescriptreact"
+
+[grammar]
+name = "tsx"
+git = "https://github.com/tree-sitter/tree-sitter-typescript"
+rev = "75b3874edb2dc714fb1fd77a32013d0f8699989f"
+path = "tsx"
+license = "MIT"

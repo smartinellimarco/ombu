@@ -1,0 +1,11 @@
+files = ["*.robot", "*.resource"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "    " }
+servers = ["robotcode", "robotframework_ls"]
+language-id = "robotframework"
+
+[grammar]
+name = "robot"
+git = "https://github.com/Hubro/tree-sitter-robot"
+rev = "85c0bf63b7146292404974e6b01d3f5cb2c80708"
+license = "ISC"

@@ -1,0 +1,10 @@
+files = ["**/src/*/resources/**/*.conf", "*scalafmt*.conf", "*scalafix*.conf"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+format-on-save = true
+
+[grammar]
+name = "hocon"
+git = "https://github.com/antosha417/tree-sitter-hocon"
+rev = "c390f10519ae69fdb03b3e5764f5592fb6924bcc"
+license = "MIT"

@@ -1,0 +1,11 @@
+files = ["*.ss", "*.scm", "*.sld"]
+shebangs = ["scheme", "guile", "chicken"]
+comments = { line = [";"], block = [["#|", "|#"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""]]
+
+[grammar]
+name = "scheme"
+git = "https://github.com/6cdh/tree-sitter-scheme"
+rev = "d57f35ab002940f83d7451bc87928261a9c8beb2"
+license = "MIT"

@@ -1,0 +1,11 @@
+files = ["*.bicep", "*.bicepparam"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+servers = ["bicep-langserver"]
+format-on-save = true
+
+[grammar]
+name = "bicep"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-bicep"
+rev = "bff59884307c0ab009bd5e81afd9324b46a6c0f9"
+license = "MIT"

@@ -1,0 +1,16 @@
+files = [
+    "*.bb",
+    "*.bbappend",
+    "*.bbclass",
+    "conf/*.conf",
+    "conf/*/*.{inc,conf}",
+    "recipe-*/*/*.inc",
+]
+comments = { line = ["#"] }
+servers = ["bitbake-language-server"]
+
+[grammar]
+name = "bitbake"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-bitbake"
+rev = "9e1af186266318c15899a35cb4f44feb3e1215dc"
+license = "MIT"

@@ -1,0 +1,9 @@
+files = [".woodpecker.yaml", ".woodpecker/*.yaml", ".woodpecker/*.yml"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+servers = ["yaml-language-server"]
+formatter = { command = "yamlfmt", args = ["-"] }
+format-on-save = true
+
+[grammar]
+of = "yaml"
