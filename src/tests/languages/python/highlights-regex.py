@@ -1,7 +1,7 @@
 import re
 
 re_test = re.compile(r"^(?P<year>\d{4}) (?P<day>\d) \w\s{,3}$")
-                                     ^ @string
+                                     ^ @punctuation.bracket
 re_test = re.compile(
     # comment
       ^ @comment.line

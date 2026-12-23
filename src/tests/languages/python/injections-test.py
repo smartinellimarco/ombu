@@ -1,7 +1,7 @@
 import re
 
 re_test = re.compile(r"^(?P<year>\d{4}) (?P<day>\d) \w\s{,3}$")
-                                     ^ @python
+                                     ^ @regex
 re_test = re.compile(
     # comment
       ^ @comment

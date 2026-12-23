@@ -177,8 +177,8 @@
   "continue"
 ] @keyword.control.repeat
 
-(for_statement "in" @keyword.control.repeat)
-(for_in_clause "in" @keyword.control.repeat)
+("in" @keyword.control.repeat
+  (#has-parent? @keyword.control.repeat "for_in_clause" "for_in_loop" "for_statement"))
 
 ; Return
 [
@@ -395,9 +395,8 @@
     (expression_statement
       (string) @string.documentation)))
 
-(type_alias_statement
-  left: (type
-    (identifier) @type))
+((type) @type
+  (#has-parent? @type "type_alias_statement"))
 
 ; `X = TypeVar("X")` / `X = NewType("X", int)`
 ((assignment

@@ -1,7 +1,7 @@
 # TODO: this
   ^^^^ @comment
 re.compile(r"a+")
-              ^ @python
+              ^ @regex
 re.sub("a" "b+", "x+", s)
-             ^ @python
+             ^ @regex
                   ^^ @python

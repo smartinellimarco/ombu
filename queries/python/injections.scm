@@ -8,6 +8,7 @@
     object: (identifier) @_module
     attribute: (identifier) @_name)
   arguments: (argument_list
+    "("
     .
     (comment)*
     .
