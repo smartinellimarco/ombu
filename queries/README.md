@@ -12,7 +12,7 @@ the two projects disagree, or a language has a choice, these are the rules:
 
 - A name is colored for what it is where it is defined, and the same where it is used, as far as one
   file can tell. `locals` carries it from the definition to the use.
-- What is called is a `function`, a `function.method` when it is called on something, and
+- What is called is a `function`, a parameter too, a `function.method` when it is called on something, and
   `function.builtin` when the language brings it.
 - What a type, a struct or an object has is `variable.other.member`, read or written.
 - `self`, `this` and the like are `variable.builtin`.

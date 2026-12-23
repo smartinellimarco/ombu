@@ -53,3 +53,7 @@
 (keyed_element . (literal_element (identifier) @_))
 
 (type_identifier) @local.reference
+
+; What is called is a function, whatever holds it
+(call_expression
+  function: (identifier) @_)

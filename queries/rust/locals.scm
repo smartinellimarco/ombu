@@ -110,3 +110,7 @@
 
 ; == other ==
 (enum_variant (identifier) @_)
+
+; What is called is a function, whatever holds it
+(call_expression
+  function: (identifier) @_)

@@ -70,3 +70,7 @@
 
 (attribute
   attribute: (identifier) @_)
+
+; What is called is a function, whatever holds it
+(call
+  function: (identifier) @_)
