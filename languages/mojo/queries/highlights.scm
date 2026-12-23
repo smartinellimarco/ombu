@@ -5,13 +5,6 @@
 (type
   (identifier) @type)
 
-(type_parameter
-  (type
-    (constrained_type
-      .
-      (type
-        (identifier) @type.parameter))))
-
 ((type
   (identifier) @type.builtin)
   (#any-of? @type.builtin "AnyType"
@@ -23,39 +16,140 @@
   superclasses: (argument_list
     (identifier) @type))
 
-; Keywords
-"fn" @keyword.function
+(class_definition
+  superclasses: (argument_list
+    (conformance
+      (identifier) @type)))
 
-"struct" @keyword.storage.type
+(comptime_definition
+  name: (identifier) @constant)
 
-[
-  "alias"
-  "var"
-] @keyword.storage.type
+((comptime_definition
+  name: (identifier) @type)
+  (#match? @type "^_*[A-Z][a-zA-Z0-9]*[a-z]"))
 
-[
-  "borrowed"
-  "inout"
-  "owned"
-] @keyword.storage.modifier
+"__generator_type" @type.builtin
 
-"raises" @keyword.storage.modifier
+; Parameters
+(parameters
+  (typed_parameter
+    (identifier) @variable.parameter))
 
-(assignment
-  left: (identifier) @constant
-  .
-  "="
-  .
-  (_)
-  (#match? @constant "^[A-Z][A-Z0-9_]*$"))
-
-; Parameters after borrowed, inout and owned
-(typed_parameter
+(receiver
   (identifier) @variable.parameter)
+
+(receiver
+  (list_splat_pattern
+    (identifier) @variable.parameter))
+
+(typed_parameter
+  [
+    (dictionary_splat_pattern
+      (identifier) @variable.parameter)
+    (list_splat_pattern
+      (identifier) @variable.parameter)
+  ])
+
+(type_parameter
+  (keyword_argument
+    name: (identifier) @variable.parameter))
 
 ((typed_parameter
   (identifier) @variable.builtin)
   (#eq? @variable.builtin "self"))
+
+((receiver
+  (identifier) @variable.builtin)
+  (#eq? @variable.builtin "self"))
+
+; What a definition takes when it is compiled
+(comptime_parameters
+  (identifier) @type.parameter)
+
+(comptime_parameters
+  (typed_parameter
+    (identifier) @type.parameter))
+
+(comptime_parameters
+  (typed_parameter
+    (list_splat_pattern
+      (identifier) @type.parameter)))
+
+(comptime_parameters
+  (typed_default_parameter
+    name: (identifier) @type.parameter))
+
+; Keywords
+[
+  "def"
+  "fn"
+] @keyword.function
+
+[
+  "alias"
+  "comptime"
+  "enum"
+  "extension"
+  "struct"
+  "trait"
+  "union"
+  "var"
+] @keyword.storage.type
+
+(assignment
+  "ref" @keyword.storage.modifier)
+
+(for_statement
+  [
+    "mut"
+    "ref"
+  ] @keyword.storage.modifier)
+
+(reference_type
+  "ref" @keyword.storage.modifier)
+
+(convention
+  [
+    "borrowed"
+    "deinit"
+    "imm"
+    "inout"
+    "mut"
+    "out"
+    "owned"
+    "read"
+    "ref"
+    "var"
+  ] @keyword.storage.modifier)
+
+(effect
+  [
+    "abi"
+    "capturing"
+    "escaping"
+    "raises"
+    "register_passable"
+    "thin"
+    "unified"
+  ] @keyword.storage.modifier)
+
+"guard" @keyword.control.conditional
+
+(binding_pattern
+  "ref" @keyword.storage.modifier)
+
+[
+  "__accesses"
+  "none"
+  "where"
+] @keyword
+
+(accesses
+  [
+    "imm"
+    "mut"
+    "read"
+  ] @keyword.storage.modifier)
 
 (function_definition
   name: (identifier) @constructor
@@ -65,3 +159,18 @@
   function: (identifier) @function.builtin)
   (#any-of? @function.builtin "abort"
     "bitcast" "constrained" "debug_assert" "isa" "len" "print" "range" "rebind" "simdwidthof" "sizeof"))
+
+(implicit_member
+  attribute: (identifier) @type.enum.variant)
+
+(member_pattern
+  (identifier) @type.enum.variant)
+
+(case_definition
+  name: (identifier) @type.enum.variant)
+
+; `x^` gives x away
+(transfer
+  "^" @operator)
+
+(comptime_separator) @operator

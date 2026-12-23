@@ -8,6 +8,6 @@ format-on-save = true
 
 [grammar]
 name = "mojo"
-git = "https://github.com/lsh/tree-sitter-mojo"
-rev = "3d7c53b8038f9ebbb57cd2e61296180aa5c1cf64"
+git = "https://github.com/tree-sitter/tree-sitter-python"
+rev = "293fdc02038ee2bf0e2e206711b69c90ac0d413f"
 license = "MIT"

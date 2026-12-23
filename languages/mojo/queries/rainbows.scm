@@ -1,6 +1,10 @@
 ; inherits: python
 
 [
-  (function_definition "[")
-  (parameter_list)
+  (accesses)
+  (captures)
+  (comptime_parameters)
+  (effect "(")
+  (member_pattern)
+  (origin)
 ] @rainbow.scope
