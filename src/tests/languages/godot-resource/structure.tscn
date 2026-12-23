@@ -1,0 +1,20 @@
+; a
+^^^ @comment.around
+^^^ @comment.inside
+[node name="b" type="C"]
+^ @class.around +1
+^ @definition.struct +1
+^ @fold +1
+      ^^^^^^^^ @parameter.around
+           ^^^ @name
+           ^^^ @parameter.inside
+               ^^^^^^^^ @parameter.around
+                    ^^^ @parameter.inside
+d = [1, 2]
+^^^^^^^^^^ @class.inside
+^^^^^^^^^^ @entry.around
+    ^^^^^^ @entry.inside
+     ^ @entry.inside
+     ^^ @entry.around
+        ^ @entry.around
+        ^ @entry.inside

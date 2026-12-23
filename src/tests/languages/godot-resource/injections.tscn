@@ -1,0 +1,9 @@
+; TODO
+  ^^^^ @comment
+[sub_resource type="Shader" id="2"]
+code = "shader_type spatial;
+void fragment() {}"
+^^^^ @glsl
+[sub_resource type="GDScript" id="3"]
+script/source = "func a(): pass"
+                 ^^^^ @gdscript

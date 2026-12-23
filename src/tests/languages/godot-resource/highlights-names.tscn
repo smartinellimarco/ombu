@@ -1,0 +1,26 @@
+; note
+^^^^^^ @comment.line
+[gd_scene load_steps=2 uid="uid://abc"]
+^ @punctuation.bracket
+ ^^^^^^^^ @tag
+          ^^^^^^^^^^ @attribute
+                    ^ @operator
+                     ^ @constant.numeric.integer
+                           ^^^^^^^^^^^ @string
+[ext_resource type="Script" path="res://a.gd"]
+                   ^^^^^^^^ @type
+                                 ^^^^^^^^^^^^ @string.special.path
+[node name="Main"]
+position = Vector2(1.5, -2)
+^^^^^^^^ @variable.other.member
+           ^^^^^^^ @constructor
+                   ^^^ @constant.numeric.float
+visible = false
+          ^^^^^ @constant.builtin.boolean
+a/b = { "a": [1, null], "b": &"x" }
+^^^ @variable.other.member
+        ^^^ @variable.other.member
+           ^ @punctuation.delimiter
+               ^ @punctuation.delimiter
+                 ^^^^ @constant.builtin
+                             ^^^^ @string.special.symbol
