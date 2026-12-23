@@ -1,0 +1,13 @@
+module a {
+  struct B {
+    C d = [
+      1,
+      2
+    ];
+  };
+
+  /// e
+  union F {
+    G h;
+  };
+};

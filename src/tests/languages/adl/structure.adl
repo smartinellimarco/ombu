@@ -1,0 +1,26 @@
+module a {
+^ @definition.module +6
+       ^ @name
+  // b
+  ^^^^ @comment.around
+  ^^^^ @comment.inside
+  struct C {
+  ^ @class.around +3
+  ^ @definition.struct +3
+  ^ @fold +3
+         ^ @name
+    D<E, F> g = [1, 2];
+    ^ @class.inside +1
+    ^^^^^^^^^^^^^^^^^^^ @entry.around
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^ @parameter.around
+         ^ @parameter.inside
+                ^^^^^^ @entry.inside
+                 ^ @entry.inside
+                 ^^ @entry.around
+                    ^ @entry.around
+                    ^ @entry.inside
+    H i;
+  };
+};

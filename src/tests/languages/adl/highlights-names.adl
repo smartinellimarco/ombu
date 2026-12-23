@@ -1,0 +1,53 @@
+// c
+^^^^ @comment.line
+/// doc
+^^^^^^^ @comment.line.documentation
+@Ann { "a": 1 }
+^ @attribute
+ ^^^ @attribute
+     ^ @punctuation.bracket
+       ^^^ @variable.other.member
+            ^ @constant.numeric.integer
+module a.b {
+^^^^^^ @keyword.control.import
+       ^^^ @namespace
+  import c.d;
+  ^^^^^^ @keyword.control.import
+         ^^^ @type
+  import c.D.*;
+         ^^^ @namespace
+            ^^ @operator
+  struct S<T> {
+  ^^^^^^ @keyword.storage.type
+         ^ @type
+          ^ @punctuation.bracket
+    @X true
+       ^^^^ @constant.builtin.boolean
+    String a = "x\n";
+    ^^^^^^ @type.builtin
+           ^ @variable.other.member
+             ^ @operator
+               ^^ @string
+                 ^^ @constant.character.escape
+    Vector<T> b;
+    ^^^^^^ @type.builtin
+           ^ @type
+    c.D e = [1, null, 2.5];
+    ^^^ @type
+                ^^^^ @constant.builtin
+                      ^^^ @constant.numeric.float
+  };
+  union U { Void v; };
+  ^^^^^ @keyword.storage.type
+  type A = Int64;
+  ^^^^ @keyword.storage.type
+       ^ @type
+  newtype N<T> = Vector<T> = [];
+  ^^^^^^^ @keyword.storage.type
+  annotation S X 1;
+  ^^^^^^^^^^ @keyword.storage.type
+             ^ @type
+  annotation S::a X 1;
+             ^ @type
+              ^^ @punctuation.delimiter
+};
