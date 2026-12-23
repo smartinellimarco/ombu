@@ -263,9 +263,9 @@ fn displaced(text: &Rope, at: usize, (rows, columns): (isize, isize)) -> usize {
     let row = text.byte_to_line_idx(at, LineType::LF);
     let column = at - text.line_to_byte_idx(row, LineType::LF);
     let row = row.saturating_add_signed(rows).min(text.len_lines(LineType::LF) - 1);
-    let at = text.line_to_byte_idx(row, LineType::LF) + column;
+    let column = column.saturating_add_signed(columns).min(text.line(row, LineType::LF).len());
 
-    text.floor_char_boundary(at.saturating_add_signed(columns).min(text.len()))
+    text.floor_char_boundary(text.line_to_byte_idx(row, LineType::LF) + column)
 }
 
 fn is(node: Node, kinds: &[String]) -> bool {

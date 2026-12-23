@@ -52,6 +52,7 @@ fn every_filter_keeps_what_it_says_and_its_not_the_rest() {
         (r#"((number) @n (#any-of? @n "1" "3"))"#, vec!["n:1", "n:3"]),
         (r#"((number) @n (#not-match? @n "[12]"))"#, vec!["n:3"]),
         (r#"((table_constructor) @t (#offset! @t 0 2 -1 11))"#, vec!["t:g(2)"]),
+        (r#"((table_constructor) @t (#offset! @t 1 -100 0 0))"#, vec!["t:  3 }"]),
     ];
 
     for (source, expected) in cases {
