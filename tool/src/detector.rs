@@ -19,6 +19,15 @@ struct Rule {
     language: String,
     glob: GlobMatcher,
     contains: Option<Regex>,
+    lacks: Option<Regex>,
+}
+
+impl Rule {
+    fn is_of(&self, path: &str, head: &str) -> bool {
+        self.glob.is_match(path)
+            && self.contains.as_ref().is_none_or(|contains| contains.is_match(head))
+            && !self.lacks.as_ref().is_some_and(|lacks| lacks.is_match(head))
+    }
 }
 
 // The start of a file is enough to know it.
@@ -35,8 +44,9 @@ impl Detector {
                 let anywhere = if glob.starts_with('/') { glob.to_string() } else { format!("**/{glob}") };
                 let glob = GlobBuilder::new(&anywhere).literal_separator(true).build().with_context(|| name.clone())?;
                 let contains = file.contains().map(Regex::new).transpose().with_context(|| name.clone())?;
+                let lacks = file.lacks().map(Regex::new).transpose().with_context(|| name.clone())?;
 
-                rules.push(Rule { language: name.clone(), glob: glob.compile_matcher(), contains });
+                rules.push(Rule { language: name.clone(), glob: glob.compile_matcher(), contains, lacks });
             }
 
             for program in &entry.shebangs {
@@ -53,7 +63,7 @@ impl Detector {
         let head = &text[..text.floor_char_boundary(HEAD)];
 
         for rule in &self.rules {
-            if rule.glob.is_match(path) && rule.contains.as_ref().is_none_or(|contains| contains.is_match(head)) {
+            if rule.is_of(path, head) {
                 return Some(&rule.language);
             }
         }

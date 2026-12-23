@@ -19,7 +19,7 @@ A folder with no `language.toml` has queries that others inherit.
 | Field | What |
 |---|---|
 | `names` | what else the language is called, in lower case: `rs` for `rust` |
-| `files` | globs of its files, from the end of their path. `{ glob = "*.v", contains = "..." }` is only the ones with that regex in their text |
+| `files` | globs of its files, from the end of their path. `{ glob = "*.v", contains = "..." }` is only the ones with that regex in their text, and `lacks` the ones without it |
 | `shebangs` | the programs of a `#!` line that run it, with no version: `python` is `python3.12` too |
 | `comments` | `line`, the signs of a line comment, the usual one first, and `block`, pairs of signs |
 | `indent` | the `unit` of a level and the `width` of a tab |

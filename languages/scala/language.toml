@@ -1,4 +1,7 @@
-files = ["*.scala", "*.sbt", "*.sc", "*.kojo", "*.mill"]
+files = [
+    "*.scala", "*.sbt", "*.kojo", "*.mill",
+    { glob = "*.sc", contains = '(?m)^\s*(import\s+[$`\w]+[.`]|package\s|object\s+\w+|val\s+\w+|(override\s+|private\s+)*def\s+\w+|(sealed|final|case)\s+(abstract\s+)?(class|trait|object)\b)' },
+]
 shebangs = ["scala", "scala-cli"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }

@@ -1,5 +1,8 @@
 names = ["octave", "m"]
-files = ["*.m", "*.matlab"]
+files = [
+    "*.matlab",
+    { glob = "*.m", lacks = '\A\s*(\(\*|%[^\n]*\n)*\s*:-\s*module\b|\A\s*\(\*|\A\s*\w+\s+;' },
+]
 shebangs = ["octave-cli", "matlab", "octave"]
 comments = { line = ["%"] }
 indent = { width = 4, unit = "    " }

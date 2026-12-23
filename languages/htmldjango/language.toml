@@ -1,5 +1,7 @@
 names = ["django", "html+django"]
-files = [{ glob = "*.html", contains = '\{%-?\s*(autoescape|block|comment|csrf_token|cycle|extends|filter|for|if|include|load|macro|now|set|spaceless|trans|url|verbatim|with)\b|\{#.*?#\}' }]
+files = [
+    { glob = "*.html", contains = '\{%\s*(autoescape|block|comment|csrf_token|cycle|extends|filter|for|if|include|load|now|spaceless|trans|url|verbatim|with)\b|\{#.*?#\}', lacks = '\{%-?\s*(macro|set|call|from|do)\b|\{%-|-%\}|\{%-?\s*import\b|\{\{\s*(super|url_for)\(' },
+]
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["(", ")"], ["[", "]"], ["{", "}"], ["%", "%"], ["<", ">"]]

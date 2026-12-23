@@ -1,8 +1,8 @@
 names = ["docker", "containerfile"]
 files = [
-    "*.Dockerfile", "Dockerfile", "Dockerfile.*", "*.dockerfile", "dockerfile", "dockerfile.*",
-    "*.Containerfile", "Containerfile", "Containerfile.*", "*.containerfile", "containerfile",
-    "containerfile.*",
+    "*.Dockerfile", "Dockerfile", "*.dockerfile", "dockerfile", "dockerfile.*", "*.Containerfile",
+    "Containerfile", "Containerfile.*", "*.containerfile", "containerfile", "containerfile.*",
+    { glob = "Dockerfile.*", lacks = '<%|\{%' },
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "  " }

@@ -41,12 +41,18 @@ pub struct Entry {
     pub grammar: Option<Grammar>,
 }
 
-// The files of a glob, or only the ones whose text has something: `contains` is a regex.
+// The files of a glob, or only the ones whose text has something or lacks it: both are a regex.
 #[derive(Deserialize, Serialize)]
 #[serde(untagged, deny_unknown_fields)]
 pub enum Files {
     All(String),
-    With { glob: String, contains: String },
+    With {
+        glob: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        contains: Option<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        lacks: Option<String>,
+    },
 }
 
 // A server, or only some of what it does.
@@ -132,7 +138,14 @@ impl Files {
     pub fn contains(&self) -> Option<&str> {
         match self {
             Files::All(_) => None,
-            Files::With { contains, .. } => Some(contains),
+            Files::With { contains, .. } => contains.as_deref(),
+        }
+    }
+
+    pub fn lacks(&self) -> Option<&str> {
+        match self {
+            Files::All(_) => None,
+            Files::With { lacks, .. } => lacks.as_deref(),
         }
     }
 }

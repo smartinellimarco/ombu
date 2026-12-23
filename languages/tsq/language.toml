@@ -2,7 +2,7 @@ names = ["query", "tree-sitter-query"]
 files = [
     "queries/*.scm", "injections.scm", "highlights.scm", "indents.scm", "textobjects.scm",
     "locals.scm", "tags.scm",
-    { glob = "*.scm", contains = '(?m)[)\]"]\s*@[a-z_][\w.-]*|^\s*\(#[a-z-]+[!?]\s' },
+    { glob = "*.scm", contains = '(?m)[)\]"]\s+@[a-z_][\w.-]*|^\s*\(#[a-z-]+[!?]\s' },
 ]
 comments = { line = [";"] }
 indent = { width = 2, unit = "  " }
