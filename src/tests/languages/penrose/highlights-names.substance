@@ -1,0 +1,21 @@
+Set A, B
+^^^ @type
+    ^ @variable
+Point p := f(A, B)
+^^^^^ @type
+      ^ @variable
+        ^^ @operator
+           ^ @function
+             ^ @variable
+AutoLabel All
+^^^^^^^^^^^^^ @keyword
+Label A $\vec{x}$
+^^^^^ @keyword
+      ^ @variable
+        ^ @punctuation.special
+Point p_i for i in [1, 10] where i % 2 == 0
+          ^^^ @keyword.control.repeat
+                ^^ @keyword.control.repeat
+                    ^ @constant.numeric
+                           ^^^^^ @keyword.control.conditional
+                                   ^ @operator

@@ -1,0 +1,4 @@
+-- TODO
+   ^^^^ @comment
+Label A $\vec{x}$
+         ^^^^ @latex

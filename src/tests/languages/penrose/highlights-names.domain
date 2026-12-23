@@ -1,0 +1,27 @@
+-- note
+^^^^^^^ @comment.line
+type Set
+^^^^ @keyword.storage.type
+     ^^^ @type
+Point <: Set
+^^^^^ @type
+      ^^ @operator
+         ^^^ @type
+constructor f(Set a) -> Point
+^^^^^^^^^^^ @keyword.storage.type
+            ^ @function
+              ^^^ @type
+                  ^ @variable.parameter
+                     ^^ @operator
+                        ^^^^^ @type
+symmetric predicate IsSubset(Set s1, Set s2)
+^^^^^^^^^ @keyword.storage.modifier
+                    ^^^^^^^^ @function
+notation "A ⊂ B" ~ "IsSubset(A, B)"
+^^^^^^^^ @keyword.storage.type
+         ^^^^^^^ @string
+                 ^ @operator
+value x: Point
+^^^^^ @keyword.storage.type
+      ^ @variable
+         ^^^^^ @type

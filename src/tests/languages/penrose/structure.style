@@ -1,0 +1,17 @@
+-- a
+^^^^ @comment.around
+^^^^ @comment.inside
+b {
+^ @name
+^ @class.around +2
+^ @definition.module +2
+  ^ @class.inside +2
+  ^ @fold +2
+  c = d(1, 2)
+  ^^^^^^^^^^^ @entry.around
+      ^^^^^^^ @entry.inside
+        ^ @parameter.inside
+        ^^ @parameter.around
+           ^ @parameter.around
+           ^ @parameter.inside
+}

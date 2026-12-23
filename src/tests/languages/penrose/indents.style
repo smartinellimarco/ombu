@@ -1,0 +1,7 @@
+forall Set x {
+  a = Circle {
+    r: f(
+      1
+    )
+  }
+}

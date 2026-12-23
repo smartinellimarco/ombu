@@ -1,0 +1,42 @@
+canvas {
+^^^^^^ @label
+  width = 800
+  ^^^^^ @variable.other.member
+        ^ @operator
+          ^^^ @constant.numeric
+}
+forall Set x; Set y
+^^^^^^ @keyword.control.repeat
+       ^^^ @type
+           ^ @variable
+where IsSubset(x, y) as e; x has label {
+^^^^^ @keyword.control.conditional
+      ^^^^^^^^ @function
+                     ^^ @keyword
+                             ^^^ @keyword.operator
+                                 ^^^^^ @keyword
+  shape x.icon = Circle {
+  ^^^^^ @type
+        ^ @variable
+          ^^^^ @variable.other.member
+                 ^^^^^^ @type
+    r: 10
+    ^ @variable.other.member
+    fillColor: #ff0000
+               ^^^^^^^ @constant.numeric.integer
+    x: ?
+       ^ @constant.builtin
+  }
+  ensure disjoint(x.icon, y.text) in shapes
+  ^^^^^^ @keyword
+         ^^^^^^^^ @function
+                  ^ @variable
+                    ^^^^ @variable.other.member
+                                  ^^ @keyword
+  layer x.icon above y.icon
+  ^^^^^ @keyword
+               ^^^^^ @keyword.operator
+  override x.icon.r = norm(a) * 2.5
+  ^^^^^^^^ @keyword
+                                ^^^ @constant.numeric
+}
