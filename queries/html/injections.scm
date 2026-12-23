@@ -47,22 +47,31 @@
 
 ((attribute
   (attribute_name) @_name
-  (quoted_attribute_value
-    (attribute_value) @injection.content))
+  [
+    (attribute_value) @injection.content
+    (quoted_attribute_value
+      (attribute_value) @injection.content)
+  ])
   (#eq? @_name "style")
   (#set! injection.language "css"))
 
 ((attribute
   (attribute_name) @_name
-  (quoted_attribute_value
-    (attribute_value) @injection.content))
+  [
+    (attribute_value) @injection.content
+    (quoted_attribute_value
+      (attribute_value) @injection.content)
+  ])
   (#match? @_name "^on[a-z]+$")
   (#set! injection.language "javascript"))
 
 ((attribute
   (attribute_name) @_name
-  (quoted_attribute_value
-    (attribute_value) @injection.content))
+  [
+    (attribute_value) @injection.content
+    (quoted_attribute_value
+      (attribute_value) @injection.content)
+  ])
   (#eq? @_name "pattern")
   (#set! injection.language "regex"))
 
