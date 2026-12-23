@@ -1,0 +1,6 @@
+// TODO
+   ^^^^ @comment
+graph {
+  h [label=<<b>hi</b>>]
+             ^ @html
+}

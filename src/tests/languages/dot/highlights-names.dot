@@ -1,0 +1,30 @@
+// note
+^^^^^^^ @comment.line
+strict digraph G {
+^^^^^^ @keyword.storage.modifier
+       ^^^^^^^ @keyword.storage.type
+               ^ @namespace
+                 ^ @punctuation.bracket
+  rankdir=LR;
+  ^^^^^^^ @attribute
+         ^ @operator
+          ^^ @constant
+            ^ @punctuation.delimiter
+  node [shape=box, label="a"];
+  ^^^^ @keyword.storage.type
+        ^^^^^ @attribute
+              ^^^ @constant
+                         ^^^ @string
+  a -> b:n [w = 1];
+  ^ @variable
+    ^^ @operator
+        ^ @operator
+         ^ @variable.other.member
+                ^ @constant.numeric
+  subgraph cluster_0 { x }
+  ^^^^^^^^ @keyword.storage.type
+           ^^^^^^^^^ @namespace
+  h [label=<<b>hi</b>>]
+           ^ @punctuation.special
+                     ^ @punctuation.special
+}

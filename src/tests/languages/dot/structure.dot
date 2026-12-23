@@ -1,0 +1,18 @@
+// a
+^ @definition.module +5
+^^^^ @comment.around
+^^^^ @comment.inside
+graph b {
+      ^ @name
+        ^ @fold +4
+  subgraph c {
+  ^ @class.around +2
+  ^ @definition.module +2
+           ^ @name
+             ^ @class.inside +2
+             ^ @fold +2
+    d [e=f]
+       ^^^ @entry.around
+         ^ @entry.inside
+  }
+}
