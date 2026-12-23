@@ -1,5 +1,5 @@
 /// Some *text*
-        ^ @markdown
+        ^ @markdown_inline
 // TODO: this
    ^^^^ @comment
 let r = Regex::new(r"a+");

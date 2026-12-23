@@ -6,11 +6,11 @@ re_test = re.compile(
     # comment
       ^ @comment.line
     r"^(?P<year>\d{4}){1}"
-      ^ @string
+      ^ @operator
     # comment
       ^ @comment.line
     r"(?P<day>\d) \w\s{,3}"
-      ^ @string
+      ^ @punctuation.bracket
     # comment
       ^ @comment.line
 )
