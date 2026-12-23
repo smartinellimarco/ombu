@@ -17,3 +17,6 @@ ropey              = { workspace = true }
 streaming-iterator = "0.1.9"
 tree-sitter        = { version = "0.27.3", features = ["wasm"] }
 wasmtime           = { version = "48.0.11", default-features = false }
+
+[dev-dependencies]
+toml = "1.2.3"
