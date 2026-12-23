@@ -1,0 +1,36 @@
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+
+((comment) @injection.content
+  (#set! injection.language "comment"))
+
+; <<~SQL ... SQL
+(heredoc_body
+  [
+    (heredoc_content) @injection.content
+    (interpolation)
+    (escape_sequence)
+  ]+
+  (heredoc_end) @injection.language)
+
+((regex
+  [
+    (string_content) @injection.content
+    (escape_sequence) @injection.content
+    (interpolation)
+  ]+)
+  (#set! injection.language "regex"))
+
+((subshell
+  (string_content) @injection.content)
+  (#set! injection.language "bash"))
+
+((call
+  !receiver
+  method: (identifier) @_method
+  arguments: (argument_list
+    .
+    (string
+      (string_content) @injection.content)
+    .))
+  (#any-of? @_method "exec" "spawn" "system")
+  (#set! injection.language "bash"))
