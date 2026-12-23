@@ -1,0 +1,13 @@
+executable("a") {
+  sources = [
+    "b.cc",
+    "c.cc",
+  ]
+  if (d) {
+    e = f(
+      "g"
+    )
+  } else {
+    h = 1
+  }
+}

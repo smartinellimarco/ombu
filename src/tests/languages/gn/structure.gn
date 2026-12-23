@@ -1,0 +1,17 @@
+# a
+^^^ @comment.around
+^^^ @comment.inside
+executable("b") {
+^^^^^^^^^^^^^^^ @definition.module
+           ^^^ @parameter.around
+           ^^^ @parameter.inside
+            ^ @name
+                ^ @fold +2
+  c = [ "d", "e" ]
+  ^^^^^^^^^^^^^^^^ @entry.around
+      ^^^^^^^^^^^^ @entry.inside
+        ^^^ @entry.inside
+        ^^^^ @entry.around
+             ^^^ @entry.around
+             ^^^ @entry.inside
+}

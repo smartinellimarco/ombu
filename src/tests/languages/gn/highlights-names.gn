@@ -1,0 +1,43 @@
+# c
+^^^ @comment.line
+import("//a.gni")
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^ @string.special.path
+declare_args() { x = false }
+^^^^^^^^^^^^ @function.builtin
+                 ^ @variable
+                   ^ @operator
+                     ^^^^^ @constant.builtin.boolean
+executable("hello") {
+^^^^^^^^^^ @function.builtin
+           ^^^^^^^ @string
+  sources = [ "a.cc", "b.cc" ]
+                      ^^^^^^ @string
+  if (is_win && a.b != 1) {
+  ^^ @keyword.control.conditional
+             ^^ @operator
+                  ^ @variable.other.member
+                    ^^ @operator
+                       ^ @constant.numeric.integer
+    cflags += [ "-W${x}\$" ]
+           ^^ @operator
+                   ^^ @punctuation.special
+                     ^ @variable
+                      ^ @punctuation.special
+                       ^^ @constant.character.escape
+  } else if (!y) {
+    ^^^^ @keyword.control.conditional
+             ^ @operator
+    deps -= [ ":$target_name" ]
+                ^ @punctuation.special
+                 ^^^^^^^^^^^ @variable.builtin
+  }
+}
+foreach(i, list) { print(i, arr[0]) }
+^^^^^^^ @keyword.control.repeat
+                   ^^^^^ @function.builtin
+template("a") { mine("b") { c = invoker.c } }
+^^^^^^^^ @keyword.function
+                ^^^^ @function
+                            ^ @variable
+                                ^^^^^^^ @variable.builtin
