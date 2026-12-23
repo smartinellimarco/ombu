@@ -1,0 +1,11 @@
+( a )
+^^^^^ @comment.around
+^^^^^ @comment.inside
+@b
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+ ^ @name
+  #01 POP
+  ^ @function.inside +1
+  BRK

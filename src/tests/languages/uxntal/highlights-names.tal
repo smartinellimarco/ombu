@@ -1,0 +1,41 @@
+( c )
+^^^^^ @comment.block
+%DBG { #0a18 DEO }
+^ @keyword.directive
+ ^^^ @function.macro
+       ^ @punctuation.special
+        ^^^^ @constant.numeric.integer
+             ^^^ @keyword.operator
+|10 @Console &vector $2
+^ @punctuation.special
+ ^^ @constant.numeric.integer
+    ^ @punctuation.special
+     ^^^^^^^ @label
+             ^ @punctuation.special
+              ^^^^^^ @label
+                     ^ @punctuation.special
+                      ^ @constant.numeric.integer
+|0100 @on-reset
+       ^^^^^^^^ @label
+  ;hello print-str
+  ^ @punctuation.special
+   ^^^^^ @label
+         ^^^^^^^^^ @variable
+  #01 .Zp/x STZ
+       ^^ @namespace
+         ^ @punctuation.delimiter
+          ^ @label
+            ^^^ @keyword.operator
+  &loop LDAk ,&l JCN
+   ^^^^ @label
+        ^^^^ @keyword.operator
+               ^ @label
+                 ^^^ @keyword.operator
+  DBG BRK
+  ^^^ @function.macro
+@hello "Hello 20 00
+       ^^^^^^ @string
+              ^^ @constant.numeric.integer
+~lib/a.tal
+^ @keyword.control.import
+ ^^^^^^^^^ @string.special.path
