@@ -1,0 +1,72 @@
+#define SPEED 7
+^^^^^^^ @keyword.directive
+        ^^^^^ @constant
+              ^ @constant.numeric.integer
+int count = 0;
+^^^ @type.builtin
+    ^^^^^ @variable
+          ^ @operator
+            ^ @constant.numeric.integer
+mutex moving;
+^^^^^ @type.builtin
+      ^^^^^^ @variable
+task main() {
+^^^^ @keyword.function
+     ^^^^ @function
+  SetSensor(SENSOR_1, SENSOR_TOUCH);
+  ^^^^^^^^^ @function
+            ^^^^^^^^ @constant
+                      ^^^^^^^^^^^^ @constant
+  start follow;
+  ^^^^^ @keyword.control
+        ^^^^^^ @function
+  until (SENSOR_1 == 1);
+  ^^^^^ @keyword.control.repeat
+         ^^^^^^^^ @constant
+                  ^^ @operator
+                     ^ @constant.numeric.integer
+  acquire (ACQUIRE_OUT_A) {
+  ^^^^^^^ @keyword.control
+           ^^^^^^^^^^^^^ @constant
+    OnFwd(OUT_A);
+    ^^^^^ @function
+          ^^^^^ @constant
+  } catch {
+    ^^^^^ @keyword.control.exception
+    stop follow;
+    ^^^^ @keyword.control
+         ^^^^^^ @function
+  }
+  monitor (EVENT_MASK(1)) {
+  ^^^^^^^ @keyword.control
+           ^^^^^^^^^^ @function
+                      ^ @constant.numeric.integer
+    Wait(100);
+    ^^^^ @function
+         ^^^ @constant.numeric.integer
+  } catch (EVENT_MASK(1)) {
+    ^^^^^ @keyword.control.exception
+           ^^^^^^^^^^ @function
+                      ^ @constant.numeric.integer
+    PlaySound(SOUND_CLICK);
+    ^^^^^^^^^ @function
+              ^^^^^^^^^^^ @constant
+  }
+  repeat (4) { count++; }
+  ^^^^^^ @keyword.control.repeat
+          ^ @constant.numeric.integer
+               ^^^^^ @variable
+                    ^^ @operator
+}
+void turn(const int &speed) {
+^^^^ @type.builtin
+     ^^^^ @function
+          ^^^^^ @keyword.storage.modifier
+                ^^^ @type.builtin
+                    ^ @operator
+                     ^^^^^ @variable.parameter
+  while (true) { return; }
+  ^^^^^ @keyword.control.repeat
+         ^^^^ @constant.builtin.boolean
+                 ^^^^^^ @keyword.control.return
+}

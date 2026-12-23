@@ -1,0 +1,12 @@
+files = ["*.cu", "*.cuh"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt", "meson.build"]
+servers = ["clangd"]
+formatter = { command = "clang-format", args = ["--assume-filename=a.cu"] }
+
+[grammar]
+name = "cuda"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-cuda"
+rev = "d58080a327756e4d1d16ec329ba7cb2048f6c6cd"
+license = "MIT"

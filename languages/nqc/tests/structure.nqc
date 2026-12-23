@@ -1,0 +1,21 @@
+task main() {
+^ @definition.function +2
+^ @fold +2
+^ @function.around +2
+     ^^^^ @name
+            ^ @function.inside +2
+  start follow;
+}
+
+void turn(int speed) {
+^ @fold +2
+^ @function.around +2
+     ^^^^ @name
+     ^^^^^^^^^^^^^^^ @definition.function
+          ^^^^^^^^^ @parameter.around
+          ^^^^^^^^^ @parameter.inside
+                     ^ @function.inside +2
+  Wait(speed);
+       ^^^^^ @parameter.around
+       ^^^^^ @parameter.inside
+}

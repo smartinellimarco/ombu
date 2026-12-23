@@ -1,0 +1,13 @@
+names = ["hlsli", "cg"]
+files = ["*.hlsl", "*.hlsli", "*.fx", "*.fxh", "*.cginc", "*.ush", "*.usf", "*.compute"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+roots = ["slangdconfig.json"]
+servers = ["slangd"]
+formatter = { command = "clang-format", args = ["--assume-filename=a.hlsl"] }
+
+[grammar]
+name = "hlsl"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-hlsl"
+rev = "bab9111922d53d43668fabb61869bec51bbcb915"
+license = "MIT"

@@ -1,7 +1,12 @@
 ; inherits: c
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
-((preproc_arg) @injection.content
+([
+  (preproc_def
+    value: (preproc_arg) @injection.content)
+  (preproc_function_def
+    value: (preproc_arg) @injection.content)
+]
   (#set! injection.language "cpp")
   (#set! injection.include-children))
 

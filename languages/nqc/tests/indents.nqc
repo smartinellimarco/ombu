@@ -1,0 +1,14 @@
+task main() {
+  int count = 0;
+  while (true) {
+    count++;
+  }
+  monitor (EVENT_MASK(1)) {
+    Wait(100);
+  } catch (EVENT_MASK(1)) {
+    stop follow;
+  }
+  until (count > 3) {
+    Wait(1);
+  }
+}

@@ -31,6 +31,9 @@ args = ["--stdio", "--tsProbeLocations", ".", "--ngProbeLocations", "."]
 command = "ansible-language-server"
 args = ["--stdio"]
 
+[arduino-language-server]
+command = "arduino-language-server"
+
 [asm-lsp]
 command = "asm-lsp"
 

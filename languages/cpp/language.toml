@@ -1,7 +1,7 @@
 names = ["c++", "cc", "hpp", "h"]
 files = [
     "*.cc", "*.hh", "*.c++", "*.cpp", "*.hpp", "*.h", "*.ipp", "*.tpp", "*.cxx", "*.hxx", "*.ixx",
-    "*.txx", "*.ino", "*.C", "*.H", "*.cu", "*.cuh", "*.cppm", "*.h++", "*.ii", "*.inl", ".hpp.in",
+    "*.txx", "*.C", "*.H", "*.cppm", "*.h++", "*.ii", "*.inl", ".hpp.in",
     ".h.in", "*.tcc", "*.mpp", "*.ccm", "*.cxxm", "*.c++m", "*.moc", "*.tlh", ".cling_history",
 ]
 comments = { line = ["//"], block = [["/*", "*/"]] }

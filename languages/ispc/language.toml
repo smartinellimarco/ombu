@@ -1,0 +1,9 @@
+files = ["*.ispc", "*.isph"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "ispc"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-ispc"
+rev = "ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447"
+license = "MIT"

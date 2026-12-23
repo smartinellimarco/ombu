@@ -1,0 +1,6 @@
+// TODO: one
+^^^^^^^^^^^^ @comment
+#define TWICE (2)
+^^^^^^^^^^^^^^^^^ @nqc
+int one;
+^^^^^^^^ @nqc
