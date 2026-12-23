@@ -1,0 +1,10 @@
+<%# note %>
+^^^^^^^^^ @comment.block
+<ul class="<%= a %>">
+           ^^^ @punctuation.special
+                 ^^ @punctuation.special
+<% xs.each do |x| -%>
+^^ @punctuation.special
+                  ^^^ @punctuation.special
+<% end %>
+</ul>

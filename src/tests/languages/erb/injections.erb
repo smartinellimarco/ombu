@@ -1,0 +1,13 @@
+<%# TODO %>
+    ^^^^ @comment
+<ul class="<%= 1 %>">
+ ^^ @html
+               ^ @ruby
+<% xs.each do |x| -%>
+      ^^^^ @ruby
+           ^^ @ruby
+  <li><%= :a %></li>
+          ^^ @ruby
+<% end %>
+   ^^^ @ruby
+</ul>
