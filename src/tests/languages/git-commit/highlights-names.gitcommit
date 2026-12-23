@@ -1,0 +1,32 @@
+feat(parser)!: a thing
+^^^^ @keyword
+    ^ @punctuation.bracket
+     ^^^^^^ @variable.parameter
+           ^ @punctuation.bracket
+            ^ @punctuation.special
+             ^ @punctuation.delimiter
+               ^^^^^^^ @markup.heading
+
+Text.
+
+BREAKING CHANGE: b
+^^^^^^^^^^^^^^^ @keyword
+Signed-off-by: A <a@b.c>
+^^^^^^^^^^^^^ @variable.other.member
+               ^^^^^^^^^ @string
+# Please enter the commit message for your changes. Lines starting
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+            ^^^^ @string.special.symbol
+# Changes to be committed:
+  ^^^^^^^^^^^^^^^^^^^^^^^^ @markup.heading
+#	new file:   a.rs
+  ^^^^^^^^^ @diff.plus
+              ^^^^ @string.special.path
+#	deleted:    b.rs
+  ^^^^^^^^ @diff.minus
+#	renamed:    a -> c
+  ^^^^^^^^ @diff.delta.moved
+                ^^ @punctuation.delimiter
