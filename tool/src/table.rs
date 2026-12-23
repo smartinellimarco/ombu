@@ -37,16 +37,6 @@ pub struct Entry {
     pub text_width: Option<u32>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub rulers: Vec<u32>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub soft_wrap: Option<toml::Table>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub word_completion: Option<toml::Table>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub persistent_diagnostic_sources: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub code_actions_on_save: Vec<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub debugger: Option<toml::Table>,
     #[serde(skip_serializing)]
     pub grammar: Option<Grammar>,
 }

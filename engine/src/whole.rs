@@ -1,4 +1,7 @@
+use std::ops::Range;
+
 use ropey::Rope;
+use tree_sitter::Node;
 
 use crate::Syntax;
 use crate::injections::Injection;
@@ -24,6 +27,56 @@ impl Syntax {
 
         out
     }
+
+    // What a grammar couldn't read, and which one: the text an error has with no node that made sense of it,
+    // and the places where something is missing.
+    #[doc(hidden)]
+    pub fn unread(&self) -> Vec<(&str, Range<usize>)> {
+        let mut out = Vec::new();
+
+        for layer in &self.layers {
+            for stretch in errors(layer.tree.root_node()) {
+                out.push((layer.name.as_str(), stretch));
+            }
+        }
+
+        out
+    }
+}
+
+// A tree can be as deep as its text is long, so it isn't walked by a function that calls itself.
+fn errors(root: Node) -> Vec<Range<usize>> {
+    let mut out = Vec::new();
+    let mut todo = vec![root];
+
+    while let Some(node) = todo.pop() {
+        if node.is_missing() {
+            out.push(node.byte_range());
+        }
+
+        if !node.has_error() {
+            continue;
+        }
+
+        let mut at = node.start_byte();
+
+        for child in node.children(&mut node.walk()) {
+            let is_loose = child.child_count() == 0 && !child.is_extra();
+
+            if node.is_error() && !is_loose {
+                out.push(at..child.start_byte());
+                at = child.end_byte();
+            }
+
+            todo.push(child);
+        }
+
+        if node.is_error() {
+            out.push(at..node.end_byte());
+        }
+    }
+
+    out
 }
 
 // A query over the whole can have more matches open than it is let, and then it is the one that is

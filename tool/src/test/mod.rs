@@ -5,15 +5,15 @@ mod rainbows;
 mod structure;
 mod typed;
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, mpsc};
-use std::time::Duration;
+use std::sync::{Arc, Mutex};
 
 use anyhow::{Result, bail};
 use ombu::Syntax;
 use ropey::Rope;
 
+use crate::each::each;
 use crate::library::Library;
 use crate::root;
 use crate::table::Table;
@@ -27,7 +27,6 @@ pub struct Tests {
 }
 
 const KINDS: &[&str] = &["highlights", "injections", "locals", "indents", "folds", "textobjects", "tags", "rainbows"];
-const HANGS: Duration = Duration::from_secs(10);
 
 impl Tests {
     fn reading(&self, language: &str, text: &Rope) {
@@ -35,43 +34,19 @@ impl Tests {
     }
 }
 
-// Runs a test over many languages at once. The scanner of a grammar can go round forever and nothing
-// stops it, so the threads are left alone: the languages that say nothing for a while are the ones
-// that hang.
+// Runs a test over many languages.
 pub fn over(table: Table, names: Vec<String>, test: fn(&Tests, &str) -> Result<Vec<String>>) -> Result<()> {
     let tests = Arc::new(Tests { library: Library::new(table, root().join("grammars")), reading: Mutex::default() });
-    let mut left = BTreeSet::from_iter(names.clone());
-    let todo = Arc::new(Mutex::new(names));
-    let (done, finished) = mpsc::channel();
+    let its = tests.clone();
+    let (said, hang) =
+        each(names, move |language| test(&its, language).unwrap_or_else(|e| vec![format!("{language}: {e:#}")]))?;
+    let mut wrong = said.concat();
 
-    for _ in 0..std::thread::available_parallelism()?.get() {
-        let (tests, todo, done) = (tests.clone(), todo.clone(), done.clone());
+    for language in hang {
+        let reading = tests.reading.lock().unwrap();
+        let text = reading.get(&language).map(Rope::to_string).unwrap_or_default();
 
-        std::thread::spawn(move || {
-            loop {
-                let Some(language) = todo.lock().unwrap().pop() else { break };
-                let wrong = test(&tests, &language).unwrap_or_else(|e| vec![format!("{language}: {e:#}")]);
-
-                if done.send((language, wrong)).is_err() {
-                    break;
-                }
-            }
-        });
-    }
-
-    let mut wrong = Vec::new();
-
-    while !left.is_empty() {
-        let Ok((language, said)) = finished.recv_timeout(HANGS) else { break };
-
-        left.remove(&language);
-        wrong.extend(said);
-    }
-
-    for language in left {
-        if let Some(text) = tests.reading.lock().unwrap().get(&language) {
-            wrong.push(format!("{language} hangs on\n{text}"));
-        }
+        wrong.push(format!("{language} hangs on\n{text}"));
     }
 
     if !wrong.is_empty() {

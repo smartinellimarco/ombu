@@ -163,6 +163,12 @@ local n = 1
     cargo run --release build lua
     cargo run --release test lua
 
+    cargo run --release read ../some-project lua
+
+`read` goes over real code, and says the lines the grammar doesn't read, the ones that aren't where enter would
+leave them, and the words of the language with no color. With no language it is a table of all of them, and
+`which` says the language of each file.
+
 `build` needs git and the [WASI SDK](https://github.com/WebAssembly/wasi-sdk), in the folder the
 variable `WASI_SDK` says. With `ACCEPT=1`, `test` writes in the files what the queries find, to read it in
 the diff.
