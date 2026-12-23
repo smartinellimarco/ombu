@@ -1,0 +1,51 @@
+module a.b
+^^^^^^^^^^ @definition.module
+       ^^^ @name
+// c
+^^^^ @comment.around
+^^^^ @comment.inside
+class D {
+^ @class.around +3
+^ @definition.class +3
+      ^ @name
+        ^ @class.inside +3
+        ^ @fold +3
+  e: Int = 1
+  ^ @name
+  ^^^^^^^^^^ @definition.field
+  ^^^^^^^^^^ @entry.around
+           ^ @entry.inside
+  function f(g, h) = g + h
+  ^^^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+  ^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+           ^ @name
+             ^ @parameter.inside
+             ^^ @parameter.around
+                ^ @parameter.around
+                ^ @parameter.inside
+                     ^^^^^ @function.inside
+}
+i = (j) -> j
+^ @name
+^^^^^^^^^^^^ @definition.variable
+^^^^^^^^^^^^ @entry.around
+    ^^^^^^^^ @entry.inside
+    ^^^^^^^^ @function.around
+     ^ @parameter.around
+     ^ @parameter.inside
+           ^ @function.inside
+k {
+^ @name
+^ @definition.variable +4
+^ @entry.around +4
+  ^ @entry.inside +4
+  ^ @fold +4
+  l = 1
+  ^^^^^ @entry.around
+      ^ @entry.inside
+  ["m"] = 2
+  ^^^^^^^^^ @entry.around
+          ^ @entry.inside
+  "n"
+  ^^^ @entry.around
+}

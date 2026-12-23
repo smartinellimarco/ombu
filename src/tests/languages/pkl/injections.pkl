@@ -1,0 +1,7 @@
+/// **a**
+    ^^^^^ @markdown_inline
+// TODO
+   ^^^^ @comment
+b = Regex("[a-z]+")
+           ^^^^^ @regex
+                ^ @regex

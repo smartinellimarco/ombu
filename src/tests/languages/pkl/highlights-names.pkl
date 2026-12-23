@@ -1,0 +1,97 @@
+/// doc
+^^^^^^^ @comment.line.documentation
+@Deprecated { message = "x" }
+^ @attribute
+ ^^^^^^^^^^ @attribute
+open module foo.bar
+^^^^ @keyword.storage.modifier
+     ^^^^^^ @keyword.storage.type
+            ^^^ @namespace
+extends "a.pkl"
+^^^^^^^ @keyword.control.import
+        ^^^^^^^ @string.special.path
+import "b.pkl" as b
+^^^^^^ @keyword.control.import
+               ^^ @keyword.control.import
+                  ^ @namespace
+// line
+^^^^^^^ @comment.line
+typealias Port = Int(this > 0)
+^^^^^^^^^ @keyword.storage.type
+          ^^^^ @type
+                 ^^^ @type.builtin
+                     ^^^^ @variable.builtin
+abstract class A<T> extends B {
+^^^^^^^^ @keyword.storage.modifier
+         ^^^^^ @keyword.storage.type
+               ^ @type
+                ^ @punctuation.bracket
+                 ^ @type.parameter
+                    ^^^^^^^ @keyword
+                            ^ @type
+  hidden name: String = "x\n\(y)"
+  ^^^^^^ @keyword.storage.modifier
+         ^^^^ @variable.other.member
+                          ^^ @constant.character.escape
+                            ^^ @punctuation.special
+                               ^ @punctuation.special
+  z: Listing<T>? = null
+     ^^^^^^^ @type.builtin
+             ^ @type.parameter
+               ^ @operator
+                   ^^^^ @constant.builtin
+  function f(a: Int, _): b.Id = a is Int && true
+  ^^^^^^^^ @keyword.function
+           ^ @function.method
+             ^ @variable.parameter
+                     ^ @variable.builtin
+                           ^^ @type
+                                  ^^ @keyword.operator
+                                            ^^^^ @constant.builtin.boolean
+}
+p: "a"|"b" = "a"
+      ^ @operator
+             ^^^ @string
+q = new Mapping { ["k"] = 1; [[x == 1]] { y = 2 } }
+    ^^^ @keyword.operator
+        ^^^^^^^ @constructor
+                          ^ @constant.numeric.integer
+                             ^^ @punctuation.bracket
+                                 ^^ @operator
+                                          ^ @variable.other.member
+r { for (i, v in xs) { v } when (a) { 1 } else { 2 } ...xs }
+    ^^^ @keyword.control.repeat
+              ^^ @keyword.control.repeat
+                           ^^^^ @keyword.control.conditional
+                                          ^^^^ @keyword.control.conditional
+                                                     ^^^ @operator
+s = if (a) 1.5 else let (b = 2) b
+    ^^ @keyword.control.conditional
+           ^^^ @constant.numeric.float
+               ^^^^ @keyword.control.conditional
+                    ^^^ @keyword.storage.type
+t = (x) -> x.map((it) -> it.foo())
+     ^ @variable.parameter
+        ^^ @operator
+             ^^^ @function.method
+                            ^^^ @function.method
+v = read("env:X") ?? throw("no")
+    ^^^^ @function.builtin
+                  ^^ @operator
+                     ^^^^^ @function.builtin
+w = super.foo + module.baz + outer.q
+    ^^^^^ @variable.builtin
+          ^^^ @variable.other.member
+                ^^^^^^ @variable.builtin
+                             ^^^^^ @variable.builtin
+x = xs[0]!! |> f
+         ^^ @operator
+            ^^ @operator
+               ^ @function
+local function g(n) = n as Int
+^^^^^ @keyword.storage.modifier
+               ^ @function
+                      ^ @variable.parameter
+                        ^^ @keyword.operator
+y = List(1)
+    ^^^^ @constructor
