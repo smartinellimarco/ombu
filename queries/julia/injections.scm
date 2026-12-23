@@ -1,0 +1,90 @@
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+
+([
+  (line_comment)
+  (block_comment)
+] @injection.content
+  (#set! injection.language "comment"))
+
+((string_literal
+  (content) @injection.content)
+  .
+  [
+    (abstract_definition)
+    (assignment)
+    (const_statement)
+    (function_definition)
+    (macro_definition)
+    (module_definition)
+    (open_tuple)
+    (primitive_definition)
+    (struct_definition)
+  ]
+  (#set! injection.language "markdown")
+  (#set! injection.combined))
+
+([
+  (source_file
+    (string_literal
+      (content) @injection.content)
+    .
+    [
+      (call_expression)
+      (identifier)
+      (unary_expression)
+    ])
+  (block
+    (string_literal
+      (content) @injection.content)
+    .
+    [
+      (call_expression)
+      (identifier)
+      (unary_expression)
+    ])
+]
+  (#set! injection.language "markdown")
+  (#set! injection.combined))
+
+((macrocall_expression
+  (macro_identifier
+    (identifier) @_name)
+  [
+    (macro_argument_list
+      .
+      (string_literal
+        (content) @injection.content))
+    (argument_list
+      .
+      (string_literal
+        (content) @injection.content))
+  ])
+  (#eq? @_name "doc")
+  (#set! injection.language "markdown")
+  (#set! injection.combined))
+
+((command_literal
+  (content) @injection.content)
+  (#set! injection.language "bash")
+  (#set! injection.combined))
+
+((prefixed_string_literal
+  prefix: (identifier) @_prefix
+  (content) @injection.content)
+  (#eq? @_prefix "r")
+  (#set! injection.language "regex")
+  (#set! injection.combined))
+
+((prefixed_string_literal
+  prefix: (identifier) @_prefix
+  (content) @injection.content)
+  (#eq? @_prefix "md")
+  (#set! injection.language "markdown")
+  (#set! injection.combined))
+
+; html"..."
+((prefixed_string_literal
+  prefix: (identifier) @injection.language
+  (content) @injection.content)
+  (#any-of? @injection.language "html" "js" "json" "sql" "toml")
+  (#set! injection.combined))
