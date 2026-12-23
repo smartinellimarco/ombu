@@ -1,0 +1,100 @@
+-- c
+^^^^ @comment.line
+structural type Tree a = Leaf | Node a (Tree a)
+^^^^^^^^^^ @keyword.storage.modifier
+           ^^^^ @keyword.storage.type
+                ^^^^ @type
+                     ^ @type.parameter
+                       ^ @operator
+                         ^^^^ @type.enum.variant
+                              ^ @operator
+                                ^^^^ @type.enum.variant
+unique type base.Option a = { name : Text, age : Nat }
+^^^^^^ @keyword.storage.modifier
+            ^^^^^ @namespace
+                              ^^^^ @variable.other.member
+                                   ^ @punctuation.delimiter
+                                     ^^^^ @type
+use base List
+^^^ @keyword.control.import
+    ^^^^ @namespace
+structural ability Store a where
+           ^^^^^^^ @keyword.storage.type
+                   ^^^^^ @type
+                           ^^^^^ @keyword
+  get : {Store a} a
+  ^^^ @function
+         ^^^^^ @type
+  put : a ->{Store a} ()
+          ^^ @operator
+                      ^^ @constant.builtin
+
+factorial : Nat -> Nat
+^^^^^^^^^ @function
+            ^^^ @type
+factorial n = if n == 0 then 1 else n * factorial (n - 1)
+^^^^^^^^^ @function
+          ^ @variable.parameter
+              ^^ @keyword.control.conditional
+                   ^^ @operator
+                      ^ @constant.numeric.integer
+                        ^^^^ @keyword.control.conditional
+                               ^^^^ @keyword.control.conditional
+                                        ^^^^^^^^^ @function
+
+List.map : (a ->{e} b) -> [a] ->{e} [b]
+^^^^^ @namespace
+     ^^^ @function
+List.map f xs =
+     ^^^ @function
+         ^ @variable.parameter
+  go acc = cases
+  ^^ @function
+           ^^^^^ @keyword.control.conditional
+    [] -> acc
+    x +: xs | x > 1 -> go (acc :+ f x) xs
+    ^ @variable
+      ^^ @operator
+                       ^^ @function
+                                  ^ @variable.parameter
+             | otherwise -> acc
+               ^^^^^^^^^ @keyword.control.conditional
+  go [] xs
+
+answer = 1.5
+^^^^^^ @variable
+         ^^^ @constant.numeric.float
+g x =
+^ @function
+  ^ @variable.parameter
+  let
+  ^^^ @keyword
+    a = "x"
+        ^^^ @string
+  match x with
+  ^^^^^ @keyword.control.conditional
+          ^^^^ @keyword.control.conditional
+    Some y -> y
+    ^^^^ @type.enum.variant
+    _ -> ?c
+    ^ @variable.builtin
+         ^^ @constant.character
+  handle !x with cases
+  ^^^^^^ @keyword
+         ^ @operator
+          ^ @variable.parameter
+            ^^^^ @keyword
+    { get -> k } -> k 1
+  do
+  ^^ @keyword
+    List.map (y -> y) [1]
+         ^^^ @function
+              ^ @variable.parameter
+  a && true
+    ^^ @operator
+       ^^^^ @constant.builtin.boolean
+
+> foo 1
+^ @keyword.directive
+test> bar = check (1 == 1)
+^^^^^ @keyword.directive
