@@ -283,7 +283,6 @@ v = { git = "https://github.com/vlang/v-analyzer", rev = "1edcc6f0a634c6943cbd9d
 vala = { git = "https://github.com/vala-lang/tree-sitter-vala", rev = "dff1b1cf0c80ce625902b90359dbd50be6bfdbde" }
 varlink = { git = "https://github.com/bachorp/tree-sitter-varlink", rev = "a80ecffda60b28612cbda652e38d97c1d8b90568" }
 vento = { git = "https://github.com/ventojs/tree-sitter-vento", rev = "edd6596d4b0f392b87fc345dc26d84a6c32f7059" }
-verilog = { git = "https://github.com/tree-sitter/tree-sitter-verilog", rev = "4457145e795b363f072463e697dfe2f6973c9a52" }
 vhdl = { git = "https://github.com/jpt13653903/tree-sitter-vhdl", rev = "2c1f70a3d2fdfb5828fb87d11df58822a1d642bd" }
 vhs = { git = "https://github.com/charmbracelet/tree-sitter-vhs", rev = "0c6fae9d2cfc5b217bfd1fe84a7678f5917116db" }
 vim = { git = "https://github.com/tree-sitter-grammars/tree-sitter-vim", rev = "70521bc96d5f09e7ac80effe0d563f45b68cdcfc" }
