@@ -63,7 +63,13 @@ impl Node {
         }
 
         for (i, layer) in self.syntax.layers.iter().enumerate() {
-            if layer.parent == Some(self.layer) && self.syntax.host(i).as_ref() == Some(self) {
+            if layer.parent != Some(self.layer)
+                || !(self.from()..=self.to()).contains(&layer.tree.root_node().start_byte())
+            {
+                continue;
+            }
+
+            if self.syntax.host(i).as_ref() == Some(self) {
                 out.push(self.with(i, layer.tree.root_node()));
             }
         }
