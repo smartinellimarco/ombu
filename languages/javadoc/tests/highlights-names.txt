@@ -1,0 +1,126 @@
+/**
+ * Keeps {@code a < b} and {@literal <x>}, as {@link java.util.List#of(int, String...) the list}
+          ^^^^^ @keyword
+                ^^^^^ @markup.raw.inline
+                            ^^^^^^^^ @keyword
+                                     ^^^ @markup.raw.inline
+                                               ^^^^^ @keyword
+                                                     ^^^^ @namespace
+                                                          ^^^^ @namespace
+                                                               ^^^^ @type
+                                                                    ^^ @function.method
+                                                                       ^^^ @type.builtin
+                                                                            ^^^^^^ @type
+                                                                                  ^^^ @operator
+ * and {@linkplain Store#MAX_SIZE}, {@link #name}, {@link java.base/java.lang.String##usage}, {@value %.2f #MAX}.
+        ^^^^^^^^^^ @keyword
+                   ^^^^^ @type
+                         ^^^^^^^^ @constant
+                                     ^^^^^ @keyword
+                                            ^^^^ @variable.other.member
+                                                    ^^^^^ @keyword
+                                                          ^^^^ @namespace
+                                                               ^^^^ @namespace
+                                                                    ^^^^ @namespace
+                                                                         ^^^^ @namespace
+                                                                              ^^^^^^ @type
+                                                                                      ^^^^^ @markup.link.url
+                                                                                               ^^^^^^ @keyword
+                                                                                                       ^^ @constant.numeric.integer
+                                                                                                         ^ @type
+                                                                                                            ^^^ @constant
+ * {@index store the keeper} {@systemProperty app.home} {@inheritDoc Base} {@docRoot} <p>More <b>text</b>
+    ^^^^^^ @keyword
+           ^^^^^ @string
+                              ^^^^^^^^^^^^^^^ @keyword
+                                              ^^^ @variable.other.member
+                                                  ^^^^ @variable.other.member
+                                                         ^^^^^^^^^^^ @keyword
+                                                                     ^^^^ @type
+                                                                            ^^^^^^^^ @keyword
+                                                                                       ^ @tag
+                                                                                               ^ @tag
+                                                                                                 ^^^^ @markup.bold
+                                                                                                       ^ @tag
+ *
+ * {@snippet lang="java" id=a max=10 :
+    ^^^^^^^^ @keyword
+             ^^^^ @attribute
+                 ^ @operator
+                  ^^^^^^ @string
+                         ^^ @attribute
+                           ^ @operator
+                            ^ @string
+                              ^^^ @attribute
+                                 ^ @operator
+                                  ^^ @constant.numeric.integer
+ *   int a = 1; // one
+     ^^^ @type.builtin
+         ^ @variable
+           ^ @operator
+             ^ @constant.numeric.integer
+                ^^^^^^ @comment.line
+ *   if (a) {
+     ^^ @keyword.control.conditional
+         ^ @variable
+ *     run();
+       ^^^ @function.method
+ *   }
+ * }
+ * @param <T> the type of a value
+   ^^^^^^ @keyword
+           ^ @type.parameter
+ * @param name the {@code name}
+   ^^^^^^ @keyword
+          ^^^^ @variable.parameter
+                    ^^^^^ @keyword
+                          ^^^^ @markup.raw.inline
+ * @return {@return the name}
+   ^^^^^^^ @keyword
+            ^^^^^^^ @keyword
+ * @throws IllegalStateException when it is closed
+   ^^^^^^^ @keyword
+           ^^^^^^^^^^^^^^^^^^^^^ @type
+ * @exception java.io.IOException too
+   ^^^^^^^^^^ @keyword
+              ^^^^ @namespace
+                   ^^ @namespace
+                      ^^^^^^^^^^^ @type
+ * @see Store#Store(String name, int[] sizes)
+   ^^^^ @keyword
+        ^^^^^ @type
+              ^^^^^ @constructor
+                    ^^^^^^ @type
+                           ^^^^ @variable.parameter
+                                 ^^^ @type.builtin
+                                       ^^^^^ @variable.parameter
+ * @see "A book"
+   ^^^^ @keyword
+        ^^^^^^^^ @string
+ * @see <a href="https://a.b">the site</a>
+   ^^^^ @keyword
+         ^ @tag
+           ^^^^ @attribute
+                ^ @string
+                 ^^^^^^^^^^^ @markup.link.url
+                            ^ @string
+                              ^^^^^^^^ @markup.link.text
+                                        ^ @tag
+ * @since 1.2
+   ^^^^^^ @keyword
+ * @spec https://a.b/c The spec
+   ^^^^^ @keyword
+         ^^^^^^^^^^^^^ @markup.link.url
+ * @serialField size Integer how many
+   ^^^^^^^^^^^^ @keyword
+                ^^^^ @variable.other.member
+                     ^^^^^^^ @type
+ * @serial include
+   ^^^^^^^^^^^^^^^ @keyword
+ * @provides app.Service what
+   ^^^^^^^^^ @keyword
+             ^^^ @namespace
+                 ^^^^^^^ @type
+ * @apiNote a note
+   ^^^^^^^^ @keyword
+ */

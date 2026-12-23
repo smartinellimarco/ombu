@@ -1,0 +1,5 @@
+/** {@link Store#of(int, String...)} */
+                    ^^^ @parameter.inside
+                    ^^^^ @parameter.around
+                         ^^^^^^^^^ @parameter.around
+                         ^^^^^^^^^ @parameter.inside

@@ -1,0 +1,21 @@
+/// Keeps *the* `value`, as {@link Store#of} says.
+           ^^^ @markup.italic
+                 ^^^^^ @markup.raw.inline
+                             ^^^^^ @keyword
+                                   ^^^^^ @type
+                                         ^^ @variable.other.member
+///
+/// ```
+/// @a b
+/// ```
+/// @param name the {@code name}
+    ^^^^^^ @keyword
+           ^^^^ @variable.parameter
+                     ^^^^^ @keyword
+                           ^^^^ @markup.raw.inline
+///   more of http://a.b/c it
+/// @return b /// and *c* /// @throws App d /
+    ^^^^^^^ @keyword
+                       ^ @markup.italic
+                              ^^^^^^^ @keyword
+                                      ^^^ @type

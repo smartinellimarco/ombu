@@ -1,0 +1,68 @@
+%d of %5.1f%% in %-08lld, %+-5s and %*.*f
+^ @punctuation.special
+ ^ @type
+       ^^^ @constant.numeric.integer
+          ^ @type
+           ^^ @constant.character.escape
+                  ^^ @operator
+                    ^ @constant.numeric.integer
+                     ^^^ @type
+                           ^^ @operator
+                             ^ @constant.numeric.integer
+                              ^ @type
+                                     ^^^ @constant.numeric.integer
+                                        ^ @type
+0x%#08x %'.2f %zu %I64d %w32d % d %hhu %c%c
+   ^^ @operator
+     ^ @constant.numeric.integer
+      ^ @type
+         ^ @operator
+          ^^ @constant.numeric.integer
+            ^ @type
+               ^^ @type
+                   ^^^^ @type
+                         ^^^^ @type
+                                ^ @type
+                                   ^^^ @type
+                                        ^ @type
+                                          ^ @type
+%1$s %2$*3$d %<tY %(name)s %(%F)T %,(.2f
+ ^^ @variable.parameter
+   ^ @type
+      ^^ @variable.parameter
+        ^^^ @constant.numeric.integer
+           ^ @type
+              ^ @variable.parameter
+               ^^ @type
+                   ^^^^^^ @variable.parameter
+                         ^ @type
+                            ^^^^ @variable.parameter
+                                ^ @type
+                                   ^^ @operator
+                                     ^^ @constant.numeric.integer
+                                       ^ @type
+%[^,],%*[0-9] %'*10s
+ ^^^^ @string.regexp
+       ^ @constant.numeric.integer
+        ^^^^^ @string.regexp
+               ^ @operator
+                ^^^ @constant.numeric.integer
+                   ^ @type
+sure at 100%) or 100%
+           ^ !punctuation.special
+                  ^ !punctuation.special
+%05d %02x:%02X %(d %(5d
+ ^ @operator
+  ^ @constant.numeric.integer
+   ^ @type
+      ^ @operator
+       ^ @constant.numeric.integer
+        ^ @type
+           ^ @operator
+            ^ @constant.numeric.integer
+             ^ @type
+                ^ @operator
+                 ^ @type
+                    ^ @operator
+                     ^ @constant.numeric.integer
+                      ^ @type

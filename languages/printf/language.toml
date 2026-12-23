@@ -1,0 +1,5 @@
+[grammar]
+name = "printf"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-printf"
+rev = "ec4e5674573d5554fccb87a887c97d4aec489da7"
+license = "ISC"

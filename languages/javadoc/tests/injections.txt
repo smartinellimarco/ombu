@@ -1,0 +1,29 @@
+/**
+^^^ @javadoc
+ * An <b>html</b> {@value %d #MAX}
+ ^^ @javadoc
+   ^^^^^^^^^^^^^^^ @html
+                  ^^^^^^^^ @javadoc
+                          ^^ @printf
+                             ^^^^^ @javadoc
+ * {@snippet :
+ ^^ @html
+   ^^^^^^^^^^^ @javadoc
+ *   int a = b * 2;
+ ^^ @javadoc
+     ^^^^^^^^^^^^^^ @java
+ *   while (a) { run(); }
+ ^^ @javadoc
+     ^^^^^^^^^^^^^^^^^^^^ @java
+ * }
+ ^^^ @javadoc
+ * {@snippet lang="properties" :
+ ^^ @html
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @javadoc
+ * a=1
+ ^^ @javadoc
+   ^^^ @properties
+ * }
+ ^^^ @javadoc
+ */
+ ^^ @javadoc
