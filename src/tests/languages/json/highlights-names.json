@@ -1,0 +1,8 @@
+{ "key": "a\n", "b": [1, 1.5, 1e3, true, null] }
+   ^^^ @variable.other.member
+           ^^ @constant.character.escape
+                      ^ @constant.numeric.integer
+                         ^^^ @constant.numeric.float
+                              ^^^ @constant.numeric.float
+                                   ^^^^ @constant.builtin.boolean
+                                         ^^^^ @constant.builtin
