@@ -1,0 +1,23 @@
+; inherits: html
+; From nvim-treesitter (Apache-2.0).
+
+[
+  (conditional)
+  (envoy)
+  (fragment)
+  (livewire)
+  (loop)
+  (once)
+  (php_statement)
+  (section)
+  (stack)
+  (switch)
+  (verbatim)
+] @indent
+
+[
+  (conditional_keyword)
+  (directive_end)
+] @outdent
+
+(php_only) @opaque
