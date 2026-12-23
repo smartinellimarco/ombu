@@ -21,3 +21,26 @@ float4 pixel(Input input) : SV_Target {
                                   ^ @parameter.around
                                   ^ @parameter.inside
 }
+
+cbuffer Camera : register(b0) {
+^ @class.around +2
+^ @definition.struct +2
+^ @fold +2
+        ^^^^^^ @name
+                          ^^ @parameter.around
+                          ^^ @parameter.inside
+                              ^ @class.inside +2
+    float4x4 view;
+}
+
+technique blur {
+^ @definition.module +4
+^ @fold +4
+          ^^^^ @name
+    pass P0 {
+    ^ @fold +2
+        CullMode = NONE;
+        ^^^^^^^^^^^^^^^^ @entry.around
+                   ^^^^ @entry.inside
+    }
+}

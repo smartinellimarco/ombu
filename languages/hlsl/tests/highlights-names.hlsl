@@ -3,28 +3,28 @@
          ^^^^^^^^^^^^^^ @string.special.path
 cbuffer Camera : register(b0) {
 ^^^^^^^ @keyword.storage.type
-        ^^^^^^ @variable
+        ^^^^^^ @type
                  ^^^^^^^^ @attribute
-                          ^^ @variable
+                          ^^ @constant
     float4x4 view;
     ^^^^^^^^ @type.builtin
-             ^^^^ @variable
+             ^^^^ @variable.other.member
     row_major float4x4 projection;
     ^^^^^^^^^ @keyword.storage.modifier
               ^^^^^^^^ @type.builtin
-                       ^^^^^^^^^^ @variable
+                       ^^^^^^^^^^ @variable.other.member
 };
 Texture2D<float4> albedo : register(t0);
 ^^^^^^^^^ @type.builtin
           ^^^^^^ @type.builtin
                   ^^^^^^ @variable
                            ^^^^^^^^ @attribute
-                                    ^^ @variable
+                                    ^^ @constant
 SamplerState linearSampler : register(s0);
 ^^^^^^^^^^^^ @type.builtin
              ^^^^^^^^^^^^^ @variable
                              ^^^^^^^^ @attribute
-                                      ^^ @variable
+                                      ^^ @constant
 RWStructuredBuffer<uint> counts;
 ^^^^^^^^^^^^^^^^^^ @type.builtin
                    ^^^^ @type.builtin

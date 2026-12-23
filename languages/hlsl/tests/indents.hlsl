@@ -20,3 +20,14 @@ float4 pixel(Input input) : SV_Target {
     }
     return color;
 }
+CBUFFER_START(UnityPerMaterial)
+    float4 color;
+CBUFFER_END
+sampler smooth = sampler_state {
+    MipFilter = LINEAR;
+};
+technique blur {
+    pass P0 {
+        VertexShader = compile vs_2_0 vertex();
+    }
+}

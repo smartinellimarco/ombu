@@ -48,15 +48,19 @@
   (call_expression
     function: (identifier) @attribute))
 
+(semantics
+  (argument_list
+    (identifier) @constant))
+
+(semantics
+  (call_expression
+    arguments: (argument_list
+      (identifier) @constant)))
+
 ; In a struct the grammar takes it for the width of a field
 
 (bitfield_clause
   (identifier) @attribute)
-
-; The grammar doesn't read `cbuffer Camera : register(b0)`
-
-((type_identifier) @keyword.storage.type
-  (#any-of? @keyword.storage.type "cbuffer" "tbuffer"))
 
 (hlsl_attribute) @attribute
 
@@ -66,3 +70,39 @@
 (hlsl_attribute
   (call_expression
     function: (identifier) @attribute))
+
+; Buffers, and the effects of Direct3D 9
+
+[
+  "CBUFFER_END"
+  "CBUFFER_START"
+  "GLOBAL_CBUFFER_START"
+  "pass"
+  "Pass"
+  "tbuffer"
+  "technique"
+  "Technique"
+  "technique10"
+  "technique11"
+] @keyword.storage.type
+
+[
+  "compile"
+  "sampler_state"
+] @keyword.operator
+
+(technique_definition
+  name: (identifier) @type)
+
+(pass_definition
+  name: (identifier) @type)
+
+(state_assignment
+  name: (identifier) @variable.other.member)
+
+(state_call
+  function: (identifier) @function.builtin)
+
+(compile_expression
+  profile: (identifier) @constant.builtin
+  function: (identifier) @function)
