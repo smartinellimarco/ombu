@@ -29,14 +29,16 @@ impl Syntax {
     }
 
     // What a grammar couldn't read, and which one: the text an error has with no node that made sense of it,
-    // and the places where something is missing. A language inside of itself is a piece of one, as the body
+    // and the places where something is missing. A grammar inside of itself reads a piece, as the body
     // of a macro is, and has no more to say than its tokens.
     #[doc(hidden)]
     pub fn unread(&self) -> Vec<(&str, Range<usize>)> {
         let mut out = Vec::new();
 
         for layer in &self.layers {
-            if layer.parent.is_some_and(|parent| self.layers[parent].name == layer.name) {
+            let grammar = layer.tree.language();
+
+            if layer.parent.is_some_and(|parent| self.layers[parent].tree.language().name() == grammar.name()) {
                 continue;
             }
 
