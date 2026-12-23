@@ -1,0 +1,28 @@
+# a
+^^^ @comment.line
+[attr]mine -diff
+^^^^^^ @keyword.directive
+      ^^^^ @function.macro
+           ^ @operator
+            ^^^^ @variable.builtin
+/a*.[!a-z] text=auto eol=lf !foo mine diff=rust
+^ @punctuation.delimiter
+ ^ @string.special.path
+  ^ @string.regexp
+    ^ @punctuation.bracket
+     ^ @operator
+      ^ @string.regexp
+        ^ @string.regexp
+         ^ @punctuation.bracket
+           ^^^^ @variable.builtin
+               ^ @operator
+                ^^^^ @string
+                     ^^^ @variable.builtin
+                         ^^ @string
+                            ^ @operator
+                             ^^^ @variable.other.member
+                                 ^^^^ @function.macro
+                                           ^^^^ @string
+"b\n" binary
+  ^^ @constant.character.escape
+      ^^^^^^ @variable.builtin
