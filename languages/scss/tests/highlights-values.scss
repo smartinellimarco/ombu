@@ -1,0 +1,176 @@
+@forward "config" show defaults, $gap;
+^^^^^^^^ @keyword.control.import
+         ^^^^^^^^ @string
+                  ^^^^ @keyword
+                       ^^^^^^^^ @variable.other.member
+                                 ^^^^ @variable
+@container #{$name} (width >= #{$min}) and (width < map.get($sizes, md)) { a { b: c } }
+^^^^^^^^^^ @keyword.directive
+             ^^^^^ @variable
+                     ^^^^^ @variable.other.member
+                           ^^ @operator
+                                ^^^^ @variable
+                                       ^^^ @keyword.operator
+                                            ^^^^^ @variable.other.member
+                                                  ^ @operator
+                                                    ^^^ @namespace
+                                                        ^^^ @function
+                                                            ^^^^^^ @variable
+                                                                    ^^ @constant.builtin
+                                                                           ^ @tag
+                                                                               ^ @variable.other.member
+                                                                                  ^ @constant.builtin
+@media (width <= variables.$mobile) or ($narrow) { a { b: c } }
+^^^^^^ @keyword.directive
+        ^^^^^ @variable.other.member
+              ^^ @operator
+                 ^^^^^^^^^ @namespace
+                           ^^^^^^^ @variable
+                                    ^^ @keyword.operator
+                                        ^^^^^^^ @variable
+                                                   ^ @tag
+                                                       ^ @variable.other.member
+                                                          ^ @constant.builtin
+@function --half(--of <length>) returns <length> { result: calc(var(--of) / 2); }
+^^^^^^^^^ @keyword.function
+          ^^^^^^ @function
+                 ^^^^ @variable.parameter
+                      ^^^^^^^^ @type
+                                ^^^^^^^ @keyword
+                                        ^^^^^^^^ @type
+                                                   ^^^^^^ @variable.other.member
+                                                           ^^^^ @function
+                                                                ^^^ @function
+                                                                    ^^^^ @variable
+                                                                          ^ @operator
+                                                                            ^ @constant.numeric.integer
+
+@mixin up($breakpoint) {
+^^^^^^ @keyword.function
+       ^^ @function
+          ^^^^^^^^^^^ @variable.parameter
+  @content($breakpoint);
+  ^^^^^^^^ @keyword.directive
+           ^^^^^^^^^^^ @variable.parameter
+}
+
+.sm\:flex, .top#{$variant}-0, .\31 23 {
+ ^^^^^^^^ @label
+            ^^^ @label
+                 ^^^^^^^^ @variable
+                          ^^ @label
+                               ^^^^^^ @label
+  @include up() using ($next) { width: $next; }
+  ^^^^^^^^ @keyword.control.import
+           ^^ @function
+                ^^^^^ @keyword
+                       ^^^^^ @variable.parameter
+                                ^^^^^ @variable.other.member
+                                       ^^^^^ @variable.parameter
+  @include transition(none !important);
+  ^^^^^^^^ @keyword.control.import
+           ^^^^^^^^^^ @function
+                      ^^^^ @constant.builtin
+                           ^^^^^^^^^^ @keyword.storage.modifier
+  &-6 { *zoom: 1; }
+  ^ @variable.builtin
+   ^^ @label
+        ^^^^^ @variable.other.member
+               ^ @constant.numeric.integer
+  &:has(a.primaryLink:hover) > .b { content: "•"; }
+  ^ @variable.builtin
+    ^^^ @attribute
+        ^ @tag
+          ^^^^^^^^^^^ @label
+                      ^^^^^ @attribute
+                             ^ @operator
+                                ^ @label
+                                    ^^^^^^^ @variable.other.member
+                                             ^^^ @string
+  --empty: ;
+  ^^^^^^^ @variable
+  --color-*: initial;
+  ^^^^^^^^^ @variable
+             ^^^^^^^ @constant.builtin
+  filter: alpha(opacity=50) progid:DXImageTransform.Microsoft.gradient(enabled=false);
+  ^^^^^^ @variable.other.member
+          ^^^^^ @function
+                ^^^^^^^ @constant.builtin
+                       ^ @operator
+                        ^^ @constant.numeric.integer
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function
+                                                                       ^^^^^^^ @constant.builtin
+                                                                              ^ @operator
+                                                                               ^^^^^ @constant.builtin.boolean
+  background: url(data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E);
+  ^^^^^^^^^^ @variable.other.member
+              ^^^ @function
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @constant.builtin
+  width:#{$width};
+  ^^^^^ @variable.other.member
+          ^^^^^^ @variable
+  color: red ! important;
+  ^^^^^ @variable.other.member
+         ^^^ @constant.builtin
+             ^^^^^^^^^^^ @keyword.storage.modifier
+  icon: \f26e;
+  ^^^^ @variable.other.member
+        ^^^^^ @constant.builtin
+}
+
+.host /deep/ .child:nth-child(2n + 1 of .odd)[lang="en" i] { a: b }
+ ^^^^ @label
+      ^^^^^^ @operator
+              ^^^^^ @label
+                    ^^^^^^^^^ @attribute
+                              ^^^^^^ @constant.builtin
+                                     ^^ @keyword
+                                         ^^^ @label
+                                              ^^^^ @attribute
+                                                  ^ @operator
+                                                   ^^^^ @string
+                                                        ^ @keyword.storage.modifier
+                                                             ^ @variable.other.member
+                                                                ^ @constant.builtin
+
+@font-face { unicode-range: U+0025-00FF, u+4??; }
+^^^^^^^^^^ @keyword.directive
+             ^^^^^^^^^^^^^ @variable.other.member
+                            ^^^^^^^^^^^ @constant.builtin
+                                         ^^^^^ @constant.builtin
+
+@keyframes #{$prefix}-beat { #{$half}% { a: b } }
+^^^^^^^^^^ @keyword.directive
+             ^^^^^^^ @variable
+                     ^^^^^ @label
+                               ^^^^^ @variable
+                                     ^ @type
+                                         ^ @variable.other.member
+                                            ^ @constant.builtin
+$escapes: ("<", "%3c"), ("#", "%23");
+^^^^^^^^ @variable
+           ^^^ @string
+                ^^^^^ @string
+                         ^^^ @string
+                              ^^^^^ @string
+
+@function scaled($value, $by: 2, $rest...) {
+^^^^^^^^^ @keyword.function
+          ^^^^^^ @function
+                 ^^^^^^ @variable.parameter
+                         ^^^ @variable.parameter
+                              ^ @constant.numeric.integer
+                                 ^^^^^ @variable.parameter
+                                      ^^^ @operator
+  $sum: $value * $by;
+  ^^^^ @variable
+        ^^^^^^ @variable.parameter
+               ^ @operator
+                 ^^^ @variable.parameter
+  @return add($sum, $rest...);
+  ^^^^^^^ @keyword.control.return
+          ^^^ @function
+              ^^^^ @variable
+                    ^^^^^ @variable.parameter
+                         ^^^ @operator
+}

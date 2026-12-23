@@ -351,3 +351,24 @@
 
 (counter_style_statement
   (name) @label)
+
+(parameters
+  [
+    (parameter
+      (variable_name) @variable.parameter)
+    (rest_parameter
+      (variable_name) @variable.parameter)
+  ])
+
+[
+  ">>>"
+  "/deep/"
+] @operator
+
+(attribute_flag) @keyword.storage.modifier
+
+[
+  "using"
+  "returns"
+  "of"
+] @keyword

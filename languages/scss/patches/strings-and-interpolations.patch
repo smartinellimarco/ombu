@@ -1,0 +1,51 @@
+diff --git a/src/scanner.c b/src/scanner.c
+index 15765f6..9390e3d 100644
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -65,7 +65,7 @@ void tree_sitter_scss_external_scanner_deserialize(void *p, const char *b, unsig
+ }
+ 
+ static bool scan_for_string_segment(TSLexer *lexer, char delimiter, TokenType stringTokenType) {
+-  char c = lexer->lookahead;
++  int32_t c = lexer->lookahead;
+   bool escaped = false;
+   int initialColumn = lexer->get_column(lexer);
+   // The column of the most recent backslash character. (Assigned an initial
+@@ -110,6 +110,8 @@ static bool scan_for_string_segment(TSLexer *lexer, char delimiter, TokenType st
+           return false;
+         }
+       }
++      c = lexer->lookahead;
++      continue;
+     }
+ 
+     if (c == '\n' && !escaped) {
+@@ -162,7 +164,7 @@ static bool scan_for_variable(TSLexer *lexer, const bool *valid_symbols) {
+   lexer->advance(lexer, false);
+   if (lexer->eof(lexer)) return false;
+ 
+-  char c = lexer->lookahead;
++  int32_t c = lexer->lookahead;
+   // These are the characters that can validly begin a variable.
+   if (iswalpha(c) || c == '-' || c == '_') {
+     lexer->advance(lexer, false);
+@@ -401,6 +403,19 @@ bool tree_sitter_scss_external_scanner_scan(void *payload, TSLexer *lexer, const
+           if (!lexer->eof(lexer)) advance(lexer); // closing quote
+           continue;
+         }
++        if (lexer->lookahead == '#') {
++          advance(lexer);
++          // The braces of a `#{…}` say nothing
++          if (lexer->lookahead == '{') {
++            while (!lexer->eof(lexer) && lexer->lookahead != '}') advance(lexer);
++            advance(lexer);
++          }
++          if (lexer->lookahead == '{') {
++            lexer->result_symbol = PSEUDO_CLASS_SELECTOR_COLON;
++            return true;
++          }
++          continue;
++        }
+         advance(lexer);
+         if (lexer->lookahead == '{') {
+           lexer->result_symbol = PSEUDO_CLASS_SELECTOR_COLON;

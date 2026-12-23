@@ -14,16 +14,16 @@ $size: 10px !default;
 @mixin box($a, $b: 1) { @content; }
 ^^^^^^ @keyword.function
        ^^^ @function
-           ^^ @variable
-               ^^ @variable
+           ^^ @variable.parameter
+               ^^ @variable.parameter
                    ^ @constant.numeric.integer
                         ^^^^^^^^ @keyword.directive
 @function half($n) { @return $n / 2; }
 ^^^^^^^^^ @keyword.function
           ^^^^ @function
-               ^^ @variable
+               ^^ @variable.parameter
                      ^^^^^^^ @keyword.control.return
-                             ^^ @variable
+                             ^^ @variable.parameter
                                 ^ @operator
 %base { color: red; }
 ^ @punctuation.delimiter
