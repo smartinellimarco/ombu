@@ -34,6 +34,21 @@
   (variable_list
     (identifier) @local.definition.variable))
 
+; A local function can call itself, and is one wherever it is passed.
+((function_declaration
+  "local"
+  name: (identifier) @local.definition.function)
+  (#set! local.scope "parent"))
+
+(variable_declaration
+  (assignment_statement
+    (variable_list
+      .
+      name: (identifier) @local.definition.function)
+    (expression_list
+      .
+      value: (function_definition))))
+
 (identifier) @local.reference
 
 ; A constant stays one where it is used.

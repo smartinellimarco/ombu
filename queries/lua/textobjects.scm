@@ -1,8 +1,10 @@
+; From Helix (MPL-2.0).
+
 (function_definition
-  body: (_) @function.inside) @function.around
+  body: (_)? @function.inside) @function.around
 
 (function_declaration
-  body: (_) @function.inside) @function.around
+  body: (_)? @function.inside) @function.around
 
 (parameters
   ((_) @parameter.inside . ","? @parameter.around) @parameter.around)
@@ -15,4 +17,5 @@
 (comment)+ @comment.around
 
 (table_constructor
-  (field (_) @entry.inside) @entry.around)
+  (field
+    value: (_) @entry.inside) @entry.around)

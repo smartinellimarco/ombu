@@ -25,11 +25,13 @@
 
 (vararg_expression) @variable.parameter
 
-(variable_list
-  (attribute
-    "<" @punctuation.bracket
-    (identifier) @attribute
-    ">" @punctuation.bracket))
+(attribute
+  "<" @punctuation.bracket
+  (identifier) @attribute
+  ">" @punctuation.bracket)
+
+(implicit_variable_declaration
+  "*" @constant.builtin)
 
 ; Called
 (function_call
