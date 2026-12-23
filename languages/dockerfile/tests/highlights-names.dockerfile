@@ -28,7 +28,7 @@ RUN --mount=type=cache,target=/x pip install \
                       ^ @punctuation.delimiter
                                  ^^^ @function
                                      ^^^^^^^ @variable.parameter
-                                             ^ @none
+                                             ^ @punctuation.special
   && ls
      ^^ @function
 EXPOSE 80/tcp

@@ -3,8 +3,13 @@
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
-; Each instruction is a command of its own, with its continued lines
-((shell_command) @injection.content
+; Each instruction is a command of one line: Docker takes the continuations and the comments out
+((shell_command
+  [
+    (comment)
+    (line_continuation)
+    (shell_fragment) @injection.content
+  ]+)
   (#set! injection.language "bash")
   (#set! injection.include-children))
 
@@ -27,3 +32,34 @@
       (heredoc_line) @injection.content
       "\n" @injection.content
     ]+))
+
+; SHELL ["pwsh", "-Command"]: the commands from there on
+((source_file
+  (shell_instruction
+    (json_string_array
+      .
+      (json_string) @_shell))
+  (run_instruction
+    (shell_command
+      [
+        (comment)
+        (line_continuation)
+        (shell_fragment) @injection.content
+      ]+)))
+  (#match? @_shell "(pwsh|powershell)([.]exe)?\"$")
+  (#set! injection.language "powershell")
+  (#set! injection.include-children))
+
+; RUN powershell -Command `
+((run_instruction
+  (shell_command
+    .
+    (shell_fragment) @_first @injection.content
+    [
+      (comment)
+      (line_continuation)
+      (shell_fragment) @injection.content
+    ]*))
+  (#match? @_first "^(pwsh|powershell)([.]exe)?\\s")
+  (#set! injection.language "powershell")
+  (#set! injection.include-children))

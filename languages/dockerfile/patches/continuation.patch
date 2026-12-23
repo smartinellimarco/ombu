@@ -1,0 +1,173 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -11,6 +11,9 @@
+ typedef struct {
+     bool in_heredoc;
+     bool stripping_heredoc;
++    bool escapes_with_backtick;
++    // The lines after a continuation that are empty or a comment
++    unsigned char lines_to_skip;
+     unsigned heredoc_count;
+     char *heredocs[MAX_HEREDOCS];
+ } scanner_state;
+@@ -21,6 +24,9 @@
+     HEREDOC_END,
+     HEREDOC_NL,
+     ERROR_SENTINEL,
++    LINE_CONTINUATION,
++    ESCAPE_DIRECTIVE,
++    SKIPPED_NEWLINE,
+ };
+ 
+ void *tree_sitter_dockerfile_external_scanner_create() {
+@@ -50,6 +56,8 @@
+     unsigned pos = 0;
+     buffer[pos++] = state->in_heredoc;
+     buffer[pos++] = state->stripping_heredoc;
++    buffer[pos++] = state->escapes_with_backtick;
++    buffer[pos++] = state->lines_to_skip;
+ 
+     for (unsigned i = 0; i < state->heredoc_count; i++) {
+         // Add the ending null byte to the length since we'll have to copy it as
+@@ -86,11 +94,15 @@
+     if (length == 0) {
+         state->in_heredoc = false;
+         state->stripping_heredoc = false;
++        state->escapes_with_backtick = false;
++        state->lines_to_skip = 0;
+         state->heredoc_count = 0;
+     } else {
+         unsigned pos = 0;
+         state->in_heredoc = buffer[pos++];
+         state->stripping_heredoc = buffer[pos++];
++        state->escapes_with_backtick = buffer[pos++];
++        state->lines_to_skip = buffer[pos++];
+ 
+         unsigned heredoc_count = 0;
+         for (unsigned i = 0; i < MAX_HEREDOCS; i++) {
+@@ -118,6 +130,71 @@
+     while (lexer->lookahead != '\0' && lexer->lookahead != '\n' &&
+            iswspace(lexer->lookahead))
+         lexer->advance(lexer, true);
++}
++
++static void skip_blanks(TSLexer *lexer) {
++    while (lexer->lookahead == ' ' || lexer->lookahead == '\t' ||
++           lexer->lookahead == '\r')
++        lexer->advance(lexer, false);
++}
++
++// The sign at the end of a line that goes on in the next one
++static bool scan_continuation(scanner_state *state, TSLexer *lexer) {
++    lexer->advance(lexer, false);
++    skip_blanks(lexer);
++
++    if (lexer->lookahead != '\n')
++        return false;
++
++    lexer->advance(lexer, false);
++    lexer->mark_end(lexer);
++    lexer->result_symbol = LINE_CONTINUATION;
++    state->lines_to_skip = 0;
++
++    while (state->lines_to_skip < UINT8_MAX) {
++        skip_blanks(lexer);
++
++        if (lexer->lookahead == '#') {
++            while (lexer->lookahead != '\n' && !lexer->eof(lexer))
++                lexer->advance(lexer, false);
++        }
++
++        if (lexer->lookahead != '\n')
++            break;
++
++        lexer->advance(lexer, false);
++        state->lines_to_skip++;
++    }
++
++    return true;
++}
++
++// # escape=`
++static bool scan_directive(scanner_state *state, TSLexer *lexer) {
++    const char *name = "escape";
++
++    lexer->advance(lexer, false);
++    skip_blanks(lexer);
++
++    for (; *name; name++) {
++        if (towlower(lexer->lookahead) != (wint_t)*name)
++            return false;
++        lexer->advance(lexer, false);
++    }
++
++    skip_blanks(lexer);
++    if (lexer->lookahead != '=')
++        return false;
++    lexer->advance(lexer, false);
++    skip_blanks(lexer);
++
++    if (lexer->lookahead != '`' && lexer->lookahead != '\\')
++        return false;
++
++    state->escapes_with_backtick = lexer->lookahead == '`';
++    lexer->advance(lexer, false);
++    lexer->result_symbol = ESCAPE_DIRECTIVE;
++    return true;
+ }
+ 
+ static bool scan_marker(scanner_state *state, TSLexer *lexer) {
+@@ -131,6 +208,10 @@
+         return false;
+     lexer->advance(lexer, false);
+ 
++    // <<< gives a string to a command
++    if (lexer->lookahead == '<')
++        return false;
++
+     bool stripping = false;
+     if (lexer->lookahead == '-') {
+         stripping = true;
+@@ -186,6 +267,10 @@
+         lexer->advance(lexer, false);
+     }
+ 
++    // 1 << 2
++    if (del_idx == 1)
++        return false;
++
+     if (del_idx == 0) {
+         lexer->result_symbol = HEREDOC_MARKER;
+         return true;
+@@ -286,7 +371,30 @@
+ bool tree_sitter_dockerfile_external_scanner_scan(void *payload, TSLexer *lexer,
+                                                   const bool *valid_symbols) {
+     scanner_state *state = payload;
++    bool is_content = valid_symbols[ERROR_SENTINEL] ? state->in_heredoc
++                                                    : valid_symbols[HEREDOC_LINE];
+ 
++    if (!is_content) {
++        skip_whitespace(lexer);
++
++        if (lexer->lookahead == (state->escapes_with_backtick ? '`' : '\\'))
++            return scan_continuation(state, lexer);
++
++        if (lexer->lookahead == '\n' && state->lines_to_skip > 0) {
++            lexer->advance(lexer, false);
++            lexer->result_symbol = SKIPPED_NEWLINE;
++            state->lines_to_skip--;
++            return true;
++        }
++
++        if (valid_symbols[ESCAPE_DIRECTIVE] && !valid_symbols[ERROR_SENTINEL]) {
++            while (iswspace(lexer->lookahead))
++                lexer->advance(lexer, true);
++
++            return lexer->lookahead == '#' && scan_directive(state, lexer);
++        }
++    }
++
+     if (valid_symbols[ERROR_SENTINEL]) {
+         if (state->in_heredoc) {
+             return scan_content(state, lexer, valid_symbols);

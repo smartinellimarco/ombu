@@ -1,7 +1,7 @@
 FROM a
 RUN b && \
   c \
-  d
+    d
 CMD [ \
   "a", \
   "b" \
