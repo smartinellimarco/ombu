@@ -1,0 +1,7 @@
+{ "@context": "https://schema.org", "name": "Foo", "@direction": "rtl", "a": ["http://b.c"] }
+   ^^^^^^^^ @keyword
+               ^^^^^^^^^^^^^^^^^^ @string.special.url
+                                     ^^^^ @variable.other.member
+                                             ^^^ @string
+                                                                  ^^^ @constant.builtin
+                                                                               ^^^^^^^^^^ @string.special.url
