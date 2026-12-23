@@ -1,0 +1,16 @@
+% layout 'default';
+^ @punctuation.special
+%# note
+^^ @comment.line
+<p><%= $foo %></p>
+   ^^^ @punctuation.special
+            ^^ @punctuation.special
+%= link_to index => 'a'
+^^ @punctuation.special
+<b><%== $raw =%></b>
+   ^^^^ @punctuation.special
+             ^^^ @punctuation.special
+<%# note %>
+^^^^^^^^^ @comment.line
+%% text
+^^ @constant.character.escape

@@ -1,0 +1,14 @@
+% my $x = 1;
+          ^ @perl
+<%# TODO %>
+    ^^^^ @comment
+<% if ($x) { %>
+   ^^ @perl
+  <b><%= $foo %></b>
+   ^ @html
+         ^^^^ @perl
+<% } else { %>
+     ^^^^ @perl
+<% } %>
+%= link_to 'a'
+           ^^^ @perl

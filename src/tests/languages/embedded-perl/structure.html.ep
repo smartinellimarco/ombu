@@ -1,0 +1,9 @@
+% # a
+  ^^^ @comment.around
+  ^^^ @comment.inside
+%# b
+^^^^ @comment.around
+  ^^ @comment.inside
+<%# c %>
+^^^^^^^^ @comment.around
+   ^^^ @comment.inside
