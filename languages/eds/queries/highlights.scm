@@ -1,14 +1,8 @@
-; From nvim-treesitter (Apache-2.0).
-
 (comment) @comment.line
 
 (section_name) @markup.heading
 
 (key) @variable.other.member
-
-; To the grammar a comment inside of a section is a key
-((key) @comment.line
-  (#match? @comment.line "^\\s*;"))
 
 ; Values
 (value) @string

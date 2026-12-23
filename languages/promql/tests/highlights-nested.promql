@@ -1,0 +1,5 @@
+sum((up)) + ((1))
+^^^ @function.builtin
+     ^^ @variable
+          ^ @operator
+              ^ @constant.numeric.integer

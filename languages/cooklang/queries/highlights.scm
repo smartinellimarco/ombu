@@ -1,10 +1,17 @@
-; From nvim-treesitter (Apache-2.0).
-
 (comment) @comment.line
+
+(fence) @punctuation.delimiter
 
 (block_comment) @comment.block
 
-(metadata) @string
+(key) @variable.other.member
+
+(value) @string
+
+(title) @markup.heading
+
+(note
+  (step) @markup.quote)
 
 ; What a step needs
 (ingredient
@@ -19,25 +26,26 @@
 (quantity) @string
 
 ((quantity) @constant.numeric
-  (#match? @constant.numeric "^[0-9]"))
+  (#match? @constant.numeric "^ *=?[0-9]"))
 
 (units) @type.builtin
 
+(preparation) @comment
+
+(modifier) @operator
+
 ; Signs
-(metadata
-  ">>" @punctuation.special)
+[
+  ">>"
+  "="
+  ">"
+  "@"
+  "#"
+  "~"
+] @punctuation.special
 
 (metadata
   ":" @punctuation.delimiter)
-
-(ingredient
-  "@" @punctuation.special)
-
-(cookware
-  "#" @punctuation.special)
-
-(timer
-  "~" @punctuation.special)
 
 (amount
   "%" @punctuation.delimiter)

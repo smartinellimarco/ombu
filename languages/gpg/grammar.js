@@ -7,7 +7,9 @@ module.exports = grammar({
   extras: _ => [/[ \t\r\f]/],
 
   rules: {
-    config: $ => seq(optional($._line), repeat(seq("\n", optional($._line)))),
+    config: $ => seq(optional($._line), repeat(seq($._newline, optional($._line)))),
+
+    _newline: _ => /\n/,
 
     _line: $ => choice($.comment, $.option),
 

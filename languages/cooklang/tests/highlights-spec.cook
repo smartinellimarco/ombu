@@ -1,0 +1,29 @@
+---
+title: Bread
+tags: [a, b]
+---
+= Dough =
+  ^^^^^^ @markup.heading
+
+> Rest it well.
+  ^^^^^^^^^^^^^ @markup.quote
+Mix @salt well, a #bowl and @black pepper{}(ground).
+     ^^^^ @variable
+                   ^^^^ @type
+                             ^^^^^^^^^^^^ @variable
+Add @&flour{=1/2%kg} for ~{25%minutes} -- one
+     ^^^^^^ @variable
+            ^^^^ @constant.numeric
+                 ^^ @type.builtin
+                           ^^ @constant.numeric
+                              ^^^^^^^ @type.builtin
+                                       ^^^^^^ @comment.line
+Bake [- not yet -] in ~oven{%h} @?milk{some}.
+     ^^^^^^^^^^^^^ @comment.block
+                       ^^^^ @label
+                             ^ @type.builtin
+                                 ^^^^^ @variable
+                                       ^^^^ @string
+Mail a@b, #1 or 5 ~ 6
+       ^ @variable
+           ^ @type

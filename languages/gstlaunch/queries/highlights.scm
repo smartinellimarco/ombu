@@ -70,3 +70,7 @@
   "("
   ")"
 ] @punctuation.bracket
+
+(string_literal) @string
+
+(escape_sequence) @constant.character.escape

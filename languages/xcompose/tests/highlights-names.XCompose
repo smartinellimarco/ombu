@@ -4,15 +4,16 @@ include "%L"
 ^^^^^^^ @keyword.control.import
         ^ @string.special.path
          ^^ @variable.builtin
+           ^ @string.special.path
 include "%H/.config/compose"
+^^^^^^^ @keyword.control.import
+        ^ @string.special.path
          ^^ @variable.builtin
            ^^^^^^^^^^^^^^^^^ @string.special.path
 <Multi_key> <period> <period>	: "…"	U2026	# an ellipsis
-^ @punctuation.bracket
  ^^^^^^^^^ @constant.builtin
-          ^ @punctuation.bracket
              ^^^^^^ @constant
-                              ^ @punctuation.delimiter
+                      ^^^^^^ @constant
                                 ^^^ @string
                                     ^^^^^ @constant
                                           ^^^^^^^^^^^^^ @comment.line
@@ -29,14 +30,23 @@ include "%H/.config/compose"
                 ^ @constant
                      ^ @string
                       ^^^^ @constant.character.escape
+                          ^ @string
 None <b> : "\xe1"
 ^^^^ @keyword.storage.modifier
       ^ @constant
+           ^ @string
             ^^^^ @constant.character.escape
+                ^ @string
 <Multi_key> <h> <i> : "say \"hi\""
+ ^^^^^^^^^ @constant.builtin
              ^ @constant
                  ^ @constant
-                      ^^^^^^^^^^^^ @string
+                      ^^^^^ @string
+                           ^^ @constant.character.escape
+                             ^^ @string
+                               ^^ @constant.character.escape
+                                 ^ @string
 <Multi_key> <x> : multiply
+ ^^^^^^^^^ @constant.builtin
              ^ @constant
                   ^^^^^^^^ @constant

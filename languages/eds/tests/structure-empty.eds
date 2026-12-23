@@ -1,0 +1,23 @@
+[a]
+^ @class.around +3
+^ @definition.section +3
+^ @fold +3
+ ^ @name
+; one
+^ @class.inside +2
+^^^^^ @comment.around
+^^^^^ @comment.inside
+x=
+y= 5
+^^^^ @entry.around
+   ^ @entry.inside
+
+[b]
+^ @class.around +1
+^ @definition.section +1
+^ @fold +1
+ ^ @name
+z=0x1
+^^^^^ @class.inside
+^^^^^ @entry.around
+  ^^^ @entry.inside

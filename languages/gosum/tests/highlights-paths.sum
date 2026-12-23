@@ -1,0 +1,5 @@
+git.sr.ht/~a/b v1.0.0 h1:abcd=
+^^^^^^^^^^^^^^ @string.special.url
+               ^^^^^^ @string.special
+                      ^^ @constant.builtin
+                         ^^^^^ @string

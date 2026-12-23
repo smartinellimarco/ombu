@@ -46,3 +46,5 @@
   "<"
   ">"
 ] @punctuation.bracket
+
+(escape_sequence) @constant.character.escape

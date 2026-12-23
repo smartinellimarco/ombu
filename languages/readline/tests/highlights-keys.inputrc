@@ -1,0 +1,13 @@
+x=
+^ @constant.character
+ ^ @operator
+TAB: complete
+     ^^^^^^^^ @function
+C-a: "b"
+^ @constant.builtin
+  ^ @constant.character
+     ^^^ @string
+Meta-Rubout: kill
+^^^^ @constant.builtin
+     ^^^^^^ @constant.builtin
+             ^^^^ @function

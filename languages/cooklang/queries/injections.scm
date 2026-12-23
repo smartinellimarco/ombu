@@ -6,3 +6,6 @@
 ] @injection.content
   (#set! injection.language "comment")
   (#set! injection.include-children))
+
+((yaml) @injection.content
+  (#set! injection.language "yaml"))

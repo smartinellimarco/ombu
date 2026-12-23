@@ -4,48 +4,62 @@ filesrc location=a.mp4 num-buffers=-1 ! qtdemux name=demux
                 ^ @operator
                  ^^^^^ @string.special.path
                        ^^^^^^^^^^^ @variable.other.member
+                                  ^ @operator
                                    ^^ @constant.numeric.integer
                                       ^ @operator
                                         ^^^^^^^ @type
                                                 ^^^^ @variable.other.member
+                                                    ^ @operator
                                                      ^^^^^ @variable
 demux.video_0 ! queue ! video/x-raw,format=(string)NV12,framerate=30/1;video/x-h264 ! mux.sink_0
-     ^ @punctuation.delimiter
+^^^^^ @variable
       ^^^^^^^ @variable.other.member
+              ^ @operator
                 ^^^^^ @type
+                      ^ @operator
                         ^^^^^^^^^^^ @string.special
-                                   ^ @punctuation.delimiter
                                     ^^^^^^ @variable.other.member
+                                          ^ @operator
                                            ^^^^^^^^^^^^ @string
                                                         ^^^^^^^^^ @variable.other.member
+                                                                 ^ @operator
                                                                   ^^^^ @string
-                                                                      ^ @punctuation.delimiter
                                                                        ^^^^^^^^^^^^ @string.special
+                                                                                    ^ @operator
                                                                                       ^^^ @variable
                                                                                           ^^^^^^ @variable.other.member
 demux.audio_0,audio_1 ! volume volume=0.5 mute=TRUE ! mux.sink
+^^^^^ @variable
       ^^^^^^^ @variable.other.member
               ^^^^^^^ @variable.other.member
+                      ^ @operator
                         ^^^^^^ @type
                                ^^^^^^ @variable.other.member
+                                     ^ @operator
                                       ^^^ @constant.numeric.float
                                           ^^^^ @variable.other.member
+                                              ^ @operator
                                                ^^^^ @constant.builtin.boolean
+                                                    ^ @operator
+                                                      ^^^ @variable
                                                           ^^^^ @variable.other.member
 bin. ( latency=200 videotestsrc ! autovideosink text="a b" )
 ^^^ @type
-     ^ @punctuation.bracket
        ^^^^^^^ @variable.other.member
+              ^ @operator
                ^^^ @constant.numeric.integer
                    ^^^^^^^^^^^^ @type
+                                ^ @operator
                                   ^^^^^^^^^^^^^ @type
                                                 ^^^^ @variable.other.member
+                                                    ^ @operator
                                                      ^^^^^ @string
-                                                           ^ @punctuation.bracket
 playbin uri=https://a.b/c
 ^^^^^^^ @type
         ^^^ @variable.other.member
+           ^ @operator
             ^^^^^^^^^^^^^ @string.special.url
 .src ! fakesink
  ^^^ @variable.other.member
+     ^ @operator
        ^^^^^^^^ @type

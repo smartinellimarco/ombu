@@ -1,0 +1,18 @@
+include "/a/%L"
+^^^^^^^ @keyword.control.import
+        ^^^^ @string.special.path
+            ^^ @variable.builtin
+              ^ @string.special.path
+<a>: "\\" b # one
+ ^ @constant
+     ^ @string
+      ^^ @constant.character.escape
+        ^ @string
+          ^ @constant
+            ^^^^^ @comment.line
+<a> <b>:"\"x"
+ ^ @constant
+     ^ @constant
+        ^ @string
+         ^^ @constant.character.escape
+           ^^ @string
