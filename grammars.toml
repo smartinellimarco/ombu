@@ -107,7 +107,7 @@ hare = { git = "https://github.com/tree-sitter-grammars/tree-sitter-hare", rev =
 haskell = { git = "https://github.com/tree-sitter-grammars/tree-sitter-haskell", rev = "98aedbd2d6947a168ba3ba3755d70b0cb6b78395" }
 haskell_literate = { git = "https://github.com/LaurentRDC/tree-sitter-haskell-literate", rev = "8ad7bd1b1595f4cc1a4ccc775d4a3c460f43a596" }
 haskell_persistent = { git = "https://github.com/MercuryTechnologies/tree-sitter-haskell-persistent", rev = "577259b4068b2c281c9ebf94c109bd50a74d5857" }
-haxe = { git = "https://github.com/vantreeseba/tree-sitter-haxe", rev = "f2a2394d9ca7a6099f78d8b0d178530e7c9a8e26" }
+haxe = { git = "https://github.com/vantreeseba/tree-sitter-haxe", rev = "a25faf5efa842502a326ec803cfbe5a442a11e7c" }
 hcl = { git = "https://github.com/tree-sitter-grammars/tree-sitter-hcl", rev = "64ad62785d442eb4d45df3a1764962dafd5bc98b" }
 hdl = { git = "https://github.com/quantonganh/tree-sitter-hdl", rev = "2199fdf1d302100a53002ea2cf540999119836a0" }
 heex = { git = "https://github.com/phoenixframework/tree-sitter-heex", rev = "5842537f734d7c12685bf27d6005313e3e5a47a0" }
