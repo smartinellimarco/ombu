@@ -1,0 +1,10 @@
+(* a *)
+^^^^^^^ @comment.around
+^^^^^^^ @comment.inside
+b = c
+^ @name
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+    ^ @function.inside +1
+  | d ;

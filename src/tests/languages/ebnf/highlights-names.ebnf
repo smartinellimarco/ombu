@@ -1,0 +1,18 @@
+(* c *)
+^^^^^^^ @comment.block
+rule = lhs , "=" , [ rhs ] , ( ";" | "." ) ;
+^^^^ @function
+     ^ @operator
+       ^^^ @variable
+           ^ @punctuation.delimiter
+             ^^^ @string
+                   ^ @punctuation.bracket
+                         ^ @punctuation.bracket
+                                   ^ @operator
+                                           ^ @punctuation.delimiter
+x = 3 * "a" ;
+    ^ @constant.numeric.integer
+      ^ @operator
+y = ? special ? - "a" ;
+    ^^^^^^^^^^^ @string.special
+                ^ @operator
