@@ -13,8 +13,8 @@ module.exports = grammar(upstream, {
         optional($.flags),
         optional($.width),
         optional($.precision),
-        optional($.size),
-        $.type,
+        // The `q` of `%qd` is a size, and the one of `%q` what it writes
+        choice($.type, seq($.size, alias(token.immediate(prec(1, /[a-zA-Z]/)), $.type)), alias($.size, $.type)),
       ),
 
     // `%1$s` of POSIX, `%<s` of Java, `%(name)s` of Python and `%(%F)T` of bash
@@ -27,7 +27,7 @@ module.exports = grammar(upstream, {
 
     precision: _ => /\.([0-9]*|\*([0-9]+\$)?)/,
 
-    size: _ => token(prec(1, choice("hh", "h", "l", "ll", "L", "j", "z", "t", "q", "I", "I32", "I64", /wf?[0-9]*/))),
+    size: _ => token(prec(2, choice("hh", "h", "l", "ll", "L", "j", "z", "t", "q", "I", "I32", "I64", /wf?[0-9]*/))),
 
     type: $ => choice(/[a-zA-Z]/, $.set),
 
