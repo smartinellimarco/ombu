@@ -136,7 +136,7 @@ json = { git = "https://github.com/tree-sitter/tree-sitter-json", rev = "254c42a
 json5 = { git = "https://github.com/Joakker/tree-sitter-json5", rev = "248b8564567087d7866be76569b182f6dd7e14e9" }
 jsonnet = { git = "https://github.com/sourcegraph/tree-sitter-jsonnet", rev = "ddd075f1939aed8147b7aa67f042eda3fce22790" }
 julia = { git = "https://github.com/tree-sitter/tree-sitter-julia", rev = "e0f9dcd180fdcfcfa8d79a3531e11d99e79321d3" }
-just = { git = "https://github.com/casey/tree-sitter-just", rev = "5685543a6e64f66335e25518c9ae8ffa1dae3d01" }
+just = { git = "https://github.com/poliorcetics/tree-sitter-just", rev = "00859eebfb774d371af174ea1e582d46e697b469" }
 kcl = { git = "https://github.com/KittyCAD/tree-sitter-kcl", rev = "8905e0bdbf5870b50bc3f24345f1af27746f42e8" }
 kconfig = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kconfig", rev = "9ac99fe4c0c27a35dc6f757cef534c646e944881" }
 kdl = { git = "https://github.com/tree-sitter-grammars/tree-sitter-kdl", rev = "e8ff98a113e175b84b92ec2096820517c1e10a66" }
