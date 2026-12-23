@@ -1,0 +1,26 @@
+= A =
+^ @class.around +10
+^ @definition.section +10
+^ @fold +10
+^^^^^ @name
+
+b
+^ @class.inside +8
+
+{{code language="c"}}
+^ @fold +2
+^ @function.around +2
+       ^^^^^^^^^^^^ @parameter.around
+                ^^^ @parameter.inside
+                     ^ @function.inside +1
+d
+{{/code}}
+
+== E ==
+^ @class.around +2
+^ @definition.section +2
+^ @fold +2
+^^^^^^^ @name
+
+f
+^ @class.inside

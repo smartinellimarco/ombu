@@ -1,0 +1,9 @@
+{{code language="python"}}
+return 1
+^^^^^^ @python
+{{/code}}
+
+{{html}}
+<b>x</b>
+ ^ @html
+{{/html}}
