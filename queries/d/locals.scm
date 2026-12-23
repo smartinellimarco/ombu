@@ -22,8 +22,7 @@
 (function_literal
   .
   (identifier) @local.definition.variable.parameter
-  .
-  "=>")
+  (_))
 
 (function_literal
   (type

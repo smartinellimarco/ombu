@@ -7,8 +7,9 @@
 (data
   (data_body)? @class.inside) @class.around
 
-(record
-  (record_body)? @class.inside) @class.around
+(record) @class.around
+
+(record_body) @class.inside
 
 (interface
   (interface_body)? @class.inside) @class.around

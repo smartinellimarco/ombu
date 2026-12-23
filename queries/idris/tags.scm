@@ -11,7 +11,7 @@
     name: (caname) @name) @definition.constant)
 
 (record
-  name: (record_name) @name) @definition.struct
+  name: (_) @name) @definition.struct
 
 (interface
   (interface_head

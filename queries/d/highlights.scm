@@ -118,8 +118,7 @@
 (function_literal
   .
   (identifier) @variable.parameter
-  .
-  "=>")
+  (_))
 
 (function_literal
   (type
