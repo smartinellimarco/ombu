@@ -1,11 +1,11 @@
 ; inherits: python
 [
-  (checkpoint_definition
-    body: (_) @class.inside)
   (module_definition
-    body: (_) @class.inside)
+    body: (module_body) @class.inside)
   (rule_definition
-    body: (_) @class.inside)
+    body: (rule_body) @class.inside)
+  (rule_import
+    body: (rule_body) @class.inside)
 ] @class.around
 
 (directive
@@ -14,7 +14,7 @@
     body: (_) @entry.inside
   ]) @entry.around
 
-(directive_parameters
+(directive_arguments
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)

@@ -23,7 +23,7 @@ rule map:
         "bwa {input.a:q} > {output}"
               ^^^^^ @variable.builtin
                     ^ @variable.other.member
-                      ^ @constant.builtin
+                      ^ @constant.character
                             ^^^^^^ @variable.builtin
 rule plot:
     run:
@@ -41,7 +41,7 @@ use rule map from m as other with:
     input: 2
 module m:
 ^^^^^^ @keyword.storage.type
-       ^ @type
+       ^ @namespace
     snakefile: "x.smk"
     ^^^^^^^^^ @label
 checkpoint c:

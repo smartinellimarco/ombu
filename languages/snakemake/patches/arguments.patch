@@ -1,0 +1,212 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -5,6 +5,7 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <wctype.h>
+ 
+ enum TokenType {
+     NEWLINE,
+@@ -19,6 +20,9 @@
+     CLOSE_BRACKET,
+     CLOSE_BRACE,
+     EXCEPT,
++    ARGUMENTS_OF_RULE,
++    END_OF_ARGUMENTS,
++    START_OF_WILDCARD,
+ };
+ 
+ typedef enum {
+@@ -29,6 +33,7 @@
+     Format = 1 << 4,
+     Triple = 1 << 5,
+     Bytes = 1 << 6,
++    Wildcards = 1 << 7,
+ } Flags;
+ 
+ typedef struct {
+@@ -45,6 +50,8 @@
+ 
+ static inline bool is_bytes(Delimiter *delimiter) { return delimiter->flags & Bytes; }
+ 
++static inline bool has_wildcards(Delimiter *delimiter) { return delimiter->flags & Wildcards; }
++
+ static inline int32_t end_character(Delimiter *delimiter) {
+     if (delimiter->flags & SingleQuote) {
+         return '\'';
+@@ -66,6 +73,8 @@
+ 
+ static inline void set_bytes(Delimiter *delimiter) { delimiter->flags |= Bytes; }
+ 
++static inline void set_wildcards(Delimiter *delimiter) { delimiter->flags |= Wildcards | Format; }
++
+ static inline void set_end_character(Delimiter *delimiter, int32_t character) {
+     switch (character) {
+         case '\'':
+@@ -86,18 +95,46 @@
+     Array(uint16_t) indents;
+     Array(Delimiter) delimiters;
+     bool inside_interpolated_string;
++    // The strings of what a rule is given have wildcards: "a/{sample}.txt"
++    bool inside_arguments_of_rule;
+ } Scanner;
+ 
+ static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
+ 
+ static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
+ 
+-bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
++static bool is_name(int32_t c) { return c == '_' || iswalnum(c); }
++
++// From after a brace: the sign that follows the name in it, or 0 when the brace is only text, as in "\d{4}"
++static int32_t after_name(TSLexer *lexer) {
++    while (lexer->lookahead == ' ') {
++        advance(lexer);
++    }
++    if (!is_name(lexer->lookahead) || iswdigit(lexer->lookahead)) {
++        return 0;
++    }
++    while (is_name(lexer->lookahead)) {
++        advance(lexer);
++    }
++    while (lexer->lookahead == ' ') {
++        advance(lexer);
++    }
++    bool goes_on = lexer->lookahead > 0 && lexer->lookahead < 128 && strchr("},.[!:=", (char)lexer->lookahead);
++    return goes_on ? lexer->lookahead : 0;
++}
++
++bool tree_sitter_snakemake_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+     Scanner *scanner = (Scanner *)payload;
+ 
+     bool error_recovery_mode = valid_symbols[STRING_CONTENT] && valid_symbols[INDENT];
+     bool within_brackets = valid_symbols[CLOSE_BRACE] || valid_symbols[CLOSE_PAREN] || valid_symbols[CLOSE_BRACKET];
+ 
++    if (valid_symbols[ARGUMENTS_OF_RULE] && !error_recovery_mode) {
++        scanner->inside_arguments_of_rule = true;
++        lexer->result_symbol = ARGUMENTS_OF_RULE;
++        return true;
++    }
++
+     bool advanced_once = false;
+     if (valid_symbols[ESCAPE_INTERPOLATION] && scanner->delimiters.size > 0 &&
+         (lexer->lookahead == '{' || lexer->lookahead == '}') && !error_recovery_mode) {
+@@ -113,6 +150,12 @@
+                 lexer->result_symbol = ESCAPE_INTERPOLATION;
+                 return true;
+             }
++            if (has_wildcards(delimiter)) {
++                lexer->mark_end(lexer);
++                int32_t next = is_left_brace ? after_name(lexer) : 0;
++                lexer->result_symbol = next == ',' ? START_OF_WILDCARD : STRING_CONTENT;
++                return next == ',' || next == 0;
++            }
+             return false;
+         }
+     }
+@@ -228,7 +271,8 @@
+             indent_length += 8;
+             skip(lexer);
+         } else if (lexer->lookahead == '#' && (valid_symbols[INDENT] || valid_symbols[DEDENT] ||
+-                                               valid_symbols[NEWLINE] || valid_symbols[EXCEPT])) {
++                                               valid_symbols[NEWLINE] || valid_symbols[EXCEPT] ||
++                                               valid_symbols[END_OF_ARGUMENTS])) {
+             // If we haven't found an EOL yet,
+             // then this is a comment after an expression:
+             //   foo = bar # comment
+@@ -268,6 +312,14 @@
+         if (scanner->indents.size > 0) {
+             uint16_t current_indent_length = *array_back(&scanner->indents);
+ 
++            // What a directive is given goes on while its lines are more to the right than it
++            if (valid_symbols[END_OF_ARGUMENTS] && !error_recovery_mode && indent_length <= current_indent_length &&
++                first_comment_indent_length <= (int32_t)current_indent_length) {
++                scanner->inside_arguments_of_rule = false;
++                lexer->result_symbol = END_OF_ARGUMENTS;
++                return true;
++            }
++
+             if (valid_symbols[INDENT] && indent_length > current_indent_length) {
+                 array_push(&scanner->indents, indent_length);
+                 lexer->result_symbol = INDENT;
+@@ -293,6 +345,7 @@
+         }
+ 
+         if (valid_symbols[NEWLINE] && !error_recovery_mode) {
++            scanner->inside_arguments_of_rule = false;
+             lexer->result_symbol = NEWLINE;
+             return true;
+         }
+@@ -348,6 +401,9 @@
+         }
+ 
+         if (end_character(&delimiter)) {
++            if (scanner->inside_arguments_of_rule && !is_format(&delimiter)) {
++                set_wildcards(&delimiter);
++            }
+             array_push(&scanner->delimiters, delimiter);
+             lexer->result_symbol = STRING_START;
+             scanner->inside_interpolated_string = is_format(&delimiter);
+@@ -361,12 +417,12 @@
+     return false;
+ }
+ 
+-unsigned tree_sitter_python_external_scanner_serialize(void *payload, char *buffer) {
++unsigned tree_sitter_snakemake_external_scanner_serialize(void *payload, char *buffer) {
+     Scanner *scanner = (Scanner *)payload;
+ 
+     size_t size = 0;
+ 
+-    buffer[size++] = (char)scanner->inside_interpolated_string;
++    buffer[size++] = (char)(scanner->inside_interpolated_string | scanner->inside_arguments_of_rule << 1);
+ 
+     size_t delimiter_count = scanner->delimiters.size;
+     if (delimiter_count > UINT8_MAX) {
+@@ -389,17 +445,20 @@
+     return size;
+ }
+ 
+-void tree_sitter_python_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
++void tree_sitter_snakemake_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+     Scanner *scanner = (Scanner *)payload;
+ 
+     array_delete(&scanner->delimiters);
+     array_delete(&scanner->indents);
+     array_push(&scanner->indents, 0);
++    scanner->inside_interpolated_string = false;
++    scanner->inside_arguments_of_rule = false;
+ 
+     if (length > 0) {
+         size_t size = 0;
+ 
+-        scanner->inside_interpolated_string = (bool)buffer[size++];
++        scanner->inside_interpolated_string = buffer[size] & 1;
++        scanner->inside_arguments_of_rule = buffer[size++] >> 1 & 1;
+ 
+         size_t delimiter_count = (uint8_t)buffer[size++];
+         if (delimiter_count > 0) {
+@@ -416,7 +475,7 @@
+     }
+ }
+ 
+-void *tree_sitter_python_external_scanner_create() {
++void *tree_sitter_snakemake_external_scanner_create() {
+ #if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
+     _Static_assert(sizeof(Delimiter) == sizeof(char), "");
+ #else
+@@ -425,11 +484,11 @@
+     Scanner *scanner = calloc(1, sizeof(Scanner));
+     array_init(&scanner->indents);
+     array_init(&scanner->delimiters);
+-    tree_sitter_python_external_scanner_deserialize(scanner, NULL, 0);
++    tree_sitter_snakemake_external_scanner_deserialize(scanner, NULL, 0);
+     return scanner;
+ }
+ 
+-void tree_sitter_python_external_scanner_destroy(void *payload) {
++void tree_sitter_snakemake_external_scanner_destroy(void *payload) {
+     Scanner *scanner = (Scanner *)payload;
+     array_delete(&scanner->indents);
+     array_delete(&scanner->delimiters);

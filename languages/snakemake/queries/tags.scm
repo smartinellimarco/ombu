@@ -1,9 +1,9 @@
 ; inherits: python
-(checkpoint_definition
-  name: (_) @name) @definition.class
-
 (rule_definition
-  name: (_) @name) @definition.class
+  name: (identifier) @name) @definition.class
 
 (module_definition
-  name: (_) @name) @definition.module
+  name: (identifier) @name) @definition.module
+
+(rule_import
+  alias: (rule_pattern) @name) @definition.class

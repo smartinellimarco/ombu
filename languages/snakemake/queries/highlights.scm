@@ -6,16 +6,14 @@
   "checkpoint"
   "module"
   "rule"
+  "subworkflow"
 ] @keyword.storage.type
 
-[
-  (checkpoint_definition
-    name: (identifier) @type)
-  (module_definition
-    name: (identifier) @type)
-  (rule_definition
-    name: (identifier) @type)
-]
+(rule_definition
+  name: (identifier) @type)
+
+(module_definition
+  name: (identifier) @namespace)
 
 (rule_import
   [
@@ -27,34 +25,58 @@
     "with"
   ] @keyword.control.import)
 
-(rule_import_list
-  (identifier) @type)
-
 (rule_import
-  module_name: (identifier) @namespace)
-
-(rule_import
-  alias: (as_pattern_target) @type)
-
-(rule_inheritance
   [
-    "as"
-    "rule"
-    "use"
-    "with"
-  ] @keyword.control.import)
+    rule: (identifier) @type
+    excluded: (identifier) @type
+    alias: (rule_pattern) @type
+    module: (identifier) @namespace
+  ])
 
 ; configfile: input:
-(module
+(directive
+  name: _ @keyword)
+
+(directive
+  tag: (identifier) @namespace)
+
+(rule_body
   (directive
-    name: _ @keyword))
+    name: _ @label))
 
-(_
-  body: (_
-    (directive
-      name: _ @label)))
+(module_body
+  (directive
+    name: _ @label))
 
-; "{input.a:q}"
+; The names of rules
+((directive
+  name: _ @_name
+  arguments: (directive_arguments
+    [
+      (identifier) @type
+      (comparison_operator
+        (identifier) @type)
+    ]))
+  (#any-of? @_name "localrules" "ruleorder"))
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "checkpoints" "config" "gather" "rules" "scatter" "storage" "workflow")
+  (#is-not? local))
+
+; What a rule was given, in its strings and in its code
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin
+    "input" "jobid" "log" "output" "params" "resources" "rule" "snakemake" "threads" "wildcards")
+  (#has-ancestor? @variable.builtin "rule_body")
+  (#not-has-parent? @variable.builtin "attribute" "keyword_argument"))
+
+((attribute
+  object: (identifier) @variable.builtin)
+  (#any-of? @variable.builtin
+    "input" "jobid" "log" "output" "params" "resources" "rule" "snakemake" "threads" "wildcards")
+  (#has-ancestor? @variable.builtin "rule_body"))
+
+; "{sample,\d+}.txt"
 (wildcard
   [
     "{"
@@ -62,30 +84,10 @@
   ] @punctuation.special)
 
 (wildcard
-  (identifier) @variable)
+  "," @punctuation.delimiter)
 
 (wildcard
-  (flag) @constant.builtin)
+  name: (identifier) @variable)
 
-((identifier) @variable.builtin
-  (#any-of? @variable.builtin "checkpoints" "config" "gather" "rules" "scatter" "workflow"))
-
-; What a rule was given, in its strings and in its code
-([
-  (wildcard
-    (identifier) @variable.builtin)
-  (wildcard
-    (attribute
-      object: (identifier) @variable.builtin))
-  (wildcard
-    (subscript
-      value: (identifier) @variable.builtin))
-]
-  (#any-of? @variable.builtin "input"
-    "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards"))
-
-((identifier) @variable.builtin
-  (#any-of? @variable.builtin "input"
-    "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards")
-  (#has-ancestor? @variable.builtin "directive")
-  (#has-ancestor? @variable.builtin "block"))
+(wildcard
+  (constraint) @string.regexp)
