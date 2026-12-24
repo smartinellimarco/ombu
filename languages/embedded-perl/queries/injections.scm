@@ -16,19 +16,23 @@
   (#set! injection.combined)
   (#set! injection.language "html"))
 
-; What the code opens, more code closes
-((code_tag
-  code: (tag_content) @injection.content)
-  (#set! injection.combined)
-  (#set! injection.language "perl"))
-
-((directive_line
+; All the code is one program, and each piece of it a line
+([
+  (code_tag
+    code: (tag_content) @injection.content)
   (line_code
     code: (line_content) @injection.content)
-  (newline) @injection.content)
+]
   (#set! injection.combined)
   (#set! injection.language "perl"))
 
+(code_tag
+  "<%" @injection.break)
+
+(line_code
+  "%" @injection.break)
+
+; What is put in has no `;`, so it isn't a line of that program
 ([
   (expression_tag
     code: (tag_content) @injection.content)
@@ -40,3 +44,9 @@
     code: (tag_content) @injection.content)
 ]
   (#set! injection.language "perl"))
+
+; What is put in reads as a word: `<a class=<%= $x %>>`
+[
+  (expression_tag)
+  (raw_expression_tag)
+] @injection.word
