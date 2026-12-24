@@ -5,6 +5,9 @@ const sep = (separator, rule) => optional(sep1(separator, rule));
 // What an at-rule says before its block: @container name (width > 10px) and style(--a: b)
 const prelude = $ => sep1(",", repeat1($._prelude));
 
+// The ones whose argument is a selector: those of the standard and those of the frameworks
+const OF_SELECTORS = ["global", "has", "host", "host-context", "is", "local", "not", "where"];
+
 module.exports = grammar(upstream, {
   name: "css",
 
@@ -113,6 +116,22 @@ module.exports = grammar(upstream, {
 
     // Selectors
 
+    pseudo_class_selector: $ =>
+      seq(
+        optional($._selector),
+        alias($._pseudo_class_selector_colon, ":"),
+        choice(
+          seq(
+            alias(choice(...OF_SELECTORS), $.class_name),
+            alias($.pseudo_class_with_selector_arguments, $.arguments),
+          ),
+          $._nth_child_pseudo_class_selector,
+          seq($.class_name, optional(alias($.pseudo_class_arguments, $.arguments))),
+          // `:host` and `:global` go with none too
+          alias(choice("global", "host", "local"), $.class_name),
+        ),
+      ),
+
     attribute_selector: $ =>
       seq(
         optional($._selector),
@@ -184,6 +203,8 @@ module.exports = grammar(upstream, {
       choice(
         original,
         prec(-1, $.escape_sequence),
+        // `[type=url]`, and not `url(a)`
+        prec(-1, alias("url", $.plain_value)),
         prec(-1, alias(/\\0\//, $.escape_sequence)),
         prec(-1, alias($._syntax, $.plain_value)),
       ),

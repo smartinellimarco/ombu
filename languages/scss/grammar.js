@@ -204,6 +204,8 @@ module.exports = grammar(upstream, {
     _value: ($, original) =>
       choice(
         original,
+        // `[type=url]`, and not `url(a)`
+        prec(-1, alias("url", $.plain_value)),
         alias(/[uU]\+[0-9a-fA-F?]+(-[0-9a-fA-F]+)?/, $.plain_value),
         alias(token(prec(1, "\\0/")), $.plain_value),
       ),

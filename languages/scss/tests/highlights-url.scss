@@ -1,0 +1,7 @@
+a[type=url] { b: c }
+^ @tag
+  ^^^^ @attribute
+      ^ @operator
+       ^^^ @constant.builtin
+              ^ @variable.other.member
+                 ^ @constant.builtin

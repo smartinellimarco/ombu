@@ -1,0 +1,15 @@
+a[type=url] { b: c }
+^ @tag
+  ^^^^ @attribute
+      ^ @operator
+       ^^^ @string
+              ^ @variable.other.member
+                 ^ @constant.builtin
+:global(html:not(.d)) .e { f: g }
+ ^^^^^^ @attribute
+        ^^^^ @tag
+             ^^^ @attribute
+                  ^ @label
+                       ^ @label
+                           ^ @variable.other.member
+                              ^ @constant.builtin
