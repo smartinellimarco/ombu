@@ -8,18 +8,26 @@
 (term
   (identifier) @function)
 
-(node_tag
-  "#" @label
-  (identifier) @label)
+(node_tag) @label
 
 ; The rules every grammar has
-(const) @constant.builtin
+((term
+  (identifier) @constant.builtin)
+  (#match? @constant.builtin
+    "^(COMMENT|WHITESPACE|ANY|SOI|EOI|NEWLINE|ASCII(_[A-Z_]+)?|[A-Z]+(_[A-Z]+)+|LETTER|MARK|NUMBER|OTHER|PUNCTUATION|SEPARATOR|SYMBOL|HAN|HANGUL|HIRAGANA|KATAKANA|LATIN|GREEK|CYRILLIC|ALPHABETIC|LOWERCASE|UPPERCASE)$"))
+
+((term
+  (identifier) @function.builtin)
+  (#any-of? @function.builtin "DROP" "PEEK" "PEEK_ALL" "POP" "POP_ALL"))
+
+((grammar_rule
+  name: (identifier) @constant.builtin)
+  (#any-of? @constant.builtin "COMMENT" "WHITESPACE"))
 
 [
-  (builtin)
   "PEEK"
-  "POP"
   "PUSH"
+  "PUSH_LITERAL"
 ] @function.builtin
 
 ; Literals
@@ -27,17 +35,27 @@
 
 (character) @constant.character
 
-; Signs
-(modifier) @keyword.storage.modifier
+(escape_sequence) @constant.character.escape
 
+(integer) @constant.numeric.integer
+
+; Signs
 [
-  (infix_operator)
-  (postfix_operator)
-  (prefix_operator)
+  "!"
+  "&"
+  "*"
+  "+"
   ".."
   "="
+  "?"
   "^"
+  "|"
+  "~"
 ] @operator
+
+(modifier) @keyword.storage.modifier
+
+"," @punctuation.delimiter
 
 [
   "("

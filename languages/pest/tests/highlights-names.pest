@@ -2,31 +2,82 @@
 ^^^^^ @comment.line.documentation
 // c
 ^^^^ @comment.line
-/* d */
-^^^^^^^ @comment.block
+/* d /* e */ f */
+^^^^^^^^^^^^^^^^^ @comment.block
 num = @{ ASCII_DIGIT+ ~ ("." ~ '0'..'9'*)? }
 ^^^ @function
     ^ @operator
       ^ @keyword.storage.modifier
-       ^ @punctuation.bracket
          ^^^^^^^^^^^ @constant.builtin
                     ^ @operator
                       ^ @operator
                          ^^^ @string
+                             ^ @operator
                                ^^^ @constant.character
                                   ^^ @operator
+                                    ^^^ @constant.character
                                        ^ @operator
                                          ^ @operator
-s = ${ PUSH("a") ~ (!"a" ~ ANY)* ~ POP }
+s = ${ PUSH("a\n") ~ (!PEEK ~ ANY)* ~ POP }
+^ @function
+  ^ @operator
     ^ @keyword.storage.modifier
        ^^^^ @function.builtin
-                    ^ @operator
-                           ^^^ @function.builtin
-                                   ^^^ @function.builtin
-t = _{ ^"abc" ~ &c | PEEK[0..2] ~ EOI }
+            ^^ @string
+              ^^ @constant.character.escape
+                ^ @string
+                   ^ @operator
+                      ^ @operator
+                       ^^^^ @function.builtin
+                            ^ @operator
+                              ^^^ @constant.builtin
+                                  ^ @operator
+                                    ^ @operator
+                                      ^^^ @function.builtin
+t = _{ ^"abc" ~ &c | PEEK[0..-2] ~ EOI }
+^ @function
+  ^ @operator
+    ^ @keyword.storage.modifier
        ^ @operator
+        ^^^^^ @string
+              ^ @operator
                 ^ @operator
                  ^ @function
                    ^ @operator
                      ^^^^ @function.builtin
-                                  ^^^ @function.builtin
+                          ^ @constant.numeric.integer
+                           ^^ @operator
+                             ^^ @constant.numeric.integer
+                                 ^ @operator
+                                   ^^^ @constant.builtin
+/// g
+^^^^^ @comment.line.documentation
+WHITESPACE = _{ " " | "\u{2028}" }
+^^^^^^^^^^ @constant.builtin
+           ^ @operator
+             ^ @keyword.storage.modifier
+                ^^^ @string
+                    ^ @operator
+                      ^ @string
+                       ^^^^^^^^ @constant.character.escape
+                               ^ @string
+u = !{ | #tag = a{2, 3}+ | b{4} ~ PUSH_LITERAL("x") | c{,5} }
+^ @function
+  ^ @operator
+    ^ @keyword.storage.modifier
+       ^ @operator
+         ^^^^ @label
+              ^ @operator
+                ^ @function
+                  ^ @constant.numeric.integer
+                     ^ @constant.numeric.integer
+                       ^ @operator
+                         ^ @operator
+                           ^ @function
+                             ^ @constant.numeric.integer
+                                ^ @operator
+                                  ^^^^^^^^^^^^ @function.builtin
+                                               ^^^ @string
+                                                    ^ @operator
+                                                      ^ @function
+                                                         ^ @constant.numeric.integer

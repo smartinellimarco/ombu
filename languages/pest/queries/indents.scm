@@ -3,8 +3,10 @@
 (grammar_rule
   "{" @anchor) @indent
 
-(term
-  "(") @indent
+[
+  (group)
+  (push)
+] @indent
 
 [
   ")"

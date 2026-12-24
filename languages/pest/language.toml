@@ -6,6 +6,4 @@ servers = ["pest-language-server"]
 
 [grammar]
 name = "pest"
-git = "https://github.com/pest-parser/tree-sitter-pest"
-rev = "c19629a0c50e6ca2485c3b154b1dde841a08d169"
 license = "MIT"
