@@ -130,6 +130,13 @@
   .
   (identifier))
 
+; local type A = require("b").A
+(type_index
+  .
+  (identifier) @function.builtin
+  .
+  (arguments))
+
 [
   (enum_declaration
     name: (identifier) @type)

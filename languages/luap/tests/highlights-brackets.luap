@@ -1,0 +1,10 @@
+[][^$()%%.*+%z]+%f[^]a-z-]
+ ^^^^^^ @constant.character
+       ^^ @constant.character.escape
+         ^^^ @constant.character
+            ^^ @constant.character.escape
+               ^^^ @operator
+                   ^ @operator
+                    ^^ @constant.character
+                      ^ @operator
+                       ^^ @constant.character
