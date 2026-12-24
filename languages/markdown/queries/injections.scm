@@ -6,10 +6,12 @@
   (#match? @injection.language "^#!")
   (#set! injection.include-unnamed-children))
 
-(fenced_code_block
+; The code of a `{{#include a.rs}}` of mdBook is elsewhere
+((fenced_code_block
   (info_string
     (language) @injection.language)
-  (code_fence_content) @injection.content
+  (code_fence_content) @injection.content)
+  (#not-match? @injection.content "^\\s*\\{\\{#(include|playground|rustdoc_include)\\b")
   (#set! injection.include-unnamed-children))
 
 ((html_block) @injection.content

@@ -12,6 +12,11 @@ let a;
 ^^^ @rust
 ```
 
+```rust
+{{#include a.rs}}
+   ^^^^^^^ @markdown
+```
+
 ```
 #!/usr/bin/env python3
 import os
