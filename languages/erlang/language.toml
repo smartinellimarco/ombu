@@ -17,5 +17,5 @@ formatter = { command = "erlfmt", args = ["-"] }
 [grammar]
 name = "erlang"
 git = "https://github.com/WhatsApp/tree-sitter-erlang"
-rev = "050f27b277519c217b370b25e1977f1fa5da3027"
+rev = "4719fbf419c55d2487899c4f44e50b61a1b3989d"
 license = "Apache-2.0"

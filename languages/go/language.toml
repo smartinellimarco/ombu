@@ -10,5 +10,5 @@ format-on-save = true
 [grammar]
 name = "go"
 git = "https://github.com/stefanvanburen/tree-sitter-go"
-rev = "cdcf601f23c1101bd614b7cd2077ca4801a4ff65"
+rev = "fde9a653e31cc9d2f35d41aeaec1599a4720efcb"
 license = "MIT"

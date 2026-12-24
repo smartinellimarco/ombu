@@ -6,5 +6,5 @@ pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["'", "'"], ["<", ">"
 [grammar]
 name = "wit"
 git = "https://github.com/bytecodealliance/tree-sitter-wit"
-rev = "da195e4e3a670187abdddee948a115dbe30ebc21"
+rev = "f777cdbe11281ccc68ffa30bd7ea34cdf4ddbec6"
 license = "Apache-2.0"

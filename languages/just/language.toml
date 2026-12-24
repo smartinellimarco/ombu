@@ -12,5 +12,5 @@ formatter = { command = "just", args = ["--fmt", "--justfile", "-"] }
 [grammar]
 name = "just"
 git = "https://github.com/poliorcetics/tree-sitter-just"
-rev = "00859eebfb774d371af174ea1e582d46e697b469"
+rev = "1a37443201e5742c3068f4217a4832acd5748ae8"
 license = "MIT"

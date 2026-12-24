@@ -9,5 +9,5 @@ indent = { width = 4, unit = "    " }
 [grammar]
 name = "xresources"
 git = "https://github.com/ValdezFOmar/tree-sitter-xresources"
-rev = "47ae227de250d225015908586eb37d0722599deb"
+rev = "09ba29084c5806adde4208e71ebb5ed165afaf56"
 license = "MIT"

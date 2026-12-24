@@ -12,5 +12,5 @@ pairs = [["(", ")"], ["\"", "\""], ["'", "'"]]
 [grammar]
 name = "gnuplot"
 git = "https://github.com/dpezto/tree-sitter-gnuplot"
-rev = "a29b0c5d4f6f67a7dd308810a9ef0dc4931a7bb3"
+rev = "e91d52295f8daaa401bf2a2602dec67fa4a92925"
 license = "MIT"

@@ -6,5 +6,5 @@ formatter = { command = "hurlfmt" }
 [grammar]
 name = "hurl"
 git = "https://github.com/pfeiferj/tree-sitter-hurl"
-rev = "3343774c9dff87570dd5d5b90d5e92405678d1d5"
+rev = "83defb6c6577442ffdf313f0e464e1524094ea01"
 license = "Apache-2.0"

@@ -7,5 +7,5 @@ servers = ["svlangserver", "verible-verilog-ls"]
 [grammar]
 name = "systemverilog"
 git = "https://github.com/gmlarumbe/tree-sitter-systemverilog"
-rev = "2cb57bd63138f79f9c96ba59f7ac168c44550500"
+rev = "b9b112a3035ad764ffae07b9b66fefd63e08fb3f"
 license = "MIT"

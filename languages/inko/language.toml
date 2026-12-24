@@ -8,5 +8,5 @@ format-on-save = true
 [grammar]
 name = "inko"
 git = "https://github.com/inko-lang/tree-sitter-inko"
-rev = "a2bef1fc87e64adbf65f353b86e10275e693b5fe"
+rev = "c982d0da981e4fe134cd7fd57e346099440a7942"
 license = "MPL-2.0"

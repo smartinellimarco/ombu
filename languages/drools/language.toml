@@ -8,5 +8,5 @@ formatter = { command = "drools-fmt" }
 [grammar]
 name = "drools"
 git = "https://github.com/iByteABit256/tree-sitter-drools"
-rev = "f1404d2a3974dfcfd4193246e763edeeb4b399c1"
+rev = "6571480daaaffc9cb9daada501bbef5b7dd1613d"
 license = "AGPL-3.0-only"

@@ -9,5 +9,5 @@ format-on-save = true
 [grammar]
 name = "moonbit"
 git = "https://github.com/moonbitlang/tree-sitter-moonbit"
-rev = "98afc8aa436f1dba3eb7f8bcd8a77322a5af7d33"
+rev = "6cf40c415f7627c118c5f3735175d00aa2fb59aa"
 license = "Apache-2.0"

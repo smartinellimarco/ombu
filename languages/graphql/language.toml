@@ -7,5 +7,5 @@ servers = ["graphql-language-service"]
 [grammar]
 name = "graphql"
 git = "https://github.com/joowani/tree-sitter-graphql"
-rev = "b1d368c339806d971818a4ca2099763a6c561f56"
+rev = "53ca05c707af1d1d01185452378006881815a203"
 license = "MIT"

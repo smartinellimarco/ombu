@@ -7,5 +7,5 @@ rulers = [51, 73]
 [grammar]
 name = "jjdescription"
 git = "https://github.com/ribru17/tree-sitter-jjdescription"
-rev = "964941cff90d0556f46160bb018755943962c67f"
+rev = "ec8fd0aa193353f4089f76cf2968f70ff6ccf0b0"
 license = "MIT"

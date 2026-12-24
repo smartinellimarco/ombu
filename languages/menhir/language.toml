@@ -10,5 +10,5 @@ language-id = "ocaml.menhir"
 [grammar]
 name = "menhir"
 git = "https://github.com/tmcgilchrist/tree-sitter-menhir"
-rev = "aeee5448c00e923d0e722fc56d2bdf4ad68cb8fc"
+rev = "c627248d76a61be0bd8114f0b11e6320eb83666e"
 license = "MIT"

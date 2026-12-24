@@ -9,5 +9,5 @@ language-id = "csharp"
 [grammar]
 name = "c_sharp"
 git = "https://github.com/tree-sitter/tree-sitter-c-sharp"
-rev = "3db5b2b504ca9d7d2122d7b6867427960285e30b"
+rev = "d029bdbb8484e1fcbf87fc702cf269a9dfb3539f"
 license = "MIT"

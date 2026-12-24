@@ -12,5 +12,5 @@ servers = ["r"]
 [grammar]
 name = "r"
 git = "https://github.com/r-lib/tree-sitter-r"
-rev = "346d3707b8c9301f1051e8f6e32666e67529f7d2"
+rev = "58a22794466c0fc15b0d3b40531db751593721e8"
 license = "MIT"

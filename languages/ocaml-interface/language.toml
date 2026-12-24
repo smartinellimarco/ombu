@@ -11,6 +11,6 @@ formatter = { command = "ocamlformat", args = ["-", "--intf"] }
 [grammar]
 name = "ocaml_interface"
 git = "https://github.com/tree-sitter/tree-sitter-ocaml"
-rev = "e3c9cf368f68bffd2f81188229aefa7b434eda65"
+rev = "a1c562e73ab787dcc69fdc2e5510c53bbce5364f"
 path = "grammars/interface"
 license = "MIT"

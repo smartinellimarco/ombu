@@ -12,5 +12,5 @@ servers = ["perlnavigator"]
 [grammar]
 name = "perl"
 git = "https://github.com/tree-sitter-perl/tree-sitter-perl"
-rev = "20ba11842e73d4187f606aa832372a3bc125fbab"
+rev = "5298c166808f680500070244d50df47c7d6144da"
 license = "Artistic-2.0"

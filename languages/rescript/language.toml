@@ -8,5 +8,5 @@ format-on-save = true
 [grammar]
 name = "rescript"
 git = "https://github.com/rescript-lang/tree-sitter-rescript"
-rev = "d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7"
+rev = "d23cd687d509a5f8adeda8207bae71f704da7c5b"
 license = "MIT"

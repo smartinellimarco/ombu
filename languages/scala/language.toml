@@ -11,5 +11,5 @@ servers = ["metals"]
 [grammar]
 name = "scala"
 git = "https://github.com/tree-sitter/tree-sitter-scala"
-rev = "2fa089df25c34d701f8cf1a3182c1cb6e5db72b3"
+rev = "f1a92e8da826ef8125bc20bd89cecd284d467195"
 license = "MIT"

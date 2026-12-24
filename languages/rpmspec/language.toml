@@ -7,6 +7,6 @@ servers = ["rpm_lsp_server"]
 [grammar]
 name = "rpmspec"
 git = "https://gitlab.com/cryptomilk/tree-sitter-rpmspec"
-rev = "282c2f27d9f4056aae6adbf5e09ab22434b323af"
+rev = "9fa05be50b782a9777e74d1902ea4fae871443be"
 path = "rpmspec"
 license = "MIT"

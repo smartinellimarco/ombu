@@ -7,5 +7,5 @@ servers = ["c3-lsp"]
 [grammar]
 name = "c3"
 git = "https://github.com/c3lang/tree-sitter-c3"
-rev = "a279a2fe3c3ed07b40ded315cf72de8a76236dae"
+rev = "c2545c2817e5c43a2caf1a7c455ce86737eb3959"
 license = "MIT"

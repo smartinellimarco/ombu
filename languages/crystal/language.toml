@@ -11,5 +11,5 @@ format-on-save = true
 [grammar]
 name = "crystal"
 git = "https://github.com/crystal-lang-tools/tree-sitter-crystal"
-rev = "50ca9e6fcfb16a2cbcad59203cfd8ad650e25c49"
+rev = "df4a68b4e9844c855ba49e2ba2caac63abfd95ad"
 license = "MIT"

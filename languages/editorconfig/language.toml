@@ -6,5 +6,5 @@ indent = { width = 4, unit = "    " }
 [grammar]
 name = "editorconfig"
 git = "https://github.com/ValdezFOmar/tree-sitter-editorconfig"
-rev = "c4d5e725e1bbf683b223f4bebe83142cefe68da5"
+rev = "fcbed283f6bf6f4f9f9f3390fc3454f2a25869f4"
 license = "MIT"

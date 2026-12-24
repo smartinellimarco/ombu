@@ -3,5 +3,5 @@ files = ["*.pod"]
 [grammar]
 name = "pod"
 git = "https://github.com/tree-sitter-perl/tree-sitter-pod"
-rev = "cd1931314beafeebc957964c65802961e283411e"
+rev = "554dfcab10cc5864053e2fc1e7893d8e8d3dc9b3"
 license = "Artistic-2.0"
