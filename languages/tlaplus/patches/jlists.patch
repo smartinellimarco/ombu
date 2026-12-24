@@ -1,0 +1,371 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -879,12 +879,21 @@
+ 
+     // The starting alignment columnt of the jlist.
+     column_index alignment_column;
++
++    // The same with a tab up to the next multiple of 8, or -1 if the bullet
++    // has code before it in its line, as then the tabs of it aren't known.
++    column_index tabbed_column;
+   };
+ 
+-    static struct JunctList create_junctlist(enum JunctType const type, column_index const alignment_column) {
++    static struct JunctList create_junctlist(
++      enum JunctType const type,
++      column_index const alignment_column,
++      column_index const tabbed_column
++    ) {
+       struct JunctList jlist;
+       jlist.type = type;
+       jlist.alignment_column = alignment_column;
++      jlist.tabbed_column = tabbed_column;
+       return jlist;
+     }
+ 
+@@ -900,6 +909,10 @@
+       // Serialize alignment column
+       copied = sizeof(column_index);
+       if (!is_dry_run) { memcpy(&buffer[offset], &this->alignment_column, copied); }
++      offset += copied;
++
++      copied = sizeof(column_index);
++      if (!is_dry_run) { memcpy(&buffer[offset], &this->tabbed_column, copied); }
+       offset += copied;
+ 
+       return offset;
+@@ -919,6 +932,10 @@
+       memcpy(&this->alignment_column, &buffer[offset], copied);
+       offset += copied;
+ 
++      copied = sizeof(column_index);
++      memcpy(&this->tabbed_column, &buffer[offset], copied);
++      offset += copied;
++
+       return offset;
+     }
+ 
+@@ -938,6 +955,18 @@
+ 
+     // Whether we have seen a PROOF token.
+     bool have_seen_proof_keyword;
++
++    // The column of the current token. Only while scanning.
++    column_index token_column;
++
++    // The column of the current token with a tab up to the next multiple of
++    // 8, or -1 if it has code before it in its line. Only while scanning.
++    column_index tabbed_column;
++
++    // Where the last token of a jlist was, as what is right after it is in its
++    // line: `/\ \/ /\ A`.
++    column_index last_column;
++    column_index last_tabbed_column;
+ };
+ 
+     /**
+@@ -982,6 +1011,12 @@
+       if (!is_dry_run) { buffer[offset] = (uint8_t)(this->have_seen_proof_keyword); }
+       offset += copied;
+ 
++      copied = sizeof(column_index);
++      if (!is_dry_run) { memcpy(&buffer[offset], &this->last_column, copied); }
++      offset += copied;
++      if (!is_dry_run) { memcpy(&buffer[offset], &this->last_tabbed_column, copied); }
++      offset += copied;
++
+       return offset;
+     }
+ 
+@@ -1021,6 +1056,8 @@
+       array_delete(&this->proofs);
+       this->last_proof_level = -1;
+       this->have_seen_proof_keyword = false;
++      this->last_column = -1;
++      this->last_tabbed_column = -1;
+ 
+       if (length > 0) {
+         unsigned offset = 0;
+@@ -1056,6 +1093,12 @@
+         this->have_seen_proof_keyword = (bool)(buffer[offset] & 1);
+         offset += copied;
+ 
++        copied = sizeof(column_index);
++        memcpy(&(this->last_column), &buffer[offset], copied);
++        offset += copied;
++        memcpy(&(this->last_tabbed_column), &buffer[offset], copied);
++        offset += copied;
++
+         assert(offset == length);
+       }
+     }
+@@ -1071,6 +1114,9 @@
+       array_init(&s.proofs);
+       s.last_proof_level = -1;
+       s.have_seen_proof_keyword = false;
++      s.tabbed_column = -1;
++      s.last_column = -1;
++      s.last_tabbed_column = -1;
+       return s;
+     }
+ 
+@@ -1106,6 +1152,36 @@
+     }
+ 
+     /**
++     * Compares the column of the current token with the one of the current
++     * jlist, as they are seen if the tabs before both are known.
++     *
++     * @param this The Scanner state.
++     * @param next The column position of the current token.
++     * @return Negative if it is before it, 0 if they are aligned, or positive.
++     */
++    static int compare_to_jlist(
++      const struct Scanner* const this,
++      column_index const next
++    ) {
++      if (!is_in_jlist(this)) {
++        return 1;
++      }
++
++      const struct JunctList* const jlist = array_back(&this->jlists);
++      if (this->tabbed_column < 0) {
++        // It is to the right of what starts its line, which was here before, but
++        // a bullet that is aligned can have a comment before it.
++        return next == jlist->alignment_column ? 0 : 1;
++      }
++
++      if (jlist->tabbed_column < 0) {
++        return this->tabbed_column == jlist->alignment_column ? 0 : next - jlist->alignment_column;
++      }
++
++      return this->tabbed_column - jlist->tabbed_column;
++    }
++
++    /**
+      * Whether the given jlist type matches the current jlist.
+      *
+      * @param this The Scanner state.
+@@ -1135,6 +1211,16 @@
+     }
+ 
+     /**
++     * Remembers where the token that is emitted is.
++     *
++     * @param this The Scanner state.
++     */
++    static void save_column(struct Scanner* const this) {
++      this->last_column = this->token_column;
++      this->last_tabbed_column = this->tabbed_column;
++    }
++
++    /**
+      * Emits an INDENT token, recording the new jlist in the Scanner state.
+      *
+      * @param this The Scanner state.
+@@ -1150,7 +1236,8 @@
+       column_index const col
+     ) {
+       lexer->result_symbol = INDENT;
+-      struct JunctList new_list = create_junctlist(type, col);
++      save_column(this);
++      struct JunctList new_list = create_junctlist(type, col, this->tabbed_column);
+       array_push(&this->jlists, new_list);
+       return true;
+     }
+@@ -1162,8 +1249,9 @@
+      * @param lexer The tree-sitter lexing control structure.
+      * @return Whether a BULLET token was emitted.
+      */
+-    static bool emit_bullet(TSLexer* const lexer) {
++    static bool emit_bullet(struct Scanner* const this, TSLexer* const lexer) {
+       lexer->result_symbol = BULLET;
++      save_column(this);
+       return true;
+     }
+ 
+@@ -1177,6 +1265,7 @@
+     static bool emit_dedent(struct Scanner* const this, TSLexer* const lexer) {
+       if (is_in_jlist(this)) {
+         lexer->result_symbol = DEDENT;
++        save_column(this);
+         (void)array_pop(&this->jlists);
+         return true;
+       } else {
+@@ -1217,8 +1306,8 @@
+       enum JunctType const next_type,
+       column_index const next_col
+     ) {
+-      const column_index current_col = get_current_jlist_column_index(this);
+-      if (current_col < next_col) {
++      const int position = compare_to_jlist(this, next_col);
++      if (position > 0) {
+         if (valid_symbols[INDENT]) {
+           if (is_junct_token_higher_level_op_parameter(lexer)) {
+             /**
+@@ -1252,12 +1341,12 @@
+            */
+           return false;
+         }
+-      } else if (current_col == next_col) {
++      } else if (position == 0) {
+         if (current_jlist_type_is(this, next_type)) {
+           /**
+            * This is another entry in the jlist.
+            */
+-          return emit_bullet(lexer);
++          return emit_bullet(this, lexer);
+         } else {
+           /**
+            * Disjunct in alignment with conjunct list or vice-versa; treat
+@@ -1406,11 +1495,110 @@
+       column_index const next
+     ) {
+       return is_in_jlist(this)
+-        && next <= get_current_jlist_column_index(this)
++        && this->tabbed_column >= 0
++        && compare_to_jlist(this, next) <= 0
+         && emit_dedent(this, lexer);
+     }
+ 
+     /**
++     * Skips the rest of a comment, of its line or of a block.
++     *
++     * @param lexer The tree-sitter lexing control structure, inside the comment.
++     * @param is_block Whether the comment is a block, which can have others in it.
++     */
++    static void skip_comment(TSLexer* const lexer, bool const is_block) {
++      if (!is_block) {
++        while (has_next(lexer) && !is_next_codepoint(lexer, '\n')) {
++          advance(lexer);
++        }
++
++        return;
++      }
++
++      int32_t last = 0;
++      int depth = 1;
++      while (has_next(lexer) && depth > 0) {
++        const int32_t current = lexer->lookahead;
++        advance(lexer);
++        if ('(' == current && is_next_codepoint(lexer, '*')) {
++          advance(lexer);
++          depth++;
++          last = 0;
++        } else if ('*' == last && ')' == current) {
++          depth--;
++          last = 0;
++        } else {
++          last = current;
++        }
++      }
++    }
++
++    /**
++     * Handles a comment that starts its line, before where the current jlist
++     * is. When what comes after it isn't of the jlist, the comment isn't either:
++     *
++     *   A ==
++     *     /\ B
++     *   \* What C is
++     *   (*Defn*)C ==
++     *
++     * @param this The Scanner state.
++     * @param lexer The tree-sitter lexing control structure, inside the comment.
++     * @param is_block Whether the comment is a block.
++     * @param next The column position of the comment.
++     * @return Whether a token should be emitted.
++     */
++    static bool handle_comment_token(
++      struct Scanner* const this,
++      TSLexer* const lexer,
++      bool is_block,
++      column_index const next
++    ) {
++      if (this->tabbed_column < 0 || !is_in_jlist(this) || compare_to_jlist(this, next) > 0) {
++        return false;
++      }
++
++      const column_index comment_column = this->tabbed_column;
++      bool is_comment = true;
++      bool is_after_comment = false;
++      column_index code_column = -1;
++      int32_t code = 0;
++      while (is_comment) {
++        skip_comment(lexer, is_block);
++
++        is_after_comment = true;
++        while (has_next(lexer) && iswspace(lexer->lookahead)) {
++          if (is_next_codepoint(lexer, '\n')) {
++            this->tabbed_column = 0;
++            is_after_comment = false;
++          } else {
++            this->tabbed_column += is_next_codepoint(lexer, '\t') ? 8 - this->tabbed_column % 8 : 1;
++          }
++          advance(lexer);
++        }
++
++        code = has_next(lexer) ? lexer->lookahead : 0;
++        code_column = lexer->get_column(lexer);
++        is_block = '(' == code;
++        is_comment = false;
++        if (is_block || '\\' == code) {
++          advance(lexer);
++          is_comment = is_next_codepoint(lexer, '*');
++        }
++        if (is_comment) {
++          advance(lexer);
++        }
++      }
++
++      const bool is_bullet = '/' == code || '\\' == code || L'\u2227' == code || L'\u2228' == code;
++      const int position = compare_to_jlist(this, code_column);
++      const bool is_out = is_after_comment ? !is_bullet : position < 0 || (position == 0 && !is_bullet);
++      this->tabbed_column = comment_column;
++
++      return (0 == code || is_out) && emit_dedent(this, lexer);
++    }
++
++    /**
+      * Handles the infix !! operator. This has a lexical conflict with the
+      * subexpression separator !, so an expression like A!!!B will be parsed
+      * incorrectly as A !! (!B) instead of (A!) !! B. Ideally tree-sitter
+@@ -1770,8 +1958,27 @@
+         return scan_extramodular_text(lexer, valid_symbols);
+       } else {
+         column_index col = -1;
++        this->token_column = lexer->get_column(lexer);
++        this->tabbed_column = -1;
++        const int after_last = this->token_column - this->last_column;
++        if (this->token_column == 0) {
++          this->tabbed_column = 0;
++        } else if (this->last_tabbed_column >= 0 && after_last >= 0 && after_last <= 2) {
++          this->tabbed_column = this->last_tabbed_column + after_last;
++        }
++        this->last_tabbed_column = -1;
++        while (iswspace(lexer->lookahead) && has_next(lexer)) {
++          if ('\n' == lexer->lookahead) {
++            this->tabbed_column = 0;
++          } else if (this->tabbed_column >= 0) {
++            this->tabbed_column += '\t' == lexer->lookahead ? 8 - this->tabbed_column % 8 : 1;
++          }
++          lexer->advance(lexer, true);
++        }
++        this->token_column = lexer->get_column(lexer);
+         CharArray proof_step_id_level = array_new();
+-        enum Token token = tokenize_lexeme(lex_lookahead(lexer, &col, &proof_step_id_level));
++        const enum Lexeme lexeme = lex_lookahead(lexer, &col, &proof_step_id_level);
++        enum Token token = tokenize_lexeme(lexeme);
+         struct ProofStepId proof_step_id_token = parse_proof_step_id(&proof_step_id_level);
+         array_delete(&proof_step_id_level);
+         switch (token) {
+@@ -1782,7 +1989,7 @@
+           case Token_RIGHT_DELIMITER:
+             return handle_right_delimiter_token(this, lexer, valid_symbols);
+           case Token_COMMENT_START:
+-            return false;
++            return handle_comment_token(this, lexer, Lexeme_BLOCK_COMMENT_START == lexeme, col);
+           case Token_TERMINATOR:
+             return handle_terminator_token(this, lexer);
+           case Token_PROOF_STEP_ID:
