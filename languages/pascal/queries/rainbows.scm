@@ -7,6 +7,7 @@
   (declEnum)
   (declHelper "(")
   (declIntf "(")
+  (declProc "(")
   (declProc "[")
   (declProp "[")
   (declPropArgs)

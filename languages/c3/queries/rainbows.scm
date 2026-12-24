@@ -18,6 +18,7 @@
   (ct_foreach_cond)
   (ct_ident)
   (defer_catch_ident)
+  (doc_comment_require_parameter "[")
   (enum_body)
   (enum_param_list)
   (enum_spec)

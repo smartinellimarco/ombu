@@ -1,31 +1,28 @@
 [
-  (abs_decl
-    "(")
+  (abs_decl "(")
   (abstract_function_declarator)
+  (abstract_pointer_declarator "(")
   (argument_list)
-  (assign
-    "{")
+  (array_declarator "(")
+  (assign "{")
   (block)
   (call_expression)
   (cast_expression)
-  (declarator
-    "(")
+  (declarator "(")
   (exit_expression)
   (field_declaration_list)
   (for_statement)
   (function_declarator)
   (if_statement)
-  (init_expr
-    "{")
+  (init_expr "{")
   (macro_call)
   (parameter_expansion)
   (parenthesized_expression)
-  (preproc_defined
-    "(")
+  (pointer_declarator "(")
+  (preproc_defined "(")
   (preproc_params)
   (program_param)
-  (sizeof_expression
-    "(")
+  (sizeof_expression "(")
   (state_block)
   (state_set)
   (subscript)

@@ -33,7 +33,7 @@
   (set_of_records)
   (step_expr_no_stutter)
   (step_expr_or_stutter)
-  (subexpr_tree_nav (langle_bracket))
+  (subexpr_tree_nav [(langle_bracket) (rangle_bracket)])
   (tuple_literal)
   (tuple_of_identifiers)
 ] @rainbow.scope

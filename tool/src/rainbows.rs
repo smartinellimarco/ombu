@@ -51,8 +51,8 @@ fn above(syntax: &Arc<Syntax>, bracket: &Capture) -> Node {
 fn is_of(above: &Node, bracket: &Capture, scope: Option<&Capture>) -> bool {
     let Some(scope) = scope else { return above.kind() == "ERROR" };
     let has_tags = scope.settings.iter().any(|(key, _)| *key == "rainbow.include-children");
-    let is_its_own = (scope.from, scope.to) == (bracket.from, bracket.to);
+    let is_at_its_end = scope.from == bracket.from || scope.to == bracket.to;
     let is_above = (scope.from, scope.to) == (above.from(), above.to());
 
-    has_tags || is_its_own || is_above || above.kind() == "ERROR"
+    has_tags || is_at_its_end || is_above || above.kind() == "ERROR"
 }

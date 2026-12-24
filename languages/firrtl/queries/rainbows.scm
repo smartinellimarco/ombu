@@ -9,6 +9,7 @@
   (intrinsic)
   (json)
   (object)
+  (register "(")
   (reset)
   (subscript_expression)
   (vector_type)
