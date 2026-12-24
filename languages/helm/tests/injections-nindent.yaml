@@ -1,0 +1,7 @@
+metadata:
+^^^^^^^^^ @yaml
+  labels: {{- include "a.labels" . | nindent 4 }}
+  ^^^^^^^^ @yaml
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @gotmpl
+    app: b
+    ^^^^^^ @yaml

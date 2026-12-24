@@ -10,3 +10,21 @@
   (#has-ancestor? @injection.content "define_action")
   (#set! injection.combined "define_action")
   (#set! injection.language "yaml"))
+
+; `labels: {{- include "a.labels" . | nindent 4 }}` starts with a line break
+((_
+  [
+    "{{"
+    "{{-"
+  ] @injection.break
+  .
+  (chained_pipeline
+    (function_call
+      function: (identifier) @_function)
+    .)
+  .
+  [
+    "-}}"
+    "}}"
+  ] @injection.break)
+  (#eq? @_function "nindent"))
