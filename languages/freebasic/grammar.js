@@ -303,8 +303,8 @@ module.exports = grammar({
         // trim(a, any "b")
         prec.right(seq(ci("any"), choice(repeat(any("pointer", "ptr")), $._expression))),
         // Of a macro: test(a, <>, b)
-        ...["=", "<>", "<", ">", "<=", ">=", "/", "\\", "^", "&"],
-        ...["mod", "shl", "shr", "eqv", "imp"].map(ci),
+        ...["=", "<>", "<", ">", "<=", ">=", "+", "-", "*", "/", "\\", "^", "&", "@"],
+        ...["mod", "shl", "shr", "eqv", "imp", "not", "andalso", "orelse", "let", "new", "delete"].map(ci),
         ...ASSIGNMENTS,
         seq(repeat1(any("const", "signed", "unsigned")), $._postfix, repeat(any("pointer", "ptr"))),
         $.procedure_type,

@@ -371,7 +371,8 @@ const basic = ({
     if_statement: $ =>
       seq(
         $.if_clause,
-        $._end_of_line,
+        // if a then : end if
+        numbered ? $._end_of_line : $._end,
         field("consequence", optional($.block)),
         repeat($.elseif_branch),
         optional($.else_branch),
