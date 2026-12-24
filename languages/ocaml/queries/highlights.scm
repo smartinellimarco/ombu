@@ -53,6 +53,9 @@
 
 (any_pattern) @variable.builtin
 
+; `$1` and `$startpos`, in the action of a parser
+(ocamlyacc_value) @variable.builtin
+
 ; Functions
 (let_binding
   pattern: (value_name) @function
