@@ -1,0 +1,22 @@
+rule "a"
+^^^^^^^^ @drools
+when
+^^^^ @drools
+  B( c matches "d+", e not matches "f*" || matches "g" )
+  ^^^^^^^^^^^^^^ @drools
+                ^^ @regex
+                  ^^^^^^^^^^^^^^^^^^ @drools
+                                    ^^ @regex
+                                      ^^^^^^^^^^^^^^ @drools
+                                                    ^ @regex
+                                                     ^^^ @drools
+then
+^^^^ @drools
+  // TODO h
+  ^^^^^^^^^ @comment
+  i.matches( "j+" );
+  ^^^^^^^^^^^^ @drools
+              ^^ @regex
+                ^^^^ @drools
+end
+^^^ @drools

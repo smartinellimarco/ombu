@@ -1,103 +1,139 @@
-(identifier) @variable
+; inherits: java
 
-((identifier) @variable.builtin
-  (#match? @variable.builtin "^[$]"))
+; What a fact has. The names that a rule gives are in `locals`
+((identifier) @variable.other.member
+  (#has-ancestor? @variable.other.member "constraints" "path_step")
+  (#not-has-parent? @variable.other.member "method_invocation")
+  (#not-match? @variable.other.member "^([$]|[A-Z])")
+  (#is-not? local))
 
-; Types
-(primitive_type) @type.builtin
+((method_invocation
+  object: (identifier) @variable.other.member)
+  (#has-ancestor? @variable.other.member "constraints" "path_step")
+  (#not-match? @variable.other.member "^([$]|[A-Z])")
+  (#is-not? local))
 
-(qualified_type
-  (qualified_name
-    (identifier) @type
-    .))
+; There 'a' is a string too
+((character_literal) @string
+  (#has-ancestor? @string "constraints" "path_step"))
 
-(lhs_pattern
-  type: (qualified_name
-    (identifier) @type
-    .))
+(modify_statement
+  (assignment_expression
+    left: (identifier) @variable.other.member))
 
-(type_declaration
-  name: (qualified_name
-    (identifier) @type
-    .))
-
-(type_declaration
-  (qualified_name
-    (identifier) @type
-    .))
-
-((identifier) @type
-  (#match? @type "^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$"))
-
-((identifier) @constant
-  (#match? @constant "^[A-Z][A-Z\\d_]+$"))
-
-; Rules, queries and functions
-(rule_decl
-  name: (_) @function)
-
-(rule_decl
-  "extends"
-  (_) @function)
-
-(query_decl
-  name: (_) @function)
-
-(function_decl
-  .
-  (_)
-  .
-  (identifier) @function)
-
-(method_call
-  method: (identifier) @function.method)
-
-(accumulate_function
-  .
-  (identifier) @function)
-
-(formal_parameters
-  (identifier) @variable.parameter)
-
-(parameters
-  (parameter
-    (identifier) @variable.parameter))
-
-(field_decl
+(path_step
   name: (identifier) @variable.other.member)
 
-(package_decl
-  (qualified_name
-    (identifier) @namespace))
+(type_field
+  name: (identifier) @variable.other.member)
 
-(import_path
-  (identifier) @namespace)
+(parameter
+  name: (identifier) @variable.parameter)
 
-((import_path
-  (identifier) @type
-  .)
-  (#match? @type "^[A-Z]"))
+(template_parameter
+  name: (identifier) @variable.parameter)
 
-(annotation
-  "@" @attribute)
+(placeholder
+  name: (identifier) @variable.parameter)
 
-(annotation
+(placeholder
+  [
+    "@{"
+    "}"
+  ] @punctuation.special)
+
+(type_declaration
+  name: (identifier) @type)
+
+(type_declaration
+  name: (scoped_identifier
+    name: (identifier) @type))
+
+(type_declaration
+  "entry-point"
+  name: (identifier) @label)
+
+(type_declaration
+  "window"
+  name: (identifier) @label)
+
+(source
+  "entry-point"
   .
-  (qualified_name
-    (identifier) @attribute))
+  [
+    (identifier) @label
+    (string_literal) @label
+  ])
 
-(label
-  (identifier) @variable.parameter)
+(source
+  window: (identifier) @label)
 
-; Keywords
+(window
+  name: (identifier) @function.builtin)
+
+(unit_declaration
+  (identifier) @type)
+
+; Rules, queries and functions
+(rule_declaration
+  [
+    name: (_) @function
+    parent: (_) @function
+  ])
+
+(query_declaration
+  name: (_) @function)
+
+(template
+  name: (_) @function)
+
+(function_declaration
+  name: (identifier) @function)
+
+(import_declaration
+  "function"
+  (scoped_identifier
+    name: (identifier) @function))
+
+(import_declaration
+  alias: (identifier) @function)
+
+(method_invocation
+  !object
+  name: (identifier) @function)
+
+(modify_statement
+  (method_invocation
+    !object
+    name: (identifier) @function.method))
+
+((method_invocation
+  !object
+  name: (identifier) @function.builtin)
+  (#any-of? @function.builtin
+    "average" "collectList" "collectSet" "count" "delete" "eval" "insert" "insertLogical" "max" "min"
+    "retract" "sum" "update"))
+
+(named_branch
+  name: (identifier) @label)
+
+(consequence
+  name: (identifier) @label)
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "drools" "kcontext"))
+
+; Words
 [
   "declare"
-  "enum"
   "global"
   "trait"
   "type"
   "unit"
 ] @keyword.storage.type
+
+(type_declaration
+  "enum" @keyword.storage.type)
 
 [
   "function"
@@ -105,64 +141,63 @@
   "rule"
 ] @keyword.function
 
+(import_declaration
+  [
+    "acc"
+    "accumulate"
+    "function"
+    "static"
+  ] @keyword.control.import)
+
 [
+  "attributes"
   "end"
-  "extends"
+  "header"
+  "template"
   "then"
   "when"
 ] @keyword
 
-[
-  (query_decl
-    "end" @keyword.function)
-  (rule_decl
-    "end" @keyword.function)
-]
-
 (type_declaration
   "end" @keyword.storage.type)
 
-[
-  "import"
-  "package"
-] @keyword.control.import
+(query_declaration
+  "end" @keyword.function)
 
-(import_decl
-  "function" @keyword.control.import)
+(rule_declaration
+  "end" @keyword.function)
 
-[
-  "activation-group"
-  "auto-focus"
-  "calendars"
-  "date-effective"
-  "date-expires"
-  "dialect"
-  "duration"
-  "enabled"
-  "lock-on-active"
-  "no-loop"
-  "refract"
-  "ruleflow-group"
-  "salience"
-  "timer"
-] @variable.other.member
+(attribute
+  name: _ @attribute)
 
 [
-  "accumulate"
+  (accumulate_block
+    name: _ @keyword)
   "acc"
-  "action"
+  "accumulate"
   "collect"
-  "attributes"
   "entry-point"
-  "eval"
   "from"
   "groupby"
-  "init"
+  "modify"
   "over"
-  "result"
-  "reverse"
   "window"
 ] @keyword
+
+(import_declaration
+  [
+    "acc"
+    "accumulate"
+  ] @keyword.control.import)
+
+(eval_condition
+  "eval" @function.builtin)
+
+(named_branch
+  [
+    "break"
+    "do"
+  ] @keyword.control)
 
 [
   "after"
@@ -176,8 +211,9 @@
   "finishedby"
   "finishes"
   "forall"
+  "in"
   "includes"
-  "instanceof"
+  "isA"
   "matches"
   "meets"
   "memberOf"
@@ -190,120 +226,41 @@
   "startedby"
   "starts"
   "str"
+  (custom_operator)
+  (negated_operator)
 ] @keyword.operator
 
-[
-  "delete"
-  "insert"
-  "insertLogical"
-  "modify"
-  "retract"
-  "update"
-] @function.builtin
 
-[
-  "else"
-  "if"
-] @keyword.control.conditional
 
-[
-  "break"
-  "do"
-  "for"
-  "while"
-] @keyword.control.repeat
 
-"static" @keyword.storage.modifier
+(timer) @string.special
 
-"return" @keyword.control.return
-
-"new" @keyword.operator
-
-[
-  "super"
-  "this"
-] @variable.builtin
+(timer
+  [
+    "("
+    ")"
+  ] @punctuation.bracket)
 
 ; Literals
-(string_literal) @string
+[
+  (big_number_literal)
+  (duration_literal)
+] @constant.numeric
 
-(rule_decl
-  name: (string_literal) @function)
-
-(rule_decl
-  "extends"
-  (string_literal) @function)
-
-(query_decl
-  name: (string_literal) @function)
-
-(number) @constant.numeric
-
-(time_interval) @constant.numeric
-
-(boolean_literal) @constant.builtin.boolean
-
-(null_literal) @constant.builtin
+(template_condition) @string.special
 
 ; Signs
 [
-  "!"
-  "!="
-  "%"
-  "%="
-  "&"
-  "&&"
-  "&="
-  "*"
-  "*="
-  "+"
-  "++"
-  "+="
-  "-"
-  "--"
-  "-="
+  "!."
+  "#"
+  "-*"
   "/"
-  "/="
   ":="
-  "<"
-  "<<"
-  "<<="
-  "<="
-  "="
-  "=="
-  ">"
-  ">="
-  ">>"
-  ">>="
-  ">>>"
-  ">>>="
-  "?"
-  "^"
-  "^="
-  "|"
-  "|="
-  "||"
-  "~"
+  "?/"
 ] @operator
 
-[
-  ","
-  "."
-  ":"
-  ";"
-  "?."
-] @punctuation.delimiter
+(fact_pattern
+  "?" @operator)
 
-[
-  "("
-  ")"
-  "["
-  "]"
-  "{"
-  "}"
-] @punctuation.bracket
-
-(comment) @comment.line
-
-((comment) @comment.block
-  (#match? @comment.block "^/[*]"))
+(conditional_branch
+  "else" @keyword.control.conditional)

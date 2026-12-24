@@ -1,11 +1,16 @@
 package com.a;
-^^^^^^^ @keyword.control.import
+^^^^^^^ @keyword.storage.type
         ^^^ @namespace
+            ^ @namespace
 import java.util.List;
 ^^^^^^ @keyword.control.import
+       ^^^^ @namespace
+            ^^^^ @namespace
                  ^^^^ @type
 global java.util.List out;
 ^^^^^^ @keyword.storage.type
+       ^^^^ @type
+            ^^^^ @type
                  ^^^^ @type
                       ^^^ @variable
 // c
@@ -16,29 +21,34 @@ declare Foo
 ^^^^^^^ @keyword.storage.type
         ^^^ @type
   @role(event)
-  ^ @attribute
-   ^^^^ @attribute
+  ^^^^^ @attribute
+        ^^^^^ @variable
   name : String
   ^^^^ @variable.other.member
-       ^ @punctuation.delimiter
          ^^^^^^ @type
   age : int = 3
+  ^^^ @variable.other.member
         ^^^ @type.builtin
             ^ @operator
-              ^ @constant.numeric
+              ^ @constant.numeric.integer
 end
 ^^^ @keyword.storage.type
 function int add(int a) { return a; }
 ^^^^^^^^ @keyword.function
+         ^^^ @type.builtin
              ^^^ @function
+                 ^^^ @type.builtin
                      ^ @variable.parameter
                           ^^^^^^ @keyword.control.return
                                  ^ @variable.parameter
 query "q"(int x)
+^^^^^ @keyword.function
       ^^^ @function
+          ^^^ @type.builtin
               ^ @variable.parameter
   Foo(age > x)
   ^^^ @type
+      ^^^ @variable.other.member
           ^ @operator
             ^ @variable.parameter
 end
@@ -49,35 +59,51 @@ rule "Hello" extends "Base"
              ^^^^^^^ @keyword
                      ^^^^^^ @function
   salience 10
-  ^^^^^^^^ @variable.other.member
+  ^^^^^^^^ @attribute
+           ^^ @constant.numeric.integer
   no-loop true
+  ^^^^^^^ @attribute
           ^^^^ @constant.builtin.boolean
   when
   ^^^^ @keyword
     $m : Message( status == Message.HELLO )
-    ^^ @variable.parameter
+    ^^ @variable
          ^^^^^^^ @type
-                  ^^^^^^ @variable
+                  ^^^^^^ @variable.other.member
+                         ^^ @operator
+                            ^^^^^^^ @type
                                     ^^^^^ @constant
     exists( Bar() )
     ^^^^^^ @keyword.operator
+            ^^^ @type
     Number( this > 3 ) from accumulate( Foo( $a : age ), sum($a) )
+    ^^^^^^ @type
             ^^^^ @variable.builtin
+                 ^ @operator
+                   ^ @constant.numeric.integer
                        ^^^^ @keyword
                             ^^^^^^^^^^ @keyword
-                                                         ^^^ @function
-                                                             ^^ @variable.parameter
+                                        ^^^ @type
+                                             ^^ @variable
+                                                  ^^^ @variable.other.member
+                                                         ^^^ @function.builtin
+                                                             ^^ @variable
   then
   ^^^^ @keyword
     System.out.println( $m );
+    ^^^^^^ @type
+           ^^^ @variable.other.member
                ^^^^^^^ @function.method
-                        ^^ @variable.parameter
+                        ^^ @variable
     insert( new Foo("a") );
     ^^^^^^ @function.builtin
             ^^^ @keyword.operator
-                ^^^ @type
+                ^^^ @constructor
+                    ^^^ @string
     if (x == null) { }
     ^^ @keyword.control.conditional
+        ^ @variable
+          ^^ @operator
              ^^^^ @constant.builtin
 end
 ^^^ @keyword.function

@@ -1,0 +1,273 @@
+unit a.B;
+^^^^ @keyword.storage.type
+     ^ @namespace
+       ^ @type
+dialect 'mvel'
+^^^^^^^ @attribute
+        ^^^^^^ @string
+import function a.b.c;
+^^^^^^ @keyword.control.import
+       ^^^^^^^^ @keyword.control.import
+                ^ @namespace
+                  ^ @namespace
+                    ^ @function
+import static a.b.D.*;
+^^^^^^ @keyword.control.import
+       ^^^^^^ @keyword.control.import
+              ^ @namespace
+                ^ @namespace
+                  ^ @type
+                    ^ @operator
+import accumulate a.B sumAll
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^ @keyword.control.import
+                  ^ @namespace
+                    ^ @type
+                      ^^^^^^ @function
+declare trait T extends U, a.V @role( event ) @expires( 1h35m )
+^^^^^^^ @keyword.storage.type
+        ^^^^^ @keyword.storage.type
+              ^ @type
+                ^^^^^^^ @keyword
+                        ^ @type
+                           ^ @type
+                             ^ @type
+                               ^^^^^ @attribute
+                                      ^^^^^ @variable
+                                              ^^^^^^^^ @attribute
+                                                        ^^^^^ @constant.numeric
+  x : List<String> @key
+  ^ @variable.other.member
+      ^^^^ @type
+           ^^^^^^ @type
+                   ^^^^ @attribute
+end
+^^^ @keyword.storage.type
+declare enum Size
+^^^^^^^ @keyword.storage.type
+        ^^^^ @keyword.storage.type
+             ^^^^ @type
+  SMALL( 1 ), BIG( 2 );
+  ^^^^^ @type.enum.variant
+         ^ @constant.numeric.integer
+              ^^^ @type.enum.variant
+                   ^ @constant.numeric.integer
+  n : int
+  ^ @variable.other.member
+      ^^^ @type.builtin
+end
+^^^ @keyword.storage.type
+declare window W
+^^^^^^^ @keyword.storage.type
+        ^^^^^^ @keyword
+               ^ @label
+  Foo() over window:length( 10 ) from entry-point ep
+  ^^^ @type
+        ^^^^ @keyword
+             ^^^^^^ @keyword
+                    ^^^^^^ @function.builtin
+                            ^^ @constant.numeric.integer
+                                 ^^^^ @keyword
+                                      ^^^^^^^^^^^ @keyword
+                                                  ^^ @label
+end
+^^^ @keyword.storage.type
+rule 'a b' @watch( !*, c ) agenda-group "g" timer ( cron: 0/5 * * * * ? ) salience ( $x + 1 ), no-loop
+^^^^ @keyword.function
+     ^^^^^ @function
+           ^^^^^^ @attribute
+                   ^^ @operator
+                       ^ @variable
+                           ^^^^^^^^^^^^ @attribute
+                                        ^^^ @string
+                                            ^^^^^ @attribute
+                                                    ^^^^^^^^^^^^^^^^^^^^ @string.special
+                                                                          ^^^^^^^^ @attribute
+                                                                                     ^^ @variable
+                                                                                        ^ @operator
+                                                                                          ^ @constant.numeric.integer
+                                                                                               ^^^^^^^ @attribute
+when
+^^^^ @keyword
+  $p : Person( name matches "a.*" || not matches 'b', $n : age > 18 && < 65, address!.city.name != null )
+  ^^ @variable
+       ^^^^^^ @type
+               ^^^^ @variable.other.member
+                    ^^^^^^^ @keyword.operator
+                            ^^ @string
+                              ^ @constant.character
+                               ^ @operator
+                                ^ @string
+                                  ^^ @operator
+                                     ^^^^^^^^^^^ @keyword.operator
+                                                 ^^^ @string
+                                                      ^^ @variable
+                                                           ^^^ @variable.other.member
+                                                               ^ @operator
+                                                                 ^^ @constant.numeric.integer
+                                                                    ^^ @operator
+                                                                       ^ @operator
+                                                                         ^^ @constant.numeric.integer
+                                                                             ^^^^^^^ @variable.other.member
+                                                                                    ^^ @operator
+                                                                                      ^^^^ @variable.other.member
+                                                                                           ^^^^ @variable.other.member
+                                                                                                ^^ @operator
+                                                                                                   ^^^^ @constant.builtin
+  not( A( this after[1h,2m] $p ) or B( x in ( 1, 2.5B ), y not in ( "c" ), this ##near $p ) )
+  ^^^ @keyword.operator
+       ^ @type
+          ^^^^ @variable.builtin
+               ^^^^^ @keyword.operator
+                     ^^ @constant.numeric
+                        ^^ @constant.numeric
+                            ^^ @variable
+                                 ^^ @keyword.operator
+                                    ^ @type
+                                       ^ @variable.other.member
+                                         ^^ @keyword.operator
+                                              ^ @constant.numeric.integer
+                                                 ^^^^ @constant.numeric
+                                                         ^ @variable.other.member
+                                                           ^^^^^^ @keyword.operator
+                                                                    ^^^ @string
+                                                                           ^^^^ @variable.builtin
+                                                                                ^^^^^^ @keyword.operator
+                                                                                       ^^ @variable
+  forall( C() D() ) and exists E( tags contains [1, 2], m == ["a" : 1], f( z ), this#F.w, q.( r > 1, s ) )
+  ^^^^^^ @keyword.operator
+          ^ @type
+              ^ @type
+                    ^^^ @keyword.operator
+                        ^^^^^^ @keyword.operator
+                               ^ @type
+                                  ^^^^ @variable.other.member
+                                       ^^^^^^^^ @keyword.operator
+                                                 ^ @constant.numeric.integer
+                                                    ^ @constant.numeric.integer
+                                                        ^ @variable.other.member
+                                                          ^^ @operator
+                                                              ^^^ @string
+                                                                    ^ @constant.numeric.integer
+                                                                        ^ @function
+                                                                           ^ @variable.other.member
+                                                                                ^^^^ @variable.builtin
+                                                                                    ^ @operator
+                                                                                     ^ @type
+                                                                                       ^ @type
+                                                                                          ^ @variable.other.member
+                                                                                              ^ @variable.other.member
+                                                                                                ^ @operator
+                                                                                                  ^ @constant.numeric.integer
+                                                                                                     ^ @variable.other.member
+  $l : List() from collect( G( size > 1 ) )
+  ^^ @variable
+       ^^^^ @type
+              ^^^^ @keyword
+                   ^^^^^^^ @keyword
+                            ^ @type
+                               ^^^^ @variable.other.member
+                                    ^ @operator
+                                      ^ @constant.numeric.integer
+  accumulate( H( $h : i ); $s : sum( $h ), $c : count( 1 ); $s > 3 )
+  ^^^^^^^^^^ @keyword
+              ^ @type
+                 ^^ @variable
+                      ^ @variable.other.member
+                           ^^ @variable
+                                ^^^ @function.builtin
+                                     ^^ @variable
+                                           ^^ @variable
+                                                ^^^^^ @function.builtin
+                                                       ^ @constant.numeric.integer
+                                                            ^^ @variable
+                                                               ^ @operator
+                                                                 ^ @constant.numeric.integer
+  Number() from accumulate( I( $i : j ), init( int t = 0; ) action( t += $i; ) result( new Integer( t ) ) )
+  ^^^^^^ @type
+           ^^^^ @keyword
+                ^^^^^^^^^^ @keyword
+                            ^ @type
+                               ^^ @variable
+                                    ^ @variable.other.member
+                                         ^^^^ @keyword
+                                               ^^^ @type.builtin
+                                                   ^ @variable
+                                                     ^ @operator
+                                                       ^ @constant.numeric.integer
+                                                            ^^^^^^ @keyword
+                                                                    ^ @variable
+                                                                      ^^ @operator
+                                                                         ^^ @variable
+                                                                               ^^^^^^ @keyword
+                                                                                       ^^^ @keyword.operator
+                                                                                           ^^^^^^^ @constructor
+                                                                                                    ^ @variable
+  $o : /people[ age > 3 ]/addresses#Home[ zip == null ]
+  ^^ @variable
+       ^ @operator
+        ^^^^^^ @variable.other.member
+                ^^^ @variable.other.member
+                    ^ @operator
+                      ^ @constant.numeric.integer
+                         ^ @operator
+                          ^^^^^^^^^ @variable.other.member
+                                   ^ @operator
+                                    ^^^^ @type
+                                          ^^^ @variable.other.member
+                                              ^^ @operator
+                                                 ^^^^ @constant.builtin
+  ?q( "k", $v; )
+  ^ @operator
+   ^ @type
+      ^^^ @string
+           ^^ @variable
+  eval( $n > 1 ) if ( $n > 3 ) do[big] else break[small]
+  ^^^^ @function.builtin
+        ^^ @variable
+           ^ @operator
+             ^ @constant.numeric.integer
+                 ^^ @keyword.control.conditional
+                      ^^ @variable
+                         ^ @operator
+                           ^ @constant.numeric.integer
+                               ^^ @keyword.control
+                                  ^^^ @label
+                                       ^^^^ @keyword.control.conditional
+                                            ^^^^^ @keyword.control
+                                                  ^^^^^ @label
+  ( or J() K() )
+    ^^ @keyword.operator
+       ^ @type
+           ^ @type
+then
+^^^^ @keyword
+  modify( $p ) { setAge( 1 ), name = "x" }
+  ^^^^^^ @keyword
+          ^^ @variable
+                 ^^^^^^ @function.method
+                         ^ @constant.numeric.integer
+                              ^^^^ @variable.other.member
+                                   ^ @operator
+                                     ^^^ @string
+  insertLogical( new L( $n ) );
+  ^^^^^^^^^^^^^ @function.builtin
+                 ^^^ @keyword.operator
+                     ^ @constructor
+                        ^^ @variable
+  String str = "m";
+  ^^^^^^ @type
+         ^^^ @variable
+             ^ @operator
+               ^^^ @string
+  drools.halt()
+  ^^^^^^ @variable.builtin
+         ^^^^ @function.method
+then[big]
+^^^^ @keyword
+     ^^^ @label
+  update( $p );
+  ^^^^^^ @function.builtin
+          ^^ @variable
+end
+^^^ @keyword.function

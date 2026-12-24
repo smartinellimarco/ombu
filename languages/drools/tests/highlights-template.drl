@@ -1,0 +1,40 @@
+template header
+^^^^^^^^ @keyword
+         ^^^^^^ @keyword
+a
+^ @variable.parameter
+b[]
+^ @variable.parameter
+c : int
+^ @variable.parameter
+    ^^^ @type.builtin
+
+package d;
+^^^^^^^ @keyword.storage.type
+        ^ @namespace
+
+template "e"
+^^^^^^^^ @keyword
+         ^^^ @function
+a
+^ @variable.parameter
+c > 1
+^ @variable.parameter
+  ^^^ @string.special
+rule "f"
+^^^^ @keyword.function
+     ^^^ @function
+when
+^^^^ @keyword
+  G( h == @{a} )
+  ^ @type
+     ^ @variable.other.member
+       ^^ @operator
+            ^ @variable.parameter
+then
+^^^^ @keyword
+end
+^^^ @keyword.function
+end template
+^^^ @keyword
+    ^^^^^^^^ @keyword

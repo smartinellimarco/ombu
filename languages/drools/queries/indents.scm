@@ -1,38 +1,37 @@
+; inherits: java
+
 [
-  (block)
+  (accumulate_block)
+  (collection)
+  (conditions)
+  (consequence)
   (constraints)
-  (declare_decl)
-  (formal_parameters)
-  (from_accumulate)
-  (lhs)
-  (method_call)
-  (modify_block)
-  (query_decl)
-  (rhs)
-  (rule_decl)
+  (function_declaration)
+  (group_condition)
+  (list)
+  (map)
+  (modify_statement)
+  (path_step)
+  (query_declaration)
+  (rule_declaration)
+  (template)
+  (timer)
+  (type_declaration)
 ] @indent
 
 [
-  (lhs)
-  (rhs)
+  (conditions)
+  (consequence)
 ] @extend
 
-(ERROR
-  [
-    "then"
-    "when"
-  ] @indent @extend)
+"end" @outdent
 
+; What is half written
 (ERROR
   [
     "declare"
     "query"
     "rule"
+    "then"
+    "when"
   ] @indent @extend)
-
-[
-  "end"
-  ")"
-  "]"
-  "}"
-] @outdent

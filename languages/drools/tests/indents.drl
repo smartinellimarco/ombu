@@ -3,11 +3,34 @@ declare A
 end
 
 rule "c"
+    salience 1
     when
         D( e == 1 )
-//                                       ^ 8
+        F(
+            g == 2,
+            h == 3
+        )
+        (
+            I() or J()
+        )
+        K() from accumulate(
+            L( $m : n );
+            sum( $m )
+        )
+//       ^ 8
     then
+        modify( $p ) {
+            setA( 1 )
+        }
         f(
             1
         );
 end
+
+query "o"
+    P()
+end
+
+function int q(int r) {
+    return r;
+}

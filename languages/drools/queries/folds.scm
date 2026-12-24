@@ -1,10 +1,11 @@
-[
-  (block)
-  (comment)
-  (declare_decl)
-  (function_decl)
-  (query_decl)
-  (rule_decl)
-] @fold
+; inherits: java
 
-(import_decl)+ @fold
+[
+  (collection)
+  (conditions)
+  (consequence)
+  (query_declaration)
+  (rule_declaration)
+  (template)
+  (type_declaration)
+] @fold

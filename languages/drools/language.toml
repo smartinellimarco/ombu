@@ -1,5 +1,5 @@
 files = ["*.drl"]
-comments = { line = ["//"] }
+comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
 roots = ["pom.xml", ".git"]
 servers = ["drools-lsp"]
@@ -7,6 +7,6 @@ formatter = { command = "drools-fmt" }
 
 [grammar]
 name = "drools"
-git = "https://github.com/iByteABit256/tree-sitter-drools"
-rev = "6571480daaaffc9cb9daada501bbef5b7dd1613d"
-license = "AGPL-3.0-only"
+git = "https://github.com/tree-sitter/tree-sitter-java"
+rev = "e10607b45ff745f5f876bfa3e94fbcc6b44bdc11"
+license = "MIT"
