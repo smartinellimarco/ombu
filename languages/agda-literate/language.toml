@@ -1,0 +1,9 @@
+names = ["lagda"]
+files = ["*.lagda", "*.lagda.tex"]
+comments = { line = ["--"], block = [["{-", "-}"]] }
+indent = { width = 2, unit = "  " }
+servers = ["als"]
+
+[grammar]
+name = "agda_literate"
+license = "MIT"

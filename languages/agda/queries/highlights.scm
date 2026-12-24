@@ -39,15 +39,44 @@
   (#has-parent? @_atom "lhs")
   (#match? @function "^[^\\p{L}\\p{N}_(){}'\"]+$"))
 
-(expr
+[
+  (expr
+    .
+    (atom
+      (qid) @function)
+    .
+    (atom))
+  (expr
+    [
+      "->"
+      "→"
+    ]
+    .
+    (atom
+      (qid) @function)
+    .
+    (atom))
+  (with_expression
+    .
+    (atom
+      (qid) @function)
+    .
+    (atom))
+]
+
+; f x + g y
+((expr
+  (atom
+    (qid) @_operator)
   .
   (atom
     (qid) @function)
   .
   (atom))
+  (#match? @_operator "^[^\\p{L}\\p{N}_(){}'\"]+$"))
 
+; Its operator goes after it: `z + m`
 ((expr
-  .
   (atom
     (qid) @variable)
   .
@@ -56,11 +85,8 @@
   (#match? @_operator "^[^\\p{L}\\p{N}_(){}'\"]+$"))
 
 ((expr
-  .
   (atom
-    (qid) @type)
-  .
-  (atom))
+    (qid) @type))
   (#match? @type "^([^.]+[.])*\\p{Lu}"))
 
 ; data, record
@@ -79,17 +105,27 @@
 (record_constructor
   (id) @constructor)
 
+(pattern
+  "pattern"
+  .
+  (id) @constructor)
+
+(syntax
+  "syntax"
+  .
+  (id) @function)
+
+(unquote_decl
+  "data"
+  .
+  (id) @type
+  "constructor"
+  (id) @constructor)
+
 (field_name) @variable.other.member
 
-[
-  (PropN)
-  (SetN)
-  "Prop"
-  "Set"
-] @type.builtin
-
 ((qid) @type.builtin
-  (#match? @type.builtin "^(Prop|Set)[₀-₉]+$"))
+  (#match? @type.builtin "^(Prop|S?Set)[0-9₀-₉]*$|^S?Setω[0-9₀-₉]*$"))
 
 ; Bindings
 (typed_binding
@@ -109,15 +145,15 @@
   (qid) @namespace)
 
 ; Literals
-(literal) @string
+(string) @string
+
+(char) @constant.character
 
 (integer) @constant.numeric.integer
 
-((qid) @constant.numeric.integer
-  (#match? @constant.numeric.integer "^[0-9]+$"))
+(float) @constant.numeric.float
 
-((qid) @constant.numeric.float
-  (#match? @constant.numeric.float "^[0-9]+[.][0-9]+$"))
+(goal) @special
 
 ((qid) @constant.builtin.boolean
   (#any-of? @constant.builtin.boolean "false" "true"))
@@ -133,14 +169,17 @@
 [
   "abstract"
   "instance"
+  "interleaved"
   "macro"
   "mutual"
+  "opaque"
   "overlap"
   "private"
   "public"
 ] @keyword.storage.modifier
 
 [
+  "as"
   "hiding"
   "import"
   "module"
@@ -167,11 +206,10 @@
   "postulate"
   "primitive"
   "quote"
-  "quoteContext"
-  "quoteGoal"
   "quoteTerm"
   "rewrite"
   "tactic"
+  "unfolding"
   "unquote"
   "unquoteDecl"
   "unquoteDef"
@@ -180,21 +218,19 @@
   "with"
 ] @keyword
 
-[
-  (catchall_pragma)
-  (pragma)
-] @keyword.directive
+(pragma) @keyword.directive
 
 ; Signs
 [
-  "-"
   "->"
+  "<-"
   "="
   "@"
   "\\"
   "forall"
   "|"
   "λ"
+  "←"
   "→"
   "∀"
   ".."
@@ -203,6 +239,13 @@
 ] @operator
 
 "_" @variable.builtin
+
+(attribute
+  [
+    "@"
+    (integer)
+    (qid)
+  ] @attribute)
 
 [
   "."
@@ -229,3 +272,6 @@
 
 ((comment) @comment.block
   (#match? @comment.block "^[{]-"))
+
+(record_assignments
+  "record" @keyword)

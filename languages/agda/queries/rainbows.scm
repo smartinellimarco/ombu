@@ -1,23 +1,21 @@
 [
-  (atom ["(" "{" "{{" "⦃" "⦇"])
+  (atom ["(" "{" "{{" "⦃" "⦇" "(|"])
   (attribute "(")
-  (hole_name ["(" "{" "{{" "⦃"])
   (import_directive "(")
-  (lambda ["(" "{" "{{" "⦃"])
-  (module_application ["{{" "⦃"])
-  (pattern ["(" "{" "{{" "⦃"])
+  (lambda "{")
   (record_assignments)
-  (record_name ["(" "{{" "⦃" "⦇"])
-  (signature ["{" "{{" "⦃"])
+  (signature ["(" "{" "{{" "⦃"])
   (typed_binding)
   (untyped_binding ["(" "{" "{{" "⦃"])
 ] @rainbow.scope
 
 [
   "("
+  "(|"
   ")"
   "{"
   "{{"
+  "|)"
   "}"
   "}}"
   "⦃"

@@ -1,11 +1,17 @@
-; From Helix (MPL-2.0).
-
 [
+  (abstract)
   (comment)
   (data)
   (fields)
+  (function)
+  (generalize)
+  (instance)
+  (macro)
+  (module)
   (mutual)
+  (opaque)
   (postulate)
+  (primitive)
   (private)
   (record)
 ] @fold
