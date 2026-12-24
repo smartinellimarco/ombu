@@ -85,14 +85,14 @@ endclass
      ^^^^ @type
   wire w;
   ^^^^ @type.builtin
-  assign c = a[0] ? 1«'b1» : '0;
+  assign c = a[0] ? 1'b1 : '0;
   ^^^^^^ @keyword
          ^ @variable
              ^ @variable.parameter
                   ^ @operator
-                    ^^ @constant.numeric.integer
-                           ^ @operator
-                             ^^ @constant.numeric.integer
+                    ^ @constant.numeric.integer
+                         ^ @operator
+                           ^^ @constant.numeric.integer
   always_ff @(posedge clk or negedge rst) begin : lbl
   ^^^^^^^^^ @keyword
                           ^^ @keyword.operator

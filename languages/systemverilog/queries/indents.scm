@@ -8,18 +8,39 @@
   (config_declaration)
   (covergroup_declaration)
   (interface_class_declaration)
-  (interface_declaration)
-  (module_declaration)
-  (package_declaration)
-  (program_declaration)
   (property_declaration)
   (sequence_declaration)
   (specify_block)
-  (udp_declaration)
   (case_statement)
   (function_body_declaration)
   (generate_region)
   (task_body_declaration)
+] @indent
+
+; Each one from its own line, which can be below its attributes
+[
+  (interface_declaration
+    (_
+      "interface" @anchor))
+  (interface_declaration
+    "interface" @anchor)
+  (module_declaration
+    (_
+      (module_keyword) @anchor))
+  (module_declaration
+    (module_keyword) @anchor)
+  (package_declaration
+    "package" @anchor)
+  (program_declaration
+    (_
+      "program" @anchor))
+  (program_declaration
+    "program" @anchor)
+  (udp_declaration
+    (_
+      "primitive" @anchor))
+  (udp_declaration
+    "primitive" @anchor)
 ] @indent
 
 ; What goes between brackets
@@ -73,23 +94,6 @@
   (join_keyword)
 ] @outdent
 
-; What is left without its end
-(ERROR
-  [
-    "begin"
-    "fork"
-    "generate"
-    "covergroup"
-    "class"
-    "package"
-    "function"
-    "task"
-    "property"
-    "sequence"
-    (case_keyword)
-    (module_keyword)
-  ] @indent @extend)
-
 ; The one statement below a header
 ([
   (initial_construct
@@ -136,28 +140,29 @@
   (#not-kind-eq? @_body "seq_block" "par_block" "conditional_statement"))
 
 ; A value below its sign
-(([
-  (net_assignment
-    "=" @_sign
-    .
-    (_) @_value)
-  (param_assignment
-    "=" @_sign
-    .
-    (_) @_value)
-  (nonblocking_assignment
-    "<=" @_sign
-    .
-    (_) @_value)
-  (operator_assignment
-    (assignment_operator) @_sign
-    .
-    (_) @_value)
-]) @indent
+((_
+  [
+    "<="
+    "="
+    (assignment_operator)
+  ] @_sign
+  .
+  [
+    (block_comment)
+    (one_line_comment)
+  ]*
+  .
+  (_) @_value) @indent
+  (#kind-eq? @indent "net_assignment" "nonblocking_assignment" "operator_assignment" "param_assignment")
   (#not-same-line? @_sign @_value))
 
 ((conditional_expression
   "?" @_sign
+  .
+  [
+    (block_comment)
+    (one_line_comment)
+  ]*
   .
   (_) @_value) @indent
   (#not-same-line? @_sign @_value))
@@ -175,3 +180,45 @@
   (timescale_compiler_directive)
   (undefine_compiler_directive)
 ] @aside
+
+; What is left open
+(ERROR
+  [
+    "begin"
+    "case"
+    "checker"
+    "class"
+    "covergroup"
+    "fork"
+    "function"
+    "generate"
+    "interface"
+    "package"
+    "program"
+    "property"
+    "sequence"
+    "specify"
+    "table"
+    "task"
+    (case_keyword)
+    (module_ansi_header)
+    (module_keyword)
+    (module_nonansi_header)
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "<="
+    "="
+    "always_comb"
+    "always_ff"
+    "else"
+    "final"
+    "initial"
+    (event_control)
+  ] @indent @extend)
+
+(ERROR
+  "if" @opener
+  "("
+  ")" @indent @extend)
