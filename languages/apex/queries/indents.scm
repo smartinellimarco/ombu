@@ -18,6 +18,11 @@
   (switch_block)
 ] @indent
 
+; The body goes one level into the trigger, however many lines are over its brace
+(trigger_declaration
+  body: (trigger_body
+    (block) @align @indent.always)) @anchor
+
 (trigger_declaration
   "(" @anchor) @indent
 

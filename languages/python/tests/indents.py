@@ -98,3 +98,7 @@ call(first,
      })
 call(first, {
     "x": 1})
+
+b = c[
+    d
+]

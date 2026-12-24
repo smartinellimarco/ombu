@@ -30,6 +30,9 @@
   (class_definition)
 ] @indent
 
+(subscript
+  "[" @anchor) @indent
+
 ; Workaround for the tree-sitter grammar creating large errors when a
 ; try_statement is missing the except/finally clause
 (ERROR

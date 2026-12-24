@@ -8,3 +8,10 @@ struct A:
 
 fn e():
     f()
+
+struct G:
+    comptime at[
+        a: T
+    ]: H = B.all[
+        a
+    ]()
