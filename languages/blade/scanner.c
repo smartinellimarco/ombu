@@ -20,6 +20,12 @@ enum TokenType {
     COMMENT,
     BLOCK_NAME,
     CALL_NAME,
+    RAW_CALL_NAME,
+    RAW_NAME,
+    RAW_ESCAPE,
+    VALUE_CALL_NAME,
+    VALUE_NAME,
+    QUOTED_SPACE,
 };
 
 typedef struct {
@@ -145,34 +151,6 @@ static bool scan_comment(TSLexer *lexer) {
         advance(lexer);
     }
     return false;
-}
-
-static bool scan_raw_text(Scanner *scanner, TSLexer *lexer) {
-    if (scanner->tags.size == 0) {
-        return false;
-    }
-
-    lexer->mark_end(lexer);
-
-    const char *end_delimiter = array_back(&scanner->tags)->type == SCRIPT ? "</SCRIPT" : "</STYLE";
-
-    unsigned delimiter_index = 0;
-    while (lexer->lookahead) {
-        if (towupper(lexer->lookahead) == end_delimiter[delimiter_index]) {
-            delimiter_index++;
-            if (delimiter_index == strlen(end_delimiter)) {
-                break;
-            }
-            advance(lexer);
-        } else {
-            delimiter_index = 0;
-            advance(lexer);
-            lexer->mark_end(lexer);
-        }
-    }
-
-    lexer->result_symbol = RAW_TEXT;
-    return true;
 }
 
 static void pop_tag(Scanner *scanner) {
@@ -322,6 +300,134 @@ static bool is_known(const char *name) {
     return false;
 }
 
+// The ones that are what they write.
+static const char *const VALUES[] = {"entangle", "js", "json", "lang", "this"};
+
+static bool is_value(const char *name) {
+    for (unsigned i = 0; i < sizeof(VALUES) / sizeof(VALUES[0]); i++) {
+        if (strcmp(name, VALUES[i]) == 0) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+static void read_name(TSLexer *lexer, char *name, unsigned room) {
+    unsigned size = 0;
+
+    while (is_letter(lexer->lookahead) && size < room - 1) {
+        name[size++] = (char)lexer->lookahead;
+        advance(lexer);
+    }
+
+    name[size] = 0;
+}
+
+static bool is_called(TSLexer *lexer) {
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+        advance(lexer);
+    }
+
+    return lexer->lookahead == '(';
+}
+
+// Whether the text of a script or a style ends here, at its closing tag or at some PHP. It goes on over what
+// it reads to know.
+static bool raw_text_ends(TSLexer *lexer, const char *close) {
+    if (lexer->lookahead == '{') {
+        advance(lexer);
+
+        if (lexer->lookahead != '!') {
+            return lexer->lookahead == '{';
+        }
+
+        advance(lexer);
+
+        return lexer->lookahead == '!';
+    }
+
+    while (*close && towupper(lexer->lookahead) == *close) {
+        advance(lexer);
+        close++;
+    }
+
+    return !*close || lexer->lookahead == '?';
+}
+
+static bool raw_directive(TSLexer *lexer, const char *name, bool escaped) {
+    lexer->mark_end(lexer);
+
+    if (escaped) {
+        lexer->result_symbol = RAW_ESCAPE;
+        return true;
+    }
+
+    bool called = is_called(lexer);
+
+    if (is_value(name)) {
+        lexer->result_symbol = called ? VALUE_CALL_NAME : VALUE_NAME;
+    } else {
+        lexer->result_symbol = called ? RAW_CALL_NAME : RAW_NAME;
+    }
+
+    return strcmp(name, "php") != 0;
+}
+
+// What is in a script or a style: its text, or a directive when it starts here. A `@` after a letter is the
+// one of an address, and `@@media` is what writes `@media`.
+static bool scan_raw(Scanner *scanner, TSLexer *lexer) {
+    if (scanner->tags.size == 0) {
+        return false;
+    }
+
+    const char *close = array_back(&scanner->tags)->type == SCRIPT ? "</SCRIPT" : "</STYLE";
+    bool in_word = false;
+    bool any = false;
+
+    lexer->mark_end(lexer);
+
+    while (!lexer->eof(lexer)) {
+        int32_t first = lexer->lookahead;
+
+        if (first == '@' && !in_word) {
+            char name[64];
+
+            advance(lexer);
+
+            bool escaped = lexer->lookahead == '@';
+
+            if (escaped) {
+                advance(lexer);
+            }
+
+            read_name(lexer, name, sizeof(name));
+
+            if (escaped || is_known(name) || is_value(name)) {
+                if (!any) {
+                    return raw_directive(lexer, name, escaped);
+                }
+
+                break;
+            }
+        } else if (first == '<' || first == '{') {
+            if (raw_text_ends(lexer, close)) {
+                break;
+            }
+        } else {
+            advance(lexer);
+        }
+
+        in_word = is_letter(first);
+        any = true;
+        lexer->mark_end(lexer);
+    }
+
+    lexer->result_symbol = RAW_TEXT;
+
+    return any;
+}
+
 // Whether the `@end` of a directive is further on. It is slow, as it can read the whole file.
 static bool ends(TSLexer *lexer, const char *name) {
     while (!lexer->eof(lexer)) {
@@ -354,27 +460,23 @@ static bool ends(TSLexer *lexer, const char *name) {
 }
 
 static bool scan_directive(TSLexer *lexer, const bool *valid_symbols) {
-    char name[64] = {0};
-    unsigned size = 0;
+    char name[64];
 
     advance(lexer);
+    read_name(lexer, name, sizeof(name));
 
-    while (is_letter(lexer->lookahead) && size < sizeof(name) - 1) {
-        name[size++] = (char)lexer->lookahead;
-        advance(lexer);
-    }
-
-    if (size == 0 || is_known(name)) {
+    if (!*name || is_known(name)) {
         return false;
     }
 
     lexer->mark_end(lexer);
 
-    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
-        advance(lexer);
-    }
+    bool called = is_called(lexer);
 
-    bool called = lexer->lookahead == '(';
+    if (is_value(name) && valid_symbols[VALUE_NAME]) {
+        lexer->result_symbol = called ? VALUE_CALL_NAME : VALUE_NAME;
+        return true;
+    }
 
     if (valid_symbols[BLOCK_NAME] && ends(lexer, name)) {
         lexer->result_symbol = BLOCK_NAME;
@@ -396,7 +498,16 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
 
     if (valid_symbols[RAW_TEXT] && !valid_symbols[START_TAG_NAME] && !valid_symbols[END_TAG_NAME]) {
-        return scan_raw_text(scanner, lexer);
+        return scan_raw(scanner, lexer);
+    }
+
+    if (valid_symbols[QUOTED_SPACE] && !valid_symbols[START_TAG_NAME] && iswspace(lexer->lookahead)) {
+        while (iswspace(lexer->lookahead)) {
+            advance(lexer);
+        }
+
+        lexer->result_symbol = QUOTED_SPACE;
+        return true;
     }
 
     while (iswspace(lexer->lookahead)) {
@@ -405,7 +516,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
     switch (lexer->lookahead) {
         case '@':
-            if (valid_symbols[BLOCK_NAME] || valid_symbols[CALL_NAME]) {
+            if (valid_symbols[BLOCK_NAME] || valid_symbols[CALL_NAME] || valid_symbols[VALUE_NAME]) {
                 return scan_directive(lexer, valid_symbols);
             }
             break;

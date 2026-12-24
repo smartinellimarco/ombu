@@ -7,6 +7,7 @@
   (start_tag) @_start
   (raw_text) @injection.content)
   (#not-match? @_start "\\s(lang|type)\\s*=")
+  (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
 
 ; <script type="text/typescript">, <script lang="ts">
@@ -17,7 +18,8 @@
       (quoted_attribute_value
         (attribute_value) @injection.language)))
   (raw_text) @injection.content)
-  (#any-of? @_name "lang" "type"))
+  (#any-of? @_name "lang" "type")
+  (#set! injection.combined "parent"))
 
 ((script_element
   (start_tag
@@ -28,6 +30,7 @@
   (raw_text) @injection.content)
   (#eq? @_name "type")
   (#any-of? @_type "" "application/ecmascript" "module" "text/babel" "text/ecmascript" "text/jsx")
+  (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
 
 ((script_element
@@ -39,10 +42,12 @@
   (raw_text) @injection.content)
   (#eq? @_name "type")
   (#match? @_type "^(importmap|speculationrules|.*\\+json)$")
+  (#set! injection.combined "parent")
   (#set! injection.language "json"))
 
 ((style_element
   (raw_text) @injection.content)
+  (#set! injection.combined "parent")
   (#set! injection.language "css"))
 
 ((attribute
@@ -53,6 +58,7 @@
       (attribute_value) @injection.content)
   ])
   (#eq? @_name "style")
+  (#set! injection.combined "parent")
   (#set! injection.language "css"))
 
 ; The events of a page, and the attributes of htmx, Alpine and Vue
@@ -64,6 +70,7 @@
       (attribute_value) @injection.content)
   ])
   (#match? @_name "^(on[a-z]+|hx-on[:-].+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|v-(bind|else-if|html|if|model|on|show|text)([.:].*)?|[@:][a-z].*)$")
+  (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
 
 ((attribute
@@ -74,6 +81,7 @@
       (attribute_value) @injection.content)
   ])
   (#eq? @_name "pattern")
+  (#set! injection.combined "parent")
   (#set! injection.language "regex"))
 
 ((element

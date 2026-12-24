@@ -8,23 +8,21 @@
   (#set! injection.include-children)
   (#set! injection.language "php-only"))
 
-; Livewire and Alpine. What PHP writes among the code splits it
+; Livewire and Alpine
 ((attribute
   (attribute_name) @_name
   (quoted_attribute_value
-    [
-      (attribute_value) @injection.content
-      (comment)
-      (conditional)
-      (directive)
-      (parameter)
-      (php_statement)
-      "("
-      ")"
-    ]+))
+    (attribute_value) @injection.content))
   (#match? @_name "^(on[a-z]+|wire:.+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|(@|::?)[a-z].*)$")
   (#not-match? @_name "^wire:(dirty|id|key|loading|model|offline|ref|stream|target|transition)")
+  (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
+
+; What PHP writes in the code reads as a word
+(php_statement) @injection.word
+
+; `@@media` writes `@media`
+(escaped_directive) @injection.escape
 
 ; <x-alert :message="$message"/>
 ((start_tag
