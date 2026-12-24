@@ -48,7 +48,7 @@
       (template_string
         (string_fragment) @injection.content)
     ]))
-  (#any-of? @injection.language "css" "graphql" "html" "sql")
+  (#any-of? @injection.language "graphql" "html" "sql")
   (#set! injection.combined "parent"))
 
 ; /* html */ `...`: a comment names it
