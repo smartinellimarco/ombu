@@ -86,5 +86,5 @@
   (attribute_name) @_name
   (quoted_attribute_value
     (attribute_value) @injection.content))
-  (#match? @_name "^([:@(\\[*]|v-|on[a-z]+$)")
+  (#match? @_name "^([:@(\\[*]|v-|on[a-z]+$|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:]|$))")
   (#set! injection.language "javascript"))

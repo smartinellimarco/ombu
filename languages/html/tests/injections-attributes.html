@@ -1,0 +1,22 @@
+<div x-data="{ open: false, toggle() { this.open = !this.open } }" x-transition="opacity-50" x-ref="a-b">
+^^^^^^^^^^^^^ @html
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @javascript
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @html
+  <button @click="open = true" :class="{ on: open }" hx-on:click="a()" v-if="b">c</button>
+  ^^^^^^^^^^^^^^^^ @html
+                  ^^^^^^^^^^^ @javascript
+                             ^^^^^^^^^^ @html
+                                       ^^^^^^^^^^^^ @javascript
+                                                   ^^^^^^^^^^^^^^^ @html
+                                                                  ^^^ @javascript
+                                                                     ^^^^^^^^ @html
+                                                                             ^ @javascript
+                                                                              ^^^^^^^^^^^^ @html
+  <p x-show.important="open" x-for="a in b" data-x="{ a">d</p>
+  ^^^^^^^^^^^^^^^^^^^^^ @html
+                       ^^^^ @javascript
+                           ^^^^^^^^^ @html
+                                    ^^^^^^ @javascript
+                                          ^^^^^^^^^^^^^^^^^^^^ @html
+</div>
+^^^^^^ @html

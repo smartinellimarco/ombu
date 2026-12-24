@@ -22,7 +22,8 @@
       "("
       ")"
     ]+))
-  (#match? @_name "^(wire:|x-|@|::?)[a-z]")
+  (#match? @_name "^(on[a-z]+|wire:.+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|(@|::?)[a-z].*)$")
+  (#not-match? @_name "^wire:(dirty|id|key|loading|model|offline|ref|stream|target|transition)")
   (#set! injection.language "javascript"))
 
 ; <x-alert :message="$message"/>

@@ -53,5 +53,5 @@
   (attribute_name) @_name
   (quoted_attribute_value
     (attribute_value) @injection.content))
-  (#match? @_name "^on[a-z]+$")
+  (#match? @_name "^(on[a-z]+|hx-on[:-].+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|v-(bind|else-if|html|if|model|on|show|text)([.:].*)?)$")
   (#set! injection.language "javascript"))
