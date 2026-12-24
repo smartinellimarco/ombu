@@ -284,6 +284,16 @@ function with_macros(upstream) {
             ),
           ),
 
+        // `end: }`, of C23
+        labeled_statement: $ =>
+          prec.right(
+            seq(
+              field("label", $._statement_identifier),
+              ":",
+              optional(choice($.declaration, $.statement)),
+            ),
+          ),
+
         // The branches that aren't read in their place
         preproc_rest: $ =>
           seq($._rest_start, repeat($._preproc_token), alias($._rest_end, $.preproc_directive)),
