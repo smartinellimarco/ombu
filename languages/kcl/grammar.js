@@ -9,7 +9,12 @@ const list = rule => optional(seq(sep1(rule, ","), optional(",")));
 // What is in lines, or in one with commas
 const lines = ($, one, block) => seq(repeat(choice(seq(one, choice($._newline, ",")), block)), optional(one));
 
-const quoted = ($, quote, inside) => seq(quote, repeat(choice($.interpolation, $.escape_sequence, inside)), quote);
+const quoted = ($, quote, inside) =>
+  seq(
+    quote,
+    repeat(choice($.interpolation, $.escape_sequence, inside)),
+    alias(token.immediate(prec(quote.length, quote)), quote),
+  );
 
 const PREC = { if: 1, or: 2, and: 3, not: 4, compare: 5, "|": 6, "^": 7, "&": 8, shift: 9, add: 10, multiply: 11, unary: 12, power: 13, as: 14, postfix: 15 };
 
@@ -27,7 +32,12 @@ module.exports = grammar({
   conflicts: $ => [[$._expression, $.dotted_name], [$.for_clause, $.if_expression], [$._name, $._entry], [$._expression, $._name, $._entry], [$._expression, $._entry], [$.index_signature, $.list_type], [$.if_clause, $.if_expression], [$.list, $._clause], [$.type_name, $._key], [$._type, $._key], [$.dict_type, $.config], [$.list_type, $.list], [$._entry, $.config_comprehension], [$._type, $._expression], [$._expression, $._name], ],
 
   rules: {
-    module: $ => repeat($._statement),
+    module: $ => seq(optional($._documentation), repeat($._statement)),
+
+    // The text a module or a schema starts with, where `${` is only text
+    _documentation: $ => seq(alias($._doc, $.string), $._newline),
+
+    _doc: _ => token(/"""([^"\\]|\\(.|\n)|""?[^"\\])*"""/),
 
     _statement: $ => choice(seq($._simple_statement, $._newline), $._compound_statement),
 
@@ -64,10 +74,10 @@ module.exports = grammar({
     // name?: str = "a"
     attribute: $ =>
       seq(
-        field("name", choice($.dotted_name, $.index_signature, $.string)),
+        field("name", choice($.dotted_name, $.index_signature, $.string, alias(choice("import", "not", "schema"), $.identifier))),
         choice(
           seq(optional("?"), ":", field("type", $._type), optional(seq("=", field("value", $._expression)))),
-          seq(":", field("value", $.schema_expression)),
+          seq(":", field("value", choice($.schema_expression, $.lambda))),
           seq(
             field(
               "operator",
@@ -123,7 +133,13 @@ module.exports = grammar({
 
     decorator: $ => seq("@", field("name", $.dotted_name), optional($.arguments)),
 
-    check_block: $ => seq("check", ":", $._indent, repeat1(choice(seq($.check, $._newline), $.if_statement)), $._dedent),
+    // What makes the modules writes it with nothing in it
+    check_block: $ =>
+      seq(
+        "check",
+        ":",
+        choice($._newline, seq($._indent, repeat1(choice(seq($.check, $._newline), $.if_statement)), $._dedent)),
+      ),
 
     // 0 < a if b, "message"
     check: $ =>
@@ -145,7 +161,9 @@ module.exports = grammar({
 
     else_clause: $ => seq("else", ":", field("consequence", $.block)),
 
-    block: $ => choice(seq($._simple_statement, $._newline), seq($._indent, repeat1($._statement), $._dedent)),
+    block: $ => choice(seq($._simple_statement, $._newline), seq($._indent, $._body, $._dedent)),
+
+    _body: $ => choice($._documentation, seq(optional($._documentation), repeat1($._statement))),
 
     // Types
 
@@ -226,7 +244,12 @@ module.exports = grammar({
 
     dotted_name: $ => prec.left(sep1($._name, choice(".", "?."))),
 
-    _name: $ => choice($.identifier, alias(choice("protocol", "rule", "type"), $.identifier)),
+    _name: $ =>
+      choice(
+        $.identifier,
+        alias(choice("protocol", "rule", "type"), $.identifier),
+        prec(-1, alias(choice("all", "any", "filter", "map"), $.identifier)),
+      ),
 
     list: $ => seq("[", lines($, choice($._expression, $.splat), $.if_item), "]"),
 
@@ -306,7 +329,7 @@ module.exports = grammar({
 
     config_comprehension: $ => seq("{", $.entry, repeat1($._clause), optional($._newline), "}"),
 
-    _clause: $ => seq(optional($._newline), choice($.for_clause, $.if_clause)),
+    _clause: $ => seq(optional(choice($._newline, ",")), choice($.for_clause, $.if_clause)),
 
     // Its precedence is the one of `a if b else c`, as only what follows tells them apart
     for_clause: $ =>
@@ -335,8 +358,7 @@ module.exports = grammar({
         field("value", $._expression),
         "{",
         repeat($._statement),
-        optional($._simple_statement),
-        optional(seq("if", $._expression, optional($._newline))),
+        optional(choice($._simple_statement, seq($._expression, "if", $._expression, optional($._newline)))),
         "}",
       ),
 
@@ -395,9 +417,9 @@ module.exports = grammar({
 
     _single: _ => token.immediate(prec(1, /[^'\\$\n]+|\$/)),
 
-    _long_double: _ => token.immediate(prec(1, /[^"\\$]+|\$|"[^"\\$]|""[^"\\$]/)),
+    _long_double: _ => token.immediate(prec(1, /[^"\\$]+|\$|""?/)),
 
-    _long_single: _ => token.immediate(prec(1, /[^'\\$]+|\$|'[^'\\$]|''[^'\\$]/)),
+    _long_single: _ => token.immediate(prec(1, /[^'\\$]+|\$|''?/)),
 
     // ${a:.2f}
     interpolation: $ =>

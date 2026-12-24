@@ -39,10 +39,6 @@ bool tree_sitter_kcl_lang_external_scanner_scan(void *payload, TSLexer *lexer, c
   unsigned column = 0;
   unsigned comment_column = 0;
 
-  if (valid[RECOVERING]) {
-    return false;
-  }
-
   lexer->mark_end(lexer);
 
   // Up to what comes next, over the empty lines and the ones with a comment
@@ -82,6 +78,18 @@ bool tree_sitter_kcl_lang_external_scanner_scan(void *payload, TSLexer *lexer, c
   }
 
   unsigned indent = scanner->length > 0 ? scanner->indents[scanner->length - 1] : 0;
+
+  // In a broken line the blocks go on: a row ends with its line, and that has to have a size to count
+  if (valid[RECOVERING] && column == indent) {
+    lexer->mark_end(lexer);
+  }
+
+  if (valid[RECOVERING] && column < indent) {
+    scanner->length--;
+    lexer->result_symbol = DEDENT;
+
+    return true;
+  }
 
   if (valid[INDENT] && column > indent && scanner->length < MAX) {
     scanner->indents[scanner->length++] = column;
