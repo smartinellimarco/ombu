@@ -1,6 +1,8 @@
 ; From Helix (MPL-2.0).
 
 [
+  (allowance)
+  (allowance_list)
   (as_contract_expression)
   (ascii_string_type)
   (basic_native_form)
@@ -15,9 +17,11 @@
   (list_lit)
   (list_type)
   (local_binding)
+  (local_bindings)
   (mapping_definition)
   (non_fungible_token_definition)
   (optional_type)
+  (parameter_types)
   (private_function)
   (public_function)
   (read_only_function)
@@ -26,6 +30,7 @@
   (restrict_assets_expression)
   (some_lit)
   (trait_definition)
+  (trait_functions)
   (trait_implementation)
   (trait_usage)
   (tuple_lit)

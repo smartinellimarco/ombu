@@ -11,9 +11,10 @@
   (identifier) @local.definition.variable.parameter)
 
 (let_expression
-  (local_binding
-    .
-    (identifier) @local.definition.variable))
+  (local_bindings
+    (local_binding
+      .
+      (identifier) @local.definition.variable)))
 
 (constant_definition
   (identifier) @local.definition.constant)

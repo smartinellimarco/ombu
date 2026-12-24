@@ -50,11 +50,10 @@
     key: (identifier) @variable.other.member)
 ]
 
-[
-  (native_type)
-  (response_type
-    "response")
-] @type.builtin
+(native_type) @type.builtin
+
+(response_type
+  "response" @type.builtin)
 
 [
   (ascii_string_type)
@@ -73,11 +72,9 @@
 (contract_function_call
   operator: (identifier) @function)
 
-(basic_native_form
-  operator: (native_identifier) @function.builtin)
+(native_identifier) @function.builtin
 
-((basic_native_form
-  operator: (native_identifier) @operator)
+((native_identifier) @operator
   (#any-of? @operator "*" "+" "-" "/" "<" "<=" ">" ">="))
 
 ((basic_native_form
@@ -98,11 +95,15 @@
     "try!" "unwrap!" "unwrap-err!" "unwrap-err-panic" "unwrap-panic"))
 
 ((basic_native_form
-  operator: (native_identifier) @_get
+  operator: (native_identifier) @_call
   .
-  (identifier)
-  (identifier) @function)
-  (#eq? @_get "contract-call?"))
+  (_)
+  .
+  [
+    (identifier)
+    (native_identifier)
+  ] @function)
+  (#eq? @_call "contract-call?"))
 
 (list_lit_token) @function.builtin
 
@@ -161,6 +162,8 @@
   (ascii_string_lit)
   (utf8_string_lit)
 ] @string
+
+(escape_sequence) @constant.character.escape
 
 (buffer_lit) @constant.numeric
 

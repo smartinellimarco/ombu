@@ -14,6 +14,7 @@
   (list_lit)
   (list_type)
   (local_binding)
+  (local_bindings)
   (mapping_definition)
   (non_fungible_token_definition)
   (optional_type)
@@ -24,6 +25,7 @@
   (response_type)
   (some_lit)
   (trait_definition)
+  (trait_functions)
   (trait_implementation)
   (trait_usage)
   (tuple_lit)
@@ -32,3 +34,5 @@
   (utf8_string_type)
   (variable_definition)
 ] @fold
+
+(comment)+ @fold

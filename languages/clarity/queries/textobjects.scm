@@ -3,16 +3,18 @@
 [
   (private_function
     (function_signature)
-    (_) @function.inside)
+    (_)+ @function.inside)
   (public_function
     (function_signature)
-    (_) @function.inside)
+    (_)+ @function.inside)
   (read_only_function
     (function_signature)
-    (_) @function.inside)
+    (_)+ @function.inside)
 ] @function.around
 
-(trait_definition) @class.around
+(trait_definition
+  (trait_functions
+    (_)* @class.inside)) @class.around
 
 (function_parameter) @parameter.inside @parameter.around
 
