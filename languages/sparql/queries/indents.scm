@@ -13,6 +13,7 @@
   (data_block)
   (expression_list)
   (group_graph_pattern)
+  (named_subquery)
   (object_list)
   (quads)
   (quads_not_triples)
@@ -21,6 +22,7 @@
   (string_replace_expression)
   (substring_expression)
   (triples_same_subject)
+  (unfold)
 ] @indent
 
 (construct_query

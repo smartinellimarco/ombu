@@ -6,6 +6,8 @@
 
 (var) @variable
 
+(subquery_name) @variable
+
 (blank_node_label) @label
 
 (blank_node_label
@@ -122,6 +124,7 @@
   "DAY"
   "ENCODE_FOR_URI"
   "FLOOR"
+  "FOLD"
   "GROUP_CONCAT"
   "HOURS"
   "IF"
@@ -206,6 +209,7 @@
   "GRAPH"
   "GROUP"
   "HAVING"
+  "INCLUDE"
   "INSERT"
   "INTO"
   "LATERAL"
@@ -223,6 +227,7 @@
   "SERVICE"
   "SILENT"
   "TO"
+  "UNFOLD"
   "UNION"
   "USING"
   "VALUES"

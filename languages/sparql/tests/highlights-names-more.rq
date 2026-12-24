@@ -1,0 +1,55 @@
+SELECT ?a (FOLD(DISTINCT ?k, ?v ORDER BY ASC(?s)) AS ?m)
+^^^^^^ @keyword
+       ^^ @variable
+           ^^^^ @function.builtin
+                ^^^^^^^^ @keyword
+                         ^^ @variable
+                             ^^ @variable
+                                ^^^^^ @keyword
+                                      ^^ @keyword
+                                         ^^^ @keyword
+                                             ^^ @variable
+                                                  ^^ @keyword
+                                                     ^^ @variable
+WITH {
+^^^^ @keyword
+  SELECT ?a WHERE { ?a :b ?k }
+  ^^^^^^ @keyword
+         ^^ @variable
+            ^^^^^ @keyword
+                    ^^ @variable
+                        ^ @variable.other.member
+                          ^^ @variable
+} AS %sub
+  ^^ @keyword
+     ^^^^ @variable
+WHERE {
+^^^^^ @keyword
+  INCLUDE %sub
+  ^^^^^^^ @keyword
+          ^^^^ @variable
+  ?a :c{2,4}/:d{1}/:e{2,}/:f{,3} ?v ;
+  ^^ @variable
+      ^ @variable.other.member
+        ^ @constant.numeric.integer
+          ^ @constant.numeric.integer
+            ^ @operator
+              ^ @variable.other.member
+                ^ @constant.numeric.integer
+                  ^ @operator
+                    ^ @variable.other.member
+                      ^ @constant.numeric.integer
+                         ^ @operator
+                           ^ @variable.other.member
+                              ^ @constant.numeric.integer
+                                 ^^ @variable
+    :\u0070x ?xx\u0078 .
+     ^^^^^^^ @variable.other.member
+             ^^^^^^^^^ @variable
+  UNFOLD(?list AS ?s, ?i)
+  ^^^^^^ @keyword
+         ^^^^^ @variable
+               ^^ @keyword
+                  ^^ @variable
+                      ^^ @variable
+}

@@ -11,7 +11,10 @@ const words = (...texts) => choice(...texts.map(word));
 const list = (rule) => seq(rule, repeat(seq(",", rule)));
 
 // Of a word and a name that are as long, the first one here is read. So the name is the last one.
-const { pn_prefix: name } = upstream.grammar.rules;
+const { pn_prefix: name, var: variable } = upstream.grammar.rules;
+
+// ?a\u0062 is ?ab
+const CODE = /\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}/;
 
 delete upstream.grammar.rules.pn_prefix;
 
@@ -68,7 +71,43 @@ module.exports = grammar(upstream, {
 
     delete_where: $ => seq(word("DELETE"), word("WHERE"), $.quads),
 
-    _graph_pattern_not_triples: ($, original) => choice(original, $.lateral_graph_pattern),
+    // SELECT ?a WITH { SELECT … } AS %b WHERE { INCLUDE %b }, of Blazegraph, that is the one of Wikidata
+    select_query: $ =>
+      seq(
+        $.select_clause,
+        repeat($.dataset_clause),
+        repeat($.named_subquery),
+        $.where_clause,
+        optional($.solution_modifier),
+      ),
+
+    named_subquery: $ => seq(word("WITH"), "{", $.sub_select, "}", word("AS"), $.subquery_name),
+
+    include: $ => seq(word("INCLUDE"), $.subquery_name),
+
+    subquery_name: _ => token(prec(1, /%[A-Za-z0-9_]+/)),
+
+    // :a{1,3}
+    path_element: $ =>
+      seq(optional($.path_inverse), $._primary_path, optional(choice($.path_mod, $.path_count))),
+
+    path_count: $ =>
+      seq("{", choice($.integer, seq($.integer, ",", optional($.integer)), seq(",", $.integer)), "}"),
+
+    _graph_pattern_not_triples: ($, original) =>
+      choice(original, $.lateral_graph_pattern, $.unfold, $.include),
+
+    // The lists and the maps of https://awslabs.github.io/SPARQL-CDTs/spec/latest.html
+    unfold: $ =>
+      seq(
+        word("UNFOLD"),
+        "(",
+        $._expression,
+        word("AS"),
+        field("bound_variable", $.var),
+        optional(seq(",", field("bound_variable", $.var))),
+        ")",
+      ),
 
     // https://github.com/w3c/sparql-dev/blob/main/SEP/SEP-0006/sep-0006.md
     lateral_graph_pattern: $ => seq(word("LATERAL"), $.group_graph_pattern),
@@ -191,6 +230,15 @@ module.exports = grammar(upstream, {
           optional(seq(";", word("SEPARATOR"), "=", $.string)),
           ")",
         ),
+        seq(
+          word("FOLD"),
+          "(",
+          optional(word("DISTINCT")),
+          $._expression,
+          optional(seq(",", $._expression)),
+          optional($.order_clause),
+          ")",
+        ),
       ),
 
     boolean_literal: _ => words("true", "false"),
@@ -203,7 +251,10 @@ module.exports = grammar(upstream, {
       ),
 
     // A name after a `:` is never a word of the language.
-    pn_local: ($, original) => token.immediate(prec(1, original.content)),
+    pn_local: ($, original) =>
+      token.immediate(prec(1, seq(choice(original.content, CODE), repeat(choice(/\.*/, original.content, CODE))))),
+
+    var: _ => token(choice(seq(variable.content, repeat(choice(CODE, /\w/))), seq(/[?$]/, repeat1(choice(CODE, /\w/))))),
 
     lang_tag: _ => token(/@[a-zA-Z]+(-[a-zA-Z0-9]+)*(--[a-zA-Z]+)?/),
 

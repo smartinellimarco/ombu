@@ -13,6 +13,8 @@
   (expression_list "(")
   (group_condition "(")
   (group_graph_pattern)
+  (named_subquery)
+  (path_count)
   (path_element "(")
   (path_negated_property_set "(")
   (quads)
@@ -23,6 +25,7 @@
   (string_replace_expression)
   (substring_expression)
   (triple_term)
+  (unfold)
 ] @rainbow.scope
 
 [

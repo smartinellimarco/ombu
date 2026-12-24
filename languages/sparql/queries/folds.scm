@@ -6,6 +6,7 @@
   (construct_template)
   (data_block)
   (group_graph_pattern)
+  (named_subquery)
   (prologue)
   (quads)
   (quads_not_triples)
