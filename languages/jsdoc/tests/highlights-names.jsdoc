@@ -1,24 +1,153 @@
 /**
- * Foo {@link Bar} baz
+ * Foo {@link Bar#baz the bar} and {@link https://a.b|a site} `{@c}` d@e.f {g}.
         ^^^^^ @keyword
-              ^^^ @markup.link.label
- * @param {string|number} [a=1] - the a
+              ^^^^^^^ @markup.link.label
+                      ^^^^^^^ @markup.link.text
+                                    ^^^^^ @keyword
+                                          ^^^^^^^^^^^ @markup.link.url
+                                                     ^ @operator
+                                                      ^^^^^^ @markup.link.text
+                                                               ^^^^ @markup.raw.inline
+ * {@inheritDoc @a/b!C:type {"d": 1}}
+    ^^^^^^^^^^^ @keyword
+                ^^^^^^^^^^^ @markup.link.label
+                             ^^^^^^ @markup.link.text
+ *
+ * @private @const {string}
+   ^^^^^^^^ @keyword
+            ^^^^^^ @keyword
+                    ^^^^^^ @type.builtin
+ * @param {string|number} [a.b=1] - the a
    ^^^^^^ @keyword
-          ^ @punctuation.bracket
-           ^^^^^^^^^^^^^ @type
-                           ^ @variable.parameter
-                            ^ @operator
-                             ^ @constant.numeric
- * @param {b} c
-              ^ @variable.parameter
+           ^^^^^^ @type.builtin
+                 ^ @operator
+                  ^^^^^^ @type.builtin
+                           ^^^ @variable.parameter
+                              ^ @operator
+                               ^ @constant.numeric
+ *   goes on
+ * @param {Array<!Object<string, (a: B, c?: D) => void>>=} [b="x"]
+   ^^^^^^ @keyword
+           ^^^^^ @type.builtin
+                 ^ @operator
+                  ^^^^^^ @type.builtin
+                         ^^^^^^ @type.builtin
+                                  ^ @variable.parameter
+                                     ^ @type
+                                        ^ @variable.parameter
+                                         ^ @operator
+                                            ^ @type
+                                               ^^ @operator
+                                                  ^^^^ @type.builtin
+                                                        ^ @operator
+                                                            ^ @variable.parameter
+                                                             ^ @operator
+                                                              ^^^ @string
+ * @param {function(this:E, string, A=): void} $c
+   ^^^^^^ @keyword
+           ^^^^^^^^ @keyword.function
+                         ^ @type
+                            ^^^^^^ @type.builtin
+                                    ^ @type
+                                     ^ @operator
+                                         ^^^^ @type.builtin
+                                               ^^ @variable.parameter
+ * @param {{a: string, b?: number, readonly c: () => T, [d: string]: D}} options.d the d
+   ^^^^^^ @keyword
+            ^ @variable.other.member
+               ^^^^^^ @type.builtin
+                       ^ @variable.other.member
+                        ^ @operator
+                           ^^^^^^ @type.builtin
+                                   ^^^^^^^^ @keyword.storage.modifier
+                                            ^ @variable.other.member
+                                                  ^^ @operator
+                                                     ^ @type
+                                                         ^ @variable.other.member
+                                                            ^^^^^^ @type.builtin
+                                                                     ^ @type
+                                                                         ^^^^^^^^^ @variable.parameter
+ * @param {...*} e
+   ^^^^^^ @keyword
+           ^^^ @operator
+              ^ @type.builtin
+                 ^ @variable.parameter
+ * @param {function} ...
+   ^^^^^^ @keyword
+           ^^^^^^^^ @keyword.function
+                     ^^^ @operator
+ * @prop {import("a").B[]} [f=true]
+   ^^^^^ @keyword
+          ^^^^^^ @keyword.control.import
+                 ^^^ @string
+                      ^ @type
+                            ^ @variable.other.member
+                             ^ @operator
+                              ^^^^ @constant.builtin.boolean
+ * @property {[a: string, ...b: C[]]} g
+   ^^^^^^^^^ @keyword
+               ^ @variable.other.member
+                  ^^^^^^ @type.builtin
+                          ^^^ @operator
+                             ^ @variable.other.member
+                                ^ @type
+                                      ^ @variable.other.member
+ * @return {T extends keyof U ? `a${b}` : -1.5} what
+   ^^^^^^^ @keyword
+            ^ @type
+              ^^^^^^^ @keyword.operator
+                      ^^^^^ @keyword.operator
+                            ^ @type
+                              ^ @operator
+                                ^^^^^^^ @string
+                                        ^ @operator
+                                          ^^^^ @constant.numeric
+ * @returns {asserts a is typeof b} a thing
+   ^^^^^^^^ @keyword
+             ^^^^^^^ @keyword.operator
+                     ^ @variable.parameter
+                       ^^ @keyword.operator
+                          ^^^^^^ @keyword.operator
+                                 ^ @type
+ * @returns {x is T["a"]}
+   ^^^^^^^^ @keyword
+             ^ @variable.parameter
+               ^^ @keyword.operator
+                  ^ @type
+                    ^^^ @string
+ * @throws {module:a/b~C} when
+   ^^^^^^^ @keyword
+            ^^^^^^^^^^^^ @type
  * @callback d
+   ^^^^^^^^^ @keyword
              ^ @function
- * @typedef {b} E
-                ^ @type
- * @example
- * ```js
-   ^^^ @punctuation.bracket
-      ^^ @label
- * foo()
- * ```
+ * @typedef {A & B} C
+   ^^^^^^^^ @keyword
+             ^ @type
+               ^ @operator
+                 ^ @type
+                    ^ @type
+ * @template {A} [T=B], U
+   ^^^^^^^^^ @keyword
+              ^ @type
+                  ^ @type.parameter
+                   ^ @operator
+                    ^ @type
+                        ^ @type.parameter
+ * @fires b#c - when
+   ^^^^^^ @keyword
+          ^^^ @markup.link.label
+ * @see A#b, the site
+   ^^^^ @keyword
+        ^^^ @markup.link.label
+ * @see the site
+   ^^^^ @keyword
+ * @module a/b
+   ^^^^^^^ @keyword
+           ^^^ @namespace
+ * @function f
+   ^^^^^^^^^ @keyword
+             ^ @function
+ * @since 1.0.0
+   ^^^^^^ @keyword
  */

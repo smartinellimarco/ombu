@@ -1,0 +1,12 @@
+/**
+ * @param {(a: b, c: d) => e} f
+            ^^^^ @parameter.inside
+            ^^^^^ @parameter.around
+                  ^^^^ @parameter.around
+                  ^^^^ @parameter.inside
+ * @param {{a: b, c: d}} g
+            ^^^^^ @entry.around
+               ^ @entry.inside
+                  ^^^^ @entry.around
+                     ^ @entry.inside
+ */
