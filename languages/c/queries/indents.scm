@@ -92,11 +92,6 @@
 ] @align
   (#same-line? @align @anchor))
 
-(ERROR
-  "("
-  .
-  (parameter_declaration) @anchor) @align @extend
-
 (declaration
   type: (_)
   .
@@ -160,9 +155,77 @@
 ] @indent.always
   (#match? @_value "\\\\\r?\n"))
 
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  "for" @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "="
+    "?"
+    "do"
+    "else"
+  ] @indent @extend)
+
+(ERROR
+  "switch"
+  .
+  (parenthesized_expression)
+  .
+  "{" @opener) @indent.none
+
+(ERROR
+  "(" @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+(ERROR
+  (_) @opener @anchor
+  .
+  [
+    "!="
+    "%"
+    "&"
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "<="
+    "=="
+    ">"
+    ">="
+    "^"
+    "|"
+    "||"
+  ] @align @extend)
+
+(ERROR
+  "?" @opener @anchor
+  .
+  (_) @align @extend)
+
 ; The branches of a conditional that cuts a statement stay as they are
 [
   (comment)
   (preproc_rest)
   (string_literal)
 ] @opaque
+
+; A `\` at the end of the text leaves nothing to read after it
+((ERROR
+  "#define" @anchor
+  (ERROR) @indent @extend .)
+  (#match? @extend "^\\s*$"))

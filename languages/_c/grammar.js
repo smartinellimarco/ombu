@@ -509,6 +509,12 @@ function with_macros(upstream) {
           ),
         macro_with_body: $ => call_of_macro($, $._with_body),
 
+        // What a macro stands for, `#define A (b + 1)`, is read as a program too
+        translation_unit: ($, original) =>
+          seq(original, optional(choice($.expression, alias($.prototype, $.declaration)))),
+        // `int a(int b)`, as the documentation of one says it
+        prototype: $ => seq($._declaration_specifiers, field("declarator", $._declarator)),
+
         // `TEST("a") { ... }`, `TEST("a") FOO { ... }`, out of a function
         _top_level_item: ($, original) => choice(original, $.macro_definition),
         macro_definition: $ =>

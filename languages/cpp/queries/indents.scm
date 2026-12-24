@@ -37,4 +37,31 @@
 
 (access_specifier) @outdent
 
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (condition_clause) @indent @extend)
+
+(ERROR
+  "for" @opener
+  ":"
+  ")" @indent @extend)
+
+(ERROR
+  "switch"
+  .
+  (condition_clause)
+  .
+  "{" @opener) @indent.none
+
+(ERROR
+  (function_declarator)
+  .
+  ":" @indent @extend)
+
 (raw_string_literal) @opaque

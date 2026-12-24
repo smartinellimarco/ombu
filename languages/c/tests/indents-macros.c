@@ -4,6 +4,7 @@ FOO(1) static int a(void) {
   }
 
   TAILQ_FOREACH(a, &b, c)
+                         ^ 2 eof
     d();
 
   LOCK()
