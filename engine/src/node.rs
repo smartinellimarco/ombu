@@ -42,8 +42,17 @@ impl Node {
         self.node().is_named()
     }
 
+    // One that can be anywhere, as a comment.
+    pub fn is_extra(&self) -> bool {
+        self.node().is_extra()
+    }
+
     pub fn language(&self) -> &str {
         &self.syntax.layers[self.layer].name
+    }
+
+    pub fn layer(&self) -> usize {
+        self.layer
     }
 
     pub fn parent(&self) -> Option<Node> {

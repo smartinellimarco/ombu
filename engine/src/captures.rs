@@ -9,11 +9,13 @@ use crate::stretches::As;
 use crate::syntax::Syntax;
 use crate::text;
 
+// `layer` is the one of its node.
 pub struct Capture<'a> {
     pub name: &'a str,
     pub from: usize,
     pub to: usize,
     pub group: usize,
+    pub layer: usize,
     pub settings: Vec<(&'a str, Option<&'a str>)>,
 }
 
@@ -30,10 +32,10 @@ impl Syntax {
             }
 
             let inside = self.injected(i);
-            let mut captures = layer.captures(text, kind, from, to, &mut groups);
+            let mut captures = layer.captures(text, kind, from, to, &inside, &mut groups);
 
             if kind == "highlights" {
-                captures.extend(layer.references(text, from, to, &mut groups));
+                captures.extend(layer.references(text, from, to, &inside, &mut groups));
             }
 
             for (order, mut capture) in captures.into_iter().enumerate() {
@@ -44,11 +46,9 @@ impl Syntax {
                     continue;
                 }
 
+                capture.layer = i;
                 (capture.from, capture.to) = layer.stretches.without_breaks(capture.from, capture.to);
-
-                if !is_covered(&inside, text, capture.from, capture.to) {
-                    found.push((layer.depth, order, capture));
-                }
+                found.push((layer.depth, order, capture));
             }
         }
 
@@ -73,7 +73,15 @@ impl Syntax {
 }
 
 impl Layer {
-    fn captures<'a>(&'a self, text: &Rope, kind: &str, from: usize, to: usize, groups: &mut usize) -> Vec<Capture<'a>> {
+    fn captures<'a>(
+        &'a self,
+        text: &Rope,
+        kind: &str,
+        from: usize,
+        to: usize,
+        inside: &[(usize, usize)],
+        groups: &mut usize,
+    ) -> Vec<Capture<'a>> {
         let Some(query) = self.language.query(kind) else { return Vec::new() };
         let mut matches = query.matches(self.tree.root_node(), text, from..to);
         let mut out = Vec::new();
@@ -93,13 +101,14 @@ impl Layer {
             for f in m.found {
                 let name = query.name(f.capture);
 
-                if name.starts_with('_') {
+                // One with an `#offset!` can start inside of a stretch its node isn't in.
+                if name.starts_with('_') || self.is_covered(inside, text, f.node.start_byte(), f.node.end_byte()) {
                     continue;
                 }
 
                 let settings = query.settings(m.pattern, f.capture).map(pair).collect();
 
-                out.push(Capture { name, from: f.from, to: f.to, group: *groups, settings });
+                out.push(Capture { name, from: f.from, to: f.to, group: *groups, layer: 0, settings });
             }
         }
 
@@ -108,7 +117,14 @@ impl Layer {
 
     // A reference to a local is painted as what it was defined as, over what `highlights` says. The
     // last pattern of `locals` on a node decides whether it is one, so a later capture takes it back.
-    fn references<'a>(&'a self, text: &Rope, from: usize, to: usize, groups: &mut usize) -> Vec<Capture<'a>> {
+    fn references<'a>(
+        &'a self,
+        text: &Rope,
+        from: usize,
+        to: usize,
+        inside: &[(usize, usize)],
+        groups: &mut usize,
+    ) -> Vec<Capture<'a>> {
         let Some(query) = self.language.query("locals") else { return Vec::new() };
         let mut matches = query.matches(self.tree.root_node(), text, from..to);
         let mut last = HashMap::new();
@@ -128,7 +144,7 @@ impl Layer {
         }
 
         for ((from, to), is_reference) in last {
-            if !is_reference {
+            if !is_reference || self.is_covered(inside, text, from, to) {
                 continue;
             }
 
@@ -136,22 +152,23 @@ impl Layer {
                 let name = query.name(definition).trim_start_matches("local.definition.");
 
                 *groups += 1;
-                out.push(Capture { name, from, to, group: *groups, settings: Vec::new() });
+                out.push(Capture { name, from, to, group: *groups, layer: 0, settings: Vec::new() });
             }
         }
 
         out
     }
-}
 
-// Inside a stretch of another language only that language speaks. What spans the whole stretch is
-// about it, and stays under.
-fn is_covered(inside: &[(usize, usize)], text: &Rope, from: usize, to: usize) -> bool {
-    let next = inside.partition_point(|&(start, _)| start <= from);
-    let Some(&(start, end)) = next.checked_sub(1).and_then(|i| inside.get(i)) else { return false };
-    let is_whole = from == start && text::after_break(text, to) >= end;
+    // Inside a stretch of another language only that language speaks. What spans the whole stretch is
+    // about it, and stays under.
+    fn is_covered(&self, inside: &[(usize, usize)], text: &Rope, from: usize, to: usize) -> bool {
+        let (from, to) = self.stretches.without_breaks(from, to);
+        let next = inside.partition_point(|&(start, _)| start <= from);
+        let Some(&(start, end)) = next.checked_sub(1).and_then(|i| inside.get(i)) else { return false };
+        let is_whole = from == start && text::after_break(text, to) >= end;
 
-    to <= end && !is_whole
+        to <= end && !is_whole
+    }
 }
 
 fn pair(setting: &Setting) -> (&str, Option<&str>) {

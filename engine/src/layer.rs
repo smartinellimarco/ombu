@@ -9,7 +9,7 @@ use tree_sitter::{InputEdit, ParseOptions, Parser, Point, Tree};
 
 use crate::Language;
 use crate::diff;
-use crate::injections::Injection;
+use crate::injections::{Injection, Spread};
 use crate::kept::{Fact, Kept, Side};
 use crate::locals::{Local, Locals};
 use crate::parsers;
@@ -24,6 +24,7 @@ pub(crate) struct Layer {
     pub(crate) language: Arc<Language>,
     pub(crate) parent: Option<usize>,
     pub(crate) depth: usize,
+    pub(crate) spread: Spread,
     pub(crate) stretches: Stretches,
     pub(crate) tree: Tree,
     pub(crate) locals: Locals,
@@ -87,6 +88,7 @@ impl Layer {
             language: language.clone(),
             parent: None,
             depth: 0,
+            spread: Spread::Place,
             stretches,
             parsed: tree.clone(),
             tree,

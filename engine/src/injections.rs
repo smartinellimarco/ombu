@@ -15,6 +15,16 @@ use crate::text::{self, moved};
 pub(crate) struct Part {
     pub(crate) name: String,
     pub(crate) stretches: Stretches,
+    pub(crate) spread: Spread,
+}
+
+// How a text is over the one it is inside of: in one place, in the lines of a comment, or in pieces of the whole file,
+// as the code of a template, which is around what is between them.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Spread {
+    Place,
+    Lines,
+    Pieces,
 }
 
 // What a match of `injections` says: a language and the nodes that are in it, or a node that stands for
@@ -153,8 +163,16 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
             continue;
         }
 
-        let part =
-            parts.entry(group).or_insert_with(|| Part { name: name.to_string(), stretches: Stretches::default() });
+        let spread = match group {
+            Group::Match(..) | Group::Inside(..) => Spread::Place,
+            Group::Lines(..) => Spread::Lines,
+            Group::Pattern(..) => Spread::Pieces,
+        };
+        let part = parts.entry(group).or_insert_with(|| Part {
+            name: name.to_string(),
+            stretches: Stretches::default(),
+            spread,
+        });
 
         for (from, to) in free {
             taken.insert(from, to);

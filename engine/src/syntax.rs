@@ -7,7 +7,7 @@ use ropey::Rope;
 use tree_sitter::{InputEdit, Parser};
 
 use crate::Language;
-use crate::injections::{Part, parts};
+use crate::injections::{Part, Spread, parts};
 use crate::layer::{Layer, Past};
 use crate::parsers;
 use crate::stretches::Stretches;
@@ -35,6 +35,7 @@ struct Todo {
     language: Arc<Language>,
     stretches: Stretches,
     parent: Option<usize>,
+    spread: Spread,
 }
 
 impl Syntax {
@@ -73,6 +74,38 @@ impl Syntax {
         self.edits.extend(moves);
     }
 
+    // Where the texts made of pieces ended, of the ones that did before a line and another piece would go on: what
+    // `<% if (a) { %>` opens holds what is below it, whatever its language.
+    pub fn ends_before(&self, start: usize, at: usize) -> Vec<usize> {
+        let mut ends = Vec::new();
+
+        for layer in self.layers.iter().filter(|layer| layer.spread == Spread::Pieces) {
+            let around = layer.parent.is_some_and(|parent| self.is_line_of(parent, start, at));
+            let end = layer.stretches.text().last().map(|range| range.end_byte);
+
+            ends.extend(end.filter(|end| around && *end <= at));
+        }
+
+        ends
+    }
+
+    // Whether a line is of a layer, and so what the layer has open says how far in it goes: when its text is in it, or
+    // its blanks are and more of the layer comes after it, or it is between its pieces. The `///` of a comment
+    // is out of the text it has, and what closes a fence is out of its code. `start` is where the line starts, and `at`
+    // its first character.
+    pub fn is_line_of(&self, layer: usize, start: usize, at: usize) -> bool {
+        let layer = &self.layers[layer];
+        let is_around = layer.spread == Spread::Pieces && layer.parent.is_some_and(|it| self.is_line_of(it, start, at));
+        let goes_through = layer.holds(start, start + 1) && layer.touches(at, at + 1);
+
+        is_around || goes_through || layer.holds(at, at + 1)
+    }
+
+    // Whether a line with nothing yet, below the last one of a layer, is of it.
+    pub fn is_line_below_of(&self, layer: usize) -> bool {
+        self.layers[layer].spread != Spread::Lines
+    }
+
     fn parse_with(
         parser: &mut Parser,
         text: &Rope,
@@ -87,9 +120,13 @@ impl Syntax {
 
         match languages.get(name) {
             Some(Some(language)) => {
-                let stretches = Stretches::whole();
-
-                todo.push_back(Todo { name: name.to_string(), language: language.clone(), stretches, parent: None });
+                todo.push_back(Todo {
+                    name: name.to_string(),
+                    language: language.clone(),
+                    stretches: Stretches::whole(),
+                    parent: None,
+                    spread: Spread::Place,
+                });
             }
             Some(None) => {}
             None => {
@@ -103,7 +140,7 @@ impl Syntax {
             before.insert((Arc::as_ptr(&layer.language), layer.stretches.ranges[0].start_byte), layer);
         }
 
-        while let Some(Todo { name, language, stretches, parent }) = todo.pop_front() {
+        while let Some(Todo { name, language, stretches, parent, spread }) = todo.pop_front() {
             let past = before.get(&(Arc::as_ptr(&language), stretches.ranges[0].start_byte)).map(|layer| Past {
                 layer,
                 text: &old.text,
@@ -113,6 +150,7 @@ impl Syntax {
 
             layer.parent = parent;
             layer.depth = parent.map_or(0, |parent| layers[parent].depth + 1);
+            layer.spread = spread;
             layers.push(layer);
 
             let made = layers.len() - 1;
@@ -121,9 +159,9 @@ impl Syntax {
                 let Some(Some(language)) = languages.get(&part.name) else { continue };
 
                 if !is_inside_itself(&layers, made, language, &part.stretches) {
-                    let Part { name, stretches } = part;
+                    let Part { name, stretches, spread } = part;
 
-                    todo.push_back(Todo { name, language: language.clone(), stretches, parent: Some(made) });
+                    todo.push_back(Todo { name, language: language.clone(), stretches, parent: Some(made), spread });
                 }
             }
         }

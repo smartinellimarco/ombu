@@ -134,6 +134,47 @@ fn a_combined_pattern_reads_every_match_as_one_text() {
 }
 
 #[test]
+fn a_text_in_pieces_goes_on_below_the_last_one() {
+    let source =
+        r#"((string_content) @injection.content (#set! injection.language "json") (#set! injection.combined))"#;
+    let known = languages(&[&language("lua", &[("injections", source)]), &language("json", &[])]);
+    let (_, syntax) = fresh("x = '[1,' y = '2]' z = 3", "lua", &known);
+
+    assert_eq!(syntax.ends_before(20, 20), [17]);
+    assert_eq!(syntax.ends_before(12, 12), Vec::<usize>::new(), "the last one is still below");
+}
+
+#[test]
+fn a_line_is_of_what_it_starts_in_or_is_between_the_pieces_of() {
+    let source =
+        |setting: &str| format!(r#"((string_content) @injection.content (#set! injection.language "json"){setting})"#);
+    let of = |setting: &str, text: &str, start: usize, at: usize| {
+        let lua = language("lua", &[("injections", &source(setting))]);
+        let (_, syntax) = fresh(text, "lua", &languages(&[&lua, &language("json", &[])]));
+
+        (syntax.is_line_of(1, start, at), syntax.is_line_below_of(1))
+    };
+    let whole = "x = [[\n  1\n  ]]";
+    let pieces = "x = '1'\ny = '2'\nz = 3";
+
+    assert_eq!(of("", whole, 7, 9), (true, true), "its text is in it");
+    assert_eq!(of("", whole, 11, 13), (false, true), "only its blanks are, and nothing of it comes after");
+    assert_eq!(of("", pieces, 0, 0), (false, true));
+    assert_eq!(of("(#set! injection.combined)", pieces, 8, 8), (true, true), "between its pieces");
+    assert_eq!(of("(#set! injection.combined)", pieces, 16, 16), (true, true), "below the last one");
+    assert_eq!(of(r#"(#set! injection.combined "lines")"#, pieces, 8, 8), (false, false));
+}
+
+#[test]
+fn a_text_of_one_piece_ends_with_it() {
+    let source = r#"((string_content) @injection.content (#set! injection.language "json"))"#;
+    let known = languages(&[&language("lua", &[("injections", source)]), &language("json", &[])]);
+    let (_, syntax) = fresh("x = '[1,' y = 3", "lua", &known);
+
+    assert_eq!(syntax.ends_before(12, 12), Vec::<usize>::new());
+}
+
+#[test]
 fn a_pattern_combined_by_its_parent_reads_what_one_node_has_as_one_text() {
     let source = r#"((arguments (number) @injection.content) (#set! injection.language "json") (#set! injection.combined "parent"))"#;
     let lua = language("lua", &[("injections", source)]);
@@ -253,6 +294,16 @@ fn the_blanks_between_a_text_and_what_stands_for_a_word_are_of_the_text() {
 
     assert!(syntax.layers[1].stretches.kind(8, 10) == Some(As::Text));
     assert!(syntax.layers[1].stretches.kind(10, 11) == Some(As::Word(Word::Name)));
+}
+
+#[test]
+fn a_capture_is_of_its_node_wherever_an_offset_leaves_it() {
+    let injections = r#"((string content: (_) @injection.content) (#set! injection.language "lua"))"#;
+    let folds = r#"((arguments "(" @open . (string)) (#offset! @open 0 2 0 3))"#;
+    let lua = language("lua", &[("injections", injections), ("folds", folds)]);
+    let (text, syntax) = fresh("f('g()')", "lua", &languages(&[&lua]));
+
+    assert_eq!(captures(&syntax, &text, "folds"), ["open:g("]);
 }
 
 #[test]
