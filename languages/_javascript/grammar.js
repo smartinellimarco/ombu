@@ -6,6 +6,12 @@
 
 const PHASES = ["defer", "source"];
 
+// What begins a statement is a name too in `{class: a}`
+const STARTS = [
+  "break", "class", "const", "continue", "delete", "do", "for", "function", "if", "import",
+  "return", "switch", "throw", "try", "typeof", "var", "void", "while", "with",
+];
+
 const name = $ => choice($.identifier, ...PHASES.map(phase => alias(phase, $.identifier)));
 
 // An `&` that begins no reference is only an `&`
@@ -32,18 +38,47 @@ const alone = $ => [
 ];
 
 const modern = {
-  // An attribute of a page has an object alone, and an example the methods of a class with no class
-  program: ($, original) => choice(original, prec.dynamic(1, alias($._object, $.object)), repeat1($._member_alone)),
+  // An attribute of a page has an object alone, an example the methods of a class with no class, and a
+  // template a header whose body is of the page
+  program: ($, original) =>
+    choice(original, prec.dynamic(1, alias($._object, $.object)), repeat1($._member_alone), $._header_alone),
   _member_alone: $ => $.method_definition,
+  _header_alone: $ =>
+    choice(
+      alias($._if_alone, $.if_statement),
+      alias($._else_alone, $.else_clause),
+      alias($._while_alone, $.while_statement),
+      alias($._for_alone, $.for_statement),
+      alias($._for_in_alone, $.for_in_statement),
+    ),
+  _if_alone: $ => seq("if", field("condition", $.parenthesized_expression)),
+  _else_alone: $ => seq("else", optional(alias($._if_alone, $.if_statement))),
+  _while_alone: $ => seq("while", field("condition", $.parenthesized_expression)),
+  _for_alone: $ =>
+    seq(
+      "for",
+      "(",
+      field(
+        "initializer",
+        choice($.lexical_declaration, $.variable_declaration, seq($._expressions, ";"), $.empty_statement),
+      ),
+      field("condition", choice(seq($._expressions, ";"), $.empty_statement)),
+      field("increment", optional($._expressions)),
+      ")",
+    ),
+  _for_in_alone: $ => seq("for", optional("await"), $._for_header),
 
   _object: $ => seq("{", optional($._member), repeat(seq(",", optional($._member))), "}"),
   _member: $ =>
     choice(
       $.pair,
+      alias($._word_pair, $.pair),
       $.spread_element,
       $.method_definition,
       alias($._shorthand, $.shorthand_property_identifier),
     ),
+  _word_pair: $ =>
+    seq(field("key", alias(choice(...STARTS), $.property_identifier)), ":", field("value", $.expression)),
   _shorthand: $ => choice($.identifier, $._reserved_identifier),
 
   // Words that are names anywhere else
