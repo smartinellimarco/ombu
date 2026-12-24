@@ -1,7 +1,8 @@
-; From Helix (MPL-2.0).
-
 [
+  (block)
   (comment)
-  (entry_declaration)
-  (func_body)
+  (metadata_section)
+  (parameters)
+  (section)
+  (source_section)
 ] @fold

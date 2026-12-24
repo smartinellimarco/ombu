@@ -4,6 +4,4 @@ indent = { width = 4, unit = "    " }
 
 [grammar]
 name = "ptx"
-git = "https://codeberg.org/jer-gremlin/tree-sitter-ptx"
-rev = "9b6684b808d64d3c96b6b925c9f11dc7fdaaf629"
 license = "MIT"

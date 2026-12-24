@@ -1,6 +1,6 @@
-[
-  (entry_declaration
-    (identifier) @name)
-  (func_declaration
-    (identifier) @name)
-] @definition.function
+(function
+  name: (identifier) @name) @definition.function
+
+(module
+  (variable
+    name: (identifier) @name) @definition.variable)

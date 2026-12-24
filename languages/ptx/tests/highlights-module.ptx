@@ -1,0 +1,96 @@
+#include "a"
+^^^^^^^^^^^^ @keyword.directive
+.version 9.5
+^^^^^^^^^ @keyword.directive
+         ^^^ @constant.numeric.float
+.target sm_90
+^^^^^^^ @keyword.directive
+        ^^^^^ @constant.builtin
+.file 1 "a.cu", 17, 3
+^^^^^ @keyword.directive
+      ^ @constant.numeric.integer
+        ^^^^^^ @string
+                ^^ @constant.numeric.integer
+                    ^ @constant.numeric.integer
+.pragma "nounroll";
+^^^^^^^ @keyword.directive
+        ^^^^^^^^^^ @string
+.extern .func g;
+^^^^^^^ @keyword.storage.modifier
+        ^^^^^ @keyword.function
+              ^ @function
+.alias h, g;
+^^^^^^ @keyword.directive
+       ^ @function
+          ^ @function
+.global .align 4 .b8 a[3] = {1, 2, 0xff(a)};
+^^^^^^^ @keyword.storage.modifier
+        ^^^^^^ @keyword.storage.modifier
+               ^ @constant.numeric.integer
+                 ^^^ @type.builtin
+                     ^ @variable
+                       ^ @constant.numeric.integer
+                          ^ @operator
+                             ^ @constant.numeric.integer
+                                ^ @constant.numeric.integer
+                                   ^^^^ @constant.numeric.integer
+                                        ^ @variable
+.const .f32 k[][2] = { {.05, -1e3}, {WARP_SZ * 2} };
+^^^^^^ @keyword.storage.modifier
+       ^^^^ @type.builtin
+            ^ @variable
+                ^ @constant.numeric.integer
+                   ^ @operator
+                        ^^^ @constant.numeric.float
+                             ^ @operator
+                              ^^^ @constant.numeric.float
+                                     ^^^^^^^ @variable.builtin
+                                             ^ @operator
+                                               ^ @constant.numeric.integer
+.global .texref t = { filter_mode = nearest };
+^^^^^^^ @keyword.storage.modifier
+        ^^^^^^^ @type.builtin
+                ^ @variable
+                  ^ @operator
+                      ^^^^^^^^^^^ @variable.other.member
+                                  ^ @operator
+                                    ^^^^^^^ @variable
+.global .attribute(.managed) .u64 q = generic(a)+8;
+^^^^^^^ @keyword.storage.modifier
+        ^^^^^^^^^^ @keyword.storage.modifier
+                   ^^^^^^^^ @keyword.storage.modifier
+                             ^^^^ @type.builtin
+                                  ^ @variable
+                                    ^ @operator
+                                      ^^^^^^^ @function.builtin
+                                              ^ @variable
+                                                ^ @operator
+                                                 ^ @constant.numeric.integer
+.section .debug_str
+^^^^^^^^ @keyword.directive
+         ^^^^^^^^^^ @namespace
+{
+c1:
+^^ @label
+.b8 100, 0
+^^^ @type.builtin
+    ^^^ @constant.numeric.integer
+         ^ @constant.numeric.integer
+.b32 c1+4, .debug_line
+^^^^ @type.builtin
+     ^^ @variable
+       ^ @operator
+        ^ @constant.numeric.integer
+           ^^^^^^^^^^^ @namespace
+}
+@@DWARF .section .debug_info, "", @progbits
+^^^^^^^ @keyword.directive
+        ^^^^^^^^ @keyword.directive
+                 ^^^^^^^^^^^ @namespace
+                              ^^ @string
+                                  ^^^^^^^^^ @attribute
+@@DWARF .byte 0x01, 2
+^^^^^^^ @keyword.directive
+        ^^^^^ @type.builtin
+              ^^^^ @constant.numeric.integer
+                    ^ @constant.numeric.integer

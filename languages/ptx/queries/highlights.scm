@@ -1,113 +1,184 @@
-; From Helix (MPL-2.0).
-
 (identifier) @variable
 
 ; Directives
 [
-  (address_size_directive)
-  (file_directive)
-  (pragma_directive)
-  (section_directive)
-  (target_directive)
-  (version_directive)
-] @keyword.directive
-
-[
-  ".address_size"
+  "@"
+  ".alias"
+  ".code_block"
   ".file"
+  ".ir_name"
+  ".loc"
+  ".loc_intermediate"
+  ".metadata"
+  ".metadata_domain"
+  ".metadata_index"
+  ".metadata_label"
+  ".metadata_section"
+  ".nv_intermediate_source_section"
   ".pragma"
   ".section"
+  ".source_begin"
+  ".source_end"
+  ".sourceFileName"
   ".target"
-  ".version"
+  "function_name"
+  "inlined_at"
+  (dwarf)
+  (preproc)
+  (setting)
 ] @keyword.directive
 
+(target
+  (identifier) @constant.builtin)
+
+(section_name) @namespace
+
+(section_type) @attribute
+
+(file
+  (string) @string.special.path)
+
+; Functions
 [
+  ".branchtargets"
+  ".callprototype"
+  ".calltargets"
   ".entry"
   ".func"
 ] @keyword.function
 
-(visibility_directive) @keyword.storage.modifier
+(function
+  name: (identifier) @function)
 
+(alias
+  [
+    name: (identifier)
+    value: (identifier)
+  ] @function)
+
+(parameter
+  name: (identifier) @variable.parameter)
+
+; Variables
 [
-  (memory_space)
-  ".const"
-  ".global"
-  ".local"
-  ".param"
-  ".shared"
-  ".tex"
+  ".align"
+  ".attribute"
+  ".managed"
+  ".unified"
+  (linkage)
+  (pointer)
+  (space)
 ] @keyword.storage.modifier
 
-(target_spec) @constant.builtin
-
-(section_spec) @namespace
+(type) @type.builtin
 
 [
-  (entry_declaration
-    (identifier) @function)
-  (func_declaration
-    (identifier) @function)
-]
+  (component)
+  (field)
+] @variable.other.member
+
+; The registers that the machine brings
+((identifier) @variable.builtin
+  (#match? @variable.builtin "^(WARP_SZ|%(aggr_smem_size|clock(64|_hi)?|(cluster_)?(ctaid|ctarank|nctaid|nctarank)|n?clusterid|current_graph_exec|dynamic_smem_size|envreg\\d+|globaltimer(_hi|_lo)?|gridid|is_explicit_cluster|laneid|lanemask_(eq|ge|gt|le|lt)|locality_domain_(id|supplemental_sm)|n?(smid|tid|warpid)|perctamemory(offset|size)|pm\\d+(_64)?|reserved_smem_offset_\\w+|total_smem_size))$"))
 
 ; Instructions
 (opcode) @keyword.operator
 
-(instruction_modifier) @type.builtin
+((opcode) @keyword.control
+  (#any-of? @keyword.control "bra" "brx"))
 
-(data_type) @type.builtin
+((opcode) @keyword.control.return
+  (#any-of? @keyword.control.return "exit" "ret" "trap"))
 
-[
-  ".b8"
-  ".b16"
-  ".b32"
-  ".b64"
-  ".f16"
-  ".f16x2"
-  ".f32"
-  ".f64"
-  ".pred"
-  ".s8"
-  ".s16"
-  ".s32"
-  ".s64"
-  ".u8"
-  ".u16"
-  ".u32"
-  ".u64"
-] @type.builtin
+((opcode) @function.builtin
+  (#eq? @function.builtin "call"))
 
-(register) @variable.builtin
+(modifier) @attribute
 
-(label) @label
+(guard
+  "@" @keyword.control.conditional)
+
+(guard
+  "!" @operator)
+
+(label
+  name: (identifier) @label)
+
+(targets
+  name: (identifier) @label)
+
+((instruction
+  name: (opcode) @_name
+  .
+  [
+    (modifier)
+    (type)
+  ]*
+  .
+  (identifier) @label)
+  (#eq? @_name "bra"))
+
+((instruction
+  name: (opcode) @_name
+  .
+  (modifier)*
+  .
+  (tuple)?
+  .
+  (identifier) @function)
+  (#eq? @_name "call"))
+
+(call
+  function: (identifier) @function.builtin)
 
 ; Literals
 (number) @constant.numeric.integer
 
-(float_literal) @constant.numeric.float
+((number) @constant.numeric.float
+  (#match? @constant.numeric.float "^(0[dDfF][0-9a-fA-F]{8,}|[0-9]*[.].*|[0-9]+[eE].*)$"))
 
 (string) @string
 
-[
-  "+"
-  "="
-  "@"
-] @operator
+(escape_sequence) @constant.character.escape
+
+; Signs
+(binary_expression
+  operator: _ @operator)
+
+(unary_expression
+  operator: _ @operator)
+
+(unary_expression
+  operator: (type) @type.builtin)
+
+(conditional
+  [
+    ":"
+    "?"
+  ] @operator)
+
+"=" @operator
 
 [
   ","
   ":"
+  ";"
 ] @punctuation.delimiter
 
 [
   "("
   ")"
-  "<"
-  ">"
   "["
   "]"
   "{"
   "}"
 ] @punctuation.bracket
+
+(range
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 (comment) @comment.line
 

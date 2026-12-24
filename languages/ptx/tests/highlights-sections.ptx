@@ -1,0 +1,59 @@
+.entry a ()
+^^^^^^ @keyword.function
+       ^ @function
+.maxntid 1, 2
+^^^^^^^^^ @keyword.directive
+         ^ @constant.numeric.integer
+            ^ @constant.numeric.integer
+.pragma "b\x01";
+^^^^^^^ @keyword.directive
+        ^^ @string
+          ^^^^ @constant.character.escape
+              ^ @string
+{
+.loc 1 2 3, function_name $L0+4, inlined_at 1 5 7
+^^^^ @keyword.directive
+     ^ @constant.numeric.integer
+       ^ @constant.numeric.integer
+         ^ @constant.numeric.integer
+            ^^^^^^^^^^^^^ @keyword.directive
+                          ^^^ @variable
+                             ^ @operator
+                              ^ @constant.numeric.integer
+                                 ^^^^^^^^^^ @keyword.directive
+                                            ^ @constant.numeric.integer
+                                              ^ @constant.numeric.integer
+                                                ^ @constant.numeric.integer
+exit;
+^^^^ @keyword.control.return
+}
+.metadata_section {
+^^^^^^^^^^^^^^^^^ @keyword.directive
+  .metadata_domain 1
+  ^^^^^^^^^^^^^^^^ @keyword.directive
+                   ^ @constant.numeric.integer
+  .metadata 1 { "a", .b32 1, .metadata_index 2 }
+  ^^^^^^^^^ @keyword.directive
+            ^ @constant.numeric.integer
+                ^^^ @string
+                     ^^^^ @type.builtin
+                          ^ @constant.numeric.integer
+                             ^^^^^^^^^^^^^^^ @keyword.directive
+                                             ^ @constant.numeric.integer
+}
+.nv_intermediate_source_section {
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @keyword.directive
+  .code_block {
+  ^^^^^^^^^^^ @keyword.directive
+    .ir_name: "TileIR"
+    ^^^^^^^^ @keyword.directive
+              ^^^^^^^^ @string
+    .sourceFileName: 2
+    ^^^^^^^^^^^^^^^ @keyword.directive
+                     ^ @constant.numeric.integer
+    .source_begin
+    ^^^^^^^^^^^^^ @keyword.directive
+      __global__ void a(float *v) { *v = a.b; }
+    .source_end
+  }
+}

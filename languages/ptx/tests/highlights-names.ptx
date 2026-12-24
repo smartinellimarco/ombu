@@ -1,26 +1,27 @@
 // c
 ^^^^ @comment.line
-.version 7
+.version 7.0
 ^^^^^^^^ @keyword.directive
-         ^ @constant.numeric.integer
-.target sm_70
+         ^^^ @constant.numeric.float
+.target sm_70, debug
 ^^^^^^^ @keyword.directive
         ^^^^^ @constant.builtin
 .address_size 64
               ^^ @constant.numeric.integer
-.visible .extern
+.visible .entry foo(.param .u32 n)
 ^^^^^^^^ @keyword.storage.modifier
-.entry foo(.param u32 n) :
-^^^^^^ @keyword.function
-       ^^^ @function
-           ^^^^^^ @keyword.storage.modifier
-                  ^^^ @type.builtin
-                         ^ @punctuation.delimiter
-  add.s32 %r2, %r1, 1
+         ^^^^^^ @keyword.function
+                ^^^ @function
+                    ^^^^^^ @keyword.storage.modifier
+                           ^^^^ @type.builtin
+                                ^ @variable.parameter
+{
+  add.s32 %r2, %r1, 1;
   ^^^ @keyword.operator
      ^^^^ @type.builtin
-          ^^^ @variable.builtin
+          ^^^ @variable
              ^ @punctuation.delimiter
                     ^ @constant.numeric.integer
-  ret
-  ^^^ @keyword.operator
+  ret;
+  ^^^ @keyword.control.return
+}

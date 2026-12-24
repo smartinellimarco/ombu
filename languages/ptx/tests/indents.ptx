@@ -1,0 +1,19 @@
+.entry a(
+    .param .u64 b,
+    .param .u32 c
+)
+{
+    .reg .f32 %f<10>;
+    ld.param.u64 %rd1,
+        [b];
+$L1:
+    mov.u32 %r1, 1;
+    call (r), f, (
+        %r1,
+        %r2
+    );
+}
+.section .debug_str
+{
+    .b8 1
+}

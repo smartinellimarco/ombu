@@ -1,15 +1,27 @@
-; From Helix (MPL-2.0).
+[
+  (arguments)
+  (block)
+  (metadata)
+  (metadata_section)
+  (parameters)
+  (section_body)
+  (source_block)
+  (source_section)
+  (tuple)
+  (vector)
+] @indent
 
-; The grammar doesn't read a body between braces
-(ERROR
-  "{" @indent @extend)
-
-(ERROR
-  "(" @indent @extend)
+(instruction) @indent
 
 [
   ")"
   "}"
 ] @outdent
 
-(comment) @opaque
+; A label goes at the margin
+(label) @margin
+
+[
+  (comment)
+  (source_text)
+] @opaque

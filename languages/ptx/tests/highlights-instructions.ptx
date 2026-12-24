@@ -1,0 +1,130 @@
+.func (.reg .u32 r) f (.reg.v4.u16 i, .param .u64 .ptr .global .align 4 p) .noreturn
+^^^^^ @keyword.function
+       ^^^^ @keyword.storage.modifier
+            ^^^^ @type.builtin
+                 ^ @variable.parameter
+                    ^ @function
+                       ^^^^ @keyword.storage.modifier
+                           ^^^^^^^ @type.builtin
+                                   ^ @variable.parameter
+                                      ^^^^^^ @keyword.storage.modifier
+                                             ^^^^ @type.builtin
+                                                  ^^^^ @keyword.storage.modifier
+                                                       ^^^^^^^ @keyword.storage.modifier
+                                                               ^^^^^^ @keyword.storage.modifier
+                                                                      ^ @constant.numeric.integer
+                                                                        ^ @variable.parameter
+                                                                           ^^^^^^^^^ @keyword.directive
+{
+    .reg .f32 %f<10>, a;
+    ^^^^ @keyword.storage.modifier
+         ^^^^ @type.builtin
+              ^^ @variable
+                 ^^ @constant.numeric.integer
+                      ^ @variable
+    .reg .pred %p1;
+    ^^^^ @keyword.storage.modifier
+         ^^^^^ @type.builtin
+               ^^^ @variable
+    .param .b8 b[8];
+    ^^^^^^ @keyword.storage.modifier
+           ^^^ @type.builtin
+               ^ @variable
+                 ^ @constant.numeric.integer
+    ld.param::entry.u64 %rd1, [p];
+    ^^ @keyword.operator
+      ^^^^^^ @keyword.storage.modifier
+            ^^^^^^^ @attribute
+                   ^^^^ @type.builtin
+                        ^^^^ @variable
+                               ^ @variable.parameter
+$L1:
+^^^ @label
+    mov.u32 %r1, %tid.x;
+    ^^^ @keyword.operator
+       ^^^^ @type.builtin
+            ^^^ @variable
+                 ^^^^ @variable.builtin
+                     ^^ @variable.other.member
+    @!%p1 bra.uni $L1;
+    ^ @keyword.control.conditional
+     ^ @operator
+      ^^^ @variable
+          ^^^ @keyword.control
+             ^^^^ @attribute
+                  ^^^ @label
+    ld.global.v2.b32 {%r2, %r3}, [%rd1+4];
+    ^^ @keyword.operator
+      ^^^^^^^ @keyword.storage.modifier
+             ^^^^^^^ @type.builtin
+                      ^^^ @variable
+                           ^^^ @variable
+                                  ^^^^ @variable
+                                      ^ @operator
+                                       ^ @constant.numeric.integer
+    setp.lt.and.f32 %p1|q, %f1, 0f3F800000, !%p2;
+    ^^^^ @keyword.operator
+        ^^^^^^^ @attribute
+               ^^^^ @type.builtin
+                    ^^^ @variable
+                       ^ @operator
+                        ^ @variable
+                           ^^^ @variable
+                                ^^^^^^^^^^ @constant.numeric.float
+                                            ^ @operator
+                                             ^^^ @variable
+    call.uni (r), f, (%r1, 1.5);
+    ^^^^ @function.builtin
+        ^^^^ @attribute
+              ^ @variable.parameter
+                  ^ @function
+                      ^^^ @variable
+                           ^^^ @constant.numeric.float
+    call g;
+    ^^^^ @function.builtin
+         ^ @function
+    tex.2d.v4.s32.f32 {%f1, _}, [t, {%f2, %f3}];
+    ^^^ @keyword.operator
+       ^^^ @attribute
+          ^^^^^^^^^^^ @type.builtin
+                       ^^^ @variable
+                            ^ @variable
+                                 ^ @variable
+                                     ^^^ @variable
+                                          ^^^ @variable
+    ld.global.u32 %r4, a[N-1];
+    ^^ @keyword.operator
+      ^^^^^^^ @keyword.storage.modifier
+             ^^^^ @type.builtin
+                  ^^^ @variable
+                       ^ @variable
+                         ^ @variable
+                          ^ @operator
+                           ^ @constant.numeric.integer
+    mov.u64 %rd4, (.s64)-1;
+    ^^^ @keyword.operator
+       ^^^^ @type.builtin
+            ^^^^ @variable
+                   ^^^^ @type.builtin
+                        ^ @operator
+                         ^ @constant.numeric.integer
+c: .callprototype (.param .b32 _) _ (.param .b64 _);
+^ @label
+   ^^^^^^^^^^^^^^ @keyword.function
+                   ^^^^^^ @keyword.storage.modifier
+                          ^^^^ @type.builtin
+                               ^ @variable.parameter
+                                  ^ @variable.parameter
+                                     ^^^^^^ @keyword.storage.modifier
+                                            ^^^^ @type.builtin
+                                                 ^ @variable.parameter
+d: .branchtargets $L1, $L2;
+^ @label
+   ^^^^^^^^^^^^^^ @keyword.function
+                  ^^^ @label
+                       ^^^ @label
+    @%p1 ret;
+    ^ @keyword.control.conditional
+     ^^^ @variable
+         ^^^ @keyword.control.return
+}
