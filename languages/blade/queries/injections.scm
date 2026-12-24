@@ -34,7 +34,8 @@
       (attribute_value) @injection.content)))
   (#match? @_tag "^x-")
   (#match? @_name "^:[a-z]")
-  (#set! injection.language "php-only"))
+  (#set! injection.language "php-only")
+  (#set! injection.combined "parent"))
 
 ((self_closing_tag
   (tag_name) @_tag
@@ -44,7 +45,8 @@
       (attribute_value) @injection.content)))
   (#match? @_tag "^x-")
   (#match? @_name "^:[a-z]")
-  (#set! injection.language "php-only"))
+  (#set! injection.language "php-only")
+  (#set! injection.combined "parent"))
 
 ; @servers and @task are Envoy's
 ((envoy

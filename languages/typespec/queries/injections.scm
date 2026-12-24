@@ -15,7 +15,8 @@
       (quoted_string_literal
         (quoted_string_fragment) @injection.content))))
   (#eq? @_name "pattern")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ; @doc("""markdown""")
 ((decorator
@@ -26,4 +27,9 @@
       (triple_quoted_string_literal
         (triple_quoted_string_fragment) @injection.content))))
   (#eq? @_name "doc")
-  (#set! injection.language "markdown"))
+  (#set! injection.language "markdown")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

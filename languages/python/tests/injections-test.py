@@ -49,3 +49,9 @@ print("foo %s bar %d" % ("arg1", 2))
 ^^^^^^^ @python
        ^^^^^^^^^^^^^ @printf
                     ^^^^^^^^^^^^^^^^ @python
+re.search("\\(\"a", b)
+^^^^^^^^^^^^ @python
+            ^^ @regex
+              ^ @python
+               ^^ @regex
+                 ^^^^^ @python

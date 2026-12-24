@@ -27,7 +27,8 @@
       (_
         (string_content) @injection.content))))
   (#match? @_function "^preg_")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ((function_call_expression
   function: (name) @_function
@@ -37,11 +38,13 @@
       (_
         (string_content) @injection.content))))
   (#any-of? @_function "exec" "passthru" "popen" "proc_open" "shell_exec" "system")
-  (#set! injection.language "bash"))
+  (#set! injection.language "bash")
+  (#set! injection.combined "parent"))
 
 ((shell_command_expression
   (string_content) @injection.content)
-  (#set! injection.language "bash"))
+  (#set! injection.language "bash")
+  (#set! injection.combined "parent"))
 
 ((function_call_expression
   function: (name) @_function
@@ -51,7 +54,8 @@
       (_
         (string_content) @injection.content))))
   (#match? @_function "^mysqli_")
-  (#set! injection.language "sql"))
+  (#set! injection.language "sql")
+  (#set! injection.combined "parent"))
 
 ((member_call_expression
   name: (name) @_function
@@ -61,7 +65,8 @@
       (_
         (string_content) @injection.content))))
   (#any-of? @_function "prepare" "query")
-  (#set! injection.language "sql"))
+  (#set! injection.language "sql")
+  (#set! injection.combined "parent"))
 
 ; sprintf('%d', $n)
 ((function_call_expression
@@ -72,7 +77,8 @@
       (_
         (string_content) @injection.content))))
   (#any-of? @_name "printf" "sprintf" "vprintf" "vsprintf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; fprintf($out, '%d', $n)
 ((function_call_expression
@@ -85,9 +91,14 @@
       (_
         (string_content) @injection.content))))
   (#any-of? @_name "fprintf" "sscanf" "vfprintf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; /** ... */
 ((comment) @injection.content
   (#match? @injection.content "^/[*][*][^*/]")
   (#set! injection.language "phpdoc"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

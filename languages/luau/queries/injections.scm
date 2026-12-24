@@ -53,3 +53,7 @@
   (#eq? @_name "format")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "lua-format-string"))
+
+; `\"` is a `"` in what is of another language
+((simple_escape) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

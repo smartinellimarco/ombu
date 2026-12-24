@@ -111,3 +111,7 @@
   content: (comment_content) @injection.content)
   (#match? @injection.content "^@[a-z]")
   (#set! injection.language "luadoc"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

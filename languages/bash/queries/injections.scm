@@ -69,7 +69,8 @@
 ; <<SQL, by the word that ends it
 (heredoc_body
   (heredoc_content) @injection.content
-  (heredoc_end) @injection.language)
+  (heredoc_end) @injection.language
+  (#set! injection.combined "parent"))
 
 ((command
   name: (command_name
@@ -89,7 +90,8 @@
     (string
       (string_content) @injection.content)))
   (#eq? @_command "alias")
-  (#set! injection.language "bash"))
+  (#set! injection.language "bash")
+  (#set! injection.combined "parent"))
 
 ((command
   name: (command_name
@@ -107,7 +109,8 @@
   argument: (string
     (string_content) @injection.content))
   (#any-of? @_command "eval" "trap")
-  (#set! injection.language "bash"))
+  (#set! injection.language "bash")
+  (#set! injection.combined "parent"))
 
 ; printf '%d' 1, and with `-v name` before
 ((command
@@ -126,7 +129,8 @@
   argument: (string
     (string_content) @injection.content))
   (#eq? @_command "printf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ((command
   name: (command_name
@@ -154,4 +158,5 @@
     (string_content) @injection.content))
   (#eq? @_command "printf")
   (#eq? @_into "-v")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))

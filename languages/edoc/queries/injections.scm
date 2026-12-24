@@ -3,11 +3,13 @@
 ((block_quote
   !language
   (quote_content) @injection.content)
-  (#set! injection.language "erlang"))
+  (#set! injection.language "erlang")
+  (#set! injection.combined "parent"))
 
 (block_quote
   language: (language_identifier) @injection.language
-  (quote_content) @injection.content)
+  (quote_content) @injection.content
+  (#set! injection.combined "parent"))
 
 ((macro
   (tag) @_tag

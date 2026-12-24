@@ -30,7 +30,8 @@
           (string_literal_content) @injection.content)
       ])))
   (#eq? @_class "Regex")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ((object_creation_expression
   type: (identifier) @_class
@@ -44,4 +45,9 @@
           (string_literal_content) @injection.content)
       ])))
   (#eq? @_class "Regex")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
+
+; `\"` and `""` are a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^(\\\\[^a-zA-Z0-9\n]|\"\")"))

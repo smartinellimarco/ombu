@@ -17,4 +17,9 @@
     (slStringLiteralExpr
       (slStringLiteralPart) @injection.content)))
   (#eq? @_function "Regex")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escapeSequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

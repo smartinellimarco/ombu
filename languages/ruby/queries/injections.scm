@@ -22,7 +22,8 @@
 
 ((subshell
   (string_content) @injection.content)
-  (#set! injection.language "bash"))
+  (#set! injection.language "bash")
+  (#set! injection.combined "parent"))
 
 ((call
   !receiver
@@ -33,7 +34,8 @@
       (string_content) @injection.content)
     .))
   (#any-of? @_method "exec" "spawn" "system")
-  (#set! injection.language "bash"))
+  (#set! injection.language "bash")
+  (#set! injection.combined "parent"))
 
 ; format("%d", n)
 ((call
@@ -43,11 +45,17 @@
     (string
       (string_content) @injection.content)))
   (#any-of? @_name "format" "printf" "sprintf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; "%d" % n
 ((binary
   left: (string
     (string_content) @injection.content)
   operator: "%")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

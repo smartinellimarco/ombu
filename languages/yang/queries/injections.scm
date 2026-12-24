@@ -7,15 +7,45 @@
   (statement_keyword
     "description")
   (argument
-    (string
-      (string_fragment) @injection.content)))
-  (#set! injection.language "comment"))
+    [
+      (string
+        (string_fragment) @injection.content)
+      (string_concatenation
+        (string
+          (string_fragment) @injection.content))
+    ]))
+  (#set! injection.language "comment")
+  (#set! injection.combined "parent"))
 
 ((statement
   (statement_keyword
     "pattern")
   (argument
-    (string) @injection.content))
+    [
+      (string
+        (string_fragment) @injection.content)
+      (string_concatenation
+        (string
+          (string_fragment) @injection.content))
+    ]))
   (#set! injection.language "regex")
-  (#set! injection.include-children)
-  (#offset! @injection.content 0 1 0 -1))
+  (#set! injection.combined "parent"))
+
+; Between single quotes there are no escapes, and no node
+((statement
+  (statement_keyword
+    "pattern")
+  (argument
+    [
+      (string
+        "'") @injection.content
+      (string_concatenation
+        (string
+          "'") @injection.content)
+    ]))
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "regex"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

@@ -71,4 +71,5 @@
   (quoted_attribute_value
     (attribute_value) @injection.content))
   (#eq? @_name "style")
-  (#set! injection.language "css"))
+  (#set! injection.language "css")
+  (#set! injection.combined "parent"))

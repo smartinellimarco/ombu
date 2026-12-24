@@ -12,4 +12,9 @@
       (string
         (string_content) @injection.content))))
   (#any-of? @_name "gettextf" "sprintf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

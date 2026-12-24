@@ -16,7 +16,8 @@
           (quoted_content) @injection.content)
       ])))
   (#any-of? @_name "doc" "moduledoc" "shortdoc" "typedoc")
-  (#set! injection.language "markdown"))
+  (#set! injection.language "markdown")
+  (#set! injection.combined "parent"))
 
 ; attr :a, :string, doc: "..."
 ((call
@@ -29,41 +30,55 @@
           (quoted_content) @injection.content)))))
   (#any-of? @_name "attr" "slot")
   (#eq? @_key "doc: ")
-  (#set! injection.language "markdown"))
+  (#set! injection.language "markdown")
+  (#set! injection.combined "parent"))
 
 ; ~r/.../
 ((sigil
   (sigil_name) @_name
-  (quoted_content) @injection.content)
+  [
+    (escape_sequence)
+    (quoted_content)
+  ] @injection.content)
   (#any-of? @_name "R" "r")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ((sigil
   (sigil_name) @_name
   (quoted_content) @injection.content)
   (#any-of? @_name "H" "LVN")
-  (#set! injection.language "heex"))
+  (#set! injection.language "heex")
+  (#set! injection.combined "parent"))
 
 ((sigil
   (sigil_name) @_name
   (quoted_content) @injection.content)
   (#any-of? @_name "E" "L")
-  (#set! injection.language "eex"))
+  (#set! injection.language "eex")
+  (#set! injection.combined "parent"))
 
 ((sigil
   (sigil_name) @_name
   (quoted_content) @injection.content)
   (#eq? @_name "F")
-  (#set! injection.language "surface"))
+  (#set! injection.language "surface")
+  (#set! injection.combined "parent"))
 
 ((sigil
   (sigil_name) @_name
   (quoted_content) @injection.content)
   (#any-of? @_name "J" "j")
-  (#set! injection.language "json"))
+  (#set! injection.language "json")
+  (#set! injection.combined "parent"))
 
 ((sigil
   (sigil_name) @_name
   (quoted_content) @injection.content)
   (#any-of? @_name "Z" "z")
-  (#set! injection.language "zig"))
+  (#set! injection.language "zig")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

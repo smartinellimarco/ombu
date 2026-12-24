@@ -5,7 +5,9 @@ module a {
                ^^^^^ @comment
   typedef b {
     type string { pattern "[a-z]\\d"; }
-                           ^^^^^^^^ @regex
+                           ^^^^^ @regex
+                                ^ @yang
+                                 ^^ @regex
   }
   contact "TODO";
            ^^^^ @yang

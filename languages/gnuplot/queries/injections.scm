@@ -25,3 +25,7 @@
   (#match? @injection.content "^`[^`]+`$")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "bash"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

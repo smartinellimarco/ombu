@@ -112,7 +112,7 @@ lines" as $text | capture("(?<year>\\d+)-x"; "g")
                              ^ @punctuation.bracket
                               ^^^^ @label
                                   ^ @punctuation.bracket
-                                   ^^ @constant.character.escape
-                                     ^ @string
+                                   ^^^ @constant.character.escape
+                                      ^ @operator
                                         ^^^ @string
                                              ^^^ @string

@@ -16,3 +16,7 @@
   (#offset! @injection.content 0 3 0 -3)
   (#set! injection.include-children)
   (#set! injection.language "markdown"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

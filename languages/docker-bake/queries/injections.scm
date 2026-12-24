@@ -9,7 +9,8 @@
       (heredoc_template
         (template_literal) @injection.content))))
   (#eq? @_name "dockerfile-inline")
-  (#set! injection.language "dockerfile"))
+  (#set! injection.language "dockerfile")
+  (#set! injection.combined "parent"))
 
 ((function_call
   (identifier) @_name
@@ -20,4 +21,5 @@
         (string_lit
           (template_literal) @injection.content)))))
   (#any-of? @_name "regex" "regexall")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))

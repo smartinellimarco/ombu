@@ -81,9 +81,16 @@ module example-net {
                 ^^ @constant.numeric.integer
       pattern '[a-z]+\.' + "[0-9]*" { modifier invert-match; }
       ^^^^^^^ @keyword
-              ^^^^^^^^^^ @string.regexp
+              ^ @string.regexp
+                ^ @constant.character
+                 ^ @operator
+                    ^ @operator
+                     ^^ @constant.character.escape
                          ^ @operator
-                           ^^^^^^^^ @string.regexp
+                           ^ @string.regexp
+                             ^ @constant.character
+                              ^ @operator
+                                 ^ @operator
                                       ^^^^^^^^ @keyword
                                                ^^^^^^^^^^^^ @constant.builtin
     }

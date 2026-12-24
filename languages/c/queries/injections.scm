@@ -25,7 +25,8 @@
           (string_content) @injection.content))
     ]))
   (#any-of? @_name "printf" "printf_s" "scanf" "scanf_s" "vprintf" "vscanf" "vwprintf" "vwscanf" "wprintf" "wscanf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; fprintf(out, "%d", n)
 ((call_expression
@@ -44,7 +45,8 @@
   (#any-of? @_name
     "asprintf" "dprintf" "fprintf" "fprintf_s" "fscanf" "fscanf_s" "fwprintf" "fwscanf" "sprintf" "sscanf"
     "sscanf_s" "swscanf" "syslog" "vasprintf" "vdprintf" "vfprintf" "vfscanf" "vsprintf" "vsscanf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; snprintf(text, size, "%d", n)
 ((call_expression
@@ -63,7 +65,8 @@
           (string_content) @injection.content))
     ]))
   (#any-of? @_name "snprintf" "sprintf_s" "swprintf" "vsnprintf" "vsprintf_s" "vswprintf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; /** ... */ and /*! ... */
 ((comment) @injection.content
@@ -75,3 +78,7 @@
   (#match? @injection.content "^//[/!]([^/]|$)")
   (#set! injection.combined "lines")
   (#set! injection.language "doxygen"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

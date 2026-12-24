@@ -1,8 +1,20 @@
 @doc "a *b*"
-        ^ @markdown_inline
+^^^^^^ @elixir
+      ^^^^^ @markdown_inline
+           ^ @elixir
 a = ~r/[a-z]+/
-       ^^^^^ @regex
+^^^^^^^ @elixir
+       ^^^^^^ @regex
+             ^ @elixir
 b = ~j({"a": 1})
-             ^ @json
+^^^^^^^ @elixir
+       ^^^^^^^^ @json
+               ^ @elixir
 # TODO
-  ^^^^ @comment
+^^^^^^ @comment
+a = ~r/\(a#{b}\/c/
+^^^^^^^ @elixir
+       ^^^ @regex
+          ^^^^ @elixir
+              ^^^ @regex
+                 ^ @elixir

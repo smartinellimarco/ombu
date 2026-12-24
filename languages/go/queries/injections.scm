@@ -31,7 +31,7 @@
       ] @injection.content)))
   (#eq? @_module "regexp")
   (#set! injection.language "regex")
-  (#set! injection.include-children))
+  (#set! injection.combined "parent"))
 
 ; Printf("...", x)
 ((call_expression
@@ -63,3 +63,7 @@
       ] @injection.content)))
   (#any-of? @_name "Appendf" "Fprintf" "Fscanf" "Sscanf")
   (#set! injection.language "go-format-string"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

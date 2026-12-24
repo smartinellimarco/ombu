@@ -9,4 +9,5 @@
     (string_content) @injection.content)
 ] @_string
   (#set! injection.language "rust-format-args")
-  (#set! injection.include-children))
+  (#set! injection.include-children)
+  (#set! injection.combined "parent"))

@@ -15,7 +15,8 @@
       (string_fragment) @injection.content)))
   (#eq? @_class "Pattern")
   (#any-of? @_method "compile" "matches")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ((method_invocation
   name: (identifier) @_method
@@ -24,7 +25,8 @@
     (string_literal
       (string_fragment) @injection.content)))
   (#any-of? @_method "matches" "replaceAll" "replaceFirst" "split")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ; String.format("%d", n), and with a Locale before
 ((method_invocation
@@ -36,7 +38,8 @@
     (string_literal
       (string_fragment) @injection.content)))
   (#any-of? @_name "format" "printf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; "%d".formatted(n)
 ((method_invocation
@@ -44,7 +47,8 @@
     (string_fragment) @injection.content)
   name: (identifier) @_name)
   (#eq? @_name "formatted")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ; /** ... */
 ((block_comment) @injection.content
@@ -56,3 +60,7 @@
   (#match? @injection.content "^///(\\s|$)")
   (#set! injection.combined "lines")
   (#set! injection.language "javadoc"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

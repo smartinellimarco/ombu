@@ -59,3 +59,7 @@
     "after_script" "before_script" "cmd" "cmds" "command" "commands" "run" "script" "sh")
   (#offset! @injection.content 1 -1000 0 0)
   (#set! injection.language "bash"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

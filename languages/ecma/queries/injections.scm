@@ -200,3 +200,7 @@
   (#eq? @_name "Component")
   (#eq? @_key "styles")
   (#set! injection.language "css"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

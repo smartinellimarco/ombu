@@ -10,8 +10,8 @@
       (string_content) @injection.content)))
   (#any-of? @_name
     "any-match" "any-not-match" "any-vim-match" "match" "not-match" "not-vim-match" "vim-match")
-  (#set! injection.include-children)
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ((predicate
   name: (identifier) @_name
@@ -20,7 +20,8 @@
       (string_content) @injection.content)))
   (#any-of? @_name "any-lua-match" "lua-match" "not-lua-match")
   (#set! injection.include-children)
-  (#set! injection.language "luap"))
+  (#set! injection.language "luap")
+  (#set! injection.combined "parent"))
 
 ((predicate
   name: (identifier) @_name
@@ -32,4 +33,9 @@
     .))
   (#any-of? @_name "gsub" "not-gsub")
   (#set! injection.include-children)
-  (#set! injection.language "luap"))
+  (#set! injection.language "luap")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

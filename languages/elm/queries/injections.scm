@@ -13,3 +13,7 @@
 
 ((glsl_content) @injection.content
   (#set! injection.language "glsl"))
+
+; `\"` is a `"` in what is of another language
+((string_escape) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

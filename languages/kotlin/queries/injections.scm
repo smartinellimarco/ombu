@@ -13,7 +13,8 @@
     (navigation_suffix
       (simple_identifier) @_function)))
   (#eq? @_function "toRegex")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ((call_expression
   (simple_identifier) @_function
@@ -24,4 +25,9 @@
         (string_literal
           (string_content) @injection.content)))))
   (#eq? @_function "Regex")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((character_escape_seq) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

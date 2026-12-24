@@ -25,3 +25,9 @@ class F { void f() { String.format("%d", 1); "%s".formatted(2); } }
                   ^^^^^ @markdown_inline
 class G {}
 ^^^^^^^^^^ @java
+class H { Pattern a = Pattern.compile("\\(\"\n"); }
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @java
+                                        ^^ @regex
+                                          ^ @java
+                                           ^ @regex
+                                            ^^^^^^^ @java

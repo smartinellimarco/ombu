@@ -24,3 +24,7 @@
   (#any-of? @_name "compile_opt" "regex_base" "regex_opt")
   (#offset! @injection.content 0 2 0 -1)
   (#set! injection.language "regex"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

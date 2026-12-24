@@ -13,4 +13,9 @@
     (string
       (string_fragment) @injection.content)))
   (#eq? @_name "app-id")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

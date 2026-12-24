@@ -63,7 +63,8 @@
         (string_literal (string_content) @injection.content)
         (raw_string_literal (string_content) @injection.content)
       ])
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 (call_expression
   function: (scoped_identifier
@@ -75,7 +76,8 @@
         (string_literal (string_content) @injection.content)
         (raw_string_literal (string_content) @injection.content)
       ])
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ; Highlight SQL in `sqlx::query!()`, `sqlx::query_scalar!()`, and `sqlx::query_scalar_unchecked!()`
 (macro_invocation
@@ -90,7 +92,8 @@
       (raw_string_literal (string_content) @injection.content)
     ]
   )
-  (#set! injection.language "sql"))
+  (#set! injection.language "sql")
+  (#set! injection.combined "parent"))
 
 ; Highlight SQL in `sqlx::query_as!()` and `sqlx::query_as_unchecked!()`
 (macro_invocation
@@ -108,7 +111,8 @@
       (raw_string_literal (string_content) @injection.content)
     ]
   )
-  (#set! injection.language "sql"))
+  (#set! injection.language "sql")
+  (#set! injection.combined "parent"))
 
 ; Highlight SQL in `sqlx::query*` and `sqlx::raw_sql` functions
 (call_expression
@@ -125,7 +129,8 @@
       (raw_string_literal
         (string_content) @injection.content)
     ])
-  (#set! injection.language "sql"))
+  (#set! injection.language "sql")
+  (#set! injection.combined "parent"))
 
 ; Special language `tree-sitter-rust-format-args` for Rust macros,
 ; which use `format_args!` under the hood and therefore have
@@ -218,4 +223,9 @@
               (string_content) @injection.content)
           ]))
     ])
-  (#set! injection.language "sql"))
+  (#set! injection.language "sql")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

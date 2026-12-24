@@ -732,3 +732,7 @@
   (#match? @_file "ssh_config$")
   (#set! injection.language "ssh_client_config")
   (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

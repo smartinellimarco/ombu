@@ -65,3 +65,7 @@
     (string_content) @injection.content))
   (#any-of? @_command "jaq" "jq")
   (#set! injection.language "jq"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))

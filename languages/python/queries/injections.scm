@@ -22,7 +22,8 @@
   (#any-of? @_module "re" "regex")
   (#any-of? @_name
     "compile" "findall" "finditer" "fullmatch" "match" "search" "split" "sub" "subn")
-  (#set! injection.language "regex"))
+  (#set! injection.language "regex")
+  (#set! injection.combined "parent"))
 
 ; "%d" % n
 ((binary_operator
@@ -34,4 +35,9 @@
         (string_content) @injection.content))
   ]
   operator: "%")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
+
+; `\"` is a `"` in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))
