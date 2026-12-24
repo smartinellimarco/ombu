@@ -1,4 +1,4 @@
-files = ["*.ptx"]
+files = ["*.ptx", { glob = "*.asm", contains = '(?m)^\s*\.address_size\b' }]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 4, unit = "    " }
 

@@ -1,5 +1,8 @@
 names = ["gnuasm"]
-files = ["*.s", "*.S", "*.ms"]
+files = [
+    "*.s", "*.S", "*.ms",
+    { glob = "*.asm", contains = '(?m)^\s*\.(asci[iz]|asciiz|cfi_\w+|file|globa?l|ident|intel_syntax|long|p2align|quad|section|size|string|text|type|zero)\b|^\s*[a-z]+\s[^;\n]*%[re]([a-d]x|[bs]p|[ds]i)\b', lacks = '(?m)^Disassembly of section |^\s*\.address_size\b' },
+]
 comments = { line = ["#"] }
 indent = { width = 8, unit = "        " }
 roots = [".asm-lsp.toml", "compile_commands.json"]
