@@ -40,3 +40,9 @@ for _ in f() do goto continue ::continue:: end
                      ^^^^^^^^ @label
                                 ^^^^^^^^ @label
                                            ^^^ @keyword.control.repeat
+
+{
+  "a/b.nvim",
+  opts = { c = 1 },
+  ^^^^ @variable.other.member
+},
