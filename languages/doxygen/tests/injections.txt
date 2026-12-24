@@ -68,3 +68,11 @@
     ^^^^^^ @cpp
 /// \endcode
 ^^^^^^^^^^^^ @doxygen
+/**
+^^^ @doxygen
+ * @code: the number
+ ^^^^^^^^^^^^^^^^^^^ @doxygen
+ * @fn: what to run, and @fn is run once
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @doxygen
+ */
+ ^^ @doxygen

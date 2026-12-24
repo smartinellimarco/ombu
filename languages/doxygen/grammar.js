@@ -75,8 +75,12 @@ module.exports = grammar({
         $._link_command,
         $._titled,
         $._file_command,
+        alias($._member, $.command_name),
         alias($._name, $.command_name),
       ),
+
+    // `@code: text` of a kernel-doc is what the member `code` is, and no block starts there
+    _member: _ => token(/@[A-Za-z_]\w*(\.\w+)*:/),
 
     // `\e word`
     _word_command: $ =>

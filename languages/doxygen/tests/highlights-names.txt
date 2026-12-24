@@ -130,3 +130,9 @@ int size; //!< its size
     ^^^^^^ @keyword
            ^ @variable.parameter
                    ^^^^^^^ @keyword
+/**
+ * work_on_cpu - run a function
+ * @cpu: the cpu to run on
+ * @code: the number
+ * Return: nothing, see @note: here
+ */

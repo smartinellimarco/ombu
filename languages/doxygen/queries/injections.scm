@@ -1,6 +1,14 @@
 ; From nvim-treesitter (Apache-2.0).
 
+; `\fn int a(int b)`, and not the `@fn` of a kernel-doc in the middle of a text
+((command
+  (command_name) @_command
+  (declaration) @injection.content)
+  (#not-match? @_command "^.fn$")
+  (#set! injection.language "cpp"))
+
 ((declaration) @injection.content
+  (#match? @injection.content "[(]")
   (#set! injection.language "cpp"))
 
 ; \code ... \endcode, of C++ when it doesn't say
