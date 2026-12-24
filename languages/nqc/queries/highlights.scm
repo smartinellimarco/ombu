@@ -13,6 +13,9 @@
 (stop_statement
   task: (identifier) @function)
 
+(reference_declarator
+  (identifier) @variable.parameter)
+
 ((type_identifier) @type.builtin
   (#eq? @type.builtin "mutex"))
 

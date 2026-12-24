@@ -12,6 +12,10 @@ module.exports = grammar(with_macros(upstream), {
     subroutine_definition: $ =>
       seq("sub", field("name", $.identifier), field("parameters", $.parameter_list), field("body", $.compound_statement)),
 
+    // `void turn(const int &speed)`
+    _declarator: ($, original) => choice(original, $.reference_declarator),
+    reference_declarator: $ => seq("&", $.identifier),
+
     _non_case_statement: ($, original) =>
       choice(
         original,
