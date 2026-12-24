@@ -11,17 +11,29 @@
   (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
 
+; `- if (a) {`, what the page has in it, and `- }`
+(unbuffered_code
+  "-" @_open
+  (javascript) @injection.content
+  (#same-line? @_open @injection.content)
+  (#match? @injection.content "^\\}|[({\\[]\\s*$")
+  (#set! injection.combined)
+  (#set! injection.language "javascript"))
+
 ; `{{ a.b }}` is of Vue or Angular, and `{{a 'b'}}` of Meteor
 (_
   (mustache) @injection.content
-  (#match? @injection.content "^\\{\\{([#/>!]|else|_['\" ]|\\s*[\\w.$]+\\s+[\\w.$'\"])")
+  (#match? @injection.content "^\\{\\{([#/>!{]|else|_['\" ]|\\s*[\\w.$]+\\s+[\\w.$'\"]|[^\\[]*\\.\\[)")
   (#set! injection.language "handlebars")
   (#set! injection.combined "parent"))
 
 ((mustache) @injection.content
-  (#not-match? @injection.content "^\\{\\{([#/>!]|else|_['\" ]|\\s*[\\w.$]+\\s+[\\w.$'\"])")
+  (#not-match? @injection.content "^\\{\\{([#/>!{]|else|_['\" ]|\\s*[\\w.$]+\\s+[\\w.$'\"]|[^\\[]*\\.\\[)")
   (#offset! @injection.content 0 2 0 -2)
   (#set! injection.language "javascript"))
+
+((helper) @injection.content
+  (#set! injection.language "handlebars-only"))
 
 ; What a text has of HTML
 ([

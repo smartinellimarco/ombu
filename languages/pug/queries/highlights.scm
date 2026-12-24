@@ -69,8 +69,6 @@
 (each
   (identifier) @variable)
 
-(path) @variable.other.member
-
 ; Values
 (quoted_attribute_value) @string
 

@@ -1,7 +1,9 @@
 // https://pugjs.org/language/attributes.html
 // https://github.com/pugjs/pug/blob/master/packages/pug-lexer/index.js
 
-const line = $ => alias($._to_the_end, $.javascript);
+const code = $ => alias($._to_the_end, $.javascript);
+
+const line = $ => choice(code($), alias($._call, $.helper));
 
 module.exports = grammar({
   name: "pug",
@@ -29,6 +31,10 @@ module.exports = grammar({
     $._case_value,
     // The `(` of `+a(b, c)`, and not the one of `+a(b=c)`
     $._arguments_open,
+    // What only a mustache reads, of a Jade of Meteor: `a "b"`, `../a`. What it goes over, and a value
+    $._call,
+    $._each_call,
+    $._path,
   ],
 
   extras: _ => [/\s/],
@@ -124,26 +130,23 @@ module.exports = grammar({
     // Control
 
     conditional: $ =>
-      seq(choice(seq(optional("else"), "if", line($)), seq("unless", line($)), "else"), $._end),
+      seq(choice(seq(optional("else"), choice("if", "unless"), line($)), "else"), $._end),
 
     case: $ => seq("case", line($), $._end),
 
     when: $ =>
       seq(choice(seq("when", alias($._case_value, $.javascript)), "default"), choice(seq(":", $._item), $._end)),
 
-    // `each a.b` and `each (a b)` are of Meteor
+    // `each a.b` and `each a "b"` are of Meteor
     each: $ =>
       seq(
         choice("each", "for"),
         choice(
           seq($._variable, optional(seq(",", $._variable)), choice("in", "of"), line($)),
-          seq($.identifier, optional($.path)),
-          alias(/\([^\n]*\)/, $.javascript),
+          alias($._each_call, $.helper),
         ),
         $._end,
       ),
-
-    path: _ => /\.[\w$.]+/,
 
     while: $ => seq("while", line($), $._end),
 
@@ -157,11 +160,11 @@ module.exports = grammar({
     // Code
 
     unbuffered_code: $ =>
-      seq("-", choice(seq(line($), $._end), seq($._text_indent, repeat(alias($._plain_line, $.javascript)), $._dedent), $._newline)),
+      seq("-", choice(seq(code($), $._end), seq($._text_indent, repeat(alias($._plain_line, $.javascript)), $._dedent), $._newline)),
 
-    buffered_code: $ => seq("=", line($), $._end),
+    buffered_code: $ => seq("=", code($), $._end),
 
-    unescaped_buffered_code: $ => seq("!=", line($), $._end),
+    unescaped_buffered_code: $ => seq("!=", code($), $._end),
 
     _to_the_end: _ => /[^\s][^\n]*/,
 
@@ -198,7 +201,7 @@ module.exports = grammar({
     attribute: $ =>
       seq(
         choice($.attribute_name, alias($.quoted_attribute_value, $.attribute_name)),
-        optional(seq(choice("=", "!="), choice($.quoted_attribute_value, alias($._value, $.javascript)))),
+        optional(seq(choice("=", "!="), choice($.quoted_attribute_value, alias($._value, $.javascript), alias($._path, $.helper)))),
       ),
 
     attribute_name: _ => /([^\s=!,()'"`]|\([^\s=,()'"]*\))+/,
@@ -216,7 +219,12 @@ module.exports = grammar({
     pipe: $ =>
       seq("|", optional(choice(seq(alias($._first_text, $.content), optional($._line)), $._line)), $._newline),
 
-    text: $ => seq(".", choice($.text_block, $._newline)),
+    // `{{> a}}` too, with nothing before it
+    text: $ =>
+      choice(
+        seq(".", choice($.text_block, $._newline)),
+        seq($.mustache, optional($._line), $._newline),
+      ),
 
     html: $ => seq(alias($._html_text, $.content), optional($._line), $._end),
 
@@ -234,22 +242,29 @@ module.exports = grammar({
     interpolation: $ => seq(choice("#{", "!{"), alias($._braced, $.javascript), "}"),
 
     // The one of Vue, Angular or Meteor, that is text for Pug
-    mustache: _ => /\{\{([^}\n]|\}[^}\n])*\}\}/,
+    mustache: _ => /\{\{([^}\n]|\}[^}\n])*\}\}\}?/,
 
-    // #[a(b="c") d]
+    // #[a(b="c") d], #[- e], #[| f], #[:g h]
     nested_tag: $ =>
       seq(
         "#[",
-        choice(seq("+", $.mixin_name, optional($.arguments)), $.class, $.id, $.tag_name),
-        repeat($._attributes),
-        optional(
-          choice(
-            seq(choice("!=", "="), alias($._nested_code, $.javascript)),
-            seq(alias($._first_nested_text, $.content), optional($._nested_line)),
-            seq($._interpolated, optional($._nested_line)),
+        choice(
+          seq(
+            choice(seq("+", $.mixin_name, optional($.arguments)), $.class, $.id, $.tag_name),
+            repeat($._attributes),
+            optional(choice(seq(choice("!=", "="), alias($._nested_code, $.javascript)), $._first_nested_line)),
           ),
+          seq("-", alias($._nested_code, $.javascript)),
+          seq("|", optional($._first_nested_line)),
+          seq(repeat1($._filter_name), optional($._first_nested_line)),
         ),
         "]",
+      ),
+
+    _first_nested_line: $ =>
+      choice(
+        seq(alias($._first_nested_text, $.content), optional($._nested_line)),
+        seq($._interpolated, optional($._nested_line)),
       ),
 
     _nested_line: $ => repeat1(choice(alias($._nested_text, $.content), $._interpolated)),

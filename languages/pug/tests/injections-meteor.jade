@@ -1,0 +1,41 @@
+if $eq a 'b'
+^^^ @pug
+   ^^^^^^^^^ @handlebars_only
+  each c (d e.f)
+  ^^^^^ @pug
+       ^^^^^^^^^ @handlebars_only
+    +g(h=../i j=@index)
+    ^^^^^ @pug
+         ^^^^ @handlebars_only
+              ^^ @pug
+                ^^^^^^ @handlebars_only
+                      ^ @pug
+    | {{{k 'l' m}}} {{n.o}}
+    ^^ @pug
+      ^^^^^^^^^^^^^ @handlebars
+                    ^^ @pug
+                      ^^^ @javascript
+                         ^^ @pug
+else unless p
+^^^^^^^^^^^^ @pug
+            ^ @javascript
+  - if (q) {
+  ^^ @pug
+    ^^^^^^^^ @javascript
+  a(r="s" ...t)
+  ^^^^^^^^^^^^^ @pug
+  - }
+  ^^ @pug
+    ^ @javascript
+- for (let u of v)
+^^ @pug
+  ^^^^^^^^^^^^^^^^ @javascript
+  p w #[- x()] #[| y]
+  ^^ @pug
+    ^^ @html
+      ^^^^ @pug
+          ^^^ @javascript
+             ^ @pug
+               ^^^^ @pug
+                   ^ @html
+                    ^ @pug

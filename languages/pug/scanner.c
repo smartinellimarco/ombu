@@ -23,6 +23,9 @@ enum Token {
   VALUE,
   CASE_VALUE,
   ARGUMENTS_OPEN,
+  CALL,
+  EACH_CALL,
+  PATH,
 };
 
 // The columns of the blocks that are open
@@ -235,7 +238,7 @@ static void skip_string(TSLexer *lexer) {
 
 // Whether something has to come after a word
 static bool skip_word(TSLexer *lexer) {
-  static const char *const words[] = {"async", "await", "delete", "function", "in", "instanceof", "new", "typeof", "void"};
+  static const char *const words[] = {"async", "await", "delete", "function", "in", "instanceof", "new", "of", "typeof", "void"};
   char word[12] = {0};
   unsigned length = 0;
 
@@ -299,7 +302,18 @@ static bool is_sign(int32_t c) { return c > ' ' && c < 127 && !is_word(c) && !st
 
 // After a blank `a(b=c + d e=f)` goes on in a sign, or when what comes before wants more
 static bool value_goes_on(TSLexer *lexer, Code *code) {
-  return code->wants_more || code->ternaries > 0 || is_sign(lexer->lookahead);
+  if (code->wants_more || code->ternaries > 0) {
+    return true;
+  }
+
+  if (lexer->lookahead != '.') {
+    return is_sign(lexer->lookahead);
+  }
+
+  advance(lexer);
+
+  // `a=b ...c`
+  return lexer->lookahead != '.';
 }
 
 static bool code_ends(TSLexer *lexer, enum Token token, Code *code) {
@@ -387,6 +401,109 @@ static bool scan_arguments_open(TSLexer *lexer) {
   return !(named && lexer->lookahead == '=') && emit(lexer, ARGUMENTS_OPEN);
 }
 
+// What a mustache has: `a "b" (c d) e=../f`
+
+typedef struct {
+  // Whether JavaScript has no such thing
+  bool calls;
+  bool fails;
+} Call;
+
+static bool is_path(int32_t c) { return is_word(c) || (c < 127 && c > 0 && strchr("./@-", (char)c)); }
+
+static void skip_blanks(TSLexer *lexer) {
+  while (is_blank(lexer->lookahead)) {
+    advance(lexer);
+  }
+}
+
+// `a.b`, `../a`, `@a`, `.`, `a.[0].b`
+static void skip_path(TSLexer *lexer, Call *call) {
+  int32_t before = 0;
+
+  if (strchr(".@", (char)lexer->lookahead)) {
+    call->calls = true;
+  }
+
+  while (is_path(lexer->lookahead) || (lexer->lookahead == '[' && before == '.')) {
+    before = lexer->lookahead;
+
+    if (before == '[') {
+      while (!at_line_end(lexer) && lexer->lookahead != ']') {
+        advance(lexer);
+      }
+
+      call->calls = true;
+    }
+
+    if (is_word(before)) {
+      call->fails = call->fails || skip_word(lexer);
+    } else {
+      advance(lexer);
+    }
+  }
+}
+
+static void skip_arguments(TSLexer *lexer, Call *call);
+
+static void skip_argument(TSLexer *lexer, Call *call) {
+  int32_t c = lexer->lookahead;
+
+  if (c == '"' || c == '\'') {
+    skip_string(lexer);
+  } else if (c == '(') {
+    advance(lexer);
+    skip_arguments(lexer, call);
+    call->fails = call->fails || lexer->lookahead != ')';
+    advance(lexer);
+  } else if (is_word(c) || c == '.' || c == '@') {
+    skip_path(lexer, call);
+  } else {
+    call->fails = true;
+  }
+}
+
+static void skip_arguments(TSLexer *lexer, Call *call) {
+  unsigned count = 0;
+
+  skip_blanks(lexer);
+
+  while (!call->fails && !at_line_end(lexer) && lexer->lookahead != ')') {
+    skip_argument(lexer, call);
+
+    if (lexer->lookahead == '=' && count > 0) {
+      advance(lexer);
+      skip_argument(lexer, call);
+    }
+
+    count++;
+    lexer->mark_end(lexer);
+    call->fails = call->fails || !(is_space(lexer->lookahead) || lexer->eof(lexer) || lexer->lookahead == ')');
+    skip_blanks(lexer);
+  }
+
+  call->calls = call->calls || count > 1;
+  call->fails = call->fails || count == 0;
+}
+
+static bool scan_call(TSLexer *lexer, enum Token token) {
+  Call call = {0};
+
+  while (is_blank(lexer->lookahead)) {
+    skip(lexer);
+  }
+
+  if (token == PATH) {
+    skip_path(lexer, &call);
+    lexer->mark_end(lexer);
+  } else {
+    skip_arguments(lexer, &call);
+    call.fails = call.fails || !at_line_end(lexer);
+  }
+
+  return !call.fails && (call.calls || token == EACH_CALL) && emit(lexer, token);
+}
+
 // Lines
 
 static bool scan_line_end(Scanner *scanner, TSLexer *lexer, const bool *valid) {
@@ -425,7 +542,7 @@ static bool scan_line_start(Scanner *scanner, TSLexer *lexer, const bool *valid)
 
 static bool scan_recovering(Scanner *scanner, TSLexer *lexer) {
   if (lexer->get_column(lexer) == 0) {
-    static const bool only_dedent[ARGUMENTS_OPEN + 1] = {[DEDENT] = true};
+    static const bool only_dedent[PATH + 1] = {[DEDENT] = true};
 
     return scan_line_start(scanner, lexer, only_dedent);
   }
@@ -457,6 +574,18 @@ bool tree_sitter_pug_external_scanner_scan(void *payload, TSLexer *lexer, const 
 
   if (valid[BLOCK_TEXT] || valid[PLAIN_TEXT]) {
     return scan_block(scanner, lexer, valid[PLAIN_TEXT]);
+  }
+
+  if (valid[CALL] || valid[EACH_CALL]) {
+    return scan_call(lexer, valid[CALL] ? CALL : EACH_CALL);
+  }
+
+  if (valid[PATH]) {
+    skip_spaces(lexer);
+
+    if (lexer->lookahead == '.' || lexer->lookahead == '@') {
+      return scan_call(lexer, PATH);
+    }
   }
 
   for (enum Token token = BRACED; token <= CASE_VALUE; token++) {
