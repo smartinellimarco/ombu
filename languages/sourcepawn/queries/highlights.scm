@@ -5,140 +5,151 @@
 ((identifier) @constant
   (#match? @constant "^[A-Z][A-Z\\d_]+$"))
 
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "INVALID_FUNCTION" "INVALID_HANDLE" "INVALID_ENT_REFERENCE" "MaxClients" "_"))
+
+(this) @variable.builtin
+
+(macro_parameter) @variable.parameter
+
 ; Types
 (type
   (identifier) @type)
 
-(old_type
+(tag
   (identifier) @type)
 
-[
-  (any_type)
-  (builtin_type)
-  (old_builtin_type)
-] @type.builtin
+((tag
+  (identifier) @type.builtin)
+  (#any-of? @type.builtin "Float" "String" "_"))
+
+(primitive_type) @type.builtin
 
 (new_expression
-  class: (identifier) @type)
-
-(methodmap
-  name: (identifier) @type)
-
-(methodmap
-  inherits: (identifier) @type)
-
-(enum_struct
-  name: (identifier) @type)
-
-(struct
-  name: (identifier) @type)
-
-(struct_declaration
   type: (identifier) @type)
 
-(enum
-  name: (identifier) @type)
-
-(typedef
-  name: (identifier) @type)
-
-(typeset
-  name: (identifier) @type)
-
-(functag
-  name: (identifier) @type)
-
-(funcenum
-  name: (identifier) @type)
-
-; What is declared
-(function_definition
-  name: (identifier) @function)
-
-(function_declaration
-  name: (identifier) @function)
-
-(enum_struct_method
-  name: (identifier) @function.method)
-
-(methodmap_method
-  name: (identifier) @function.method)
-
-(methodmap_native
-  name: (identifier) @function.method)
-
 [
-  (methodmap_method_constructor
-    name: (identifier) @constructor)
-  (methodmap_method_destructor
-    name: (identifier) @constructor)
-  (methodmap_native_constructor
-    name: (identifier) @constructor)
-  (methodmap_native_destructor
-    name: (identifier) @constructor)
+  (class
+    name: (_) @type)
+  (enum
+    name: (_) @type)
+  (enum_struct
+    name: (_) @type)
+  (funcenum
+    name: (_) @type)
+  (functag
+    name: (_) @type)
+  (methodmap
+    name: (_) @type)
+  (struct
+    name: (_) @type)
+  (typedef
+    name: (_) @type)
+  (typeset
+    name: (_) @type)
 ]
 
-(methodmap_property
-  name: (identifier) @variable.other.member)
+(methodmap
+  inherits: (_) @type)
 
-(methodmap_property_getter) @function.method
+; What is declared
+[
+  (function_declaration
+    name: (_) @function)
+  (function_definition
+    name: (_) @function)
+  (function_expression
+    name: (_) @function)
+  (local_function
+    name: (_) @function)
+]
 
-(methodmap_property_setter
-  "set" @function.method)
+(operator_name
+  "operator" @keyword.function
+  _ @operator)
 
-(parameter_declaration
-  name: (identifier) @variable.parameter)
+(function_declaration
+  alias: (_) @function)
 
-(enum_struct_field
-  name: (identifier) @variable.other.member)
+(function_definition
+  alias: (_) @function)
 
-(struct_field
-  name: (identifier) @variable.other.member)
+[
+  (members
+    (function_declaration
+      name: (_) @function.method))
+  (members
+    (function_definition
+      name: (_) @function.method))
+  (property
+    (function_declaration
+      name: (_) @function.method))
+  (property
+    (function_definition
+      name: (_) @function.method))
+]
 
-(struct_field_value
-  field: (identifier) @variable.other.member)
+; The ones with no type are the constructor and the destructor
+[
+  (members
+    (function_declaration
+      !type
+      !tag
+      name: (_) @constructor))
+  (members
+    (function_definition
+      !type
+      !tag
+      name: (_) @constructor))
+]
+
+(property
+  name: (_) @variable.other.member)
+
+(field
+  name: (_) @variable.other.member)
+
+(parameter
+  name: (_) @variable.parameter)
 
 (enum_entry
-  name: (identifier) @type.enum.variant)
+  name: (_) @type.enum.variant)
 
 ; Calls and fields
-(field_access
-  field: (identifier) @variable.other.member)
+(field_expression
+  field: (_) @variable.other.member)
+
+(scoped_name
+  scope: (_) @type
+  name: (_) @variable.other.member)
 
 (call_expression
   function: (identifier) @function)
 
 (call_expression
-  function: (field_access
-    field: (identifier) @function.method))
+  function: (field_expression
+    field: (_) @function.method))
 
-((call_expression
-  function: (identifier) @function.builtin)
-  (#any-of? @function.builtin "assert" "static_assert"))
+(call_expression
+  function: (scoped_name
+    name: (_) @function.method))
 
-(array_scope_access
-  field: (identifier) @variable.other.member)
+(named_argument
+  name: (_) @variable.parameter)
 
-(scope_access
-  scope: (identifier) @type
-  field: (identifier) @variable.other.member)
+; `{a = 1}`, the value of a struct
+(array
+  (assignment_expression
+    left: (identifier) @variable.other.member))
 
-(named_arg
-  arg_name: (identifier) @variable.parameter)
-
-; Preprocessor
+; Directives
 [
-  "#assert"
   "#define"
+  "#else"
   "#elseif"
-  "#error"
+  "#endif"
   "#if"
-  "#pragma"
-  "#undef"
-  "#warning"
-  (preproc_else)
-  (preproc_endif)
-  (preproc_endinput)
+  (preproc_name)
 ] @keyword.directive
 
 [
@@ -146,28 +157,18 @@
   "#tryinclude"
 ] @keyword.control.import
 
+(preproc_text) @string
+
 (preproc_define
-  name: (identifier) @constant)
+  name: (_) @constant)
 
-(preproc_macro
-  name: (identifier) @function.macro)
-
-(preproc_undefine
-  name: (identifier) @constant)
-
-(macro_param) @variable.parameter
-
-(preproc_arg) @string
-
-[
-  (preproc_error
-    (preproc_arg) @string)
-  (preproc_warning
-    (preproc_arg) @string)
-]
+(preproc_define
+  name: (_) @function.macro
+  parameters: (_))
 
 ; Keywords
 [
+  "class"
   "enum"
   "funcenum"
   "functag"
@@ -179,48 +180,51 @@
 
 [
   "decl"
+  "let"
   "property"
 ] @keyword.storage.type
 
-(old_variable_declaration_statement
-  "new" @keyword.storage.type)
-
-(old_global_variable_declaration
-  "new" @keyword.storage.type)
-
-(old_for_loop_variable_declaration_statement
+(variable_declaration
   "new" @keyword.storage.type)
 
 [
-  "const"
+  "__nullable__"
   "native"
-  "public"
-  (variable_storage_class)
-  (visibility)
+  (modifier)
 ] @keyword.storage.modifier
 
-(typedef_expression
-  "function" @keyword.function)
+(funcenum_member
+  "public" @keyword.storage.modifier)
 
-(function_declaration_kind) @keyword.function
+(functag
+  "public" @keyword.storage.modifier)
 
 [
-  (alias_operator)
-  "operator"
+  "builtin"
+  "forward"
+  "function"
 ] @keyword.function
 
-[
-  (new_expression
-    "new" @keyword.operator)
-  (dynamic_array
-    "new" @keyword.operator)
-]
+(function_declaration
+  "native" @keyword.function)
+
+"using" @keyword.control.import
+
+(new_expression
+  "new" @keyword.operator)
 
 [
+  "defined"
   "delete"
   "sizeof"
   "view_as"
 ] @keyword.operator
+
+(static_assert
+  [
+    "assert"
+    "static_assert"
+  ] @function.builtin)
 
 [
   "case"
@@ -231,61 +235,39 @@
 ] @keyword.control.conditional
 
 [
+  "break"
+  "continue"
   "do"
   "for"
   "while"
 ] @keyword.control.repeat
 
-[
-  (break_statement)
-  (continue_statement)
-] @keyword.control.repeat
-
 "return" @keyword.control.return
 
-((return_statement) @keyword.control.return
-  (#match? @keyword.control.return "^return\\s*;$"))
-
 ; Literals
-(string_literal) @string
-
-(packed_string_literal) @string
-
-(system_lib_string) @string.special.path
+(string) @string
 
 (preproc_include
-  path: (string_literal) @string.special.path)
-
-(preproc_tryinclude
-  path: (string_literal) @string.special.path)
-
-(char_literal) @constant.character
+  path: (_) @string.special.path)
 
 (character) @constant.character
 
 (escape_sequence) @constant.character.escape
 
-(int_literal) @constant.numeric.integer
+(integer) @constant.numeric.integer
 
-(float_literal) @constant.numeric.float
+(float) @constant.numeric.float
 
-(bool_literal) @constant.builtin.boolean
+(boolean) @constant.builtin.boolean
 
 (null) @constant.builtin
-
-[
-  (ignore_argument)
-  (this)
-] @variable.builtin
-
-((identifier) @variable.builtin
-  (#any-of? @variable.builtin "INVALID_FUNCTION" "INVALID_HANDLE" "INVALID_ENT_REFERENCE" "MaxClients"))
 
 ; Signs
 [
   "!"
   "!="
   "%"
+  "%="
   "&"
   "&&"
   "&="
@@ -297,6 +279,7 @@
   "-"
   "--"
   "-="
+  "->"
   "..."
   "/"
   "/="
@@ -320,17 +303,17 @@
   "~"
 ] @operator
 
-(rest_operator) @operator
+(rest) @operator
 
 [
   ","
   "."
   ":"
-  ";"
   "::"
+  ";"
 ] @punctuation.delimiter
 
-(ternary_expression
+(conditional_expression
   [
     "?"
     ":"
@@ -344,8 +327,6 @@
   "{"
   "}"
 ] @punctuation.bracket
-
-(dimension) @punctuation.bracket
 
 (view_as
   [

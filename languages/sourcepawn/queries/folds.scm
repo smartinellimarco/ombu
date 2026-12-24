@@ -1,18 +1,13 @@
 [
-  (array_literal)
+  (array)
   (block)
   (comment)
-  (enum_entries)
-  (enum_struct)
+  (enum_body)
   (funcenum)
-  (methodmap)
-  (struct)
-  (struct_constructor)
+  (members)
+  (property)
   (switch_statement)
   (typeset)
 ] @fold
 
-[
-  (preproc_include)
-  (preproc_tryinclude)
-]+ @fold
+(preproc_include)+ @fold

@@ -1,22 +1,29 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+[
+  (arguments)
+  (array)
+  (block)
+  (enum_body)
+  (expression_statement)
+  (index_expression)
+  (members)
+  (parameters)
+  (return_statement)
+] @indent
 
 [
-  (array_literal)
-  (block)
-  (call_arguments)
-  (enum_entries)
-  (enum_struct)
-  (funcenum)
-  (methodmap)
-  (methodmap_property)
-  (parameter_declarations)
-  (parenthesized_expression)
-  (struct)
-  (struct_constructor)
-  (switch_case)
-  (switch_statement)
-  (typeset)
+  (funcenum
+    "{" @anchor)
+  (property
+    "{" @anchor)
+  (switch_statement
+    "{" @anchor)
+  (typeset
+    "{" @anchor)
 ] @indent
+
+((variable
+  value: (_) @_value) @indent
+  (#not-kind-eq? @_value "array"))
 
 [
   ")"
@@ -24,13 +31,28 @@
   "}"
 ] @outdent
 
-(comment) @opaque
+; What goes below a `case`, before it has anything
+(switch_case
+  ":" @indent @extend)
 
-; Bodies without braces
-((condition_statement
-  truePath: (_) @_body
-  !falsePath) @indent
+; Bodies with no braces
+((switch_case
+  body: (_) @_body) @indent
   (#not-kind-eq? @_body "block"))
+
+((if_statement
+  consequence: (_) @_body
+  .) @indent
+  (#not-kind-eq? @_body "block"))
+
+((if_statement
+  consequence: (_) @indent
+  (else_clause)) @anchor
+  (#not-kind-eq? @indent "block"))
+
+((else_clause
+  body: (_) @_body) @indent
+  (#not-kind-eq? @_body "block" "if_statement"))
 
 ((for_statement
   body: (_) @_body) @indent
@@ -39,3 +61,52 @@
 ((while_statement
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "block"))
+
+((do_statement
+  body: (_) @indent) @anchor
+  (#not-kind-eq? @indent "block"))
+
+; What follows the first one on the line of the bracket goes below it
+([
+  (arguments
+    .
+    (_) @anchor)
+  (parameters
+    .
+    (_) @anchor)
+  (parenthesized_expression
+    .
+    (_) @anchor)
+] @align
+  (#same-line? @align @anchor))
+
+; An expression goes on below where it starts
+(binary_expression) @anchor @align
+
+((conditional_expression
+  "?" @anchor) @align
+  (#same-line? @align @anchor))
+
+; Directives go at the margin
+[
+  "#define"
+  "#else"
+  "#elseif"
+  "#endif"
+  "#if"
+  "#include"
+  "#tryinclude"
+  (preproc_name)
+] @margin
+
+; A macro of many lines
+((preproc_define
+  value: (preproc_arg) @_value) @indent.always
+  (#match? @_value "\\\\\r?\n"))
+
+; The branches of a conditional that cuts a statement stay as they are
+[
+  (comment)
+  (preproc_branches)
+  (string)
+] @opaque

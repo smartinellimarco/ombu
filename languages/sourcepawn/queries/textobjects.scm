@@ -1,21 +1,34 @@
-; From Helix (MPL-2.0).
-
 [
+  (class
+    body: (_
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
+  (enum
+    body: (_
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
   (enum_struct
-    "{"
-    .
-    (_)* @class.inside
-    "}")
+    body: (_
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
   (methodmap
-    "{"
-    .
-    (_)* @class.inside
-    "}")
+    body: (_
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
   (struct
-    "{"
-    .
-    (_)* @class.inside
-    "}")
+    body: (_
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
   (typeset
     "{"
     .
@@ -23,48 +36,43 @@
     "}")
 ] @class.around
 
-(enum
-  entries: (_) @class.inside) @class.around
+[
+  (function_definition
+    body: (block
+      "{"
+      .
+      (_)* @function.inside
+      "}"))
+  (function_expression
+    body: (block
+      "{"
+      .
+      (_)* @function.inside
+      "}"))
+  (local_function
+    body: (block
+      "{"
+      .
+      (_)* @function.inside
+      "}"))
+] @function.around
 
-(function_definition
-  body: (_)? @function.inside) @function.around
-
-(enum_struct_method
-  body: (_)? @function.inside) @function.around
-
-(methodmap_method
-  body: (_)? @function.inside) @function.around
-
-(methodmap_method_constructor
-  body: (_)? @function.inside) @function.around
-
-(methodmap_method_destructor
-  body: (_)? @function.inside) @function.around
-
-(methodmap_property_method
-  body: (_)? @function.inside) @function.around
-
-(call_arguments
+(arguments
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(parameter_declarations
+(parameters
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(array_literal
+(array
   ((_) @entry.inside
     .
     ","? @entry.around) @entry.around)
 
-(enum_entries
-  ((_) @entry.inside
-    .
-    ","? @entry.around) @entry.around)
-
-(struct_constructor
+(enum_body
   ((_) @entry.inside
     .
     ","? @entry.around) @entry.around)

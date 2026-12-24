@@ -1,58 +1,66 @@
-(function_definition
-  name: (identifier) @name) @definition.function
+(source_file
+  (function_declaration
+    name: (_) @name) @definition.function)
 
-(function_declaration
-  name: (identifier) @name) @definition.function
-
-(methodmap
-  name: (identifier) @name) @definition.class
-
-(enum_struct
-  name: (identifier) @name) @definition.class
-
-(struct
-  name: (identifier) @name) @definition.class
-
-(enum
-  name: (identifier) @name) @definition.type
-
-(typedef
-  name: (identifier) @name) @definition.type
-
-(typeset
-  name: (identifier) @name) @definition.type
-
-(functag
-  name: (identifier) @name) @definition.type
-
-(funcenum
-  name: (identifier) @name) @definition.type
+(source_file
+  (function_definition
+    name: (_) @name) @definition.function)
 
 [
-  (enum_struct_method
-    name: (identifier) @name)
-  (methodmap_method
-    name: (identifier) @name)
-  (methodmap_native
-    name: (identifier) @name)
-] @definition.method
+  (class
+    name: (_) @name)
+  (enum_struct
+    name: (_) @name)
+  (methodmap
+    name: (_) @name)
+  (struct
+    name: (_) @name)
+] @definition.class
 
 [
-  (methodmap_method_constructor
-    name: (identifier) @name)
-  (methodmap_native_constructor
-    name: (identifier) @name)
-] @definition.constructor
+  (enum
+    name: (_) @name)
+  (funcenum
+    name: (_) @name)
+  (functag
+    name: (_) @name)
+  (typedef
+    name: (_) @name)
+  (typeset
+    name: (_) @name)
+] @definition.type
 
-(methodmap_property
-  name: (identifier) @name) @definition.property
+(members
+  (function_declaration
+    name: (_) @name) @definition.method)
 
-(global_variable_declaration
+(members
+  (function_definition
+    name: (_) @name) @definition.method)
+
+(members
+  (function_declaration
+    !type
+    !tag
+    name: (_) @name) @definition.constructor)
+
+(members
+  (function_definition
+    !type
+    !tag
+    name: (_) @name) @definition.constructor)
+
+(property
+  name: (_) @name) @definition.property
+
+(source_file
   (variable_declaration
-    name: (identifier) @name)) @definition.constant
-
-(preproc_macro
-  name: (identifier) @name) @definition.macro
+    (variable
+      name: (_) @name)) @definition.constant)
 
 (preproc_define
-  name: (identifier) @name) @definition.constant
+  name: (_) @name) @definition.constant
+
+(preproc_define
+  name: (_) @name
+  parameters: (_)) @definition.macro

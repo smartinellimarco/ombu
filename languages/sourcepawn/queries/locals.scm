@@ -2,40 +2,44 @@
 
 [
   (block)
-  (enum_struct_method)
   (for_statement)
+  (function_declaration)
   (function_definition)
-  (methodmap_method)
-  (methodmap_method_constructor)
-  (methodmap_method_destructor)
-  (methodmap_property_method)
+  (function_expression)
+  (function_type)
+  (functag)
+  (funcenum_member)
+  (local_function)
 ] @local.scope
 
-(parameter_declaration
+(parameter
   name: (identifier) @local.definition.variable.parameter)
 
-(variable_declaration_statement
+(block
   (variable_declaration
-    name: (identifier) @local.definition.variable))
+    (variable
+      name: (identifier) @local.definition.variable)))
 
-(variable_declaration_statement
-  (dynamic_array_declaration
-    name: (identifier) @local.definition.variable))
-
-(old_variable_declaration
-  name: (identifier) @local.definition.variable)
+(for_statement
+  start: (variable_declaration
+    (variable
+      name: (identifier) @local.definition.variable)))
 
 (identifier) @local.reference
 
 [
   (call_expression
     function: (identifier) @_)
-  (field_access
-    field: (identifier) @_)
-  (named_arg
-    arg_name: (identifier) @_)
+  (field_expression
+    field: (_) @_)
+  (named_argument
+    name: (_) @_)
   (new_expression
-    class: (identifier) @_)
+    type: (_) @_)
+  (scoped_name
+    (_) @_)
+  (tag
+    (identifier) @_)
   (type
     (identifier) @_)
 ]
