@@ -12,6 +12,7 @@ enum Token {
   DOLLAR_END,
   COPY_DATA,
   RECOVERING,
+  END_OF_TEXT,
 };
 
 #define TAG_SIZE 64
@@ -434,6 +435,12 @@ bool tree_sitter_sql_external_scanner_scan(void *payload, TSLexer *lexer, const 
 
   while (iswspace(lexer->lookahead)) {
     lexer->advance(lexer, true);
+  }
+
+  if (valid[END_OF_TEXT] && lexer->eof(lexer)) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = END_OF_TEXT;
+    return true;
   }
 
   if (valid[DOLLAR_START] && lexer->lookahead == '$') {

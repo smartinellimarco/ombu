@@ -76,13 +76,18 @@ module.exports = grammar({
     $._dollar_end,
     $.copy_data,
     $._recovering,
+    $._end_of_text,
   ],
 
   word: $ => $.identifier,
 
   extras: $ => [/[\s\uFEFF]/, $.comment, $.meta_command, $.template_statement],
 
-  conflicts: $ => [[$.routine, $._word_of_term], [$.parameter, $.term], [$.parameters, $.group], [$.declaration, $._name], [$._routine_body, $._item], [$.column_definition, $._name], [$.constraint, $._word_of_term], [$.loop_statement, $.while_statement], [$._terms, $.when_branch], [$.declarations], [$.create_routine, $._word_of_term], [$.create_view, $._word_of_term], [$.create_table, $._word_of_term], [$.when_clause], [$.declaration, $._word_of_term], [$._command_word, $.while_statement], [$.if_statement], [$.drop_statement, $._name], [$.alter_statement, $._name], [$.returning_clause, $._word_of_term], [$.insert_clause, $._name], [$.replace_clause, $._name], [$._begin, $.block], [$._command_word, $._word_of_term], [$._command_word, $.block], [$.with_clause, $._word_of_term], [$.batch_end], ],
+  conflicts: $ => [
+    [$._insert_alone, $._open_clause],
+    [$._insert_alone, $._inner_clause],
+    [$.column_definitions, $.group],
+    [$.routine, $._word_of_term], [$.parameter, $.term], [$.parameters, $.group], [$.declaration, $._name], [$._routine_body, $._item], [$.column_definition, $._name], [$.constraint, $._word_of_term], [$.loop_statement, $.while_statement], [$._terms, $.when_branch], [$.declarations], [$.create_routine, $._word_of_term], [$.create_view, $._word_of_term], [$.create_table, $._word_of_term], [$.when_clause], [$.declaration, $._word_of_term], [$._command_word, $.while_statement], [$.if_statement], [$.drop_statement, $._name], [$.alter_statement, $._name], [$.returning_clause, $._word_of_term], [$.insert_clause, $._name], [$.replace_clause, $._name], [$._begin, $.block], [$._command_word, $._word_of_term], [$._command_word, $.block], [$.with_clause, $._word_of_term], [$.batch_end], ],
 
   rules: {
     source_file: $ => optional($._statements),
@@ -106,7 +111,8 @@ module.exports = grammar({
 
     _ended_statement: $ =>
       choice(
-        seq(alias($._begin, $.transaction), ";"),
+        seq(alias($._begin, $.transaction), choice(";", $._end_of_text)),
+        seq(alias($._insert_alone, $.query), choice(";", $._end_of_text)),
         seq($._query_statement, choice(";", $._end_of_query)),
         seq($._definition_statement, choice(";", $._end_of_definition)),
       ),
@@ -151,6 +157,9 @@ module.exports = grammar({
           repeat(choice($._open_clause, $._clause, $._inner_clause)),
         ),
       ),
+
+    // What a program puts in goes below: sql`INSERT INTO a ${rows}`
+    _insert_alone: $ => seq($.insert_clause, optional($._identifier), repeat($._inner_clause)),
 
     // Below these another clause has to come
     _open_clause: $ => choice($.with_clause, $.explain_clause, $.insert_clause, $.update_clause, $.set_operation),
@@ -567,7 +576,13 @@ module.exports = grammar({
 
     // As in a dump, where the rows go below
     _copy_with_rows: $ =>
-      seq(word("copy"), $._words_of_definition, word("stdin"), optional($._words_of_definition), ";", optional($.copy_data)),
+      seq(
+        word("copy"),
+        $._words_of_definition,
+        word("stdin"),
+        optional($._words_of_definition),
+        choice(seq(";", optional($.copy_data)), $._end_of_definition),
+      ),
 
     utility_statement: $ =>
       seq(
@@ -581,7 +596,7 @@ module.exports = grammar({
 
     // It could be a group too, which says less
     column_definitions: $ =>
-      prec.dynamic(1, seq(choice("(", $._open), list(choice($.column_definition, $.constraint)), ")")),
+      prec.dynamic(1, seq(choice("(", $._open), optional(list(choice($.column_definition, $.constraint))), ")")),
 
     column_definition: $ => seq(field("name", $._identifier), repeat($._word_of_column)),
 
