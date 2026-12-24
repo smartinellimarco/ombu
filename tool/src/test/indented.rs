@@ -74,7 +74,7 @@ impl Report<'_> {
     fn the_line(&mut self, text: &Rope, syntax: &Arc<Syntax>, line: usize, size: usize) {
         let indents = Indents { text, syntax, tab: TAB };
         let found = match indents.place(line) {
-            Place::Margin => 0,
+            Place::Margin { column } => column as isize,
             Place::Text { .. } | Place::Aside(_) => return,
             Place::Code(depth) => {
                 depth.aligned.map_or(0, |aligned| aligned.column) as isize + depth.levels * size as isize

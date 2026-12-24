@@ -155,7 +155,7 @@ A line is as many levels in as there are lines above it where a node that holds 
 | `extend.prevent-once` | nothing comes after it in the block, as after a `return` |
 | `align` | its lines go under the `anchor` of the match |
 | `anchor` | where an `align` aligns, and where an `indent` opens when it isn't on its own first line |
-| `margin` | a line that starts with it goes in the first column, as a `#if` of C |
+| `margin` | a line that starts with it goes in the first column of its text, as a `#if` of C: the one of the file, or of the first line of what is inside of another language |
 | `aside` | a line that starts with it goes with the code, and the ones below don't count from where it is |
 | `opaque` | its lines are text, as those of a long string or of a block comment: they stay as they are |
 

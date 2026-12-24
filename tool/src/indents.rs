@@ -12,11 +12,11 @@ pub struct Indents<'a> {
     pub tab: usize,
 }
 
-// Where a line goes: in the first column whatever is around it, as the text of a long string says, or as
-// deep as its code. `opener` is the line that opened the string. One that is aside goes as deep as the
+// Where a line goes: in the first column of its text whatever is around it, as the text of a long string
+// says, or as deep as its code. `opener` is the line that opened the string. One that is aside goes as deep as the
 // code, and wherever it is, it tells nothing to the ones below.
 pub enum Place {
-    Margin,
+    Margin { column: usize },
     Text { opener: usize },
     Code(Depth),
     Aside(Depth),
@@ -64,7 +64,7 @@ impl Indents<'_> {
     // The columns the line `row` goes in. `size` is a level, in columns.
     pub fn columns_of(&self, row: usize, size: usize) -> usize {
         match self.place(row) {
-            Place::Margin => 0,
+            Place::Margin { column } => column,
             Place::Text { .. } => self.columns_above(row),
             Place::Code(depth) | Place::Aside(depth) => self.columns_from_above(row, depth, size),
         }
@@ -93,7 +93,7 @@ impl Indents<'_> {
             }
 
             match self.place(above) {
-                Place::Margin | Place::Aside(_) => {}
+                Place::Margin { .. } | Place::Aside(_) => {}
                 Place::Text { opener } => above = opener + 1,
                 Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
                     match its.opener_after(depth.levels) {
@@ -156,8 +156,12 @@ impl Indents<'_> {
                 return Place::Text { opener: top };
             }
 
-            if c.name == "margin" && c.from == at && c.to > at {
-                return Place::Margin;
+            if c.name == "margin"
+                && c.from == at
+                && c.to > at
+                && let Some(column) = self.margin(row)
+            {
+                return Place::Margin { column };
             }
 
             if c.name == "aside" && c.from == at && c.to > at {
@@ -194,6 +198,25 @@ impl Indents<'_> {
         }
 
         if is_aside { Place::Aside(depth) } else { Place::Code(depth) }
+    }
+
+    // The first column of the text `row` is in: the one of the file, or for a text inside of another, the one
+    // where its first line starts. What is around it says where that line goes.
+    fn margin(&self, row: usize) -> Option<usize> {
+        let at = self.first(row);
+        let mut top = Node::at(self.syntax, at, self.right(at))?;
+
+        while let Some(parent) = top.parent() {
+            if parent.language() != top.language() {
+                let first = self.line(top.from());
+
+                return Some(self.columns(self.first(first))).filter(|_| first < row);
+            }
+
+            top = parent;
+        }
+
+        Some(0)
     }
 
     // To a blank line, what ended above goes on when it is unfinished, or when it extends: to the line
