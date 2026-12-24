@@ -1,6 +1,7 @@
 #include "tree_sitter/alloc.h"
 #include "tree_sitter/parser.h"
 
+#include <string.h>
 #include <wctype.h>
 
 enum Token {
@@ -15,6 +16,7 @@ enum Token {
   WORD_OPEN,
   WORD_CLOSE,
   WORD_BRACKET,
+  LONE_BRACKET,
   NEWLINE,
   BRACKET_CLOSE,
   RECOVERING,
@@ -100,10 +102,11 @@ typedef struct {
   bool has_command;
   bool is_balanced;
   bool is_last;
+  bool is_c;
 } Shape;
 
 static Shape shape_of(TSLexer *lexer) {
-  Shape shape = {false, false, true, false};
+  Shape shape = {false, false, true, false, false};
   unsigned open = 1;
   int brackets = 0;
 
@@ -113,6 +116,28 @@ static Shape shape_of(TSLexer *lexer) {
 
   int32_t first = lexer->lookahead;
   bool is_name = iswalpha(first) || first == '_' || first == ':' || first == '$' || first == '[';
+
+  while (iswspace(lexer->lookahead)) {
+    shape.has_lines = shape.has_lines || lexer->lookahead == '\n';
+    next(lexer);
+  }
+
+  // `if (a)` and `while (a)`, as the conditions of Tcl are in braces, and the `@A = b` of critcl
+  char word[6] = {0};
+
+  shape.is_c = lexer->lookahead == '@';
+
+  for (unsigned length = 0; iswalpha(lexer->lookahead) && length < 5; length++) {
+    word[length] = (char)lexer->lookahead;
+    next(lexer);
+  }
+
+  while (is_space(lexer->lookahead)) {
+    shape.has_command = is_name;
+    next(lexer);
+  }
+
+  shape.is_c = shape.is_c || (lexer->lookahead == '(' && (strcmp(word, "if") == 0 || strcmp(word, "while") == 0));
 
   while (!lexer->eof(lexer) && open > 0) {
     shape.has_lines = shape.has_lines || lexer->lookahead == '\n';
@@ -200,7 +225,8 @@ static bool scan_open(Scanner *scanner, TSLexer *lexer, const bool *valid) {
   if (is_script && valid[TEXT_OPEN]) {
     Shape shape = shape_of(lexer);
 
-    is_script = shape.has_lines || (shape.has_command && shape.is_balanced && shape.is_last);
+    is_script =
+        !shape.is_c && (shape.has_lines || (shape.has_command && shape.is_balanced && shape.is_last));
   }
 
   if (is_script && scanner->count < sizeof(scanner->loose)) {
@@ -263,6 +289,13 @@ bool tree_sitter_tcl_external_scanner_scan(void *payload, TSLexer *lexer, const 
 
   if (!skip_blanks(lexer, valid[NEWLINE])) {
     return false;
+  }
+
+  if (valid[LONE_BRACKET] && !valid[BRACKET_CLOSE] && lexer->lookahead == ']') {
+    next(lexer);
+    lexer->result_symbol = LONE_BRACKET;
+
+    return true;
   }
 
   if (valid[COMMENT] && lexer->lookahead == '#') {

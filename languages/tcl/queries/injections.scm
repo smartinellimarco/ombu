@@ -18,6 +18,7 @@
     (braced_word_simple) @injection.content)
 ]
   (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.include-children)
   (#set! injection.language "regex"))
 
 ; critcl::ccode { … }
@@ -28,4 +29,5 @@
     .))
   (#any-of? @_name "critcl::ccode" "critcl::ccommand" "critcl::cinit" "critcl::code" "critcl::cproc")
   (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.include-children)
   (#set! injection.language "c"))

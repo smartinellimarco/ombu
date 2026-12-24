@@ -89,6 +89,7 @@ module.exports = grammar({
     $._word_open,
     $._word_close,
     $._word_bracket,
+    $._lone_bracket,
     "\n",
     "]",
     $._recovering,
@@ -168,11 +169,13 @@ module.exports = grammar({
 
     regsub: $ => seq("regsub", repeat1($._text)),
 
+    // proc Circle {this x} Shape {$x} { … }, of stooop
     procedure: $ =>
       seq(
         "proc",
         field("name", $._text),
         field("arguments", choice($.arguments, $._substitution)),
+        repeat(seq($._bare_word, $._text)),
         field("body", $._body),
       ),
 
@@ -300,11 +303,21 @@ module.exports = grammar({
 
     _expr_variable: $ => seq("$", substituted($)),
 
-    // $a$b
+    // $a$b, [a].[b], and the R$i of what is put in an expression later
     _joined: $ =>
       seq(
-        alias($._expr_variable, $.variable_substitution),
-        repeat1(alias($._next_variable_substitution, $.variable_substitution)),
+        choice(
+          alias($._expr_command, $.command_substitution),
+          alias($._expr_variable, $.variable_substitution),
+          alias($._name, $.simple_word),
+        ),
+        repeat1(
+          choice(
+            alias($._next_command_substitution, $.command_substitution),
+            alias($._next_variable_substitution, $.variable_substitution),
+            alias(next_to("."), $.simple_word),
+          ),
+        ),
       ),
 
     function_call: $ =>
@@ -373,7 +386,8 @@ module.exports = grammar({
     // One that isn't a name.
     _substitution: $ => seq($._substitution_start, repeat($._piece)),
 
-    _substitution_start: $ => choice($.command_substitution, $.variable_substitution, "$"),
+    // `]` is a word where no `[` is open
+    _substitution_start: $ => choice($.command_substitution, $.variable_substitution, "$", $._lone_bracket),
 
     _piece: $ =>
       choice(
