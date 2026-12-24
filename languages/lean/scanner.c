@@ -822,7 +822,9 @@ static bool scan_line(Scanner *scanner, TSLexer *lexer, const bool *valid, Ahead
     return end(scanner, lexer, ahead);
   }
 
+  // In broken code there can be blocks that nothing closed
   if (valid[COMMAND] && starts_command) {
+    scanner->depth = 0;
     scanner->base = ahead->column;
 
     return found(lexer, COMMAND);
