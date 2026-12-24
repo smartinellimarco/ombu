@@ -42,9 +42,10 @@
   (#offset! @injection.content 0 1 0 -1))
 
 ; <<SQL, by the word that ends it
-(heredoc_redirect
+((heredoc_redirect
   (heredoc_body) @injection.content
   (heredoc_end) @injection.language)
+  (#not-eq? @injection.language "HELP"))
 
 ((command
   name: (command_name

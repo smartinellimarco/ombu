@@ -67,10 +67,8 @@
   (#set! injection.include-children))
 
 ((shell_command
-  [
-    (script_code) @injection.content
-    (_)
-  ]+)
+  (script_code) @injection.content)
+  (#set! injection.combined "parent")
   (#set! injection.language "bash"))
 
 ((macro_expansion

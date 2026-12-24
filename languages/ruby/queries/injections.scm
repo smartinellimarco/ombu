@@ -4,20 +4,18 @@
   (#set! injection.language "comment"))
 
 ; <<~SQL ... SQL
-(heredoc_body
-  [
-    (heredoc_content) @injection.content
-    (interpolation)
-    (escape_sequence)
-  ]+
+((heredoc_body
+  (heredoc_content) @injection.content
   (heredoc_end) @injection.language)
+  (#not-eq? @injection.language "HELP")
+  (#set! injection.combined "parent"))
 
 ((regex
   [
-    (string_content) @injection.content
-    (escape_sequence) @injection.content
-    (interpolation)
-  ]+)
+    (escape_sequence)
+    (string_content)
+  ] @injection.content)
+  (#set! injection.combined "parent")
   (#set! injection.language "regex"))
 
 ((subshell

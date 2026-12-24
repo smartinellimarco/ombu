@@ -4,13 +4,14 @@
   (#set! injection.language "comment"))
 
 ; <<JSON ... JSON
-(heredoc_template
-  [
-    (template_literal) @injection.content
-    (template_directive)
-    (template_interpolation)
-  ]+
+((heredoc_template
+  (template_literal) @injection.content
   (heredoc_identifier) @injection.language)
+  (#set! injection.combined "parent"))
 
 ; What is put in reads as a word
 (template_interpolation) @injection.word
+
+; What a template puts in on a line of its own is no name here
+((config_file)
+  (#set! injection.alone "break"))

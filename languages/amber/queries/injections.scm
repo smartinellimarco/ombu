@@ -10,10 +10,8 @@
 
 ; A command is one, with holes where the values go
 ((command
-  [
-    (command_content) @injection.content
-    (_)
-  ]+)
+  (command_content) @injection.content)
+  (#set! injection.combined "parent")
   (#set! injection.language "bash"))
 
 ; `\"` is a `"` in what is of another language

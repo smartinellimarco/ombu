@@ -3,21 +3,20 @@
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
-; <<<SQL ... SQL
-(heredoc
+; <<<SQL ... SQL. A HELP is what a command says of itself
+((heredoc
   value: (heredoc_body
-    [
-      (string_content) @injection.content
-      (escape_sequence)
-      (variable_name)
-      (_)
-    ]+)
+    (string_content) @injection.content)
   end_tag: (heredoc_end) @injection.language)
+  (#not-eq? @injection.language "HELP")
+  (#set! injection.combined "parent"))
 
-(nowdoc
+((nowdoc
   value: (nowdoc_body
-    (nowdoc_string)+ @injection.content)
+    (nowdoc_string) @injection.content)
   end_tag: (heredoc_end) @injection.language)
+  (#not-eq? @injection.language "HELP")
+  (#set! injection.combined "parent"))
 
 ((function_call_expression
   function: (name) @_function
@@ -106,3 +105,25 @@
 ; and a `\n` breaks its line
 ((escape_sequence) @injection.break
   (#match? @injection.break "^\\\\[nr]$"))
+
+; What is put in reads as a word: `$a`, `{$a->b}`, `${a}`
+([
+  (encapsed_string
+    [
+      (expression)
+      "{"
+      "}"
+    ] @injection.word)
+  (heredoc_body
+    [
+      (expression)
+      "{"
+      "}"
+    ] @injection.word)
+  (shell_command_expression
+    [
+      (expression)
+      "{"
+      "}"
+    ] @injection.word)
+])
