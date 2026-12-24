@@ -189,15 +189,25 @@ function with_cpp_macros(upstream) {
           it.name === "condition" ? choice(it, field("condition", alias($.condition_declaration, $.declaration))) : it,
         ),
 
-      // `a.operator b()`, `a->*b`, `a->T::~T()`
+      // `a.operator b()`, `a->*b`, `a->T::~T()`, `a.*(b)`
       field_expression: ($, original) =>
-        change_inside(original, it => {
-          if (it.name === "operator_name") {
-            return choice(it, $.operator_cast);
-          }
+        choice(
+          change_inside(original, it => {
+            if (it.name === "operator_name") {
+              return choice(it, $.operator_cast);
+            }
 
-          return it.value === "->" ? choice(it, "->*") : it;
-        }),
+            return it.value === "->" ? choice(it, "->*") : it;
+          }),
+          prec(
+            16,
+            seq(
+              field("argument", $.expression),
+              field("operator", choice("->*", ".*")),
+              field("field", $.parenthesized_expression),
+            ),
+          ),
+        ),
       qualified_field_identifier: ($, original) =>
         change_inside(original, it => (it.name === "template_method" ? choice(it, $.destructor_name) : it)),
 
@@ -212,6 +222,17 @@ function with_cpp_macros(upstream) {
         }),
       optional_type_parameter_declaration: ($, original) =>
         change_inside(original, it => (it.name === "type_specifier" ? $.type_descriptor : it)),
+      // `typedef void (a::*b)() const;`
+      function_type_declarator: $ => prec(1, seq(field("declarator", $._type_declarator), $._function_declarator_seq)),
+
+      // `extern "C" typedef int a;`
+      linkage_specification: ($, original) =>
+        change_inside(original, it => (it.name === "declaration_list" ? choice(it, $.type_definition) : it)),
+
+      // `struct a : decltype(b) {}`
+      base_class_clause: ($, original) =>
+        change_inside(original, it => (it.name === "_class_name" ? choice(it, $.decltype) : it)),
+
       decltype: $ => seq("decltype", "(", choice($.expression, $.comma_expression), ")"),
 
       // `using a::b INLINE;`
@@ -267,10 +288,18 @@ function with_cpp_macros(upstream) {
         change_inside(original, it => (it.name === "expression" ? $._template_argument : it)),
       _template_argument: $ => choice($.binary_expression, ...only_expressions(upstream.grammar.rules)),
 
-      // `a (b::*)(c)`
-      _abstract_declarator: ($, original) =>
-        choice(original, alias($.abstract_member_declarator, $.qualified_identifier)),
-      abstract_member_declarator: $ => seq($._scope_resolution, field("name", $.abstract_pointer_declarator)),
+      // `a (b::*)(c)`, `a b::*c`
+      // https://eel.is/c++draft/dcl.mptr
+      ...with_pointers_to_members({
+        _abstract_declarator: "abstract_pointer_declarator",
+        _declarator: "pointer_declarator",
+        _field_declarator: "pointer_field_declarator",
+        _type_declarator: "pointer_type_declarator",
+      }),
+      qualified_identifier: ($, original) =>
+        change_inside(original, it =>
+          it.type === "CHOICE" ? { ...it, members: it.members.filter(({ name }) => name !== "pointer_type_declarator") } : it,
+        ),
 
       // `[](a b) FOO {}`
       lambda_declarator: ($, original) =>
@@ -299,6 +328,26 @@ function with_cpp_macros(upstream) {
     },
   });
 }
+
+const with_pointers_to_members = pointers =>
+  Object.fromEntries(
+    Object.entries(pointers).flatMap(([declarator, pointer]) => {
+      const member = `_member_${pointer}`;
+      const name = pointer.replace(/_(field|type)/, "");
+
+      return [
+        [declarator, ($, original) => choice(original, alias($[member], $.qualified_identifier))],
+        [
+          member,
+          $ =>
+            seq(
+              $._scope_resolution,
+              field("name", choice(alias($[pointer], $[name]), alias($[member], $.qualified_identifier))),
+            ),
+        ],
+      ];
+    }),
+  );
 
 // What a file and a class have, and a function doesn't
 const OUT_OF_FUNCTIONS = [

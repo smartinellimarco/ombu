@@ -16,8 +16,16 @@ const MACROS = [
   "_with_block", "_with_body",
 ];
 
+const TAGS = ["class_specifier", "enum_specifier", "struct_specifier", "union_specifier"];
+
 // The rules that are a list of items
 const LISTS = ["compound_statement", "declaration_list", "field_declaration_list", "translation_unit"];
+
+// `FOO(+=, a)`
+const SIGNS = [
+  "!", "!=", "%", "%=", "&", "&&", "&=", "*", "*=", "+", "++", "+=", "-", "--", "-=", "/", "/=", "<", "<<", "<<=",
+  "<=", "=", "==", ">", ">=", ">>", ">>=", "^", "^=", "|", "|=", "||", "~",
+];
 
 const CONVENTIONS = ["APIENTRY", "CALLBACK", "STDMETHODCALLTYPE", "WINAPI", "WINAPIV"];
 
@@ -194,12 +202,26 @@ const with_macro_after_pointer = rules =>
       ]),
   );
 
+const with_macro_in_parentheses = rules =>
+  Object.fromEntries(
+    ["abstract_parenthesized_declarator", "parenthesized_declarator", "parenthesized_field_declarator",
+     "parenthesized_type_declarator"]
+      .filter(name => name in rules)
+      .map(name => [
+        name,
+        ($, original) =>
+          change_inside(original, it =>
+            it.name === "ms_call_modifier" ? choice(it, alias($.macro_before_pointer, $.macro_modifier)) : it,
+          ),
+      ]),
+  );
+
 const with_macro_after = (name, declarator) => ({
   [name]: $ =>
     prec.right(seq($[declarator], repeat1(choice($.attribute_declaration, alias($.macro_after_name, $.macro_modifier))))),
 });
 
-const arguments_of = ($, original) => {
+const arguments_of = ($, original, is_cpp) => {
   const argument = choice(
     original,
     // Nothing is an `_in_expression`: with it the scanner knows that `a(b) * c` can be one
@@ -207,6 +229,7 @@ const arguments_of = ($, original) => {
     $.initializer_pair,
     $.macro_declaration,
     $.macro_words,
+    ...(is_cpp ? [alias($.version, $.number_literal)] : []),
     alias($.macro_arguments, $.argument_list),
     alias($.macro_if, $.if_statement),
     repeat1($.field_designator),
@@ -217,7 +240,7 @@ const arguments_of = ($, original) => {
     "enum",
     "struct",
     "union",
-    ...["!=", "%", "&", "&&", "*", "+", "-", "/", "<", "<=", "=", "==", "^", "|", "||"],
+    ...SIGNS,
     seq("return", optional($.expression)),
   );
 
@@ -331,6 +354,7 @@ function with_macros(upstream) {
         // In `int FOO (*a)(int b)` what is after the macro isn't its arguments
         macro_before_name: $ =>
           choice(macro($, $._before_name), field("name", alias($._before_pointer, $.identifier))),
+        macro_before_pointer: $ => field("name", alias($._before_pointer, $.identifier)),
         macro_before_tag: $ => macro($, $._before_tag),
         macro_after_body: $ => macro($, $._after_body),
         macro_after_name: $ => macro($, $._after_name),
@@ -353,12 +377,15 @@ function with_macros(upstream) {
               seq(
                 optional($._modifiers),
                 field("declarator", alias($.macro_as_declaration, $.call_expression)),
+                repeat(alias($.macro_after_name, $.macro_modifier)),
                 optional(
                   choice(seq("=", field("value", choice($.initializer_list, $.expression)), ";"), ";"),
                 ),
               ),
             ),
             seq($._modifiers, field("declarator", alias($.untyped_declarator, $.init_declarator)), ";"),
+            // `FOO struct a { };`
+            seq($._modifiers, field("type", choice(...TAGS.filter(it => it in rules).map(it => $[it]))), ";"),
           ),
 
         // https://gcc.gnu.org/onlinedocs/gcc/_005f_005fint128.html
@@ -420,6 +447,9 @@ function with_macros(upstream) {
             ),
           ),
         ...with_macro_after_pointer(rules),
+
+        // `void (FOO *a)(void)`
+        ...with_macro_in_parentheses(rules),
 
         // `int a FOO = 1`, `void a(void) FOO {`
         ...(!is_cpp && {
@@ -489,19 +519,26 @@ function with_macros(upstream) {
           ),
         macro_call_with_block: $ => call_of_macro($, $._with_block),
 
+        // `unsigned : 3;`
+        field_declaration: ($, original) => choice(original, seq($._declaration_specifiers, $.bitfield_clause, ";")),
+
         // A macro alone goes between fields too
         _field_declaration_list_item: ($, original) =>
           choice(original, alias($.macro_field, $.expression_statement)),
         macro_field: $ =>
           choice(
-            seq(alias($.macro_as_declaration, $.call_expression), ";"),
+            seq(
+              alias($.macro_as_declaration, $.call_expression),
+              repeat(alias($.macro_after_name, $.macro_modifier)),
+              ";",
+            ),
             alias($._alone, $.identifier),
             alias($.macro_call, $.call_expression),
           ),
 
         // What the arguments of a macro are: types, declarations, statements, more arguments, words, nothing
-        argument_list: ($, original) => arguments_of($, first_of_list(original)),
-        macro_arguments: $ => prec.dynamic(-10, arguments_of($, $.expression)),
+        argument_list: ($, original) => arguments_of($, first_of_list(original), is_cpp),
+        macro_arguments: $ => prec.dynamic(-10, arguments_of($, $.expression, is_cpp)),
         macro_if: $ => seq("if", field("condition", $.parenthesized_expression), field("consequence", $.expression)),
         macro_words: $ => {
           const word = choice($.identifier, $.number_literal, $.primitive_type, $.string_literal);
@@ -527,7 +564,8 @@ function with_macros(upstream) {
             -10,
             choice(
               seq($._modifiers, type, optional($._modifiers_after), optional(declarator)),
-              seq(type, optional($._modifiers_after), declarator),
+              // `struct_group(a, int b:1;)`
+              seq(type, optional($._modifiers_after), declarator, optional($.bitfield_clause)),
               field(
                 "type",
                 choice(
@@ -578,8 +616,15 @@ function with_macros(upstream) {
           ),
         preproc_qualified_identifier: $ => seq($.identifier, repeat1(seq("::", $.identifier))),
 
+        // `FOO(8.3.0)`
+        ...(is_cpp && { version: _ => /\d+\.\d+\.\d+/ }),
+
         // https://port70.net/~nsz/c/c11/n1570.html#6.4.8, but in C++ the end of one can be of the program
         ...(!is_cpp && { number_literal: _ => token(/\.?[0-9]([eEpP][+-]|'?[0-9a-zA-Z_.])*/) }),
+
+        // `asm(FOO : "a"(b))`
+        gnu_asm_expression: ($, original) =>
+          change_inside(original, it => (it.name === "assembly_code" ? field(it.name, choice(it.content, $.identifier)) : it)),
 
         alignof_expression: ($, original) =>
           change_inside(original, it => (it.name === "type" ? choice(it, field("value", $.expression)) : it)),
