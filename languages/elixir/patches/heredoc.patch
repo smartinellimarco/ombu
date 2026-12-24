@@ -1,0 +1,27 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -221,9 +221,21 @@
+           // We need to know about the newline to correctly recognise
+           // heredoc end delimiter, so we intentionally ignore
+           // escaping
+-        } else if (info->supports_interpol ||
+-                   lexer->lookahead == info->end_delimiter) {
++        } else if (info->supports_interpol) {
+           return has_content;
++        } else {
++          // What has no escapes has the one of its whole delimiter
++          uint8_t length = 0;
++
++          while (length < info->delimiter_length &&
++                 lexer->lookahead == info->end_delimiter) {
++            advance(lexer);
++            length++;
++          }
++
++          if (length == info->delimiter_length) {
++            return has_content;
++          }
+         }
+       } else if (lexer->lookahead == '\0') {
+         // If we reached the end of the file, this means there is no
