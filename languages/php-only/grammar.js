@@ -1,9 +1,11 @@
+// inherits: _php
+
 module.exports = grammar(upstream, {
   name: "php_only",
 
-  conflicts: ($, original) => original.concat([]),
-
   rules: {
+    ...php,
+
     // The code of a template is often only an expression, the arguments of a call or what a loop goes over
     program: $ =>
       seq(
