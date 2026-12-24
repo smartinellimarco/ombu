@@ -1,6 +1,6 @@
 class A extends B<C> {
   <template>
     <b>x</b>
-     ^ @glimmer
+    ^^^^^^^^ @html
   </template>
 }

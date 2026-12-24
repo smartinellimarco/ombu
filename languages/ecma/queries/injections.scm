@@ -109,7 +109,7 @@
       (template_substitution)
     ]+))
   (#eq? @_tag "hbs")
-  (#set! injection.language "glimmer"))
+  (#set! injection.language "handlebars"))
 
 ; styled-components and emotion: css`...`, styled.a`...`, styled(A).attrs(...)`...`
 ((call_expression

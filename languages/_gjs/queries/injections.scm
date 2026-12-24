@@ -2,4 +2,4 @@
 
 ((glimmer_template
   (raw_text) @injection.content)
-  (#set! injection.language "glimmer"))
+  (#set! injection.language "handlebars"))
