@@ -1,23 +1,32 @@
 [
-  (buildBlock
-    (recipe
+  (build_recipe
+    body: (recipe
       "{"
       .
       (_)* @function.inside
       "}"))
-  (taskBlock
-    (recipe
+  (task_recipe
+    body: (recipe
       "{"
       .
       (_)* @function.inside
       "}"))
 ] @function.around
 
-(let
-  (exp) @entry.inside) @entry.around
+(let_statement
+  value: (_) @entry.inside) @entry.around
+
+(config_statement
+  value: (_) @entry.inside) @entry.around
+
+(default_statement
+  value: (_) @entry.inside) @entry.around
+
+(match_arm
+  value: (_) @entry.inside) @entry.around
 
 (list
-  ((exp) @entry.inside
+  ((_) @entry.inside
     .
     ","? @entry.around) @entry.around)
 

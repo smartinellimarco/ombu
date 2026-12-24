@@ -1,13 +1,19 @@
 [
-  (access)
+  (index)
   (interpolation)
   (list)
-  (match)
+  (match_block)
+  (one_of)
+  (parenthesized_expression)
+  (path_interpolation)
   (recipe)
-  (runBlock)
+  (run_block)
+  (run_list)
 ] @rainbow.scope
 
 [
+  "("
+  ")"
   "<"
   ">"
   "["

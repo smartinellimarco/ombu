@@ -1,0 +1,108 @@
+config cc = which "clang"
+^^^^^^ @keyword
+       ^^ @variable
+          ^ @operator
+            ^^^^^ @function.builtin
+                  ^^^^^^^ @string
+let a = env "B" | match {
+^^^ @keyword.storage.type
+    ^ @variable
+      ^ @operator
+        ^^^ @function.builtin
+            ^^^ @string
+                ^ @operator
+                  ^^^^^ @keyword.control.conditional
+    "c" => ["-g", d[0]]
+    ^^^ @string
+        ^^ @operator
+            ^^^^ @string
+                  ^ @variable
+                    ^ @constant.numeric.integer
+    "%.(e|f)" => error "g '%'"
+    ^ @string
+     ^ @variable.builtin
+      ^ @string
+        ^ @string
+         ^ @operator
+          ^ @string
+            ^ @string
+              ^^ @operator
+                 ^^^^^ @function.builtin
+                       ^^^^ @string
+                           ^ @variable.builtin
+                            ^^ @string
+}
+build "h/{a}/%.o" {
+^^^^^ @keyword.function
+      ^^^ @string.special.path
+          ^ @variable
+            ^ @string.special.path
+             ^ @variable.builtin
+              ^^^ @string.special.path
+    from "%.c" | filter "i%" | dedup
+    ^^^^ @keyword
+         ^ @string
+          ^ @variable.builtin
+           ^^^ @string
+               ^ @operator
+                 ^^^^^^ @function.builtin
+                        ^^ @string
+                          ^ @variable.builtin
+                           ^ @string
+                             ^ @operator
+                               ^^^^^ @function.builtin
+    env "J" = true
+    ^^^ @keyword
+        ^^^ @string
+            ^ @operator
+              ^^^^ @constant.builtin.boolean
+    no-capture
+    ^^^^^^^^^^ @keyword
+    run {
+    ^^^ @keyword
+        "{cc} -c <in*> -o <out> {a[1],*:.k=.l,dir} {%:s/_/-/}"
+        ^ @string
+          ^^ @variable
+              ^^ @function
+                  ^^ @variable.builtin
+                    ^ @operator
+                       ^^ @variable.parameter
+                           ^^^ @variable.builtin
+                                 ^ @variable
+                                   ^ @constant.numeric.integer
+                                     ^^ @operator
+                                        ^^ @string
+                                          ^ @operator
+                                           ^^ @string
+                                              ^^^ @function.builtin
+                                                    ^ @variable.builtin
+                                                        ^ @string.regexp
+                                                          ^ @string
+                                                             ^ @string
+        write a | join "\n" to out
+        ^^^^^ @keyword
+              ^ @variable
+                ^ @operator
+                  ^^^^ @function.builtin
+                       ^ @string
+                        ^^ @constant.character.escape
+                          ^ @string
+                            ^^ @keyword
+                               ^^^ @variable.builtin
+        touch "m\{n"
+        ^^^^^ @keyword
+              ^^ @string
+                ^^ @constant.character.escape
+                  ^^ @string
+    }
+}
+task o-p {
+^^^^ @keyword.function
+     ^^^ @function
+    spawn "q {} {0}"
+    ^^^^^ @keyword
+          ^ @string
+           ^ @function
+                 ^ @variable.builtin
+                   ^ @string
+}

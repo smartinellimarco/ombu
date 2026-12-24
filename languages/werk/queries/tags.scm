@@ -1,9 +1,11 @@
-(taskBlock
+(task_recipe
   name: (identifier) @name) @definition.function
 
-(buildBlock
-  name: (string) @name) @definition.function
+(build_recipe
+  name: (pattern) @name) @definition.function
 
-(let
-  .
-  (identifier) @name) @definition.constant
+(let_statement
+  name: (identifier) @name) @definition.constant
+
+(config_statement
+  name: (identifier) @name) @definition.constant

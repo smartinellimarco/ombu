@@ -2,50 +2,82 @@
 ^^^ @comment.line
 default target = "all"
 ^^^^^^^ @keyword
+        ^^^^^^ @variable.other.member
                ^ @operator
                  ^^^^^ @string
 let x = "a{y}b"
 ^^^ @keyword.storage.type
     ^ @variable
-          ^ @punctuation.special
+      ^ @operator
+        ^^ @string
            ^ @variable
-            ^ @punctuation.special
+             ^^ @string
 let y = env "CC" | match {
+^^^ @keyword.storage.type
+    ^ @variable
+      ^ @operator
         ^^^ @function.builtin
+            ^^^^ @string
                  ^ @operator
                    ^^^^^ @keyword.control.conditional
-                         ^ @punctuation.bracket
   "a" => "b"
+  ^^^ @string
       ^^ @operator
+         ^^^ @string
 }
 let z = glob "*.c" | join " "
+^^^ @keyword.storage.type
+    ^ @variable
+      ^ @operator
         ^^^^ @function.builtin
+             ^^^^^ @string
+                   ^ @operator
                      ^^^^ @function.builtin
+                          ^^^ @string
 let l = ["a", "c"]
-        ^ @punctuation.bracket
-            ^ @punctuation.delimiter
+^^^ @keyword.storage.type
+    ^ @variable
+      ^ @operator
+         ^^^ @string
+              ^^^ @string
 include "other.werk"
 ^^^^^^^ @keyword.control.import
         ^^^^^^^^^^^^ @string.special.path
 build "%.o" {
 ^^^^^ @keyword.function
+      ^ @string.special.path
+       ^ @variable.builtin
+        ^^^ @string.special.path
   from "%.c"
   ^^^^ @keyword
+       ^ @string.special.path
+        ^ @variable.builtin
+         ^^^ @string.special.path
   env "A" = "b"
   ^^^ @keyword
+      ^^^ @string
+          ^ @operator
+            ^^^ @string
   env-remove "B"
   ^^^^^^^^^^ @keyword
+             ^^^ @string
   run "cc <in*>"
   ^^^ @keyword
-          ^ @punctuation.special
-           ^^^ @variable
-              ^ @punctuation.special
+      ^ @string
+       ^^ @function
+           ^^ @variable.builtin
+             ^ @operator
+               ^ @string
   run {
+  ^^^ @keyword
     copy "a" to "b"
     ^^^^ @keyword
+         ^^^ @string
              ^^ @keyword
+                ^^^ @string
     info "hi"
     ^^^^ @function.builtin
+         ^^^^ @string
   }
 }
 task all {
@@ -53,4 +85,5 @@ task all {
      ^^^ @function
   build "a.o"
   ^^^^^ @keyword
+        ^^^^^ @string
 }

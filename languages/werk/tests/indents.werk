@@ -1,9 +1,11 @@
 let a = b | match {
-  "c" => "d"
+    "c" => "d"
 }
 build "e" {
-  run {
-    shell "f"
-    copy "g" to "h"
-  }
+    run {
+        shell "f"
+        copy "g" to "h"
+    }
 }
+let i = j
+    | join ","

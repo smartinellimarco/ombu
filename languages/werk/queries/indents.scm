@@ -1,13 +1,21 @@
 [
   (list)
-  (match)
+  (match_block)
+  (parenthesized_expression)
+  (pipe)
   (recipe)
-  (runBlock)
+  (run_block)
+  (run_list)
 ] @indent
 
 [
+  ")"
   "]"
   "}"
 ] @outdent
 
-(comment) @opaque
+[
+  (command)
+  (pattern)
+  (string)
+] @opaque
