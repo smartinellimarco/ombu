@@ -130,6 +130,7 @@ module.exports = grammar({
         $.if_statement,
         $.subshell,
         $.test_command,
+        $.test_definition,
         $.while_statement,
       ),
 
@@ -207,6 +208,19 @@ module.exports = grammar({
         ),
         field("body", choice($._closed, $.redirected_statement)),
       ),
+
+    // @test "a name" { … }, of Bats
+    // https://bats-core.readthedocs.io/en/stable/writing-tests.html
+    test_definition: $ =>
+      seq(
+        "@test",
+        field("name", $.test_name),
+        field("body", choice($.compound_statement, alias($._nothing, $.compound_statement))),
+      ),
+
+    _nothing: _ => seq("{", "}"),
+
+    test_name: $ => repeat1($._word),
 
     // Simple commands
     command: $ =>

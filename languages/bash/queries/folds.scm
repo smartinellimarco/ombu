@@ -12,6 +12,7 @@
   (heredoc_body)
   (if_statement)
   (subshell)
+  (test_definition)
   (while_statement)
 ] @fold
 

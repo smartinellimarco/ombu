@@ -124,7 +124,10 @@
   "unsetenv"
 ] @keyword
 
-"function" @keyword.function
+[
+  "@test"
+  "function"
+] @keyword.function
 
 (special_variable_name) @variable.builtin
 
