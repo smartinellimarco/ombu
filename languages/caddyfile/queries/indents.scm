@@ -1,8 +1,3 @@
-[
-  (block)
-  (global_options)
-] @indent
+; inherits: _caddyfile
 
-"}" @outdent
-
-(heredoc_body) @opaque
+(global_options) @indent

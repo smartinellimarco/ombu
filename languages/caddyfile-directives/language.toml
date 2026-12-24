@@ -1,0 +1,7 @@
+names = ["caddy-d"]
+comments = { line = ["#"] }
+indent = { width = 4, unit = "\t" }
+
+[grammar]
+name = "caddyfile_directives"
+license = "MIT"

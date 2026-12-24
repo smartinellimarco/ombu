@@ -1,13 +1,6 @@
-[
-  (block)
-  (global_options)
-] @rainbow.scope
+; inherits: _caddyfile
 
-(block
-  [
-    "{"
-    "}"
-  ] @rainbow.bracket)
+(global_options) @rainbow.scope
 
 (global_options
   [

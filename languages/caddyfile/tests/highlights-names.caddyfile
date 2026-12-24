@@ -66,36 +66,59 @@ http://{$HOST:local host} {
            ^^^ @string.special.path
                ^^^ @string
                   ^^ @constant.character.escape
-                    ^ @string
+                    ^^^ @string
 	}
 	@a not path /b
+ ^^ @label
     ^^^ @keyword.operator
+        ^^^^ @variable.other.member
+             ^^ @string.special.path
 	@b `{method} == "a"`
- ^^^^ @markup.heading
+ ^^ @label
+    ^ @string
      ^^^^^^^^ @variable.builtin
-                 ^^^ @string
+              ^^ @operator
+                 ^^^^ @string
 	@e expression {method} == "a"
+ ^^ @label
+    ^^^^^^^^^^ @keyword.operator
                ^^^^^^^^ @variable.builtin
+                        ^^ @string
                            ^^^ @string
 	respond @post "hi" 200
+ ^^^^^^^ @variable.other.member
          ^^^^^ @label
                ^^^^ @string
+                    ^^^ @constant.numeric
 	respond <<HTML
+ ^^^^^^^ @variable.other.member
          ^^^^^^ @label
 		<p>x</p>
+   ^ @tag
+     ^ @string
+        ^ @tag
 		HTML 200
   ^^^^ @label
+       ^^^ @constant.numeric
 	timeout 10s 1.5GB 4xx
+ ^^^^^^^ @variable.other.member
+         ^^^ @constant.numeric
+             ^^^^^ @constant.numeric
+                   ^^^ @constant.numeric
 	x {$ENV:default} {host}
- ^ @markup.heading
-    ^^^^^^^^^^^^ @variable.other.member
+ ^ @variable.other.member
+     ^^^ @variable.builtin
+         ^^^^^^^ @string
                   ^^^^^^ @variable.builtin
 	gzip off
+ ^^^^ @variable.other.member
+      ^^^ @constant.builtin.boolean
 	replace {
- ^^^^^^^ @markup.heading
+ ^^^^^^^ @variable.other.member
 		` src="/` b
   ^^^^^^^^^ @string
             ^ @string
 	}
 	...
+ ^^^ @variable.other.member
 }

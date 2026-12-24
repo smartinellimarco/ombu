@@ -1,5 +1,3 @@
-[
-  (block)
-  (global_options)
-  (heredoc)
-] @fold
+; inherits: _caddyfile
+
+(global_options) @fold

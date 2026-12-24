@@ -1,0 +1,29 @@
+log_level /api/* DEBUG
+^^^^^^^^^ @variable.other.member
+          ^^^^^^ @string.special.path
+                 ^^^^^ @string
+@post {
+^^^^^ @label
+	method POST
+ ^^^^^^ @variable.other.member
+        ^^^^ @string
+}
+reverse_proxy @post localhost:6001 {
+^^^^^^^^^^^^^ @variable.other.member
+              ^^^^^ @label
+                    ^^^^^^^^^^^^^^ @markup.link.url
+	header_up Host {host}
+ ^^^^^^^^^ @variable.other.member
+           ^^^^ @string
+                ^^^^^^ @variable.builtin
+}
+respond <<HTML
+^^^^^^^ @variable.other.member
+        ^^^^^^ @label
+	<p>a</p>
+  ^ @tag
+    ^ @string
+       ^ @tag
+	HTML 200
+ ^^^^ @label
+      ^^^ @constant.numeric

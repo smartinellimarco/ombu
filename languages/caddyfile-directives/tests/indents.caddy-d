@@ -1,0 +1,6 @@
+log {
+	output file a.log {
+		mode 600
+	}
+}
+encode gzip
