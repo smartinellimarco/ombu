@@ -1,0 +1,11 @@
+files = ["*.tsrx"]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = ["package.json", "tsconfig.json"]
+
+[grammar]
+name = "tsrx"
+git = "https://github.com/tsrx-org/tsrx"
+rev = "2424ae69b22f827f57eb89c7b129a431ed702167"
+path = "grammars/tree-sitter"
+license = "MIT"
