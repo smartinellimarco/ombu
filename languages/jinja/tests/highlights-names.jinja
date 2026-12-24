@@ -1,47 +1,56 @@
 {% extends "base.html" %}
-^^ @punctuation.special
    ^^^^^^^ @keyword.control.import
-           ^^^^^^^^^^^ @string
-                       ^^ @punctuation.special
+           ^^^^^^^^^^^ @string.special.path
 {# note #}
 ^^^^^^^^^^ @comment.block
 {%- for u in users if u.ok %}
-^^^ @punctuation.special
     ^^^ @keyword.control.repeat
         ^ @variable
           ^^ @keyword.control.repeat
+             ^^^^^ @variable
                    ^^ @keyword.control.conditional
+                      ^ @variable
                         ^^ @variable.other.member
   {{ u.name|upper ~ "x" }} {{ f(1, a=true) }}
+     ^ @variable
+       ^^^^ @variable.other.member
            ^ @operator
-            ^^^^^ @function
+            ^^^^^ @function.builtin
                   ^ @operator
-                           ^^ @punctuation.special
+                    ^^^ @string
                               ^ @function
                                 ^ @constant.numeric.integer
                                    ^ @variable.parameter
+                                    ^ @operator
                                      ^^^^ @constant.builtin.boolean
-                                           ^^ @punctuation.special
   {{ loop.index }} {{ u.show() }} {{ range(2) }}
      ^^^^ @variable.builtin
+          ^^^^^ @variable.other.member
+                      ^ @variable
                         ^^^^ @function.method
                                      ^^^^^ @function.builtin
+                                           ^ @constant.numeric.integer
 {% else %}
    ^^^^ @keyword.control.repeat
 {% endfor -%}
    ^^^^^^ @keyword.control.repeat
-          ^^^ @punctuation.special
 {% if a is defined and not b %}x{% elif a is ready %}{% endif %}
    ^^ @keyword.control.conditional
+      ^ @variable
         ^^ @keyword.operator
            ^^^^^^^ @function.builtin
                    ^^^ @keyword.operator
                        ^^^ @keyword.operator
+                           ^ @variable
                                    ^^^^ @keyword.control.conditional
+                                        ^ @variable
+                                          ^^ @keyword.operator
                                              ^^^^^ @function
                                                         ^^^^^ @keyword.control.conditional
 {{ "a" if b else none }}
+   ^^^ @string
        ^^ @keyword.control.conditional
+          ^ @variable
             ^^^^ @keyword.control.conditional
                  ^^^^ @constant.builtin
 {% macro m(a, b=1.5) %}{{ a }}{% endmacro %}
@@ -49,7 +58,9 @@
          ^ @function
            ^ @variable.parameter
               ^ @variable.parameter
-                ^ @constant.numeric.float
+               ^ @operator
+                ^^^ @constant.numeric.float
+                          ^ @variable.parameter
                                  ^^^^^^^^ @keyword.function
 {% block title required %}{% endblock %}
    ^^^^^ @keyword
@@ -58,22 +69,34 @@
                              ^^^^^^^^ @keyword
 {% set x = {"a": [1]} %}
    ^^^ @keyword.storage.type
+       ^ @variable
          ^ @operator
+            ^^^ @string
+                  ^ @constant.numeric.integer
 {% raw %}{{ x }}{% endraw %}
-^^^^^^^^^ @keyword.directive
-                ^^^^^^^^^^^^ @keyword.directive
+   ^^^ @keyword.directive
+                   ^^^^^^ @keyword.directive
 {% include 'a' ignore missing with context %}
    ^^^^^^^ @keyword.control.import
-               ^^^^^^^^^^^^^^ @keyword.control.import
-                              ^^^^^^^^^^^^ @keyword.control.import
+           ^^^ @string.special.path
+               ^^^^^^ @keyword.control.import
+                      ^^^^^^^ @keyword.control.import
+                              ^^^^ @keyword.control.import
+                                   ^^^^^^^ @keyword.control.import
 {% from "x" import y as z %}
    ^^^^ @keyword.control.import
+        ^^^ @string.special.path
             ^^^^^^ @keyword.control.import
+                   ^ @variable
                      ^^ @keyword.control.import
+                        ^ @variable
 {% filter lower %}{% endfilter %}
    ^^^^^^ @keyword
-          ^^^^^ @function
+          ^^^^^ @function.builtin
                      ^^^^^^^^^ @keyword
 {% with a = 1 %}{% endwith %}
    ^^^^ @keyword
+        ^ @variable.parameter
+          ^ @operator
+            ^ @constant.numeric.integer
                    ^^^^^^^ @keyword

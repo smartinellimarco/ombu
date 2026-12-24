@@ -1,0 +1,51 @@
+{% component ui.card(title: string, @page, size = 1, ...rest) {"css": "a.css"} %}
+   ^^^^^^^^^ @keyword.function
+             ^^^^^^^ @function
+                     ^^^^^ @variable.parameter
+                            ^^^^^^ @type.builtin
+                                     ^^^^ @variable.parameter
+                                           ^^^^ @variable.parameter
+                                                ^ @operator
+                                                  ^ @constant.numeric.integer
+                                                     ^^^ @operator
+                                                        ^^^^ @variable.parameter
+                                                               ^^^^^ @string
+                                                                      ^^^^^^^ @string
+  {{ body }}
+     ^^^^ @variable
+{% endcomponent ui.card %}
+   ^^^^^^^^^^^^ @keyword.function
+                ^^^^^^^ @function
+{% <ui.card title size={2}> %}
+    ^^^^^^^ @function
+            ^^^^^ @attribute
+                  ^^^^ @attribute
+                      ^ @operator
+                        ^ @constant.numeric.integer
+  {{ <ui.button label="a" {...rest} disabled /> }}
+      ^^^^^^^^^ @function
+                ^^^^^ @attribute
+                     ^ @operator
+                      ^^^ @string
+                           ^^^ @operator
+                              ^^^^ @variable
+                                    ^^^^^^^^ @attribute
+{% </ui.card> %}
+     ^^^^^^^ @function
+{{ [a.b for a, c in d if a is odd] }} {{ a?['b']?.c[1::2] }}
+    ^ @variable
+      ^ @variable.other.member
+        ^^^ @keyword.control.repeat
+            ^ @variable
+               ^ @variable
+                 ^^ @keyword.control.repeat
+                    ^ @variable
+                      ^^ @keyword.control.conditional
+                         ^ @variable
+                           ^^ @keyword.operator
+                              ^^^ @function.builtin
+                                         ^ @variable
+                                            ^^^ @string
+                                                  ^ @variable.other.member
+                                                    ^ @constant.numeric.integer
+                                                       ^ @constant.numeric.integer

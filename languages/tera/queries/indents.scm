@@ -1,50 +1,17 @@
-[
-  (block_statement)
-  (filter_statement)
-  (for_statement)
-  (if_statement)
-  (macro_statement)
-] @indent.always
-
-; The braces open the line
-(_
-  [
-    "{%"
-    "{%-"
-  ] @outdent
-  .
-  [
-    "endblock"
-    "endfilter"
-    "endfor"
-    "endif"
-    "endmacro"
-  ])
-
-(_
-  .
-  [
-    "{%"
-    "{%-"
-  ] @outdent
-  .
-  [
-    "elif"
-    "else"
-  ])
+; inherits: _jinja
 
 [
-  (argument_list)
-  (array)
-  (parameter_list)
+  (component)
+  (component_definition
+    body: (block))
+  (component_statement
+    body: (block))
 ] @indent
 
-[
-  ")"
-  "]"
-] @outdent
+(component
+  "/>" @outdent)
 
-[
-  (comment_tag)
-  (raw_statement)
-] @opaque
+(component_statement
+  "{%" @outdent
+  .
+  "</")

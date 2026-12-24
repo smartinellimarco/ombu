@@ -1,5 +1,1 @@
-[
-  (array)
-  (comment)
-  (hash)
-] @fold
+; inherits: _jinja

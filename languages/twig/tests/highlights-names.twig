@@ -1,41 +1,58 @@
 {# note #}
 ^^^^^^^^^^ @comment.block
 {% extends "b.twig" %}
-^^ @punctuation.special
    ^^^^^^^ @keyword.control.import
            ^^^^^^^^ @string.special.path
-                    ^^ @punctuation.special
 {% block body %}
    ^^^^^ @keyword
          ^^^^ @label
 <p>{{ user.name|upper|slice(0, 2) }}</p>
-   ^^ @punctuation.special
+ ^ @tag
       ^^^^ @variable
+           ^^^^ @variable.other.member
                ^ @operator
                 ^^^^^ @function.builtin
+                     ^ @operator
                       ^^^^^ @function.builtin
                             ^ @constant.numeric.integer
+                               ^ @constant.numeric.integer
+                                      ^ @tag
 {% if a is defined and b not in [1, 2] %}x{% endif %}
    ^^ @keyword.control.conditional
+      ^ @variable
         ^^ @keyword.operator
            ^^^^^^^ @function.builtin
                    ^^^ @keyword.operator
-                         ^^^^^^ @keyword.operator
+                       ^ @variable
+                         ^^^ @keyword.operator
+                             ^^ @keyword.operator
+                                 ^ @constant.numeric.integer
+                                    ^ @constant.numeric.integer
                                              ^^^^^ @keyword.control.conditional
 {% for k, v in m %}{{ loop.index }}{% endfor %}
    ^^^ @keyword.control.repeat
+       ^ @variable
+          ^ @variable
             ^^ @keyword.control.repeat
+               ^ @variable
                       ^^^^ @variable.builtin
+                           ^^^^^ @variable.other.member
                                       ^^^^^^ @keyword.control.repeat
 {% set x = {a: 1, 'b': true} %}
    ^^^ @keyword.storage.type
-           ^ @punctuation.bracket
+       ^ @variable
+         ^ @operator
             ^ @variable.other.member
+               ^ @constant.numeric.integer
+                  ^^^ @string
                        ^^^^ @constant.builtin.boolean
 {% macro inp(name, value = "x") %}{% endmacro %}
    ^^^^^ @keyword.function
          ^^^ @function
              ^^^^ @variable.parameter
+                   ^^^^^ @variable.parameter
+                         ^ @operator
+                           ^^^ @string
                                      ^^^^^^^^ @keyword.function
 {% import "f.twig" as f %}
    ^^^^^^ @keyword.control.import
@@ -43,12 +60,21 @@
                    ^^ @keyword.control.import
                       ^ @namespace
 {{ f.inp('a', n=1) ?? null }} {{ "a #{b}" }} {{ a ? 1 : 2 }}
-   ^ @function
+   ^ @variable
+     ^^^ @function.method
+         ^^^ @string
               ^ @variable.parameter
+               ^ @operator
+                ^ @constant.numeric.integer
                    ^^ @operator
                       ^^^^ @constant.builtin
-                                    ^^ @punctuation.special
+                                 ^^^ @string
+                                      ^ @variable
+                                        ^ @string
+                                                ^ @variable
                                                   ^ @operator
+                                                    ^ @constant.numeric.integer
                                                       ^ @operator
+                                                        ^ @constant.numeric.integer
 {% mytag %}
    ^^^^^ @function

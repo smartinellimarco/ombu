@@ -1,6 +1,9 @@
-(macro_statement
-  name: (identifier) @name) @definition.function
+; inherits: _jinja
 
-(block_statement
+(component_definition
   .
-  (identifier) @name) @definition.module
+  "{%"
+  .
+  (tag_name)
+  .
+  (component_name) @name) @definition.function

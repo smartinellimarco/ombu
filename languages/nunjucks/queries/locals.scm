@@ -1,2 +1,1 @@
-; inherits: jinja
-
+; inherits: _jinja

@@ -1,19 +1,24 @@
 {{ name|striptags|title }}
    ^^^^ @variable
-        ^^^^^ @function
-                  ^^^^^ @function
+       ^ @operator
+        ^^^^^^^^^ @function.builtin
+                 ^ @operator
+                  ^^^^^ @function.builtin
 
 {{ listx|join(', ') }}
    ^^^^^ @variable
-         ^^^^ @function
+        ^ @operator
+         ^^^^ @function.builtin
               ^^^^ @string
 
 {{ listx|join(str) }}
    ^^^^^ @variable
-         ^^^^ @function
+        ^ @operator
+         ^^^^ @function.builtin
               ^^^ @variable
 
 {{ foo.bar|random }}
    ^^^ @variable
        ^^^ @variable.other.member
-           ^^^^^^ @function
+          ^ @operator
+           ^^^^^^ @function.builtin

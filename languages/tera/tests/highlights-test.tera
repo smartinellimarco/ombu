@@ -1,22 +1,26 @@
 {% extends "base.html" %}
    ^^^^^^^ @keyword.control.import
-           ^^^^^^^^^^^ @string
-^ @punctuation.special
+           ^^^^^^^^^^^ @string.special.path
 {% for item in items | sort(attribute="name") %}
    ^^^ @keyword.control.repeat
        ^^^^ @variable
             ^^ @keyword.control.repeat
+               ^^^^^ @variable
                      ^ @operator
                        ^^^^ @function.builtin
+                            ^^^^^^^^^ @variable.parameter
+                                     ^ @operator
+                                      ^^^^^^ @string
   {% if item.size > 1.5 and true %}
      ^^ @keyword.control.conditional
+        ^^^^ @variable
              ^^^^ @variable.other.member
                   ^ @operator
                     ^^^ @constant.numeric.float
                         ^^^ @keyword.operator
                             ^^^^ @constant.builtin.boolean
     {{ item.name }}
-    ^^ @punctuation.special
+       ^^^^ @variable
             ^^^^ @variable.other.member
   {% endif %}
      ^^^^^ @keyword.control.conditional
@@ -31,5 +35,8 @@
    ^^^^^ @keyword.function
          ^^^ @function
              ^ @variable.parameter
+                ^ @variable.parameter
+                 ^ @operator
+                  ^ @constant.numeric.integer
 {% endmacro %}
    ^^^^^^^^ @keyword.function

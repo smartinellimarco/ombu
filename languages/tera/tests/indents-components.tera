@@ -1,0 +1,10 @@
+{% component a(b: string) %}
+    {{ c }}
+{% endcomponent a %}
+{% <a b> %}
+    c
+    {{ <d
+        e="f"
+        g
+    /> }}
+{% </a> %}

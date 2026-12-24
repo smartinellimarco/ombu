@@ -1,0 +1,86 @@
+{% trans a=b, c %}d{% pluralize c %}e{% endtrans %}
+   ^^^^^ @keyword
+         ^ @variable.parameter
+          ^ @operator
+           ^ @variable
+              ^ @variable
+                      ^^^^^^^^^ @keyword
+                                ^ @variable
+                                        ^^^^^^^^ @keyword
+{% call(a) b(c) %}{{ a }}{% endcall %}
+   ^^^^ @keyword
+        ^ @variable.parameter
+           ^ @function
+             ^ @variable
+                     ^ @variable.parameter
+                            ^^^^^^^ @keyword
+{% set a | upper %}b{% endset %}{% set a.b, c = 1, (2, 3) %}
+   ^^^ @keyword.storage.type
+       ^ @variable
+         ^ @operator
+           ^^^^^ @function.builtin
+                       ^^^^^^ @keyword.storage.type
+                                   ^^^ @keyword.storage.type
+                                       ^ @variable
+                                         ^ @variable.other.member
+                                            ^ @variable
+                                              ^ @operator
+                                                ^ @constant.numeric.integer
+                                                    ^ @constant.numeric.integer
+                                                       ^ @constant.numeric.integer
+{% for a, b in c.items() if a is ansible.builtin.version('1', '>=') recursive %}{% endfor %}
+   ^^^ @keyword.control.repeat
+       ^ @variable
+          ^ @variable
+            ^^ @keyword.control.repeat
+               ^ @variable
+                 ^^^^^ @function.method
+                         ^^ @keyword.control.conditional
+                            ^ @variable
+                              ^^ @keyword.operator
+                                 ^^^^^^^^^^^^^^^^^^^^^^^ @function
+                                                         ^^^ @string
+                                                              ^^^^ @string
+                                                                    ^^^^^^^^^ @keyword.control.repeat
+                                                                                   ^^^^^^ @keyword.control.repeat
+{% import 'a' as b with context %}{% do a.append(1) %}{% my_tag a %}
+   ^^^^^^ @keyword.control.import
+          ^^^ @string.special.path
+              ^^ @keyword.control.import
+                 ^ @namespace
+                   ^^^^ @keyword.control.import
+                        ^^^^^^^ @keyword.control.import
+                                     ^^ @keyword
+                                        ^ @variable
+                                          ^^^^^^ @function.method
+                                                 ^ @constant.numeric.integer
+                                                         ^^^^^^ @function
+                                                                ^ @variable
+{{ a.b[1:2].c["d"](1).0 }} {{ -a ** 2 ~ b // c }} {{ a is same as(b) }} {{ (1,) }}
+   ^ @variable
+     ^ @variable.other.member
+       ^ @constant.numeric.integer
+         ^ @constant.numeric.integer
+            ^ @variable.other.member
+              ^^^ @string
+                   ^ @constant.numeric.integer
+                      ^ @variable.other.member
+                              ^ @operator
+                               ^ @variable
+                                 ^^ @operator
+                                    ^ @constant.numeric.integer
+                                      ^ @operator
+                                        ^ @variable
+                                          ^^ @operator
+                                             ^ @variable
+                                                     ^ @variable
+                                                       ^^ @keyword.operator
+                                                          ^^^^^^^ @function.builtin
+                                                                  ^ @variable
+                                                                            ^ @constant.numeric.integer
+{%- if a -%}{%- elif b +%}{%~ endif ~%}
+    ^^ @keyword.control.conditional
+       ^ @variable
+                ^^^^ @keyword.control.conditional
+                     ^ @variable
+                              ^^^^^ @keyword.control.conditional

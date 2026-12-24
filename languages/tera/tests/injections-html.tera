@@ -1,9 +1,12 @@
 <ul class="{{ a }}">
- ^^ @html
-    ^^^^^ @html
+^^^^^^^^^^^ @html
+           ^^^^^^^ @tera
+                  ^^ @html
 {% if b %}
+^^^^^^^^^^ @tera
 </ul>
-  ^^ @html
+^^^^^ @html
 {% endif %}
+^^^^^^^^^^^ @tera
 {# TODO #}
-   ^^^^ @comment
+^^^^^^^^^^ @comment

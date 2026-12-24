@@ -1,7 +1,10 @@
 ---
+^^^ @yaml
 title: Test
-^ @yaml
-       ^^^^ @yaml
+^^^^^^^^^^^ @yaml
 ---
+^^^ @yaml
 {{ title }}
+^^^^^^^^^^^ @tera
 {# ^^^^^ !@yaml #}
+^^^^^^^^^^^^^^^^^^ @comment

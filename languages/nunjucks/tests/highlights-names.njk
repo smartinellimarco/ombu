@@ -1,7 +1,7 @@
 {% if a %}{{ a | upper }}{% endif %}
-^^ @punctuation.special
    ^^ @keyword.control.conditional
       ^ @variable
-          ^^ @punctuation.special
+             ^ @variable
                ^ @operator
-                 ^^^^^ @function
+                 ^^^^^ @function.builtin
+                            ^^^^^ @keyword.control.conditional

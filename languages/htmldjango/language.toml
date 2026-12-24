@@ -1,7 +1,8 @@
 names = ["django", "html+django"]
 files = [
-    { glob = "*.html", contains = '\{%\s*(autoescape|block|comment|csrf_token|cycle|extends|filter|for|if|include|load|now|spaceless|trans|url|verbatim|with)\b|\{#.*?#\}', lacks = '\{%-?\s*(macro|set|call|from|do)\b|\{%-|-%\}|\{%-?\s*import\b|\{\{\s*(super|url_for)\(' },
+        { glob = "*.html", contains = '\{%\s*(autoescape|block|comment|csrf_token|cycle|extends|filter|for|if|include|load|now|spaceless|trans|url|verbatim|with)\b|\{#.*?#\}' },
 ]
+after = ["jinja"]
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["(", ")"], ["[", "]"], ["{", "}"], ["%", "%"], ["<", ">"]]
@@ -10,6 +11,4 @@ servers = ["djlsp", "vscode-html-language-server", "superhtml"]
 
 [grammar]
 name = "htmldjango"
-git = "https://github.com/interdependence/tree-sitter-htmldjango"
-rev = "a10318892603d9a0b925df7cc7771a840304b997"
 license = "MIT"

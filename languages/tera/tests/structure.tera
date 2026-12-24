@@ -15,6 +15,7 @@
 ^ @definition.module +2
 ^ @fold +2
          ^ @name
+             ^ @class.inside +1
   x
 {% endblock %}
 {# e #}

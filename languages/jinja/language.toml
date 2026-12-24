@@ -1,15 +1,13 @@
 names = ["jinja2", "j2", "html+jinja"]
 files = [
     "*.jinja", "*.jinja2", "*.j2",
-    { glob = "*.html", contains = '\{%-?\s*(macro|set|call|from|do)\b|\{%-|-%\}|\{%-?\s*import\b|\{%\s*(extends|include)\s+"[^"]*"\s+(ignore|with(out)?\s+context)|\{\{\s*(super|url_for)\(' },
+    { glob = "*.html", contains = '''\{%-?\s*(macro|set|call|from|do|endtrans)\b|\{%\s*trans\s*%\}|\{%-|-%\}|\{%-?\s*import\b|\{%\s*(extends|include)\s+"[^"]*"\s+(ignore|with(out)?\s+context)|\{[{%][^}%"']*[A-Za-z0-9]\(''' },
 ]
+after = ["tera"]
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }
 servers = ["jinja-lsp"]
 
 [grammar]
 name = "jinja"
-git = "https://github.com/cathaysia/tree-sitter-jinja"
-rev = "f46e979278123e3b6949381896f3917f378af068"
-path = "tree-sitter-jinja"
-license = "Apache-2.0"
+license = "MIT"

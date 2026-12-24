@@ -1,21 +1,13 @@
-(macro_statement
-  body: (_)+ @function.inside) @function.around
+; inherits: _jinja
 
-(block_statement) @class.around
+(component_definition
+  body: (_)? @function.inside) @function.around
 
-(array
-  (_) @entry.around)
+(component_statement
+  body: (_)? @class.inside) @class.around
 
-(argument_list
-  ((_) @parameter.inside
-    .
-    ","? @parameter.around) @parameter.around)
-
-(parameter_list
-  ((_) @parameter.inside
-    .
-    ","? @parameter.around) @parameter.around)
-
-(comment_tag) @comment.inside
-
-(comment_tag)+ @comment.around
+(component
+  [
+    (attribute)
+    (spread)
+  ] @parameter.inside @parameter.around)

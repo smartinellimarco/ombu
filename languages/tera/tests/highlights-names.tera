@@ -1,58 +1,89 @@
 ---
-^^^ @punctuation.special
 title: x
+^^^^^ @variable.other.member
+       ^ @string
 ---
 {% import "m.html" as m %}
-^^ @punctuation.special
    ^^^^^^ @keyword.control.import
+          ^^^^^^^^ @string.special.path
                    ^^ @keyword.control.import
                       ^ @namespace
-                        ^^ @punctuation.special
 {# note #}
 ^^^^^^^^^^ @comment.block
 {% for k, v in xs | filter(attribute="a") -%}
+   ^^^ @keyword.control.repeat
        ^ @variable
+          ^ @variable
+            ^^ @keyword.control.repeat
+               ^^ @variable
+                  ^ @operator
                     ^^^^^^ @function.builtin
                            ^^^^^^^^^ @variable.parameter
-                                          ^^^ @punctuation.special
+                                    ^ @operator
+                                     ^^^ @string
   {% if loop.first and not v.ok or x is defined %}{% elif a %}{% else %}{% endif %}
+     ^^ @keyword.control.conditional
         ^^^^ @variable.builtin
              ^^^^^ @variable.other.member
                    ^^^ @keyword.operator
                        ^^^ @keyword.operator
+                           ^ @variable
+                             ^^ @variable.other.member
                                 ^^ @keyword.operator
+                                   ^ @variable
                                      ^^ @keyword.operator
                                         ^^^^^^^ @function.builtin
                                                      ^^^^ @keyword.control.conditional
+                                                          ^ @variable
                                                                  ^^^^ @keyword.control.conditional
+                                                                           ^^^^^ @keyword.control.conditional
   {{ v.name | upper ~ "x" }} {{ m::f(a=1, b=[1.5, true]) }} {{ get_env(name="X") }}
+     ^ @variable
+       ^^^^ @variable.other.member
             ^ @operator
               ^^^^^ @function.builtin
                     ^ @operator
+                      ^^^ @string
                                 ^ @namespace
-                                 ^^ @punctuation.delimiter
                                    ^ @function
+                                     ^ @variable.parameter
+                                      ^ @operator
+                                       ^ @constant.numeric.integer
+                                          ^ @variable.parameter
+                                           ^ @operator
                                              ^^^ @constant.numeric.float
                                                   ^^^^ @constant.builtin.boolean
                                                                ^^^^^^^ @function.builtin
+                                                                       ^^^^ @variable.parameter
+                                                                           ^ @operator
+                                                                            ^^^ @string
   {% break %}
      ^^^^^ @keyword.control.repeat
 {% else %}
    ^^^^ @keyword.control.repeat
 {% endfor %}
+   ^^^^^^ @keyword.control.repeat
 {% block t %}<b>{% endblock t %}
    ^^^^^ @keyword
          ^ @label
+              ^ @tag
                    ^^^^^^^^ @keyword
+                            ^ @label
 {% set_global y = "q" %}
    ^^^^^^^^^^ @keyword.storage.type
+              ^ @variable
+                ^ @operator
+                  ^^^ @string
 {% raw %}{{ x }}{% endraw %}
    ^^^ @keyword.directive
+                   ^^^^^^ @keyword.directive
 {% include "a" ignore missing %}
    ^^^^^^^ @keyword.control.import
+           ^^^ @string.special.path
                ^^^^^^ @keyword.control.import
                       ^^^^^^^ @keyword.control.import
 {% filter lower %}a{% endfilter %}
    ^^^^^^ @keyword
           ^^^^^ @function.builtin
+                  ^ @markup.bold
                       ^^^^^^^^^ @keyword

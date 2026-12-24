@@ -1,0 +1,47 @@
+---js
+^^^^^ @markup.raw
+{ a: 1 }
+  ^ @variable.other.member
+     ^ @constant.numeric.integer
+---
+^^^ @markup.raw
+{% asyncEach a in b %}{% endeach %}{% ifAsync a %}{% endif %}
+   ^^^^^^^^^ @keyword.control.repeat
+             ^ @variable
+               ^^ @keyword.operator
+                  ^ @variable
+                         ^^^^^^^ @keyword.control.repeat
+                                      ^^^^^^^ @keyword.control.conditional
+                                              ^ @variable
+                                                     ^^^^^ @keyword.control.conditional
+{% switch a %}{% case 1 %}b{% default %}c{% endswitch %}
+   ^^^^^^ @keyword.control.conditional
+          ^ @variable
+                 ^^^^ @keyword.control.conditional
+                      ^ @constant.numeric.integer
+                              ^^^^^^^ @keyword.control.conditional
+                                            ^^^^^^^^^ @keyword.control.conditional
+{{ a if b === c else r/^d\/e/gi.test(f) }}
+   ^ @variable
+     ^^ @keyword.control.conditional
+        ^ @variable
+          ^^^ @operator
+              ^ @variable
+                ^^^^ @keyword.control.conditional
+                     ^^ @string.regexp
+                       ^ @operator
+                        ^ @string.regexp
+                         ^^ @constant.character.escape
+                           ^^^^ @string.regexp
+                                ^^^^ @function.method
+                                     ^ @variable
+{% from "a.njk" import b %}{% call b({ c: d }) %}e{% endcall %}
+   ^^^^ @keyword.control.import
+        ^^^^^^^ @string.special.path
+                ^^^^^^ @keyword.control.import
+                       ^ @variable
+                              ^^^^ @keyword
+                                   ^ @function
+                                       ^ @variable.other.member
+                                          ^ @variable
+                                                     ^^^^^^^ @keyword

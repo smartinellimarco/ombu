@@ -1,0 +1,35 @@
+<div{{ a }}><input{{ a }}></div>
+^^^^ @html
+    ^^^^^^^ @twig
+           ^^^^^^^ @html
+                  ^^^^^^^ @twig
+                         ^^^^^^^ @html
+<h{{ b }}{{ a }}>c</h{{ b }}>
+^^ @html
+  ^^^^^^^^^^^^^^ @twig
+                ^^^^^ @html
+                     ^^^^^^^ @twig
+                            ^ @html
+<{{ d }}{{ a }}>c</{{ d }}>
+^ @html
+ ^^^^^^^^^^^^^^ @twig
+               ^^^^ @html
+                   ^^^^^^^ @twig
+                          ^ @html
+<button {% a %} {{ a }}="{% b %}">c</button>
+^^^^^^^^ @html
+        ^^^^^^^ @twig
+                ^^^^^^^ @twig
+                       ^^ @html
+                         ^^^^^^^ @twig
+                                ^^^^^^^^^^^^ @html
+<style>
+^^^^^^^ @html
+{{ d }}
+^^^^^^^ @twig
+a { b: {{ c }} }
+^^^^^^^ @css
+       ^^^^^^^ @twig
+               ^ @css
+</style>
+^^^^^^^^ @html

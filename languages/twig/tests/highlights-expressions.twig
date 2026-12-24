@@ -1,0 +1,120 @@
+{% props
+   ^^^^^ @keyword
+  ## string The size
+  ^^^^^^^^^^^^^^^^^^ @comment.line
+  icon = null, # of the project
+  ^^^^ @variable.parameter
+       ^ @operator
+         ^^^^ @constant.builtin
+               ^^^^^^^^^^^^^^^^ @comment.line
+  size = 'md',
+  ^^^^ @variable.parameter
+       ^ @operator
+         ^^^^ @string
+%}
+{{ ...a|b|filter(v => v.c is not null) }} {{ (a, b) => a }}
+   ^^^ @operator
+      ^ @variable
+       ^ @operator
+        ^ @function
+         ^ @operator
+          ^^^^^^ @function.builtin
+                 ^ @variable.parameter
+                   ^^ @operator
+                      ^ @variable.parameter
+                        ^ @variable.other.member
+                          ^^ @keyword.operator
+                             ^^^ @keyword.operator
+                                 ^^^^ @constant.builtin
+                                              ^ @variable.parameter
+                                                 ^ @variable.parameter
+                                                    ^^ @operator
+                                                       ^ @variable.parameter
+{{ a ?: b }} {{ a?.b ?? 'c' }} {{ a ? b|c : d }} {{ 1..3 }}
+   ^ @variable
+     ^^ @operator
+        ^ @variable
+                ^ @variable
+                   ^ @variable.other.member
+                     ^^ @operator
+                        ^^^ @string
+                                  ^ @variable
+                                    ^ @operator
+                                      ^ @variable
+                                       ^ @operator
+                                        ^ @function
+                                          ^ @operator
+                                            ^ @variable
+                                                    ^ @constant.numeric.integer
+                                                     ^^ @operator
+                                                       ^ @constant.numeric.integer
+{{ {a, 'b': 1, (c): 2, ...d}|replace({«: ''}) }}
+    ^ @variable
+       ^^^ @string
+            ^ @constant.numeric.integer
+                ^ @variable
+                    ^ @constant.numeric.integer
+                       ^^^ @operator
+                          ^ @variable
+                            ^ @operator
+                             ^^^^^^^ @function.builtin
+                                      ^ @variable.other.member
+                                         ^^ @string
+{{ include(a.b('c'), {d: e}, with_context: false) }}
+   ^^^^^^^ @function.builtin
+           ^ @variable
+             ^ @function.method
+               ^^^ @string
+                      ^ @variable.other.member
+                         ^ @variable
+                             ^^^^^^^^^^^^ @variable.parameter
+                                           ^^^^^ @constant.builtin.boolean
+{% if a starts with 'b' and not c matches '/d/' or e has some f %}{% endif %}
+   ^^ @keyword.control.conditional
+      ^ @variable
+        ^^^^^^ @keyword.operator
+               ^^^^ @keyword.operator
+                    ^^^ @string
+                        ^^^ @keyword.operator
+                            ^^^ @keyword.operator
+                                ^ @variable
+                                  ^^^^^^^ @keyword.operator
+                                          ^^^^^ @string
+                                                ^^ @keyword.operator
+                                                   ^ @variable
+                                                     ^^^ @keyword.operator
+                                                         ^^^^ @keyword.operator
+                                                              ^ @variable
+                                                                     ^^^^^ @keyword.control.conditional
+{% trans 'a' with {b: c} %}{% trans %}a{% endtrans %}
+   ^^^^^ @keyword
+         ^^^ @string
+             ^^^^ @keyword
+                   ^ @variable.other.member
+                      ^ @variable
+                              ^^^^^ @keyword
+                                          ^^^^^^^^ @keyword
+{% block a 'b' %}{% embed 'a.twig' with {b: c} only %}{% endembed %}
+   ^^^^^ @keyword
+         ^ @label
+           ^^^ @string
+                    ^^^^^ @keyword.control.import
+                          ^^^^^^^^ @string.special.path
+                                   ^^^^ @keyword.control.import
+                                         ^ @variable.other.member
+                                            ^ @variable
+                                               ^^^^ @keyword.control.import
+                                                         ^^^^^^^^ @keyword.control.import
+{% types {a?: 'int'} %}{% my_tag a b=c %}
+   ^^^^^ @keyword
+          ^ @variable.other.member
+              ^^^^^ @string
+                          ^^^^^^ @function
+                                 ^ @variable
+                                   ^ @variable.parameter
+                                    ^ @operator
+                                     ^ @variable
+{% apply upper %}a{% endapply %}
+   ^^^^^ @keyword
+         ^^^^^ @function.builtin
+                     ^^^^^^^^ @keyword

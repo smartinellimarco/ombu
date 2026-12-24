@@ -1,20 +1,11 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+; inherits: _jinja
 
-((comment_tag) @injection.content
-  (#set! injection.language "comment"))
-
-((content) @injection.content
-  (#not-has-parent? @injection.content "frontmatter")
-  (#set! injection.combined)
-  (#set! injection.language "html"))
-
-((raw_content) @injection.content
-  (#set! injection.combined)
-  (#set! injection.language "html"))
-
-(frontmatter
-  (content) @injection.content
+((front_matter) @injection.content
+  (#not-match? @injection.content "^---(js|json|toml)\\b")
   (#set! injection.language "yaml"))
 
-; What is put in reads as a word: `<a class={{ x }}>`
-(expression_tag) @injection.word
+; ---js
+((front_matter) @injection.content
+  (#match? @injection.content "^---js\\b")
+  (#offset! @injection.content 1 0 0 -3)
+  (#set! injection.language "javascript"))
