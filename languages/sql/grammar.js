@@ -367,9 +367,14 @@ module.exports = grammar({
 
     set_operation: $ => $._operation,
 
-    // `UNION (SELECT a)`, `* EXCEPT (a)` and `UNION TABLE a`
+    // `UNION (SELECT a)`, `* EXCEPT (a), b` and `UNION TABLE a`
     operation_with_group: $ =>
-      prec.right(seq($._operation, choice(list($.group), seq(word("table"), field("table", $._object))))),
+      prec.right(
+        seq(
+          $._operation,
+          choice(seq($.group, optional(seq(",", $._terms))), seq(word("table"), field("table", $._object))),
+        ),
+      ),
 
     _operation: $ =>
       seq(

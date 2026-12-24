@@ -8,8 +8,6 @@
   (case_statement)
   (column_definition)
   (column_definitions)
-  (command
-    !body)
   (constraint)
   (create_index)
   (create_statement
@@ -52,6 +50,11 @@
   (with_option)
 ] @indent
 
+; The ones after a `WITH` go below it
+((command
+  !body) @indent
+  (#not-match? @indent "^(?i)with\\b"))
+
 (if_statement
   "then") @indent
 
@@ -71,23 +74,19 @@
       (query)
       (transaction)
     ])
-  (if_statement
-    condition: (_)
-    .
-    [
-      (command)
-      (query)
-      (transaction)
-    ])
-  (while_statement
-    condition: (_)
-    .
-    [
-      (command)
-      (query)
-      (transaction)
-    ])
 ] @indent)
+
+((_
+  condition: (_)
+  .
+  (comment)*
+  .
+  [
+    (command)
+    (query)
+    (transaction)
+  ]) @indent
+  (#kind-eq? @indent "if_statement" "while_statement"))
 
 ; What is declared goes below the word that opens it
 (create_routine
@@ -95,6 +94,8 @@
     "as"
     "is"
   ] @anchor
+  .
+  (comment)*
   .
   (declarations) @indent)
 
@@ -104,10 +105,14 @@
     "is"
   ] @anchor
   .
+  (comment)*
+  .
   (declarations) @indent)
 
 (block
   "declare" @anchor
+  .
+  (comment)*
   .
   (declarations) @indent)
 
@@ -164,6 +169,95 @@
   (term
     (dollar_string
       (dollar_tag) @outdent .)))
+
+; What is left open
+; What a word opens, or a comma says there is more of
+(_
+  [
+    ","
+    "from"
+    "group by"
+    "having"
+    "on"
+    "order by"
+    "returning"
+    "select"
+    "set"
+    "using"
+    "values"
+    "where"
+  ] @extend
+  .)
+
+([
+  (create_routine
+    [
+      "as"
+      "is"
+    ] @indent @extend
+    .)
+  (term
+    "is" @indent @extend
+    .)
+  (transaction
+    "begin" @indent @extend
+    .)
+])
+
+(ERROR
+  [
+    "begin"
+    "case"
+    "loop"
+    "repeat"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "begin catch"
+    "begin try"
+  ] @opener) @indent @extend
+
+(ERROR
+  "if" @opener
+  .
+  (_)
+  .
+  "then") @indent @extend
+
+(ERROR
+  "then"
+  "else" @outdent)
+
+(ERROR
+  [
+    "if"
+    "while"
+  ] @opener
+  .
+  (_) @indent @extend)
+
+(ERROR
+  [
+    "else"
+    "from"
+    "having"
+    "is"
+    "on"
+    "returning"
+    "select"
+    "set"
+    "then"
+    "using"
+    "values"
+    "where"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "group by"
+    "order by"
+  ] @indent @extend)
 
 [
   (comment)
