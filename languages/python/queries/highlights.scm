@@ -86,9 +86,8 @@
 
 (class_definition
   body: (block
-    (expression_statement
-      (assignment
-        left: (identifier) @variable.other.member))))
+    (assignment
+      left: (identifier) @variable.other.member)))
 
 ; - Builtin
 ((identifier) @variable.builtin
@@ -369,24 +368,21 @@
   .
   (comment)*
   .
-  (expression_statement
-    (string) @comment.block.documentation))
+  (string) @comment.block.documentation)
 
 (class_definition
   body: (block
     .
     (comment)*
     .
-    (expression_statement
-      (string) @comment.block.documentation)))
+    (string) @comment.block.documentation))
 
 (function_definition
   body: (block
     .
     (comment)*
     .
-    (expression_statement
-      (string) @comment.block.documentation)))
+    (string) @comment.block.documentation))
 
 ((type) @type
   (#has-parent? @type "type_alias_statement"))

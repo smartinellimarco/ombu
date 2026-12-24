@@ -214,17 +214,11 @@ function with_cpp_macros(upstream) {
         change_inside(original, it => (it.name === "type_specifier" ? $.type_descriptor : it)),
       decltype: $ => seq("decltype", "(", choice($.expression, $.comma_expression), ")"),
 
-      // `using typename a::b;`, `using A::operator()...;`
-      using_declaration: ($, original) =>
-        change_inside(original, it => {
-          if (it.value === "namespace") {
-            return choice(it, "typename");
-          }
-
-          return it.name === "qualified_identifier"
-            ? seq(it, optional("..."), repeat(alias($.macro_after_name, $.macro_modifier)))
-            : it;
-        }),
+      // `using a::b INLINE;`
+      _using_id_expression: ($, original) =>
+        change_inside(original, it =>
+          it.name === "qualified_identifier" ? seq(it, repeat(alias($.macro_after_name, $.macro_modifier))) : it,
+        ),
 
       // `A... a [[b]]`
       variadic_parameter_declaration: ($, original) => prec.right(seq(original, repeat($.attribute_declaration))),

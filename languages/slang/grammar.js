@@ -27,7 +27,7 @@ module.exports = grammar(module.exports, {
     [$.expression, $.where_clause],
     [$.field_expression, $.nested_type],
     [$.module_name, $.alias_declaration],
-    [$.module_name, $.using_declaration],
+    [$.module_name, $._using_id_expression],
     [$.pack_type, $._mark],
     [$.parameter_list, $.accessor_parameter],
     [$.template_type, $.template_method],
@@ -101,8 +101,7 @@ module.exports = grammar(module.exports, {
     // `namespace a.b { }`, `using a.b;`
     nested_namespace_specifier: (_, original) =>
       change_inside(original, it => (it.value === "::" ? choice(it, ".") : it)),
-    using_declaration: ($, original) =>
-      change_inside(original, it => (it.name === "qualified_identifier" ? choice(it, $.module_name) : it)),
+    _using_id_expression: ($, original) => choice(original, $.module_name),
 
     // A type goes with no `;` after it
     _empty_declaration: $ =>

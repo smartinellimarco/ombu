@@ -8,5 +8,5 @@ servers = ["julia"]
 [grammar]
 name = "julia"
 git = "https://github.com/tree-sitter-grammars/tree-sitter-julia"
-rev = "8471574fe9e6d6c0e5015c86a742ed3bfd6a44d6"
+rev = "31529b006385d81b3860c342cfee39764d7d0be1"
 license = "MIT"
