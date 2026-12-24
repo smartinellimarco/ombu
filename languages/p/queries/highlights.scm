@@ -157,6 +157,7 @@
   "interface"
   "machine"
   "module"
+  "scenario"
   "spec"
   "state"
   "test"
