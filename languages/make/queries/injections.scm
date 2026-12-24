@@ -8,3 +8,12 @@
   (shell_text)
 ] @injection.content
   (#set! injection.language "bash"))
+
+; What is put in reads as a word
+[
+  (automatic_variable)
+  (function_call)
+  (shell_function)
+  (substitution_reference)
+  (variable_reference)
+] @injection.word

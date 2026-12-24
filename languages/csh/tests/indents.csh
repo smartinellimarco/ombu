@@ -19,6 +19,7 @@ while (1)
       echo x | \
         sort
       breaksw
+             ^ 6
     default:
       break
   endsw

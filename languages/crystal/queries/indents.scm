@@ -53,3 +53,33 @@
 
 (in
   "in" @outdent)
+
+; What is left open
+(ERROR
+  [
+    "begin"
+    "case"
+    "class"
+    "def"
+    "do"
+    "enum"
+    "for"
+    "if"
+    "lib"
+    "macro"
+    "module"
+    "struct"
+    "unless"
+    "until"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "+"
+    "."
+    ":"
+    "="
+    "?"
+    "|"
+  ] @indent @extend)

@@ -23,4 +23,5 @@
 ((heredoc
   (heredoc_start) @injection.language
   (heredoc_body) @injection.content)
+  (#not-match? @injection.language "^<<(.|HELP)$")
   (#offset! @injection.language 0 2 0 0))

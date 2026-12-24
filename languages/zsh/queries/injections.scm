@@ -45,7 +45,7 @@
 ((heredoc_redirect
   (heredoc_body) @injection.content
   (heredoc_end) @injection.language)
-  (#not-eq? @injection.language "HELP"))
+  (#not-match? @injection.language "^\\s*(.|HELP)$"))
 
 ((command
   name: (command_name

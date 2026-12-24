@@ -17,7 +17,7 @@
 ; The language of a heredoc is its end: <<~SQL
 ((heredoc_content
   (heredoc_end) @injection.language) @injection.content
-  (#not-any-of? @injection.language "EOF" "EOL" "EOT" "END" "HELP"))
+  (#not-match? @injection.language "^\\s*(.|HELP)$"))
 
 ; printf("%d", $n)
 ((function_call_expression

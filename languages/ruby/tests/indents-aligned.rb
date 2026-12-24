@@ -11,6 +11,7 @@ foo
     a
   end
 raise A, "b" \
+              ^ 6 eof
          "c"
 if a &&
    b

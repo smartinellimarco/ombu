@@ -40,6 +40,22 @@
 (start_tag
   ">" @outdent)
 
+; What is left open
+(ERROR
+  [
+    "<"
+    "<>"
+    "case"
+    (start_tag)
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "="
+    "=>"
+    "else"
+  ] @indent @extend)
+
 [
   (comment)
   (here_document)

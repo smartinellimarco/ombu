@@ -38,3 +38,28 @@
   (help)
   (label)
 ] @margin
+
+; What is left open
+(ERROR
+  [
+    "foreach"
+    "if"
+    "switch"
+    "while"
+  ] @opener) @indent @extend
+
+(case_item) @extend
+
+; A `\` at the end of the text leaves nothing to read after it
+([
+  (_
+    (_) @anchor
+    .
+    (ERROR) @indent @extend)
+  (ERROR
+    (_) @anchor
+    .
+    (ERROR) @indent @extend) @_open
+]
+  (#match? @extend "^\\s*$")
+  (#not-match? @_open "[(][^)]*$"))

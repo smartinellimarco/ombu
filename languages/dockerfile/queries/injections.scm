@@ -14,20 +14,19 @@
   (#set! injection.language "bash")
   (#set! injection.include-children))
 
-; # escape=` is for the paths of Windows, and no shell knows of it
-((shell_command
+; # escape=` is for the paths of Windows, where the commands are of cmd
+((source_file
   .
-  (shell_fragment) @injection.content
-  .
-  (line_continuation) @_cut
-  .
-  [
-    (comment)
-    (line_continuation)
-    (shell_fragment) @injection.content
-  ]+)
-  (#match? @_cut "^`")
-  (#set! injection.language "bash")
+  (comment) @_escape
+  (run_instruction
+    (shell_command
+      [
+        (comment)
+        (line_continuation)
+        (shell_fragment) @injection.content
+      ]+)))
+  (#match? @_escape "^#\\s*[eE][sS][cC][aA][pP][eE]\\s*=\\s*`")
+  (#set! injection.language "batch")
   (#set! injection.include-children))
 
 ((run_instruction

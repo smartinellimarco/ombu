@@ -6,3 +6,7 @@
 ] @indent
 
 "endef" @outdent
+
+; What is left open
+(rule
+  (prerequisites) @indent @extend .)

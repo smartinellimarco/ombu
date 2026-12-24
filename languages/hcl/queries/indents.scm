@@ -20,3 +20,9 @@
   (comment)
   (heredoc_template)
 ] @opaque
+
+(ERROR
+  [
+    (object_start)
+    (tuple_start)
+  ] @opener) @indent @extend

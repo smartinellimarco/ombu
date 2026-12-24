@@ -17,7 +17,7 @@
 ((heredoc_body
   (literal_content) @injection.content
   (heredoc_end) @injection.language)
-  (#not-any-of? @injection.language "EOF" "EOS" "HELP" "HEREDOC" "STR" "STRING" "TEXT")
+  (#not-match? @injection.language "^\\s*(.|HELP)$")
   (#set! injection.combined "parent"))
 
 ; `\"` is a `"` in what is of another language

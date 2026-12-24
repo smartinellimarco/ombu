@@ -38,14 +38,14 @@ $a
 goto &Mojo::Base::import;
 ^^^^ @keyword.control
      ^^^^^^^^^^^^^^^^^^^ @function
-if (not $n) { print STDERR 1.0.0; } continue { }
-^^ @keyword.control.conditional
-    ^^^ @keyword.operator
-        ^^ @variable
-              ^^^^^ @function.builtin
-                    ^^^^^^ @variable.builtin
-                           ^^^^^ @constant.numeric
-                                    ^^^^^^^^ @keyword.control.repeat
+while (not $n) { print STDERR 1.0.0; } continue { }
+^^ @keyword.control.repeat
+       ^^^ @keyword.operator
+           ^^ @variable
+                 ^^^^^ @function.builtin
+                       ^^^^^^ @variable.builtin
+                              ^^^^^ @constant.numeric
+                                       ^^^^^^^^ @keyword.control.repeat
 $n =~ m{^\s*(?<b>[^:]+)\s*$c{d}:$}x;
 ^^ @variable
    ^^ @operator

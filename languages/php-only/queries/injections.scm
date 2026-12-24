@@ -8,14 +8,14 @@
   value: (heredoc_body
     (string_content) @injection.content)
   end_tag: (heredoc_end) @injection.language)
-  (#not-eq? @injection.language "HELP")
+  (#not-match? @injection.language "^\\s*(.|HELP)$")
   (#set! injection.combined "parent"))
 
 ((nowdoc
   value: (nowdoc_body
     (nowdoc_string) @injection.content)
   end_tag: (heredoc_end) @injection.language)
-  (#not-eq? @injection.language "HELP")
+  (#not-match? @injection.language "^\\s*(.|HELP)$")
   (#set! injection.combined "parent"))
 
 ((function_call_expression

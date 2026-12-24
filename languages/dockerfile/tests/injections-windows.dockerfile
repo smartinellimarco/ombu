@@ -13,7 +13,7 @@ RUN powershell -Command `
     ^^^^^^ @powershell
 RUN dir C:\
 ^^^^ @dockerfile
-    ^^^^^^^ @bash
+    ^^^^^^^ @batch
 SHELL ["pwsh", "-Command"]
 ^^^^^^^^^^^^^^^^^^^^^^^^^^ @dockerfile
 RUN Write-Host 'a'; `

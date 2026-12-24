@@ -57,11 +57,14 @@ hi {name}, you are {age + 1} {{years}} old
                                                             ^ @variable
 {$(\{"a"\: 1\})} {s.replace("\n", "")} {"it's"}
  ^ @operator
-   ^^ @constant.character.escape
+   ^ @constant.character.escape
+    ^ @punctuation.bracket
      ^^^ @string
-        ^^ @constant.character.escape
+        ^ @constant.character.escape
+         ^ @punctuation.delimiter
            ^ @constant.numeric.integer
-            ^^ @constant.character.escape
+            ^ @constant.character.escape
+             ^ @punctuation.bracket
                   ^ @variable
                     ^^^^^^^ @function.method
                             ^ @string

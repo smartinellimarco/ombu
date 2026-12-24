@@ -19,3 +19,9 @@
 
 ; A heredoc says how its lines go
 (heredoc_block) @opaque
+
+; What is left open
+((ERROR
+  "[" @anchor)
+  .
+  (line_continuation) @indent @extend)

@@ -81,6 +81,7 @@
 ((heredoc_body
   (heredoc_content) @injection.content
   (heredoc_end) @injection.language)
+  (#not-match? @injection.language "^\\s*(.|HELP)$")
   (#set! injection.combined "parent"))
 
 ; What is put in reads as a word

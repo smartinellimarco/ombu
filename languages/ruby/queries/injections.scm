@@ -7,7 +7,7 @@
 ((heredoc_body
   (heredoc_content) @injection.content
   (heredoc_end) @injection.language)
-  (#not-eq? @injection.language "HELP")
+  (#not-match? @injection.language "^\\s*(.|HELP)$")
   (#set! injection.combined "parent"))
 
 ((regex

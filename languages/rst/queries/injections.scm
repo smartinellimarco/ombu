@@ -1,7 +1,7 @@
 ; From nvim-treesitter (Apache-2.0).
 
 ((doctest_block) @injection.content
-  (#set! injection.language "python")
+  (#set! injection.language "pycon")
   (#set! injection.include-children))
 
 ; The text a directive has inside. It goes from the start of its line, for all of them to have the same indent

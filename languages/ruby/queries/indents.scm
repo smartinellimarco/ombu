@@ -61,6 +61,64 @@
   (in_clause)
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "begin"
+    "case"
+    "class"
+    "def"
+    "do"
+    "for"
+    "if"
+    "module"
+    "unless"
+    "until"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "&&"
+    "+"
+    "."
+    ":"
+    "="
+    "?"
+    "||"
+  ] @indent @extend)
+
+(ERROR
+  (_) @opener @anchor
+  .
+  [
+    "&&"
+    "+"
+    "-"
+    "||"
+  ] @align @extend)
+
+(ERROR
+  "in" @opener
+  .
+  (_) @indent @extend)
+
+; f a,
+;   b
+((call
+  (argument_list) @anchor)
+  .
+  (ERROR
+    ","
+    .) @align @extend)
+
+((ERROR
+  "elsif"
+  .
+  (binary
+    (_) @_operand .) @align @anchor @extend)
+  (#match? @_operand "^\\s*$"))
+
 [
   (comment)
   (heredoc_body)

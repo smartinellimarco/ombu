@@ -12,4 +12,5 @@
 ((here_document
   (heredoc_name) @injection.language
   (heredoc_content) @injection.content)
+  (#not-match? @injection.language "^\\s*(.|HELP)$")
   (#set! injection.combined "parent"))

@@ -88,3 +88,89 @@
   "=" @_sign
   right: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+; What comes after a case is still in it, until something leaves it
+[
+  (case_statement)
+  (default_statement)
+] @extend
+
+(case_statement
+  [
+    (break_statement)
+    (continue_statement)
+    (exit_statement)
+    (goto_statement)
+    (return_statement)
+  ] .) @extend.prevent-once
+
+(default_statement
+  [
+    (break_statement)
+    (continue_statement)
+    (exit_statement)
+    (goto_statement)
+    (return_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "elseif"
+    "foreach"
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  [
+    "for"
+    "foreach"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    ":"
+    "="
+    "=>"
+    "?"
+    "do"
+    "else"
+  ] @indent @extend)
+
+; An operand that starts its line has the next one under it
+((ERROR
+  _ @_before
+  .
+  (_) @_first
+  .
+  [
+    "&&"
+    "."
+    "||"
+  ] @indent @extend)
+  (#same-line? @_before @_first))
+
+((ERROR
+  .
+  (_) @_first
+  .
+  [
+    "&&"
+    "."
+    "||"
+  ] @indent @extend) @_error
+  (#same-line? @_error @_first))
+
+(ERROR
+  [
+    (case_statement)
+    (default_statement)
+    (else_clause)
+    (else_if_clause)
+  ] @indent @extend)
