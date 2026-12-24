@@ -1,0 +1,47 @@
+## a
+^^^^ @comment.around
+^^^^ @comment.inside
+## b
+^^^^ @comment.around
+^^^^ @comment.inside
+#macro (row $item $kind = 1)
+^ @definition.function +6
+^ @fold +6
+^ @function.around +6
+        ^^^ @name
+            ^^^^^ @parameter.around
+            ^^^^^ @parameter.inside
+                  ^^^^^^^^^ @parameter.around
+                  ^^^^^^^^^ @parameter.inside
+                            ^ @function.inside +5
+  #if ($item)
+  ^ @fold +4
+    $item.a($b, [1, 2])
+            ^^ @parameter.inside
+            ^^^ @parameter.around
+                ^^^^^^ @parameter.around
+                ^^^^^^ @parameter.inside
+                 ^ @entry.inside
+                 ^^ @entry.around
+                    ^ @entry.around
+                    ^ @entry.inside
+  #else
+       ^ @fold +2
+    b
+  #end
+#end
+
+#set ($a = {"a": 1, "b": (1 + 2)})
+            ^^^^^^ @entry.around
+                 ^ @entry.inside
+                    ^^^^^^^^^^^^ @entry.around
+                         ^^^^^^^ @entry.inside
+#foreach ($a in $b)
+^ @fold +2
+  a
+#end
+#* a
+^ @comment.around +1
+^ @comment.inside +1
+^ @fold +1
+   b *#

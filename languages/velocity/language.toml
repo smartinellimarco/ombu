@@ -1,0 +1,8 @@
+names = ["vtl"]
+files = ["*.vm", "*.vtl"]
+comments = { line = ["##"], block = [["#*", "*#"]] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "velocity"
+license = "MIT"

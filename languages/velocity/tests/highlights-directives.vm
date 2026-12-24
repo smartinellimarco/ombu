@@ -1,0 +1,108 @@
+#set( $a.b = 1 )
+^^^^ @keyword.directive
+       ^ @variable
+         ^ @variable.other.member
+           ^ @operator
+             ^ @constant.numeric
+#{set}($c = $a)
+^^^^^^ @keyword.directive
+        ^ @variable
+          ^ @operator
+             ^ @variable
+
+#if ($a && !$b)
+^^^ @keyword.control.conditional
+      ^ @variable
+        ^^ @operator
+           ^ @operator
+             ^ @variable
+  a
+#elseif ($c >= 1 or not $d)
+^^^^^^^ @keyword.control.conditional
+          ^ @variable
+            ^^ @operator
+               ^ @constant.numeric
+                 ^^ @keyword.operator
+                    ^^^ @keyword.operator
+                         ^ @variable
+  b
+#{else}c
+^^^^^^^ @keyword.control.conditional
+#end
+^^^^ @keyword.control.conditional
+
+#foreach ($item in [1..$n])
+^^^^^^^^ @keyword.control.repeat
+           ^^^^ @variable
+                ^^ @keyword.control.repeat
+                    ^ @constant.numeric
+                     ^^ @operator
+                        ^ @variable
+  $item $foreach.count#if ($foreach.hasNext), #end
+   ^^^^ @variable
+         ^^^^^^^ @variable.builtin
+                 ^^^^^ @variable.other.member
+                      ^^^ @keyword.control.conditional
+                            ^^^^^^^ @variable.builtin
+                                    ^^^^^^^ @variable.other.member
+                                              ^^^^ @keyword.control.conditional
+  #break
+  ^^^^^^ @keyword.control.return
+#else
+^^^^^ @keyword.control.conditional
+  none
+#{end}
+^^^^^^ @keyword.control.repeat
+
+#macro (row $item $kind = "a" $rest)
+^^^^^^ @keyword.directive
+        ^^^ @function
+             ^^^^ @variable.parameter
+                   ^^^^ @variable.parameter
+                        ^ @operator
+                          ^^^ @string
+                               ^^^^ @variable.parameter
+  #@wrap($item)
+  ^^^^^^ @function
+          ^^^^ @variable.parameter
+    $bodyContent
+     ^^^^^^^^^^^ @variable.builtin
+  #end
+  ^^^^ @keyword
+#end
+^^^^ @keyword.directive
+
+#row($a "b" 1)
+^^^^ @function
+      ^ @variable
+        ^^^ @string
+            ^ @constant.numeric
+#row ($a, "b", true, null)
+^^^^ @function
+       ^ @variable
+          ^^^ @string
+               ^^^^ @constant.builtin.boolean
+                     ^^^^ @constant.builtin
+#{row}()
+^^^^^^ @function
+
+#define ($block)a#end
+^^^^^^^ @keyword.directive
+          ^^^^^ @variable
+                 ^^^^ @keyword.directive
+#parse("a.vm")
+^^^^^^ @keyword.control.import
+       ^^^^^^ @string
+#include("a.txt" $b)
+^^^^^^^^ @keyword.control.import
+         ^^^^^^^ @string
+                  ^ @variable
+#evaluate($a)
+^^^^^^^^^ @keyword.directive
+           ^ @variable
+#literal() $a #end
+^^^^^^^^ @function
+            ^ @variable
+              ^^^^ @keyword
+#stop
+^^^^^ @keyword.control.return

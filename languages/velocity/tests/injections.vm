@@ -1,0 +1,50 @@
+<ul class="$kind#if ($a) b#end" $attributes>
+^^^^^^^^^^^ @html
+           ^^^^^^^^^^^^^ @velocity
+                         ^ @html
+                          ^^^^ @velocity
+                              ^^ @html
+                                ^^^^^^^^^^^ @velocity
+                                           ^ @html
+  #foreach ($item in $items)
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^ @velocity
+    <li><a href="$item.getURL('view', "a=$b")">$item</a></li>
+    ^^^^^^^^^^^^^ @html
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @velocity
+                                             ^^ @html
+                                               ^^^^^ @velocity
+                                                    ^^^^^^^^^ @html
+  #end
+  ^^^^ @velocity
+</ul>
+^^^^^ @html
+## TODO: a
+^^^^^^^^^^ @comment
+<style>
+^^^^^^^ @html
+  .a { color: $color; }
+  ^^^^^^^^^^^^ @css
+              ^^^^^^ @velocity
+                    ^^^ @css
+</style>
+^^^^^^^^ @html
+<script>
+^^^^^^^^ @html
+  let a = $json;
+  ^^^^^^^^ @javascript
+          ^^^^^ @velocity
+               ^ @javascript
+  #if ($b)
+  ^^^^^^^^ @velocity
+    f("$b");
+    ^^^ @javascript
+       ^^ @velocity
+         ^^^ @javascript
+  #end
+  ^^^^ @velocity
+</script>
+^^^^^^^^^ @html
+#[[<b>$a</b>]]#
+^^^ @velocity
+   ^^^^^^^^^ @html
+            ^^^ @velocity

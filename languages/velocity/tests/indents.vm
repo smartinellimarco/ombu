@@ -1,0 +1,32 @@
+#macro (row $items)
+  #if ($items.isEmpty())
+    <p>
+      none
+    </p>
+  #elseif ($a)
+    #set ($a = 1)
+  #else
+    <ul>
+      #foreach ($item in $items)
+        <li>$item</li>
+        #row($item)
+      #end
+    </ul>
+  #end
+#end
+#set ($a = {
+  "a": [
+    1,
+    2
+  ],
+  "b": $c.d(
+    1
+  )
+})
+#define ($b)
+  a
+#end
+#*
+a
+*#
+$a

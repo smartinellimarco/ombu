@@ -1,0 +1,103 @@
+$a $!a ${a} $!{a}
+ ^ @variable
+     ^ @variable
+         ^ @variable
+               ^ @variable
+$a.b.c $a.b(1, $c).d $a[0]["b"].c
+ ^ @variable
+   ^ @variable.other.member
+     ^ @variable.other.member
+        ^ @variable
+          ^ @function.method
+            ^ @constant.numeric
+                ^ @variable
+                   ^ @variable.other.member
+                      ^ @variable
+                        ^ @constant.numeric
+                           ^^^ @string
+                                ^ @variable.other.member
+${a.b()}c ${a|"none"} $a.
+  ^ @variable
+    ^ @function.method
+            ^ @variable
+              ^^^^^^ @string
+                       ^ @variable
+$a-b $5 $ a # b #fff <a href="#top">
+ ^ @variable
+                      ^ @tag
+                        ^^^^ @attribute
+                             ^ @string
+                              ^^^^ @markup.link.url
+                                  ^ @string
+
+\$a \\$a \#if \#fff
+^^ @constant.character.escape
+  ^^ @markup.link.text
+    ^^ @constant.character.escape
+       ^ @variable
+         ^^ @constant.character.escape
+           ^^^ @markup.link.text
+              ^^ @constant.character.escape
+                ^^^ @markup.link.text
+
+#set($x = {"a": 1, b: [$c, 1.5e3, -2], 'd': {}})
+^^^^ @keyword.directive
+      ^ @variable
+        ^ @operator
+           ^^^ @string
+                ^ @constant.numeric
+                   ^ @variable.other.member
+                        ^ @variable
+                           ^^^^^ @constant.numeric
+                                  ^^ @constant.numeric
+                                       ^^^ @string
+#set($x = ($a + 1) * 2 / 3 % 4 - 5)
+^^^^ @keyword.directive
+      ^ @variable
+        ^ @operator
+            ^ @variable
+              ^ @operator
+                ^ @constant.numeric
+                   ^ @operator
+                     ^ @constant.numeric
+                       ^ @operator
+                         ^ @constant.numeric
+                           ^ @operator
+                             ^ @constant.numeric
+                               ^ @operator
+                                 ^ @constant.numeric
+#set($x = "a $b.c() ""d"" ${e}")
+^^^^ @keyword.directive
+      ^ @variable
+        ^ @operator
+          ^^^ @string
+              ^ @variable
+                ^ @function.method
+                    ^^^^^^ @string
+                            ^ @variable
+                              ^ @string
+#set($x = 'a $b ''c''')
+^^^^ @keyword.directive
+      ^ @variable
+        ^ @operator
+          ^^^^^^^^^^^^ @string
+#set($x = $a gt 1 and $b ne $c)
+^^^^ @keyword.directive
+      ^ @variable
+        ^ @operator
+           ^ @variable
+             ^^ @keyword.operator
+                ^ @constant.numeric
+                  ^^^ @keyword.operator
+                       ^ @variable
+                         ^^ @keyword.operator
+                             ^ @variable
+
+#[[ $a #if ]]#
+    ^^^^^^ @markup.link.text
+## a $b
+^^^^^^^ @comment.line
+#* a
+^^^^ @comment.block
+   #if *#
+   ^^^^^^ @comment.block
