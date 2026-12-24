@@ -1,0 +1,54 @@
+fn:length(a.b['c'], "d\"e") > 0 ? 'f' : empty g
+^^ @namespace
+   ^^^^^^ @function
+          ^ @variable
+            ^ @variable.other.member
+              ^^^ @string
+                    ^^ @string
+                      ^^ @constant.character.escape
+                        ^^ @string
+                            ^ @operator
+                              ^ @constant.numeric
+                                ^ @keyword.control.conditional
+                                  ^^^ @string
+                                      ^ @keyword.control.conditional
+                                        ^^^^^ @keyword.operator
+                                              ^ @variable
+a && !b || not c and d.e(1, 2.5) eq null;
+^ @variable
+  ^^ @operator
+     ^ @operator
+      ^ @variable
+        ^^ @operator
+           ^^^ @keyword.operator
+               ^ @variable
+                 ^^^ @keyword.operator
+                     ^ @variable
+                       ^ @function.method
+                         ^ @constant.numeric
+                            ^^^ @constant.numeric
+                                 ^^ @keyword.operator
+                                    ^^^^ @constant.builtin
+((x, y) -> x + y)(1, 2); param.a = true
+  ^ @variable.parameter
+     ^ @variable.parameter
+        ^^ @operator
+           ^ @variable.parameter
+             ^ @operator
+               ^ @variable.parameter
+                  ^ @constant.numeric
+                     ^ @constant.numeric
+                         ^^^^^ @variable.builtin
+                               ^ @variable.other.member
+                                 ^ @operator
+                                   ^^^^ @constant.builtin.boolean
+x -> {a: 1, "b": [x, 2 mod 3]}
+^ @variable.parameter
+  ^^ @operator
+      ^ @variable.other.member
+         ^ @constant.numeric
+            ^^^ @string
+                  ^ @variable.parameter
+                     ^ @constant.numeric
+                       ^^^ @keyword.operator
+                           ^ @constant.numeric

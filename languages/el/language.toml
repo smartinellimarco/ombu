@@ -1,0 +1,6 @@
+names = ["jakarta-el", "jsp-el"]
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "el"
+license = "MIT"
