@@ -1,58 +1,70 @@
 [
-  (abbrev
-    body: (_)+ @function.inside)
-  (def
-    body: (_)+ @function.inside)
-  (theorem
-    body: (_)+ @function.inside)
-  (example
-    body: (_)+ @function.inside)
+  (declaration
+    body: (_) @function.inside)
+  (declaration
+    (alternatives) @function.inside)
   (fun
     body: (_) @function.inside)
+  (fun
+    (alternatives) @function.inside)
 ] @function.around
 
 [
+  (declaration
+    !body
+    (where
+      (fields) @class.inside))
   (inductive
-    (ctor_alt)+ @class.inside)
-  (instance
-    (where_struct
-      (struct_field)+ @class.inside))
+    (constructors) @class.inside)
   (structure
-    (field)+ @class.inside)
+    (fields) @class.inside)
 ] @class.around
 
 ([
-  (explicit_binder)
-  (implicit_binder)
-  (instance_binder)
-  (strict_implicit_binder)
-] @parameter.inside @parameter.around)
+  (braces)
+  (list)
+  (parens)
+] @parameter.inside @parameter.around
+  (#has-parent? @parameter.inside "command" "constructor" "declaration" "field" "fun" "inductive" "let" "structure"))
 
-(binders
+(fun
+  [
+    (anonymous)
+    (hole)
+    (identifier)
+  ] @parameter.inside @parameter.around)
+
+((let
+  .
+  (identifier) @_name
   (identifier) @parameter.inside @parameter.around)
+  (#not-any-of? @_name "error" "ok" "some"))
+
+(where
+  (fields
+    (field
+      (identifier)
+      (identifier) @parameter.inside @parameter.around)))
+
+(application
+  argument: (_) @parameter.inside @parameter.around)
 
 [
-  (field
-    default: (_) @entry.inside)
-  (struct_field
-    value: (_) @entry.inside)
-  (match_alt
+  (alternative
     body: (_) @entry.inside)
-  (ctor_alt)
+  (field
+    body: (_) @entry.inside)
+  (constructor)
+  (field)
 ] @entry.around
 
-(anon_ctor
-  ((_) @entry.inside
+(anonymous
+  ((term) @entry.inside
     .
     ","? @entry.around) @entry.around)
 
-(array_lit
-  ((_) @entry.inside
-    .
-    ","? @entry.around) @entry.around)
-
-(list_lit
-  ((_) @entry.inside
+(list
+  ((term) @entry.inside
     .
     ","? @entry.around) @entry.around)
 
@@ -60,9 +72,8 @@
 
 (line_comment)+ @comment.around
 
-(block_comment) @comment.inside @comment.around
-
 [
+  (block_comment)
   (doc_comment)
-  (module_doc_comment)
+  (module_doc)
 ] @comment.inside @comment.around

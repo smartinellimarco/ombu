@@ -1,2 +1,2 @@
 theorem a (b : Nat) :
---                                       ^ 4
+--                                       ^ 4 eof

@@ -1,32 +1,76 @@
-(abbrev
-  name: (_) @name) @definition.function
+(declaration
+  [
+    "abbrev"
+    "def"
+    "instance"
+    "lemma"
+    "opaque"
+    "theorem"
+  ]
+  .
+  [
+    (identifier) @name
+    (universes
+      .
+      (identifier) @name)
+  ]) @definition.function
 
-(def
-  name: (_) @name) @definition.function
-
-(instance
-  name: (_) @name) @definition.function
-
-(opaque
-  name: (_) @name) @definition.function
-
-(theorem
-  name: (_) @name) @definition.function
-
-(axiom
-  name: (_) @name) @definition.constant
-
-(constant
-  name: (_) @name) @definition.constant
-
-(inductive
-  name: (_) @name) @definition.type
+(declaration
+  "axiom"
+  .
+  [
+    (identifier) @name
+    (universes
+      .
+      (identifier) @name)
+  ]) @definition.constant
 
 (structure
-  name: (_) @name) @definition.type
+  "structure"
+  .
+  [
+    (identifier) @name
+    (universes
+      .
+      (identifier) @name)
+  ]) @definition.struct
 
-(namespace
-  name: (_) @name) @definition.module
+(structure
+  "class"
+  .
+  [
+    (identifier) @name
+    (universes
+      .
+      (identifier) @name)
+  ]) @definition.interface
 
-(ctor_alt
-  name: (_) @name) @definition.constant
+(inductive
+  [
+    "coinductive"
+    "inductive"
+  ]
+  .
+  [
+    (identifier) @name
+    (universes
+      .
+      (identifier) @name)
+  ]) @definition.type
+
+(constructor
+  "|"
+  .
+  (identifier) @name) @definition.constant
+
+(structure
+  (fields
+    (field
+      (identifier) @name) @definition.field))
+
+((command
+  name: (command_name) @_name
+  .
+  (term
+    (identifier) @name)) @definition.module
+  (#eq? @_name "namespace"))

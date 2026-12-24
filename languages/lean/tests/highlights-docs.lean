@@ -22,3 +22,8 @@ def a := 1
 ^^^^^^ @comment.block.documentation
        ^^^^^^^ @markup.italic
                 ^^ @comment.block.documentation
+/-! ## A title -/
+^^^ @comment.block.documentation
+    ^^ @markup.heading.marker
+       ^^^^^^^^ @markup.heading.2
+               ^^ @comment.block.documentation
