@@ -14,6 +14,7 @@ let rec g a =
     match a with
     | Some n ->
         n
+         ^ 8
     | None ->
         0
 
@@ -23,6 +24,7 @@ let h =
 
         if z > 1 then
             return z
+                    ^ 12
         else
             return 2
     }

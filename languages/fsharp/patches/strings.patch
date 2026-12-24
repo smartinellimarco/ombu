@@ -1,0 +1,23 @@
+diff --git a/common/scanner.h b/common/scanner.h
+index 6e07a45..d9238c8 100644
+--- a/common/scanner.h
++++ b/common/scanner.h
+@@ -647,7 +647,7 @@ static inline bool is_infix_op_start(TSLexer *lexer) {
+   case '@':
+   case '$':
+     skip(lexer);
+-    return lexer->lookahead != '"';
++    return lexer->lookahead != '"' && lexer->lookahead != '@' && lexer->lookahead != '$';
+   default:
+     return false;
+   }
+@@ -1806,7 +1806,8 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+       // The lexer has advanced past @; flag so we skip the keyword chain
+       // and treat this like an infix op.
+       failed_at_sign_match = true;
+-      found_start_of_infix_op = true;
++      // `@"` starts a string, in a line of its own as any other
++      found_start_of_infix_op = lexer->lookahead != '"' && lexer->lookahead != '$';
+     }
+   }
+ 
