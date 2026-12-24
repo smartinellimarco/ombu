@@ -10,8 +10,8 @@ function B($c, $d) {
            ^^^ @parameter.around
                ^^ @parameter.around
                ^^ @parameter.inside
+                   ^ @function.inside +3
     $e = @{ f = 1 }
-    ^ @function.inside +1
             ^^^^^ @entry.around
                 ^ @entry.inside
     $g.H(1, 2)
@@ -25,8 +25,8 @@ class I {
 ^ @definition.class +3
 ^ @fold +3
       ^ @name
+        ^ @class.inside +3
     [int] $j
-    ^ @class.inside +1
     ^^^^^^^^ @definition.field
           ^^ @name
     [void] K([int] $l) { }
@@ -35,4 +35,5 @@ class I {
            ^ @name
              ^^^^^^^^ @parameter.around
              ^^^^^^^^ @parameter.inside
+                       ^^^ @function.inside
 }

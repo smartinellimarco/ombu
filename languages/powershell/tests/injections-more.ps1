@@ -1,6 +1,8 @@
 # TODO
-  ^^^^ @comment
+^^^^^^ @comment
 $a -match '^a+' -and $b -replace '[a-z]', '[b]'
-           ^^ @regex
-             ^ @regex
+^^^^^^^^^^^ @powershell
+           ^^^ @regex
+              ^^^^^^^^^^^^^^^^^^^^ @powershell
                                   ^^^^^ @regex
+                                       ^^^^^^^^ @powershell

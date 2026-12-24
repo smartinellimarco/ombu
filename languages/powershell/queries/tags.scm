@@ -1,16 +1,14 @@
-(function_statement
-  (function_name) @name) @definition.function
+(function_definition
+  name: (function_name) @name) @definition.function
 
-(class_statement
-  .
-  (simple_name) @name) @definition.class
+(class_definition
+  name: (type_identifier) @name) @definition.class
 
-(enum_statement
-  .
-  (simple_name) @name) @definition.enum
+(enum_definition
+  name: (type_identifier) @name) @definition.enum
 
-(class_method_definition
-  (simple_name) @name) @definition.method
+(method_definition
+  name: (identifier) @name) @definition.method
 
-(class_property_definition
-  (variable) @name) @definition.field
+(property_definition
+  name: (_) @name) @definition.field

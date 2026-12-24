@@ -1,40 +1,30 @@
-(function_statement
-  (script_block)? @function.inside) @function.around
+(function_definition
+  body: (_) @function.inside) @function.around
 
-(class_method_definition
-  (script_block)? @function.inside) @function.around
+(method_definition
+  body: (_) @function.inside) @function.around
 
-[
-  (class_statement)
-  (enum_statement)
-] @class.around
+(class_definition
+  body: (_) @class.inside) @class.around
 
-(class_statement
-  [
-    (class_method_definition)
-    (class_property_definition)
-  ]+ @class.inside)
-
-(enum_statement
-  (enum_member)+ @class.inside)
+(enum_definition
+  body: (_) @class.inside) @class.around
 
 (hash_entry
-  (key_expression)
-  (_) @entry.inside) @entry.around
+  value: (_) @entry.inside) @entry.around
 
-(argument_expression_list
+(array_literal
+  (_) @entry.inside @entry.around)
+
+(argument_list
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(parameter_list
+(parameters
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
-
-((class_method_parameter) @parameter.inside
-  .
-  ","? @parameter.around) @parameter.around
 
 (comment) @comment.inside
 

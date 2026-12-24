@@ -1,31 +1,36 @@
-; From nvim-treesitter (Apache-2.0).
-
 [
-  (class_method_definition)
-  (function_statement)
-  (script_block_expression)
+  (command
+    (block))
+  (function_definition)
+  (method_definition)
+  (parenthesized_expression
+    (block))
 ] @local.scope
 
-(script_parameter
-  (variable) @local.definition.variable.parameter)
+(argument_list
+  (block) @local.scope)
 
-(class_method_parameter
-  (variable) @local.definition.variable.parameter)
+(hash_entry
+  value: (block) @local.scope)
 
-(assignment_expression
-  (left_assignment_expression
-    (logical_expression
-      (bitwise_expression
-        (comparison_expression
-          (additive_expression
-            (multiplicative_expression
-              (format_expression
-                (range_expression
-                  (array_literal_expression
-                    (unary_expression
-                      (variable) @local.definition.variable)))))))))))
+(assignment
+  right: (block) @local.scope)
+
+(parameter
+  name: (_) @local.definition.variable.parameter)
+
+(assignment
+  left: (variable) @local.definition.variable)
+
+(assignment
+  left: (cast_expression
+    value: (variable) @local.definition.variable))
+
+(assignment
+  left: (array_literal
+    (variable) @local.definition.variable))
 
 (foreach_statement
-  (variable) @local.definition.variable)
+  variable: (variable) @local.definition.variable)
 
 (variable) @local.reference

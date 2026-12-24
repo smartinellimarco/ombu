@@ -1,36 +1,101 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
-; The patterns of switch -regex, -match, -replace and -split
+; What has escapes that aren't of its language is one text
 ((switch_statement
-  (switch_parameters
-    (switch_parameter) @_parameter)
-  (switch_body
-    (switch_clauses
-      (switch_clause
-        (switch_clause_condition) @injection.content))))
+  (command_parameter) @_parameter
+  body: (switch_body
+    (switch_clause
+      condition: (_
+        (string_content) @injection.content))))
   (#match? @_parameter "(?i)^-regex$")
-  (#match? @injection.content "^[\"'].*[\"']$")
-  (#set! injection.include-children)
-  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.combined "parent")
   (#set! injection.language "regex"))
 
-((comparison_expression
-  (comparison_operator) @_operator
-  (additive_expression
-    (multiplicative_expression
-      (format_expression
-        (range_expression
-          (array_literal_expression
-            .
-            (unary_expression
-              (string_literal
-                [
-                  (expandable_string_literal)
-                  (verbatim_string_characters)
-                ] @injection.content))))))))
+((binary_expression
+  operator: (operator) @_operator
+  right: [
+    (_
+      (string_content) @injection.content)
+    (array_literal
+      .
+      (_
+        (string_content) @injection.content))
+  ])
   (#match? @_operator "(?i)^-[ci]?(match|notmatch|replace|split)$")
-  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.combined "parent")
   (#set! injection.language "regex"))
+
+; [regex]::Match($a, 'b'), and the ones of its kind
+((invocation_expression
+  object: (type_literal) @_type
+  member: (identifier) @_name
+  arguments: (argument_list
+    .
+    (_)
+    .
+    (_
+      (string_content) @injection.content)))
+  (#match? @_type "(?i)^\\[(System\\.Text\\.RegularExpressions\\.)?regex\\]$")
+  (#match? @_name "(?i)^(IsMatch|Match|Matches|Replace|Split)$")
+  (#set! injection.combined "parent")
+  (#set! injection.language "regex"))
+
+; [regex]'a'
+((cast_expression
+  type: (type_literal) @_type
+  value: (_
+    (string_content) @injection.content))
+  (#match? @_type "(?i)^\\[(System\\.Text\\.RegularExpressions\\.)?regex\\]$")
+  (#set! injection.combined "parent")
+  (#set! injection.language "regex"))
+
+; {"a": 1} | ConvertFrom-Json
+((pipeline
+  .
+  (_
+    (string_content) @injection.content)
+  .
+  "|"
+  .
+  (command
+    name: (command_name) @_name))
+  (#match? @_name "(?i)^ConvertFrom-Json$")
+  (#set! injection.combined "parent")
+  (#set! injection.language "json"))
+
+; Add-Type @" … "@ is of C#
+((command
+  name: (command_name) @_name
+  [
+    (here_string
+      (string_content) @injection.content)
+    (verbatim_here_string
+      (string_content) @injection.content)
+  ])
+  (#match? @_name "(?i)^Add-Type$")
+  (#set! injection.combined "parent")
+  (#set! injection.language "c-sharp"))
+
+; What is put in reads as a word
+(string
+  [
+    (braced_variable)
+    (sub_expression)
+    (variable)
+  ] @injection.word)
+
+(here_string
+  [
+    (braced_variable)
+    (sub_expression)
+    (variable)
+  ] @injection.word)
+
+; `" is a " in what is of another language
+((escape_sequence) @injection.escape
+  (#match? @injection.escape "^`[^a-zA-Z0-9\n]"))
+
+; and a `n breaks its line
+((escape_sequence) @injection.break
+  (#match? @injection.break "^`[nr]$"))

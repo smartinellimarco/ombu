@@ -1,22 +1,28 @@
-; From nvim-treesitter (Apache-2.0).
-
 [
   (argument_list)
   (array_expression)
-  (class_method_definition)
-  (class_statement)
+  (attribute)
+  (block)
+  (class_body)
   (command)
-  (enum_statement)
-  (function_statement)
-  (hash_literal_expression)
-  (param_block)
+  (enum_body)
+  (hash_literal)
+  (index_expression)
+  (invocation_expression)
+  (member_expression)
+  (parameters)
   (parenthesized_expression)
-  (pipeline_chain)
-  (script_block_expression)
-  (statement_block)
+  (pipeline)
   (sub_expression)
   (switch_body)
+  (ternary_expression)
 ] @indent
+
+(assignment
+  right: (binary_expression) @indent)
+
+(hash_entry
+  value: (binary_expression) @indent)
 
 [
   ")"
@@ -26,5 +32,8 @@
 
 [
   (comment)
-  (string_literal)
+  (here_string)
+  (string)
+  (verbatim_here_string)
+  (verbatim_string)
 ] @opaque
