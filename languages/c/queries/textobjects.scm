@@ -6,6 +6,9 @@
 (preproc_function_def
   value: (_)? @function.inside) @function.around
 
+(macro_definition
+  body: (_) @function.inside) @function.around
+
 (struct_specifier
   body: (_)? @class.inside) @class.around
 

@@ -45,17 +45,8 @@
   (identifier) @attribute)
 
 (semantics
-  (call_expression
-    function: (identifier) @attribute))
-
-(semantics
   (argument_list
     (identifier) @constant))
-
-(semantics
-  (call_expression
-    arguments: (argument_list
-      (identifier) @constant)))
 
 ; In a struct the grammar takes it for the width of a field
 

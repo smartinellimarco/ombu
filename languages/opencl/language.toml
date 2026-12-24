@@ -7,6 +7,6 @@ servers = ["clangd"]
 
 [grammar]
 name = "opencl"
-git = "https://github.com/lefp/tree-sitter-opencl"
-rev = "8e1d24a57066b3cd1bb9685bbc1ca9de5c1b78fb"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-c"
+rev = "f3202ac4f1041e0b0a2b908147d5dd0e951da7b1"
 license = "MIT"

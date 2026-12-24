@@ -5,6 +5,9 @@
 
 (preproc_function_def name: (identifier) @name) @definition.function
 
+(macro_definition
+  macro: (_) @name) @definition.function
+
 (preproc_def name: (identifier) @name) @definition.constant
 
 (type_definition

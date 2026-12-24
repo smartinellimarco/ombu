@@ -2,6 +2,7 @@
 
 [
   (preproc_params)
+  (preproc_rest)
   (preproc_defined "(")
   (argument_list)
   (attribute_specifier)

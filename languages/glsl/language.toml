@@ -12,6 +12,6 @@ servers = ["glsl_analyzer", "glsld"]
 
 [grammar]
 name = "glsl"
-git = "https://github.com/tree-sitter-grammars/tree-sitter-glsl"
-rev = "24a6c8ef698e4480fecf8340d771fbcb5de8fbb4"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-c"
+rev = "f3202ac4f1041e0b0a2b908147d5dd0e951da7b1"
 license = "MIT"

@@ -1,4 +1,8 @@
 ; inherits: c
 
-(task_definition
-  (identifier) @name) @definition.function
+[
+  (subroutine_definition
+    name: (identifier) @name)
+  (task_definition
+    name: (identifier) @name)
+] @definition.function

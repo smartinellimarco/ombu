@@ -1,4 +1,4 @@
-; inherits: _c
+; inherits: c
 ; From nvim-treesitter (Apache-2.0).
 
 ((identifier) @variable.builtin
@@ -16,8 +16,19 @@
 
 ; Functions
 
-(overload_declarator
-  name: _ @function)
+(operator_name) @function
+
+(function_declarator
+  declarator: (template_function
+    name: (identifier) @function))
+
+(call_expression
+  function: (template_function
+    name: (identifier) @function))
+
+(parameter_declaration
+  declarator: (reference_declarator
+    declarator: (identifier) @variable.parameter))
 
 (llvm_identifier) @function.builtin
 
@@ -45,8 +56,6 @@
 
 ; Keywords
 
-"__regcall" @attribute
-
 [
   "export"
   "noinline"
@@ -65,6 +74,7 @@
 [
   "delete"
   "new"
+  "operator"
 ] @keyword.operator
 
 [
@@ -87,8 +97,11 @@
 
 ; Signs
 
-(foreach_statement
-  range_operator: _ @operator)
+(foreach_range
+  "..." @operator)
+
+(foreach_range
+  name: (identifier) @variable)
 
 [
   (short_vector

@@ -94,8 +94,16 @@
 (preproc_function_def
   name: (identifier) @function.macro)
 
-((identifier) @function.macro
-  (#has-parent? @function.macro "macro_type_specifier"))
+[
+  (enum_specifier
+    macro: (identifier) @function.macro)
+  (macro_type_specifier
+    name: (identifier) @function.macro)
+]
+
+(macro_type_specifier
+  name: (identifier) @keyword.operator
+  (#any-of? @keyword.operator "__typeof" "__typeof__" "typeof" "typeof_unqual"))
 
 ; The preprocessor
 
@@ -332,3 +340,21 @@
   "{"
   "}"
 ] @punctuation.bracket
+
+; `EXPORT int a NOINLINE`, `int WINAPI a()`
+(ms_call_modifier) @attribute
+
+(macro_modifier
+  name: (identifier) @attribute)
+
+; `foreach (a, b) { }` and `TEST(a) { }`
+(macro_statement
+  macro: [
+    (identifier) @function.macro
+    (call_expression
+      function: (identifier) @function.macro)
+  ])
+
+(macro_definition
+  macro: (call_expression
+    function: (identifier) @function.macro))

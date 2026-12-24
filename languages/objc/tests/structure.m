@@ -17,13 +17,13 @@
 ^ @fold +4
            ^^^^^^ @name
 @property (nonatomic) double side;
+^ @class.inside +1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.field
                              ^^^^ @name
 @property (nonatomic, copy) NSString *name;
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.field
                                       ^^^^ @name
 - (double)area;
-^^^^^^^^^^^^^^^ @class.inside
 @end
 
 @implementation Square

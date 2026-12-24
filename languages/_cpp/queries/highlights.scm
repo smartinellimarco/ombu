@@ -140,31 +140,17 @@
 
 ; What makes and what destroys
 
-((class_specifier
-  name: (type_identifier) @_class
-  body: (field_declaration_list
-    [
-      (function_definition
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-      (declaration
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-    ]))
-  (#eq? @_class @constructor))
-
-((struct_specifier
-  name: (type_identifier) @_class
-  body: (field_declaration_list
-    [
-      (function_definition
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-      (declaration
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-    ]))
-  (#eq? @_class @constructor))
+; What has no type before its name is a constructor
+[
+  (declaration
+    !type
+    declarator: (function_declarator
+      declarator: (identifier) @constructor))
+  (function_definition
+    !type
+    declarator: (function_declarator
+      declarator: (identifier) @constructor))
+]
 
 ((function_declarator
   declarator: (qualified_identifier

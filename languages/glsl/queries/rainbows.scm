@@ -1,8 +1,8 @@
 ; inherits: c
 ; From Helix (MPL-2.0).
 
-(layout_qualifiers) @rainbow.scope
-
 [
-  (function_definition "(")
+  (array_type_specifier)
+  (layout_qualifiers)
+  (subroutine_specifier)
 ] @rainbow.scope

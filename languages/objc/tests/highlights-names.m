@@ -7,7 +7,7 @@
               ^^^^^^ @namespace
 
 @class Session, Token;
- ^^^^^ @keyword.storage.type
+^^^^^^ @keyword.storage.type
        ^^^^^^^ @type
                 ^^^^^ @type
 
@@ -80,9 +80,9 @@
                                         ^ @operator
                                           ^^^^ @variable.parameter
 - (void)reload;
-^ @keyword.function
+^ @operator
    ^^^^ @type.builtin
-        ^^^^^^ @function.method
+        ^^^^^^ @variable
 
 @end
 ^^^^ @keyword.storage.type
@@ -180,7 +180,7 @@
                                           ^^^^^^^ @function.method
                                                      ^ @constant.numeric.integer
                                                           ^^^^^ @variable
-                                                                   ^^^^ @string
+                                                                  ^^^^^ @string
                                                                        ^^ @constant.character.escape
                                                                          ^ @string
     });
@@ -194,7 +194,7 @@
                             ^^^^^ @variable.other.member
         NSLog(@"%@ %d", item, YES);
         ^^^^^ @function
-               ^^^^^^^ @string
+              ^^^^^^^^ @string
                         ^^^^ @variable
                               ^^^ @constant.builtin.boolean
     }
@@ -207,10 +207,10 @@
       ^^^^^^ @keyword.control.exception
               ^^^^^^^^^^^ @type
                           ^ @operator
-                           ^^^^^^^ @variable
+                           ^^^^^^^ @variable.parameter
         @throw problem;
         ^^^^^^ @keyword.control.exception
-               ^^^^^^^ @variable
+               ^^^^^^^ @variable.parameter
     } @finally {
       ^^^^^^^^ @keyword.control.exception
         SEL action = @selector(store:didLoad:);
@@ -228,9 +228,9 @@
                      ^ @operator
                       ^^^ @variable
                           ^ @operator
-                               ^^^ @string
+                              ^^^^ @string
                                      ^^^ @constant.builtin.boolean
-                                           ^^^ @string
+                                          ^^^^ @string
                                                  ^^^^^^ @type
                                                         ^^^^ @function.method
     }
@@ -240,7 +240,7 @@
         ^^ @keyword.control.conditional
             ^^^^^^^^^^ @keyword.operator
                        ^^^ @constant
-                           ^^^^ @constant
+                           ^^^^ @constant.numeric.float
                                  ^ @operator
             const char *type = @encode(int);
             ^^^^^ @keyword.storage.modifier
@@ -277,7 +277,7 @@ typedef void (^Handler)(BOOL done);
                         ^^^^ @type.builtin
                              ^^^^ @variable.parameter
 FOUNDATION_EXPORT NSString *const StoreName;
-^^^^^^^^^^^^^^^^^ @keyword.storage.modifier
+^^^^^^^^^^^^^^^^^ @attribute
                   ^^^^^^^^ @type
                            ^ @operator
                             ^^^^^ @keyword.storage.modifier
@@ -313,8 +313,8 @@ void run(Handler handler) NS_AVAILABLE(10_8, 6_0);
          ^^^^^^^ @type
                  ^^^^^^^ @variable.parameter
                           ^^^^^^^^^^^^ @attribute
-                                       ^^^^ @constant
-                                             ^^^ @constant
+                                       ^^^^ @constant.numeric.integer
+                                             ^^^ @constant.numeric.integer
 /// what it does
 ^^^^^^^^^^^^^^^^ @comment.line.documentation
 /* one */

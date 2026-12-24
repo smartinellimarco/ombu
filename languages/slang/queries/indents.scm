@@ -1,47 +1,15 @@
-; inherits: c
+; inherits: hlsl
 
 [
-  (extension_specifier)
-  (interface_specifier)
-] @indent
-; From Helix (MPL-2.0).
-
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
-[
-  (condition_clause)
-  (subscript_argument_list)
-  (template_argument_list)
-  (template_parameter_list)
-  (requirement_seq)
+  (accessor_list)
+  (asm_block)
 ] @indent
 
-(template_argument_list
-  ">" @outdent)
+; The conditions of a type go one level in from its start
+((_
+  (where_clause) @indent) @anchor
+  (#not-same-line? @anchor @indent))
 
-(template_parameter_list
-  ">" @outdent)
-
-((for_range_loop
+((for_in_statement
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "compound_statement"))
-
-([
-  (condition_clause
-    .
-    (_) @anchor)
-  (template_argument_list
-    .
-    (_) @anchor)
-  (template_parameter_list
-    .
-    (_) @anchor)
-] @align
-  (#same-line? @align @anchor))
-
-(function_definition
-  (field_initializer_list) @indent) @anchor
-
-(access_specifier) @outdent
-
-(raw_string_literal) @opaque

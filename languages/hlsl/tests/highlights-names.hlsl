@@ -144,3 +144,10 @@ void compute(uint3 id : SV_DispatchThreadID, inout float value, out half other) 
                                       ^^ @operator
                                          ^ @variable
 }
+static const float inf = 1.#INF;
+^^^^^^ @keyword.storage.modifier
+       ^^^^^ @keyword.storage.modifier
+             ^^^^^ @type.builtin
+                   ^^^ @variable
+                       ^ @operator
+                         ^^^^^^ @constant.numeric.float

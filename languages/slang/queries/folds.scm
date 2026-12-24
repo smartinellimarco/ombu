@@ -1,24 +1,14 @@
-; inherits: c
-; From Helix (MPL-2.0).
-
+; inherits: hlsl
 ; From nvim-treesitter (Apache-2.0).
 
 [
-  (catch_clause)
-  (class_specifier)
-  (declaration_list)
-  (for_range_loop)
-  (lambda_expression)
-  (namespace_definition)
-  (requires_expression)
-  (template_declaration)
-  (try_statement)
-] @fold
-
-[
+  (accessor_list)
+  (asm_block)
+  (do_catch_statement)
   (extension_specifier)
+  (for_in_statement)
+  (function_declaration)
   (init_declaration)
   (interface_specifier)
-  (property_declaration)
-  (subscript_declaration)
+  (target_switch_statement)
 ] @fold

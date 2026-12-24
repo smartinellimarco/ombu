@@ -4,6 +4,6 @@ indent = { width = 4, unit = "    " }
 
 [grammar]
 name = "ispc"
-git = "https://github.com/tree-sitter-grammars/tree-sitter-ispc"
-rev = "ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-c"
+rev = "f3202ac4f1041e0b0a2b908147d5dd0e951da7b1"
 license = "MIT"

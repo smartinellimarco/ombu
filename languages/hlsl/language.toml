@@ -8,6 +8,6 @@ formatter = { command = "clang-format", args = ["--assume-filename=a.hlsl"] }
 
 [grammar]
 name = "hlsl"
-git = "https://github.com/tree-sitter-grammars/tree-sitter-hlsl"
-rev = "bab9111922d53d43668fabb61869bec51bbcb915"
+git = "https://github.com/tree-sitter/tree-sitter-cpp"
+rev = "c009222808634c1014f82438d4883753516a2c24"
 license = "MIT"

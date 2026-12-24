@@ -1,389 +1,74 @@
-; inherits: c
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+; inherits: hlsl
+; From nvim-treesitter (Apache-2.0).
 
-(this) @variable.builtin
+; Names
 
-((identifier) @variable.other.member
-  (#match? @variable.other.member "^m_"))
+(function_declaration
+  name: (identifier) @function)
 
-; Names of spaces
+(hinted_declarator
+  name: (identifier) @variable)
 
-(namespace_identifier) @namespace
+(field_declaration
+  (hinted_declarator
+    name: (identifier) @variable.other.member))
 
-((namespace_identifier) @type
-  (#match? @type "^[A-Z]"))
+(property_declaration
+  name: (identifier) @variable.other.member)
 
-(using_declaration
-  "namespace"
-  [
-    (identifier) @namespace
-    (qualified_identifier
-      name: (identifier) @namespace)
-  ])
-
-(namespace_alias_definition
-  (nested_namespace_specifier
-    (namespace_identifier) @namespace))
-
-; Types
-
-(concept_definition
-  name: (identifier) @type)
-
-(type_parameter_declaration
-  (type_identifier) @type.parameter)
-
-(optional_type_parameter_declaration
-  name: (type_identifier) @type.parameter)
-
-(variadic_type_parameter_declaration
-  (type_identifier) @type.parameter)
-
-(template_template_parameter_declaration
-  (type_parameter_declaration
-    (type_identifier) @type.parameter))
-
-((qualified_identifier
-  name: (identifier) @type.enum.variant)
-  (#match? @type.enum.variant "^[A-Z]"))
-
-; Parameters
-
-(parameter_declaration
-  declarator: (reference_declarator
-    (identifier) @variable.parameter))
-
-(optional_parameter_declaration
-  declarator: (identifier) @variable.parameter)
-
-(optional_parameter_declaration
-  declarator: (_
-    [
-      declarator: (identifier) @variable.parameter
-      (identifier) @variable.parameter
-    ]))
-
-(variadic_parameter_declaration
-  declarator: (variadic_declarator
-    (identifier) @variable.parameter))
-
-(variadic_parameter_declaration
-  declarator: (reference_declarator
-    (variadic_declarator
-      (identifier) @variable.parameter)))
-
-; Functions
-
-(call_expression
-  function: (qualified_identifier
-    name: (identifier) @function))
-
-(call_expression
-  function: (qualified_identifier
-    name: (qualified_identifier
-      name: (identifier) @function)))
-
-(call_expression
-  function: (qualified_identifier
-    name: (qualified_identifier
-      name: (qualified_identifier
-        name: (identifier) @function))))
-
-(call_expression
-  function: (template_function
-    name: (identifier) @function))
-
-(call_expression
-  function: (qualified_identifier
-    name: (template_function
-      name: (identifier) @function)))
-
-(call_expression
-  function: (qualified_identifier
-    name: (qualified_identifier
-      name: (template_function
-        name: (identifier) @function))))
-
-(template_method
-  name: (field_identifier) @function.method)
-
-(function_declarator
-  declarator: (field_identifier) @function.method)
-
-(function_declarator
-  declarator: (qualified_identifier
-    name: (identifier) @function))
-
-(function_declarator
-  declarator: (qualified_identifier
-    name: (qualified_identifier
-      name: (identifier) @function)))
-
-(function_declarator
-  declarator: (qualified_identifier
-    name: (qualified_identifier
-      name: (qualified_identifier
-        name: (identifier) @function))))
-
-(function_declarator
-  declarator: (template_function
-    name: (identifier) @function))
-
-(operator_name) @function
-
-(operator_name
-  "operator" @keyword)
-
-(operator_cast
-  "operator" @keyword)
-
-; What makes and what destroys
-
-((class_specifier
-  name: (type_identifier) @_class
-  body: (field_declaration_list
-    [
-      (function_definition
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-      (declaration
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-    ]))
-  (#eq? @_class @constructor))
-
-((struct_specifier
-  name: (type_identifier) @_class
-  body: (field_declaration_list
-    [
-      (function_definition
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-      (declaration
-        declarator: (function_declarator
-          declarator: (identifier) @constructor))
-    ]))
-  (#eq? @_class @constructor))
-
-((function_declarator
-  declarator: (qualified_identifier
-    scope: (namespace_identifier) @_class
-    name: (identifier) @constructor))
-  (#eq? @_class @constructor))
-
-(destructor_name
-  "~" @operator
-  (identifier) @constructor)
-
-(new_expression
-  type: (type_identifier) @constructor)
-
-(field_initializer
-  (field_identifier) @variable.other.member)
-
-(using_declaration
-  (qualified_identifier
-    name: (identifier) @type)
-  (#match? @type "^[A-Z]"))
-
-; Literals
-
-(raw_string_literal) @string
-
-(raw_string_delimiter) @label
-
-(user_defined_literal
-  (literal_suffix) @type)
-
-; Keywords
-
-[
-  "asm"
-  "concept"
-  "requires"
-  "static_assert"
-  "using"
-] @keyword
-
-[
-  "alignof"
-  "decltype"
-  "delete"
-  "new"
-] @keyword.operator
-
-((template_function
-  name: (identifier) @keyword.operator)
-  (#any-of? @keyword.operator "const_cast" "dynamic_cast" "reinterpret_cast" "static_cast"))
-
-[
-  "and"
-  "and_eq"
-  "bitand"
-  "bitor"
-  "compl"
-  "not"
-  "not_eq"
-  "or"
-  "or_eq"
-  "xor"
-  "xor_eq"
-] @keyword.operator
-
-[
-  "class"
-  "namespace"
-  "template"
-  "typename"
-] @keyword.storage.type
-
-[
-  "consteval"
-  "constexpr"
-  "constinit"
-  "explicit"
-  "friend"
-  "inline"
-  "mutable"
-  "virtual"
-  (access_specifier)
-  (lambda_specifier)
-  (virtual_specifier)
-] @keyword.storage.modifier
-
-(default_method_clause
-  "default" @keyword.storage.modifier)
-
-(delete_method_clause
-  "delete" @keyword.storage.modifier)
-
-(pure_virtual_clause) @constant.builtin
-
-[
-  "catch"
-  "noexcept"
-  "throw"
-  "try"
-] @keyword.control.exception
-
-"co_await" @keyword.control
-
-[
-  "co_return"
-  "co_yield"
-] @keyword.control.return
-
-[
-  "import"
-  "export"
-  "module"
-] @keyword.control.import
-
-; Signs
-
-[
-  "\"\""
-  "->*"
-  ".*"
-  "<=>"
-  "[]"
-  "()"
-] @operator
-
-(template_argument_list
-  [
-    "<"
-    ">"
-  ] @punctuation.bracket)
-
-(template_parameter_list
-  [
-    "<"
-    ">"
-  ] @punctuation.bracket)
-
-; What Slang adds: interfaces, extensions, properties and what a shader says of its data
-[
-  "__exported"
-  "import"
-] @keyword.control.import
-
-(import_statement
-  (identifier) @namespace)
+(accessor_parameter
+  (identifier) @variable.parameter)
 
 (module_name
   (identifier) @namespace)
 
-"__init" @constructor
+(import_declaration
+  name: (string_literal) @string.special.path)
+
+(module_declaration
+  name: (string_literal) @string.special.path)
+
+(intrinsic_statement
+  (string_literal) @string.special)
+
+; Types
+
+(generic_parameter
+  name: (type_identifier) @type.parameter)
+
+(generic_parameter
+  name: (identifier) @constant)
 
 [
-  "__subscript"
-  "get"
-  "set"
-] @keyword.function
-
-[
-  "associatedtype"
-  "cbuffer"
-  "extension"
-  "interface"
-  "property"
-  "let"
-  "var"
-  "where"
-] @keyword.storage.type
-
-"module" @keyword.storage.type
-
-[
-  (qualifiers)
-  "centroid"
-  "column_major"
-  "dyn"
-  "globallycoherent"
-  "groupshared"
-  "in"
-  "inout"
-  "linear"
-  "nointerpolation"
-  "noperspective"
-  "out"
-  "row_major"
-  "sample"
-  "shared"
-  "snorm"
-  "some"
-  "uniform"
-  "unorm"
-  "point"
-  "line"
-  "triangle"
-  "lineadj"
-  "triangleadj"
-] @keyword.storage.modifier
-
-(discard_statement) @keyword.control.return
-
-[
-  "as"
-  "is"
-] @keyword.operator
-
-"This" @type.builtin
-
-[
-  (interface_requirements
-    (identifier) @type)
-  (binary_expression
-    [
-      "as"
-      "is"
-    ]
-    right: (identifier) @type)
+  (extension_specifier
+    parameters: (template_argument_list
+      (type_descriptor
+        type: (type_identifier) @type.parameter)))
+  (function_declaration
+    type_parameters: (template_argument_list
+      (type_descriptor
+        type: (type_identifier) @type.parameter)))
+  (function_declarator
+    declarator: (template_function
+      arguments: (template_argument_list
+        (type_descriptor
+          type: (type_identifier) @type.parameter))))
+  (struct_specifier
+    name: (template_type
+      arguments: (template_argument_list
+        (type_descriptor
+          type: (type_identifier) @type.parameter))))
 ]
 
-(property_declaration
-  (identifier) @variable.other.member)
+((type_identifier) @type.builtin
+  (#any-of? @type.builtin "Array" "Conditional" "DifferentialPair" "Optional" "ParameterBlock" "Ptr" "String" "This"
+    "Tuple"))
+
+((identifier) @type.builtin
+  (#eq? @type.builtin "This"))
+
+((identifier) @constant.builtin
+  (#any-of? @constant.builtin "none" "nullptr"))
 
 ((call_expression
   function: (identifier) @function.builtin)
@@ -425,35 +110,93 @@
     "WriteSamplerFeedbackLevel"))
 
 ((call_expression
-  function: (identifier) @type.builtin)
-  (#match? @type.builtin "^(bool|double|float|half|int|uint)([1-4](x[1-4])?)?$"))
+  function: (identifier) @function.builtin)
+  (#any-of? @function.builtin "bwd_diff" "detach" "diffPair" "fwd_diff" "makeTuple" "updateDiff" "updatePair"
+    "updatePrimal"))
 
-((type_identifier) @type.builtin
-  (#match? @type.builtin "^(bool|double|float|half|int|uint)([1-4](x[1-4])?)?$"))
+; Keywords
 
-; [shader("vertex")], and : SV_Position
-(semantics
-  ":" @punctuation.delimiter)
+[
+  "__exported"
+  "__include"
+  "implementing"
+  "import"
+  "module"
+] @keyword.control.import
 
-; The braces of a property are read apart
-((compound_statement) @punctuation.bracket
-  (#any-of? @punctuation.bracket "{" "}"))
+[
+  "__init"
+  "__subscript"
+  "func"
+  "get"
+  "ref"
+  "set"
+] @keyword.function
 
-(hlsl_attribute
-  [
-    "["
-    "]"
-  ] @attribute)
+[
+  "__constraint"
+  "__extension"
+  "__generic"
+  "associatedtype"
+  "extension"
+  "interface"
+  "let"
+  "property"
+  "type_param"
+  "typealias"
+  "var"
+  "where"
+] @keyword.storage.type
 
-(hlsl_attribute
-  [
-    (identifier) @attribute
-    (call_expression
-      function: (identifier) @attribute)
-  ])
+[
+  "__implicit_conversion"
+  "dyn"
+  "internal"
+  "no_diff"
+  "optional"
+  "override"
+  "private"
+  "public"
+  "some"
+] @keyword.storage.modifier
 
-(semantics
-  (identifier) @attribute)
+[
+  "as"
+  "each"
+  "expand"
+  "is"
+] @keyword.operator
 
-((identifier) @variable.builtin
-  (#match? @variable.builtin "^SV_"))
+[
+  "throws"
+  "try"
+] @keyword.control.exception
+
+[
+  "__stage_switch"
+  "__target_switch"
+] @keyword.control.conditional
+
+"defer" @keyword.control
+
+(for_in_statement
+  "in" @keyword.control.repeat)
+
+(do_catch_statement
+  "do" @keyword.control.exception)
+
+[
+  "__intrinsic_asm"
+  "spirv_asm"
+] @keyword
+
+; Signs
+
+"=>" @operator
+
+(type_constraint
+  "==" @operator)
+
+(_
+  requirement: _
+  "&" @operator)

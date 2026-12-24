@@ -38,6 +38,7 @@
   (parenthesized_expression)
   (preproc_defined "(")
   (preproc_params)
+  (preproc_rest)
   (raw_string_literal)
   (requirement_seq)
   (requires_clause "(")

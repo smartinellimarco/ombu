@@ -1,3 +1,6 @@
 ; inherits: c
 
-(task_definition) @local.scope
+[
+  (subroutine_definition)
+  (task_definition)
+] @local.scope

@@ -1,10 +1,47 @@
-// What the grammar leaves out: where a buffer is, the macros Unity writes its buffers with, and the
-// samplers, techniques and passes of the effects of Direct3D 9. And that a function or a statement has as
-// many attributes as it wants.
-module.exports = grammar(upstream, {
+// inherits: _cpp
+// https://learn.microsoft.com/windows/win32/direct3dhlsl/dx-graphics-hlsl-reference
+//
+// Where a buffer is, the macros Unity writes its buffers with, and the samplers, techniques and passes of the
+// effects of Direct3D 9.
+
+const QUALIFIERS = [
+  "centroid", "column_major", "globallycoherent", "groupshared", "line", "lineadj", "linear", "nointerpolation",
+  "noperspective", "point", "precise", "row_major", "sample", "shared", "snorm", "triangle", "triangleadj", "uniform",
+  "unorm",
+];
+
+const WITH_ATTRIBUTES = [
+  "do_statement", "for_statement", "if_statement", "switch_statement", "while_statement",
+];
+
+const with_names = names =>
+  Object.fromEntries(
+    ["_assignment_left_expression", "_declarator", "expression"].map(rule => [
+      rule,
+      ($, original) => choice(original, alias(choice(...names), $.identifier)),
+    ]),
+  );
+
+module.exports = grammar(with_cpp_macros(upstream), {
   name: "hlsl",
 
-  conflicts: ($, original) => original.concat([[$.hlsl_attribute, $.subscript_designator]]),
+  conflicts: ($, original) => [
+    ...original,
+    [$._declarator, $.qualifiers],
+    [$.expression, $.explicit_object_parameter_declaration],
+    [$.expression, $.qualifiers],
+    [$.expression, $.semantics],
+    [$.subscript_designator, $.hlsl_attribute],
+    [
+      $.declaration, $._declaration_specifiers, $.if_statement, $.switch_statement, $.while_statement,
+      $.do_statement, $.for_statement,
+    ],
+    [
+      $.declaration, $._declaration_specifiers, $.if_statement, $.switch_statement, $.while_statement,
+      $.do_statement, $.for_statement, $.operator_cast_definition, $.operator_cast_declaration,
+      $.constructor_or_destructor_definition,
+    ],
+  ],
 
   rules: {
     _top_level_item: ($, original) => choice(original, $.cbuffer_specifier, $.technique_definition),
@@ -31,28 +68,56 @@ module.exports = grammar(upstream, {
           ),
         ),
       ),
-
     macro_buffer: $ => seq(repeat($._field_declaration_list_item), "CBUFFER_END"),
 
-    // `: POSITION` and `: register(b0)`
+    // They go before a type, and not after it as `const` does
+    _modifiers: ($, original) => repeat1(choice(original.content, "in", "inout", "out", $.hlsl_attribute, $.qualifiers)),
+    qualifiers: _ => choice(...QUALIFIERS),
+
+    // `float4 a : POSITION`, `Texture2D a : register(t0) : packoffset(c0)`
     semantics: $ => prec.right(repeat1(seq(":", $.identifier, optional($.argument_list)))),
+    _function_declarator_seq: ($, original) => prec.right(seq(original, optional($.semantics))),
+    parameter_declaration: ($, original) => prec.right(seq(original, optional($.semantics))),
+    declaration: ($, original) =>
+      choice(
+        original,
+        seq(
+          $._declaration_specifiers,
+          field("declarator", $._declarator),
+          $.semantics,
+          repeat(seq(",", field("declarator", $._declarator), optional($.semantics))),
+          ";",
+        ),
+      ),
 
-    function_definition: ($, original) => seq(repeat($.hlsl_attribute), original.members[1]),
+    // There are no pointers to a member, so in `(int a::` nothing is one
+    _abstract_declarator: (_, original) =>
+      choice(...original.members.filter(it => it.value !== "qualified_identifier")),
 
-    if_statement: ($, original) => seq(repeat($.hlsl_attribute), original.members[1]),
+    // `RWTexture2D<unorm float4>`
+    type_descriptor: ($, original) =>
+      change_inside(original, it => (it.name === "type_qualifier" ? choice(it, $.qualifiers) : it)),
 
-    for_statement: ($, original) => seq(repeat($.hlsl_attribute), original.members[1]),
+    // `sample` and `point` are words of the language only before a type
+    ...with_names(["line", "point", "sample", "shared", "triangle"]),
 
-    while_statement: ($, original) => seq(repeat($.hlsl_attribute), original),
+    // `[numthreads(8, 8, 1)]`, `[unroll]`, `[a, b]`
+    hlsl_attribute: $ => seq("[", $.expression, repeat(seq(",", $.expression)), "]"),
+    ...Object.fromEntries(
+      WITH_ATTRIBUTES.map(name => [name, ($, original) => seq(repeat($.hlsl_attribute), original)]),
+    ),
 
-    do_statement: ($, original) => seq(repeat($.hlsl_attribute), original),
-
-    switch_statement: ($, original) => seq(repeat($.hlsl_attribute), original),
+    _non_case_statement: ($, original) => choice(original, $.discard_statement),
+    discard_statement: _ => seq("discard", ";"),
 
     // `sampler s = sampler_state { MipFilter = LINEAR; };`
-    _expression_not_binary: ($, original) => choice(original, $.sampler_state, $.compile_expression),
+    _expression_not_binary: ($, original) => choice(original, $.compile_expression, $.sampler_state),
 
     sampler_state: $ => seq("sampler_state", $.state_list),
+
+    // `1.#INF`
+    number_literal: (_, original) =>
+      token(choice(original.content, /[0-9]+\.[0-9]*#(IND|INF|QNAN|SNAN)[fFhHlL]?/)),
 
     state_list: $ => seq("{", repeat($.state_assignment), "}"),
 

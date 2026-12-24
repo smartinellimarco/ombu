@@ -1,59 +1,23 @@
-; inherits: c
-; From Helix (MPL-2.0).
+; inherits: hlsl
 
 [
-  (class_specifier)
-  (for_range_loop)
-  (lambda_expression)
-  (namespace_definition)
-  (template_declaration)
+  (accessor)
+  (extension_specifier)
+  (function_declaration)
+  (init_declaration)
+  (interface_specifier)
 ] @local.scope
 
-(parameter_declaration
-  declarator: (reference_declarator
-    (identifier) @local.definition.variable.parameter))
+(function_declaration
+  parameters: (parameter_list
+    (parameter_declaration
+      declarator: (identifier) @local.definition.variable.parameter)))
 
-(optional_parameter_declaration
-  declarator: (identifier) @local.definition.variable.parameter)
+(accessor_parameter
+  (identifier) @local.definition.variable.parameter)
 
-(variadic_parameter_declaration
-  declarator: (variadic_declarator
-    (identifier) @local.definition.variable.parameter))
+(hinted_declarator
+  name: (identifier) @local.definition.variable)
 
-(variadic_parameter_declaration
-  declarator: (reference_declarator
-    (variadic_declarator
-      (identifier) @local.definition.variable.parameter)))
-
-(for_range_loop
-  declarator: [
-    (identifier) @local.definition.variable
-    (reference_declarator
-      (identifier) @local.definition.variable)
-  ])
-
-(structured_binding_declarator
-  (identifier) @local.definition.variable)
-
-(type_parameter_declaration
-  (type_identifier) @local.definition.type.parameter)
-
-(optional_type_parameter_declaration
+(generic_parameter
   name: (type_identifier) @local.definition.type.parameter)
-
-(variadic_type_parameter_declaration
-  (type_identifier) @local.definition.type.parameter)
-
-(type_identifier) @local.reference
-
-(qualified_identifier
-  name: (identifier) @_)
-
-(template_function
-  name: (identifier) @_)
-
-(destructor_name
-  (identifier) @_)
-
-(function_declarator
-  declarator: (identifier) @_)

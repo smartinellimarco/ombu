@@ -1,0 +1,13 @@
+sub forward() {
+  OnFwd(OUT_A);
+  repeat (4) {
+    Wait(10);
+  }
+  repeat (4)
+    Wait(10);
+  acquire (ACQUIRE_OUT_A) {
+    forward();
+  } catch {
+    PlaySound(SOUND_CLICK);
+  }
+}

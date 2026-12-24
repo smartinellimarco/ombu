@@ -9,6 +9,7 @@
   (subscript_argument_list)
   ; c
   (preproc_params)
+  (preproc_rest)
   (preproc_defined "(")
   (argument_list)
   (attribute_specifier)

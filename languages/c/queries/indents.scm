@@ -62,6 +62,10 @@
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "compound_statement"))
 
+((macro_statement
+  body: (_) @_body) @indent
+  (#not-kind-eq? @_body "compound_statement"))
+
 ((while_statement
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "compound_statement"))
@@ -156,7 +160,9 @@
 ] @indent.always
   (#match? @_value "\\\\\r?\n"))
 
+; The branches of a conditional that cuts a statement stay as they are
 [
   (comment)
+  (preproc_rest)
   (string_literal)
 ] @opaque

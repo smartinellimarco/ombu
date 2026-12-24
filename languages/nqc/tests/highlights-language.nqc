@@ -1,0 +1,67 @@
+#define SPEED 4
+^^^^^^^ @keyword.directive
+        ^^^^^ @constant
+              ^ @constant.numeric.integer
+int count = 0;
+^^^ @type.builtin
+    ^^^^^ @variable
+          ^ @operator
+            ^ @constant.numeric.integer
+sub forward() {
+^^^ @keyword.function
+    ^^^^^^^ @function
+  OnFwd(OUT_A + OUT_C);
+  ^^^^^ @function
+        ^^^^^ @constant
+              ^ @operator
+                ^^^^^ @constant
+}
+void turn(const int &angle) {
+^^^^ @type.builtin
+     ^^^^ @function
+          ^^^^^ @keyword.storage.modifier
+                ^^^ @type.builtin
+                    ^ @operator
+                     ^^^^^ @variable.parameter
+  repeat (angle) Wait(10);
+  ^^^^^^ @keyword.control.repeat
+          ^^^^^ @variable.parameter
+                 ^^^^ @function
+                      ^^ @constant.numeric.integer
+}
+task main() {
+^^^^ @keyword.function
+     ^^^^ @function
+  start follow;
+  ^^^^^ @keyword.control
+        ^^^^^^ @function
+  acquire (ACQUIRE_OUT_A, ACQUIRE_OUT_B) {
+  ^^^^^^^ @keyword.control
+           ^^^^^^^^^^^^^ @constant
+                          ^^^^^^^^^^^^^ @constant
+    forward();
+    ^^^^^^^ @function
+  } catch {
+    ^^^^^ @keyword.control.exception
+    PlaySound(SOUND_CLICK);
+    ^^^^^^^^^ @function
+              ^^^^^^^^^^^ @constant
+  }
+  monitor (EVENT_MASK(1)) {
+  ^^^^^^^ @keyword.control
+           ^^^^^^^^^^ @function
+                      ^ @constant.numeric.integer
+    until (SENSOR_1 == 1);
+    ^^^^^ @keyword.control.repeat
+           ^^^^^^^^ @constant
+                    ^^ @operator
+                       ^ @constant.numeric.integer
+  } catch (EVENT_MASK(1)) {
+    ^^^^^ @keyword.control.exception
+           ^^^^^^^^^^ @function
+                      ^ @constant.numeric.integer
+    stop follow;
+    ^^^^ @keyword.control
+         ^^^^^^ @function
+  }
+}
