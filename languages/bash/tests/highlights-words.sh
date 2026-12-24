@@ -62,7 +62,8 @@ echo "${x%"${x##*[!/]}"}" ${y:$i:-1} ${#z[@]} ${!a*} ${b@Q} ${#} ${c:?no d}
                                           ^ @constant.character
                                                  ^ @variable
                                                        ^ @variable
-                                                         ^^ @variable.parameter
+                                                         ^ @constant.character
+                                                          ^ @punctuation.special
                                                               ^ @variable.builtin
                                                                    ^ @variable
                                                                       ^^^^ @string

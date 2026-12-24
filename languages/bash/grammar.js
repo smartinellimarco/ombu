@@ -465,7 +465,9 @@ module.exports = grammar({
 
     _parameter: $ => prec.right(choice($._expanded_name, alias($._expanded_subscript, $.subscript), $._special_name)),
 
-    _expanded_name: $ => alias(token.immediate(prec(1, /\w+/)), $.variable_name),
+    _expanded_name: $ => alias($._expanded_word, $.variable_name),
+
+    _expanded_word: _ => token.immediate(prec(1, /\w+/)),
 
     _expanded_subscript: $ => seq(field("name", $._expanded_name), $._index),
 
@@ -490,7 +492,8 @@ module.exports = grammar({
         optional(seq(field("operator", ":"), optional($._arithmetic))),
       ),
 
-    _transform: $ => seq(field("operator", immediate("@")), field("operator", token.immediate(/[a-zA-Z]/))),
+    // ${x@Q}. A token of one letter would be a keyword to the parser, and looked for in the whole of `Q}`
+    _transform: $ => seq(field("operator", immediate("@")), field("operator", alias($._expanded_word, $.transformation))),
 
     // Its text goes up to the `}`, blanks and all. A quote alone there is a letter: "${a:-don't}"
     _value_piece: $ =>

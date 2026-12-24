@@ -66,11 +66,11 @@
   (#any-of? @_flag "-c" "-e")
   (#offset! @injection.content 0 1 0 -1))
 
-; <<SQL, by the word that ends it
+; <<SQL, by the word that ends it. A HELP is what a command says of itself, and one letter says nothing
 ((heredoc_body
   (heredoc_content) @injection.content
   (heredoc_end) @injection.language)
-  (#not-eq? @injection.language "HELP")
+  (#not-match? @injection.language "^\\s*(.|HELP)$")
   (#set! injection.combined "parent"))
 
 ((command

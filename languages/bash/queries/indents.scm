@@ -43,3 +43,48 @@
   (heredoc_content)
   (heredoc_end)
 ] @margin
+
+; What is left open
+(ERROR
+  [
+    "case"
+    "for"
+    "if"
+    "select"
+    "until"
+    "while"
+  ] @opener) @indent @extend
+
+(case_item
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "&&"
+    "|"
+    "||"
+  ] @indent @extend)
+
+; A `\` at the end of the text leaves nothing to read after it
+([
+  (_
+    (_) @anchor
+    .
+    (ERROR) @indent @extend)
+  (ERROR
+    (_) @anchor
+    .
+    (ERROR) @indent @extend)
+]
+  (#match? @extend "^\\s*$"))
+
+; The commands of a case go on until its `;;`
+(ERROR
+  (case_item) @extend .)
+
+(case_item
+  [
+    ";&"
+    ";;"
+    ";;&"
+  ]) @extend.prevent-once
