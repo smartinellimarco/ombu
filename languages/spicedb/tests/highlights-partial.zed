@@ -1,0 +1,65 @@
+use expiration
+^^^ @keyword.control.import
+    ^^^^^^^^^^ @constant
+use import
+^^^ @keyword.control.import
+    ^^^^^^ @constant
+use partial
+^^^ @keyword.control.import
+    ^^^^^^^ @constant
+use self
+^^^ @keyword.control.import
+    ^^^^ @constant
+import "a.zed"
+^^^^^^ @keyword.control.import
+       ^^^^^^^ @string
+partial shared {
+^^^^^^^ @keyword.storage.type
+        ^^^^^^ @type
+  relation c: user:* with ipcheck and expiration
+  ^^^^^^^^ @keyword.storage.type
+           ^ @variable.other.member
+              ^^^^ @type
+                   ^ @constant.builtin
+                     ^^^^ @keyword.operator
+                          ^^^^^^^ @function
+                                  ^^^ @keyword.operator
+                                      ^^^^^^^^^^ @keyword.operator
+}
+definition e {
+^^^^^^^^^^ @keyword.storage.type
+           ^ @type
+  ...shared
+  ^^^ @operator
+     ^^^^^^ @type
+  permission d: user | group = (a.all(b) & c->d) - self;
+  ^^^^^^^^^^ @keyword.storage.type
+             ^ @function
+                ^^^^ @type
+                     ^ @operator
+                       ^^^^^ @type
+                             ^ @operator
+                                ^ @variable.other.member
+                                  ^^^ @function.builtin
+                                      ^ @variable.other.member
+                                         ^ @operator
+                                           ^ @variable.other.member
+                                            ^^ @operator
+                                              ^ @variable.other.member
+                                                 ^ @operator
+                                                   ^^^^ @constant.builtin
+}
+caveat f(a list<string>) {
+^^^^^^ @keyword.storage.type
+       ^ @function
+         ^ @variable.parameter
+           ^^^^ @type.builtin
+                ^^^^^^ @type.builtin
+  a == {"x": 1}["x"] // c
+  ^ @variable
+    ^^ @operator
+        ^^^ @string
+             ^ @constant.numeric.integer
+                ^^^ @string
+                     ^^^^ @comment.line
+}

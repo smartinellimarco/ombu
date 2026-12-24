@@ -88,3 +88,7 @@
   (tag_open)
   (tag_self_close)
 ] @punctuation.bracket
+
+; @#i
+(rust_expr_simple
+  "#" @punctuation.special)

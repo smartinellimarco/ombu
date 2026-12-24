@@ -1,0 +1,8 @@
+matches(a, r'\d+') && a.matches("\\d\"")
+^^^^^^^^^^^^^ @cel
+             ^^^ @regex
+                ^^^^^^^^^^^^^^^^^^ @cel
+                                  ^^ @regex
+                                    ^ @cel
+                                     ^ @regex
+                                      ^^ @cel

@@ -9,13 +9,15 @@
       (block)))) @definition.function
 
 (struct
-  (identifier) @name) @definition.struct
+  (c_identifier
+    name: (identifier) @name)) @definition.struct
 
 (enum
   (identifier) @name) @definition.enum
 
 (cppclass
-  (identifier) @name) @definition.class
+  (c_identifier
+    name: (identifier) @name)) @definition.class
 
 (ctypedef_statement
   [

@@ -6,5 +6,5 @@ servers = ["slint-lsp"]
 [grammar]
 name = "slint"
 git = "https://github.com/slint-ui/tree-sitter-slint"
-rev = "f94f96ce093ec153f037228ac2fac5f1a3cd9ac6"
+rev = "0571ad2fddb0079bb5d0dc849a49ca872e21c954"
 license = "MIT"

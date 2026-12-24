@@ -16,16 +16,45 @@
 (relation
   name: (field_identifier) @variable.other.member)
 
+(partial_reference
+  name: (identifier) @type)
+
+(permission_type_annotation
+  (identifier) @type)
+
+(use_flag
+  name: (identifier) @constant)
+
+(string_literal) @string
+
 [
   "caveat"
   "definition"
+  "partial"
   "permission"
   "relation"
 ] @keyword.storage.type
 
-"with" @keyword.operator
+[
+  "import"
+  "use"
+] @keyword.control.import
 
-"nil" @constant.builtin
+[
+  "and"
+  "expiration"
+  "with"
+] @keyword.operator
+
+[
+  "all"
+  "any"
+] @function.builtin
+
+[
+  "nil"
+  "self"
+] @constant.builtin
 
 (wildcard_type
   "*" @constant.builtin)
@@ -36,14 +65,23 @@
   "+"
   "-"
   "->"
+  "..."
   "="
   "|"
 ] @operator
 
 [
   ","
+  "."
   ":"
+  ";"
 ] @punctuation.delimiter
+
+(parameter_type_identifier
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 [
   "("

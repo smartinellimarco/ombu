@@ -33,3 +33,10 @@ enum F { G }
      ^ @name
          ^ @entry.around
          ^ @entry.inside
+
+#region a b
+^ @fold +2
+var region_a = 1
+^^^^^^^^^^^^^^^^ @definition.variable
+    ^^^^^^^^ @name
+#endregion

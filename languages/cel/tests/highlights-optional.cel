@@ -1,0 +1,27 @@
+.a.b.?c[?0] == {?"k": b"\x00\n", "p": r'\n'} && .f(1) || a.package() || A{as: """a "b\U0001F600" """}
+ ^ @namespace
+   ^ @variable.other.member
+    ^^ @operator
+      ^ @variable.other.member
+       ^^ @operator
+         ^ @constant.numeric.integer
+            ^^ @operator
+                ^ @operator
+                 ^^^ @string
+                      ^^ @string
+                        ^^^^^^ @constant.character.escape
+                              ^ @string
+                                 ^^^ @string
+                                      ^^^^^ @string
+                                             ^^ @operator
+                                                 ^ @function
+                                                   ^ @constant.numeric.integer
+                                                      ^^ @operator
+                                                         ^ @variable
+                                                           ^^^^^^^ @function.method
+                                                                     ^^ @operator
+                                                                        ^ @type
+                                                                          ^^ @variable.other.member
+                                                                              ^^^^^^^ @string
+                                                                                     ^^^^^^^^^^ @constant.character.escape
+                                                                                               ^^^^^ @string

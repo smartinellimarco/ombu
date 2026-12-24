@@ -136,7 +136,10 @@
 ; Keywords
 "local" @keyword
 
-(readwrite) @keyword.storage.modifier
+[
+  (read)
+  (write)
+] @keyword.storage.modifier
 
 "type" @keyword.storage.type
 
@@ -255,7 +258,7 @@
   "=="
   ">"
   ">="
-  "?"
+  (option)
   "^"
   "|"
   "~="

@@ -40,10 +40,31 @@
   (#any-of? @function.builtin "all" "exists" "exists_one" "filter" "map"))
 
 ; Literals
-(string_literal) @string
+[
+  (bytes_literal)
+  (string_literal)
+] @string
 
-(string_literal
-  kind: (identifier) @string)
+(escape_sequence) @constant.character.escape
+
+(reserved_keyword) @variable
+
+(select_expression
+  member: (reserved_keyword) @variable.other.member)
+
+(field_initializer
+  key: (reserved_keyword) @variable.other.member)
+
+(member_call_expression
+  function: (reserved_keyword) @function.method)
+
+; .google.protobuf.Timestamp
+(absolute_expression
+  name: (identifier) @namespace)
+
+(absolute_expression
+  name: (identifier) @function
+  arguments: (_))
 
 (int_literal) @constant.numeric.integer
 
@@ -74,7 +95,16 @@
   ">"
   ">="
   "||"
+  ".?"
+  "[?"
 ] @operator
+
+[
+  (field_initializer
+    "?" @operator)
+  (map_entry
+    "?" @operator)
+]
 
 (conditional_expression
   [

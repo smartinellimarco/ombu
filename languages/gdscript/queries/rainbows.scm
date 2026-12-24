@@ -7,7 +7,6 @@
   (enumerator_list)
   (parameters)
   (parenthesized_expression)
-  (region)
   (subscript_arguments)
 ] @rainbow.scope
 

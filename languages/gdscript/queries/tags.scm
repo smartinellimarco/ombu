@@ -10,7 +10,7 @@
   name: (name) @name) @definition.function
 
 (class_definition
-  (body
+  (class_body
     (function_definition
       name: (name) @name) @definition.method))
 

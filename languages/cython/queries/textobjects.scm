@@ -15,7 +15,7 @@
   (struct_suite) @class.inside)
 
 (enum
-  (block) @class.inside)
+  (enum_block) @class.inside)
 
 (c_parameters
   ((_) @parameter.inside

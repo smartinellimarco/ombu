@@ -53,7 +53,7 @@ export component Main inherits Window {
     ^ @variable
       ^^ @operator
         text: "a \{x}\n";
-                 ^ @constant.character.escape
+                 ^^ @punctuation.special
                    ^ @variable
                     ^ @punctuation.special
                      ^^ @constant.character.escape
@@ -72,7 +72,7 @@ export component Main inherits Window {
          ^ @operator
              ^^ @operator
                 ^ @operator
-    for item[i] in model: Rectangle { background: @linear-gradient(90deg, red 0%); }
+    for item[i] in model: Rectangle { background: @linear-gradient(90deg, red 0%, blue 1%); }
     ^^^ @keyword.control.repeat
         ^^^^ @variable
                 ^^ @keyword.control.repeat

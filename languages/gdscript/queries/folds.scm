@@ -12,11 +12,18 @@
   (lambda)
   (match_statement)
   (pattern_section)
-  (region)
   (while_statement)
 ] @fold
 
 (expression_statement
   (string) @fold)
+
+; #region a … #endregion
+(_
+  (region_start) @fold
+  .
+  (_)* @fold
+  .
+  (region_end) @fold)
 
 (comment)+ @fold

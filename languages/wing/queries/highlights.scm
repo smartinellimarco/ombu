@@ -136,6 +136,8 @@
   (string)
 ] @string
 
+(escape_sequence) @constant.character.escape
+
 (template_substitution) @none
 
 (import_statement

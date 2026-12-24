@@ -28,13 +28,15 @@
 
 [
   (cppclass
-    (identifier) @type)
+    (c_identifier
+      name: (identifier) @type))
   (enum
     (identifier) @type)
   (fused
     (identifier) @type)
   (struct
-    (identifier) @type)
+    (c_identifier
+      name: (identifier) @type))
 ]
 
 (ctypedef_statement
@@ -76,13 +78,13 @@
           name: (identifier) @variable.other.member)))))
 
 (enum
-  (block
-    (expression_statement
-      [
-        (identifier) @type.enum.variant
-        (assignment
-          left: (identifier) @type.enum.variant)
-      ])))
+  (enum_block
+    (c_identifier
+      name: (identifier) @type.enum.variant)))
+
+(enum
+  (c_identifier
+    name: (identifier) @type.enum.variant))
 
 (keyword_argument
   name: (identifier) @variable.parameter)
@@ -184,10 +186,7 @@
 ; Signs
 [
   (for_from_relation)
-  (type_qualifier
-    "*")
-  (type_qualifier
-    "&")
+  (type_modifier)
 ] @operator
 
 (cast_expression

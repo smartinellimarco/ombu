@@ -8,5 +8,5 @@ formatter = { command = "gdformat", args = ["-"] }
 [grammar]
 name = "gdscript"
 git = "https://github.com/PrestonKnopp/tree-sitter-gdscript"
-rev = "9686853b696db07118ad110e440d6de0ca6498b4"
+rev = "872e2e96905892c954da4101c74b884d0155f4d8"
 license = "MIT"

@@ -1,0 +1,15 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -275,6 +275,11 @@
+       }
+       lexer->result_symbol = STRING_CONTENT;
+       return true;
++    }
++    // An escape is a token of its own
++    if (lexer->lookahead == '\\' && !is_triple) {
++      lexer->result_symbol = STRING_CONTENT;
++      return has_content;
+     }
+     if (lexer->lookahead == '\\') {
+       // if we see a \, then this might possibly escape a dollar sign

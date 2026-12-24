@@ -11,9 +11,7 @@
 
 (integer) @constant.numeric.integer
 
-(number) @constant.numeric.integer
-
-(number
+(count
   (parameter
     (argument
       (identifier) @variable)))
@@ -22,13 +20,17 @@
   (align)
   (fill)
   (sign)
+  "*"
   "#"
   "$"
 ] @operator
 
 (type) @type
 
-(colon) @punctuation.delimiter
+[
+  (colon)
+  "."
+] @punctuation.delimiter
 
 [
   "{"

@@ -117,7 +117,7 @@
 
 (escape_sequence
   [
-    "{"
+    "\\{"
     "}"
   ] @punctuation.special)
 
@@ -162,6 +162,7 @@
 [
   "component"
   "enum"
+  "slot"
   "global"
   "interface"
   "let"
@@ -170,16 +171,37 @@
 ] @keyword.storage.type
 
 [
-  "implements"
+  "implement"
   "inherits"
-  "uses"
   (function_visibility)
   (property_visibility)
   (purity)
 ] @keyword.storage.modifier
 
 [
+  (shadowable)
+  (testable)
+  "@deprecated"
+] @attribute
+
+(slot_declaration
+  name: (_) @variable.other.member)
+
+(slot_assignment
+  name: (_) @variable.other.member)
+
+(slot_forwarding
+  name: (_) @variable.other.member)
+
+(closure_expression
+  argument: (_) @variable.parameter)
+
+(wildcard_match_case
+  "*" @operator)
+
+[
   "else"
+  "match"
   "if"
   "when"
 ] @keyword.control.conditional
@@ -271,6 +293,6 @@
 
 (escape_sequence
   [
-    "{"
+    "\\{"
     "}"
   ] @punctuation.special)

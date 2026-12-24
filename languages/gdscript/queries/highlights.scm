@@ -241,7 +241,7 @@
   (identifier) @variable.other.member)
 
 (class_definition
-  (body
+  (class_body
     (variable_statement
       name: (name) @variable.other.member)))
 
@@ -282,6 +282,10 @@
 
 (constructor_definition
   "_init" @constructor)
+
+((function_definition
+  name: (name) @constructor)
+  (#eq? @constructor "_init"))
 
 (call
   .
@@ -478,6 +482,11 @@
 ((comment) @comment.line.documentation
   (#match? @comment.line.documentation "^##"))
 
+[
+  (region_end)
+  (region_start)
+] @keyword.directive
+
 (region_label) @label
 
 ; Keywords
@@ -485,9 +494,7 @@
   "await"
   "get"
   "set"
-  "setget"
   (pass_statement)
-  (tool_statement)
 ] @keyword
 
 "func" @keyword.function
@@ -502,16 +509,7 @@
 
 [
   "const"
-  "export"
   "extends"
-  "master"
-  "mastersync"
-  "onready"
-  "puppet"
-  "puppetsync"
-  "remote"
-  "remotesync"
-  (remote_keyword)
   (static_keyword)
 ] @keyword.storage.modifier
 
