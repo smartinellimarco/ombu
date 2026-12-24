@@ -34,19 +34,9 @@
 ((attribute
   (attribute_name) @_name
   (quoted_attribute_value
-    .
-    [
-      "'"
-      "\""
-    ]
-    .
-    (attribute_value) @injection.content
-    .
-    [
-      "'"
-      "\""
-    ]))
+    (attribute_value) @injection.content))
   (#eq? @_name "style")
+  (#set! injection.combined "parent")
   (#set! injection.language "css"))
 
 ; The attributes of Vue and Alpine, and the ones of the page
@@ -55,4 +45,8 @@
   (quoted_attribute_value
     (attribute_value) @injection.content))
   (#match? @_name "^(on[a-z]+|hx-on[:-].+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|v-(bind|else-if|html|if|model|on|show|text)([.:].*)?|[@:][a-z].*)$")
+  (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
+
+; What is put in reads as a word
+(interpolation) @injection.word

@@ -63,7 +63,7 @@ build "h/{a}/%.o" {
         "{cc} -c <in*> -o <out> {a[1],*:.k=.l,dir} {%:s/_/-/}"
         ^ @string
           ^^ @variable
-              ^^ @function
+              ^^ @variable.parameter
                   ^^ @variable.builtin
                     ^ @operator
                        ^^ @variable.parameter

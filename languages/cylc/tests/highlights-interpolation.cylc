@@ -1,0 +1,20 @@
+[runtime]
+ ^^^^^^^ @markup.heading
+    [[a]]
+      ^ @function
+        script = """
+        ^^^^^^ @variable.other.member
+               ^ @operator
+                 ^^^ @string
+            echo {{ b }} c
+            ^^^^^ @function
+                    ^ @variable
+                         ^ @variable.parameter
+        """
+        ^^^ @string
+        pre-script = "d {{ e }}"
+        ^^^^^^^^^^ @variable.other.member
+                   ^ @operator
+                     ^^ @string
+                           ^ @variable
+                               ^ @string

@@ -35,3 +35,13 @@
 ; and a `\n` breaks its line
 ((character_escape_seq) @injection.break
   (#match? @injection.break "^\\\\[nr]$"))
+
+; What is put in reads as a word
+(string_literal
+  [
+    (interpolated_expression)
+    (interpolated_identifier)
+    (interpolation_expression_end)
+    (interpolation_expression_start)
+    (interpolation_identifier_start)
+  ] @injection.word)

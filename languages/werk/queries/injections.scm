@@ -8,3 +8,9 @@
 
 ((regex) @injection.content
   (#set! injection.language "regex"))
+
+; What is put in reads as a word
+[
+  (interpolation)
+  (path_interpolation)
+] @injection.word

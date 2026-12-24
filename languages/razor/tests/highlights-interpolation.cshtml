@@ -1,0 +1,30 @@
+<div style="width: @a%; b: @(c)" onclick="f(@d.E)"></div>
+ ^^^ @tag
+     ^^^^^ @attribute
+           ^ @string
+            ^^^^^ @variable.other.member
+                    ^ @variable
+                     ^ @string
+                        ^ @variable.other.member
+                             ^ @variable
+                               ^ @string
+                                 ^^^^^^^ @attribute
+                                         ^ @string
+                                          ^ @function
+                                             ^ @variable
+                                               ^ @variable.other.member
+                                                 ^ @string
+                                                     ^^^ @tag
+<script>let a = @b; let c = @Html.Raw(d);</script>
+ ^^^^^^ @tag
+        ^^^ @keyword.storage.type
+            ^ @variable
+              ^ @operator
+                 ^ @variable
+                    ^^^ @keyword.storage.type
+                        ^ @variable
+                          ^ @operator
+                             ^^^^ @variable
+                                  ^^^ @function.method
+                                      ^ @variable
+                                           ^^^^^^ @tag

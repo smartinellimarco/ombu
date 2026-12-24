@@ -1,0 +1,22 @@
+div style="width: #{a}%" onclick="f(#{b})"
+^^^ @tag
+    ^^^^^ @attribute
+         ^ @operator
+          ^ @string
+           ^^^^^ @variable.other.member
+                    ^ @function.method
+                      ^ @constant.builtin
+                       ^ @string
+                         ^^^^^^^ @attribute
+                                ^ @operator
+                                 ^ @string
+                                  ^ @function
+                                      ^ @function.method
+                                         ^ @string
+javascript:
+^^^^^^^^^^ @keyword.directive
+  let a = #{b};
+  ^^^ @keyword.storage.type
+      ^ @variable
+        ^ @operator
+            ^ @function.method

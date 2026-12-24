@@ -47,6 +47,7 @@
   (quoted_attribute_value
     (attribute_value) @injection.content))
   (#eq? @_name "style")
+  (#set! injection.combined "parent")
   (#set! injection.language "css"))
 
 ((attribute
@@ -54,4 +55,11 @@
   (quoted_attribute_value
     (attribute_value) @injection.content))
   (#match? @_name "^(on[a-z]+|hx-on[:-].+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|v-(bind|else-if|html|if|model|on|show|text)([.:].*)?)$")
+  (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
+
+; What is put in reads as a word
+[
+  (razor_explicit_expression)
+  (razor_implicit_expression)
+] @injection.word

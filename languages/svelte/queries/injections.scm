@@ -73,3 +73,7 @@
   (#eq? @_name "style")
   (#set! injection.language "css")
   (#set! injection.combined "parent"))
+
+; What is put in reads as a word
+(quoted_attribute_value
+  (expression) @injection.word)

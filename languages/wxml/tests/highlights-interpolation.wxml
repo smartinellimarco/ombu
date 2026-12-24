@@ -1,0 +1,11 @@
+<view style="width: {{ a }}px; b: {{c}}"></view>
+ ^^^^ @tag
+      ^^^^^ @attribute
+            ^ @string
+             ^^^^^ @variable.other.member
+                       ^ @variable
+                           ^^ @string
+                               ^ @variable.other.member
+                                    ^ @variable
+                                       ^ @string
+                                           ^^^^ @tag
