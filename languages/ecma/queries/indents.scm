@@ -12,7 +12,7 @@
   (class_body)
   (named_imports)
 
-  (binary_expression)
+  (parenthesized_expression)
   (return_statement)
   (template_substitution)
   (export_clause)
@@ -65,8 +65,11 @@
   body: (_) @indent
   (#not-kind-eq? @indent "statement_block")) @anchor
 
-; Template-literal bodies are literal content (between interpolations).
-(template_string) @opaque
+[
+  (comment)
+  (html_comment)
+  (template_string)
+] @opaque
 
 ; A chain that goes on in the next line, `a.b()` and below `.c()`
 ([
@@ -108,6 +111,24 @@
 ] @indent
   (#not-same-line? @_end @_dot))
 
+; The operands of `a && b` go one level into the first, and under it in parentheses and below a sign
+((binary_expression) @indent
+  (#not-has-parent? @indent
+    "binary_expression" "parenthesized_expression" "variable_declarator" "assignment_expression"
+    "augmented_assignment_expression" "arrow_function" "field_definition" "public_field_definition" "pair"
+    "template_substitution"))
+
+(_
+  [
+    ":"
+    "="
+    "=>"
+    "+="
+  ] @_sign
+  .
+  (binary_expression) @indent
+  (#same-line? @_sign @indent))
+
 ; What goes below its `=`, its `=>` or its condition
 ((variable_declarator
   "=" @_sign
@@ -117,6 +138,16 @@
 ((assignment_expression
   "=" @_sign
   right: (_) @_value) @indent
+  (#not-same-line? @_sign @_value))
+
+((augmented_assignment_expression
+  operator: _ @_sign
+  right: (_) @_value) @indent
+  (#not-same-line? @_sign @_value))
+
+((pair
+  ":" @_sign
+  value: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
 ((arrow_function
