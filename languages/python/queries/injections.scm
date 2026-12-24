@@ -23,7 +23,7 @@
   (#any-of? @_name
     "compile" "findall" "finditer" "fullmatch" "match" "search" "split" "sub" "subn")
   (#set! injection.language "regex")
-  (#set! injection.combined "parent"))
+  (#set! injection.combined "concatenated_string"))
 
 ; "%d" % n
 ((binary_operator
@@ -36,7 +36,7 @@
   ]
   operator: "%")
   (#set! injection.language "printf")
-  (#set! injection.combined "parent"))
+  (#set! injection.combined "concatenated_string"))
 
 ; `\"` is a `"` in what is of another language
 ((escape_sequence) @injection.escape
