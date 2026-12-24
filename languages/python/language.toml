@@ -3,7 +3,7 @@ files = [
     "*.py", "*.pyi", "*.py3", "*.pyw", "*.ptl", "*.rpy", "*.ipy", "*.pyt", ".python_history",
     ".pythonstartup", ".pythonrc", "*.gyp", "*.gypi", "*.lmi", "*.pyde", "*.pyp", "*.tac", "*.vpy",
     "*.wsgi", "*.xpy", "*.FCMacro", ".gclient", "DEPS", "SConscript", "SConstruct", "wscript",
-    "sconstruct", "*.eb",
+    "sconstruct", "*.eb", "lit.cfg", "lit.local.cfg", "lit.site.cfg", "lit.site.cfg.in",
     { glob = "*.cpy", contains = '\A##' },
 ]
 shebangs = ["python", "uv", "pypy"]
