@@ -285,6 +285,25 @@ module.exports = grammar(upstream, {
     typed_ident: ($, original) =>
       choice(original, seq($.identifier, ":", alias($.record_function_type, $.function_type))),
 
+    // a, () -> b
+    function_type: $ =>
+      seq(
+        choice(
+          $._unit_type,
+          seq(
+            field("param", $._atomic_type),
+            repeat(seq(",", field("param", choice($._atomic_type, alias($._unit_type, $.tuple_type))))),
+          ),
+        ),
+        $._function_type_result,
+      ),
+
+    record_function_type: ($, original) => {
+      const [params, result] = original.members;
+
+      return seq(choice($._unit_type, params.members[1]), result);
+    },
+
     // a -> ()
     _function_type_result: ($, original) =>
       choice(original, seq(choice($.arrow, $.fat_arrow), alias($._unit_type, $.tuple_type))),

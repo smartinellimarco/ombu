@@ -84,6 +84,7 @@ old = \input, start ->
 				List.len value
 			total + 1
 		Err _ if start > 0 -> 0
+                               ^ 0 eof
 		_ ->
 			if start == 0 then
 				1
@@ -92,4 +93,5 @@ old = \input, start ->
 
 expect
 	total = old [1, 2]
+                      ^ 0 eof
 	total == 3

@@ -47,17 +47,14 @@
 ; What hangs from its sign
 (value_declaration
   "=" @anchor
-  .
   body: (_) @indent)
 
 (var_declaration
   "=" @anchor
-  .
   body: (_) @indent)
 
 (expect
   "expect" @anchor
-  .
   body: (_) @indent)
 
 (nominal_type_def
@@ -67,11 +64,21 @@
 ((annotation_type_def
   ":" @anchor
   .
+  [
+    (doc_comment)
+    (line_comment)
+  ]*
+  .
   (_) @indent)
   (#not-same-line? @anchor @indent))
 
 (annotation_type_def
   ":" @anchor
+  .
+  [
+    (doc_comment)
+    (line_comment)
+  ]*
   .
   (where_implements) @indent)
 
@@ -85,7 +92,6 @@
     (arrow)
     (fat_arrow)
   ] @anchor
-  .
   expr: (_) @indent)
 
 (when_expr
@@ -98,21 +104,80 @@
     "|"
     (arrow)
   ] @anchor
-  .
   body: (_) @indent)
 
 (if_expr
   guard: (_) @anchor
+  .
+  [
+    (doc_comment)
+    (line_comment)
+  ]*
   .
   (then) @indent)
 
 (else_if
   guard: (_) @anchor
   .
+  [
+    (doc_comment)
+    (line_comment)
+  ]*
+  .
   (then) @indent)
 
 ((else
   "else" @anchor
   .
+  [
+    (doc_comment)
+    (line_comment)
+  ]*
+  .
   (_) @indent)
   (#not-kind-eq? @indent "if_expr"))
+
+; What is left open
+(ERROR
+  [
+    "("
+    "="
+    "["
+    "else"
+    "then"
+    "{"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "else if"
+    "if"
+  ] @opener
+  .
+  (_) @indent @extend)
+
+(ERROR
+  [
+    (arrow)
+    (fat_arrow)
+  ] @indent @extend)
+
+(ERROR
+  "is" @indent @extend)
+
+((expect
+  "expect" @indent @extend
+  (expr_body
+    (variable_expr
+      (identifier) @_name)))
+  (#match? @_name "^\\s*$"))
+
+(annotation_type_def
+  ":" @indent @extend
+  .
+  "*")
+
+(annotation_type_def
+  ":" @extend
+  .
+  "*") @indent

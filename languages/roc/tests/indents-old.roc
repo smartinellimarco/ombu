@@ -1,4 +1,5 @@
 package "shapes"
+                ^ 0 eof
     exposes [
         Shape,
         area,
@@ -8,7 +9,7 @@ package "shapes"
 Shape := {
     side : F64,
 }
-#^ 0
+ ^ 0 eof
     implements [
         Encoding {
             encode: toBytes,
