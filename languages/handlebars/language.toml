@@ -1,15 +1,12 @@
-names = ["hbs", "handlebars", "htmlbars", "mustache"]
+names = ["hbs", "glimmer", "htmlbars", "mustache"]
 files = ["*.hbs", "*.handlebars", "*.mustache"]
 comments = { block = [["{{!", "}}"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["{", "}"], ["(", ")"], ["<", ">"], ["'", "'"]]
 roots = ["package.json", "ember-cli-build.js"]
 servers = ["ember-language-server"]
-language-id = "handlebars"
 formatter = { command = "prettier", args = ["--parser", "glimmer"] }
 
 [grammar]
-name = "glimmer"
-git = "https://github.com/ember-tooling/tree-sitter-glimmer"
-rev = "c67a73679db2945a686ca45d3e5318d86138e72a"
+name = "handlebars"
 license = "MIT"

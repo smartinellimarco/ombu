@@ -1,0 +1,8 @@
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+
+((content) @injection.content
+  (#set! injection.combined)
+  (#set! injection.language "html"))
+
+((comment) @injection.content
+  (#set! injection.language "comment"))

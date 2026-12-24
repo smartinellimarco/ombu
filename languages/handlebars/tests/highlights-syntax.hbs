@@ -1,0 +1,83 @@
+{{~#if (eq a.b "c\"d") ~}}
+    ^^ @keyword.control.conditional
+        ^^ @function
+           ^ @variable
+             ^ @variable.other.member
+               ^^ @string
+                 ^^ @constant.character.escape
+                   ^^ @string
+\{{e}} {f} }}
+{{else if ../g}}
+  ^^^^ @keyword.control.conditional
+       ^^ @keyword.control.conditional
+             ^ @variable.other.member
+{{{this.[h i]}}} {{&j}} {{~{k}~}}
+   ^^^^ @variable.builtin
+        ^^^^^ @variable.other.member
+                    ^ @variable
+                            ^ @variable
+{{^}}
+{{> l/m n=-1.5}}{{>o}}{{> (p "q") r}}
+    ^ @namespace
+      ^ @namespace
+        ^ @variable.parameter
+         ^ @operator
+          ^^^^ @constant.numeric.float
+                   ^ @namespace
+                           ^ @function
+                             ^^^ @string
+                                  ^ @variable
+{{~/if~}}
+    ^^ @keyword.control.conditional
+{{^s}}{{@index}}{{/s}}
+   ^ @function
+        ^^^^^^ @variable.builtin
+                   ^ @function
+{{#*inline "t"}}{{.}}{{./u}}{{/inline}}
+    ^^^^^^ @keyword
+           ^^^ @string
+                         ^ @variable.other.member
+                               ^^^^^^ @keyword
+{{#each v as |w x|}}{{w.y}} {{x}} {{null}} {{true}}{{/each}}
+   ^^^^ @keyword.control.repeat
+        ^ @variable
+          ^^ @keyword.operator
+              ^ @variable.parameter
+                ^ @variable.parameter
+                      ^ @variable.parameter
+                        ^ @variable.other.member
+                              ^ @variable.parameter
+                                    ^^^^ @constant.builtin
+                                             ^^^^ @constant.builtin.boolean
+                                                      ^^^^ @keyword.control.repeat
+{{{{raw}}}} {{z}} {{{{/raw}}}}
+    ^^^ @function
+                       ^^^ @function
+<A @b={{c}} d="e {{@f}} g" as |H|><H.i j={{k}}>l</H.i></A>
+ ^ @tag
+   ^^ @attribute
+        ^ @variable
+            ^ @attribute
+              ^^^ @string
+                   ^^ @variable.parameter
+                        ^^ @string
+                           ^^ @keyword.operator
+                               ^ @variable.parameter
+                                   ^^^ @constructor
+                                       ^ @attribute
+                                           ^ @variable
+                                                  ^^^ @constructor
+                                                        ^ @tag
+<p {{#if m}}class="n"{{/if}}>as |o| 1 < 2 & 3</p>
+ ^ @tag
+      ^^ @keyword.control.conditional
+         ^ @variable
+            ^^^^^ @attribute
+                  ^^^ @string
+                        ^^ @keyword.control.conditional
+                                               ^ @tag
+{{$q}}{{/q}}{{=<% %>=}}
+  ^ @punctuation.special
+   ^ @function
+         ^ @function
+            ^^^^^^^^^^^ @punctuation.special
