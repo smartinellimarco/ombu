@@ -75,7 +75,7 @@ impl Report<'_> {
         let indents = Indents { text, syntax, tab: TAB };
         let found = match indents.place(line) {
             Place::Margin => 0,
-            Place::Text { .. } => return,
+            Place::Text { .. } | Place::Aside(_) => return,
             Place::Code(depth) => {
                 depth.aligned.map_or(0, |aligned| aligned.column) as isize + depth.levels * size as isize
             }
@@ -95,7 +95,7 @@ impl Report<'_> {
         if is_said
             || next == self.file.code.len()
             || !self.file.is_code(next, entry)
-            || matches!(indents.place(next), Place::Text { .. })
+            || matches!(indents.place(next), Place::Text { .. } | Place::Aside(_))
         {
             return;
         }

@@ -13,11 +13,13 @@ pub struct Indents<'a> {
 }
 
 // Where a line goes: in the first column whatever is around it, as the text of a long string says, or as
-// deep as its code. `opener` is the line that opened the string.
+// deep as its code. `opener` is the line that opened the string. One that is aside goes as deep as the
+// code, and wherever it is, it tells nothing to the ones below.
 pub enum Place {
     Margin,
     Text { opener: usize },
     Code(Depth),
+    Aside(Depth),
 }
 
 // The levels a line is in, and what they count from when it is aligned to something. `openers` are the
@@ -64,7 +66,7 @@ impl Indents<'_> {
         match self.place(row) {
             Place::Margin => 0,
             Place::Text { .. } => self.columns_above(row),
-            Place::Code(depth) => self.columns_from_above(row, depth, size),
+            Place::Code(depth) | Place::Aside(depth) => self.columns_from_above(row, depth, size),
         }
     }
 
@@ -91,7 +93,7 @@ impl Indents<'_> {
             }
 
             match self.place(above) {
-                Place::Margin => {}
+                Place::Margin | Place::Aside(_) => {}
                 Place::Text { opener } => above = opener + 1,
                 Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
                     match its.opener_after(depth.levels) {
@@ -129,6 +131,7 @@ impl Indents<'_> {
         let mut opened = HashSet::new();
         let mut depth = Depth::default();
         let mut closes = false;
+        let mut is_aside = false;
         let mut reaches = last;
 
         // `call(`: the call ended where its bracket is, and goes on all the same.
@@ -155,6 +158,10 @@ impl Indents<'_> {
 
             if c.name == "margin" && c.from == at && c.to > at {
                 return Place::Margin;
+            }
+
+            if c.name == "aside" && c.from == at && c.to > at {
+                is_aside = true;
             }
 
             // Some closers take the blanks before them.
@@ -186,7 +193,7 @@ impl Indents<'_> {
             depth.levels -= 1;
         }
 
-        Place::Code(depth)
+        if is_aside { Place::Aside(depth) } else { Place::Code(depth) }
     }
 
     // To a blank line, what ended above goes on when it is unfinished, or when it extends: to the line
