@@ -198,28 +198,3 @@
 
 ; What is put in reads as a word
 (template_substitution) @injection.word
-
-; and a whole line of CSS is only a break: ${mixin}
-((call_expression
-  function: (_) @_tag
-  arguments: (template_string
-    .
-    "`"
-    .
-    (template_substitution) @injection.break
-    .
-    (string_fragment) @_after))
-  (#match? @_tag "^(createGlobalStyle|css|injectGlobal|keyframes|styled)\\b")
-  (#match? @_after "^[ \t]*\n"))
-
-((call_expression
-  function: (_) @_tag
-  arguments: (template_string
-    (string_fragment) @_before
-    .
-    (template_substitution) @injection.break
-    .
-    (string_fragment) @_after))
-  (#match? @_tag "^(createGlobalStyle|css|injectGlobal|keyframes|styled)\\b")
-  (#match? @_before "(^|[;{}]|\\*/)\\s*$")
-  (#match? @_after "^[ \t]*\n"))

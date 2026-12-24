@@ -125,7 +125,9 @@ the names no definition reaches.
 of their own, are of the text they are beside, whatever language that is in: `injection.escape` is an escape
 that stands for what is after its first character, as `\\` and `\"`, `injection.word` is what the text reads
 as a name, as the `${width}` of `margin: ${width}px`, and `injection.break` starts a line of the text it is
-before, as the `<%` of a template does with its code, and as a `\n`. The rest says what the stretch is:
+before, as the `<%` of a template does with its code, and as a `\n`. A language where a name alone on a
+line is nothing, as the `{{ labels }}` between two keys of YAML, has a pattern with
+`(#set! injection.alone "break")`, and there such a word is a break. The rest says what the stretch is:
 
 | Setting | What |
 |---|---|

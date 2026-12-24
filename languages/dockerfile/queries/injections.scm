@@ -80,3 +80,7 @@
   (#match? @_first "^(pwsh|powershell)([.]exe)?\\s")
   (#set! injection.language "powershell")
   (#set! injection.include-children))
+
+; What a template puts in on a line of its own is no name here
+((source_file)
+  (#set! injection.alone "break"))

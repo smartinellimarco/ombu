@@ -160,8 +160,14 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
 
     for part in &mut parts {
         let mut own: BTreeMap<_, _> = part.stretches.ranges.iter().map(|r| (r.start_byte, r.end_byte)).collect();
+        let written = part.stretches.ranges.clone();
+        let breaks = alone_breaks(&part.name, languages);
 
-        for (from, to, kind) in beside.of(&part.stretches.ranges) {
+        for (from, to, mut kind) in beside.of(&written) {
+            if breaks && kind == As::Word && alone(&written, text, from, to) {
+                kind = As::Break;
+            }
+
             let free = match kind {
                 As::Text => left(&taken, from + 1, to),
                 As::Word | As::Break => left(&own, from, to),
@@ -179,6 +185,31 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     parts.sort_by_key(|part| part.stretches.ranges[0].start_byte);
 
     parts
+}
+
+// In some languages a name alone on a line is nothing: `{{ labels }}` between two keys of YAML.
+fn alone_breaks(name: &str, languages: &Languages) -> bool {
+    let language = languages.get(name).and_then(|language| language.as_ref());
+    let query = language.and_then(|language| language.query("injections"));
+
+    query.is_some_and(|query| query.says("injection.alone", "break"))
+}
+
+fn alone(written: &[Range], text: &Rope, from: usize, to: usize) -> bool {
+    let line = |at| text.byte_to_line_idx(at, LineType::LF);
+    let start = text.line_to_byte_idx(line(from), LineType::LF);
+    let end = text.line_to_byte_idx((line(to) + 1).min(text.len_lines(LineType::LF)), LineType::LF);
+    let first = written.partition_point(|range| range.end_byte <= start);
+
+    for range in written[first..].iter().take_while(|range| range.start_byte < end) {
+        let piece = text.slice(range.start_byte.max(start)..range.end_byte.min(end));
+
+        if piece.chars().any(|c| !c.is_whitespace()) {
+            return false;
+        }
+    }
+
+    true
 }
 
 // The language a match says, or the one it points at in the text: its first line, without the

@@ -101,6 +101,11 @@ impl Query {
         self.patterns[pattern].settings.iter().find(|setting| setting.key == key)
     }
 
+    // What a pattern says of the whole language, as one with no captures does.
+    pub(crate) fn says(&self, key: &str, value: &str) -> bool {
+        self.patterns.iter().flat_map(|p| &p.settings).any(|s| s.key == key && s.value.as_deref() == Some(value))
+    }
+
     // What `#set!` said of a capture: of itself, or of the whole pattern.
     pub(crate) fn settings(&self, pattern: usize, capture: u32) -> impl Iterator<Item = &Setting> {
         self.patterns[pattern].settings.iter().filter(move |s| s.capture.is_none_or(|c| c == capture))

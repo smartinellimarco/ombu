@@ -22,3 +22,7 @@
   (#any-of? @_name "perl" "perl_set")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "perl"))
+
+; What a template puts in on a line of its own is no name here
+((conf)
+  (#set! injection.alone "break"))

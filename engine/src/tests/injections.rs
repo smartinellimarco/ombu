@@ -196,6 +196,25 @@ fn a_break_starts_a_line_of_the_text_it_is_before() {
 }
 
 #[test]
+fn a_word_alone_on_its_line_is_a_break_where_the_language_says_so() {
+    let source = r#"
+(entity) @injection.word
+((text) @injection.content (#set! injection.language "lua") (#set! injection.combined))"#;
+    let html = language("html", &[("injections", source)]);
+    let names = ("folds", "(identifier) @name");
+    let says = language("lua", &[names, ("injections", r#"((chunk) (#set! injection.alone "break"))"#)]);
+    let not = language("lua", &[names]);
+    let read = |lua| {
+        let (text, syntax) = fresh("<b>x = 1\n&lt;\ny =&gt;</b>", "html", &languages(&[&html, lua]));
+
+        captures(&syntax, &text, "folds")
+    };
+
+    assert_eq!(read(&says), ["name:x", "name:y", "name:&gt;"]);
+    assert!(read(&not)[1].starts_with("name:&lt;"));
+}
+
+#[test]
 fn of_two_patterns_that_say_what_a_node_stands_for_the_later_one_does() {
     let source = r#"
 (escape_sequence) @injection.word
