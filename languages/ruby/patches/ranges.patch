@@ -1,0 +1,16 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -169,12 +169,6 @@
+     bool crossed_newline = false;
+ 
+     for (;;) {
+-        if (!valid_symbols[NO_LINE_BREAK] && valid_symbols[LINE_BREAK] && lexer->is_at_included_range_start(lexer)) {
+-            lexer->mark_end(lexer);
+-            lexer->result_symbol = LINE_BREAK;
+-            return true;
+-        }
+-
+         switch (lexer->lookahead) {
+             case ' ':
+             case '\t':

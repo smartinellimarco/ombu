@@ -4,6 +4,7 @@ use std::sync::atomic::AtomicBool;
 use ropey::Rope;
 
 use super::{captures, fresh, language, languages};
+use crate::stretches::As;
 use crate::{Languages, Syntax};
 
 const JSON: &[(&str, &str)] = &[("highlights", "(number) @json.number (string) @json.string")];
@@ -212,6 +213,18 @@ fn a_word_alone_on_its_line_is_a_break_where_the_language_says_so() {
 
     assert_eq!(read(&says), ["name:x", "name:y", "name:&gt;"]);
     assert!(read(&not)[1].starts_with("name:&lt;"));
+}
+
+#[test]
+fn a_word_is_a_capital_where_the_language_says_so() {
+    let source = r#"
+(escape_sequence) @injection.word
+((string_content) @injection.content (#set! injection.language "json"))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let json = language("json", &[("injections", r#"((document) (#set! injection.word "capital"))"#)]);
+    let (_, syntax) = fresh(r"x = '1\n2'", "lua", &languages(&[&lua, &json]));
+
+    assert!(syntax.layers[1].stretches.kind(6, 8) == Some(As::Capital));
 }
 
 #[test]

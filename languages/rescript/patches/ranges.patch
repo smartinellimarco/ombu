@@ -1,0 +1,13 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -208,9 +208,6 @@
+       // Emitting here would commit the parser to the competing block parse.
+       return saw_line_terminator;
+     }
+-    if (lexer->is_at_included_range_start(lexer)) {
+-      return true;
+-    }
+ 
+     if (lexer->lookahead == '/') {
+       advance(lexer);

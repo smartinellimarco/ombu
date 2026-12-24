@@ -161,16 +161,19 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     for part in &mut parts {
         let mut own: BTreeMap<_, _> = part.stretches.ranges.iter().map(|r| (r.start_byte, r.end_byte)).collect();
         let written = part.stretches.ranges.clone();
-        let breaks = alone_breaks(&part.name, languages);
+        let language = languages.get(&*part.name).and_then(|language| language.as_ref());
+        let reads = |key, value| language.is_some_and(|language| language.says(key, value));
+        let word = if reads("injection.word", "capital") { As::Capital } else { As::Word };
+        let alone_breaks = reads("injection.alone", "break");
 
         for (from, to, mut kind) in beside.of(&written) {
-            if breaks && kind == As::Word && alone(&written, text, from, to) {
-                kind = As::Break;
+            if kind == As::Word {
+                kind = if alone_breaks && alone(&written, text, from, to) { As::Break } else { word };
             }
 
             let free = match kind {
                 As::Text => left(&taken, from + 1, to),
-                As::Word | As::Break => left(&own, from, to),
+                _ => left(&own, from, to),
             };
 
             for (from, to) in free {
@@ -187,14 +190,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     parts
 }
 
-// In some languages a name alone on a line is nothing: `{{ labels }}` between two keys of YAML.
-fn alone_breaks(name: &str, languages: &Languages) -> bool {
-    let language = languages.get(name).and_then(|language| language.as_ref());
-    let query = language.and_then(|language| language.query("injections"));
-
-    query.is_some_and(|query| query.says("injection.alone", "break"))
-}
-
+// Whether a line has nothing else of that text.
 fn alone(written: &[Range], text: &Rope, from: usize, to: usize) -> bool {
     let line = |at| text.byte_to_line_idx(at, LineType::LF);
     let start = text.line_to_byte_idx(line(from), LineType::LF);

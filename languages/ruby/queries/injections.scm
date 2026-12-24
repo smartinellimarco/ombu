@@ -64,3 +64,7 @@
 
 ; What is put in reads as a word
 (interpolation) @injection.word
+
+; What a template puts in can be the name of a class: `class <%= name %>Test`
+((program)
+  (#set! injection.word "capital"))

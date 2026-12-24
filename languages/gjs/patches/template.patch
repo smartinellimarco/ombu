@@ -31,7 +31,17 @@ diff --git a/src/scanner.c b/src/scanner.c
  
  static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
  
-@@ -330,7 +333,12 @@
+@@ -131,9 +134,6 @@
+             return true;
+         }
+ 
+-        if (lexer->is_at_included_range_start(lexer)) {
+-            return true;
+-        }
+ 
+         if (lexer->lookahead == '\n' || lexer->lookahead == 0x2028 || lexer->lookahead == 0x2029) {
+             break;
+@@ -330,7 +330,12 @@
      return saw_text;
  }
  

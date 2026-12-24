@@ -33,6 +33,12 @@ impl Language {
         &self.name
     }
 
+    // How the words of a template read in it: a name alone on a line is nothing in YAML, and the name of a
+    // class is a capital in Ruby.
+    pub(crate) fn says(&self, key: &str, value: &str) -> bool {
+        self.query("injections").is_some_and(|query| query.says(key, value))
+    }
+
     pub(crate) fn query(&self, kind: &str) -> Option<&Query> {
         self.queries.get(kind)
     }

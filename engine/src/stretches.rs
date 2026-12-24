@@ -4,6 +4,7 @@ use tree_sitter::{InputEdit, Point, Range, Tree};
 use crate::text::chunk_at;
 
 const NAME: &[u8] = &[b'a'; 256];
+const CAPITAL: &[u8] = &[b'A'; 256];
 const BREAKS: &[u8] = &[b'\n'; 256];
 
 // What a stretch is read as: its own text, or one as long that stands for it. The `{x}` of a string is a
@@ -12,6 +13,7 @@ const BREAKS: &[u8] = &[b'\n'; 256];
 pub(crate) enum As {
     Text,
     Word,
+    Capital,
     Break,
 }
 
@@ -76,6 +78,7 @@ impl Stretches {
         let chunk = match self.kinds[i] {
             As::Text => chunk_at(text, at),
             As::Word => NAME,
+            As::Capital => CAPITAL,
             As::Break => BREAKS,
         };
 

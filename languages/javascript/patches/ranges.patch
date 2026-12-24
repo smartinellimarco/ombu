@@ -1,0 +1,13 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -131,9 +131,6 @@
+             return true;
+         }
+ 
+-        if (lexer->is_at_included_range_start(lexer)) {
+-            return true;
+-        }
+ 
+         if (lexer->lookahead == '\n' || lexer->lookahead == 0x2028 || lexer->lookahead == 0x2029) {
+             break;
