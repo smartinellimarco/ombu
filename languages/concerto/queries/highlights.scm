@@ -94,6 +94,7 @@
   "length"
   "range"
   "regex"
+  "size"
 ] @keyword
 
 [
@@ -118,6 +119,8 @@
 
 (regex_literal) @string.regexp
 
+(regex_flags) @constant.character
+
 (signed_integer) @constant.numeric.integer
 
 [
@@ -139,7 +142,6 @@
 [
   ","
   "."
-  ".{"
 ] @punctuation.delimiter
 
 [
@@ -151,12 +153,6 @@
   "}"
   (array_indicator)
 ] @punctuation.bracket
-
-(import_types
-  [
-    ".{"
-    "}"
-  ] @punctuation.bracket)
 
 (line_comment) @comment.line
 

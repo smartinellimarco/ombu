@@ -5,10 +5,8 @@ concerto version "^3.0.0"
          ^^^^^^^ @keyword.directive
                  ^^^^^^^^ @string.special
 @deco("a", 1, true)
-^ @attribute
- ^^^^ @attribute
+^^^^^ @attribute
       ^^^ @string
-         ^ @punctuation.delimiter
            ^ @constant.numeric
               ^^^^ @constant.builtin.boolean
 namespace org.acme@1.0.0
@@ -17,13 +15,15 @@ namespace org.acme@1.0.0
 import org.b@1.0.0.{ C, D as E } from https://x.com/a.cto
 ^^^^^^ @keyword.control.import
        ^^^^^^^^^^^ @namespace
-                  ^^ @punctuation.bracket
                      ^ @type
+                        ^ @type
                           ^^ @keyword.control.import
                              ^ @type
                                  ^^^^ @keyword.control.import
                                       ^^^^^^^^^^^^^^^^^^^ @string.special.url
 import org.b@1.0.0.Foo
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^ @namespace
                    ^^^ @type
 /* d */
 ^^^^^^^ @comment.block
@@ -36,26 +36,37 @@ abstract concept Person identified by email extends Base {
                                       ^^^^^ @variable.other.member
                                             ^^^^^^^ @keyword
                                                     ^^^^ @type
-                                                         ^ @punctuation.bracket
   o String name default="x\n" regex=/^a$/ length=[1, 10]
-  ^ @punctuation.special
     ^^^^^^ @type.builtin
            ^^^^ @variable.other.member
                 ^^^^^^^ @keyword
                        ^ @operator
+                        ^^ @string
                           ^^ @constant.character.escape
+                            ^ @string
                               ^^^^^ @keyword
+                                   ^ @operator
                                     ^ @string.regexp
+                                     ^ @operator
+                                      ^ @string.regexp
+                                       ^ @operator
+                                        ^ @string.regexp
                                           ^^^^^^ @keyword
-                                                 ^ @punctuation.bracket
+                                                ^ @operator
+                                                  ^ @constant.numeric.integer
+                                                     ^^ @constant.numeric.integer
   o Double d default=1.5
+    ^^^^^^ @type.builtin
+           ^ @variable.other.member
+             ^^^^^^^ @keyword
+                    ^ @operator
                      ^^^ @constant.numeric
   o Address[] addresses
     ^^^^^^^ @type
-           ^^ @punctuation.bracket
               ^^^^^^^^^ @variable.other.member
   --> Person boss
   ^^^ @operator
+      ^^^^^^ @type
              ^^^^ @variable.other.member
 }
 enum Color { o RED }

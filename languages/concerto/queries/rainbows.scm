@@ -6,12 +6,12 @@
   (length_validator)
   (map_body)
   (range_validator)
+  (size_validator)
 ] @rainbow.scope
 
 [
   "("
   ")"
-  ".{"
   "["
   "]"
   "{"

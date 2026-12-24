@@ -1,4 +1,8 @@
 // TODO
-   ^^^^ @comment
-scalar A extends String regex=/a+/
-                                ^ @regex
+^^^^^^^ @comment
+namespace a
+^^^^^^^^^^^ @concerto
+scalar A extends String regex=/a+b/
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @concerto
+                               ^^^ @regex
+                                  ^ @concerto

@@ -1,0 +1,45 @@
+namespace a.b
+^^^^^^^^^ @keyword.control.import
+          ^^^ @namespace
+import a.b.C from https://a.org/b.cto
+^^^^^^ @keyword.control.import
+       ^^^ @namespace
+           ^ @type
+             ^^^^ @keyword.control.import
+                  ^^^^^^^^^^^^^^^^^^^ @string.special.url
+import a@1.0.0-a.1+b.D
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^^^^ @namespace
+                     ^ @type
+import a.b.*
+^^^^^^ @keyword.control.import
+       ^^^ @namespace
+           ^ @operator
+concept Año {
+^^^^^^^ @keyword.storage.type
+        ^^^ @type
+  o String[] a regex=/^[/]\/$/u size=[1,2] optional
+    ^^^^^^ @type.builtin
+             ^ @variable.other.member
+               ^^^^^ @keyword
+                    ^ @operator
+                     ^ @string.regexp
+                      ^ @operator
+                        ^ @constant.character
+                          ^^ @constant.character.escape
+                            ^ @operator
+                             ^ @string.regexp
+                              ^ @constant.character
+                                ^^^^ @keyword
+                                    ^ @operator
+                                      ^ @constant.numeric.integer
+                                        ^ @constant.numeric.integer
+                                           ^^^^^^^^ @keyword.storage.modifier
+  --> B[] b size=[,3]
+  ^^^ @operator
+      ^ @type
+          ^ @variable.other.member
+            ^^^^ @keyword
+                ^ @operator
+                   ^ @constant.numeric.integer
+}
