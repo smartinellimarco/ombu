@@ -1,6 +1,6 @@
 #include "tree_sitter/parser.h"
 
-enum Token { BLOCK_COMMENT };
+enum Token { BLOCK_COMMENT, IN_A_STRING };
 
 void *tree_sitter_pest_external_scanner_create(void) { return 0; }
 
@@ -15,6 +15,10 @@ static bool is_blank(int32_t c) { return c == ' ' || c == '\t' || c == '\r' || c
 // A comment can have others inside
 bool tree_sitter_pest_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid) {
   unsigned depth = 0;
+
+  if (valid[IN_A_STRING]) {
+    return false;
+  }
 
   while (is_blank(lexer->lookahead)) {
     lexer->advance(lexer, true);

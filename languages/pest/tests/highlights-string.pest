@@ -1,0 +1,7 @@
+a = { "/*" ~ !"*/" }
+^ @function
+  ^ @operator
+      ^^^^ @string
+           ^ @operator
+             ^ @operator
+              ^^^^ @string

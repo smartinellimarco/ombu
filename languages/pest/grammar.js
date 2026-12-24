@@ -4,7 +4,11 @@
 module.exports = grammar({
   name: "pest",
 
-  externals: $ => [$.block_comment],
+  externals: $ => [
+    $.block_comment,
+    // It is never there: where it can go there are no comments
+    $._in_a_string,
+  ],
 
   extras: $ => [/\s/, $.line_comment, $.block_comment],
 
@@ -58,7 +62,7 @@ module.exports = grammar({
       ),
 
     string: $ =>
-      seq('"', repeat(choice(token.immediate(prec(1, /[^"\\]+/)), $.escape_sequence)), token.immediate('"')),
+      seq('"', repeat(choice(token.immediate(prec(1, /[^"\\]+/)), $.escape_sequence, $._in_a_string)), token.immediate('"')),
 
     character: $ => seq("'", choice(token.immediate(/[^'\\]/), $.escape_sequence), token.immediate("'")),
 
