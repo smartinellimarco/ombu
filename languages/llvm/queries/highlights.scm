@@ -63,9 +63,19 @@
     "resume"
   ] @keyword.control.exception)
 
+(instruction_atomicrmw
+  (atomic_bin_op_keyword) @keyword.operator)
+
 [
+  "atomic"
+  "inalloca"
+  "musttail"
+  "notail"
+  "tail"
   "to"
+  "weak"
   "nneg"
+  "nonnull"
   "nuw"
   "nsw"
   "exact"
@@ -75,7 +85,10 @@
   "cleanup"
   "swifterror"
   "volatile"
+  "elementwise"
   "inbounds"
+  "nusw"
+  "samesign"
   "inrange"
   (fast_math)
   (fcmp_cond)
@@ -145,6 +158,7 @@
 [
   (attr_ref)
   (attribute_name)
+  (attribute_value)
 ] @attribute
 
 (comdat_ref) @label
