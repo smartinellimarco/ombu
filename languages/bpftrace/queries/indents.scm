@@ -20,6 +20,10 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  "=" @indent @extend)
+
 [
   (block_comment)
   (string_literal)

@@ -52,7 +52,7 @@ union data { int a; } __attribute__((packed));
       ^^^^ @type
                  ^ @variable.other.member
                       ^^^^^^^^^^^^^ @attribute
-                                     ^^^^^^ @variable
+                                     ^^^^^^ @attribute
 #ifdef DEBUG
 ^ @keyword.directive
  ^^^^^ @keyword.directive
@@ -66,8 +66,8 @@ union data { int a; } __attribute__((packed));
 enum state { OFF, ON = 1 };
 ^^^^ @keyword.storage.type
      ^^^^^ @type
-             ^^^ @constant
-                  ^^ @constant
+             ^^^ @type.enum.variant
+                  ^^ @type.enum.variant
 
 let @total = percpuhash(max_entries=10, no_prealloc=true);
 ^^^ @keyword.storage.type
