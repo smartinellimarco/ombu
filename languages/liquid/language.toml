@@ -1,5 +1,10 @@
 names = ["html+liquid", "shopify"]
-files = ["*.liquid"]
+files = [
+    "*.liquid",
+    { glob = "_includes/*.html", contains = '\{[{%]' },
+    { glob = "_layouts/*.html", contains = '\{[{%]' },
+    { glob = "*.html", contains = '\{%-?\s*(assign|capture|unless|increment|decrement|tablerow|seo|feed_meta|elsif|case|include_cached|link|post_url)\b|\{%-?\s*include\s+[\w./-]+\.(css|html|js|json|md|svg|txt)\b|\|\s*\w+:\s|\{%-?\s*if\s[^%]*\scontains\s|\|\s*(absolute_url|jsonify|markdownify|relative_url)\b|\A---\r?\n(.*\n)*?layout:' },
+]
 comments = { block = [["{% comment %}", "{% endcomment %}"]] }
 indent = { width = 2, unit = "  " }
 roots = [".shopifyignore", ".theme-check.yml", ".theme-check.yaml", "shopify.theme.toml", "_config.yml"]
