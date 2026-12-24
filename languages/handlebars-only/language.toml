@@ -1,0 +1,5 @@
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "handlebars_only"
+license = "MIT"

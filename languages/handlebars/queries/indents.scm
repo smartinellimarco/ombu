@@ -1,3 +1,4 @@
+; inherits: _handlebars
 ; What it holds comes after its first `}}`
 (block
   (block_start
@@ -15,11 +16,9 @@
   (block_start)
   (mustache)
   (partial)
-  (sub_expression)
 ] @indent
 
 [
-  ")"
   "}}"
   "}}}"
   "}~}}"

@@ -1,3 +1,5 @@
+; inherits: _handlebars
+
 [
   (block_end)
   (block_start)
@@ -6,12 +8,9 @@
   (partial)
   (raw_end)
   (raw_start)
-  (sub_expression)
 ] @rainbow.scope
 
 [
-  "("
-  ")"
   "{{"
   "{{{"
   "{{{{"

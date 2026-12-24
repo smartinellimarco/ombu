@@ -1,19 +1,15 @@
+// inherits: _handlebars
+
 // https://handlebarsjs.com/guide/
 // https://github.com/handlebars-lang/handlebars-parser/blob/main/src/handlebars.yy
 // https://mustache.github.io/mustache.5.html
-
-const NAME = /[^\s!"#%&'()*+,.\/;<=>@\[\\\]^`{|}~]+/;
 
 module.exports = grammar({
   name: "handlebars",
 
   externals: $ => [$.content, $._raw_content],
 
-  extras: _ => [/\s/],
-
-  word: $ => $.identifier,
-
-  supertypes: $ => [$._expression],
+  ...invocation,
 
   rules: {
     template: $ => repeat($._item),
@@ -90,74 +86,6 @@ module.exports = grammar({
     // In a tag of Ember too: <A as |b c|>
     block_params: $ => seq("as", "|", repeat1($.identifier), "|"),
 
-    _invocation: $ => choice($._expression, $.call_expression),
-
-    call_expression: $ => seq(field("function", $._expression), $._arguments),
-
-    _arguments: $ => repeat1(choice(field("argument", $._expression), $.hash_pair)),
-
-    hash_pair: $ => seq(field("key", $.identifier), token.immediate("="), field("value", $._expression)),
-
-    _expression: $ =>
-      choice(
-        $.boolean,
-        $.data,
-        $.identifier,
-        $.null,
-        $.number,
-        $.path_expression,
-        $.string,
-        $.sub_expression,
-        $.this,
-        $.undefined,
-      ),
-
-    sub_expression: $ => seq("(", $._invocation, ")"),
-
-    // a.b, a/b, ../a, ./a, this.[a b]
-    path_expression: $ =>
-      seq(
-        choice(
-          seq(
-            choice($.data, $.identifier, $.string, $.sub_expression, $.this),
-            $._separator,
-            $._segment,
-          ),
-          ".",
-          "..",
-          alias($._bracketed, $.identifier),
-        ),
-        repeat(seq($._separator, $._segment)),
-      ),
-
-    _segment: $ => choice("..", $.identifier, $.this, alias($._bracketed, $.identifier)),
-
-    _separator: _ => choice(token.immediate("."), token.immediate("/"), token.immediate(".#")),
-
-    _bracketed: _ => /\[(\\\]|[^\]])*\]/,
-
-    data: _ => token(seq("@", NAME)),
-
-    this: _ => "this",
-
-    string: $ =>
-      choice(
-        seq('"', repeat(choice(token.immediate(prec(1, /[^"\\]+|\\/)), $.escape_sequence)), token.immediate('"')),
-        seq("'", repeat(choice(token.immediate(prec(1, /[^'\\]+|\\/)), $.escape_sequence)), token.immediate("'")),
-      ),
-
-    escape_sequence: _ => token.immediate(prec(2, /\\["']/)),
-
-    number: _ => token(prec(1, /-?[0-9]+(\.[0-9]+)?/)),
-
-    boolean: _ => choice("false", "true"),
-
-    null: _ => "null",
-
-    undefined: _ => "undefined",
-
-    identifier: _ => NAME,
-
     comment: _ =>
       token(
         choice(
@@ -165,5 +93,7 @@ module.exports = grammar({
           prec(1, /\{\{~?!--([^-]|-[^-]|--+[^-~}]|--+~[^}]|--+\}[^}])*--+~?\}\}/),
         ),
       ),
+
+    ...invocation.rules,
   },
 });
