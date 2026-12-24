@@ -1,14 +1,158 @@
+; As `dhall format` leaves them: what is long goes on under where it starts, one level into it or none
+
+; let a
+;     : b
+;     = c
+(let_binding) @align @anchor @indent.always
+
+(let_binding) @indent.always
+
+((let_binding
+  (assign_operator) @anchor
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
+  (_) @indent.always)
+  (#not-same-line? @anchor @indent.always))
+
+; { a =
+;     b
+((record_literal_entry
+  (assign_operator) @_sign
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
+  (_) @_value) @align @anchor @indent.always
+  (#not-same-line? @_sign @_value))
+
+((record_type_entry
+  (type_operator) @_sign
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
+  (_) @_value) @align @anchor @indent.always
+  (#not-same-line? @_sign @_value))
+
+; What has operators starts one level further in, for its signs
+((let_binding
+  (assign_operator) @anchor
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
+  (expression
+    [
+      (and_expression)
+      (assert_expression)
+      (combine_expression)
+      (combine_types_expression)
+      (equal_expression)
+      (equivalence_expression)
+      (import_alt_expression)
+      (list_append_expression)
+      (not_equal_expression)
+      (or_expression)
+      (plus_expression)
+      (prefer_expression)
+      (text_append_expression)
+      (times_expression)
+    ]) @indent.always)
+  (#not-same-line? @anchor @indent.always))
+
+((record_literal_entry
+  (assign_operator) @anchor
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
+  (expression
+    [
+      (and_expression)
+      (assert_expression)
+      (combine_expression)
+      (combine_types_expression)
+      (equal_expression)
+      (equivalence_expression)
+      (import_alt_expression)
+      (list_append_expression)
+      (not_equal_expression)
+      (or_expression)
+      (plus_expression)
+      (prefer_expression)
+      (text_append_expression)
+      (times_expression)
+    ]) @indent.always)
+  (#not-same-line? @anchor @indent.always))
+
+; Of a same node the last pattern says, and where its own lines go is after how it goes from the line above
 [
+  (application_expression)
+  (if_then_else_expression)
+  (import)
+  (lambda_expression)
   (list_literal)
   (record_literal)
   (record_type)
   (union_type)
-] @indent
+] @align @anchor @indent.always
+
+(let_expression) @align @anchor
+
+((primitive_expression
+  .
+  "(") @align @anchor @indent.always)
+
+; λ(a : Type) →
+; λ(b : Type) →
+;   c
+((lambda_expression
+  expression: (expression
+    (lambda_expression))) @align @anchor)
+
+((forall_expression) @align @anchor)
+
+; The sign of an operator goes two columns before its first operand
+([
+  (and_expression)
+  (combine_expression)
+  (combine_types_expression)
+  (completion)
+  (equal_expression)
+  (equivalence_expression)
+  (import_alt_expression)
+  (list_append_expression)
+  (not_equal_expression)
+  (or_expression)
+  (plus_expression)
+  (prefer_expression)
+  (text_append_expression)
+  (times_expression)
+] @align @anchor
+  (#offset! @anchor 0 -2 0 -2))
+
+((assert_expression) @align @anchor
+  (#offset! @anchor 0 -2 0 -2))
 
 [
   ")"
   ">"
   "]"
+  "else"
+  "in"
+  "then"
   "}"
 ] @outdent
 
@@ -24,24 +168,14 @@
     "|" @outdent)
 ]
 
-; let a =
-;       b
-((let_binding
-  (assign_operator) @_sign
-  .
+[
+  (block_comment)
+  (single_quote_literal)
+] @opaque
+
+; What is left open
+(ERROR
   [
-    (block_comment)
-    (line_comment)
-  ]*
-  .
-  (_) @_value) @indent
-  (#not-same-line? @_sign @_value))
-
-((lambda_expression
-  (arrow_operator) @_sign
-  expression: (_) @_value) @indent
-  (#not-same-line? @_sign @_value))
-
-(single_quote_literal) @opaque
-
-(block_comment) @opaque
+    (arrow_operator)
+    (assign_operator)
+  ] @indent @extend)
