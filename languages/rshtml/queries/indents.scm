@@ -12,3 +12,7 @@
   (close_paren)
   (tag_end_open)
 ] @outdent
+
+; What is left open
+(ERROR
+  (open_brace) @opener) @indent @extend

@@ -1,3 +1,23 @@
 <p>@name</p>
- ^ @html
+^^^ @html
+   ^ @rshtml
     ^^^^ @rust
+        ^^^^ @html
+@if n > 1 {
+^ @rshtml
+ ^^^^^^^^^^ @rust
+  <b>x</b>
+  ^^^^^^^^ @html
+} else {
+^ @rust
+  ^^^^^^ @rshtml
+  b
+  ^ @html
+}
+^ @rshtml
+@for i in 0..3 { @i }
+^ @rshtml
+ ^^^^^^^^^^^^^^^ @rust
+                 ^ @rshtml
+                  ^ @rust
+                    ^ @rust
