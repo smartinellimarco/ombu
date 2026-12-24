@@ -72,10 +72,53 @@
 (overload_dec
   name: (vid) @function)
 
+; Scripts of HOL
+(theory_dec
+  name: (strid) @namespace)
+
+(theorem_dec
+  name: (vid) @function)
+
+(definition_dec
+  name: (vid) @function)
+
+(notation_dec
+  name: (vid) @function)
+
+(notation_dec
+  "Type"
+  name: (vid) @type)
+
+(quote_dec
+  name: (vid) @variable)
+
+(quote_dec
+  reader: (longvid
+    (vid) @function
+    .))
+
+(finalise_dec
+  name: (vid) @function)
+
+(primitive_dec
+  name: (vid) @function)
+
+(script_attribute
+  name: (vid) @attribute)
+
+(script_attribute
+  value: (longvid
+    (vid) @variable))
+
+(location_exp) @constant.macro
+
 ; Literals
 (string_scon) @string
 
-(quotation_exp) @string.special
+[
+  (quotation_exp)
+  (quoted_text)
+] @string.special
 
 (char_scon) @constant.character
 
@@ -105,6 +148,12 @@
 
 ; Keywords
 [
+  "End"
+  "Finalise"
+  "Proof"
+  "QED"
+  "Resume"
+  "Termination"
   "and"
   "as"
   "do"
@@ -126,12 +175,22 @@
 ] @keyword
 
 [
+  "CoInductive"
+  "Datatype"
+  "Definition"
+  "Inductive"
+  "Overload"
+  "Quote"
+  "Theorem"
+  "Triviality"
+  "Type"
   "_overload"
   "abstype"
   "datatype"
   "eqtype"
   "exception"
   "functor"
+  "prim_val"
   "signature"
   "structure"
   "type"
@@ -170,6 +229,9 @@
 ] @keyword.control.exception
 
 [
+  "Ancestors"
+  "Libs"
+  "Theory"
   "include"
   "open"
 ] @keyword.control.import

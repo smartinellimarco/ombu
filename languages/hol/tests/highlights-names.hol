@@ -1,0 +1,116 @@
+∀x y::P. f x (y:num) = MAP (λ(a,b). a + b) l ∧ x IN s
+^ @keyword.operator
+ ^ @variable.parameter
+   ^ @variable.parameter
+    ^^ @operator
+      ^ @variable
+         ^ @function
+           ^ @variable.parameter
+              ^ @variable.parameter
+                ^^^ @type.builtin
+                     ^ @operator
+                       ^^^ @function
+                            ^ @keyword.operator
+                              ^ @variable.parameter
+                                ^ @variable.parameter
+                                    ^ @variable.parameter
+                                      ^ @operator
+                                        ^ @variable.parameter
+                                           ^ @variable
+                                             ^ @operator
+                                               ^ @variable.parameter
+                                                 ^^ @keyword.operator
+                                                    ^ @variable
+!f:'a -> 'b list. ?!z. $+ z 1 = min$= z T \/ ~F
+^ @keyword.operator
+ ^ @variable.parameter
+   ^^ @type.parameter
+      ^^ @operator
+         ^^ @type.parameter
+            ^^^^ @type.builtin
+                  ^^ @keyword.operator
+                    ^ @variable.parameter
+                       ^^ @function
+                          ^ @variable.parameter
+                            ^ @constant.numeric
+                              ^ @operator
+                                ^^^^ @namespace
+                                    ^ @operator
+                                      ^ @variable.parameter
+                                        ^ @constant.builtin.boolean
+                                          ^^ @operator
+                                             ^ @operator
+                                              ^ @constant.builtin.boolean
+if n = 0 then "a\n" else «b» (* c (* d *) *)
+^^ @keyword.control.conditional
+   ^ @variable
+     ^ @operator
+       ^ @constant.numeric
+         ^^^^ @keyword.control.conditional
+              ^^ @string
+                ^^ @constant.character.escape
+                  ^ @string
+                    ^^^^ @keyword.control.conditional
+                         ^^^ @string
+                             ^^^^^^^^^^^^^^^ @comment.block
+case x of (_, c) => #"c" | _ => ^tm ++ ^(mk_var("x", ty))
+^^^^ @keyword.control.conditional
+     ^ @variable.parameter
+       ^^ @keyword.control.conditional
+           ^ @variable.builtin
+              ^ @variable
+                 ^^ @operator
+                    ^^^^ @constant.character
+                         ^ @operator
+                           ^ @variable.builtin
+                             ^^ @operator
+                                 ^^ @variable
+                                    ^^ @operator
+                                         ^^^^^^ @function
+                                                ^^^ @string
+                                                     ^^ @variable
+[~suc[simp]:] let x' = 0x1Fw in r.field with <| a := 1; b updated_by g |>
+^^^^^^^^^^^^^ @label
+              ^^^ @keyword
+                  ^^ @variable
+                     ^ @operator
+                       ^^^^^ @constant.numeric
+                             ^^ @keyword
+                                ^ @variable
+                                 ^^^^^^ @variable.other.member
+                                        ^^^^ @keyword
+                                                ^ @variable
+                                                  ^^ @operator
+                                                     ^ @constant.numeric
+                                                        ^ @variable
+                                                          ^^^^^^^^^^ @keyword
+                                                                     ^ @variable
+{x | x ∉ ∅} ∪ [1;2;3] (x:α # bool[32] option) $var$(a b)
+ ^ @variable.parameter
+   ^ @operator
+     ^ @variable.parameter
+       ^ @operator
+         ^ @constant.builtin
+            ^ @operator
+               ^ @constant.numeric
+                 ^ @constant.numeric
+                   ^ @constant.numeric
+                       ^ @variable.parameter
+                         ^ @type.parameter
+                           ^ @operator
+                             ^^^^ @type.builtin
+                                  ^^ @constant.numeric
+                                      ^^^^^^ @type.builtin
+                                              ^^^^^^^^^^ @function
+(!) P ⇔ R⁺ x y⁻¹ :- num$0
+ ^ @operator
+    ^ @variable
+      ^ @operator
+        ^ @variable
+         ^ @operator
+           ^ @variable.parameter
+             ^ @variable.parameter
+              ^^ @operator
+                 ^^ @operator
+                    ^^^^ @namespace
+                        ^ @constant.numeric

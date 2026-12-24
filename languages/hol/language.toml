@@ -1,0 +1,8 @@
+names = ["hol4"]
+comments = { block = [["(*", "*)"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["{", "}"], ["[", "]"], ["\"", "\""], ["«", "»"], ["<|", "|>"]]
+
+[grammar]
+name = "hol"
+license = "MIT"

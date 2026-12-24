@@ -1,0 +1,5 @@
+f (g [1; {x | x > 2}]) <| a := (b : ('a, num) fun) |>
+∃(a, b). ⟨a⟩ ⟦b⟧
+^^^^^^^^^^^^^^^^ @function.around
+ ^^^^^^ @parameter.around
+ ^^^^^^ @parameter.inside

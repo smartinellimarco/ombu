@@ -8,6 +8,18 @@
 
 (fn_exp) @function.around
 
+(theorem_dec) @function.around
+
+(theorem_dec
+  (proof
+    body: (_) @function.inside))
+
+(theorem_dec
+  body: (_) @function.inside)
+
+(definition_dec
+  (quoted_text) @function.inside) @function.around
+
 (structure_strdec) @class.around
 
 (struct_strexp) @class.inside

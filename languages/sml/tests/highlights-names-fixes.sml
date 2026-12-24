@@ -8,29 +8,50 @@ val sin = _import "sin" public pure: real -> real;
                                ^^^^ @attribute
                                      ^^^^ @type.builtin
                                           ^^ @operator
+                                             ^^^^ @type.builtin
 val (get, set) = _symbol "count" private: (unit -> int) * (int -> unit);
+^^^ @keyword.storage.type
      ^^^ @variable
           ^^^ @variable
+               ^ @operator
                  ^^^^^^^ @keyword.directive
                          ^^^^^^^ @string
                                  ^^^^^^^ @attribute
                                            ^^^^ @type.builtin
+                                                ^^ @operator
                                                    ^^^ @type.builtin
                                                         ^ @operator
+                                                           ^^^ @type.builtin
+                                                               ^^ @operator
+                                                                  ^^^^ @type.builtin
 val run = _import * : pointer -> unit;
+^^^ @keyword.storage.type
     ^^^ @variable
+        ^ @operator
+          ^^^^^^^ @keyword.directive
+                  ^ @operator
                       ^^^^^^^ @type
+                              ^^ @operator
+                                 ^^^^ @type.builtin
 val size = _const "SIZE": int;
+^^^ @keyword.storage.type
     ^^^^ @variable
+         ^ @operator
            ^^^^^^ @keyword.directive
                   ^^^^^^ @string
+                          ^^^ @type.builtin
 val debug = _command_line_const "debug": bool = false;
+^^^ @keyword.storage.type
     ^^^^^ @variable
+          ^ @operator
             ^^^^^^^^^^^^^^^^^^^ @keyword.directive
                                 ^^^^^^^ @string
                                          ^^^^ @type.builtin
+                                              ^ @operator
                                                 ^^^^^ @constant.builtin.boolean
 val () = _export ("on_exit", quit)
+^^^ @keyword.storage.type
+       ^ @operator
          ^^^^^^^ @keyword.directive
                   ^^^^^^^^^ @string
                              ^^^^ @variable
@@ -38,36 +59,59 @@ _overload 2 + : 'a * 'a -> 'a
 ^^^^^^^^^ @keyword.storage.type
           ^ @constant.numeric.integer
             ^ @operator
-                ^ @type.parameter
-                 ^ @type.parameter
+                ^^ @type.parameter
+                   ^ @operator
+                     ^^ @type.parameter
+                        ^^ @operator
+                           ^^ @type.parameter
 as Int.+
 ^^ @keyword
    ^^^ @namespace
+       ^ @operator
 and Real.+
 ^^^ @keyword
     ^^^^ @namespace
+         ^ @operator
 val one = _Big {digits = 1}
+^^^ @keyword.storage.type
     ^^^ @variable
+        ^ @operator
           ^^^^ @function
                 ^^^^^^ @variable.other.member
+                       ^ @operator
                          ^ @constant.numeric.integer
 fun f () = let with r val x = 1 in x end
 ^^^ @keyword.function
     ^ @function
+         ^ @operator
            ^^^ @keyword
                ^^^^ @keyword
                     ^ @variable
+                      ^^^ @keyword.storage.type
                           ^ @variable
+                            ^ @operator
+                              ^ @constant.numeric.integer
                                 ^^ @keyword
+                                   ^ @variable
                                      ^^^ @keyword
 val terms = [“x:num”, ``!x. x = 1``, Term `p /\ q`]
+^^^ @keyword.storage.type
     ^^^^^ @variable
-             ^^^^^^^ @string.special
-                      ^^^^^ @string.special
-                            ^ @string.special
-                              ^ @string.special
-                                ^^^ @string.special
+          ^ @operator
+             ^ @string.special
+              ^ @variable
+                ^^^ @type.builtin
+                   ^ @string.special
+                      ^^ @string.special
+                        ^ @keyword.operator
+                         ^ @variable.parameter
+                            ^ @variable.parameter
+                              ^ @operator
+                                ^ @constant.numeric
+                                 ^^ @string.special
                                      ^^^^ @function
-                                          ^^ @string.special
-                                             ^^ @string.special
-                                                ^^ @string.special
+                                          ^ @string.special
+                                           ^ @variable
+                                             ^^ @operator
+                                                ^ @variable
+                                                 ^ @string.special

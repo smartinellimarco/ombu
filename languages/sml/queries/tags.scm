@@ -22,3 +22,16 @@
 
 (conbind
   name: (vid) @name) @definition.constant
+
+(theorem_dec
+  name: (vid) @name) @definition.function
+
+(definition_dec
+  name: (vid) @name) @definition.function
+
+(notation_dec
+  "Type"
+  name: (vid) @name) @definition.type
+
+(theory_dec
+  name: (strid) @name) @definition.module

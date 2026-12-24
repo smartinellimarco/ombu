@@ -1,0 +1,12 @@
+x (λx y. x (λx. x) y z) y
+^ @function
+   ^ @keyword.operator
+    ^ @variable.parameter
+      ^ @variable.parameter
+         ^ @variable.parameter
+            ^ @keyword.operator
+             ^ @variable.parameter
+                ^ @variable.parameter
+                   ^ @variable.parameter
+                     ^ @variable
+                        ^ @variable

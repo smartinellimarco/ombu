@@ -1,6 +1,8 @@
 [
   (datbind)
   (datdesc)
+  (definition_dec)
+  (dependencies_dec)
   (fctapp_strexp)
   (fctbind)
   (fvalbind)
@@ -10,9 +12,11 @@
   (list_pat)
   (local_dec)
   (local_strdec)
+  (notation_dec)
   (paren_exp)
   (paren_pat)
   (paren_ty)
+  (quote_dec)
   (record_exp)
   (record_pat)
   (record_ty)
@@ -21,6 +25,7 @@
   (sigbind)
   (strbind)
   (struct_strexp)
+  (theorem_dec)
   (tuple_exp)
   (tuple_pat)
   (typbind)
@@ -181,6 +186,10 @@
 
 [
   ")"
+  "End"
+  "Proof"
+  "QED"
+  "Termination"
   "]"
   "end"
   "in"
@@ -197,5 +206,6 @@
 [
   (block_comment)
   (quotation_exp)
+  (quoted_text)
   (string_scon)
 ] @opaque

@@ -1,0 +1,18 @@
+tree = Leaf | Node 'a (tree list) num ;
+^^^^ @type
+     ^ @operator
+       ^^^^ @type.enum.variant
+            ^ @operator
+              ^^^^ @type.enum.variant
+                   ^^ @type.parameter
+                       ^^^^ @type
+                            ^^^^ @type.builtin
+                                  ^^^ @type.builtin
+rec = <| name : string ; size : α option |>
+^^^ @type
+    ^ @operator
+         ^^^^ @variable.other.member
+                ^^^^^^ @type.builtin
+                         ^^^^ @variable.other.member
+                                ^ @type.parameter
+                                  ^^^^^^ @type.builtin

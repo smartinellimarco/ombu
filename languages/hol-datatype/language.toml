@@ -1,0 +1,6 @@
+comments = { block = [["(*", "*)"]] }
+indent = { width = 2, unit = "  " }
+pairs = [["(", ")"], ["[", "]"], ["<|", "|>"]]
+
+[grammar]
+of = "hol"
