@@ -19,14 +19,13 @@ add :: asm(a: u64) -> (r: u64) [a -> r] {
 }
 
 name :: proc(s: Shape) -> string
-//                              ^ 0
+                                ^ 0 eof
 	where size_of(s) > 1 {
 	switch s {
 	case .Round:
 		return "round"
 //                  ^ 8
 	case .Square, .Flat,
-//                       ^ 8
 	     .Long:
 		return "square"
 //                   ^ 8

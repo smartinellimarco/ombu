@@ -66,12 +66,28 @@
   "}" @outdent) @_outer
   (#not-kind-eq? @_outer "switch_statement"))
 
-; What goes below the last line of a case is still of it
-(switch_case) @extend
-
 (switch_case
   "case" @anchor
   ":" @indent @extend)
+
+; What comes after a case is still in it, until something leaves it
+(switch_case) @extend
+
+(switch_case
+  [
+    (break_statement)
+    (continue_statement)
+    (fallthrough_statement)
+    (return_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  "switch"
+  .
+  (_)
+  .
+  "{" @opener) @indent.none
 
 [
   (block_comment)

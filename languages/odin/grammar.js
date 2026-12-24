@@ -146,6 +146,16 @@ module.exports = grammar(upstream, {
         choice($.string, seq("{", list($.expression), "}")),
       ),
 
+    // p: proc(x: int) -> int = proc(x: int) -> int { … }
+    _param_type: $ =>
+      seq(
+        ":",
+        optional($.tag),
+        $.type,
+        optional($.identifier),
+        optional(seq("=", choice($.expression, $.procedure))),
+      ),
+
     default_parameter: ($, original) =>
       choice(original, seq(optional($.tag), optional("using"), $.identifier, ":=", $._procedure_type)),
 

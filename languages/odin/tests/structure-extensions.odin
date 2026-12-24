@@ -68,6 +68,8 @@ f :: proc(p: proc(x: int) -> int = proc(x: int) -> int { return x }) {
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @parameter.inside
                   ^^^^^^ @parameter.around
                   ^^^^^^ @parameter.inside
+                                        ^^^^^^ @parameter.around
+                                        ^^^^^^ @parameter.inside
                                                                      ^ @fold +18
                                                                      ^ @function.inside +18
 	xs: [dynamic; 4]int
