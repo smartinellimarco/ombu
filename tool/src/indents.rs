@@ -42,7 +42,8 @@ struct Unfinished {
     only_opener: bool,
 }
 
-const OPENERS: &[&str] = &["(", "[", "{"];
+// `$(` and `@{` are too.
+const OPENERS: &[char] = &['(', '[', '{'];
 const CLOSERS: &[&str] = &[")", "]", "}"];
 
 impl Depth {
@@ -229,7 +230,7 @@ impl Indents<'_> {
         let mut node = Node::at(self.syntax, self.left(last), last).filter(|_| last > 0);
 
         if let Some(opener) = &node
-            && OPENERS.contains(&opener.kind())
+            && opener.kind().ends_with(OPENERS)
             && opener.parent().is_some_and(|parent| parent.kind() == "ERROR")
         {
             return Some(Unfinished { from: opener.from(), only_opener: true });
@@ -264,7 +265,7 @@ impl Indents<'_> {
         let mut opener = None;
 
         for child in closer.parent()?.children() {
-            if child.from() < at && OPENERS.contains(&child.kind()) {
+            if child.from() < at && child.kind().ends_with(OPENERS) {
                 opener = Some(self.line(child.from()));
             }
         }
