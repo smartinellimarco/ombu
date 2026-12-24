@@ -166,3 +166,12 @@
   (block_comment)
   (triple_quoted_string)
 ] @opaque
+
+[
+  (conditional_compilation_directive)
+  (default_nettype_compiler_directive)
+  (include_compiler_directive)
+  (text_macro_definition)
+  (timescale_compiler_directive)
+  (undefine_compiler_directive)
+] @aside

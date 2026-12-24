@@ -8,6 +8,9 @@
 ((simple_identifier) @constant
   (#match? @constant "^[A-Z][A-Z0-9_]+$"))
 
+(name_of_instance
+  (simple_identifier) @variable)
+
 ; Types: modules, interfaces and classes are too
 [
   (checker_declaration
@@ -100,6 +103,7 @@
 [
   (integer_atom_type)
   (integer_vector_type)
+  (default_nettype_value)
   (net_type)
   (non_integer_type)
   "chandle"
@@ -177,9 +181,21 @@
   "$exit"
   "$fatal"
   "$finish"
+  "$fullskew"
+  "$hold"
   "$info"
+  "$nochange"
+  "$period"
+  "$recovery"
+  "$recrem"
+  "$removal"
+  "$setup"
+  "$setuphold"
+  "$skew"
   "$stop"
+  "$timeskew"
   "$warning"
+  "$width"
 ] @function.builtin
 
 [
@@ -343,6 +359,7 @@
   "`default_nettype"
   "`define"
   "`elsif"
+  "`error"
   "`ifdef"
   "`ifndef"
   "`line"
@@ -532,7 +549,10 @@
   "with"
 ] @keyword
 
-(edge_identifier) @keyword.operator
+[
+  (edge_identifier)
+  (timing_check_event_control)
+] @keyword.operator
 
 [
   "accept_on"
