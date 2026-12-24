@@ -1,0 +1,22 @@
+IF a THEN
+  b
+ELSE
+  FOR i = 1 TO 2
+    c
+  NEXT
+END IF
+SELECT CASE d
+CASE 1
+  e
+END SELECT
+SUB f (g)
+  DO
+    h
+  LOOP WHILE i
+  WHILE j
+    k
+  WEND
+END SUB
+TYPE l
+  m AS LONG
+END TYPE

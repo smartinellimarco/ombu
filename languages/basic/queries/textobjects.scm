@@ -1,14 +1,5 @@
-(line_number_statement
-  line_number: (_)
-  (_) @entry.inside) @entry.around
+; inherits: _basic
 
-(data_statement
-  ((_) @parameter.inside
-    .
-    ","? @parameter.around) @parameter.around)
-
-(comment) @comment.inside
-
-(comment)+ @comment.around
-
-(rem_statement) @comment.inside @comment.around
+(numbered_line
+  (line_number)
+  _+ @entry.inside) @entry.around

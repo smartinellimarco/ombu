@@ -1,11 +1,15 @@
+; inherits: _basic
+
 [
-  (call_expression)
-  (function_declaration)
-  (parenthesized_expression)
-  (sub_declaration)
+  (array)
+  (delete_statement)
+  (macro_parameters)
+  (new_expression)
+  (open_expression)
+  (operator_name)
 ] @rainbow.scope
 
 [
-  "("
-  ")"
+  "{"
+  "}"
 ] @rainbow.bracket

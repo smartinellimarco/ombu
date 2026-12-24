@@ -1,5 +1,1 @@
-([
-  (comment)
-  (comment_text)
-] @injection.content
-  (#set! injection.language "comment"))
+; inherits: _basic

@@ -11,6 +11,7 @@ SUB B(c AS LONG, d AS LONG)
                  ^^^^^^^^^ @parameter.around
                  ^^^^^^^^^ @parameter.inside
     E(c, 1)
+    ^^^^^^^ @function.inside
       ^ @parameter.inside
       ^^ @parameter.around
          ^ @parameter.around

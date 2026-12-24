@@ -1,21 +1,11 @@
-; From Helix (MPL-2.0).
+; inherits: _basic
 
-[
-  (function_declaration)
-  (sub_declaration)
-] @function.around
+(enum_definition
+  body: (enum_body) @class.inside) @class.around
 
-(parameter_list
-  ((_) @parameter.inside
+(enum_entry) @entry.inside @entry.around
+
+(macro_parameters
+  ((identifier) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
-
-(call_expression
-  function: (_)
-  ((_) @parameter.inside
-    .
-    ","? @parameter.around) @parameter.around)
-
-(comment) @comment.inside
-
-(comment)+ @comment.around

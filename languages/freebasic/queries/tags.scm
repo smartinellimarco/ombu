@@ -1,5 +1,13 @@
-; From Helix (MPL-2.0).
+; inherits: _basic
 
-(sub_declaration name: (identifier) @name) @definition.function
+(namespace
+  name: (identifier) @name) @definition.module
 
-(function_declaration name: (identifier) @name) @definition.function
+(enum_definition
+  name: (identifier) @name) @definition.enum
+
+(preproc_define
+  name: (identifier) @name) @definition.macro
+
+(preproc_macro
+  name: (identifier) @name) @definition.macro

@@ -1,0 +1,149 @@
+10 DEF FNA(X)=X*2:DEF SEG=&HB800:ON ERROR GOTO 100
+^^ @label
+   ^^^ @keyword.function
+       ^^^ @function
+           ^ @variable
+             ^ @operator
+              ^ @variable
+               ^ @operator
+                ^ @constant.numeric.integer
+                  ^^^ @keyword.function
+                      ^^^ @function
+                         ^ @operator
+                          ^^^^^^ @constant.numeric.integer
+                                 ^^ @keyword.control.exception
+                                    ^^^^^ @variable
+                                          ^^^^ @keyword.control
+                                               ^^^ @label
+20 OPEN "O",#1,"a":PRINT#1,USING "##";A!;B#:CLOSE#1
+^^ @label
+   ^^^^ @keyword
+        ^^^ @string
+            ^ @operator
+             ^ @constant.numeric.integer
+               ^^^ @string
+                   ^^^^^ @function.builtin
+                        ^ @operator
+                         ^ @constant.numeric.integer
+                           ^^^^^ @function.builtin
+                                 ^^^^ @string
+                                      ^ @variable
+                                       ^ @type.builtin
+                                         ^ @variable
+                                          ^ @type.builtin
+                                            ^^^^^ @function.builtin
+                                                 ^ @operator
+                                                  ^ @constant.numeric.integer
+30 LINE (0,0)-(5,5),,BF:LINE -STEP(1,1):LOCATE ,5
+^^ @label
+   ^^^^ @function.builtin
+         ^ @constant.numeric.integer
+           ^ @constant.numeric.integer
+             ^ @operator
+               ^ @constant.numeric.integer
+                 ^ @constant.numeric.integer
+                     ^^ @variable
+                        ^^^^ @function.builtin
+                             ^ @operator
+                              ^^^^ @keyword
+                                   ^ @constant.numeric.integer
+                                     ^ @constant.numeric.integer
+                                        ^^^^^^ @function.builtin
+                                                ^ @constant.numeric.integer
+40 FOR I=1TO8:READ A$(I):NEXT:DATA ab c, "d",-5
+^^ @label
+   ^^^ @keyword.control.repeat
+       ^ @variable
+        ^ @operator
+         ^ @constant.numeric.integer
+          ^^ @keyword.control.repeat
+            ^ @constant.numeric.integer
+              ^^^^ @function.builtin
+                   ^^ @function
+                      ^ @variable
+                         ^^^^ @keyword.control.repeat
+                              ^^^^ @keyword.storage.type
+                                   ^^^^ @string
+                                         ^^^ @string
+                                             ^^ @string
+50 IF A>=1 THEN 100 ELSE GOSUB 200:GO TO 10
+^^ @label
+   ^^ @keyword.control.conditional
+      ^ @variable
+       ^^ @operator
+         ^ @constant.numeric.integer
+           ^^^^ @keyword.control.conditional
+                ^^^ @label
+                    ^^^^ @keyword.control.conditional
+                         ^^^^^ @keyword.control
+                               ^^^ @label
+                                   ^^^^^ @keyword.control
+                                         ^^ @label
+60 KEY OFF:KEY(1) ON:ON KEY(1) GOSUB 10,20
+^^ @label
+   ^^^ @function.builtin
+       ^^^ @keyword
+           ^^^ @function.builtin
+               ^ @constant.numeric.integer
+                  ^^ @keyword
+                     ^^ @keyword.control.exception
+                        ^^^ @function
+                            ^ @constant.numeric.integer
+                               ^^^^^ @keyword.control
+                                     ^^ @label
+                                        ^^ @label
+70 ? CHR$(65);TAB(5);"x"'c
+^^ @label
+   ^ @function.builtin
+     ^^^^ @function.builtin
+          ^^ @constant.numeric.integer
+              ^^^ @function.builtin
+                  ^ @constant.numeric.integer
+                     ^^^ @string
+                        ^^ @comment.line
+80 MID$(A$,1,2)="b":WHILE INKEY$="":WEND
+^^ @label
+   ^^^^ @function.builtin
+        ^^ @variable
+           ^ @constant.numeric.integer
+             ^ @constant.numeric.integer
+               ^ @operator
+                ^^^ @string
+                    ^^^^^ @keyword.control.repeat
+                          ^^^^^^ @variable.builtin
+                                ^ @operator
+                                 ^^ @string
+                                    ^^^^ @keyword.control.repeat
+90 LINE INPUT "a";B$:INPUT#1,C:OPEN A$ FOR RANDOM AS #2 LEN=5
+^^ @label
+   ^^^^^^^^^^ @function.builtin
+              ^^^ @string
+                  ^^ @variable
+                     ^^^^^ @function.builtin
+                          ^ @operator
+                           ^ @constant.numeric.integer
+                             ^ @variable
+                               ^^^^ @keyword
+                                    ^^ @variable
+                                       ^^^ @keyword
+                                           ^^^^^^ @keyword
+                                                  ^^ @keyword
+                                                     ^ @operator
+                                                      ^ @constant.numeric.integer
+                                                        ^^^ @keyword
+                                                           ^ @operator
+                                                            ^ @constant.numeric.integer
+100 RESUME NEXT
+^^^ @label
+    ^^^^^^ @keyword.control.exception
+           ^^^^ @keyword.control.repeat
+110 A[1]=1.5E3 MOD 2:PRINT "open
+^^^ @label
+    ^ @variable
+      ^ @constant.numeric.integer
+        ^ @operator
+         ^^^^^ @constant.numeric.float
+               ^^^ @keyword.operator
+                   ^ @constant.numeric.integer
+                     ^^^^^ @function.builtin
+                           ^^^^^ @string

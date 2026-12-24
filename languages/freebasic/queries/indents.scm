@@ -1,30 +1,17 @@
-; From Helix (MPL-2.0).
+; inherits: _basic
 
 [
-  (do_statement)
-  (for_statement)
-  (function_declaration)
-  (if_statement)
-  (sub_declaration)
-  (while_statement)
+  (array)
+  (asm_block)
+  (enum_definition)
+  (extern_block)
+  (namespace)
+  (scope_block)
+  (with_block)
 ] @indent
 
-(ERROR
-  [
-    "DO"
-    "FOR"
-    "FUNCTION"
-    "SUB"
-    "THEN"
-    "WHILE"
-  ] @indent @extend)
+"}" @outdent
 
-[
-  "ELSE"
-  "END FUNCTION"
-  "END IF"
-  "END SUB"
-  "LOOP"
-  "NEXT"
-  "WEND"
-] @outdent
+(access_label) @outdent
+
+(comment) @opaque

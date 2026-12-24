@@ -1,10 +1,12 @@
-; From Helix (MPL-2.0).
+; inherits: _basic
 
 [
-  (do_statement)
-  (for_statement)
-  (function_declaration)
-  (if_statement)
-  (sub_declaration)
-  (while_statement)
+  (asm_block)
+  (comment)
+  (enum_definition)
+  (extern_block)
+  (namespace)
+  (preproc_macro)
+  (scope_block)
+  (with_block)
 ] @fold
