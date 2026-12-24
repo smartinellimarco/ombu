@@ -1,10 +1,8 @@
-files = ["*.alloy", "*.als"]
+files = ["*.alloy"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 servers = ["alloy-ls"]
 
 [grammar]
 name = "alloy"
-git = "https://github.com/mattsre/tree-sitter-alloy"
-rev = "58d462b1cdb077682b130caa324f3822aeb00b8e"
 license = "MIT"

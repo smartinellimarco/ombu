@@ -4,23 +4,49 @@
 ^^^^^^^ @comment.block
 prometheus.scrape "default" {
 ^^^^^^^^^^ @keyword
-                  ^^^^^^^^^ @string
-                            ^ @punctuation.bracket
-  targets = [{"a" = "b", c = 2}, x.y.z]
+           ^^^^^^ @keyword
+                  ^^^^^^^^^ @label
+  targets = [{"a" = "b\n", c = 2}, x.y.z, `d`]
   ^^^^^^^ @variable.other.member
           ^ @operator
-              ^^^ @string
-                    ^^^ @string
-                       ^ @punctuation.delimiter
-                             ^ @constant.numeric
-                                 ^ @variable
-  honor = true
-          ^^^^ @constant.builtin.boolean
+              ^^^ @variable.other.member
+                  ^ @operator
+                    ^^ @string
+                      ^^ @constant.character.escape
+                        ^ @string
+                           ^ @variable.other.member
+                             ^ @operator
+                               ^ @constant.numeric.integer
+                                   ^ @variable
+                                     ^ @variable.other.member
+                                       ^ @variable.other.member
+                                          ^^^ @string
+  honor = !true && a[0] != 1.5
+  ^^^^^ @variable.other.member
+        ^ @operator
+          ^ @operator
+           ^^^^ @constant.builtin.boolean
+                ^^ @operator
+                   ^ @variable
+                     ^ @constant.numeric.integer
+                        ^^ @operator
+                           ^^^ @constant.numeric.float
   n = null
+  ^ @variable.other.member
+    ^ @operator
       ^^^^ @constant.builtin
-  s = sys.env("X")
-      ^^^ @function
+  s = sys.env("X") + coalesce(argument.b.value, "y")
+  ^ @variable.other.member
+    ^ @operator
+      ^^^ @namespace
+          ^^^ @function
               ^^^ @string
+                   ^ @operator
+                     ^^^^^^^^ @function
+                              ^^^^^^^^ @variable.builtin
+                                       ^ @variable.other.member
+                                         ^^^^^ @variable.other.member
+                                                ^^^ @string
   basic_auth { }
   ^^^^^^^^^^ @type
 }

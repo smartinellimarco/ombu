@@ -1,6 +1,6 @@
 (source_file
   (block
-    name: (identifier) @name
+    name: (block_name) @name
     !label) @definition.class)
 
 (source_file

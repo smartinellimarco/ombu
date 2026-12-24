@@ -7,8 +7,10 @@
 (attribute
   value: (_) @entry.inside) @entry.around
 
-(function
-  name: (_)
+(entry
+  value: (_) @entry.inside) @entry.around
+
+(arguments
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)

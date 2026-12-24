@@ -1,8 +1,10 @@
 [
+  (arguments)
   (array)
   (block)
-  (function)
   (object)
+  (parenthesized_expression)
+  (subscript_expression)
 ] @rainbow.scope
 
 [

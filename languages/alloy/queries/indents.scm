@@ -1,8 +1,9 @@
 [
+  (arguments)
   (array)
   (block)
-  (function)
   (object)
+  (parenthesized_expression)
 ] @indent
 
 [
@@ -11,4 +12,7 @@
   "}"
 ] @outdent
 
-(comment) @opaque
+[
+  (comment)
+  (raw_string)
+] @opaque
