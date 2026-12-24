@@ -100,7 +100,9 @@
   # Function application across lines.
   applied =
     builtins.map
+                ^ 4 eof
       (x: x + 1)
+                ^ 4 eof
       [
         1
         2

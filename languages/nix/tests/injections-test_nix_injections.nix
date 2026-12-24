@@ -10,7 +10,7 @@ in {
     buildPhase = "mkdir $out";
     installPhase = ''
       echo "${bar}" > $out/foo.txt
-      echo "baz"" >> $out/foo.txt
+      echo "baz" >> $out/foo.txt
     '';
   };
 

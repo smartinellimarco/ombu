@@ -8,4 +8,8 @@
   (rec_attrset_expression)
 ] @fold
 
-(comment)+ @fold
+[
+  (block_comment)
+  (doc_comment)
+  (line_comment)
+]+ @fold

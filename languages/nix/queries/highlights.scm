@@ -199,10 +199,9 @@
 
 (float_expression) @constant.numeric.float
 
-(comment) @comment.line
+(line_comment) @comment.line
 
-((comment) @comment.block
-  (#match? @comment.block "^/[*]"))
+(block_comment) @comment.block
 
 (doc_comment) @comment.block.documentation
 

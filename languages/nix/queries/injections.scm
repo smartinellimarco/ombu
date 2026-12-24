@@ -1,10 +1,18 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
-((comment) @injection.content
+([
+  (block_comment)
+  (doc_comment)
+  (line_comment)
+] @injection.content
   (#set! injection.language "comment"))
 
 ; The language in a comment before the string: /* lua */ ''...''
-(((comment) @injection.language
+(([
+  (block_comment)
+  (doc_comment)
+  (line_comment)
+] @injection.language
   .
   [
     (string_expression
@@ -16,7 +24,11 @@
   (#offset! @injection.language 0 3 0 -3)
   (#set! injection.combined "parent"))
 
-(((comment) @injection.language
+(([
+  (block_comment)
+  (doc_comment)
+  (line_comment)
+] @injection.language
   .
   [
     (string_expression

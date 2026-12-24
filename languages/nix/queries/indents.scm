@@ -26,12 +26,10 @@
 
 (if_expression
   "then" @anchor
-  .
   consequence: (_) @indent)
 
 ((if_expression
   "else" @anchor
-  .
   alternative: (_) @indent)
   (#not-kind-eq? @indent "if_expression"))
 
@@ -39,14 +37,37 @@
   "let" @anchor
   (binding_set) @indent)
 
-((ERROR
-  "let" @indent) @extend)
-
 [
   ")"
   "]"
   "}"
 ] @outdent
+
+; What is left open
+(ERROR
+  "let" @opener) @indent @extend
+
+(ERROR
+  (attrpath) @opener
+  .
+  "=") @indent @extend
+
+; The one of an `else if` counts from its `else`
+((ERROR
+  _ @_before
+  .
+  "if" @opener
+  .
+  (_)
+  .
+  "then") @indent @extend
+  (#not-kind-eq? @_before "else"))
+
+(ERROR
+  [
+    "else"
+    "then"
+  ] @indent @extend)
 
 [
   (block_comment)

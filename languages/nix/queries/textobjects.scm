@@ -22,6 +22,14 @@
 (list_expression
   element: (_) @entry.inside @entry.around)
 
-(comment) @comment.inside
+[
+  (block_comment)
+  (doc_comment)
+  (line_comment)
+] @comment.inside
 
-(comment)+ @comment.around
+[
+  (block_comment)
+  (doc_comment)
+  (line_comment)
+]+ @comment.around
