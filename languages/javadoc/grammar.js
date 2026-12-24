@@ -1,6 +1,11 @@
 module.exports = grammar(upstream, {
   name: "javadoc",
 
+  externals: ($, original) => original.concat([$.margin, $._no_margin]),
+
+  // The star a line starts with, that isn't of its text
+  extras: $ => [/\s/, $.margin],
+
   rules: {
     // The lines of `///` can come as one text, with nothing between them, so a text ends before a `///`.
     document: $ =>
@@ -38,11 +43,12 @@ module.exports = grammar(upstream, {
       ),
 
     // The code of a snippet by lines, with no `*` before them, so it can be read as what it is.
-    snippet: $ => seq(token.immediate(/[ \t]*\n/), repeat($._snippet_piece)),
+    snippet: $ => seq(choice(token.immediate(/[ \t]*\n/), $._no_margin), repeat($._snippet_piece)),
 
     _snippet_piece: $ =>
       choice(
         $._margin,
+        $._no_margin,
         $.snippet_line,
         seq(alias($._open, $.snippet_line), repeat($._snippet_piece), alias("}", $.snippet_line)),
       ),

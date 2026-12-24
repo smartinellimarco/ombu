@@ -1,14 +1,13 @@
 /**
 ^^^ @javadoc
  * An <b>html</b> {@value %d #MAX}
- ^^ @javadoc
+ ^ @javadoc
    ^^^^^^^^^^^^^^^ @html
                   ^^^^^^^^ @javadoc
                           ^^ @printf
                              ^^^^^ @javadoc
  * {@snippet :
- ^^ @html
-   ^^^^^^^^^^^ @javadoc
+ ^^^^^^^^^^^^^ @javadoc
  *   int a = b * 2;
  ^^ @javadoc
      ^^^^^^^^^^^^^^ @java
@@ -18,8 +17,7 @@
  * }
  ^^^ @javadoc
  * {@snippet lang="properties" :
- ^^ @html
-   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @javadoc
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @javadoc
  * a=1
  ^^ @javadoc
    ^^^ @properties
