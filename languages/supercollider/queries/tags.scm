@@ -1,8 +1,8 @@
-(class_def
-  .
-  (class) @name) @definition.class
+(class_definition
+  name: (class) @name) @definition.class
 
-[
-  (class_method_name)
-  (instance_method_name)
-] @name @definition.method
+(class_extension
+  name: (class) @name) @definition.class
+
+(method_definition
+  name: (_) @name) @definition.method

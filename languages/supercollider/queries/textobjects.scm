@@ -1,20 +1,54 @@
-(class_def
-  body: (_) @class.inside) @class.around
+(class_definition
+  body: (class_body
+    "{"
+    .
+    (_)+ @class.inside
+    "}")) @class.around
 
-(function_block) @function.inside @function.around
+(class_extension
+  body: (class_body
+    "{"
+    .
+    (_)+ @class.inside
+    "}")) @class.around
 
-(parameter_call_list
+(method_definition
+  body: (function
+    [
+      "#{"
+      "{"
+    ]
+    .
+    (_)+ @function.inside
+    "}")) @function.around
+
+((function
+  [
+    "#{"
+    "{"
+  ]
+  .
+  (_)+ @function.inside
+  "}") @function.around
+  (#not-has-parent? @function.around "method_definition"))
+
+(arguments
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(parameter_list
+(parameters
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(collection
+(array
   ((_) @entry.inside
+    .
+    ","? @entry.around) @entry.around)
+
+(event
+  ((entry) @entry.inside
     .
     ","? @entry.around) @entry.around)
 

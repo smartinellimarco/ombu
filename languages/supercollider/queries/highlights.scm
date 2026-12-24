@@ -1,113 +1,100 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 (identifier) @variable
 
-(environment_var
-  name: (identifier) @variable)
+(environment_variable) @variable
 
-(environment_var
-  (identifier) @variable.builtin
-  .
-  (identifier) @variable.builtin)
+(self) @variable.builtin
 
-((local_var
-  name: (identifier) @variable.builtin)
-  (#any-of? @variable.builtin "super" "this"))
+(curry) @variable.builtin
 
 ; Classes
-[
-  (class)
-  (parent_class)
-] @type
+(class) @type
 
-[
-  (class_method_name)
-  (instance_method_name)
-] @function.method
-
-[
-  (classvar
-    name: (identifier) @variable.other.member)
-  (const
-    name: (identifier) @constant)
-  (instance_var
-    name: (identifier) @variable.other.member)
-]
-
-; Parameters
-(argument
-  name: (identifier) @variable.parameter)
-
-(argument
-  "..." @operator)
-
-(named_argument
-  name: (identifier) @variable.parameter)
-
-; Calls
-(function_call
-  name: (_) @function)
-
-(function_call
-  receiver: (_)
-  "."
+(method_definition
   name: (_) @function.method)
 
-(function_definition
-  name: (variable
-    (_
-      name: (identifier) @function)))
+(class_variable
+  name: (identifier) @variable.other.member)
 
-((function_call
-  name: (_) @keyword.control.conditional)
+(class_variables
+  "const"
+  (class_variable
+    name: (identifier) @constant))
+
+(primitive) @function.builtin
+
+; Parameters
+(parameter
+  name: (identifier) @variable.parameter)
+
+(rest_parameter
+  (identifier) @variable.parameter)
+
+(keyword_argument
+  name: (key) @variable.parameter)
+
+; Calls
+(call_expression
+  function: (identifier) @function)
+
+(call_expression
+  method: (identifier) @function.method)
+
+(call_expression
+  function: (class) @constructor)
+
+[
+  (assignment
+    left: (identifier) @function
+    right: (function))
+  (assignment
+    left: (environment_variable) @function
+    right: (function))
+  (variable
+    name: (identifier) @function
+    value: (function))
+]
+
+((call_expression
+  function: (identifier) @keyword.control.conditional)
   (#any-of? @keyword.control.conditional "case" "if" "switch"))
 
-((function_call
-  name: (_) @keyword.control.repeat)
-  (#any-of? @keyword.control.repeat "for" "forBy" "while"))
+((call_expression
+  function: (identifier) @keyword.control.repeat)
+  (#any-of? @keyword.control.repeat "do" "for" "forBy" "loop" "while"))
 
-((function_call
-  name: (_) @keyword.control.exception)
+((call_expression
+  function: (identifier) @keyword.control.exception)
   (#any-of? @keyword.control.exception "protect" "try"))
+
+; `a max: b`
+(binary_expression
+  operator: (key) @function.method)
 
 ; Literals
 (string) @string
 
-(char) @constant.character
+(character) @constant.character
 
 (escape_sequence) @constant.character.escape
 
 (symbol) @string.special.symbol
 
-[
-  (integer)
-  (hexinteger)
-] @constant.numeric.integer
+(integer) @constant.numeric.integer
+
+(float) @constant.numeric.float
+
+(entry
+  key: (key) @variable.other.member)
+
+(entry
+  key: (symbol) @variable.other.member)
 
 [
-  (float)
-  (exponential)
-] @constant.numeric.float
-
-(associative_item
-  .
-  (identifier) @variable.other.member)
-
-(builtin_var) @constant.builtin
-
-[
-  "inf"
-  "pi"
+  (constant)
+  (nil)
 ] @constant.builtin
 
-"_" @variable.builtin
-
-(method_name) @function.method
-
-(bool) @constant.builtin.boolean
-
-((builtin_var) @variable.builtin
-  (#match? @variable.builtin "^(this|current|top)"))
+(boolean) @constant.builtin.boolean
 
 ; Keywords
 [
@@ -117,64 +104,61 @@
   "var"
 ] @keyword.storage.type
 
+"while" @keyword.control.repeat
+
 (return_statement
   "^" @keyword.control.return)
 
 ; Signs
 [
-  "!"
-  "!="
-  "!=="
-  "!?"
-  "#"
-  "%"
-  "&"
-  "&&"
   "*"
-  "**"
   "+"
-  "++"
-  "+/+"
   "-"
-  "->"
-  ".."
-  "/"
+  "..."
   "<"
-  "<<"
-  "<="
+  "<-"
   "<>"
   "="
-  "=="
-  "==="
   ">"
-  ">="
-  ">>"
-  "?"
-  "??"
-  "@"
-  "@@"
-  "@|@"
-  "|@|"
-  "||"
+  "`"
+  "~"
+  (operator)
 ] @operator
+
+(environment_variable
+  "~" @variable)
+
+(range
+  ".." @operator)
+
+(array
+  ".." @operator)
+
+(index_expression
+  ".." @operator)
 
 [
   ","
   "."
   ":"
+  "::"
   ";"
 ] @punctuation.delimiter
 
 [
+  "#"
+  "#{"
   "("
   ")"
   "["
   "]"
   "{"
+  "{:"
+  "{;"
   "}"
 ] @punctuation.bracket
 
-(parameter_list
+(parameters
   "|" @punctuation.bracket)
 
 (line_comment) @comment.line

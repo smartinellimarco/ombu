@@ -1,9 +1,13 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 [
+  (arguments)
+  (array)
   (block_comment)
-  (class_def)
-  (code_block)
-  (collection)
-  (function_block)
+  (class_definition)
+  (class_extension)
+  (event)
+  (function)
+  (generator)
+  (parenthesized_expression)
 ] @fold
+
+(line_comment)+ @fold

@@ -1,22 +1,25 @@
 [
-  (arithmetic_series)
-  (class_def)
-  (code_block)
-  (collection ["(" "["])
-  (function_block)
-  (indexed_collection)
-  (parameter_call_list "(")
+  (arguments)
+  (array)
+  (call_expression)
+  (class_body)
+  (class_definition)
+  (event)
+  (function)
+  (generator)
+  (index_expression)
+  (parenthesized_expression)
+  (range)
 ] @rainbow.scope
 
 [
+  "#{"
   "("
   ")"
   "["
   "]"
   "{"
+  "{:"
+  "{;"
   "}"
 ] @rainbow.bracket
-
-; `if (a)` closes in its arguments the parenthesis that opens out of them
-((function_call "(") @rainbow.scope
-  (#set! rainbow.include-children))
