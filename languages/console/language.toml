@@ -1,0 +1,6 @@
+names = ["shell-session", "shellsession", "sh-session", "bash-session", "terminal", "doscon", "ps1con", "pwsh-session"]
+files = ["*.sh-session"]
+
+[grammar]
+name = "console"
+license = "MIT"

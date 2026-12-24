@@ -1,4 +1,4 @@
-names = ["caddy"]
+names = ["caddy", "caddy-d"]
 files = ["*.Caddyfile", "Caddyfile", "Caddyfile.*", "*.caddyfile", "caddyfile"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "\t" }

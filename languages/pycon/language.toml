@@ -1,0 +1,6 @@
+names = ["python-console", "python-repl", "doctest", "ipython"]
+files = ["*.pycon"]
+
+[grammar]
+name = "pycon"
+license = "MIT"

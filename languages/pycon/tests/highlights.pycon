@@ -1,0 +1,20 @@
+>>> for x in y:
+    ^^^ @keyword.control.repeat
+        ^ @variable
+          ^^ @keyword.control.repeat
+             ^ @variable
+...     print(x)
+        ^^^^^ @function.builtin
+              ^ @variable
+... 
+1
+>>> x
+    ^ @variable
+In [1]: a = 1
+        ^ @variable
+          ^ @operator
+            ^ @constant.numeric.integer
+   ...: b
+        ^ @variable
+Out[1]: 5
+>>>
