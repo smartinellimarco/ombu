@@ -118,3 +118,8 @@ d = [sql|a|]
           ^^ @punctuation.special
 -- note
 ^^^^^^^ @comment.line
+
+# 1 "a.hs"
+^^^^^^^^^^ @keyword.directive
+lined = 1
+^^^^^ @variable

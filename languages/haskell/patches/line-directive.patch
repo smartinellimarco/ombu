@@ -1,0 +1,13 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -1657,6 +1657,9 @@
+     // Complete overkill to parse this, but eh!
+     is_newline(peek(env, start))
+     ||
++    // `# 1 "a.hs"`, that a preprocessor leaves
++    (peek(env, start) >= '0' && peek(env, start) <= '9')
++    ||
+     // shebang for scripts
+     (char1(env, '!') && uninitialized(env))
+     ;
