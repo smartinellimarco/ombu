@@ -74,6 +74,10 @@
 
 (null) @constant.builtin
 
+(member_index) @constant.numeric.integer
+
+(literal_tag) @string.special
+
 ; Signs
 [
   "-"

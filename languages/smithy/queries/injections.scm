@@ -16,3 +16,11 @@
   (#offset! @injection.content 0 3 0 0)
   (#set! injection.language "markdown")
   (#set! injection.combined "lines"))
+
+; #re "\d+"
+((tagged_literal
+  tag: (literal_tag) @_tag
+  (string) @injection.content)
+  (#eq? @_tag "#re")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "regex"))
