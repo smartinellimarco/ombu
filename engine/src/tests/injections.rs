@@ -4,7 +4,7 @@ use std::sync::atomic::AtomicBool;
 use ropey::Rope;
 
 use super::{captures, fresh, language, languages};
-use crate::stretches::As;
+use crate::stretches::{As, Word};
 use crate::{Languages, Syntax};
 
 const JSON: &[(&str, &str)] = &[("highlights", "(number) @json.number (string) @json.string")];
@@ -224,7 +224,23 @@ fn a_word_is_a_capital_where_the_language_says_so() {
     let json = language("json", &[("injections", r#"((document) (#set! injection.word "capital"))"#)]);
     let (_, syntax) = fresh(r"x = '1\n2'", "lua", &languages(&[&lua, &json]));
 
-    assert!(syntax.layers[1].stretches.kind(6, 8) == Some(As::Capital));
+    assert!(syntax.layers[1].stretches.kind(6, 8) == Some(As::Word(Word::Capital)));
+}
+
+#[test]
+fn each_language_reads_a_word_its_own_way() {
+    let words = r#"
+(escape_sequence) @injection.word
+((string_content) @injection.content (#set! injection.language "html"))"#;
+    let texts = r#"
+((document) (#set! injection.word "capital"))
+((text) @injection.content (#set! injection.language "json"))"#;
+    let lua = language("lua", &[("injections", words)]);
+    let html = language("html", &[("injections", texts)]);
+    let (_, syntax) = fresh(r"x = 'a\nb'", "lua", &languages(&[&lua, &html, &language("json", &[])]));
+
+    assert!(syntax.layers[1].stretches.kind(6, 8) == Some(As::Word(Word::Capital)));
+    assert!(syntax.layers[2].stretches.kind(6, 8) == Some(As::Word(Word::Name)));
 }
 
 #[test]
@@ -236,7 +252,7 @@ fn the_blanks_between_a_text_and_what_stands_for_a_word_are_of_the_text() {
     let (_, syntax) = fresh("return a  1", "lua", &languages(&[&lua, &language("json", &[])]));
 
     assert!(syntax.layers[1].stretches.kind(8, 10) == Some(As::Text));
-    assert!(syntax.layers[1].stretches.kind(10, 11) == Some(As::Word));
+    assert!(syntax.layers[1].stretches.kind(10, 11) == Some(As::Word(Word::Name)));
 }
 
 #[test]

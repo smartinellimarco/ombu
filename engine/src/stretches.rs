@@ -12,7 +12,15 @@ const BREAKS: &[u8] = &[b'\n'; 256];
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum As {
     Text,
-    Word,
+    Word(Word),
+    Break,
+}
+
+// How a language reads a word.
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum Word {
+    #[default]
+    Name,
     Capital,
     Break,
 }
@@ -50,6 +58,15 @@ impl Stretches {
         self.ranges.iter().zip(&self.kinds).filter(|(_, kind)| **kind == As::Text).map(|(range, _)| range)
     }
 
+    // A word is read as the language of the layer says, and not as the one around did.
+    pub(crate) fn read_words(&mut self, read: impl Fn(&Range) -> Word) {
+        for (range, kind) in self.ranges.iter().zip(&mut self.kinds) {
+            if let As::Word(word) = kind {
+                *word = read(range);
+            }
+        }
+    }
+
     // What a place is read as, when one stretch has it whole.
     pub(crate) fn kind(&self, from: usize, to: usize) -> Option<As> {
         let i = self.ranges.partition_point(|range| range.end_byte <= from);
@@ -60,11 +77,13 @@ impl Stretches {
 
     // A node with no break where it starts nor where it ends: they are of the language around.
     pub(crate) fn without_breaks(&self, mut from: usize, mut to: usize) -> (usize, usize) {
-        while from < to && self.kind(from, from + 1) == Some(As::Break) {
+        let breaks = |at| matches!(self.kind(at, at + 1), Some(As::Break | As::Word(Word::Break)));
+
+        while from < to && breaks(from) {
             from += 1;
         }
 
-        while from < to && self.kind(to - 1, to) == Some(As::Break) {
+        while from < to && breaks(to - 1) {
             to -= 1;
         }
 
@@ -77,9 +96,9 @@ impl Stretches {
         let Some(range) = self.ranges.get(i).filter(|range| range.start_byte <= at) else { return chunk_at(text, at) };
         let chunk = match self.kinds[i] {
             As::Text => chunk_at(text, at),
-            As::Word => NAME,
-            As::Capital => CAPITAL,
-            As::Break => BREAKS,
+            As::Word(Word::Name) => NAME,
+            As::Word(Word::Capital) => CAPITAL,
+            As::Break | As::Word(Word::Break) => BREAKS,
         };
 
         &chunk[..chunk.len().min(range.end_byte - at)]

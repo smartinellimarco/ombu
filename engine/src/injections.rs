@@ -8,7 +8,7 @@ use tree_sitter::{InputEdit, Node, Range};
 use crate::kept::Fact;
 use crate::layer::Layer;
 use crate::query::{Match, Query};
-use crate::stretches::{As, Stretches};
+use crate::stretches::{As, Stretches, Word};
 use crate::syntax::Languages;
 use crate::text::{self, moved};
 
@@ -63,7 +63,7 @@ impl Fact for Injection {
         for f in &found.found {
             let kind = match query.name(f.capture) {
                 "injection.escape" => As::Text,
-                "injection.word" => As::Word,
+                "injection.word" => As::Word(Word::default()),
                 "injection.break" => As::Break,
                 _ => continue,
             };
@@ -169,7 +169,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
         let written = part.stretches.ranges.clone();
         let language = languages.get(&*part.name).and_then(|language| language.as_ref());
         let reads = |key, value| language.is_some_and(|language| language.says(key, value));
-        let word = if reads("injection.word", "capital") { As::Capital } else { As::Word };
+        let word = if reads("injection.word", "capital") { Word::Capital } else { Word::Name };
         let alone_breaks = reads("injection.alone", "break");
 
         let Neighbours { stands, blanks } = beside.of(&written, text);
@@ -181,11 +181,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
             }
         }
 
-        for (from, to, mut kind) in stands {
-            if kind == As::Word {
-                kind = if alone_breaks && alone(&written, text, from, to) { As::Break } else { word };
-            }
-
+        for (from, to, kind) in stands {
             let free = match kind {
                 As::Text => left(&taken, from + 1, to),
                 _ => left(&own, from, to),
@@ -197,7 +193,14 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
             }
         }
 
-        taken.extend(part.stretches.text().map(|range| (range.start_byte, range.end_byte)));
+        let texts: Vec<Range> = part.stretches.text().copied().collect();
+
+        part.stretches.read_words(|range| match alone_breaks && alone(&texts, text, range) {
+            true => Word::Break,
+            false => word,
+        });
+
+        taken.extend(texts.iter().map(|range| (range.start_byte, range.end_byte)));
     }
 
     parts.sort_by_key(|part| part.stretches.ranges[0].start_byte);
@@ -206,13 +209,13 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
 }
 
 // Whether a line has nothing else of that text.
-fn alone(written: &[Range], text: &Rope, from: usize, to: usize) -> bool {
+fn alone(texts: &[Range], text: &Rope, word: &Range) -> bool {
     let line = |at| text.byte_to_line_idx(at, LineType::LF);
-    let start = text.line_to_byte_idx(line(from), LineType::LF);
-    let end = text.line_to_byte_idx((line(to) + 1).min(text.len_lines(LineType::LF)), LineType::LF);
-    let first = written.partition_point(|range| range.end_byte <= start);
+    let start = text.line_to_byte_idx(line(word.start_byte), LineType::LF);
+    let end = text.line_to_byte_idx((line(word.end_byte) + 1).min(text.len_lines(LineType::LF)), LineType::LF);
+    let first = texts.partition_point(|range| range.end_byte <= start);
 
-    for range in written[first..].iter().take_while(|range| range.start_byte < end) {
+    for range in texts[first..].iter().take_while(|range| range.start_byte < end) {
         let piece = text.slice(range.start_byte.max(start)..range.end_byte.min(end));
 
         if piece.chars().any(|c| !c.is_whitespace()) {
