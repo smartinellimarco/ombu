@@ -56,10 +56,10 @@
                            ^^^^ @elixir
                                ^^ @eex
 <%%= if @<%= name %> do %>
-^^^^^ @eex
+^^^^ @eex
      ^^^^ @elixir
          ^^^ @eex
              ^^^^^ @elixir
-                  ^^^ @eex
+                  ^^ @eex
                      ^^^ @elixir
                         ^^ @eex

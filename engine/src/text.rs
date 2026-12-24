@@ -123,3 +123,18 @@ pub(crate) fn after_break(text: &Rope, at: usize) -> usize {
         _ => at,
     }
 }
+
+pub(crate) fn after_blanks(text: &Rope, at: usize) -> usize {
+    at + text.slice(at..).chars().take_while(|c| matches!(c, ' ' | '\t')).count()
+}
+
+pub(crate) fn before_blanks(text: &Rope, at: usize) -> usize {
+    let mut before = text.slice(..at).chars_at(at);
+    let mut blanks = 0;
+
+    while matches!(before.prev(), Some(' ' | '\t')) {
+        blanks += 1;
+    }
+
+    at - blanks
+}

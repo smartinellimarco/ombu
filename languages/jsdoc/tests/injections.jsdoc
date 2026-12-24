@@ -2,8 +2,8 @@
 ^^^ @jsdoc
  * An *a* {@link b} c.
  ^^ @jsdoc
-   ^^^^^^ @markdown_inline
-          ^^^^^^^^^^ @jsdoc
+   ^^^^^^^ @markdown_inline
+          ^^^^^^^^^ @jsdoc
                     ^^ @markdown_inline
  *
  ^ @jsdoc

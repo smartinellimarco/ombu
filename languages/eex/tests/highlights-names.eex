@@ -10,12 +10,12 @@
    ^^^ @keyword
 <%% q %>
 ^^^ @constant.character.escape
-    ^ @function
+    ^ @variable
       ^^ @constant.character.escape
 <%%= if @<%= name %> do %>
 ^^^^ @constant.character.escape
      ^^ @keyword.control.conditional
         ^ @attribute
              ^^^^ @variable
-                     ^^ @attribute
+                     ^^ @keyword
                         ^^ @constant.character.escape

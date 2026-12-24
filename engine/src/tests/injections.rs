@@ -228,6 +228,18 @@ fn a_word_is_a_capital_where_the_language_says_so() {
 }
 
 #[test]
+fn the_blanks_between_a_text_and_what_stands_for_a_word_are_of_the_text() {
+    let source = r#"
+(number) @injection.word
+((identifier) @injection.content (#set! injection.language "json"))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let (_, syntax) = fresh("return a  1", "lua", &languages(&[&lua, &language("json", &[])]));
+
+    assert!(syntax.layers[1].stretches.kind(8, 10) == Some(As::Text));
+    assert!(syntax.layers[1].stretches.kind(10, 11) == Some(As::Word));
+}
+
+#[test]
 fn of_two_patterns_that_say_what_a_node_stands_for_the_later_one_does() {
     let source = r#"
 (escape_sequence) @injection.word

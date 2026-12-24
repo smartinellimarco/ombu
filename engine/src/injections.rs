@@ -68,7 +68,10 @@ impl Fact for Injection {
                 _ => continue,
             };
 
-            out.push(Injection::Stands { from: f.from, to: f.to, pattern: found.pattern, kind });
+            // Where a text can start with a blank, the lexer of tree-sitter gives it to the token that comes after.
+            let from = text::after_blanks(text, f.from).min(f.to);
+
+            out.push(Injection::Stands { from, to: f.to, pattern: found.pattern, kind });
         }
 
         let Some(name) = named(query, found, text) else { return };
@@ -166,7 +169,16 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
         let word = if reads("injection.word", "capital") { As::Capital } else { As::Word };
         let alone_breaks = reads("injection.alone", "break");
 
-        for (from, to, mut kind) in beside.of(&written) {
+        let (stands, blanks) = beside.of(&written, text);
+
+        for (from, to) in blanks {
+            for (from, to) in left(&taken, from, to) {
+                own.insert(from, to);
+                part.stretches.push(text::range(text, from, to), As::Text);
+            }
+        }
+
+        for (from, to, mut kind) in stands {
             if kind == As::Word {
                 kind = if alone_breaks && alone(&written, text, from, to) { As::Break } else { word };
             }
@@ -276,23 +288,31 @@ impl Beside {
         };
     }
 
-    // The ones that are of a text: those it goes on into, and those that go on into it.
-    fn of(&self, ranges: &[Range]) -> BTreeSet<(usize, usize, As)> {
+    // The ones that are of a text, those it goes on into and those that go on into it, and the blanks there
+    // are between them, which many grammars give to nobody.
+    fn of(&self, ranges: &[Range], text: &Rope) -> (BTreeSet<(usize, usize, As)>, BTreeSet<(usize, usize)>) {
         let mut found = BTreeSet::new();
+        let mut blanks = BTreeSet::new();
 
         for range in ranges {
             let mut at = range.end_byte;
+            let mut next = text::after_blanks(text, at);
 
-            while let Some(&(to, kind)) = self.by_start.get(&at) {
-                found.insert((at, to, kind));
+            while let Some(&(to, kind)) = self.by_start.get(&next) {
+                found.insert((next, to, kind));
+                blanks.insert((at, next));
                 at = to;
+                next = text::after_blanks(text, at);
             }
 
             at = range.start_byte;
+            next = text::before_blanks(text, at);
 
-            while let Some(&(from, kind)) = self.by_end.get(&at) {
-                found.insert((from, at, kind));
+            while let Some(&(from, kind)) = self.by_end.get(&next) {
+                found.insert((from, next, kind));
+                blanks.insert((next, at));
                 at = from;
+                next = text::before_blanks(text, at);
 
                 if kind == As::Break {
                     break;
@@ -300,7 +320,7 @@ impl Beside {
             }
         }
 
-        found
+        (found, blanks)
     }
 }
 
