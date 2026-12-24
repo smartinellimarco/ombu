@@ -11,6 +11,14 @@ module.exports = grammar(upstream, {
   conflicts: ($, original) => original.concat([[$.continue_statement, $._contextual_keyword]]),
 
   rules: {
+    // `{ "a/b.nvim", opts = {} }` alone is what the docs of a plugin say of its configuration
+    chunk: $ =>
+      seq(
+        optional($.hash_bang_line),
+        repeat(choice($.statement, seq($.table_constructor, optional(",")))),
+        optional($.return_statement),
+      ),
+
     statement: ($, original) => choice(original, $.continue_statement),
 
     continue_statement: $ => "continue",
