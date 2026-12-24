@@ -5,8 +5,6 @@
   (brack_group_text)
   (brack_group_word)
   (chapter "[")
-  (counter_addition "{")
-  (counter_definition "{")
   (curly_group)
   (curly_group_author_list)
   (curly_group_command_name)

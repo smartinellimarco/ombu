@@ -44,3 +44,24 @@
     code: (source_code) @injection.content)
 ]
   (#set! injection.language "c"))
+
+; \begin{lstlisting}[language=Python]
+((listing_environment
+  begin: (begin
+    options: (brack_group_key_value
+      (key_value_pair
+        key: (text) @_key
+        value: (value
+          (text) @injection.language))))
+  code: (source_code) @injection.content)
+  (#eq? @_key "language"))
+
+((inline_verbatim
+  (brack_group_key_value
+    (key_value_pair
+      key: (text) @_key
+      value: (value
+        (text) @injection.language)))
+  code: (source_code) @injection.content)
+  (#eq? @_key "language")
+  (#offset! @injection.content 0 1 0 -1))

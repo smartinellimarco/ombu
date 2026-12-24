@@ -13,6 +13,8 @@
   (command_name) @keyword.control.conditional
   (#match? @keyword.control.conditional "^\\\\(if[a-zA-Z@]*|else|fi|or)$"))
 
+(escaped_character) @constant.character.escape
+
 (math_delimiter
   left_command: _ @function
   left_delimiter: _ @punctuation.bracket
@@ -340,6 +342,17 @@
 ] @operator
 
 (delimiter) @punctuation.delimiter
+
+; `math-operator` is one name
+(begin
+  name: (curly_group_text
+    (text
+      (operator) @label)))
+
+(end
+  name: (curly_group_text
+    (text
+      (operator) @label)))
 
 "," @punctuation.delimiter
 

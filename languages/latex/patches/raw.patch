@@ -1,0 +1,358 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -16,8 +16,96 @@
+   TRIVIA_RAW_ENV_LUACODE_STAR,
+   TRIVIA_RAW_ENV_SAGESILENT,
+   TRIVIA_RAW_ENV_SAGEBLOCK,
++  RAW_TEXT,
++  DELIMITED_TEXT,
++  LONE_WORD,
++  FORMULA_OPEN,
++  FORMULA_CLOSE,
++  DISPLAY_OPEN,
++  DISPLAY_CLOSE,
++  LONE_DOLLAR,
++  PAREN_OPEN,
++  BRACKET_OPEN,
+ };
+ 
++// The environments whose text is taken as it is, besides the ones above
++static const char *const RAW[] = {"BVerbatim",    "LVerbatim",    "SaveVerbatim", "Verbatim",
++                                  "Verbatim*",    "codeexample",  "oldcomments", "filecontents", "filecontents*",
++                                  "tcblisting",   "verbatim*",    NULL};
++
++// Up to the `\end{Verbatim}`, or the end
++static bool scan_raw_text(TSLexer *lexer) {
++  bool has_text = false;
++
++  while (!lexer->eof(lexer)) {
++    lexer->mark_end(lexer);
++
++    const char *end = "\\end{";
++
++    while (*end && lexer->lookahead == *end) {
++      lexer->advance(lexer, false);
++      end++;
++    }
++
++    if (*end) {
++      if (end[0] == '\\') {
++        lexer->advance(lexer, false);
++      }
++
++      has_text = true;
++      continue;
++    }
++
++    char name[16];
++    unsigned length = 0;
++
++    while (length < sizeof name - 1 && lexer->lookahead != '}' && !lexer->eof(lexer)) {
++      name[length++] = (char)lexer->lookahead;
++      lexer->advance(lexer, false);
++    }
++
++    name[length] = 0;
++
++    for (const char *const *raw = RAW; *raw; raw++) {
++      if (strcmp(name, *raw) == 0) {
++        return has_text;
++      }
++    }
++
++    has_text = true;
++  }
++
++  lexer->mark_end(lexer);
++
++  return has_text;
++}
++
++// `|a|`, `+a+`: any sign, twice in a line
++static bool scan_delimited_text(TSLexer *lexer) {
++  int32_t sign = lexer->lookahead;
++  bool is_sign = sign > ' ' && sign < 127 && !strchr("*{}[\\%", sign) && !(sign >= '0' && sign <= '9') &&
++                 !(sign >= 'a' && sign <= 'z') && !(sign >= 'A' && sign <= 'Z');
++
++  if (!is_sign) {
++    return false;
++  }
++
++  lexer->advance(lexer, false);
++
++  while (lexer->lookahead != sign && lexer->lookahead != '\n' && !lexer->eof(lexer)) {
++    lexer->advance(lexer, false);
++  }
++
++  if (lexer->lookahead != sign) {
++    return false;
++  }
++
++  lexer->advance(lexer, false);
++  lexer->mark_end(lexer);
++
++  return true;
++}
++
+ static bool find_verbatim(TSLexer *lexer, const char *keyword,
+                           bool is_command_name) {
+   bool has_marked = false;
+@@ -81,6 +169,207 @@
+   return has_marked;
+ }
+ 
++// The commands that open something, and the ones that define another
++static const char *const OPENERS[] = {"begin", "end", "text", NULL};
++static const char *const MACROS[] = {"def", "edef", "gdef", "glet", "let", "xdef", NULL};
++static const char *const DEFINERS[] = {
++    "DeclareCommandCopy",
++    "DeclareDocumentCommand",
++    "DeclareExpandableDocumentCommand",
++    "DeclareMathOperator",
++    "DeclareRobustCommand",
++    "NewCommandCopy",
++    "NewDocumentCommand",
++    "NewExpandableDocumentCommand",
++    "ProvideDocumentCommand",
++    "ProvideExpandableDocumentCommand",
++    "RenewCommandCopy",
++    "RenewDocumentCommand",
++    "RenewExpandableDocumentCommand",
++    "newcommand",
++    "providecommand",
++    "renewcommand",
++    NULL,
++};
++
++static bool is_letter(int32_t c) {
++  return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '@' || c == '_' || c == ':';
++}
++
++static bool is_in(const char *const *words, const char *word) {
++  for (; *words; words++) {
++    if (strcmp(*words, word) == 0) {
++      return true;
++    }
++  }
++
++  return false;
++}
++
++static void skip_blanks(TSLexer *lexer) {
++  bool is_comment = lexer->lookahead == '%';
++
++  while (lexer->lookahead == ' ' || lexer->lookahead == '\t' || lexer->lookahead == '\n' ||
++         lexer->lookahead == '\r' || (is_comment && !lexer->eof(lexer))) {
++    if (lexer->lookahead == '\n') {
++      is_comment = false;
++    }
++
++    lexer->advance(lexer, false);
++    is_comment = is_comment || lexer->lookahead == '%';
++  }
++}
++
++// `\name`, `{\name}`
++static bool scan_name(TSLexer *lexer) {
++  if (lexer->lookahead == '\\') {
++    return true;
++  }
++
++  if (lexer->lookahead != '{') {
++    return false;
++  }
++
++  lexer->advance(lexer, false);
++  skip_blanks(lexer);
++
++  if (lexer->lookahead != '\\') {
++    return false;
++  }
++
++  do {
++    lexer->advance(lexer, false);
++  } while (is_letter(lexer->lookahead));
++
++  if (lexer->lookahead != '}') {
++    lexer->advance(lexer, false); // the sign of `\!`, the last of a name as `\a*`
++  }
++
++  skip_blanks(lexer);
++
++  return lexer->lookahead == '}';
++}
++
++// If a formula has its end, `$`, `$$`, `\)` or `\]`, before its group and its paragraph do
++static bool has_end(TSLexer *lexer, int32_t end, bool is_display) {
++  int depth = 0;
++  bool is_blank = false;
++
++  while (!lexer->eof(lexer)) {
++    int32_t c = lexer->lookahead;
++
++    lexer->advance(lexer, false);
++
++    if (c == '\\') {
++      if (lexer->lookahead == end && end != '$' && depth == 0) {
++        return true;
++      }
++
++      lexer->advance(lexer, false);
++    } else if (c == '%') {
++      while (lexer->lookahead != '\n' && !lexer->eof(lexer)) {
++        lexer->advance(lexer, false);
++      }
++    } else if (c == '{') {
++      depth++;
++    } else if (c == '}' && depth-- == 0) {
++      return false;
++    } else if (c == '$' && end == '$' && depth == 0 && (!is_display || lexer->lookahead == '$')) {
++      return true;
++    } else if (c == '\n' && is_blank) {
++      return false;
++    }
++
++    is_blank = c == '\n' || (is_blank && (c == ' ' || c == '\t' || c == '\r'));
++  }
++
++  return false;
++}
++
++// The start of a formula, or one of them with nothing to open or to define after it, as in `\let\old\begin`
++static bool scan_command(TSLexer *lexer, const bool *valid_symbols) {
++  char word[40] = {0};
++
++  lexer->advance(lexer, false);
++
++  if (lexer->lookahead == '(' || lexer->lookahead == '[') {
++    bool is_paren = lexer->lookahead == '(';
++
++    lexer->advance(lexer, false);
++    lexer->mark_end(lexer);
++    lexer->result_symbol = is_paren ? PAREN_OPEN : BRACKET_OPEN;
++
++    return valid_symbols[PAREN_OPEN] && has_end(lexer, is_paren ? ')' : ']', !is_paren);
++  }
++
++  for (int i = 0; i < 39 && is_letter(lexer->lookahead); i++) {
++    word[i] = (char)lexer->lookahead;
++    lexer->advance(lexer, false);
++  }
++
++  bool opens = is_in(OPENERS, word);
++  bool is_macro = is_in(MACROS, word);
++
++  if (!opens && !is_macro && !is_in(DEFINERS, word)) {
++    return false;
++  }
++
++  lexer->mark_end(lexer);
++  lexer->result_symbol = LONE_WORD;
++
++  if (!opens && !is_macro && lexer->lookahead == '*') {
++    lexer->advance(lexer, false);
++  }
++
++  skip_blanks(lexer);
++
++  int32_t next = lexer->lookahead;
++
++  if (opens) {
++    return next != '{';
++  }
++
++  if (is_macro) {
++    return next != '\\' && next != '#' && next != '~';
++  }
++
++  return next != '<' && !scan_name(lexer);
++}
++
++static bool scan_dollar(TSLexer *lexer, const bool *valid_symbols) {
++  lexer->advance(lexer, false);
++  lexer->mark_end(lexer);
++
++  if (valid_symbols[FORMULA_CLOSE]) {
++    lexer->result_symbol = FORMULA_CLOSE;
++    return true;
++  }
++
++  bool is_display = lexer->lookahead == '$';
++
++  if (is_display) {
++    lexer->advance(lexer, false);
++    lexer->mark_end(lexer);
++
++    if (valid_symbols[DISPLAY_CLOSE]) {
++      lexer->result_symbol = DISPLAY_CLOSE;
++      return true;
++    }
++  }
++
++  if (!valid_symbols[FORMULA_OPEN]) {
++    return false;
++  }
++
++  if (has_end(lexer, '$', is_display)) {
++    lexer->result_symbol = is_display ? DISPLAY_OPEN : FORMULA_OPEN;
++  } else {
++    lexer->result_symbol = LONE_DOLLAR;
++  }
++
++  return true;
++}
++
+ void *tree_sitter_latex_external_scanner_create() { return NULL; }
+ 
+ void tree_sitter_latex_external_scanner_destroy(void *payload) {}
+@@ -98,7 +387,7 @@
+                                              const bool *valid_symbols) {
+   bool found = false;
+   TSSymbol type = 0xFFFF;
+-  for (int i = 0; i <= TRIVIA_RAW_ENV_SAGEBLOCK; i++) {
++  for (int i = 0; i <= DELIMITED_TEXT; i++) {
+     if (valid_symbols[i]) {
+       if (found) {
+         return false;
+@@ -109,15 +398,29 @@
+     }
+   }
+ 
++  if (!found && lexer->lookahead == '$' && (valid_symbols[FORMULA_OPEN] || valid_symbols[FORMULA_CLOSE])) {
++    return scan_dollar(lexer, valid_symbols);
++  }
++
++  if (!found && lexer->lookahead == '\\' && valid_symbols[LONE_WORD]) {
++    return scan_command(lexer, valid_symbols);
++  }
++
+   lexer->result_symbol = type;
+   switch (type) {
+   case TRIVIA_RAW_FI:
++    if (strchr(",}]", lexer->lookahead)) { // `\iffalse` in a list of commands
++      return false;
++    }
+     return find_verbatim(lexer, "\\fi", true);
+   case TRIVIA_RAW_ENV_COMMENT:
+     return find_verbatim(lexer, "\\end{comment}", false);
+   case TRIVIA_RAW_ENV_VERBATIM:
+     return find_verbatim(lexer, "\\end{verbatim}", false);
+   case TRIVIA_RAW_ENV_LISTING:
++    if (lexer->lookahead == '[') { // its options
++      return false;
++    }
+     return find_verbatim(lexer, "\\end{lstlisting}", false);
+   case TRIVIA_RAW_ENV_MINTED:
+     return find_verbatim(lexer, "\\end{minted}", false);
+@@ -135,6 +438,10 @@
+     return find_verbatim(lexer, "\\end{sagesilent}", false);
+   case TRIVIA_RAW_ENV_SAGEBLOCK:
+     return find_verbatim(lexer, "\\end{sageblock}", false);
++  case RAW_TEXT:
++    return lexer->lookahead != '[' && scan_raw_text(lexer);
++  case DELIMITED_TEXT:
++    return scan_delimited_text(lexer);
+   }
+ 
+   return false;

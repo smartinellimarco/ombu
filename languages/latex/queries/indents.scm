@@ -18,12 +18,38 @@
   (verbatim_environment)
 ] @indent
 
-; What is in the document starts at the margin
+; An argument on a line of its own, and a `{` alone in LaTeX 3, whose names have a `:` or a `_`
+((generic_command
+  command: (_) @anchor
+  arg: (_) @indent)
+  (#match? @indent "^[{][^\n]")
+  (#not-same-line? @anchor @indent))
+
+((generic_command
+  command: (_) @anchor
+  arg: (_) @indent)
+  (#match? @anchor "[:_]")
+  (#match? @indent "^[{]\n")
+  (#not-same-line? @anchor @indent))
+
+; \cs_new:Npn \a:n #1
+;   {
+((generic_command
+  command: (_) @anchor)
+  .
+  (text
+    (placeholder))
+  .
+  (curly_group) @indent
+  (#match? @anchor "[:_]")
+  (#not-same-line? @anchor @indent))
+
+; What is in the document starts at the margin, and the code that a `.dtx` documents too
 ((generic_environment
   (begin
     name: (_
       (_) @_name))) @indent
-  (#not-eq? @_name "document"))
+  (#not-any-of? @_name "document" "documentation" "environment" "implementation" "macro" "macrocode" "variable"))
 
 [
   "]"
@@ -40,10 +66,10 @@
 ((end
   name: (_
     (_) @_name)) @outdent
-  (#not-eq? @_name "document"))
+  (#not-any-of? @_name "document" "documentation" "environment" "implementation" "macro" "macrocode" "variable"))
 
 (ERROR
   (begin
     name: (_
       (_) @_name)) @indent @extend
-  (#not-eq? @_name "document"))
+  (#not-any-of? @_name "document" "documentation" "environment" "implementation" "macro" "macrocode" "variable"))

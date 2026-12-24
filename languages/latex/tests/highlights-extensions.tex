@@ -1,0 +1,42 @@
+\let\old\begin
+^^^^ @keyword.function
+    ^^^^^^^^^^ @function
+\setcounter{#1}{\value{x}+1}
+^^^^^^^^^^^ @function
+            ^^ @variable.parameter
+                ^^^^^^ @function
+                       ^ @variable
+                         ^ @operator
+^^M $ a_1
+^^^ @constant.character.escape
+    ^ @operator
+       ^ @operator
+\int_new:N \l_my_int
+^^^^^^^^^^ @function
+           ^^^^^^^^^ @function
+\verb+{+ \lstinline[language=C]!int!
+^^^^^ @function
+     ^^^ @markup.raw.block
+         ^^^^^^^^^^ @function
+                    ^^^^^^^^ @variable.parameter
+                            ^ @operator
+                               ^ @markup.raw.block
+                                ^^^ @type.builtin
+                                   ^ @markup.raw.block
+\label{eq:#1} \ref{a, b_c}
+^^^^^^ @function
+       ^^^ @label
+          ^^ @variable.parameter
+              ^^^^ @function
+                   ^ @markup.link.label
+                      ^^^ @markup.link.label
+{\[} \else$\fi
+ ^^ @constant.character.escape
+     ^^^^^ @keyword.control.conditional
+          ^ @operator
+           ^^^ @keyword.control.conditional
+\begin{math-op}{a}\end{math-op}
+^^^^^^ @keyword
+       ^^^^^^^ @label
+                  ^^^^ @keyword
+                       ^^^^^^^ @label

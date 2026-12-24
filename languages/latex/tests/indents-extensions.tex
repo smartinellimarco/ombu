@@ -1,0 +1,28 @@
+\cs_new:Npn \my_do:n #1
+%                      ^ 0
+    {
+        \cs_if_eq:NNTF \l_a \l_b
+%                               ^ 12
+            {
+                \my_do:n {a}
+            }
+%            ^ 8
+            { \my_do:n {b} }
+%                           ^ 8
+    }
+\cventry{2cm}
+%            ^ 0
+    {a}
+%      ^ 0
+    {b}
+%      ^ 0
+\begin{Verbatim}
+  a
+      b
+\end{Verbatim}
+\begin{theorem}
+    One $a$.
+    \[
+        b
+    \]
+\end{theorem}

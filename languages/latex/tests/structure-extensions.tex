@@ -1,0 +1,56 @@
+\let\oldcite\cite
+^^^^^^^^^^^^ @definition.function
+    ^^^^^^^^ @name
+\def\be{\begin{equation}}
+^^^^^^^ @definition.function
+    ^^^ @name
+\def\ee{\end{equation}}
+^^^^^^^ @definition.function
+    ^^^ @name
+\newcommand\foo[1][x]{\verb|{| #1}
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.function
+           ^^^^ @name
+\newcommand*{\bar}{}
+^^^^^^^^^^^^^^^^^^^^ @definition.function
+             ^^^^ @name
+\expandafter\newcommand\csname a\endcsname{b}
+            ^^^^^^^^^^^^^^^^^^ @definition.function
+                       ^^^^^^^ @name
+                                          ^^^ @parameter.around
+                                           ^ @parameter.inside
+\newenvironment{note}[2][]{\begin{quote}}{\end{quote}}
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.class
+                ^^^^ @name
+                                 ^^^^^^^ @parameter.around
+                                  ^^^^^ @parameter.inside
+                                              ^^^^^^^ @parameter.around
+                                               ^^^^^ @parameter.inside
+\cs_new:Npn \my_do:n #1 { \tl_set:Nn \l_my_tl {#1} }
+                                              ^^^^ @parameter.around
+                                               ^^ @parameter.inside
+
+\begin{itemize}
+^ @fold +3
+^ @function.around +3
+  \item[(a)] one, $a_#1 + b^2$
+  ^ @function.inside +1
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+  \item two \(c\) and \[ d \]
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+\end{itemize}
+
+\begin{Verbatim}[fontsize=\small]
+^ @fold +2
+^ @function.around +2
+\begin{a} $ {
+\end{Verbatim}
+
+\begin{lstlisting}[language=Python]
+^ @fold +2
+^ @function.around +2
+def f(): pass
+^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^ @function.around
+    ^ @name
+         ^^^^ @function.inside
+\end{lstlisting}

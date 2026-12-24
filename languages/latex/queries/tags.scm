@@ -32,6 +32,8 @@
   (new_command_definition
     declaration: (curly_group_command_name
       (_) @name))
+  (new_command_definition
+    declaration: (command_name) @name)
   (old_command_definition
     declaration: (_) @name)
 ] @definition.function
