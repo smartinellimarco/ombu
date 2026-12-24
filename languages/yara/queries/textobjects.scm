@@ -1,3 +1,5 @@
+; From Helix (MPL-2.0).
+
 (rule_definition
   body: (rule_body
     "{"
@@ -11,8 +13,13 @@
 (string_definition
   value: (_) @entry.inside) @entry.around
 
-(string_set
-  ((string_identifier) @parameter.inside
+(set
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
+
+(arguments
+  ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 

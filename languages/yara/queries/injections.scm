@@ -3,7 +3,5 @@
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
-((regex_string
-  (pattern) @injection.content)
-  (#set! injection.language "regex")
-  (#set! injection.include-children))
+((pattern) @injection.content
+  (#set! injection.language "regex"))

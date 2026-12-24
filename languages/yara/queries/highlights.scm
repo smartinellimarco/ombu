@@ -1,21 +1,48 @@
-; From Helix (MPL-2.0).
-
 (identifier) @variable
 
 ; Rules
 (rule_definition
   name: (identifier) @type)
 
-(tag_list
-  [
-    (identifier)
-    (tag)
-  ] @label)
+(tags
+  (identifier) @label)
+
+(rule_names) @type
 
 (meta_definition
   key: (identifier) @variable.other.member)
 
-(string_identifier) @variable
+[
+  (string_count)
+  (string_identifier)
+] @variable.parameter
+
+(field_expression
+  name: (identifier) @variable.other.member)
+
+(call_expression
+  function: (identifier) @function)
+
+(call_expression
+  function: (field_expression
+    name: (identifier) @function.method))
+
+((call_expression
+  function: (identifier) @function.builtin)
+  (#match? @function.builtin "^u?int(8|16|32)(be)?$"))
+
+; The modules of YARA
+((field_expression
+  value: (identifier) @namespace)
+  (#any-of? @namespace
+    "console" "cuckoo" "dex" "dotnet" "elf" "hash" "lnk" "macho" "magic" "math" "pe" "string" "time"
+    "vt"))
+
+(for_expression
+  name: (identifier) @variable.parameter)
+
+(declaration
+  name: (identifier) @variable.parameter)
 
 ; Keywords
 "rule" @keyword.storage.type
@@ -40,11 +67,13 @@
 
 [
   "and"
+  "at"
   "contains"
+  "defined"
   "endswith"
   "icontains"
   "iendswith"
-  "imatches"
+  "iequals"
   "in"
   "istartswith"
   "matches"
@@ -52,36 +81,40 @@
   "of"
   "or"
   "startswith"
+  "with"
+  (quantifier)
 ] @keyword.operator
 
-(quantifier
-  [
-    "all"
-    "any"
-    "none"
-  ] @keyword.operator)
-
-"them" @variable.builtin
-
 [
-  (entrypoint_keyword)
-  (filesize_keyword)
+  "entrypoint"
+  "filesize"
+  "them"
 ] @variable.builtin
 
-(string_modifiers) @keyword.storage.modifier
+(modifier
+  [
+    "ascii"
+    "base64"
+    "base64wide"
+    "fullword"
+    "nocase"
+    "private"
+    "wide"
+    "xor"
+  ] @keyword.storage.modifier)
 
 ; Literals
-(string_literal) @string
-
-(text_string) @string
+(string) @string
 
 (import_statement
-  (string_literal) @namespace)
+  (string) @namespace)
 
 (include_statement
-  (string_literal) @string.special.path)
+  (string) @string.special.path)
 
-(regex_string) @string.regexp
+(regex) @string.regexp
+
+(flags) @keyword.storage.modifier
 
 (escape_sequence) @constant.character.escape
 
@@ -89,47 +122,40 @@
 
 (hex_wildcard) @operator
 
-(hex_jump
-  (integer_literal) @constant.numeric.integer)
+(integer) @constant.numeric.integer
 
-(integer_literal) @constant.numeric.integer
+(float) @constant.numeric.float
 
-(size_unit) @type
+(unit) @type
 
-(boolean_literal) @constant.builtin.boolean
+(boolean) @constant.builtin.boolean
 
 ; Signs
 [
   "!="
   "%"
+  "&"
   "*"
   "+"
   "-"
+  ".."
   "<"
+  "<<"
   "<="
   "="
   "=="
   ">"
   ">="
+  ">>"
   "\\"
+  "^"
+  "|"
+  "~"
 ] @operator
-
-[
-  (string_count
-    "#")
-  (string_length
-    "!")
-  (string_offset
-    "@")
-] @operator
-
-(hex_alternative
-  "|" @operator)
-
-".." @operator
 
 [
   ","
+  "."
   ":"
 ] @punctuation.delimiter
 

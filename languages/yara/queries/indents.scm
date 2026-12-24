@@ -1,14 +1,15 @@
 [
   (condition_section)
   (for_expression)
-  (for_of_expression)
   (hex_alternative)
   (hex_string)
   (meta_section)
   (parenthesized_expression)
   (rule_body)
-  (string_set)
+  (set)
   (strings_section)
+  (values)
+  (with_expression)
 ] @indent
 
 [
@@ -17,6 +18,8 @@
 ] @outdent
 
 (comment) @opaque
+
+(string) @opaque
 
 (ERROR
   [

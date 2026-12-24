@@ -5,6 +5,4 @@ servers = ["yls"]
 
 [grammar]
 name = "yara"
-git = "https://github.com/egibs/tree-sitter-yara"
-rev = "eb3ede203275c38000177f72ec0f9965312806ef"
-license = "Apache-2.0"
+license = "MIT"
