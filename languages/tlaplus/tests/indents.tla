@@ -27,11 +27,13 @@ H == \A k \in S,
         l \in T :
         /\ m
         /\ N(
+             ^ 14 eof
              k,
              l
            )
 
 (*Defn*)I == CASE a -> 1
+                        ^ 0 eof
                [] b -> 2
 
 J == [K EXCEPT !.a = 1,
@@ -60,4 +62,5 @@ begin
     end if;
   end while;
 end algorithm; *)
+                 ^ 2 eof
 ====

@@ -27,7 +27,11 @@
 ] @indent
 
 (ERROR
-  (def_eq) @indent @extend)
+  [
+    "|->"
+    (all_map_to)
+    (def_eq)
+  ] @indent @extend)
 
 ; What is defined goes on under where it starts
 ((operator_definition
@@ -89,11 +93,21 @@
     (gets)
   ] @anchor
   .
+  [
+    (block_comment)
+    (comment)
+  ]*
+  .
   (_) @indent)
   (#not-same-line? @anchor @indent))
 
 ((bound_op
   "(" @_bracket
+  .
+  [
+    (block_comment)
+    (comment)
+  ]*
   .
   (_) @_first) @align @anchor @indent.always
   (#not-same-line? @_bracket @_first))
@@ -145,6 +159,25 @@
   (disj_item
     (bullet_disj) @anchor)) @align @extend
 
+; One that starts with a comment has the rest under it
+((conj_item
+  (bullet_conj) @anchor
+  .
+  [
+    (block_comment)
+    (comment)
+  ]) @align
+  (#offset! @anchor 0 3 0 3))
+
+((disj_item
+  (bullet_disj) @anchor
+  .
+  [
+    (block_comment)
+    (comment)
+  ]) @align
+  (#offset! @anchor 0 3 0 3))
+
 (pcal_algorithm_body) @indent @extend
 
 [
@@ -167,3 +200,76 @@
   (pcal_algorithm)) @margin @align @anchor)
 
 (block_comment_text) @opaque
+
+; What is left open
+(ERROR
+  [
+    "CONSTANT"
+    "CONSTANTS"
+    "EXTENDS"
+    "VARIABLE"
+    "VARIABLES"
+  ] @opener
+  .
+  (_) @anchor
+  "," .) @align @extend
+
+((ERROR
+  [
+    "("
+    "["
+    "{"
+    (langle_bracket)
+  ] @opener
+  .
+  (_) @anchor) @align @extend
+  (#same-line? @opener @anchor))
+
+(ERROR
+  [
+    "ASSUME"
+    "DEF"
+    "EXCEPT"
+  ] @opener
+  .
+  (_) @anchor) @align @extend
+
+(ERROR
+  [
+    (exists)
+    (forall)
+  ] @opener
+  .
+  (quantifier_bound) @anchor) @align @extend
+
+(ERROR
+  [
+    "CASE"
+    "IF"
+    "LET"
+  ] @opener @anchor) @align @indent.always @extend
+
+((identifier_ref) @anchor
+  .
+  (ERROR
+    "(" @opener) @align @indent.always @extend)
+
+(ERROR
+  [
+    (proof_step_id)
+    "begin"
+    "either"
+    "if"
+    "variables"
+    "while"
+    "with"
+  ] @opener) @indent @extend
+
+(qed_step
+  "QED" @extend .)
+
+((_
+  (identifier_ref) @anchor .)
+  .
+  (ERROR
+    "(" @opener) @align @indent.always @extend)
