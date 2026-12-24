@@ -11,6 +11,7 @@ use ropey::{LineType, Rope};
 use crate::each::each;
 use crate::indents::{Indents, Place};
 use crate::library::Library;
+use crate::rainbows::loose;
 use crate::root;
 use crate::table::Table;
 
@@ -30,6 +31,7 @@ struct Reading {
     unread: BTreeMap<usize, String>,
     elsewhere: BTreeMap<usize, String>,
     plain: BTreeMap<usize, String>,
+    loose: BTreeMap<usize, String>,
 }
 
 // Reads a folder of real code, each file in the language it is. With no names it is a row per language,
@@ -131,6 +133,7 @@ fn of_file(library: &Library, path: &str, wanted: &BTreeSet<String>) -> Result<O
     reading.unread(&text, &syntax);
     reading.indents(&text, &syntax);
     reading.colors(&text, &syntax);
+    reading.loose = loose(&text, &syntax).into_iter().collect();
 
     Ok(Some(reading))
 }
@@ -252,23 +255,29 @@ fn summary(found: BTreeMap<String, Vec<Reading>>) {
         let share = |of: fn(&Reading) -> usize| 100.0 * readings.iter().map(of).sum::<usize>() as f64 / lines as f64;
         let (unread, elsewhere) = (share(|it| it.unread.len()), share(|it| it.elsewhere.len()));
         let plain: usize = readings.iter().map(|it| it.plain.len()).sum();
+        let loose: usize = readings.iter().map(|it| it.loose.len()).sum();
         let slowest = readings.iter().max_by_key(|it| it.took).unwrap();
         let (took, path) = (slowest.took.as_millis(), slowest.path.clone());
 
-        rows.push((unread, language, readings.len(), lines, elsewhere, plain, took, path));
+        rows.push((unread, language, readings.len(), lines, elsewhere, plain, loose, took, path));
     }
 
     rows.sort_by(|a, b| b.0.total_cmp(&a.0));
-    println!("{:24}{:>7}{:>9}{:>10}{:>12}{:>9}{:>9}", "", "files", "lines", "unread %", "elsewhere %", "plain", "ms");
+    println!(
+        "{:24}{:>7}{:>9}{:>10}{:>12}{:>9}{:>9}{:>9}",
+        "", "files", "lines", "unread %", "elsewhere %", "plain", "loose", "ms"
+    );
 
-    for (unread, language, files, lines, elsewhere, plain, took, path) in rows {
-        println!("{language:24}{files:>7}{lines:>9}{unread:>10.1}{elsewhere:>12.1}{plain:>9}{took:>9}  {path}");
+    for (unread, language, files, lines, elsewhere, plain, loose, took, path) in rows {
+        println!(
+            "{language:24}{files:>7}{lines:>9}{unread:>10.1}{elsewhere:>12.1}{plain:>9}{loose:>9}{took:>9}  {path}"
+        );
     }
 }
 
 fn places(found: BTreeMap<String, Vec<Reading>>) {
     for reading in found.into_values().flatten() {
-        for places in [&reading.unread, &reading.elsewhere, &reading.plain] {
+        for places in [&reading.unread, &reading.elsewhere, &reading.plain, &reading.loose] {
             for (line, said) in places {
                 println!("{}:{line}: {said}", reading.path);
             }

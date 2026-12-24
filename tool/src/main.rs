@@ -4,6 +4,7 @@ mod grammars;
 mod indents;
 mod library;
 mod pack;
+mod rainbows;
 mod read;
 mod table;
 mod tree;

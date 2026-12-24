@@ -3,10 +3,12 @@ use std::sync::Arc;
 use ombu::{Capture, Node, Syntax};
 use ropey::{LineType, Rope};
 
-// The scope a bracket of the rainbows opens or closes is the node right above it, or the bracket itself,
-// so its depth is its own. A scope of tags has theirs one node further down, and says so.
-pub fn rainbows(text: &Rope, syntax: &Arc<Syntax>) -> Vec<String> {
-    let mut wrong = Vec::new();
+// The brackets of the rainbows with no scope, each by its line, from 1.
+//
+// The scope a bracket opens or closes is the node right above it, or the bracket itself, so its depth is
+// its own. A scope of tags has theirs one node further down, and says so.
+pub fn loose(text: &Rope, syntax: &Arc<Syntax>) -> Vec<(usize, String)> {
+    let mut loose = Vec::new();
     let mut scopes: Vec<Capture> = Vec::new();
 
     for c in syntax.captures(text, "rainbows", 0, text.len()) {
@@ -19,23 +21,34 @@ pub fn rainbows(text: &Rope, syntax: &Arc<Syntax>) -> Vec<String> {
             continue;
         }
 
-        if c.from < c.to && !is_of(syntax, &c, scopes.last()) {
-            let line = text.byte_to_line_idx(c.from, LineType::LF) + 1;
+        if c.from == c.to {
+            continue;
+        }
 
-            wrong.push(format!("{line} the rainbow of {} is in no scope", text.slice(c.from..c.to)));
+        let above = above(syntax, &c);
+
+        if !is_of(&above, &c, scopes.last()) {
+            let line = text.byte_to_line_idx(c.from, LineType::LF) + 1;
+            let bracket = text.slice(c.from..c.to);
+
+            loose.push((line, format!("the {bracket} of {} is in no scope of {}", above.kind(), above.language())));
         }
     }
 
-    wrong
+    loose
 }
 
-fn is_of(syntax: &Arc<Syntax>, bracket: &Capture, scope: Option<&Capture>) -> bool {
+fn above(syntax: &Arc<Syntax>, bracket: &Capture) -> Node {
     let mut above = Node::at(syntax, bracket.from, bracket.to).unwrap();
 
     while let Some(parent) = above.parent().filter(|_| (above.from(), above.to()) == (bracket.from, bracket.to)) {
         above = parent;
     }
 
+    above
+}
+
+fn is_of(above: &Node, bracket: &Capture, scope: Option<&Capture>) -> bool {
     let Some(scope) = scope else { return above.kind() == "ERROR" };
     let has_tags = scope.settings.iter().any(|(key, _)| *key == "rainbow.include-children");
     let is_its_own = (scope.from, scope.to) == (bracket.from, bracket.to);

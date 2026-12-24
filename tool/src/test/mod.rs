@@ -1,7 +1,6 @@
 mod fixture;
 mod indented;
 mod names;
-mod rainbows;
 mod structure;
 mod typed;
 
@@ -15,6 +14,7 @@ use ropey::Rope;
 
 use crate::each::each;
 use crate::library::Library;
+use crate::rainbows::loose;
 use crate::root;
 use crate::table::Table;
 
@@ -115,7 +115,8 @@ fn of_file(tests: &Tests, language: &str, path: &Path, name: &str) -> Result<Vec
     tests.reading(language, &fixture.text);
 
     let syntax = Arc::new(tests.library.parse(&fixture.text, language, &Syntax::default())?);
-    let mut wrong = rainbows::rainbows(&fixture.text, &syntax);
+    let loose = loose(&fixture.text, &syntax);
+    let mut wrong: Vec<String> = loose.iter().map(|(line, said)| format!("{line} {said}")).collect();
 
     wrong.extend(match kind {
         "structure" => structure::structure(&fixture, &syntax, path)?,
