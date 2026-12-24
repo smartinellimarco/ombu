@@ -33,10 +33,10 @@ module.exports = grammar({
         $.preproc_line,
       ),
 
-    label: $ => seq(field("name", choice($.symbol, $.number, $.string)), token.immediate(prec(1, ":"))),
+    label: $ => seq(field("name", choice($.symbol, $._local, $.number, $.string)), token.immediate(prec(1, ":"))),
 
     assignment: $ =>
-      prec.dynamic(1, prec.right(seq(field("name", $.symbol), choice("=", "=="), field("value", $.operand)))),
+      prec.dynamic(1, prec.right(seq(field("name", choice($.symbol, $._local)), choice("=", "=="), field("value", $.operand)))),
 
     directive: $ => prec.right(seq(field("name", $.directive_name), optional($._operands))),
 
@@ -94,6 +94,9 @@ module.exports = grammar({
       ),
 
     symbol: _ => SYMBOL,
+
+    // `$L2:`, the ones a compiler writes for MIPS and Alpha
+    _local: $ => alias(/\$[A-Za-z_][\w.$]*/, $.symbol),
 
     number: _ =>
       token(
