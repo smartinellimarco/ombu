@@ -23,7 +23,7 @@ export component Counter({ start, ...rest }: { start: number }) {
                              ^ @operator
                               ^^^^^ @variable
                                     ^ @operator
-                                      ^ @constant.numeric
+                                      ^ @constant.numeric.integer
   @count++;
         ^^ @operator
   <div class="a" {...rest} onClick={() => { @count = 1; }}>

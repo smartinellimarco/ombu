@@ -1,0 +1,71 @@
+component App({ a, ...rest }: Props) {
+^^^^^^^^^ @keyword.function
+          ^^^ @constructor
+                ^ @variable.parameter
+                   ^^^ @operator
+                      ^^^^ @variable.parameter
+                              ^^^^^ @type
+  const obj = #{ b: 1, a, @c };
+  ^^^^^ @keyword.storage.type
+        ^^^ @variable
+            ^ @operator
+                 ^ @variable.other.member
+                    ^ @constant.numeric.integer
+                       ^ @variable.parameter
+                           ^ @variable
+  obj.@count++;
+  ^^^ @variable
+      ^ @operator
+       ^^^^^ @variable.other.member
+            ^^ @operator
+  obj.@[a] = #[1];
+  ^^^ @variable
+      ^ @operator
+        ^ @variable.parameter
+           ^ @operator
+               ^ @constant.numeric.integer
+  <@Tag {ref input} {...rest}>{html @text}</@Tag>
+   ^ @operator
+    ^^^ @constructor
+         ^^^ @keyword.directive
+             ^^^^^ @variable
+                     ^^^ @operator
+                        ^^^^ @variable.parameter
+                               ^^^^ @keyword.directive
+                                    ^ @operator
+                                     ^^^^ @variable
+                                            ^ @operator
+                                             ^^^ @constructor
+  <obj.@view {@a} />
+   ^^^ @variable
+       ^ @operator
+        ^^^^ @constructor
+              ^ @operator
+               ^ @variable.parameter
+  <tsx:react>
+   ^^^ @tag
+       ^^^^^ @tag
+    <div className="c">Text</div>
+     ^^^ @tag
+         ^^^^^^^^^ @attribute
+                   ^^^ @string
+                             ^^^ @tag
+  </tsx:react>
+    ^^^ @tag
+        ^^^^^ @tag
+  if (@a) {
+  ^^ @keyword.control.conditional
+      ^ @operator
+       ^ @variable.parameter
+    <b />
+     ^ @tag
+    <i />
+     ^ @tag
+  }
+  const f = component() { {'x'} };
+  ^^^^^ @keyword.storage.type
+        ^ @constructor
+          ^ @operator
+            ^^^^^^^^^ @keyword.function
+                           ^^^ @string
+}

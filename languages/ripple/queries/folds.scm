@@ -1,20 +1,6 @@
-; From Helix (MPL-2.0).
+; inherits: tsrx
 
 [
-  (array)
-  (array_pattern)
-  (class_body)
-  (comment)
-  (component_body)
-  (jsx_element)
-  (object)
-  (object_pattern)
-  (object_type)
-  (server_block)
-  (statement_block)
-  (style_element)
-  (switch_body)
-  (template_string)
+  (reactive_array)
+  (reactive_object)
 ] @fold
-
-(import_statement)+ @fold

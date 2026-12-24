@@ -1,12 +1,12 @@
 files = ["*.ripple"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
-indent = { width = 4, unit = "    " }
+indent = { width = 2, unit = "  " }
 roots = ["package.json"]
 servers = ["ripple-lsp"]
 
 [grammar]
 name = "ripple"
-git = "https://github.com/Ripple-TS/ripple"
-rev = "49762f0a63de0d1845fcd2e6632639c095995336"
-path = "packages/tree-sitter"
+git = "https://github.com/tsrx-org/tsrx"
+rev = "2424ae69b22f827f57eb89c7b129a431ed702167"
+path = "grammars/tree-sitter"
 license = "MIT"
