@@ -9,6 +9,7 @@ const
 type
   TFoo = class
     property Zone: Integer read FZone
+                                     ^ 4 eof
       write FZone;
   end;
 
@@ -27,7 +28,7 @@ var
 
 begin
   if (A > 1) and
-    (B < 2) then
+     (B < 2) then
     Go;
   case I of
     1:
@@ -43,6 +44,20 @@ begin
 {$ifdef A}
   Go;
 {$endif}
+end;
+
+procedure Outer(const C: Integer;
+  const D: Integer);
+
+  { Said of the inner one }
+  { in two lines }
+  procedure Inner(const E: Integer);
+  begin
+    F(E);
+  end;
+
+begin
+  Inner(C);
 end;
 
 initialization

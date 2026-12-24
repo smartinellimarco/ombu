@@ -33,11 +33,18 @@
   (set)
 ] @indent
 
-; A procedure inside of another, and what is said of one in the lines after its heading
+; A procedure inside of another, with the comments before it, and what is said of one in the lines after its heading
 (procedure_definition
   .
   _ @anchor
   (procedure_definition) @indent)
+
+(procedure_definition
+  .
+  _ @anchor
+  (comment)+ @indent
+  .
+  (procedure_definition))
 
 (_
   [
@@ -65,9 +72,28 @@
   "while" @anchor
   condition: (_) @indent)
 
+; The rest of an expression goes under where it starts: `if a and`
+(_
+  condition: (binary_expression) @align @anchor)
+
 (assignment
-  _ @anchor
+  left: (_) @anchor
   right: (_) @indent)
+
+; The other branches of a conditional that has the value
+((assignment
+  ":=" @anchor
+  right: (_) @_value)
+  .
+  (preproc_rest) @indent
+  (#not-same-line? @anchor @_value))
+
+(const_declaration
+  "=" @anchor
+  (modifier) @indent)
+
+(assignment
+  right: (binary_expression) @align @anchor)
 
 ; A body of one statement, in the line after then, else or do
 ((if_statement
@@ -105,6 +131,83 @@
 ] @outdent
 
 (preproc_directive) @aside
+
+; What is left open
+(ERROR
+  [
+    "asm"
+    "begin"
+    "interface"
+    "object"
+    "record"
+    "repeat"
+    "try"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    ":"
+    ":="
+    "="
+    "do"
+    "else"
+    "not"
+    "of"
+    "private"
+    "protected"
+    "public"
+    "published"
+    "uses"
+  ] @indent @extend)
+
+(ERROR
+  (_) @opener @anchor
+  .
+  [
+    "*"
+    "+"
+    "-"
+    "/"
+    "and"
+    "or"
+  ] @align @extend)
+
+; Nothing says yet what they hold
+[
+  (class_type
+    "class" @indent @extend .)
+  (for_statement
+    "do" @indent @extend .)
+  (if_statement
+    "else" @indent @extend .)
+  (if_statement
+    "if" @anchor
+    "then" @indent @extend .)
+  (while_statement
+    "do" @indent @extend .)
+  (with_statement
+    "do" @indent @extend .)
+  (case_arm
+    ":" @indent @extend .)
+]
+
+(_
+  [
+    "const"
+    "finalization"
+    "initialization"
+    "type"
+    "var"
+  ] @extend .)
+
+[
+  (finalization_section)
+  (initialization_section)
+] @extend
+
+(ERROR
+  "if" @anchor
+  "then" @indent @extend .)
 
 [
   (asm_body)
