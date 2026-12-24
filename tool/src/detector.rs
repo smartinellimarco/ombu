@@ -9,7 +9,8 @@ use crate::table::Entry;
 
 // Which language a file is: the reference of what `files` and `shebangs` mean. Of the globs that match
 // its path the longest wins, and of the ones as long the one whose `contains` is in the text goes
-// before the one with none. A file no glob knows is what the `#!` of its first line says.
+// before the one with none, and the languages of an `after` before the one that says it. A file no
+// glob knows is what the `#!` of its first line says.
 pub struct Detector {
     rules: Vec<Rule>,
     shebangs: BTreeMap<String, String>,
@@ -54,7 +55,9 @@ impl Detector {
             }
         }
 
-        rules.sort_by_key(|rule| (Reverse(rule.glob.glob().glob().len()), rule.contains.is_none()));
+        rules.sort_by_key(|rule| {
+            (Reverse(rule.glob.glob().glob().len()), rule.contains.is_none(), turn(entries, &rule.language))
+        });
 
         Ok(Detector { rules, shebangs })
     }
@@ -70,6 +73,11 @@ impl Detector {
 
         self.shebangs.get(program(head)?).map(String::as_str)
     }
+}
+
+// How many go before a language, one after the other.
+fn turn(entries: &BTreeMap<String, Entry>, name: &str) -> usize {
+    entries[name].after.iter().map(|before| turn(entries, before) + 1).max().unwrap_or(0)
 }
 
 // `#!/usr/bin/env -S python3.12 -u` runs `python`.

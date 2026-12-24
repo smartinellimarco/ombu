@@ -16,6 +16,8 @@ pub struct Entry {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub files: Vec<Files>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub after: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub shebangs: Vec<String>,
     #[serde(default, skip_serializing_if = "Comments::is_empty")]
     pub comments: Comments,

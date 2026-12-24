@@ -21,6 +21,7 @@ A folder with no `language.toml` has queries that others inherit.
 |---|---|
 | `names` | what else the language is called, in lower case: `rs` for `rust` |
 | `files` | globs of its files, from the end of their path. `{ glob = "*.v", contains = "..." }` is only the ones with that regex in their text, and `lacks` the ones without it |
+| `after` | the languages that go first in a file whose `contains` are of both |
 | `shebangs` | the programs of a `#!` line that run it, with no version: `python` is `python3.12` too |
 | `comments` | `line`, the signs of a line comment, the usual one first, and `block`, pairs of signs |
 | `indent` | the `unit` of a level and the `width` of a tab |
@@ -37,7 +38,8 @@ A name, a shebang, the name of a grammar or a glob with no `contains` is of one 
 `rev` is a commit.
 
 Of the globs that match a file the longest wins, and of the ones as long, the one whose `contains` is in the
-first 50 KB of the file goes before the one with none. A file no glob knows is what its `#!` says.
+first 50 KB of the file goes before the one with none. When it is the one of several, a language goes after the ones of its `after`.
+A file no glob knows is what its `#!` says.
 `../tool/src/detector.rs` is this rule in code.
 
 `servers.toml` has how each server is started, and what it is told in `config`. It has a few more than the
@@ -128,7 +130,8 @@ as a name, as the `${width}` of `margin: ${width}px`, and `injection.break` star
 before, as the `<%` of a template does with its code, and as a `\n`. A language where a name alone on a
 line is nothing, as the `{{ labels }}` between two keys of YAML, has a pattern with
 `(#set! injection.alone "break")`, and there such a word is a break. One where the name of a class has to
-start with a capital, as Ruby, has `(#set! injection.word "capital")`. The rest says what the stretch is:
+start with a capital, as Ruby, has `(#set! injection.word "capital")`, and so has HTML, whose scanner knows
+by them the `<div{{ attributes }}>` of a `<div>`. The rest says what the stretch is:
 
 | Setting | What |
 |---|---|
