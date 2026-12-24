@@ -1,13 +1,23 @@
 [
   (block)
+  (directive)
+  (if_directive)
   (lua_block)
-  (param)
-  (simple_directive)
+  (map_block)
+  (map_entry)
+  (rewrite_directive)
 ] @indent
 
 "}" @outdent
 
-[
-  (comment)
-  (string)
-] @opaque
+(string) @opaque
+
+; log_format a '$b'
+;              '$c';
+((directive
+  name: (name) @_name
+  .
+  (_)
+  .
+  (string) @anchor) @align
+  (#eq? @_name "log_format"))

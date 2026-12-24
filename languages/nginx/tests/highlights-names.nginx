@@ -3,7 +3,6 @@
 user www-data;
 ^^^^ @variable.other.member
      ^^^^^^^^ @string
-             ^ @punctuation.delimiter
 worker_processes auto;
 ^^^^^^^^^^^^^^^^ @variable.other.member
                  ^^^^ @constant.builtin
@@ -12,38 +11,52 @@ include /etc/nginx/mime.types;
         ^^^^^^^^^^^^^^^^^^^^^ @string.special.path
 http {
 ^^^^ @keyword
-     ^ @punctuation.bracket
     log_format main '$remote_addr';
+    ^^^^^^^^^^ @variable.other.member
+               ^^^^ @string
                     ^ @string
+                     ^^^^^^^^^^^^ @variable
+                                 ^ @string
     server {
     ^^^^^^ @keyword
         listen 443 ssl;
+        ^^^^^^ @variable.other.member
                ^^^ @constant.numeric.integer
+                   ^^^ @string
         server_name *.a.com;
-                    ^ @string.regexp
+        ^^^^^^^^^^^ @variable.other.member
+                    ^^^^^^^ @string
         location ~ x { proxy_pass http://bb; }
         ^^^^^^^^ @keyword
                  ^ @operator
-                                  ^^^^^^^ @markup.link.url
-                                         ^^ @markup.link.url
+                   ^ @string.regexp
+                       ^^^^^^^^^^ @variable.other.member
+                                  ^^^^^^^^^ @string.special.url
         if ($request_method = POST) { return 405; }
         ^^ @keyword.control.conditional
-           ^ @punctuation.bracket
             ^^^^^^^^^^^^^^^ @variable
-                                  ^ @punctuation.bracket
+                            ^ @operator
+                              ^^^^ @string
                                       ^^^^^^ @keyword.control.return
                                              ^^^ @constant.numeric.integer
         rewrite ^/a $1 last;
         ^^^^^^^ @keyword.control
-                ^ @string.regexp
+                ^ @operator
+                 ^^ @string.regexp
                     ^^ @variable
+                       ^^^^ @string
         set $a b;
         ^^^ @keyword.storage.type
+            ^^ @variable
+               ^ @string
         client_max_body_size 10m;
+        ^^^^^^^^^^^^^^^^^^^^ @variable.other.member
                              ^^^ @constant.numeric
         gzip on;
+        ^^^^ @variable.other.member
              ^^ @constant.builtin.boolean
         allow 127.0.0.1;
+        ^^^^^ @variable.other.member
               ^^^^^^^^^ @constant.numeric
         content_by_lua_block { ngx() }
         ^^^^^^^^^^^^^^^^^^^^ @keyword

@@ -1,83 +1,112 @@
-; From Helix (MPL-2.0).
-
 ; A block opens a context, the rest are settings
-(simple_directive
-  name: (directive) @variable.other.member)
-
-(block_directive
-  name: (directive) @keyword)
-
-((block_directive
-  name: (directive) @keyword.control.conditional)
-  (#eq? @keyword.control.conditional "if"))
-
-((simple_directive
-  name: (directive) @keyword.control.import)
-  (#any-of? @keyword.control.import "include" "load_module"))
-
-((simple_directive
-  name: (directive) @keyword.control.return)
-  (#eq? @keyword.control.return "return"))
-
-((simple_directive
-  name: (directive) @keyword.control)
-  (#any-of? @keyword.control "break" "rewrite"))
-
-((simple_directive
-  name: (directive) @keyword.storage.type)
-  (#eq? @keyword.storage.type "set"))
+(directive
+  name: (_) @variable.other.member)
 
 [
-  "access_by_lua_block"
-  "balancer_by_lua_block"
-  "body_filter_by_lua_block"
-  "content_by_lua_block"
-  "header_filter_by_lua_block"
-  "log_by_lua_block"
-  "rewrite_by_lua_block"
-] @keyword
+  (block_directive
+    name: (name) @keyword)
+  (location_directive
+    name: (name) @keyword)
+  (lua_directive
+    name: (name) @keyword)
+  (map_directive
+    name: (name) @keyword)
+]
+
+(if_directive
+  name: (name) @keyword.control.conditional)
+
+(rewrite_directive
+  name: (name) @keyword.control)
+
+((directive
+  name: (name) @keyword.control.import)
+  (#any-of? @keyword.control.import "include" "js_import" "load_module" "perl_modules" "perl_require"))
+
+((directive
+  name: (name) @keyword.control.return)
+  (#eq? @keyword.control.return "return"))
+
+((directive
+  name: (name) @keyword.control)
+  (#eq? @keyword.control "break"))
+
+((directive
+  name: (name) @keyword.storage.type)
+  (#eq? @keyword.storage.type "set"))
+
+(default) @keyword
+
+; max_fails=3
+(attribute
+  name: (name) @attribute
+  "=" @operator)
 
 ; Values
-(generic) @string
+[
+  (string)
+  (word)
+] @string
 
-((simple_directive
-  name: (directive) @_name
-  (param
-    (generic) @string.special.path))
-  (#any-of? @_name "include"
-    "load_module" "root" "alias" "error_log" "access_log" "pid" "ssl_certificate" "ssl_certificate_key"))
+((word) @constant.builtin.boolean
+  (#any-of? @constant.builtin.boolean "off" "on"))
 
-((generic) @constant.builtin.boolean
-  (#any-of? @constant.builtin.boolean "on" "off"))
+((word) @constant.builtin
+  (#any-of? @constant.builtin "any" "auto"))
 
-((generic) @constant.builtin
-  (#any-of? @constant.builtin "auto" "any"))
+((word) @string.special.path
+  (#match? @string.special.path "^/"))
 
-(string) @string
+((directive
+  name: (name) @_name
+  (word) @string.special.path)
+  (#any-of? @_name
+    "access_log" "alias" "error_log" "include" "load_module" "pid" "root" "ssl_certificate"
+    "ssl_certificate_key")
+  (#match? @string.special.path "[/.]"))
+
+((word) @string.special.url
+  (#match? @string.special.url "^([a-z][a-z0-9+.-]*://|unix:)"))
+
+; location @a { … } and error_page 404 = @a
+((word) @label
+  (#match? @label "^=?@"))
 
 (variable) @variable
 
-(uri
-  (_) @markup.link.url)
+((number) @constant.numeric
+  (#match? @constant.numeric "[^0-9]"))
 
-(number) @constant.numeric.integer
+((number) @constant.numeric.integer
+  (#match? @constant.numeric.integer "^[0-9]+$"))
 
-[
-  (ipv4)
-  (metric)
-] @constant.numeric
+(address) @constant.numeric
 
-(regex) @string.regexp
+(escape_sequence) @constant.character.escape
 
-(escaped_dot) @constant.character.escape
+(pattern) @string.regexp
 
-(modifier) @operator
+(regex
+  [
+    "~"
+    "~*"
+  ] @operator)
+
+(regex
+  [
+    "\""
+    "'"
+  ] @string)
+
+(location_directive
+  modifier: _ @operator)
+
+(_
+  operator: _ @operator)
 
 [
   "("
   ")"
-  "["
-  "]"
   "{"
   "}"
 ] @punctuation.bracket

@@ -1,14 +1,47 @@
-(block_directive
-  (block) @class.inside) @class.around
+[
+  (block_directive
+    body: (block
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
+  (map_directive
+    body: (map_block
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
+  (location_directive
+    body: (block
+      "{"
+      .
+      (_)* @class.inside
+      "}"))
+] @class.around
 
-(lua_block_directive
-  (lua_block) @function.inside) @function.around
+(lua_directive
+  body: (lua_block
+    (lua_code) @function.inside)) @function.around
 
-(simple_directive
+(directive
   name: (_)
-  (param)+ @entry.inside) @entry.around
+  .
+  (_)* @entry.inside) @entry.around
 
-(param) @parameter.inside @parameter.around
+(map_entry
+  value: (_)* @entry.inside) @entry.around
+
+(directive
+  name: (_)
+  [
+    (address)
+    (attribute)
+    (number)
+    (regex)
+    (string)
+    (variable)
+    (word)
+  ] @parameter.inside @parameter.around)
 
 (comment) @comment.inside
 

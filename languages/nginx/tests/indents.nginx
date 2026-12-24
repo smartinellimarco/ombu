@@ -10,3 +10,9 @@ http {
         }
     }
 }
+log_format b '$c'
+             '$d';
+map $e $f {
+    default 0;
+    ~g 1;
+}

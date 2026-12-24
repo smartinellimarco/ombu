@@ -1,0 +1,83 @@
+map $a $b {
+^^^ @keyword
+    ^^ @variable
+       ^^ @variable
+    default "";
+    ^^^^^^^ @keyword
+            ^^ @string
+    ~*^/c$ 1;
+    ^^^ @operator
+       ^^ @string.regexp
+         ^ @operator
+           ^ @constant.numeric.integer
+    d.e $f;
+    ^^^ @string
+        ^^ @variable
+}
+types { text/html html; }
+^^^^^ @keyword
+        ^^^^^^^^^ @string
+                  ^^^^ @string
+location ~* \.(png|jpg)$ {
+^^^^^^^^ @keyword
+         ^^ @operator
+            ^^ @constant.character.escape
+               ^^^ @string.regexp
+                  ^ @operator
+                   ^^^ @string.regexp
+                       ^ @operator
+    if ($a !~ ^(g|h)$) { break; }
+    ^^ @keyword.control.conditional
+        ^^ @variable
+           ^^ @operator
+              ^ @operator
+                ^ @string.regexp
+                 ^ @operator
+                  ^ @string.regexp
+                    ^ @operator
+                         ^^^^^ @keyword.control
+    if (!-e $request_filename) { rewrite ^/i /j last; }
+    ^^ @keyword.control.conditional
+        ^^^ @operator
+            ^^^^^^^^^^^^^^^^^ @variable
+                                 ^^^^^^^ @keyword.control
+                                         ^ @operator
+                                          ^^ @string.regexp
+                                             ^^ @string.special.path
+                                                ^^^^ @string
+    limit_req zone=k:10m rate=1r/s;
+    ^^^^^^^^^ @variable.other.member
+              ^^^^ @attribute
+                  ^ @operator
+                   ^^^^^ @string
+                         ^^^^ @attribute
+                             ^ @operator
+                              ^^^^ @constant.numeric
+    try_files $uri/ @l;
+    ^^^^^^^^^ @variable.other.member
+              ^^^^ @variable
+                  ^ @string
+                    ^^ @label
+    return 301 https://$host/m;
+    ^^^^^^ @keyword.control.return
+           ^^^ @constant.numeric.integer
+               ^^^^^^^^^^^^^^^ @string.special.url
+    add_header N "o $a \"";
+    ^^^^^^^^^^ @variable.other.member
+               ^ @string
+                 ^^^ @string
+                    ^^ @variable
+                       ^^ @constant.character.escape
+                         ^ @string
+    set_by_lua_block $p { return "}" }
+    ^^^^^^^^^^^^^^^^ @keyword
+                     ^^ @variable
+                          ^^^^^^ @keyword.control.return
+                                 ^^^ @string
+    expires 1h30m;
+    ^^^^^^^ @variable.other.member
+            ^^^^^ @constant.numeric
+    listen [::]:443;
+    ^^^^^^ @variable.other.member
+           ^^^^^^^^ @constant.numeric
+}

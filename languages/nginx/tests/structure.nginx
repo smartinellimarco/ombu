@@ -3,9 +3,9 @@
 ^^^ @comment.inside
 http {
 ^ @class.around +5
-     ^ @class.inside +5
      ^ @fold +5
     bb cc dd;
+    ^ @class.inside +3
     ^^^^^^^^^ @entry.around
        ^^ @parameter.around
        ^^ @parameter.inside
@@ -14,9 +14,9 @@ http {
           ^^ @parameter.inside
     ee {
     ^ @class.around +2
-       ^ @class.inside +2
        ^ @fold +2
         ff "g";
+        ^^^^^^^ @class.inside
         ^^^^^^^ @entry.around
            ^^^ @entry.inside
            ^^^ @parameter.around

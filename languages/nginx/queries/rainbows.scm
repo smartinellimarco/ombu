@@ -1,16 +1,13 @@
 [
   (block)
-  (bracket)
+  (if_directive)
   (lua_block)
-  (lua_code "{")
-  (parenthese)
+  (map_block)
 ] @rainbow.scope
 
 [
   "("
   ")"
-  "["
-  "]"
   "{"
   "}"
 ] @rainbow.bracket
