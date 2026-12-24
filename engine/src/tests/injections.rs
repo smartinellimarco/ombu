@@ -18,7 +18,7 @@ fn layers(syntax: &Syntax) -> Vec<(String, Vec<(usize, usize)>)> {
     let mut out = Vec::new();
 
     for layer in &syntax.layers {
-        let ranges = layer.ranges.iter().map(|range| (range.start_byte, range.end_byte)).collect();
+        let ranges = layer.stretches.ranges.iter().map(|range| (range.start_byte, range.end_byte)).collect();
 
         out.push((layer.language.name().to_string(), ranges));
     }
@@ -142,6 +142,15 @@ fn a_pattern_combined_by_its_parent_reads_what_one_node_has_as_one_text() {
 }
 
 #[test]
+fn a_pattern_combined_by_a_kind_reads_what_a_node_of_that_kind_has_as_one_text() {
+    let source = r#"((string_content) @injection.content (#set! injection.language "json") (#set! injection.combined "arguments"))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let (_, syntax) = fresh("f('[1,', '2]') x = '3'", "lua", &languages(&[&lua, &language("json", &[])]));
+
+    assert_eq!(layers(&syntax), [("json".into(), vec![(3, 6), (10, 12)]), ("json".into(), vec![(20, 21)])]);
+}
+
+#[test]
 fn an_escape_is_what_it_stands_for() {
     let source = r#"
 (escape_sequence) @injection.escape
@@ -152,6 +161,25 @@ fn an_escape_is_what_it_stands_for() {
 
     assert_eq!(layers(&syntax), [("json".into(), vec![(5, 6), (7, 8), (8, 9), (10, 11), (11, 12)])]);
     assert_eq!(captures(&syntax, &text, "folds"), [r#"a:"a\""#]);
+}
+
+#[test]
+fn a_word_is_read_as_a_name_and_painted_by_the_language_around() {
+    let source = r#"
+(escape_sequence) @injection.word
+((string_content) @injection.content (#set! injection.language "html"))"#;
+    let lua = language("lua", &[("injections", source), ("highlights", "(escape_sequence) @escape")]);
+    let html = language("html", &[("folds", "(element) @tag"), ("highlights", "(tag_name) @name")]);
+    let known = languages(&[&lua, &html]);
+    let (text, syntax) = fresh(r"x = '<\n>1</\n><b\t>' y = '\n'", "lua", &known);
+
+    assert_eq!(layers(&syntax)[0].1, vec![(5, 6), (6, 8), (8, 12), (12, 14), (14, 17), (17, 19), (19, 20)]);
+    assert_eq!(layers(&syntax).len(), 1, "a word alone is no text");
+    assert_eq!(captures(&syntax, &text, "folds")[0], r"tag:<\n>1</\n>");
+    assert_eq!(
+        captures(&syntax, &text, "highlights"),
+        [r"escape:\n", r"escape:\n", r"name:b\t", r"escape:\t", r"escape:\n"]
+    );
 }
 
 #[test]

@@ -36,7 +36,9 @@ impl Syntax {
             }
 
             for (order, capture) in captures.into_iter().enumerate() {
-                if !is_covered(&inside, text, capture.from, capture.to) {
+                let is_word = layer.stretches.is_word(capture.from, capture.to);
+
+                if !is_word && !is_covered(&inside, text, capture.from, capture.to) {
                     found.push((layer.depth, order, capture));
                 }
             }
@@ -51,7 +53,7 @@ impl Syntax {
         let mut inside = Vec::new();
 
         for child in self.layers.iter().filter(|child| child.parent == Some(layer)) {
-            for range in &child.ranges {
+            for range in child.stretches.text() {
                 inside.push((range.start_byte, range.end_byte));
             }
         }

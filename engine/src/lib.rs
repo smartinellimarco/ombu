@@ -3,6 +3,7 @@
 mod diff;
 mod parsers;
 mod query;
+mod stretches;
 mod text;
 
 mod kept;

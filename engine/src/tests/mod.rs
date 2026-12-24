@@ -112,7 +112,7 @@ fn dump(syntax: &Syntax) -> Vec<String> {
             nodes.push_str(&format!("{}{:?} ", cursor.node().kind(), cursor.node().byte_range()));
         }
 
-        let ranges: Vec<_> = layer.ranges.iter().map(|range| (range.start_byte, range.end_byte)).collect();
+        let ranges: Vec<_> = layer.stretches.ranges.iter().map(|range| (range.start_byte, range.end_byte)).collect();
 
         out.push(format!("{} {:?} {ranges:?} {nodes}", layer.language.name(), layer.parent));
     }

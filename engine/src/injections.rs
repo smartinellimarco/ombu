@@ -8,20 +8,22 @@ use tree_sitter::{InputEdit, Node, Range};
 use crate::kept::Fact;
 use crate::layer::Layer;
 use crate::query::{Match, Query};
+use crate::stretches::Stretches;
 use crate::syntax::Languages;
 use crate::text::{self, moved};
 
 pub(crate) struct Part {
     pub(crate) name: String,
-    pub(crate) ranges: Vec<Range>,
+    pub(crate) stretches: Stretches,
 }
 
-// What a match of `injections` says: a language and the nodes that are in it, or a node that stands for
-// what is after its first character, as `\"` does.
+// What a match of `injections` says: a language and the nodes that are in it, a node that stands for what
+// is after its first character, as `\"` does, or one that does for a word, as the `{x}` of a string.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Injection {
     Text(Said),
     Escape { from: usize, to: usize },
+    Word { from: usize, to: usize },
 }
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -45,7 +47,7 @@ struct Content {
 enum Group {
     Match(usize),
     Pattern(usize, Arc<str>),
-    Parent(usize, Arc<str>, usize),
+    Inside(usize, Arc<str>, usize),
     Lines(usize, Arc<str>, usize),
 }
 
@@ -60,6 +62,10 @@ impl Fact for Injection {
     fn read(query: &Query, found: &Match, text: &Rope, out: &mut Vec<Injection>) {
         for f in found.found.iter().filter(|f| query.name(f.capture) == "injection.escape") {
             out.push(Injection::Escape { from: f.from, to: f.to });
+        }
+
+        for f in found.found.iter().filter(|f| query.name(f.capture) == "injection.word") {
+            out.push(Injection::Word { from: f.from, to: f.to });
         }
 
         let Some(name) = named(query, found, text) else { return };
@@ -82,7 +88,7 @@ impl Fact for Injection {
     fn shift(&mut self, edit: &InputEdit) {
         match self {
             Injection::Text(said) => said.contents.iter_mut().for_each(|content| content.shift(edit)),
-            Injection::Escape { from, to } => {
+            Injection::Escape { from, to } | Injection::Word { from, to } => {
                 *from = moved(*from, edit);
                 *to = moved(*to, edit);
             }
@@ -99,14 +105,12 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     let Some(query) = layer.language.query("injections") else { return Vec::new() };
     let root = layer.tree.root_node();
     let mut stretches = Vec::new();
-    let mut escapes = Escapes::default();
+    let mut beside = Beside::default();
 
     for (i, injection) in layer.injections.facts().iter().enumerate() {
         match injection {
-            Injection::Escape { from, to } => {
-                escapes.by_start.insert(*from, *to);
-                escapes.by_end.insert(*to, *from);
-            }
+            Injection::Escape { from, to } => beside.put(*from, *to, false),
+            Injection::Word { from, to } => beside.put(*from, *to, true),
             Injection::Text(said) => match languages.get(&*said.name) {
                 Some(Some(_)) => stretches.extend(stretches_of(query, root, i, said)),
                 Some(None) => {}
@@ -133,7 +137,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
             _ => text::after_break(text, content.to),
         };
 
-        for (from, to) in pieces(content, to, &layer.ranges) {
+        for (from, to) in pieces(content, to, &layer.stretches.ranges) {
             free.extend(left(&taken, from, to));
         }
 
@@ -141,28 +145,30 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
             continue;
         }
 
-        let part = parts.entry(group).or_insert_with(|| Part { name: name.to_string(), ranges: Vec::new() });
+        let part =
+            parts.entry(group).or_insert_with(|| Part { name: name.to_string(), stretches: Stretches::default() });
 
         for (from, to) in free {
             taken.insert(from, to);
-            part.ranges.push(text::range(text, from, to));
+            part.stretches.push(text::range(text, from, to), layer.stretches.is_word(from, to));
         }
     }
 
-    let mut parts: Vec<Part> = parts.into_values().collect();
+    let mut parts: Vec<Part> = parts.into_values().filter(|part| part.stretches.has_text()).collect();
 
     for part in &mut parts {
-        for (from, to) in escapes.beside(&part.ranges) {
-            for (from, to) in left(&taken, from + 1, to) {
+        for (from, to) in beside.of(&part.stretches.ranges) {
+            let is_word = beside.words.contains(&from);
+            let from = if is_word { from } else { from + 1 };
+
+            for (from, to) in left(&taken, from, to) {
                 taken.insert(from, to);
-                part.ranges.push(text::range(text, from, to));
+                part.stretches.push(text::range(text, from, to), is_word);
             }
         }
-
-        part.ranges.sort_by_key(|range| range.start_byte);
     }
 
-    parts.sort_by_key(|part| part.ranges[0].start_byte);
+    parts.sort_by_key(|part| part.stretches.ranges[0].start_byte);
 
     parts
 }
@@ -188,8 +194,8 @@ fn stretches_of<'a>(query: &Query, root: Node, i: usize, said: &'a Said) -> Vec<
     for content in contents {
         let group = match combined {
             Some(Some("lines")) => Group::Lines(*pattern, name.clone(), content.from),
-            Some(Some("parent")) => Group::Parent(*pattern, name.clone(), content.parent(root)),
-            Some(_) => Group::Pattern(*pattern, name.clone()),
+            Some(Some(kind)) => Group::Inside(*pattern, name.clone(), content.inside(root, kind)),
+            Some(None) => Group::Pattern(*pattern, name.clone()),
             None => Group::Match(i),
         };
 
@@ -215,15 +221,26 @@ fn join_lines(stretches: &mut [Stretch], text: &Rope) {
     }
 }
 
+// The escapes and the words of a layer.
 #[derive(Default)]
-struct Escapes {
+struct Beside {
     by_start: BTreeMap<usize, usize>,
     by_end: BTreeMap<usize, usize>,
+    words: BTreeSet<usize>,
 }
 
-impl Escapes {
+impl Beside {
+    fn put(&mut self, from: usize, to: usize, is_word: bool) {
+        self.by_start.insert(from, to);
+        self.by_end.insert(to, from);
+
+        if is_word {
+            self.words.insert(from);
+        }
+    }
+
     // The ones that are of a text: those it goes on into, and those that go on into it.
-    fn beside(&self, ranges: &[Range]) -> BTreeSet<(usize, usize)> {
+    fn of(&self, ranges: &[Range]) -> BTreeSet<(usize, usize)> {
         let mut found = BTreeSet::new();
 
         for range in ranges {
@@ -257,15 +274,23 @@ impl Content {
         }
     }
 
-    // The node it is in. Its kind tells it from a child as long as it is.
-    fn parent(&self, root: Node) -> usize {
+    // The node of that kind it is in, or its parent when there is none. Its own kind tells it from a child
+    // as long as it is.
+    fn inside(&self, root: Node, kind: &str) -> usize {
         let mut node = root.descendant_for_byte_range(self.from, self.to);
 
         while let Some(inner) = node.filter(|node| node.kind_id() != self.kind) {
             node = inner.parent();
         }
 
-        node.and_then(|node| node.parent()).map_or(0, |parent| parent.id())
+        let parent = node.and_then(|node| node.parent());
+        let mut around = parent;
+
+        while let Some(inner) = around.filter(|node| node.kind() != kind) {
+            around = inner.parent();
+        }
+
+        around.or(parent).map_or(0, |node| node.id())
     }
 }
 

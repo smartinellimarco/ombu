@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use anyhow::bail;
 use ropey::Rope;
-use tree_sitter::{InputEdit, ParseOptions, Parser, Tree};
+use tree_sitter::{InputEdit, ParseOptions, Parser, Point, Tree};
 
 use crate::Language;
 use crate::diff;
@@ -13,10 +13,10 @@ use crate::injections::Injection;
 use crate::kept::{Fact, Kept, Side};
 use crate::locals::{Local, Locals};
 use crate::parsers;
-use crate::text::{chunk_at, moved, unmoved};
+use crate::stretches::Stretches;
+use crate::text::{moved, unmoved};
 
-// A stretch of the text in one language, or several that read as one: what tree-sitter calls the
-// included ranges of a tree (https://tree-sitter.github.io/tree-sitter/using-parsers/3-advanced-parsing.html).
+// A stretch of the text in one language, or several that read as one.
 // `tree` moves with the text, and `parsed`, `injections` and `names` stay as the parse left them.
 #[derive(Clone)]
 pub(crate) struct Layer {
@@ -24,7 +24,7 @@ pub(crate) struct Layer {
     pub(crate) language: Arc<Language>,
     pub(crate) parent: Option<usize>,
     pub(crate) depth: usize,
-    pub(crate) ranges: Vec<tree_sitter::Range>,
+    pub(crate) stretches: Stretches,
     pub(crate) tree: Tree,
     pub(crate) locals: Locals,
     pub(crate) injections: Kept<Injection>,
@@ -46,26 +46,27 @@ impl Layer {
         parser: &mut Parser,
         name: &str,
         language: &Arc<Language>,
-        ranges: Vec<tree_sitter::Range>,
+        stretches: Stretches,
         past: Option<Past>,
         text: &Rope,
         stop: &AtomicBool,
     ) -> anyhow::Result<Layer> {
-        if let Some(past) = past.filter(|past| past.layer.is_as_it_was(&ranges)) {
+        if let Some(past) = past.filter(|past| past.layer.is_as_it_was(&stretches)) {
             return Ok(past.layer.moved(name, past.edits));
         }
 
         parsers::speak(parser, &language.grammar)?;
-        parser.set_included_ranges(&ranges)?;
+        parser.set_included_ranges(&stretches.ranges)?;
 
         let mut check = |_: &_| match stop.load(Ordering::Relaxed) {
             true => ControlFlow::Break(()),
             false => ControlFlow::Continue(()),
         };
         let options = ParseOptions::new().progress_callback(&mut check);
-        let past = past.filter(|past| past.layer.covers(&ranges));
-        let old = past.map(|past| &past.layer.tree);
-        let Some(tree) = parser.parse_with_options(&mut |at, _| chunk_at(text, at), old, Some(options)) else {
+        let past = past.filter(|past| past.layer.covers(&stretches.ranges));
+        let old = past.map(|past| stretches.tree(&past.layer.stretches, &past.layer.tree));
+        let mut read = |at, _: Point| stretches.read(text, at);
+        let Some(tree) = parser.parse_with_options(&mut read, old.as_ref(), Some(options)) else {
             match stop.load(Ordering::Relaxed) {
                 true => bail!("cancelled"),
                 false => bail!("{}: the grammar failed", language.name()),
@@ -77,8 +78,8 @@ impl Layer {
         };
         let before = past.map(|past| (past, was));
         let now = Side { tree: &tree, text, stretch: is };
-        let injections = read(language, "injections", &before, |layer| &layer.injections, &now);
-        let names = read(language, "locals", &before, |layer| &layer.names, &now);
+        let injections = facts(language, "injections", &before, |layer| &layer.injections, &now);
+        let names = facts(language, "locals", &before, |layer| &layer.names, &now);
         let locals = Locals::new(names.facts(), tree.root_node().end_byte());
 
         Ok(Layer {
@@ -86,7 +87,7 @@ impl Layer {
             language: language.clone(),
             parent: None,
             depth: 0,
-            ranges,
+            stretches,
             parsed: tree.clone(),
             tree,
             locals,
@@ -100,7 +101,7 @@ impl Layer {
         for edit in edits {
             self.tree.edit(edit);
 
-            for range in &mut self.ranges {
+            for range in &mut self.stretches.ranges {
                 self.edited |= is_in(edit, range);
                 edit.edit_range(range);
             }
@@ -123,17 +124,19 @@ impl Layer {
     // A node goes over what isn't of the layer, as a tag of HTML over the code of a template, so what
     // is between its stretches counts too.
     pub(crate) fn touches(&self, from: usize, to: usize) -> bool {
-        let (Some(first), Some(last)) = (self.ranges.first(), self.ranges.last()) else { return false };
+        let (Some(first), Some(last)) = (self.stretches.ranges.first(), self.stretches.ranges.last()) else {
+            return false;
+        };
 
         first.start_byte < to && from < last.end_byte
     }
 
     pub(crate) fn holds(&self, from: usize, to: usize) -> bool {
-        self.ranges.iter().any(|range| range.start_byte <= from && to <= range.end_byte)
+        self.stretches.text().any(|range| range.start_byte <= from && to <= range.end_byte)
     }
 
-    fn is_as_it_was(&self, ranges: &[tree_sitter::Range]) -> bool {
-        !self.edited && self.ranges == ranges
+    fn is_as_it_was(&self, stretches: &Stretches) -> bool {
+        !self.edited && self.stretches == *stretches
     }
 
     // An old tree that ends before the new ranges do makes the lexer of tree-sitter read past its
@@ -153,7 +156,7 @@ fn is_in(edit: &InputEdit, range: &tree_sitter::Range) -> bool {
     line <= edit.old_end_byte && edit.start_byte <= range.end_byte
 }
 
-fn read<T: Fact>(
+fn facts<T: Fact>(
     language: &Language,
     kind: &str,
     before: &Option<(Past, Range<usize>)>,

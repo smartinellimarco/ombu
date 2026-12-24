@@ -120,14 +120,16 @@ the names no definition reaches.
 ### injections
 
 `injection.content` is a stretch in another language. `(#set! injection.language "sql")` says which, or
-`injection.language` captures the text that does, by any name `language.toml` has. `injection.escape`, in
-a pattern of its own, is an escape that stands for what is after its first character, as `\\` and `\"`: it
-is of the text it goes on from, whatever language that is in. The rest says what the stretch is:
+`injection.language` captures the text that does, by any name `language.toml` has. Two more, in patterns
+of their own, are of the text they are beside, whatever language that is in: `injection.escape` is an escape
+that stands for what is after its first character, as `\\` and `\"`, and `injection.word` is what the text
+reads as a name, as the `${width}` of `margin: ${width}px`. The rest says what the stretch is:
 
 | Setting | What |
 |---|---|
 | `injection.combined` | all the ones of the pattern are one text, as the HTML of a template is |
 | `injection.combined "parent"` | the ones in one same node are, as the pieces of a string with an interpolation |
+| `injection.combined "x"` | the ones in one same `x` are, and outside of one it is as `"parent"`: the strings one after the other that Python joins |
 | `injection.combined "lines"` | the ones whose lines follow one another are, as those of a `///` comment |
 | `injection.include-children` | the text of its children is of it too |
 | `injection.include-unnamed-children` | the one of the children with no name is |

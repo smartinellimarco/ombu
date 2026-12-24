@@ -5,13 +5,29 @@ use ropey::Rope;
 use super::{Rng, Typed, captures, dump, edit, fresh, language, languages, parse};
 use crate::{Languages, Syntax};
 
-const LUA: &str = "local a = '[1, \"b\"]'\n-- <p>one\nfunction f(a) return a end\n-- </p>\nf('{}')\n";
+const LUA: &str = "local a = '[1, \"b\"]'\n-- <p>one\nfunction f(a) return a end\n-- </p>\nf('{}', '[\"\\n\"]')\n";
 const HTML: &str = "<p a='1'>[1, 2]<b>{}</b> x\n y</p>\n<!-- c -->\n<ul><li>one</li><li>two</li></ul>\n";
-const WORDS: &[&str] =
-    &["x", " ", "\n", "'", "[1, 2]", "-- <b>", "</b>", "local a = a", "function f(a)", " end ", "(", "}", "ñ", "\"k\""];
+const WORDS: &[&str] = &[
+    "x",
+    " ",
+    "\n",
+    "'",
+    "[1, 2]",
+    "-- <b>",
+    "</b>",
+    "local a = a",
+    "function f(a)",
+    " end ",
+    "(",
+    "}",
+    "ñ",
+    "\"k\"",
+    "\\n",
+];
 
 fn known() -> Languages {
     let injections = r#"
+(escape_sequence) @injection.word
 ((string_content) @injection.content (#set! injection.language "json"))
 ((comment_content) @injection.content (#set! injection.language "html") (#set! injection.combined))"#;
     let locals = r#"

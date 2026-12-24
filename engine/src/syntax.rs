@@ -4,23 +4,17 @@ use std::sync::atomic::AtomicBool;
 
 use anyhow::ensure;
 use ropey::Rope;
-use tree_sitter::{InputEdit, Parser, Point, Range};
+use tree_sitter::{InputEdit, Parser};
 
 use crate::Language;
 use crate::injections::{Part, parts};
 use crate::layer::{Layer, Past};
 use crate::parsers;
+use crate::stretches::Stretches;
 use crate::text::{Edit, input_edit};
 
 // A name and the language it is, or none when there is no such one.
 pub type Languages = HashMap<String, Option<Arc<Language>>>;
-
-const WHOLE: Range = Range {
-    start_byte: 0,
-    end_byte: usize::MAX,
-    start_point: Point { row: 0, column: 0 },
-    end_point: Point { row: usize::MAX, column: usize::MAX },
-};
 
 // The trees of a text: the one of the file first, and after each the ones of what it has in other
 // languages. `text` is what was parsed, and `edits` what moved the trees since.
@@ -39,7 +33,7 @@ pub struct Parsed {
 struct Todo {
     name: String,
     language: Arc<Language>,
-    ranges: Vec<Range>,
+    stretches: Stretches,
     parent: Option<usize>,
 }
 
@@ -93,9 +87,9 @@ impl Syntax {
 
         match languages.get(name) {
             Some(Some(language)) => {
-                let ranges = vec![WHOLE];
+                let stretches = Stretches::whole();
 
-                todo.push_back(Todo { name: name.to_string(), language: language.clone(), ranges, parent: None });
+                todo.push_back(Todo { name: name.to_string(), language: language.clone(), stretches, parent: None });
             }
             Some(None) => {}
             None => {
@@ -106,16 +100,16 @@ impl Syntax {
         let mut before: HashMap<(*const Language, usize), &Layer> = HashMap::new();
 
         for layer in &old.layers {
-            before.insert((Arc::as_ptr(&layer.language), layer.ranges[0].start_byte), layer);
+            before.insert((Arc::as_ptr(&layer.language), layer.stretches.ranges[0].start_byte), layer);
         }
 
-        while let Some(Todo { name, language, ranges, parent }) = todo.pop_front() {
-            let past = before.get(&(Arc::as_ptr(&language), ranges[0].start_byte)).map(|layer| Past {
+        while let Some(Todo { name, language, stretches, parent }) = todo.pop_front() {
+            let past = before.get(&(Arc::as_ptr(&language), stretches.ranges[0].start_byte)).map(|layer| Past {
                 layer,
                 text: &old.text,
                 edits: &old.edits,
             });
-            let mut layer = Layer::parse(parser, &name, &language, ranges, past, text, stop)?;
+            let mut layer = Layer::parse(parser, &name, &language, stretches, past, text, stop)?;
 
             layer.parent = parent;
             layer.depth = parent.map_or(0, |parent| layers[parent].depth + 1);
@@ -126,10 +120,10 @@ impl Syntax {
             for part in parts(&layers[made], text, languages, &mut missing) {
                 let Some(Some(language)) = languages.get(&part.name) else { continue };
 
-                if !is_inside_itself(&layers, made, language, &part.ranges) {
-                    let Part { name, ranges } = part;
+                if !is_inside_itself(&layers, made, language, &part.stretches) {
+                    let Part { name, stretches } = part;
 
-                    todo.push_back(Todo { name, language: language.clone(), ranges, parent: Some(made) });
+                    todo.push_back(Todo { name, language: language.clone(), stretches, parent: Some(made) });
                 }
             }
         }
@@ -141,11 +135,11 @@ impl Syntax {
 }
 
 // A language that injects itself, or one that injects it back, over the same stretch would never end.
-fn is_inside_itself(layers: &[Layer], parent: usize, language: &Arc<Language>, ranges: &[Range]) -> bool {
+fn is_inside_itself(layers: &[Layer], parent: usize, language: &Arc<Language>, stretches: &Stretches) -> bool {
     let mut at = Some(parent);
 
     while let Some(i) = at {
-        if Arc::ptr_eq(&layers[i].language, language) && layers[i].ranges == ranges {
+        if Arc::ptr_eq(&layers[i].language, language) && layers[i].stretches == *stretches {
             return true;
         }
 
