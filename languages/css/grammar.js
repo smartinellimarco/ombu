@@ -14,19 +14,38 @@ module.exports = grammar(upstream, {
     // The last one of a `style="a: b"` needs no `;`
     stylesheet: $ =>
       seq(
-        repeat(choice($._top_level_item, ";", alias(choice("<!--", "-->"), $.comment))),
+        repeat(choice($._top_level_item, ";", $._mixin, alias(choice("<!--", "-->"), $.comment))),
         // Or the selectors alone of a `querySelector("a > b")`. In `a:b` the scanner can't tell which it is.
         optional(choice(alias($.last_declaration, $.declaration), alias($._tight_declaration, $.declaration), $.selectors)),
       ),
 
     block: $ =>
-      seq("{", repeat(choice($._block_item, ";")), optional(alias($.last_declaration, $.declaration)), "}"),
+      seq(
+        "{",
+        repeat(choice($._block_item, ";", $._mixin)),
+        optional(choice(alias($.last_declaration, $.declaration), alias($.identifier, $.plain_value))),
+        "}",
+      ),
+
+    // The `${mixin};` of a template
+    _mixin: $ => seq(alias($.identifier, $.plain_value), ";"),
 
     // At-rules
 
     import_statement: $ => seq("@import", $._value, optional(prelude($)), ";"),
 
     at_rule: $ => seq($.at_keyword, optional(prelude($)), choice(";", $.block)),
+
+    // @apply hover:bg-[#fff] !w-1/2;
+    postcss_statement: ($, original) =>
+      choice(
+        original,
+        seq(
+          alias("@apply", $.at_keyword),
+          repeat(choice($.important, alias(token(prec(-1, /[^\s;{}]+/)), $.plain_value))),
+          ";",
+        ),
+      ),
 
     _prelude: $ =>
       choice(
@@ -109,6 +128,23 @@ module.exports = grammar(upstream, {
         "]",
       ),
 
+    pseudo_class_nth_child_arguments: $ =>
+      prec(
+        -1,
+        seq(
+          token.immediate("("),
+          choice(
+            alias(choice("even", "odd", $._nth_functional_notation), $.plain_value),
+            $.integer_value,
+          ),
+          optional(seq("of", sep1(",", $._selector))),
+          ")",
+        ),
+      ),
+
+    // `&-b`, in what isn't of the standard
+    nesting_selector: _ => seq("&", optional(token.immediate(/[a-zA-Z0-9_-]+/))),
+
     // Declarations. The value of a `--name` can be nothing, or a block.
 
     declaration: $ => prec(1, seq($._declaration, ";")),
@@ -157,7 +193,23 @@ module.exports = grammar(upstream, {
     grid_value: $ => seq("[", repeat(choice($._value, ",")), "]"),
 
     call_expression: $ =>
-      seq(alias(choice($.identifier, token(prec(1, /progid:[a-zA-Z.]+/))), $.function_name), $.arguments),
+      choice(
+        seq(alias(choice($.identifier, token(prec(1, /progid:[a-zA-Z.]+/))), $.function_name), $.arguments),
+        seq(alias("url", $.function_name), alias($.url_arguments, $.arguments)),
+      ),
+
+    // An address with no quotes is one token: https://www.w3.org/TR/css-syntax-3/#consume-url-token
+    url_arguments: $ =>
+      seq(
+        token.immediate("("),
+        optional(
+          choice(
+            alias(token(prec(1, /[^\s"'()\\]([^\s()\\]|\\.)*/)), $.plain_value),
+            repeat1(choice($.string_value, $.call_expression)),
+          ),
+        ),
+        ")",
+      ),
 
     arguments: $ => seq(token.immediate("("), sep(choice(",", ";"), repeat(choice($._value, ":"))), ")"),
 

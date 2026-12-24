@@ -1,0 +1,25 @@
+mixin;
+^^^^^ @constant.builtin
+filter: url(#a) url(b.png);
+^^^^^^ @variable.other.member
+        ^^^ @function
+            ^^ @string.special.url
+                ^^^ @function
+                    ^^^^^ @string.special.url
+a:nth-child(2n+1 of .b, c) {
+^ @tag
+  ^^^^^^^^^ @attribute
+            ^^^^ @constant.builtin
+                 ^^ @keyword
+                     ^ @label
+                        ^ @tag
+  mixin;
+  ^^^^^ @constant.builtin
+  &-d { @apply hover:bg-[#fff] !e; }
+  ^^^ @variable.builtin
+        ^^^^^^ @keyword.directive
+               ^^^^^^^^^^^^^^^ @constant.builtin
+                               ^^ @constant.builtin
+  mixin
+  ^^^^^ @constant.builtin
+}

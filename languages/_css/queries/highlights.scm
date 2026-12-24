@@ -34,8 +34,6 @@
   "or"
 ] @keyword.operator
 
-(attribute_selector (plain_value) @string)
-
 (property_name) @variable.other.member
 
 (plain_value) @constant.builtin
@@ -44,6 +42,12 @@
   (#match? @variable "^--"))
 ((plain_value) @variable
   (#match? @variable "^--"))
+
+((call_expression
+  (function_name) @_name
+  (arguments
+    (plain_value) @string.special.url))
+  (#eq? @_name "url"))
 
 (attribute_selector
   (plain_value) @string)
