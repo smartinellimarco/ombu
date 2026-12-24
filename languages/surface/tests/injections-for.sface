@@ -1,0 +1,6 @@
+<ul>{#for a <- @b, a != nil}{a}{/for}</ul>
+^^^^^^ @surface
+      ^^^^^^^^^^^^^^^^^^^^^ @elixir
+                           ^^ @surface
+                             ^ @elixir
+                              ^^^^^^^^^^^^ @surface

@@ -1,9 +1,23 @@
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
+; The commas of a `for` are of its own
+((start_block
+  (block_name) @_name @injection.content
+  (expression_value) @injection.content)
+  (#eq? @_name "for")
+  (#set! injection.combined "parent")
+  (#set! injection.include-unnamed-children)
+  (#set! injection.language "elixir"))
+
+((start_block
+  (block_name) @_name
+  (expression_value) @injection.content)
+  (#not-eq? @_name "for")
+  (#set! injection.include-unnamed-children)
+  (#set! injection.language "elixir"))
+
 ([
-  (start_block
-    (expression_value) @injection.content)
   (start_subblock
     (expression_value) @injection.content)
   (expression
@@ -17,18 +31,33 @@
   .
   "{"
   .
-  (expression_value) @injection.content) @_expression
-  (#not-match? @_expression "^\\{([^\\[({%]*,|\\s*(\\w+|\"[^\"]*\"): )")
+  (expression_value) @injection.content)
   (#set! injection.include-unnamed-children)
   (#set! injection.language "elixir"))
 
-; {"button", "is-active": @active} is what a tuple has, so it is read as one
-((expression
-  .
-  "{"
-  .
-  (expression_value)) @injection.content
-  (#match? @injection.content "^\\{([^\\[({%]*,|\\s*(\\w+|\"[^\"]*\"): )")
+; What a tag has in its braces is what a tuple has, class={"button", "is-active": @active}, so it is read
+; as one
+([
+  (attribute
+    (expression
+      .
+      "{"
+      .
+      (expression_value)) @injection.content)
+  (special_attribute
+    (expression
+      .
+      "{"
+      .
+      (expression_value)) @injection.content)
+  (_
+    "<"
+    (expression
+      .
+      "{"
+      .
+      (expression_value)) @injection.content)
+]
   (#set! injection.include-children)
   (#set! injection.language "elixir"))
 

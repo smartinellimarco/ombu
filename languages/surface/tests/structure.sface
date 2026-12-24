@@ -8,11 +8,15 @@
        ^^^ @entry.inside
            ^^^^^^^^ @entry.around
                ^^^^ @entry.inside
+                ^^ @entry.around
+                ^^ @entry.inside
   <E f={1} />
   ^ @xml-element.inside +2
   ^^^^^^^^^^^ @xml-element.around
      ^^^^^ @entry.around
        ^^^ @entry.inside
+        ^ @entry.around
+        ^ @entry.inside
   <G.h>i</G.h>
   ^^^^^^^^^^^^ @xml-element.around
        ^ @xml-element.inside
