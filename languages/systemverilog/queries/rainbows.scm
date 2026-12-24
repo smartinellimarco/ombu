@@ -1,4 +1,5 @@
 [
+  (actual_argument "[")
   (ansi_port_declaration "(")
   (array_manipulation_call "(")
   (array_or_queue_method_call "(")
@@ -118,6 +119,7 @@
   (pass_switch_instance)
   (path_delay_value "(")
   (pattern ["'{" "("])
+  (port)
   (pragma_value "(")
   (primary ["(" "["])
   (program_declaration "(")
@@ -183,6 +185,10 @@
   (variable_lvalue "{")
   (wait_statement "(")
 ] @rainbow.scope
+
+; `$setup(...)`
+(system_timing_check
+  (_) @rainbow.scope)
 
 [
   "'{"
