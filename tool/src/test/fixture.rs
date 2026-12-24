@@ -4,13 +4,14 @@ use anyhow::Result;
 use ropey::{LineType, Rope};
 
 // A file of code where a line of carets says what the code above it is. The lines of carets are taken
-// out before parsing, so no language needs a comment for them.
+// out before parsing, so no language needs a comment for them, and `places` is the line of the file each one is.
 //
 //     local n = 1
 //     ^^^^^ @keyword
 //           ^ !constant
 pub struct Fixture {
     pub text: Rope,
+    pub places: Vec<usize>,
     pub checks: Vec<Check>,
 }
 
@@ -36,18 +37,18 @@ impl Fixture {
         let source = std::fs::read_to_string(path)?;
         let mut code = String::new();
         let mut checks = Vec::new();
-        let mut lines = 0;
+        let mut places = Vec::new();
 
-        for line in source.split_inclusive('\n') {
-            if let Some(check) = check(line.trim_end()).filter(|_| lines > 0) {
-                checks.push(Check { line: lines - 1, ..check });
+        for (i, line) in source.split_inclusive('\n').enumerate() {
+            if let Some(check) = check(line.trim_end()).filter(|_| !places.is_empty()) {
+                checks.push(Check { line: places.len() - 1, ..check });
             } else {
                 code.push_str(line);
-                lines += 1;
+                places.push(i + 1);
             }
         }
 
-        Ok(Fixture { text: Rope::from_str(&code), checks })
+        Ok(Fixture { text: Rope::from_str(&code), places, checks })
     }
 
     // The code with its lines of carets, below the lines they are about.

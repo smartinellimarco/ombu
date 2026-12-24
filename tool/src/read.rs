@@ -14,6 +14,7 @@ use crate::library::Library;
 use crate::rainbows::loose;
 use crate::root;
 use crate::table::Table;
+use crate::unread::unread;
 
 const TAB: usize = 4;
 // More than this in a file is made by a program.
@@ -127,10 +128,10 @@ fn of_file(library: &Library, path: &str, wanted: &BTreeSet<String>) -> Result<O
         language: language.to_string(),
         lines: text.len_lines(LineType::LF),
         took: start.elapsed(),
+        unread: unread(&text, &syntax),
         ..Reading::default()
     };
 
-    reading.unread(&text, &syntax);
     reading.indents(&text, &syntax);
     reading.colors(&text, &syntax);
     reading.loose = loose(&text, &syntax).into_iter().collect();
@@ -139,20 +140,6 @@ fn of_file(library: &Library, path: &str, wanted: &BTreeSet<String>) -> Result<O
 }
 
 impl Reading {
-    fn unread(&mut self, text: &Rope, syntax: &Syntax) {
-        for (language, stretch) in syntax.unread() {
-            let mut at = stretch.start;
-
-            for line in text.slice(stretch.clone()).lines(LineType::LF) {
-                if stretch.is_empty() || line.chars().any(|c| !c.is_whitespace()) {
-                    self.unread.entry(line_of(text, at) + 1).or_insert_with(|| format!("{language} doesn't read it"));
-                }
-
-                at += line.len();
-            }
-        }
-    }
-
     // Each line against where enter would leave it, from the ones above, with what a level most likely is.
     fn indents(&mut self, text: &Rope, syntax: &Arc<Syntax>) {
         if self.lines > LONG || syntax.captures(text, "indents", 0, text.len()).is_empty() {

@@ -17,6 +17,7 @@ use crate::library::Library;
 use crate::rainbows::loose;
 use crate::root;
 use crate::table::Table;
+use crate::unread::unread;
 
 use fixture::Fixture;
 
@@ -32,6 +33,12 @@ impl Tests {
     fn reading(&self, language: &str, text: &Rope) {
         self.reading.lock().unwrap().insert(language.to_string(), text.clone());
     }
+}
+
+// The code of a test, and the line of its file each one is.
+struct Code<'a> {
+    text: &'a Rope,
+    places: &'a [usize],
 }
 
 // Runs a test over many languages.
@@ -107,7 +114,7 @@ fn of_file(tests: &Tests, language: &str, path: &Path, name: &str) -> Result<Vec
     let kind = name.split(['.', '-']).next().unwrap_or_default();
 
     if kind == "indents" {
-        return indented::indents(&tests.library, language, path);
+        return indented::indents(&tests.library, language, path, name);
     }
 
     let fixture = Fixture::read(path)?;
@@ -115,8 +122,15 @@ fn of_file(tests: &Tests, language: &str, path: &Path, name: &str) -> Result<Vec
     tests.reading(language, &fixture.text);
 
     let syntax = Arc::new(tests.library.parse(&fixture.text, language, &Syntax::default())?);
-    let loose = loose(&fixture.text, &syntax);
-    let mut wrong: Vec<String> = loose.iter().map(|(line, said)| format!("{line} {said}")).collect();
+    let code = Code { text: &fixture.text, places: &fixture.places };
+    let mut wrong = broken(&tests.library, language, name, &code, &syntax)?;
+
+    // An error is in no scope, nor are its brackets
+    if !name.contains("broken") {
+        let loose = loose(&fixture.text, &syntax);
+
+        wrong.extend(loose.iter().map(|(line, said)| format!("{} {said}", fixture.places[line - 1])));
+    }
 
     wrong.extend(match kind {
         "structure" => structure::structure(&fixture, &syntax, path)?,
@@ -126,6 +140,31 @@ fn of_file(tests: &Tests, language: &str, path: &Path, name: &str) -> Result<Vec
     });
 
     Ok(wrong)
+}
+
+// The grammar reads the whole text of a test, except of the ones that are about code with something wrong,
+// which are called `indents-broken.c`. It does too when the last line ends with the file.
+fn broken(library: &Library, language: &str, name: &str, code: &Code, syntax: &Syntax) -> Result<Vec<String>> {
+    let place = |line: usize| code.places[code.places.len().min(line) - 1];
+    let unread_lines = unread(code.text, syntax);
+
+    if name.contains("broken") {
+        return Ok(if unread_lines.is_empty() { vec!["nothing is broken".to_string()] } else { Vec::new() });
+    }
+
+    if !unread_lines.is_empty() {
+        return Ok(unread_lines.iter().map(|(line, said)| format!("{} {said}", place(*line))).collect());
+    }
+
+    let text = Rope::from_str(code.text.to_string().trim_end_matches('\n'));
+    let syntax = library.parse(&text, language, &Syntax::default())?;
+    let unread_lines = unread(&text, &syntax);
+
+    Ok(unread_lines
+        .iter()
+        .take(1)
+        .map(|(line, said)| format!("{} {said} with no end of line at the end", place(*line)))
+        .collect())
 }
 
 pub fn typed(tests: &Tests, language: &str) -> Result<Vec<String>> {

@@ -13,7 +13,7 @@ lua/
   patches/        what was changed in the scanner of its repository
 ```
 
-A folder with no `language.toml` has queries that others inherit.
+A folder with no `language.toml` has what others inherit: its queries, its grammar or both.
 
 ## language.toml
 
@@ -156,10 +156,40 @@ A line is as many levels in as there are lines above it where a node that holds 
 | `align` | its lines go under the `anchor` of the match |
 | `anchor` | where an `align` aligns, and where an `indent` opens when it isn't on its own first line |
 | `margin` | a line that starts with it goes in the first column of its text, as a `#if` of C: the one of the file, or of the first line of what is inside of another language |
-| `aside` | a line that starts with it goes with the code, and the ones below don't count from where it is |
+| `aside` | a line that starts with it goes with the code, or where the last one is if it isn't with the code, and the ones below don't count from where it is |
+| `opener` | in an error, the piece that opens what the match says, until one closes it |
+| `indent.none` | with an `opener`, that the bracket opens nothing |
 | `opaque` | its lines are text, as those of a long string or of a block comment: they stay as they are |
 
-`../tool/src/indents.rs` is these rules in code.
+Where an `extend` has an `anchor` further out, it goes on from there. For a same node, the later pattern says.
+
+A comment goes where the line below it does, unless that one closes something or is further out, and one right below
+another, in its column, stays under it: `a = 1 # b`, and `# c` under the `#`. Nothing is aligned to a comment, so what
+`f( # why` has in the lines below goes one level in. The parser puts a comment between any two nodes, and a `.` of a
+query doesn't look past it: name the one after a sign by its field, or write the comments between them.
+
+Enter is typed in code that isn't finished, and the parser leaves what it can't end in an error with its pieces
+loose. A loose bracket opens a level by itself, and the rest of the language says what it leaves open in
+the last section of its query:
+
+```scheme
+; What is left open
+(ERROR
+  [
+    "if"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "="
+    "else"
+  ] @indent @extend)
+```
+
+The first are words that open until the error ends, and the second signs that open only when they are the last thing.
+
+`../tool/src/indents` is these rules in code.
 
 ### folds, textobjects and tags
 
@@ -195,7 +225,10 @@ local n = 1
 | `highlights*` | the name that shows there, or with `!` one that doesn't |
 | `injections*` | the grammar the code is in |
 | `structure*` | every fold, text object and symbol. `+3` is one that ends three lines below |
-| `indents*` | a file indented as it should be. `^ 4` is the column enter goes to from there, and `^ 4 eof` when the text ends there |
+| `indents*` | a file indented as it should be. Enter at the end of a line goes where the next one is, with the lines below and while they aren't there yet. Where it doesn't, `^ 4` is the column it goes to, and `^ 4 eof` the one when the text ends there |
+
+The grammar reads the whole text of a test, and also when its last line has no end, or the test is wrong. One
+about code that isn't finished, or that has something wrong, says so in its name: `indents-broken.c`.
 
     cargo run --release build lua
     cargo run --release test lua

@@ -25,11 +25,11 @@ pub fn structure(fixture: &Fixture, syntax: &Arc<Syntax>, path: &Path) -> Result
     }
 
     for (line, from, to, below, name) in said.difference(&found) {
-        wrong.push(format!("{}:{from}-{to} +{below} {name} isn't there", line + 1));
+        wrong.push(format!("{}:{from}-{to} +{below} {name} isn't there", fixture.places[*line]));
     }
 
     for (line, from, to, below, name) in found.difference(&said) {
-        wrong.push(format!("{}:{from}-{to} +{below} {name} isn't said", line + 1));
+        wrong.push(format!("{}:{from}-{to} +{below} {name} isn't said", fixture.places[*line]));
     }
 
     if accepts() {

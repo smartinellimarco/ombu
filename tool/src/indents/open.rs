@@ -1,0 +1,339 @@
+use std::collections::HashMap;
+
+use ombu::{Capture, Node};
+use ropey::LineType;
+
+use super::{CLOSERS, Indents, OPENERS, is_closer};
+
+// What code still being written leaves open, and so what a line below it is in: a call with no `)` yet, an `if` with
+// no body, the `while` of a template. The parser says it in two ways: it makes up a closer of no width, or when it
+// can't, it leaves an error with the pieces of what it couldn't end.
+
+// What ended above a line and goes on in it: from where to where, and the group of the capture that said so, whose
+// others can start further in. `error` is the start of the line of an error, which can cut what the line is in.
+pub(super) struct GoesOn {
+    from: usize,
+    to: usize,
+    group: Option<usize>,
+    error: Option<usize>,
+}
+
+struct Bracket {
+    from: usize,
+    is_closed: bool,
+}
+
+// What a line ends in to go on below, when no token is made of it.
+const MARKS: &[&str] = &["\\", "`"];
+
+impl Indents<'_> {
+    // What the query says of an error with an `opener` starts at it, and counts while nothing closes it. A bracket the
+    // query says nothing of is an `indent`.
+    pub(super) fn add_left_open(&self, found: &mut Vec<Capture>, last: usize, at: usize) {
+        let errors: Vec<Node> =
+            self.around(last).filter(|node| is_error(node) && self.is_line_of(node.layer(), at)).collect();
+        let brackets: Vec<Bracket> = errors.iter().flat_map(|error| self.brackets(error, at)).collect();
+        let openers: HashMap<usize, usize> =
+            found.iter().filter(|c| c.name == "opener").map(|c| (c.group, c.from)).collect();
+        let is_closed = |from: usize| brackets.iter().any(|it| it.from == from && it.is_closed);
+        let is_said = |from: usize| openers.values().any(|opener| *opener == from);
+
+        found.retain(|c| openers.get(&c.group).is_none_or(|opener| !is_closed(*opener)));
+
+        for c in found.iter_mut() {
+            c.from = openers.get(&c.group).map_or(c.from, |opener| c.from.max(*opener));
+        }
+
+        let mut add = |name, from| {
+            found.push(Capture { name, from, to: at + 1, group: 0, layer: 0, settings: Vec::new() });
+        };
+        let mut closes = false;
+
+        for bracket in brackets.iter().filter(|it| !it.is_closed && !is_said(it.from)) {
+            add("indent", bracket.from);
+            closes = closes || errors.iter().any(|error| self.closes_at(error, at));
+        }
+
+        if closes {
+            add("outdent", at);
+        }
+    }
+
+    // The code of a template is in pieces, and what is open in the last one above is around what comes after it,
+    // whatever its language.
+    pub(super) fn add_left_open_by_templates<'c>(&'c self, found: &mut Vec<Capture<'c>>, at: usize) {
+        for end in self.syntax.ends_before(self.start(self.line(at)), at) {
+            let open = self.left_open_by_a_template(self.code_before(end));
+            let groups = found.iter().map(|c| c.group + 1).max().unwrap_or(0);
+
+            found.retain(|c| !open.iter().any(|it| (it.from, &it.name) == (c.from, &c.name)));
+            found.extend(open.into_iter().map(|c| Capture { group: groups + c.group, ..c }));
+        }
+    }
+
+    fn left_open_by_a_template(&self, end: usize) -> Vec<Capture<'_>> {
+        let row = self.line(end);
+        let whole = self.around(end).take_while(|node| node.to() <= self.right(end)).last();
+        let within = whole.map_or(end..end, |node| node.from()..node.to().max(end + 1));
+        let mut found = self.syntax.captures(self.text, "indents", self.first(row), end);
+
+        found.retain(|c| within.start <= c.from && c.to <= within.end);
+        self.add_left_open(&mut found, end, end);
+
+        let goes_on = self.goes_on(&found, row + 1, end, within.end);
+
+        found.retain(|c| c.name == "anchor" || goes_on.as_ref().is_some_and(|it| it.holds(c) && c.to >= it.to));
+
+        for c in found.iter_mut().filter(|c| c.name != "anchor") {
+            c.to = usize::MAX;
+        }
+
+        found
+    }
+
+    // What ended above goes on in a line when it is unfinished, or when it extends: to the line right under it, or to
+    // one deeper than it.
+    pub(super) fn goes_on(&self, found: &[Capture], row: usize, last: usize, at: usize) -> Option<GoesOn> {
+        let error = self.around(last).any(|node| is_error(&node)).then(|| self.first(self.line(last)));
+        let unfinished = self.unfinished(last, at);
+        let above = self.line(self.text_before(at));
+        let mut ended = false;
+
+        for c in found.iter().rev() {
+            if c.to < last || c.to > at {
+                continue;
+            }
+
+            if c.name == "extend.prevent-once" {
+                ended = true;
+            }
+
+            if c.name != "extend" {
+                continue;
+            }
+
+            if ended {
+                ended = false;
+                continue;
+            }
+
+            // A comment below is of it when it is deeper.
+            let column = self.columns(self.first(self.line(c.from)));
+            let is_of_it = above == self.line(last) || self.columns(self.first(above)) > column;
+            let is_under = above + 1 == row && is_of_it;
+            let is_deeper = self.columns(at) > column;
+
+            if is_under || is_deeper {
+                let anchor = found.iter().find(|it| it.name == "anchor" && it.group == c.group);
+                let from = anchor.map_or(c.from, |anchor| anchor.from.min(c.from));
+                let from = unfinished.map_or(from, |(opener, _)| opener.max(from));
+
+                return Some(GoesOn { from, to: last, group: Some(c.group), error });
+            }
+        }
+
+        unfinished.map(|(from, to)| GoesOn { from, to, group: None, error })
+    }
+
+    // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
+    // no width to `at`.
+    fn unfinished(&self, last: usize, at: usize) -> Option<(usize, usize)> {
+        let is_ended = last > 0 && b";{}".contains(&self.text.byte(last - 1));
+
+        if !is_ended && self.is_mark(last, self.text_before(at)) {
+            return Some((last, last));
+        }
+
+        for node in self.around(last) {
+            let brackets = if is_error(&node) { self.brackets(&node, at) } else { Vec::new() };
+
+            if let Some(opener) = brackets.iter().rfind(|it| !it.is_closed) {
+                return Some((opener.from, last));
+            }
+
+            if let Some(closer) = node.children().pop()
+                && closer.from() == closer.to()
+                && closer.to() <= self.right(at)
+            {
+                return Some((node.from(), closer.to().min(at)));
+            }
+        }
+
+        None
+    }
+
+    // Whether what a capture is of, which ended above, is around the line too.
+    pub(super) fn is_left_open(&self, found: &[Capture], c: &Capture, goes_on: &GoesOn) -> bool {
+        // The error cut the `a.b` of `a` and `.b(function () {` below.
+        let is_cut = goes_on.error.is_some_and(|line| c.from < line && c.to > line);
+        let is_whole = goes_on.group.is_none() && self.is_between_brackets(c);
+
+        goes_on.holds(c) && (c.to >= goes_on.to && !(is_whole && is_closed(found, c)) || is_cut && !is_closed(found, c))
+    }
+
+    fn is_between_brackets(&self, c: &Capture) -> bool {
+        let text = self.text.slice(c.from..c.to.min(self.text.len())).to_string();
+        let opener = OPENERS.iter().position(|bracket| text.starts_with(*bracket));
+
+        opener.is_some_and(|i| text.ends_with(CLOSERS[i]))
+    }
+
+    // The brackets an error has loose up to `at`.
+    fn brackets(&self, error: &Node, at: usize) -> Vec<Bracket> {
+        let mut brackets: Vec<Bracket> = Vec::new();
+
+        for (from, said) in self.pieces(error, at) {
+            if said.ends_with(OPENERS) {
+                brackets.push(Bracket { from, is_closed: false });
+            } else if is_closer(&said)
+                && let Some(opener) = brackets.iter_mut().rfind(|it| !it.is_closed)
+            {
+                opener.is_closed = true;
+            }
+        }
+
+        brackets
+    }
+
+    fn closes_at(&self, error: &Node, at: usize) -> bool {
+        self.pieces(error, at + 1).pop().is_some_and(|(from, said)| from == at && is_closer(&said))
+    }
+
+    // What an error has up to `at`: its children, and each character no token was made of.
+    fn pieces(&self, error: &Node, at: usize) -> Vec<(usize, String)> {
+        let mut pieces = Vec::new();
+        let mut from = error.from();
+
+        for child in error.children().iter().take_while(|child| child.from() < at) {
+            pieces.extend(self.characters(from, child.from()));
+            pieces.push((child.from(), child.kind().to_string()));
+            from = child.to();
+        }
+
+        pieces.extend(self.characters(from, error.to().min(at)));
+
+        pieces
+    }
+
+    fn characters(&self, from: usize, to: usize) -> impl Iterator<Item = (usize, String)> {
+        let text = self.text.slice(from..to.max(from));
+
+        text.char_indices().filter(|(_, c)| !c.is_whitespace()).map(move |(i, c)| (from + i, c.to_string()))
+    }
+
+    // An error ends before the comments after it, and what it left open holds them.
+    pub(super) fn is_comment_after_an_error(&self, at: usize, last: usize) -> bool {
+        self.is_comment(at) && self.around(last).any(|node| is_error(&node))
+    }
+
+    // The line right below the comments that `row` starts with, if there is only them up to it. A comment further in than
+    // what is below is of what it is in.
+    pub(super) fn commented(&self, row: usize) -> Option<usize> {
+        let mut below = row;
+
+        while below < self.text.len_lines(LineType::LF) {
+            let at = self.first(below);
+            let Some(comment) = self.around(self.right(at)).find(|node| node.from() == at && is_beside(node)) else {
+                break;
+            };
+
+            if !self.ends_its_line(&comment) {
+                return None;
+            }
+
+            below = self.line(self.text_before(comment.to())) + 1;
+        }
+
+        let is_text = below < self.text.len_lines(LineType::LF) && self.first(below) < self.end(below);
+        let is_of_it = |below: &usize| is_text && self.columns(self.first(*below)) >= self.columns(self.first(row));
+
+        Some(below).filter(|below| *below > row && is_of_it(below))
+    }
+
+    // Whether a line is a comment that goes on from the one at the end of the code above it, and so further in than it.
+    pub(super) fn is_rest_of_a_comment(&self, row: usize) -> bool {
+        let at = self.first(row);
+        let mut above = row;
+
+        while above > 0 && self.is_comment(self.first(above)) {
+            above -= 1;
+        }
+
+        let (code, end) = (self.first(above), self.end(above));
+        let is_after_code = |node: Node| node.from() > code && is_beside(&node);
+
+        above < row && code < end && self.columns(at) > self.columns(code) && self.around(end).any(is_after_code)
+    }
+
+    // Whether there is only a comment from `at` on: the `&` a line of Fortran goes on with has code after it.
+    pub(super) fn is_comment(&self, at: usize) -> bool {
+        self.around(self.right(at)).any(|node| node.from() == at && is_beside(&node) && self.ends_its_line(&node))
+    }
+
+    fn ends_its_line(&self, node: &Node) -> bool {
+        let last = self.text_before(node.to());
+
+        self.text_after(last) >= self.end(self.line(last))
+    }
+
+    pub(super) fn is_a_comment(&self, from: usize, to: usize) -> bool {
+        self.around(self.right(from)).any(|node| (node.from(), node.to()) == (from, to) && is_beside(&node))
+    }
+
+    // Whether a comment is right below another one, which can be at the end of a line of code, and in its column: it goes
+    // on from it.
+    pub fn is_under_a_comment(&self, row: usize) -> bool {
+        let at = self.first(row);
+
+        if row == 0 || !self.is_comment(at) {
+            return false;
+        }
+
+        let above = self.start(row - 1);
+        let is_above =
+            |node: Node| is_beside(&node) && node.from() >= above && self.columns(node.from()) == self.columns(at);
+
+        self.around(self.end(row - 1)).any(is_above)
+    }
+
+    // Where the code above `at` ends: the comments after it, and the mark of a line that goes on below, are in no node
+    // it left open.
+    pub(super) fn code_before(&self, at: usize) -> usize {
+        let last = self.text_before(at);
+        let ends = |node: &Node| node.from() < last && self.text_before(node.to()) == last;
+
+        if let Some(node) = self.around(last).find(|node| is_beside(node) && ends(node)) {
+            return self.code_before(node.from());
+        }
+
+        let before = self.around(last).next().and_then(|node| node.children().into_iter().rfind(|it| it.from() < last));
+
+        before.filter(|node| is_error(node) || self.is_mark(node.to(), last)).map_or(last, |node| node.to())
+    }
+
+    fn is_mark(&self, from: usize, to: usize) -> bool {
+        MARKS.contains(&self.text.slice(from.min(to)..to).to_string().trim())
+    }
+}
+
+impl GoesOn {
+    fn holds(&self, c: &Capture) -> bool {
+        c.from <= self.from || self.group == Some(c.group)
+    }
+}
+
+// Whether a node has a closer of its own where it ends, and not the one of something further in.
+fn is_closed(found: &[Capture], c: &Capture) -> bool {
+    let mut there = found.iter().filter(|it| it.to == c.to);
+
+    there.clone().any(|it| it.name == "outdent") && !there.any(|it| it.name.starts_with("indent") && it.from > c.from)
+}
+
+fn is_error(node: &Node) -> bool {
+    node.kind() == "ERROR"
+}
+
+// Whether it is of nothing around it, as a comment is, or the `\` a line ends in.
+fn is_beside(node: &Node) -> bool {
+    node.is_extra() && !is_error(node)
+}

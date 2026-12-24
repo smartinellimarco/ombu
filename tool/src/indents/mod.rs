@@ -1,9 +1,12 @@
+mod open;
+
 use std::cell::RefCell;
+use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
-use ombu::{Capture, Node, Syntax};
+use ombu::{Node, Syntax};
 use ropey::{LineType, Rope};
 
 // How far in the lines of a text go, as the `indents` query of its language says: the reference of what
@@ -18,7 +21,7 @@ pub struct Indents<'a> {
 
 // Where a line goes: in the first column of its text whatever is around it, as the text of a long string
 // says, or as deep as its code. `opener` is the line that opened the string. One that is aside goes as deep as the
-// code, and wherever it is, it tells nothing to the ones below.
+// code, or where the others like it are, and it tells nothing to the ones that aren't.
 pub enum Place {
     Margin { column: usize },
     Text { opener: usize },
@@ -27,12 +30,13 @@ pub enum Place {
 }
 
 // The levels a line is in, and what they count from when it is aligned to something. `openers` are the
-// lines that opened them, from the innermost out.
-#[derive(Default)]
+// lines that opened them, from the innermost out. `closes` is whether the line starts by closing one.
+#[derive(Clone, Default)]
 pub struct Depth {
     pub levels: isize,
     pub aligned: Option<Aligned>,
     openers: Vec<usize>,
+    closes: bool,
 }
 
 // The column of an alignment, and the line that opened it.
@@ -42,15 +46,9 @@ pub struct Aligned {
     opener: usize,
 }
 
-// What ended above a blank line and goes on in it: where it starts, and if its opener is all there is.
-struct Unfinished {
-    from: usize,
-    only_opener: bool,
-}
-
-// `$(` and `@{` are too.
+// `$(` and `@{` are openers too.
 const OPENERS: &[char] = &['(', '[', '{'];
-const CLOSERS: &[&str] = &[")", "]", "}"];
+const CLOSERS: &[char] = &[')', ']', '}'];
 
 impl Depth {
     fn open(&mut self, row: usize) {
@@ -71,11 +69,58 @@ impl<'a> Indents<'a> {
 
     // The columns the line `row` goes in. `size` is a level, in columns.
     pub fn columns_of(&self, row: usize, size: usize) -> usize {
+        if self.is_under_a_comment(row) {
+            return self.columns(self.first(row));
+        }
+
         match &*self.place(row) {
             Place::Margin { column } => *column,
             Place::Text { .. } => self.columns_above(row),
-            Place::Code(depth) | Place::Aside(depth) => self.columns_from_above(row, depth, size),
+            Place::Code(depth) => self.columns_from_above(row, depth, size),
+            Place::Aside(depth) => {
+                self.aside_above(row, size).unwrap_or_else(|| self.columns_from_above(row, depth, size))
+            }
         }
+    }
+
+    // A file has its directives with the code or out of it, all of them. The column of the last one above that is out
+    // of it: one where the code is in the first column says nothing.
+    fn aside_above(&self, row: usize, size: usize) -> Option<usize> {
+        let mut to = row;
+        let mut lines = 32;
+
+        while to > 0 {
+            let from = to.saturating_sub(lines);
+
+            for above in self.asides(from, to) {
+                let Place::Aside(depth) = &*self.place(above) else { continue };
+                let column = self.columns_from_above(above, depth, size);
+
+                if column > 0 {
+                    return Some(self.columns(self.first(above))).filter(|it| *it != column);
+                }
+            }
+
+            to = from;
+            lines *= 2;
+        }
+
+        None
+    }
+
+    // The lines that start with an `aside`, from the last one up.
+    fn asides(&self, from: usize, to: usize) -> Vec<usize> {
+        let mut rows = Vec::new();
+
+        for c in self.syntax.captures(self.text, "indents", self.start(from), self.start(to)).iter().rev() {
+            let row = self.line(c.from);
+
+            if c.name == "aside" && (from..to).contains(&row) && self.first(row) == c.from {
+                rows.push(row);
+            }
+        }
+
+        rows
     }
 
     fn columns_above(&self, row: usize) -> usize {
@@ -85,7 +130,8 @@ impl<'a> Indents<'a> {
     }
 
     // As many levels from a line above as the syntax says. A line above that is inside of something this
-    // one isn't in doesn't tell, and neither do the ones up to where that opened.
+    // one isn't in doesn't tell, and neither do the ones up to where that opened. A comment
+    // can be in the end of what is above it and be of what is below.
     fn columns_from_above(&self, row: usize, depth: &Depth, size: usize) -> usize {
         let last = depth.aligned.map_or(0, |aligned| aligned.opener);
         let column = depth.aligned.map(|aligned| aligned.column);
@@ -96,12 +142,13 @@ impl<'a> Indents<'a> {
 
             let text = self.first(above);
 
-            if text == self.end(above) {
+            if text == self.end(above) || self.is_rest_of_a_comment(above) {
                 continue;
             }
 
             match &*self.place(above) {
                 Place::Margin { .. } | Place::Aside(_) => {}
+                Place::Code(its) if its.levels != depth.levels && self.is_comment(text) => {}
                 Place::Text { opener } => above = opener + 1,
                 Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
                     match its.opener_after(depth.levels) {
@@ -128,17 +175,37 @@ impl<'a> Indents<'a> {
         })
     }
 
+    // A comment and a directive go with what they are over, but for what closes, which they can be the last thing before.
     fn find_place(&self, row: usize) -> Place {
+        let place = self.place_in_the_tree(row);
+
+        let Some(below) = self.commented(row).map(|below| self.place(below)) else { return place };
+
+        match (&place, &*below) {
+            (Place::Code(_), Place::Code(depth)) if !depth.closes => Place::Code(depth.clone()),
+            (Place::Aside(_), Place::Code(depth)) if !depth.closes => Place::Aside(depth.clone()),
+            _ => place,
+        }
+    }
+
+    fn place_in_the_tree(&self, row: usize) -> Place {
         let at = self.first(row);
-        let last = self.text_before(at);
+        let last = self.code_before(at);
         let ahead = self.text_after(at);
         let is_blank = at == self.end(row);
-        let mut found = self.syntax.captures(self.text, "indents", self.left(self.left(last)), self.right(at));
+        let above = self.first(self.line(last));
+        let mut found = self.syntax.captures(self.text, "indents", above, self.right(ahead));
+
+        found.retain(|c| self.is_line_of(c.layer, at));
+        self.add_left_open(&mut found, last, at);
+        self.add_left_open_by_templates(&mut found, at);
+        found.sort_by_key(|c| (c.from, Reverse(c.to)));
+
         let mut anchors = HashMap::new();
 
         for c in &mut found {
             if c.name == "anchor" {
-                anchors.insert(c.group, c.from);
+                anchors.insert(c.group, (c.from, c.to));
             }
 
             // A node that takes the line break after it ends before it.
@@ -147,30 +214,22 @@ impl<'a> Indents<'a> {
             }
         }
 
-        let goes_on = if is_blank { self.goes_on(&found, row, last, at) } else { None };
+        let is_after = is_blank || self.is_comment_after_an_error(at, last);
+        let goes_on = if is_after { self.goes_on(&found, row, last, at) } else { None };
         let mut opened = HashSet::new();
         let mut depth = Depth::default();
-        let mut closes = false;
         let mut is_aside = false;
-        let mut reaches = last;
-
-        // `call(`: the call ended where its bracket is, and goes on all the same.
-        if let Some(Unfinished { from, only_opener: true }) = goes_on {
-            reaches = from;
-            opened.insert(self.line(from));
-            depth.open(self.line(from));
-        }
 
         // From the innermost out: the first alignment replaces what is outside it.
         for c in found.iter().rev() {
             let anchor = anchors.get(&c.group).copied();
             let top = self.line(match anchor {
-                Some(anchor) if c.name == "align" => anchor.min(c.from),
-                Some(anchor) => anchor,
+                Some((from, _)) if c.name == "align" => from.min(c.from),
+                Some((from, _)) => from,
                 None => c.from,
             });
-            let is_unfinished = goes_on.as_ref().is_some_and(|it| c.from <= it.from && c.to >= reaches);
-            let holds = top < row && c.from <= ahead && (c.to > at || is_unfinished);
+            let is_left_open = goes_on.as_ref().is_some_and(|it| self.is_left_open(&found, c, it));
+            let holds = top < row && c.from <= ahead && (c.to > at || is_left_open);
 
             if c.name == "opaque" && top < row && c.to > at {
                 return Place::Text { opener: top };
@@ -179,7 +238,7 @@ impl<'a> Indents<'a> {
             if c.name == "margin"
                 && c.from == at
                 && c.to > at
-                && let Some(column) = self.margin(row)
+                && let Some(column) = self.margin(row, c.from, c.to)
             {
                 return Place::Margin { column };
             }
@@ -190,7 +249,7 @@ impl<'a> Indents<'a> {
 
             // Some closers take the blanks before them.
             if c.name == "outdent" && c.to > at && (c.from == at || self.text_after(c.from) == at) {
-                closes = true;
+                depth.closes = true;
             }
 
             if !holds || depth.aligned.is_some() {
@@ -201,36 +260,47 @@ impl<'a> Indents<'a> {
                 depth.open(top);
             }
 
-            if c.name == "indent" && !opened.contains(&top) {
-                self.open(top, &mut opened);
-                depth.open(top);
+            // What opens on the same line, further in, already says how far to go.
+            if opened.contains(&top) {
+                continue;
             }
 
-            // What opens on the same line, further in, already says how far to go.
-            if c.name == "align" && !opened.contains(&top) {
-                depth.aligned = anchor.map(|anchor| Aligned { column: self.columns(anchor), opener: top });
+            // A comment after what opens isn't the first thing in it, and nothing is aligned to it.
+            let first = anchor.filter(|(from, to)| *from == c.from || !self.is_a_comment(*from, *to));
+
+            if c.name == "align"
+                && let Some((first, _)) = first
+            {
+                depth.aligned = Some(Aligned { column: self.columns(first), opener: top });
+            } else if c.name == "align" || c.name == "indent" {
+                self.open(top, &mut opened);
+                depth.open(top);
             }
         }
 
         // What closes something aligned stays aligned.
-        if closes && (depth.levels > 0 || depth.aligned.is_none()) {
+        if depth.closes && (depth.levels > 0 || depth.aligned.is_none()) {
             depth.levels -= 1;
         }
 
         if is_aside { Place::Aside(depth) } else { Place::Code(depth) }
     }
 
-    // The first column of the text `row` is in: the one of the file, or for a text inside of another, the one
-    // where its first line starts. What is around it says where that line goes.
-    fn margin(&self, row: usize) -> Option<usize> {
-        let at = self.first(row);
-        let mut top = Node::at(self.syntax, at, self.right(at))?;
+    // The first column of the text a node is in, which starts the line `row`: the one of the file, or for a text inside
+    // of another, the one where its first line starts. What is around it says where that line goes.
+    fn margin(&self, row: usize, from: usize, to: usize) -> Option<usize> {
+        let mut top = Node::at(self.syntax, from, to)?;
+
+        // A comment can be all of a text inside of it
+        while let Some(parent) = top.parent().filter(|it| it.from() == from && it.to() == to) {
+            top = parent;
+        }
 
         while let Some(parent) = top.parent() {
             if parent.language() != top.language() {
                 let first = self.line(top.from());
 
-                return Some(self.columns(self.first(first))).filter(|_| first < row);
+                return (first < row).then_some(self.columns(self.first(first)));
             }
 
             top = parent;
@@ -239,66 +309,19 @@ impl<'a> Indents<'a> {
         Some(0)
     }
 
-    // To a blank line, what ended above goes on when it is unfinished, or when it extends: to the line
-    // right under it, or to one deeper than it. A line with text has its place in the tree.
-    fn goes_on(&self, found: &[Capture], row: usize, last: usize, at: usize) -> Option<Unfinished> {
-        let goes_on = self.unfinished(last, at);
-        let mut ended = false;
+    // Whether the line whose text starts at `at` is of a layer.
+    fn is_line_of(&self, layer: usize, at: usize) -> bool {
+        let row = self.line(at);
+        let is_blank = at == self.end(row);
 
-        for c in found.iter().rev() {
-            if c.to < last || c.to > at {
-                continue;
-            }
-
-            if c.name == "extend.prevent-once" {
-                ended = true;
-            }
-
-            if c.name != "extend" {
-                continue;
-            }
-
-            if ended {
-                ended = false;
-                continue;
-            }
-
-            let is_under = self.line(last) + 1 == row;
-            let is_deeper = self.columns(at) > self.columns(self.first(self.line(c.from)));
-
-            if is_under || is_deeper {
-                let only_opener = goes_on.as_ref().is_some_and(|it| it.only_opener);
-                let from = goes_on.map_or(c.from, |it| it.from.max(c.from));
-
-                return Some(Unfinished { from, only_opener });
-            }
-        }
-
-        goes_on
+        self.syntax.is_line_of(layer, self.start(row), at) || is_blank && self.syntax.is_line_below_of(layer)
     }
 
-    // Where the text that ends at `last` left something open, as a call with no `)`. The parser makes up
-    // a closer of no width, which a line break typed there pushes to `at`, or when it can't, an error
-    // with the opener in it.
-    fn unfinished(&self, last: usize, at: usize) -> Option<Unfinished> {
-        let mut node = Node::at(self.syntax, self.left(last), last).filter(|_| last > 0);
+    // The nodes the text that ends at `last` is in, from the innermost out.
+    fn around(&self, last: usize) -> impl Iterator<Item = Node> {
+        let node = if last > 0 { Node::at(self.syntax, self.left(last), last) } else { None };
 
-        if let Some(opener) = &node
-            && opener.kind().ends_with(OPENERS)
-            && opener.parent().is_some_and(|parent| parent.kind() == "ERROR")
-        {
-            return Some(Unfinished { from: opener.from(), only_opener: true });
-        }
-
-        while let Some(open) = node.filter(|node| node.to() <= at) {
-            if open.children().last().is_some_and(|closer| closer.from() == closer.to()) {
-                return Some(Unfinished { from: open.from(), only_opener: false });
-            }
-
-            node = open.parent();
-        }
-
-        None
+        std::iter::successors(node, Node::parent)
     }
 
     // The line `row` opened a level, and so did the ones where what it starts by closing was opened: what
@@ -315,7 +338,7 @@ impl<'a> Indents<'a> {
 
     fn opened_at(&self, row: usize) -> Option<usize> {
         let at = self.first(row);
-        let closer = Node::at(self.syntax, at, self.right(at)).filter(|node| CLOSERS.contains(&node.kind()))?;
+        let closer = Node::at(self.syntax, at, self.right(at)).filter(|node| is_closer(node.kind()))?;
         let mut opener = None;
 
         for child in closer.parent()?.children() {
@@ -383,6 +406,10 @@ impl<'a> Indents<'a> {
 
         if self.text.byte(at) == b'\r' && to < self.text.len() && self.text.byte(to) == b'\n' { to + 1 } else { to }
     }
+}
+
+fn is_closer(kind: &str) -> bool {
+    kind.chars().all(|c| CLOSERS.contains(&c))
 }
 
 fn add(columns: usize, levels: isize, size: usize) -> usize {

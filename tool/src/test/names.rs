@@ -45,7 +45,7 @@ fn wrong(fixture: &Fixture, path: &Path, name_at: impl Fn(usize) -> String) -> R
             if is_it != check.wanted {
                 let code = fixture.text.line(check.line, LineType::LF).to_string();
                 let not = if check.wanted { "" } else { "not " };
-                let place = format!("{}:{column}", check.line + 1);
+                let place = format!("{}:{column}", fixture.places[check.line]);
 
                 wrong.push(format!("{place} {not}{}, but {found} | {}", check.name, code.trim_end()));
                 said = found;

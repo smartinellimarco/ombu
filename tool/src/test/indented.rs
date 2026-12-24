@@ -9,11 +9,16 @@ use crate::indents::{Indents, Place};
 use crate::library::Library;
 use crate::table::Entry;
 
+use super::{Code, broken};
+
 const TAB: usize = 4;
 
-// `indents*.*`: a file indented as it should be. Each line is where its levels say, and enter at the
-// end of a line leaves the cursor where the next one starts. Where that isn't so, or in the middle of
-// a line, a caret says the column: `^ 4`, and with `eof` as if the text ended there.
+// A line that starts with one goes on with the one above, which nobody knows until it is written.
+const GOES_ON: &[&str] = &["&&", "*", "+", ",", "->", ".", "/", ":", "<<", "=", ">", "?", "^", "|>", "||"];
+
+// `indents*.*`: a file indented as it should be. Each line is where its levels say, and enter at the end of a line
+// leaves the cursor where the next one starts, with what is below it and while it isn't written yet. Where that isn't
+// so, or in the middle of a line, a caret says the column: `^ 4`, and `^ 4 eof` for when the text ends there.
 struct File {
     code: Vec<String>,
     places: Vec<usize>,
@@ -29,11 +34,13 @@ struct Caret {
 }
 
 struct Report<'a> {
+    library: &'a Library,
+    language: &'a str,
     file: &'a File,
     wrong: Vec<String>,
 }
 
-pub fn indents(library: &Library, language: &str, path: &Path) -> Result<Vec<String>> {
+pub fn indents(library: &Library, language: &str, path: &Path, name: &str) -> Result<Vec<String>> {
     let file = File::read(path)?;
     let entry = &library.table.entries[language];
     let size = match &entry.indent {
@@ -43,17 +50,15 @@ pub fn indents(library: &Library, language: &str, path: &Path) -> Result<Vec<Str
     };
     let text = Rope::from_str(&(file.code.join("\n") + "\n"));
     let syntax = Arc::new(library.parse(&text, language, &Syntax::default())?);
-    let mut report = Report { file: &file, wrong: Vec::new() };
+    let code = Code { text: &text, places: &file.places };
+    let wrong = broken(library, language, name, &code, &syntax)?;
+    let mut report = Report { library, language, file: &file, wrong };
 
     for caret in &file.carets {
-        let mut found = enter(&text, &syntax, caret.line, caret.column, size);
-
-        if caret.ends {
-            let text = Rope::from_str(&file.code[..=caret.line].join("\n"));
-            let syntax = Arc::new(library.parse(&text, language, &Syntax::default())?);
-
-            found = enter(&text, &syntax, caret.line, caret.column, size);
-        }
+        let found = match caret.ends {
+            true => report.typed(caret.line, size)?,
+            false => enter(&text, &syntax, caret.line, caret.column, size),
+        };
 
         if found != caret.want {
             report.wrong.push(format!("{}: enter at the caret goes to {found}, and not {}", caret.place, caret.want));
@@ -63,7 +68,7 @@ pub fn indents(library: &Library, language: &str, path: &Path) -> Result<Vec<Str
     for line in 0..file.code.len() {
         if file.is_code(line, entry) {
             report.the_line(&text, &syntax, line, size);
-            report.enter_at_the_end(&text, &syntax, line, size, entry);
+            report.enter_at_the_end(&text, &syntax, line, size, entry)?;
         }
     }
 
@@ -73,6 +78,11 @@ pub fn indents(library: &Library, language: &str, path: &Path) -> Result<Vec<Str
 impl Report<'_> {
     fn the_line(&mut self, text: &Rope, syntax: &Arc<Syntax>, line: usize, size: usize) {
         let indents = Indents::new(text, syntax, TAB);
+
+        if indents.is_under_a_comment(line) {
+            return;
+        }
+
         let found = match &*indents.place(line) {
             Place::Margin { column } => *column as isize,
             Place::Text { .. } | Place::Aside(_) => return,
@@ -87,29 +97,67 @@ impl Report<'_> {
         }
     }
 
-    fn enter_at_the_end(&mut self, text: &Rope, syntax: &Arc<Syntax>, line: usize, size: usize, entry: &Entry) {
+    // Enter at the end of a line goes where the next one starts, and it does so too while the text ends there.
+    fn enter_at_the_end(
+        &mut self,
+        text: &Rope,
+        syntax: &Arc<Syntax>,
+        line: usize,
+        size: usize,
+        entry: &Entry,
+    ) -> Result<()> {
         let indents = Indents::new(text, syntax, TAB);
         let next = line + 1;
-        let is_said = self.file.carets.iter().any(|it| it.line == line && it.column >= self.file.code[line].len());
 
-        if is_said
-            || next == self.file.code.len()
+        if next == self.file.code.len()
             || !self.file.is_code(next, entry)
+            || indents.is_under_a_comment(next)
             || matches!(*indents.place(next), Place::Text { .. } | Place::Aside(_))
         {
-            return;
+            return Ok(());
         }
 
         let at = indents.first(next);
-        let want = indents.columns(at);
-        let found = enter(text, syntax, line, usize::MAX, size);
+        let starts = indents.columns(at);
         let captures = syntax.captures(text, "indents", at, at + 1);
         let closes = captures.iter().any(|c| (c.name == "outdent" || c.name == "margin") && c.from == at);
+        let said = self.file.said_at_the_end(line, false);
+        let place = self.file.places[line];
+        let found = enter(text, syntax, line, usize::MAX, size);
 
         // What closes goes back when it is typed.
-        if found != want && !(closes && found > want) {
-            self.wrong.push(format!("{}: enter at the end goes to {found}, and not {want}", self.file.places[line]));
+        if said.is_none() && found != starts && !(closes && found > starts) {
+            self.wrong.push(format!("{place}: enter at the end goes to {found}, and not {starts}"));
         }
+
+        let want = said.unwrap_or(starts);
+        let goes_out = want < indents.columns(indents.first(line));
+
+        if goes_out
+            || !matches!(*indents.place(line), Place::Code(_))
+            || self.file.said_at_the_end(line, true).is_some()
+        {
+            return Ok(());
+        }
+
+        let found = self.typed(line, size)?;
+        let opens = self.file.code[next].trim_start();
+        let goes_on = GOES_ON.iter().any(|sign| opens.starts_with(sign));
+        let goes_back = closes || opens.starts_with('{') || opens == "(" || opens.eq_ignore_ascii_case("begin");
+
+        if found != want && !(goes_back && found > want) && !(goes_on && found < want) {
+            self.wrong.push(format!("{place}: with nothing below, enter at the end goes to {found}, and not {want}"));
+        }
+
+        Ok(())
+    }
+
+    // Where enter goes at the end of a line that is the last one yet.
+    fn typed(&self, line: usize, size: usize) -> Result<usize> {
+        let text = Rope::from_str(&(self.file.code[..=line].join("\n") + "\n"));
+        let syntax = Arc::new(self.library.parse(&text, self.language, &Syntax::default())?);
+
+        Ok(Indents::new(&text, &syntax, TAB).columns_of(line + 1, size))
     }
 }
 
@@ -131,6 +179,13 @@ impl File {
         }
 
         Ok(file)
+    }
+
+    // Where a caret at the end of a line says enter goes, with the text below or without it.
+    fn said_at_the_end(&self, line: usize, ends: bool) -> Option<usize> {
+        let end = self.code[line].len();
+
+        self.carets.iter().find(|it| it.line == line && it.ends == ends && it.column >= end).map(|it| it.want)
     }
 
     fn is_code(&self, line: usize, entry: &Entry) -> bool {
