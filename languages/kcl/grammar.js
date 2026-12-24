@@ -234,7 +234,10 @@ module.exports = grammar({
 
     call: $ => prec.left(PREC.postfix, seq(field("function", $._expression), field("arguments", $.arguments))),
 
-    arguments: $ => seq("(", list(choice($._expression, $.keyword_argument)), ")"),
+    arguments: $ => seq("(", list(choice($._expression, $.keyword_argument, $.pattern)), ")"),
+
+    // matchPattern(a, ^[a-z]+$), as the tool that makes the modules of Kubernetes writes it
+    pattern: _ => /\^[^\n]*\$/,
 
     keyword_argument: $ => seq(field("name", $.identifier), "=", field("value", $._expression)),
 

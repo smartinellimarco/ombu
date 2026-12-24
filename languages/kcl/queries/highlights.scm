@@ -182,6 +182,8 @@
 
 (string) @string
 
+(pattern) @string.regexp
+
 (escape_sequence) @constant.character.escape
 
 (interpolation

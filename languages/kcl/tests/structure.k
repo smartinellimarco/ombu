@@ -121,8 +121,10 @@ schema Broken:
     check:
     ^ @fold +2
         matches(a, ^https?://.+$)
-                ^^^^^^^^^ @parameter.around
-                ^^^^^^^^^ @parameter.inside
+                ^ @parameter.around
+                ^ @parameter.inside
+                   ^^^^^^^^^^^^^ @parameter.around
+                   ^^^^^^^^^^^^^ @parameter.inside
         len(a) >= 1
             ^ @parameter.around
             ^ @parameter.inside
