@@ -25,7 +25,8 @@
 ((snippet_tag
   !attributes
   body: (snippet
-    (snippet_line)+ @injection.content))
+    (snippet_line) @injection.content))
+  (#set! injection.combined "parent")
   (#set! injection.language "java"))
 
 ((snippet_tag
@@ -39,5 +40,6 @@
             (quoted_value) @injection.language)
         ])))
   body: (snippet
-    (snippet_line)+ @injection.content))
-  (#eq? @_name "lang"))
+    (snippet_line) @injection.content))
+  (#eq? @_name "lang")
+  (#set! injection.combined "parent"))
