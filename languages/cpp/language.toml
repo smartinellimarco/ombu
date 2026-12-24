@@ -3,6 +3,7 @@ files = [
     "*.cc", "*.hh", "*.c++", "*.cpp", "*.hpp", "*.h", "*.ipp", "*.tpp", "*.cxx", "*.hxx", "*.ixx",
     "*.txx", "*.C", "*.H", "*.cppm", "*.h++", "*.ii", "*.inl", "*.hpp.in", "*.hpp.cmake",
     ".h.in", "*.tcc", "*.mpp", "*.ccm", "*.cxxm", "*.c++m", "*.moc", "*.tlh", ".cling_history",
+    { glob = "*.c", contains = '(?m)^\s*#\s*include\s*<(algorithm|fstream|iostream|map|memory|sstream|string|vector)>|^template\s*<|^using namespace \w' },
 ]
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
