@@ -8,11 +8,15 @@ mixin a(b, c)
            ^ @parameter.around
            ^ @parameter.inside
   p= b
-^^^^^^ @function.inside
+  ^^^^ @function.inside
   ^^^^ @xml-element.around
 // d
-^^^^ @comment.around
+^ @comment.around +2
 ^^^^ @comment.inside
+//- m
+^ @comment.inside +1
+^ @fold +1
+  n
 e(f="g", h)
 ^ @fold +1
 ^ @xml-element.around +1
@@ -23,11 +27,18 @@ e(f="g", h)
          ^ @parameter.around
          ^ @parameter.inside
   i j
-^^^^^ @xml-element.inside
   ^^^ @xml-element.around
+  ^^^ @xml-element.inside
 block k
 ^ @definition.section +1
 ^ @fold +1
       ^ @name
   l m
   ^^^ @xml-element.around
+p.
+^ @fold +3
+^ @xml-element.around +3
+  o
+  ^ @xml-element.inside +2
+
+  p

@@ -2,7 +2,10 @@
   (children) @function.inside) @function.around
 
 (tag
-  (children)? @xml-element.inside) @xml-element.around
+  [
+    (children)
+    (text_block)
+  ]? @xml-element.inside) @xml-element.around
 
 (attributes
   ((attribute) @parameter.inside
@@ -11,10 +14,19 @@
 
 (attribute
   (attribute_name)
+  [
+    "!="
+    "="
+  ]
   (_) @entry.inside) @entry.around
 
-(mixin_attributes
-  ((_) @parameter.inside
+(parameters
+  ((parameter) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
+
+(arguments
+  ((javascript) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 

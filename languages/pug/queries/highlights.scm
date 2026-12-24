@@ -10,89 +10,108 @@
 
 (attribute_name) @attribute
 
+"&attributes" @attribute
+
 (self_close_slash) @punctuation.bracket
 
 [
-  (doctype_name)
   "doctype"
+  (doctype_name)
 ] @keyword.directive
 
 ; Files
-(include
-  (keyword) @keyword.control.import)
-
-(extends
-  (keyword) @keyword.control.import)
+[
+  "extends"
+  "include"
+] @keyword.control.import
 
 (filename) @string.special.path
 
 ; Mixins, blocks and filters
-(mixin_definition
-  (keyword) @keyword.function)
+"mixin" @keyword.function
 
 (mixin_name) @function
 
-(mixin_use
-  "+" @operator)
+"+" @operator
 
-(mixin_attributes
-  (attribute_name) @variable.parameter)
+(parameter
+  (identifier) @variable.parameter)
 
 [
-  (block_append
-    (keyword) @keyword)
-  (block_definition
-    (keyword) @keyword)
-  (block_prepend
-    (keyword) @keyword)
-]
+  "append"
+  "block"
+  "prepend"
+  "yield"
+] @keyword
 
 (block_name) @label
-
-(filter
-  ":" @punctuation.special)
 
 (filter_name) @function.macro
 
 ; Control
 [
-  (case
-    (keyword) @keyword.control.conditional)
-  (conditional
-    (keyword) @keyword.control.conditional)
-  (when
-    (keyword) @keyword.control.conditional)
-]
+  "case"
+  "default"
+  "else"
+  "if"
+  "unless"
+  "when"
+] @keyword.control.conditional
 
 [
-  (each
-    (keyword) @keyword.control.repeat)
-  (while
-    (keyword) @keyword.control.repeat)
-]
+  "each"
+  "for"
+  "in"
+  "of"
+  "while"
+] @keyword.control.repeat
+
+(each
+  (identifier) @variable)
+
+(path) @variable.other.member
 
 ; Values
+(quoted_attribute_value) @string
+
 (attribute
-  "=" @operator)
+  [
+    "!="
+    "="
+  ] @operator)
+
+(parameter
+  [
+    "..."
+    "="
+  ] @operator)
+
+(buffered_code
+  "=" @punctuation.special)
+
+(unbuffered_code
+  "-" @punctuation.special)
+
+(unescaped_buffered_code
+  "!=" @punctuation.special)
 
 [
-  (quoted_attribute_value)
-  (quoted_javascript)
-] @string
-
-[
-  (buffered_code
-    "=" @punctuation.special)
-  (unbuffered_code
-    "-" @punctuation.special)
-  (unescaped_buffered_code
-    "!=" @punctuation.special)
-]
-
-[
+  "!{"
+  "#["
   "#{"
-  "}"
 ] @punctuation.special
+
+(nested_tag
+  [
+    "!="
+    "="
+  ] @punctuation.special)
+
+(interpolation
+  "}" @punctuation.special)
+
+(nested_tag
+  "]" @punctuation.special)
 
 [
   "("

@@ -8,7 +8,9 @@
   (each)
   (filter)
   (mixin_definition)
+  (mixin_use)
   (tag)
+  (unbuffered_code)
   (when)
   (while)
 ] @fold

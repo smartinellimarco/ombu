@@ -3,63 +3,143 @@ doctype html
         ^^^^ @keyword.directive
 include a.pug
 ^^^^^^^ @keyword.control.import
-       ^^^^^^ @string.special.path
+        ^^^^^ @string.special.path
 //- hidden
 ^^^^^^^^^^ @comment.line
-mixin foo(a, b)
+mixin foo(a, b=1, ...c)
 ^^^^^ @keyword.function
       ^^^ @function
-         ^ @punctuation.bracket
           ^ @variable.parameter
-           ^ @punctuation.delimiter
+             ^ @variable.parameter
+              ^ @operator
+               ^ @constant.numeric.integer
+                  ^^^ @operator
+                     ^ @variable.parameter
   p= a
-   ^ @punctuation.special
+  ^ @tag
+     ^ @variable
 html(lang="en")
 ^^^^ @tag
      ^^^^ @attribute
          ^ @operator
           ^^^^ @string
-  title #{title} x
-        ^^ @punctuation.special
-               ^ @punctuation.special
-  body.a#c
-      ^^ @label
-        ^^ @label
+  title #{title} x !{y} #[b.c(d) e [f]] \#{g}
+  ^^^^^ @tag
+          ^^^^^ @variable
+                     ^ @variable
+                          ^ @tag
+                           ^^ @label
+                              ^ @attribute
+  body.a#c&attributes(h)
+  ^^^^ @tag
+      ^^^^ @label
+          ^^^^^^^^^^^ @attribute
+                      ^ @variable
     if user
     ^^ @keyword.control.conditional
+       ^^^^ @variable
       p hi
+      ^ @tag
+    else if a
+    ^^^^ @keyword.control.conditional
+         ^^ @keyword.control.conditional
+            ^ @variable
+      p b
+      ^ @tag
+    each v, k in [1, 2]
+    ^^^^ @keyword.control.repeat
+         ^ @variable
+            ^ @variable
+              ^^ @keyword.control.repeat
+                  ^ @constant.numeric.integer
+                     ^ @constant.numeric.integer
+      li= v
+      ^^ @tag
+          ^ @variable
     else
     ^^^^ @keyword.control.conditional
-      p b
-    each v in [1, 2]
-    ^^^^ @keyword.control.repeat
-           ^^ @keyword.control.repeat
-      li= v
+      | none
     while n < 3
     ^^^^^ @keyword.control.repeat
+          ^ @variable
+            ^ @operator
+              ^ @constant.numeric.integer
       li= n
+      ^^ @tag
+          ^ @variable
     case x
     ^^^^ @keyword.control.conditional
-      when 1
+         ^ @variable
+      when a ? b : c
       ^^^^ @keyword.control.conditional
+           ^ @variable
+             ^ @operator
+               ^ @variable
+                 ^ @operator
+                   ^ @variable
         p a
-    +foo("a")
+        ^ @tag
+      default: p
+      ^^^^^^^ @keyword.control.conditional
+               ^ @tag
+    +foo("a", {b: c})(class="x").y z
     ^ @operator
      ^^^ @function
+         ^^^ @string
+               ^ @variable.other.member
+                  ^ @variable
+                      ^^^^^ @attribute
+                           ^ @operator
+                            ^^^ @string
+                                ^^ @label
     block content
     ^^^^^ @keyword
           ^^^^^^^ @label
     - var q = 1
-    ^ @punctuation.special
+      ^^^ @keyword.storage.type
+          ^ @variable
+            ^ @operator
+              ^ @constant.numeric.integer
     p!= raw
-     ^^ @punctuation.special
-    img(src='b')/
-                ^ @punctuation.bracket
-    :markdown-it
-    ^ @punctuation.delimiter
+    ^ @tag
+        ^^^ @variable
+    img(src='b' alt = a + b c=d ? e : f, g, (click)="h()" i!=j)/
+    ^^^ @tag
+        ^^^ @attribute
+           ^ @operator
+            ^^^ @string
+                ^^^ @attribute
+                    ^ @operator
+                      ^ @variable
+                        ^ @operator
+                          ^ @variable
+                            ^ @attribute
+                             ^ @operator
+                              ^ @variable
+                                ^ @operator
+                                  ^ @variable
+                                    ^ @operator
+                                      ^ @variable
+                                         ^ @attribute
+                                            ^^^^^^^ @attribute
+                                                   ^ @operator
+                                                    ^ @string
+                                                     ^ @function
+                                                        ^ @string
+                                                          ^ @attribute
+                                                           ^^ @operator
+                                                             ^ @variable
+    :markdown-it(a=b)
      ^^^^^^^^^^^ @function.macro
+                 ^ @attribute
+                  ^ @operator
+                   ^ @variable
       # x
-    | piped
-    ^ @punctuation.delimiter
+      ^ @markup.heading.marker
+        ^ @markup.heading.1
     a(href="x"): span
-               ^ @punctuation.delimiter
+    ^ @tag
+      ^^^^ @attribute
+          ^ @operator
+           ^^^ @string
+                 ^^^^ @tag

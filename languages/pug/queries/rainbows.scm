@@ -1,15 +1,18 @@
 [
+  (and_attributes)
+  (arguments)
   (attributes)
-  (children "#{")
-  (mixin_attributes)
-  (mixin_use "(")
-  (pipe "#{")
-  (tag "#{")
+  (interpolation)
+  (nested_tag)
+  (parameters)
 ] @rainbow.scope
 
 [
+  "!{"
+  "#["
   "#{"
   "("
   ")"
+  "]"
   "}"
 ] @rainbow.bracket

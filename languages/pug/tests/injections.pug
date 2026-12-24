@@ -1,17 +1,56 @@
 //- TODO
+^^^ @pug
     ^^^^ @comment
 p= a
+^^^ @pug
    ^ @javascript
+- if (b)
+^^ @pug
+  ^^^^^^ @javascript
+-
+^ @pug
+  let c = {
+  ^^^^^^^^^ @javascript
+
+  }
+  ^ @javascript
 script.
-  let a = 1;
-  ^^^ @javascript
+^^^^^^^ @pug
+  let a = #{b};
+  ^^^^^^^^ @javascript
+          ^^ @pug
+            ^ @javascript
+             ^ @pug
+              ^ @javascript
 style.
+^^^^^^ @pug
   a { color: red }
-  ^ @css
+  ^^^^^^^^^^^^^^^^ @css
 div
+^^^ @pug
   :markdown-it
+  ^^^^^^^^^^^^ @pug
     # x
-    ^^^ @markdown
-  a(:b="c", href="d")
+    ^^ @markdown
+      ^ @markdown_inline
+
+    y
+    ^ @markdown_inline
+  a(:b="c", href="d" style="color:red" title="{{e 'f'}}") {{ g }} {{h 'i'}}
+  ^^^^^^ @pug
         ^ @javascript
-                  ^ @pug
+         ^^^^^^^^^^^^^^^^^^^ @pug
+                            ^^^^^^^^^ @css
+                                     ^^^^^^^^^ @pug
+                                              ^^^^^^^^^ @handlebars
+                                                       ^^^^^ @pug
+                                                             ^^ @javascript
+                                                               ^^ @pug
+                                                                  ^^^^^^^^^ @handlebars
+  p.
+  ^^ @pug
+    <b>j</b> #{k}
+    ^^^^^^^^^ @html
+             ^^ @pug
+               ^ @javascript
+                ^ @pug
