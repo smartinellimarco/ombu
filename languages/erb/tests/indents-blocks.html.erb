@@ -1,0 +1,15 @@
+<%= form_for a,
+             b: c do |f| %>
+  <p>
+    <% if a %>
+      <b>c</b>
+    <% elsif d %>
+      <%= f.e %>
+    <% else %>
+      f
+    <% end %>
+  </p>
+  <% a.each do |b| %>
+    <%= b %>
+  <% end %>
+<% end %>
