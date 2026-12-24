@@ -1,4 +1,4 @@
-fn:length(a.b['c'], "d\"e") > 0 ? 'f' : empty g
+fn:length(a.b['c'], "d\"e") > 0 ? 'f' : empty g;
 ^^ @namespace
    ^^^^^^ @function
           ^ @variable
@@ -29,7 +29,7 @@ a && !b || not c and d.e(1, 2.5) eq null;
                             ^^^ @constant.numeric
                                  ^^ @keyword.operator
                                     ^^^^ @constant.builtin
-((x, y) -> x + y)(1, 2); param.a = true
+((x, y) -> x + y)(1, 2); param.a = true;
   ^ @variable.parameter
      ^ @variable.parameter
         ^^ @operator

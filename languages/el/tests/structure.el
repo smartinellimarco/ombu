@@ -1,0 +1,21 @@
+a(b, [c, 2], {d: e}, (x, y) -> x)
+  ^ @parameter.inside
+  ^^ @parameter.around
+     ^^^^^^ @parameter.inside
+     ^^^^^^^ @parameter.around
+      ^ @entry.inside
+      ^^ @entry.around
+         ^ @entry.around
+         ^ @entry.inside
+             ^^^^^^ @parameter.inside
+             ^^^^^^^ @parameter.around
+              ^^^^ @entry.around
+                 ^ @entry.inside
+                     ^^^^^^^^^^^ @function.around
+                     ^^^^^^^^^^^ @parameter.around
+                     ^^^^^^^^^^^ @parameter.inside
+                      ^ @parameter.inside
+                      ^^ @parameter.around
+                         ^ @parameter.around
+                         ^ @parameter.inside
+                               ^ @function.inside

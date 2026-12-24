@@ -42,4 +42,17 @@
   (code) @_code)
   (#match? @_code "^\\s*[])}]"))
 
+; What is left open
+(ERROR
+  (start_tag) @opener) @indent @extend
+
+(ERROR
+  (start_tag
+    ">" @outdent))
+
+(ERROR
+  "<" @opener
+  .
+  (tag_name)) @indent @extend
+
 (comment) @opaque
