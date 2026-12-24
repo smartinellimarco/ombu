@@ -272,9 +272,13 @@ module.exports = grammar({
           optional($.type),
           optional(choice(":=", "where")),
           optional(seq($.constructors, $._closed)),
+          optional($.computed_fields),
           optional($.deriving),
         ),
       ),
+
+    // `with⏎  size : T → Nat⏎    | .a => 1`
+    computed_fields: $ => seq("with", $.fields, $._closed),
 
     constructors: $ => seq($._bars_start, repeat1($.constructor), $._end),
     constructor: $ =>
@@ -521,7 +525,7 @@ module.exports = grammar({
     index: $ =>
       prec.right(11, seq($._operand, $._in_index, $._closed, optional(token.immediate(prec(1, /[!?']/))))),
     _in_index: $ => seq(token.immediate(prec(1, "[")), repeat($._piece), "]"),
-    universes: $ => prec(11, seq($.identifier, $._in_universes, $._closed)),
+    universes: $ => prec(11, seq(choice($.identifier, $.splice), $._in_universes, $._closed)),
     _in_universes: $ => seq(token.immediate(prec(1, ".{")), repeat($._piece), "}"),
 
     parens: $ => choice(seq("(", repeat($._piece), ")"), seq("⦃", repeat($._piece), "⦄")),
@@ -561,7 +565,7 @@ module.exports = grammar({
     // A sign of two that are as long is the one that is first here
     _prefix: _ => /[↑⇑↥@√#]|!+/,
     _quantifier: _ => token(new RustRegex("[∀∃∑∏⨆⨅⋃⋂∫∬∭∮∯∰⨍⨁⨂ΣΠ][!'*ᶠᵐₘₗ⁻ʳ]*|∫ᶜ|Π₀|∫⋯∫⁻?_?")),
-    operator: $ => choice($._signs, $._biproduct, "''", $._range, $._prefix, "$", seq($._signs_of, $._closed)),
+    operator: $ => choice($._signs, $._biproduct, "''", "#'", $._range, $._prefix, "$", seq($._signs_of, $._closed)),
     // `a...=b`
     _range: _ => token(prec(1, /<?\.\.\.[=<]?/)),
     _signs_of: $ => seq($._signs, token.immediate("["), repeat($._piece), "]"),
@@ -755,13 +759,16 @@ module.exports = grammar({
     _in_interpolated: _ => token.immediate(prec(2, /[^"\\{]+/)),
     interpolation: $ => seq(token.immediate("{"), repeat($._piece), "}"),
 
-    name: _ => token(new RustRegex("``?" + NAME)),
+    name: _ => token(new RustRegex(`\`\`?(${NAME}|\\$${SPLICED})`)),
     quotation: $ =>
       choice(
         seq(
           choice("`(", "``(", "`["),
           optional($.category),
-          choice(repeat($._piece), seq(optional($.splice), repeat1($._known_command))),
+          choice(
+            repeat(choice($._piece, alias("where", $.word))),
+            seq(optional($.splice), repeat1($._known_command)),
+          ),
           choice(")", "]"),
         ),
         seq(alias(token(/`\(command\s*\|/), "`("), choice($._any_command, repeat1($._piece)), ")"),
@@ -771,7 +778,7 @@ module.exports = grammar({
       ),
     category: _ => token.immediate(/[a-zA-Z.]+\s*\|/),
     // `$a`, `$a:term`, `$as,*`, `$(a)`, `$[$a:term]*`
-    splice: _ => token(new RustRegex(`\\$\\$?${SPLICED}(:[a-zA-Z]+)?(${MANY})?`)),
+    splice: _ => token(new RustRegex(`\\$\\$?${SPLICED}(:[a-zA-Z]+(\\.[*+])?)?(${MANY})?`)),
     long_splice: $ =>
       prec.right(
         seq($._in_splice, $._closed, optional($._suffix)),

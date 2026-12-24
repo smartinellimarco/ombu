@@ -118,6 +118,9 @@ static const char *const STARTS_COMMAND[] = {
     "mutual",   "namespace", "opaque", "section", "structure", "theorem", "universe",  "variable", NULL,
 };
 
+// These are one line, so the next one is another command, whatever its column
+static const char *const OF_ONE_LINE[] = {"end", "mutual", "namespace", "section", NULL};
+
 static const char *const MODIFIERS[] = {
     "local",     "meta",   "noncomputable", "nonrec", "partial", "private",
     "protected", "public", "scoped",        "unsafe", NULL,
@@ -758,15 +761,6 @@ static void read_after_modifiers(TSLexer *lexer, Ahead *ahead, char *word) {
   }
 }
 
-// `private def a`
-static bool is_command(TSLexer *lexer, Ahead *ahead) {
-  char word[MAX_WORD];
-
-  read_after_modifiers(lexer, ahead, word);
-
-  return is_in(STARTS_COMMAND, word);
-}
-
 // `deriving instance A for B` is a command, and `deriving A` of the one above it
 static bool derives_instance(TSLexer *lexer) {
   Ahead ahead = {.colon = NOTHING};
@@ -805,11 +799,22 @@ static bool is_constructor(TSLexer *lexer, Ahead *ahead) {
 static bool scan_line(Scanner *scanner, TSLexer *lexer, const bool *valid, Ahead *ahead) {
   bool goes_on = ahead->is_operator || ahead->first == '"';
   bool is_term = goes_on || is_of_term(ahead);
-  bool starts_command = (ahead->column <= scanner->base && !is_term) || is_command(lexer, ahead);
+
+  bool is_attribute = ahead->first == '@' && lexer->lookahead == '[';
+
+  // `private def a`
+  char word[MAX_WORD];
+  read_after_modifiers(lexer, ahead, word);
+
+  bool starts_command = (ahead->column <= scanner->base && !is_term) || is_in(STARTS_COMMAND, word) ||
+                        (is_attribute && scanner->depth == 0);
 
   int below = block_below(scanner, ahead);
   bool is_out_of_it =
       below >= 0 ? below < scanner->depth - 1 : is_out(scanner, ahead->column, goes_on ? NOTHING : LINE);
+
+  // `@[inline] def a`, which no term has at the start of a line
+  is_out_of_it |= is_attribute && scanner->depth > 0 && ahead->column != top(scanner)->column;
 
   // Under its `calc` there are only lines with a `_`
   is_out_of_it |= !goes_on && strcmp(ahead->word, "_") != 0 && scanner->depth > 0 &&
@@ -825,7 +830,7 @@ static bool scan_line(Scanner *scanner, TSLexer *lexer, const bool *valid, Ahead
   // In broken code there can be blocks that nothing closed
   if (valid[COMMAND] && starts_command) {
     scanner->depth = 0;
-    scanner->base = ahead->column;
+    scanner->base = is_in(OF_ONE_LINE, word) ? UINT16_MAX : ahead->column;
 
     return found(lexer, COMMAND);
   }

@@ -252,6 +252,22 @@
           (identifier) @function)
       ])))
 
+(computed_fields
+  (fields
+    [
+      (field
+        .
+        (identifier) @function)
+      (field
+        [
+          (attributes)
+          (doc_comment)
+          (modifier)
+        ]
+        .
+        (identifier) @function)
+    ]))
+
 ; `x y : A` are two fields
 (structure
   (fields

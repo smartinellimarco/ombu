@@ -260,6 +260,9 @@
 (where
   "where" @outdent)
 
+(computed_fields
+  "with" @outdent)
+
 ; What has lines goes on under them
 ([
   (alternative)
@@ -268,6 +271,7 @@
   (by)
   (calc)
   (combined)
+  (computed_fields)
   (declaration)
   (do)
   (field)
