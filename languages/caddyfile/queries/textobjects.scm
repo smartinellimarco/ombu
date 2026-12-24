@@ -1,5 +1,3 @@
-; From Helix (MPL-2.0).
-
 (global_options
   "{"
   .
@@ -8,13 +6,13 @@
 
 [
   (named_route
-    (block
+    body: (block
       "{"
       .
       (_)* @function.inside
       "}"))
   (snippet_definition
-    (block
+    body: (block
       "{"
       .
       (_)* @function.inside
@@ -22,7 +20,7 @@
 ] @function.around
 
 (site_block
-  (block
+  body: (block
     "{"
     .
     (_)* @class.inside
@@ -33,10 +31,12 @@
   .
   (_)+ @entry.inside) @entry.around
 
-[
-  (argument)
-  (network_address)
-] @parameter.inside @parameter.around
+(matcher_definition
+  name: (_)
+  .
+  (_)+ @entry.inside) @entry.around
+
+(argument) @parameter.inside @parameter.around
 
 (comment) @comment.inside
 

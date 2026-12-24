@@ -5,7 +5,9 @@
   name: (_) @name) @definition.function
 
 (site_block
+  .
   name: (_) @name) @definition.class
 
 (single_site
+  .
   name: (_) @name) @definition.class

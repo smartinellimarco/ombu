@@ -1,0 +1,19 @@
+a.com
+^ @definition.class +5
+^^^^^ @name
+
+import b
+^^^^^^^^ @entry.around
+       ^ @entry.inside
+       ^ @parameter.around
+       ^ @parameter.inside
+log {
+^ @entry.around +2
+    ^ @entry.inside +2
+    ^ @fold +2
+	output file
+ ^^^^^^^^^^^ @entry.around
+        ^^^^ @entry.inside
+        ^^^^ @parameter.around
+        ^^^^ @parameter.inside
+}

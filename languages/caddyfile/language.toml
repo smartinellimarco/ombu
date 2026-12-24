@@ -1,5 +1,5 @@
 names = ["caddy"]
-files = ["*.Caddyfile", "Caddyfile", "Caddyfile.*", "*.caddyfile", "caddyfile", "caddyfile.*"]
+files = ["*.Caddyfile", "Caddyfile", "Caddyfile.*", "*.caddyfile", "caddyfile"]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "\t" }
 formatter = { command = "caddy", args = ["fmt", "-"] }
@@ -7,6 +7,4 @@ format-on-save = true
 
 [grammar]
 name = "caddyfile"
-git = "https://github.com/caddyserver/tree-sitter-caddyfile"
-rev = "15437433b7deec0f0431fb4a5bedb64ecae01513"
 license = "MIT"

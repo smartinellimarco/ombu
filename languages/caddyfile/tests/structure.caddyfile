@@ -22,7 +22,19 @@
      ^ @parameter.inside
 }
 f.com {
+^ @class.around +4
+^ @definition.class +4
+^^^^^ @name
+      ^ @fold +4
 	g {
+ ^ @class.inside +2
+ ^ @entry.around +2
+   ^ @entry.inside +2
+   ^ @fold +2
 		h i
+  ^^^ @entry.around
+    ^ @entry.inside
+    ^ @parameter.around
+    ^ @parameter.inside
 	}
 }

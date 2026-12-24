@@ -5,55 +5,97 @@
  ^^^^^ @variable.other.member
        ^^^^^ @string
 }
+import snippets/*
+^^^^^^ @keyword.control.import
+       ^^^^^^^^^^ @string.special.path
+
 (snip) {
 ^^^^^^ @function
-       ^ @punctuation.bracket
-	encode gzip
+	encode {args[0]} gzip # not off
+ ^^^^^^ @variable.other.member
+        ^^^^^^^^^ @variable.builtin
+                  ^^^^ @string
+                       ^^^^^^^^^ @comment.line
 }
 &(route) {
 ^^^^^^^^ @function
-	respond "x\n"
-         ^^ @string
-           ^^ @constant.character.escape
+	respond "x \"{$A}\" {b}\n"
+ ^^^^^^^ @variable.other.member
+         ^^^ @string
+            ^^ @constant.character.escape
+                ^ @variable.builtin
+                  ^^ @constant.character.escape
+                     ^^^ @variable.builtin
+                        ^^^ @string
 }
-example.com {
+example.com, *.a.com:443,
 ^^^^^^^^^^^ @markup.heading
+             ^^^^^^^^^^^ @markup.heading
+http://{$HOST:local host} {
+^^^^^^^ @markup.heading
+         ^^^^ @variable.builtin
+              ^^^^^^^^^^ @string
 	import snip
  ^^^^^^ @keyword.control.import
         ^^^^ @function
 	import a/*
+ ^^^^^^ @keyword.control.import
         ^^^ @string.special.path
 	root * /var/www
+ ^^^^ @variable.other.member
       ^ @operator
         ^^^^^^^^ @string.special.path
-	reverse_proxy /api/* localhost:8080
+	reverse_proxy /api/* localhost:8080 {args[:]} {
+ ^^^^^^^^^^^^^ @variable.other.member
                ^^^^^^ @string.special.path
                       ^^^^^^^^^^^^^^ @markup.link.url
+                                     ^^^^^^^^^ @variable.builtin
+		header_up Host {upstream_hostport}
+  ^^^^^^^^^ @variable.other.member
+            ^^^^ @string
+                 ^^^^^^^^^^^^^^^^^^^ @variable.builtin
+	}
 	@post {
  ^^^^^ @label
 		method POST
   ^^^^^^ @variable.other.member
          ^^^^ @string
-		path /x*
-       ^^^ @string.special.path
+		not path /x* ^/a\{2}$
+  ^^^ @keyword.operator
+      ^^^^ @variable.other.member
+           ^^^ @string.special.path
+               ^^^ @string
+                  ^^ @constant.character.escape
+                    ^ @string
 	}
-	@e expression `{method} == "a"`
-    ^^^^^^^^^^ @keyword.operator
-                ^ @punctuation.bracket
+	@a not path /b
+    ^^^ @keyword.operator
+	@b `{method} == "a"`
+ ^^^^ @markup.heading
+     ^^^^^^^^ @variable.builtin
+                 ^^^ @string
+	@e expression {method} == "a"
+               ^^^^^^^^ @variable.builtin
+                           ^^^ @string
 	respond @post "hi" 200
          ^^^^^ @label
-                    ^^^ @constant.numeric
+               ^^^^ @string
 	respond <<HTML
-         ^^ @string
-           ^^^^ @label
+         ^^^^^^ @label
 		<p>x</p>
-  ^ @punctuation.bracket
 		HTML 200
-	timeout 10s
-         ^^^ @constant.numeric
+  ^^^^ @label
+	timeout 10s 1.5GB 4xx
 	x {$ENV:default} {host}
-   ^^^^^^^^^^^^^^ @variable.builtin
+ ^ @markup.heading
+    ^^^^^^^^^^^^ @variable.other.member
                   ^^^^^^ @variable.builtin
 	gzip off
-      ^^^ @constant.builtin.boolean
+	replace {
+ ^^^^^^^ @markup.heading
+		` src="/` b
+  ^^^^^^^^^ @string
+            ^ @string
+	}
+	...
 }
