@@ -5,6 +5,9 @@
 
 const several = rule => seq(rule, repeat(seq(",", rule)));
 
+const size_with_layout = ($, word) =>
+  prec(13, seq(word, "(", field("type", $.type_descriptor), ",", field("layout", $._type_identifier), ")"));
+
 const tokens_of_c = module.exports.grammar.rules._preproc_token.content.members;
 
 module.exports = grammar(module.exports, {
@@ -12,11 +15,16 @@ module.exports = grammar(module.exports, {
 
   // In `struct A { } extern struct B { }` the second one isn't a name
   reserved: {
-    global: _ => ["class", "enum", "extern", "interface", "static", "struct", "typedef", "union"],
+    global: _ => [
+      "__deinit", "attribute_syntax", "cbuffer", "class", "enum", "extern", "interface", "static", "struct",
+      "typedef", "union",
+    ],
   },
 
   conflicts: ($, original) => [
     ...original,
+    [$.effect_annotations, $.effect_annotation, $.generic_parameter],
+    [$.expression, $.layout_specification],
     [$._declaration_specifiers, $.expression],
     [$._declarator, $.arrow_parameter],
     [$._mark, $.arrow_parameter],
@@ -38,6 +46,7 @@ module.exports = grammar(module.exports, {
     [$.type_specifier, $._type_alone],
     [$.type_specifier, $.array_type_specifier],
     [$.type_specifier, $.nested_type],
+    [$.declaration, $.type_specifier, $._type_alone],
     [$._declarator, $.macro_words, $.arrow_parameter],
     [$._declarator, $.type_specifier, $.array_type_specifier],
     [$.argument_list, $.macro_declaration, $._mark],
@@ -68,12 +77,12 @@ module.exports = grammar(module.exports, {
     [
       $.declaration, $.type_definition, $._declaration_specifiers, $._empty_declaration,
       $.operator_cast_definition, $.operator_cast_declaration, $.constructor_or_destructor_definition,
-      $._type_alone, $.function_declaration, $.typealias_declaration, $._mark,
+      $._type_alone, $.function_declaration, $.property_declaration, $.typealias_declaration, $._mark,
     ],
     [
       $.declaration, $.type_definition, $._declaration_specifiers, $.expression, $._empty_declaration,
       $.operator_cast_definition, $.operator_cast_declaration, $.constructor_or_destructor_definition,
-      $._type_alone, $.function_declaration, $.typealias_declaration,
+      $._type_alone, $.function_declaration, $.property_declaration, $.typealias_declaration,
     ],
     [
       $.declaration, $.type_definition, $._declaration_specifiers, $.if_statement, $.switch_statement,
@@ -84,13 +93,31 @@ module.exports = grammar(module.exports, {
       $.declaration, $.type_definition, $._declaration_specifiers, $.if_statement, $.switch_statement,
       $.while_statement, $.do_statement, $.for_statement, $._empty_declaration, $.operator_cast_definition,
       $.operator_cast_declaration, $.constructor_or_destructor_definition, $._type_alone,
-      $.function_declaration, $.typealias_declaration,
+      $.function_declaration, $.property_declaration, $.typealias_declaration,
     ],
   ],
 
   rules: {
     _top_level_item: ($, original) =>
-      choice(original, $.function_declaration, $.type_param_declaration, $.typealias_declaration),
+      choice(
+        original,
+        $.function_declaration,
+        $.property_declaration,
+        $.type_param_declaration,
+        $.typealias_declaration,
+      ),
+    // `attribute_syntax [A(b: int)] : AAttribute;`
+    attribute_syntax: $ =>
+      seq(
+        "attribute_syntax",
+        "[",
+        field("name", $.identifier),
+        optional(field("parameters", alias($.hinted_parameter_list, $.parameter_list))),
+        "]",
+        ":",
+        field("type", $._type_identifier),
+        ";",
+      ),
     _block_item: ($, original) => choice(original, $.function_declaration, $.typealias_declaration),
 
     // `import a.b;`, `__exported import "a.slang";`
@@ -129,10 +156,24 @@ module.exports = grammar(module.exports, {
         original,
         $.array_type_specifier,
         $.extension_specifier,
+        $.function_type,
         $.interface_specifier,
         $.nested_type,
         $.pack_type,
       ),
+
+    // `functype(int, B) -> C f`
+    function_type: $ =>
+      prec.right(
+        seq(
+          "functype",
+          field("parameters", alias($.types_of_parameters, $.parameter_list)),
+          "->",
+          field("type", $.type_specifier),
+        ),
+      ),
+    types_of_parameters: $ =>
+      seq("(", optional(several(seq(optional(choice("in", "inout", "out")), $.type_descriptor))), ")"),
 
     // `A.Differential b`
     nested_type: $ =>
@@ -166,11 +207,19 @@ module.exports = grammar(module.exports, {
           choice($._class_body, seq("=", field("value", $.type_specifier))),
         ),
       ),
+    // `struct [raypayload] A { }`
+    _class_declaration: ($, original) => seq(optional($.hlsl_attribute), original),
+    // `sizeof(A, Std430DataLayout)`
+    alignof_expression: ($, original) => choice(original, size_with_layout($, "alignof")),
+    sizeof_expression: ($, original) => choice(original, size_with_layout($, "sizeof")),
     // `A : B.C, D & E`
     base_class_clause: ($, original) =>
       change_inside(original, it =>
         it.name === "_class_name" ? seq(choice(it, $.nested_type), repeat(seq("&", $._class_name))) : it,
       ),
+
+    // `enum A : int, B`
+    _enum_base_clause: ($, original) => prec.left(seq(original, repeat(seq(",", $._class_name)))),
 
     // `uint[4] a`
     array_type_specifier: $ =>
@@ -218,14 +267,23 @@ module.exports = grammar(module.exports, {
 
     // `where T : A, B`, `where nonempty(T)`
     where_clause: $ =>
-      prec.right(seq("where", choice($.call_expression, seq($.type_constraint, repeat(seq(",", $._requirements)))))),
+      prec.right(
+        seq(
+          "where",
+          choice(
+            seq(optional("optional"), $.call_expression),
+            seq($.call_expression, "implicit"),
+            seq($.type_constraint, repeat(seq(",", $._requirements))),
+          ),
+        ),
+      ),
     type_constraint: $ =>
       prec.right(
         seq(
           optional("optional"),
           field("type", choice($.call_expression, $.type_specifier)),
           choice(":", "=="),
-          $._requirements,
+          choice($._requirements, $.number_literal),
         ),
       ),
     constraint_declaration: $ => seq("__constraint", $.type_constraint, ";"),
@@ -244,13 +302,32 @@ module.exports = grammar(module.exports, {
           "private",
           "public",
           "some",
-          $.conversion_modifier,
+          $.builtin_modifier,
           $.generic_modifier,
+          $.layout_specification,
         ),
       ),
-    conversion_modifier: $ => seq("__implicit_conversion", $.argument_list),
+    // `__intrinsic_op(cmp)`: what the modules of the language itself say of a function or a type
+    builtin_modifier: $ =>
+      choice(
+        seq(
+          choice(
+            "__attributeTarget", "__builtin_requirement", "__builtin_type", "__cuda_sm_version", "__glsl_extension",
+            "__glsl_version", "__implicit_conversion", "__intrinsic_type", "__magic_enum", "__magic_type", "__spirv_version",
+            "__wgsl_extension",
+          ),
+          $.argument_list,
+        ),
+        prec.right(seq(choice("__intrinsic_op", "__target_intrinsic"), optional($.argument_list))),
+        "__constref", "__prefix", "__postfix", "__ref",
+      ),
     // `__generic<T : A>`
     generic_modifier: $ => seq("__generic", field("parameters", $.template_argument_list)),
+
+    // `layout(location = 0, std140) uniform A { ... } a;`
+    layout_specification: $ => seq("layout", $.layout_qualifiers),
+    layout_qualifiers: $ => seq("(", several($.qualifier), ")"),
+    qualifier: $ => choice("shared", $.identifier, seq($.identifier, "=", $.expression)),
 
     // `func a<T>(b : inout int) throws E -> T { ... }`
     function_declaration: $ =>
@@ -290,6 +367,17 @@ module.exports = grammar(module.exports, {
       choice(
         original,
         seq(optional($._modifiers), choice("let", "var"), several(field("declarator", $.hinted_declarator)), ";"),
+        seq(optional($._modifiers), $.attribute_syntax),
+        // `layout(local_size_x = 1) in;`
+        seq($._modifiers, ";"),
+        // `uniform A { ... } a;`
+        seq(
+          $._modifiers,
+          field("name", $._type_identifier),
+          field("body", $.field_declaration_list),
+          optional(field("declarator", choice($.identifier, $.array_declarator))),
+          ";",
+        ),
       ),
     hinted_declarator: $ =>
       prec.right(
@@ -325,6 +413,7 @@ module.exports = grammar(module.exports, {
         original,
         $.associatedtype_declaration,
         $.constraint_declaration,
+        $.deinit_declaration,
         $.function_declaration,
         $.init_declaration,
         $.property_declaration,
@@ -357,6 +446,7 @@ module.exports = grammar(module.exports, {
         repeat($.where_clause),
         choice(field("body", $.compound_statement), ";"),
       ),
+    deinit_declaration: $ => seq(optional($._modifiers), "__deinit", field("body", $.compound_statement)),
     property_declaration: $ =>
       seq(
         optional($._modifiers),
@@ -389,7 +479,7 @@ module.exports = grammar(module.exports, {
     accessor_parameter: $ => seq("(", optional($.identifier), ")"),
 
     // Words of the language only before a type: `in.x`, `A internal = {}`
-    ...with_names(["in", "internal", "out"]),
+    ...with_names(["in", "internal", "layout", "out"]),
 
     // `this = {};`
     assignment_expression: ($, original) =>

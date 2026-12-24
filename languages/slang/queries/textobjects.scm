@@ -3,6 +3,8 @@
 [
   (function_declaration
     body: (_) @function.inside)
+  (deinit_declaration
+    body: (_) @function.inside)
   (init_declaration
     body: (_) @function.inside)
   (accessor

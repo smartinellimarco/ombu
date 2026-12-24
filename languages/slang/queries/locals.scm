@@ -2,6 +2,7 @@
 
 [
   (accessor)
+  (deinit_declaration)
   (extension_specifier)
   (function_declaration)
   (init_declaration)

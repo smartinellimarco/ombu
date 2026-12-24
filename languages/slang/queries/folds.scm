@@ -4,6 +4,7 @@
 [
   (accessor_list)
   (asm_block)
+  (deinit_declaration)
   (do_catch_statement)
   (extension_specifier)
   (for_in_statement)

@@ -125,9 +125,11 @@
 ] @keyword.control.import
 
 [
+  "__deinit"
   "__init"
   "__subscript"
   "func"
+  "functype"
   "get"
   "ref"
   "set"
@@ -149,9 +151,14 @@
 ] @keyword.storage.type
 
 [
-  "__implicit_conversion"
+  "__constref"
+  "__postfix"
+  "__prefix"
+  "__ref"
   "dyn"
+  "implicit"
   "internal"
+  "layout"
   "no_diff"
   "optional"
   "override"
@@ -159,6 +166,21 @@
   "public"
   "some"
 ] @keyword.storage.modifier
+
+(builtin_modifier
+  _ @attribute
+  (argument_list))
+
+(layout_specification
+  (layout_qualifiers
+    (qualifier
+      .
+      (identifier) @attribute)))
+
+"attribute_syntax" @keyword.storage.type
+
+(attribute_syntax
+  name: (identifier) @attribute)
 
 [
   "as"

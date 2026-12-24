@@ -113,7 +113,7 @@ internal struct Box<T, int N> : IShape<T> where T : IFloat, IBar where nonempty(
                    ^ @constant.numeric.integer
                       ^^^^ @variable.other.member
     __implicit_conversion(100) __init(int a) { this = {}; }
-    ^^^^^^^^^^^^^^^^^^^^^ @keyword.storage.modifier
+    ^^^^^^^^^^^^^^^^^^^^^ @attribute
                           ^^^ @constant.numeric.integer
                                ^^^^^^ @keyword.function
                                       ^^^ @type.builtin
