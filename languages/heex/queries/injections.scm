@@ -1,3 +1,5 @@
+; inherits: _html
+
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
@@ -97,3 +99,36 @@
 ; What is put in reads as a word: `let a = <%= x %>;`
 (directive
   "<%=") @injection.word
+
+; A <script> or a <style> with no end yet, alone
+((ERROR
+  (tag_name) @_tag
+  .
+  ">"
+  .
+  (raw_text) @injection.content)
+  (#eq? @_tag "script")
+  (#set! injection.language "javascript"))
+
+((ERROR
+  (tag_name) @_tag
+  .
+  (attribute
+    (attribute_name) @_name
+    (quoted_attribute_value
+      (attribute_value) @injection.language))
+  .
+  ">"
+  .
+  (raw_text) @injection.content)
+  (#any-of? @_tag "script" "style")
+  (#any-of? @_name "lang" "type"))
+
+((ERROR
+  (tag_name) @_tag
+  .
+  ">"
+  .
+  (raw_text) @injection.content)
+  (#eq? @_tag "style")
+  (#set! injection.language "css"))

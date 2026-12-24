@@ -44,4 +44,14 @@
     "\"" @outdent)
 ]
 
+; What is left open
+; The quotes of an attribute
+(ERROR
+  "="
+  .
+  "\"" @opener) @indent @extend
+
+(ERROR
+  "{{" @opener) @indent @extend
+
 (comment) @opaque

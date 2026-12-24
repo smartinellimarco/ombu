@@ -49,4 +49,26 @@
   (else_if_clause)
 ] @indent
 
+; What is left open
+; An element with no `</a>` goes on, and in an error it is only its start
+((element
+  (start_tag
+    (tag_name) @_tag)
+  .) @extend
+  (#not-any-of? @_tag "area"
+    "base" "basefont" "bgsound" "br" "col" "command" "embed" "frame" "hr" "image" "img" "input" "isindex"
+    "keygen" "link" "meta" "nextid" "param" "source" "track" "wbr"))
+
+((element
+  (start_tag)
+  (_) @_last
+  .) @extend
+  (#not-kind-eq? @_last "end_tag"))
+
+(ERROR
+  [
+    "<"
+    (start_tag)
+  ] @opener) @indent @extend
+
 (comment) @opaque

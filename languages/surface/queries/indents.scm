@@ -53,6 +53,28 @@
   (raw_text)
 ] @opaque
 
+; What is left open
+(ERROR
+  [
+    "<"
+    (start_block)
+    (start_component)
+    (start_slot)
+    (start_tag)
+  ] @opener) @indent @extend
+
+((ERROR
+  (start_subblock
+    (block_name) @_name) @opener) @indent @extend
+  (#eq? @_name "match"))
+
+((ERROR
+  (subblock
+    (start_subblock
+      (block_name) @_name)) @indent @extend
+  .)
+  (#eq? @_name "match"))
+
 ; The blanks of these are of their text
 ((tag
   (start_tag

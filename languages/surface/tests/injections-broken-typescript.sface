@@ -1,0 +1,6 @@
+<p>a</p>
+^^^^^^^^ @surface
+<script lang="ts">
+^^^^^^^^^^^^^^^^^^ @surface
+  let a: b;
+  ^^^^^^^^^ @typescript

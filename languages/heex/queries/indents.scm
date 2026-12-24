@@ -55,6 +55,27 @@
 
 (comment) @opaque
 
+; What is left open
+((block
+  (_) @_last
+  .) @extend
+  (#not-kind-eq? @_last "end_block"))
+
+((block
+  (subblock
+    (start_subblock
+      (expression_value) @_clause)) @extend
+  .)
+  (#match? @_clause "->\\s*$"))
+
+(ERROR
+  [
+    "<"
+    (start_component)
+    (start_slot)
+    (start_tag)
+  ] @opener) @indent @extend
+
 ; The blanks of these are of their text
 ((tag
   (start_tag

@@ -1,0 +1,6 @@
+<p>a</p>
+^^^^^^^^ @surface
+<style>
+^^^^^^^ @surface
+  a { b: c; }
+  ^^^^^^^^^^^ @css

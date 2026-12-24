@@ -7,3 +7,12 @@
 ] @indent
 
 "}" @outdent
+
+; What is left open
+(ERROR
+  (start_tag) @opener) @indent @extend
+
+(ERROR
+  "<" @opener
+  .
+  (tag_name)) @indent @extend

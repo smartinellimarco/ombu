@@ -19,6 +19,16 @@
   (_) @_next)
   (#not-same-line? @outdent @_next))
 
+(self_closing_tag
+  "/>" @outdent)
+
+(end_tag
+  ">" @outdent)
+
+(interpolation) @indent
+
+"}}" @outdent
+
 [
   (element
     (start_tag
@@ -43,14 +53,15 @@
       ">" @outdent))
 ]
 
-(self_closing_tag
-  "/>" @outdent)
+; What is left open
+((ERROR
+  (start_tag
+    (tag_name) @_tag) @opener) @indent @extend
+  (#not-any-of? @_tag "script" "style"))
 
-(end_tag
-  ">" @outdent)
-
-(interpolation) @indent
-
-"}}" @outdent
+(ERROR
+  "<" @opener
+  .
+  (tag_name)) @indent @extend
 
 (comment) @opaque

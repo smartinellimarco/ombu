@@ -1,0 +1,6 @@
+<p>a</p>
+^^^^^^^^ @surface
+<script>
+^^^^^^^^ @surface
+  let a = 1;
+  ^^^^^^^^^^ @javascript

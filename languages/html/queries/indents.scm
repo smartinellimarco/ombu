@@ -55,6 +55,25 @@
 
 (comment) @opaque
 
+; What is left open
+; An element with no `</a>` goes on, and in an error it is only its start
+((element
+  (start_tag
+    (tag_name) @_tag)
+  .) @extend
+  (#not-any-of? @_tag
+    "area" "base" "br" "col" "command" "embed" "hr" "img" "input" "keygen" "link" "meta" "param" "source" "track"
+    "wbr"))
+
+((element
+  (start_tag)
+  (_) @_last
+  .) @extend
+  (#not-kind-eq? @_last "end_tag"))
+
+(ERROR
+  (start_tag) @opener) @indent @extend
+
 ; The blanks of these are of their text
 ((element
   (start_tag
