@@ -9,23 +9,24 @@ diff --git a/tree-sitter-markdown-inline/src/scanner.c b/tree-sitter-markdown-in
  #ifdef _MSC_VER
  #define UNUSED
  #else
-@@ -92,6 +94,15 @@
+@@ -92,6 +94,16 @@
      }
  }
  
 +// A `$` is of a formula as Pandoc and GitHub read it, so `$5 or $6` has none: the first one has text after it,
-+// and the last one has text before it and no letter or digit after it. A `${` never ends one: `${A}/${B}`.
++// and the last one has text before it and no letter or digit after it. A `${` never ends one, nor does a `$_`:
++// `${A}/${B}`, `$A and &$_B`. And none has a "`", so that `$a` and "`$`" aren't one.
 +//
 +// https://pandoc.org/MANUAL.html#extension-tex_math_dollars
 +static bool closes_formula(TSLexer *lexer, bool is_after_space) {
 +    return !is_after_space && !iswalnum(lexer->lookahead) &&
-+           lexer->lookahead != '{';
++           lexer->lookahead != '{' && lexer->lookahead != '_';
 +}
 +
  static bool parse_leaf_delimiter(TSLexer *lexer, uint8_t *delimiter_length,
                                   const bool *valid_symbols,
                                   const char delimiter,
-@@ -103,7 +114,9 @@
+@@ -103,7 +115,9 @@
          level++;
      }
      lexer->mark_end(lexer);
@@ -36,14 +37,15 @@ diff --git a/tree-sitter-markdown-inline/src/scanner.c b/tree-sitter-markdown-in
          *delimiter_length = 0;
          lexer->result_symbol = close_token;
          return true;
-@@ -111,19 +124,24 @@
+@@ -111,19 +125,25 @@
      if (valid_symbols[open_token]) {
          // Parse ahead to check if there is a closing delimiter
          size_t close_level = 0;
 -        while (!lexer->eof(lexer)) {
 +        bool is_after_space = iswspace(lexer->lookahead);
 +        bool is_open = !is_formula || !is_after_space;
-+        while (is_open && !lexer->eof(lexer)) {
++        while (is_open && !lexer->eof(lexer) &&
++               !(is_formula && lexer->lookahead == '`')) {
              if (lexer->lookahead == delimiter) {
                  close_level++;
              } else {
