@@ -23,4 +23,20 @@
 (media_statement
   (block) @align @indent.always) @anchor
 
+; What is left open
+(_
+  [
+    ","
+    ":"
+  ] @extend .)
+
+(ERROR
+  [
+    ":"
+    "@media"
+  ] @indent @extend)
+
+(ERROR
+  "," @extend)
+
 (comment) @opaque

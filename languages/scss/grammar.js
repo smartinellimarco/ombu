@@ -63,6 +63,19 @@ module.exports = grammar(upstream, {
     keyframe_block: $ =>
       seq(sep1(",", choice($.from, $.to, $.integer_value, $.float_value, seq($.interpolation, optional($.unit)))), $.block),
 
+    // `@each $a, $b, $c in d e, f g { }`
+    each_statement: $ =>
+      seq(
+        "@each",
+        choice(
+          alias($._variable_identifier, $.value),
+          seq(alias($._variable_identifier, $.key), repeat1(seq(",", alias($._variable_identifier, $.value)))),
+        ),
+        "in",
+        $._list,
+        $.block,
+      ),
+
     container_statement: $ =>
       seq(
         "@container",
