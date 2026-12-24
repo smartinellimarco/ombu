@@ -1,0 +1,9 @@
+names = ["dtx"]
+files = ["*.dtx"]
+comments = { line = ["%"] }
+indent = { width = 2, unit = "  " }
+servers = ["texlab"]
+
+[grammar]
+name = "doctex"
+license = "MIT"

@@ -1,0 +1,29 @@
+% \begin{macro}{\a}
+  ^ @fold +6
+  ^ @function.around +6
+               ^ @function.inside +5
+%   What it does.
+%    \begin{macrocode}
+     ^ @fold +3
+     ^ @function.around +3
+\newcommand\a{%
+^ @definition.function +1
+           ^^ @name
+              ^ @comment.around
+              ^ @comment.inside
+  b}
+%    \end{macrocode}
+% \end{macro}
+%
+% \section{One}
+  ^ @class.around +1
+  ^ @definition.section +1
+  ^ @fold +1
+           ^^^ @name
+% Text
+% \section{Two}
+  ^ @class.around +1
+  ^ @definition.section +1
+  ^ @fold +1
+           ^^^ @name
+% Text

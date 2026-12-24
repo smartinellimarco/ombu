@@ -1,0 +1,29 @@
+%% A copyright
+^^^^^^^^^^^^^^ @comment.line
+% \section{The \cs{a}} ^^A a remark
+  ^^^^^^^^ @markup.heading.marker
+           ^^^^ @markup.heading.3
+               ^^^ @function
+                   ^ @markup.heading.3
+                       ^^^^^^^^^^^^ @comment.line
+% It is |\a b| and \emph{b}
+        ^^^^^^ @markup.raw.inline
+                   ^^^^^ @function
+                         ^ @markup.italic
+%    \begin{macrocode}
+     ^^^^^^ @keyword
+            ^^^^^^^^^ @label
+%<*package>
+^^^^^^^^^^^ @keyword.directive
+\def\a#1{b}
+^^^^ @keyword.function
+    ^^ @function
+      ^^ @variable.parameter
+%</package>
+^^^^^^^^^^^ @keyword.directive
+%<debug>\relax
+^^^^^^^^ @keyword.directive
+        ^^^^^^ @function
+%    \end{macrocode}
+     ^^^^ @keyword
+          ^^^^^^^^^ @label

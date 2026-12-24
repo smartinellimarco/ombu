@@ -1,0 +1,19 @@
+%% A copyright
+^^^^^^^^^^^^^^ @comment
+% \begin{a} |b| c ^^A remark
+^ @doctex
+  ^^^^^^^^^^ @latex
+            ^^^ @doctex
+                ^^ @latex
+                  ^^^^^^^^^^ @comment
+\def\a#1{%
+^^^^^^^^^ @latex
+         ^ @comment
+% \end{a}
+^ @doctex
+  ^^^^^^^ @latex
+  b}
+  ^^ @latex
+%<debug>\relax
+^^^^^^^^ @doctex
+        ^^^^^^ @latex
