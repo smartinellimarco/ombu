@@ -1,0 +1,30 @@
+=head1 SYNOPSIS
+^^^^^^^^^^^^^^^ @pod
+
+  sub a ($b) {
+  ^^^^^^^^^^^^ @perl
+
+    $b;
+    ^^^ @perl
+  }
+  ^ @perl
+
+=head2 b
+^^^^^^^^ @pod
+
+  <p>c</p>
+  ^^^^^^^^ @html
+
+Text
+^^^^ @pod
+
+  %= d => 'e'
+  ^^ @embedded_perl
+     ^^^^^^^^ @perl
+
+=for html <b>f</b>
+^^^^^^^^^^ @pod
+          ^^^^^^^^ @html
+
+  Usage: g [OPTIONS]
+  ^^^^^^^^^^^^^^^^^^ @pod

@@ -1,0 +1,59 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -129,6 +129,33 @@
+   return next == ' ' || next == '\t' || next == '\n' || next == '\r' || lexer->eof(lexer);
+ }
+ 
++/* The verbatim paragraphs that follow one another are one, as every formatter shows them */
++static bool skip_to_indented(TSLexer *lexer)
++{
++  bool indented = false;
++
++  while(!lexer->eof(lexer)) {
++    switch(lexer->lookahead) {
++      case ' ':
++      case '\t':
++        indented = true;
++        break;
++
++      case '\r':
++      case '\n':
++        indented = false;
++        break;
++
++      default:
++        return indented;
++    }
++
++    lexer->advance(lexer, false);
++  }
++
++  return false;
++}
++
+ bool tree_sitter_pod_external_scanner_scan(
+   void *payload,
+   TSLexer *lexer,
+@@ -265,6 +292,8 @@
+   if(valid_symbols[TOKEN_CONTENT_PLAIN]) {
+     /* We're looking for content plain, escape_start, maybe escape_end */
+     bool want_end = valid_symbols[TOKEN_INTSEQ_END];
++    /* Only a verbatim paragraph starts in the first column with no letters */
++    bool is_verbatim = !valid_symbols[TOKEN_INTSEQ_LETTER] && lexer->get_column(lexer) == 0;
+     bool got_plain = false;
+ 
+     if(want_end && c == '>') {
+@@ -309,6 +338,12 @@
+             /* No content yet so don't bother */
+             return false;
+ 
++          if(is_verbatim && skip_to_indented(lexer)) {
++            c = lexer->lookahead;
++            at_linefeed = false;
++            continue;
++          }
++
+           DEBUG("PLAIN ends on double-linefeed\n", 0);
+           TOKEN(TOKEN_CONTENT_PLAIN);
+         }
