@@ -1,4 +1,4 @@
-; inherits: html
+; inherits: _html
 
 ; <extend template="base.shtml">, <super>, <ctx>
 ((tag_name) @keyword.directive

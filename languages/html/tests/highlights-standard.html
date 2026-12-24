@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+^^^^^^^^^^^^^^^^^^^^^ @keyword.directive
+</div></a>
+  ^^^ @tag
+        ^ @tag
+<b class=a?b=c id= d>1 < 2 && 3 > 2</b>
+ ^ @tag
+   ^^^^^ @attribute
+         ^^^^^ @string
+               ^^ @attribute
+                   ^ @attribute
+                     ^ @markup.bold
+                       ^ @markup.bold
+                         ^ @markup.bold
+                           ^^ @markup.bold
+                              ^ @markup.bold
+                                  ^ @markup.bold
+                                     ^ @tag
+<Foo.Bar @a=b></Foo.Bar>
+ ^^^^^^^ @constructor
+         ^^ @attribute
+            ^ @string
+                ^^^^^^^ @constructor
+<![CDATA[ <a> ]] ]]>
+^^^^^^^^^^^^^^^^^^^^ @string
+<i style="color:red">
+ ^ @tag
+   ^^^^^ @attribute
+         ^ @string
+          ^^^^^ @variable.other.member
+                ^^^ @constant.builtin
+                   ^ @string

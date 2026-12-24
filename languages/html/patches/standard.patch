@@ -1,0 +1,120 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -13,6 +13,7 @@
+     IMPLICIT_END_TAG,
+     RAW_TEXT,
+     COMMENT,
++    LESS_THAN,
+ };
+ 
+ typedef struct {
+@@ -100,9 +101,32 @@
+     }
+ }
+ 
++static inline bool starts_name(int32_t c) { return iswalpha(c) || c == ':' || c == '@' || c == '.'; }
++
++static bool continues_name(int32_t c) {
++    switch (c) {
++        case 0:
++        case '/':
++        case '<':
++        case '>':
++        case '=':
++        case '{':
++        case '}':
++        case '"':
++        case '\'':
++            return false;
++        default:
++            return !iswspace(c);
++    }
++}
++
++// The name of a tag is all up to a blank, a `/` or a `>`
+ static String scan_tag_name(TSLexer *lexer) {
+     String tag_name = array_new();
+-    while (iswalnum(lexer->lookahead) || lexer->lookahead == '-' || lexer->lookahead == ':') {
++    if (!starts_name(lexer->lookahead)) {
++        return tag_name;
++    }
++    while (continues_name(lexer->lookahead)) {
+         array_push(&tag_name, towupper(lexer->lookahead));
+         advance(lexer);
+     }
+@@ -194,6 +218,14 @@
+         return false;
+     }
+ 
++    // At the end every element ends
++    if (lexer->eof(lexer) && parent && tag_name.size == 0 && !is_closing_tag) {
++        array_delete(&tag_name);
++        pop_tag(scanner);
++        lexer->result_symbol = IMPLICIT_END_TAG;
++        return true;
++    }
++
+     Tag next_tag = tag_for_name(tag_name);
+ 
+     if (is_closing_tag) {
+@@ -206,7 +238,7 @@
+         // Otherwise, dig deeper and queue implicit end tags (to be nice in
+         // the case of malformed HTML)
+         for (unsigned i = scanner->tags.size; i > 0; i--) {
+-            if (scanner->tags.contents[i - 1].type == next_tag.type) {
++            if (tag_eq(&scanner->tags.contents[i - 1], &next_tag)) {
+                 pop_tag(scanner);
+                 lexer->result_symbol = IMPLICIT_END_TAG;
+                 tag_free(&next_tag);
+@@ -216,8 +248,7 @@
+     } else if (
+         parent &&
+         (
+-            !tag_can_contain(parent, &next_tag) ||
+-            ((parent->type == HTML || parent->type == HEAD || parent->type == BODY) && lexer->eof(lexer))
++            !tag_can_contain(parent, &next_tag)
+         )
+     ) {
+         pop_tag(scanner);
+@@ -287,6 +318,14 @@
+ }
+ 
+ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
++    // An element that is only its tag ends where its tag does. In a recovery every token is valid.
++    if (valid_symbols[IMPLICIT_END_TAG] && !valid_symbols[START_TAG_NAME] && scanner->tags.size > 0 &&
++        tag_is_void(array_back(&scanner->tags))) {
++        pop_tag(scanner);
++        lexer->result_symbol = IMPLICIT_END_TAG;
++        return true;
++    }
++
+     if (valid_symbols[RAW_TEXT] && !valid_symbols[START_TAG_NAME] && !valid_symbols[END_TAG_NAME]) {
+         return scan_raw_text(scanner, lexer);
+     }
+@@ -305,6 +344,14 @@
+                 return scan_comment(lexer);
+             }
+ 
++            // A `<` that starts nothing is text
++            if (valid_symbols[LESS_THAN] && !valid_symbols[RAW_TEXT] && lexer->lookahead != '/' &&
++                lexer->lookahead != '?' && !starts_name(lexer->lookahead)) {
++                lexer->mark_end(lexer);
++                lexer->result_symbol = LESS_THAN;
++                return true;
++            }
++
+             if (valid_symbols[IMPLICIT_END_TAG]) {
+                 return scan_implicit_end_tag(scanner, lexer);
+             }
+@@ -323,7 +370,9 @@
+             break;
+ 
+         default:
+-            if ((valid_symbols[START_TAG_NAME] || valid_symbols[END_TAG_NAME]) && !valid_symbols[RAW_TEXT]) {
++            if ((valid_symbols[START_TAG_NAME] || valid_symbols[END_TAG_NAME] ||
++                 valid_symbols[ERRONEOUS_END_TAG_NAME]) &&
++                !valid_symbols[RAW_TEXT]) {
+                 return valid_symbols[START_TAG_NAME] ? scan_start_tag_name(scanner, lexer)
+                                                      : scan_end_tag_name(scanner, lexer);
+             }

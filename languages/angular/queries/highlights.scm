@@ -1,4 +1,4 @@
-; inherits: html
+; inherits: _html
 ; From nvim-treesitter (Apache-2.0).
 
 (identifier) @variable

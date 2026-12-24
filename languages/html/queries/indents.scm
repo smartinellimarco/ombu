@@ -18,6 +18,14 @@
   (_) @_next)
   (#not-same-line? @outdent @_next))
 
+; `>text</a>` goes under `<a`
+((element
+  (start_tag
+    ">" @outdent)
+  (end_tag
+    ">" @_end))
+  (#same-line? @outdent @_end))
+
 [
   (element
     (start_tag

@@ -1,4 +1,4 @@
-; inherits: html,c-sharp
+; inherits: _html,c-sharp
 
 ; Components
 ((tag_name) @type
