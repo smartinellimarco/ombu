@@ -18,6 +18,7 @@
   (declaration_list)
   (decltype)
   (delete_expression "[")
+  (effect_annotations)
   (enumerator_list)
   (explicit_function_specifier "(")
   (field_declaration_list)
@@ -69,6 +70,11 @@
 ] @rainbow.bracket
 
 [
+  (effect_annotations
+    [
+      "<"
+      ">"
+    ] @rainbow.bracket)
   (template_argument_list
     [
       "<"

@@ -25,12 +25,22 @@ const with_names = names =>
 module.exports = grammar(with_cpp_macros(upstream), {
   name: "hlsl",
 
+  // In `[[vk::binding(0)]] cbuffer A { }` it isn't a type
+  reserved: {
+    global: _ => ["cbuffer"],
+  },
+
   conflicts: ($, original) => [
     ...original,
+    [$._declarator, $._annotated_declarator],
     [$._declarator, $.qualifiers],
+    [$._declarator, $.template_type, $.template_function],
+    [$.effect_annotation, $.effect_annotations],
+    [$.expression, $.effect_annotations],
     [$.expression, $.explicit_object_parameter_declaration],
     [$.expression, $.qualifiers],
     [$.expression, $.semantics],
+    [$.expression, $.template_type, $.template_function, $.semantics],
     [$.subscript_designator, $.hlsl_attribute],
     [
       $.declaration, $._declaration_specifiers, $.if_statement, $.switch_statement, $.while_statement,
@@ -88,7 +98,30 @@ module.exports = grammar(with_cpp_macros(upstream), {
           repeat(seq(",", field("declarator", $._declarator), optional($.semantics))),
           ";",
         ),
+        // `[[vk::binding(0)]] cbuffer A { ... }`
+        prec.right(seq($._modifiers, $.cbuffer_specifier)),
       ),
+
+    // `float a : A < string UIName = "A"; ui_min = 0; > = 1;`: what an effect says of it to who edits it
+    init_declarator: ($, original) => choice(original, $._annotated_declarator),
+    _annotated_declarator: $ =>
+      seq(
+        field("declarator", choice($.identifier, $.array_declarator)),
+        optional($.semantics),
+        $.effect_annotations,
+        optional(choice(field("value", $.state_list), seq("=", field("value", choice($.expression, $.initializer_list))))),
+      ),
+    effect_annotations: $ => seq("<", repeat(choice($.effect_annotation, $.identifier)), ">"),
+    effect_annotation: $ =>
+      seq(
+        optional(field("type", choice($._type_identifier, $.primitive_type))),
+        field("name", $.identifier),
+        "=",
+        field("value", choice($.expression, $.initializer_list)),
+        ";",
+      ),
+    // `: read(caller) : write(caller)`
+    bitfield_clause: (_, original) => prec.right(repeat1(original)),
 
     // There are no pointers to a member, so in `(int a::` nothing is one
     _abstract_declarator: (_, original) =>
@@ -135,6 +168,7 @@ module.exports = grammar(with_cpp_macros(upstream), {
         seq(
           choice("technique", "Technique", "technique10", "technique11"),
           optional(field("name", $.identifier)),
+          optional($.effect_annotations),
           field("body", $.pass_list),
           optional(";"),
         ),
@@ -146,6 +180,7 @@ module.exports = grammar(with_cpp_macros(upstream), {
       seq(
         choice("pass", "Pass"),
         optional(field("name", $.identifier)),
+        optional($.effect_annotations),
         field("body", alias($._pass_body, $.state_list)),
         optional(";"),
       ),

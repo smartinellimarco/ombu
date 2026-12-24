@@ -53,6 +53,12 @@
 (bitfield_clause
   (identifier) @attribute)
 
+(bitfield_clause
+  (call_expression
+    function: (identifier) @attribute
+    arguments: (argument_list
+      (identifier)* @constant)))
+
 (hlsl_attribute) @attribute
 
 (hlsl_attribute
@@ -90,6 +96,18 @@
 
 (state_assignment
   name: (identifier) @variable.other.member)
+
+(effect_annotation
+  name: (identifier) @variable.other.member)
+
+(effect_annotations
+  (identifier) @constant)
+
+(effect_annotations
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 (state_call
   function: (identifier) @function.builtin)

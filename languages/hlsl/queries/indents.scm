@@ -4,8 +4,12 @@
   "(") @indent
 
 [
+  (effect_annotations)
   (pass_list)
   (state_list)
 ] @indent
 
 "CBUFFER_END" @outdent
+
+(effect_annotations
+  ">" @outdent)
