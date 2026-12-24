@@ -1,23 +1,39 @@
 ; From Helix (MPL-2.0).
 
 [
-  (backreference_escape)
-  (named_group_backreference)
-  (lookaround_assertion)
-  (inline_flags_group)
-  (character_class)
   (anonymous_capturing_group)
-  (named_capturing_group)
-  (non_capturing_group)
+  (character_class)
+  (conditional_group)
   (count_quantifier)
-  (character_class_escape "{")
-  (posix_character_class)
+  (inline_flags_group)
+  (lookaround_assertion)
+  (named_capturing_group)
+  (named_group_backreference)
+  (non_capturing_group)
+  (pattern)
+  (subroutine_call)
 ] @rainbow.scope
 
 [
-  "(?" "(?:"
-  "(?<" "(?P<" "(?P=" ">"
-  "(" ")"
-  "[" "[:" ":]" "]"
-  "{" "}"
+  "("
+  "(?"
+  "(?&"
+  "(?'"
+  "(?:"
+  "(?<"
+  "(?>"
+  "(?P<"
+  "(?P="
+  "(?P>"
+  "(?|"
+  "(?~"
+  ")"
+  "["
+  "]"
 ] @rainbow.bracket
+
+(count_quantifier
+  [
+    "{"
+    "}"
+  ] @rainbow.bracket)

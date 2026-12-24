@@ -1,27 +1,70 @@
 ^(?<name>a*?|[^a-z\d]){1,2}.\b\.\p{L}(?:b)(?=c)\k<name>$
 ^ @operator
- ^^^ @punctuation.bracket
     ^^^^ @label
-        ^ @punctuation.bracket
-          ^^ @operator
-            ^ @operator
-             ^ @punctuation.bracket
+          ^^^ @operator
               ^ @operator
                ^ @constant.character
                 ^ @operator
+                 ^ @constant.character
                   ^^ @constant.character.escape
-                    ^ @punctuation.bracket
-                      ^ @punctuation.bracket
                        ^ @constant.numeric.integer
-                        ^ @punctuation.delimiter
+                         ^ @constant.numeric.integer
                            ^ @constant.character
-                            ^^ @constant.character.escape
-                              ^^ @constant.character.escape
-                                ^^ @constant.character.escape
+                            ^^^^^^^ @constant.character.escape
                                    ^ @constant.character
-                                     ^^^ @punctuation.bracket
-                                          ^^ @punctuation.bracket
+                                    ^ @constant.character.escape
                                             ^ @operator
-                                               ^^ @constant.character.escape
+                                               ^^^ @constant.character.escape
                                                   ^^^^ @label
                                                        ^ @operator
+{0, 0} a{2,}+ {x} \{ a{,3} []abc][^]][^][][[][a-][a[bc]d][a&&[^b]]
+         ^ @constant.numeric.integer
+            ^ @operator
+                  ^^ @constant.character.escape
+                        ^ @constant.numeric.integer
+                            ^^^^ @constant.character
+                                  ^ @operator
+                                   ^ @constant.character
+                                      ^ @operator
+                                       ^^ @constant.character
+                                           ^ @constant.character
+                                              ^^ @constant.character
+                                                  ^ @constant.character
+                                                    ^^ @constant.character
+                                                       ^ @constant.character
+                                                          ^ @constant.character
+                                                           ^^ @operator
+                                                              ^ @operator
+                                                               ^ @constant.character
+[[:alpha:]_] (?>a)(?'q'a)(?P<q>b)(?P=q)(?R)(?-1)(?&q)(?i-m:a)
+ ^^^^^^^^^ @constant.character.escape
+          ^ @constant.character
+                     ^ @label
+                             ^ @label
+                                     ^ @label
+                                         ^ @label
+                                             ^^ @label
+                                                   ^ @label
+                                                       ^ @keyword.storage.modifier
+                                                        ^ @operator
+                                                         ^ @keyword.storage.modifier
+                                                          ^ @operator
+(?(1)a|b)(?(?=a)b|c)(*SKIP)(?#a b)\g{-1}\1\012\x{41}\u0041\cA\Qa(b\Ec\p{Script=Greek}
+   ^ @label
+      ^ @operator
+             ^ @operator
+                 ^ @operator
+                    ^^^^^^^ @keyword.directive
+                           ^^^^^^^ @comment
+                                  ^^^ @constant.character.escape
+                                     ^^ @label
+                                       ^^^^^^^^^^^^^^^^^^^^^^ @constant.character.escape
+                                                             ^^^^^^^ @constant.character
+                                                                     ^^^ @constant.character.escape
+                                                                        ^^^^^^ @constant.character
+                                                                              ^ @operator
+                                                                               ^^^^^ @constant.character
+                                                                                    ^ @constant.character.escape
+# a comment (with
+^^^^^^^^^^^^^^^^^ @comment
+a) b
