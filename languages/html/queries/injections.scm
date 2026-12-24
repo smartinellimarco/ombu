@@ -69,7 +69,22 @@
     (quoted_attribute_value
       (attribute_value) @injection.content)
   ])
-  (#match? @_name "^(on[a-z]+|hx-on[:-].+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|v-(bind|else-if|html|if|model|on|show|text)([.:].*)?|[@:][a-z].*)$")
+  (#match? @_name "^(on[a-z]+|hx-on[:-].+|x-(bind|data|effect|for|html|id|if|init|intersect|model|on|show|text|trap)([.:].*)?|v-(bind|else-if|html|if|model|on|show|text)([.:].*)?)$")
+  (#set! injection.combined "parent")
+  (#set! injection.language "javascript"))
+
+; The short ones of Vue and Alpine. In a component of Ember, `<Button @text="a b">`, it is what it is given
+((_
+  (tag_name) @_tag
+  (attribute
+    (attribute_name) @_name
+    [
+      (attribute_value) @injection.content
+      (quoted_attribute_value
+        (attribute_value) @injection.content)
+    ]))
+  (#match? @_tag "^[a-z][^.:]*$")
+  (#match? @_name "^[@:][a-z]")
   (#set! injection.combined "parent")
   (#set! injection.language "javascript"))
 
