@@ -1,4 +1,4 @@
-{% if loop.index is divisibleby 3 %}
+{% if loop.index is divisibleby 3 %}{% endif %}
    ^^ @keyword.control.conditional
       ^^^^ @variable.builtin
            ^^^^^ @variable.other.member
@@ -6,7 +6,7 @@
                     ^^^^^^^^^^^ @function.builtin
                                 ^ @constant.numeric.integer
 
-{% if loop.index is divisibleby(3) %}
+{% if loop.index is divisibleby(3) %}{% endif %}
    ^^ @keyword.control.conditional
       ^^^^ @variable.builtin
            ^^^^^ @variable.other.member
@@ -14,7 +14,7 @@
                     ^^^^^^^^^^^ @function.builtin
                                 ^ @constant.numeric.integer
 
-{% if foo.bar.baz is divisibleby 3 %}
+{% if foo.bar.baz is divisibleby 3 %}{% endif %}
    ^^ @keyword.control.conditional
       ^^^ @variable
           ^^^ @variable.other.member

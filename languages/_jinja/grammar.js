@@ -25,7 +25,7 @@ const PREC = {
 };
 
 const BODIES = [
-  "asyncAll", "asyncEach", "autoescape", "blocktrans", "blocktranslate", "cache", "component", "embed",
+  "autoescape", "blocktrans", "blocktranslate", "cache", "component", "embed",
   "guard", "ifAsync", "ifchanged", "language", "localize", "localtime", "sandbox", "spaceless", "stopwatch", "switch",
   "timezone", "trans", "with",
 ];
@@ -129,10 +129,11 @@ const jinja = ({ bodies = {}, filter_argument, front_matter = false, components 
 
     if_statement: $ => with_body($, name($, "if"), field("condition", $._expression)),
 
+    // Those of Nunjucks end in {% endeach %} and {% endall %}
     for_statement: $ =>
       with_body(
         $,
-        name($, "for"),
+        choice(name($, "for"), name($, "asyncAll"), name($, "asyncEach")),
         field("item", $._targets),
         "in",
         field("iterator", $._expressions),

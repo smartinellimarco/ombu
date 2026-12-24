@@ -71,6 +71,23 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "for"
+    "if"
+  ] @opener) @indent @extend
+
+((ERROR
+  (tag_name) @opener
+  .
+  (_)) @indent @extend
+  (#any-of? @opener
+    "asyncAll" "asyncEach" "autoescape" "block" "call" "filter" "macro" "raw" "trans" "with"))
+
+(ERROR
+  (clause) @outdent)
+
 [
   (comment)
   (raw_text)

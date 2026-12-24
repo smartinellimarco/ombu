@@ -27,8 +27,8 @@ static bool is_one_of(const char *word, const char *const *words) {
 static bool is_clause(const char *word) {
     static const char *const CLAUSES[] = {"case", "default", "elif", "else", "elseif", "elsif", "empty", "plural", "pluralize", NULL};
     static const char *const BODIES[] = {
-        "apply", "asyncAll", "asyncEach", "autoescape", "block", "blocktrans", "blocktranslate", "cache", "call", "comment",
-        "component", "embed", "filter", "for", "guard", "if", "ifAsync", "ifchanged", "language", "localize", "localtime", "macro", "raw",
+        "all", "apply", "autoescape", "block", "blocktrans", "blocktranslate", "cache", "call", "comment",
+        "component", "each", "embed", "filter", "for", "guard", "if", "ifAsync", "ifchanged", "language", "localize", "localtime", "macro", "raw",
         "sandbox", "set", "spaceless", "stopwatch", "switch", "timezone", "trans", "verbatim", "with", NULL};
 
     return word[0] == '/' || is_one_of(word, CLAUSES) || (strncmp(word, "end", 3) == 0 && is_one_of(word + 3, BODIES));
