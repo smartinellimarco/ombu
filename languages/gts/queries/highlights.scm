@@ -1,1 +1,1 @@
-; inherits: ecma,_typescript,_gjs
+; inherits: typescript,_gjs

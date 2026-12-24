@@ -1,3 +1,3 @@
 // inherits: _typescript
 
-module.exports = typescript("tsx");
+module.exports = grammar(typescript("tsx"), { name: "tsx", rules: jsx });

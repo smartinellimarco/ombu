@@ -59,8 +59,9 @@ module.exports = grammar(upstream, {
 `upstream` is read from its `src/grammar.json`, so nothing it is written with is needed.
 
 A first line of `// inherits: a,b` puts before a file the ones of `a` and `b`: what `a` exports is in
-`module.exports`, and what it defines has its name. Next to the scanner there is a `.h` with the name of
-each of those folders, which is its `scanner.h`: a dialect of C has `#include "_c.h"`.
+`module.exports`, and what it defines has its name. Their `patches/` go with it, and next to the scanner
+there is a `.h` with the name of each of those folders, which is its `scanner.h`: a dialect of C has
+`#include "_c.h"`.
 
 ## Queries
 

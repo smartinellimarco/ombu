@@ -1,7 +1,5 @@
 ; inherits: ecma,_typescript
 
-; Glimmer's grammar of TypeScript doesn't read these yet
-
 [
   "defer"
   "source"

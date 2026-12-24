@@ -16,6 +16,8 @@ const typescript = dialect =>
 
     conflicts: ($, original) => [
       ...original,
+      ...alone($),
+      [$.primary_expression, $._modifier],
       [$.primary_expression, $._object_method],
       ...UNKNOWN_YET.map(names => names.map(name => $[name])),
     ],
@@ -116,8 +118,30 @@ const typescript = dialect =>
         prec.left(seq(optional($._modifiers), method($), field("body", $.statement_block))),
       abstract_method_signature: $ => seq(optional($._modifiers), $._abstract, method($)),
 
+      _member_alone: $ =>
+        choice(
+          alias($._method_alone, $.method_definition),
+          seq(alias($._field_alone, $.public_field_definition), $._semicolon),
+        ),
+      _method_alone: $ =>
+        seq(repeat(field("decorator", $.decorator)), repeat($._modifier), $._object_method),
+      // With nothing before its name it's an assignment
+      _field_alone: $ =>
+        seq(
+          choice(
+            seq(repeat1(field("decorator", $.decorator)), repeat($._modifier)),
+            repeat1($._modifier),
+          ),
+          field("name", $._property_name),
+          optional(choice("?", "!")),
+          field("type", optional($.type_annotation)),
+          optional($._initializer),
+        ),
+      _modifier: $ => choice($.accessibility_modifier, "static", $.override_modifier, "readonly"),
+
       // An object has no such words
       object: ($, original) => put($, original, "method_definition", "_object_method"),
+      _member: $ => put($, modern._member($), "method_definition", "_object_method"),
       _object_method: $ => prec.left(seq(method($), field("body", $.statement_block))),
 
       index_signature: $ =>

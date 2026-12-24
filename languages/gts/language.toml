@@ -12,6 +12,7 @@ language-id = "typescript.glimmer"
 
 [grammar]
 name = "glimmer_typescript"
-git = "https://github.com/ember-tooling/tree-sitter-glimmer-typescript"
-rev = "d4485f6d69392428cd8bbb4cbc035ddea5520ad5"
+git = "https://github.com/tree-sitter/tree-sitter-typescript"
+rev = "75b3874edb2dc714fb1fd77a32013d0f8699989f"
+path = "typescript"
 license = "MIT"

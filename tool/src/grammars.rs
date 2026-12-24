@@ -76,7 +76,7 @@ fn one(grammar: &Source, ours: &Path, sources: &Path, out: &Path) -> Result<()> 
     let source = inside.join("src");
 
     match &upstream {
-        Some(it) => fetch(it, &folder, &files(&ours.join("patches"))?)?,
+        Some(it) => fetch(it, &folder, &patches(ours)?)?,
         None => std::fs::create_dir_all(&source)?,
     }
 
@@ -114,7 +114,7 @@ fn from(grammar: &Source, ours: &Path) -> Result<String> {
         from += &format!("{}\n{}\n{}\n", it.git, it.rev, it.path);
     }
 
-    for patch in files(&ours.join("patches"))? {
+    for patch in patches(ours)? {
         from += &std::fs::read_to_string(patch)?;
     }
 
@@ -151,6 +151,16 @@ fn lineage(ours: &Path) -> Result<Vec<PathBuf>> {
     folders.push(ours.to_path_buf());
 
     Ok(folders)
+}
+
+fn patches(ours: &Path) -> Result<Vec<PathBuf>> {
+    let mut patches = Vec::new();
+
+    for folder in lineage(ours)? {
+        patches.extend(files(&folder.join("patches"))?);
+    }
+
+    Ok(patches)
 }
 
 // The `scanner.h` of each folder a scanner comes from, which it includes by the name of the folder: `_c.h`.
