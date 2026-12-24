@@ -1,0 +1,12 @@
+names = ["tcsh"]
+files = [
+    "*.csh", "*.tcsh", "*.cshrc", "*.tcshrc", ".cshrc", ".tcshrc", "cshrc", "csh.cshrc", "csh.login", "csh.logout",
+    ".login", ".logout",
+]
+shebangs = ["csh", "tcsh"]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "csh"
+license = "MIT"
