@@ -28,17 +28,7 @@
 (polymorphic_parameters
   (identifier) @type.parameter)
 
-((type
-  (identifier) @type.builtin)
-  (#any-of? @type.builtin "any"
-    "b16" "b32" "b64" "b8" "bool" "byte" "complex128" "complex32" "complex64" "complex_double"
-    "complex_float" "cstring" "double" "f16" "f16be" "f16le" "f32" "f32be" "f32le" "f64" "f64be" "f64le"
-    "float" "i128" "i128be" "i128le" "i16" "i16be" "i16le" "i32" "i32be" "i32le" "i64" "i64be" "i64le" "i8"
-    "int" "quaternion128" "quaternion256" "quaternion64" "rawptr" "rune" "string" "typeid" "u128" "u128be"
-    "u128le" "u16" "u16be" "u16le" "u32" "u32be" "u32le" "u64" "u64be" "u64le" "u8" "uint" "uintptr"))
-
-((call_expression
-  function: (identifier) @type.builtin)
+((identifier) @type.builtin
   (#any-of? @type.builtin "any"
     "b16" "b32" "b64" "b8" "bool" "byte" "complex128" "complex32" "complex64" "complex_double"
     "complex_float" "cstring" "double" "f16" "f16be" "f16le" "f32" "f32be" "f32le" "f64" "f64be" "f64le"
@@ -121,10 +111,6 @@
   .
   (identifier) @variable.other.member)
 
-(struct_member
-  .
-  (identifier) @variable.other.member)
-
 (parameter
   (identifier) @variable.parameter)
 
@@ -136,10 +122,9 @@
   .
   (identifier) @variable.parameter)
 
-(call_expression
-  argument: (identifier) @variable.parameter
+(named_argument
   .
-  "=")
+  (identifier) @variable.parameter)
 
 ; Functions
 (procedure_declaration
@@ -162,6 +147,20 @@
 
 (call_expression
   function: (identifier) @function)
+
+; Maybe(Box(string)){}
+(struct
+  argument: (call_expression
+    function: (identifier) @type))
+
+((call_expression
+  function: (identifier) @type.builtin)
+  (#any-of? @type.builtin "any"
+    "b16" "b32" "b64" "b8" "bool" "byte" "complex128" "complex32" "complex64" "complex_double"
+    "complex_float" "cstring" "double" "f16" "f16be" "f16le" "f32" "f32be" "f32le" "f64" "f64be" "f64le"
+    "float" "i128" "i128be" "i128le" "i16" "i16be" "i16le" "i32" "i32be" "i32le" "i64" "i64be" "i64le" "i8"
+    "int" "quaternion128" "quaternion256" "quaternion64" "rawptr" "rune" "string" "typeid" "u128" "u128be"
+    "u128le" "u16" "u16be" "u16le" "u32" "u32be" "u32le" "u64" "u64be" "u64le" "u8" "uint" "uintptr"))
 
 (member_expression
   (identifier)
@@ -261,7 +260,10 @@
 ; Keywords
 "defer" @keyword
 
-"proc" @keyword.function
+[
+  "asm"
+  "proc"
+] @keyword.function
 
 [
   "bit_field"
@@ -329,6 +331,7 @@
   "%"
   "%%"
   "%="
+  "%%="
   "&"
   "&&"
   "&&="

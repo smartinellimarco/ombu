@@ -1,0 +1,72 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -13,6 +13,8 @@
+     BLOCK_COMMENT,
+     BRACKET,
+     QUOTE,
++    BODY,
++    RECOVERING,
+ };
+ 
+ static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
+@@ -26,6 +28,21 @@
+ void tree_sitter_odin_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {}
+ 
+ bool tree_sitter_odin_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
++    // The body of a procedure, which can be in the line after. What else is there is a statement of its own.
++    bool has_body = valid_symbols[BODY] && !valid_symbols[RECOVERING];
++
++    if (has_body) {
++        while (iswspace(lexer->lookahead) && lexer->lookahead != '\n') {
++            skip(lexer);
++        }
++
++        if (lexer->lookahead == '{') {
++            advance(lexer);
++            lexer->result_symbol = BODY;
++            return true;
++        }
++    }
++
+     if (valid_symbols[FLOAT]) {
+         while (iswspace(lexer->lookahead) && lexer->lookahead != '\n') {
+             skip(lexer);
+@@ -162,7 +179,7 @@
+         }
+ 
+         if (lexer->lookahead == '\n') {
+-            advance(lexer);
++            skip(lexer);
+             lexer->result_symbol = NEWLINE;
+             lexer->mark_end(lexer);
+ 
+@@ -177,10 +194,16 @@
+ 
+             const char *where = "where";
+             const char *_else = "else";
+-            const char *bracket = "{";
+ 
+             char next_word[6] = {0};
+ 
++            if (has_body && nl_count == 0 && lexer->lookahead == '{') {
++                advance(lexer);
++                lexer->mark_end(lexer);
++                lexer->result_symbol = BODY;
++                return true;
++            }
++
+             // check for where and _else
+ 
+             for (int i = 0; i < 5; i++) {
+@@ -198,10 +221,6 @@
+                 goto backslash;
+             }
+ 
+-            if (strcmp(next_word, bracket) == 0 && nl_count == 0 && valid_symbols[BRACKET]) {
+-                return false;
+-            }
+-
+             return true;
+         }
+         // if (lexer->lookahead == ';') {

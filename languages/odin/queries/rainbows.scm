@@ -1,5 +1,6 @@
 [
   (array_type)
+  (asm_procedure)
   (attribute "(")
   (bit_field_declaration)
   (bit_field_type)

@@ -3,6 +3,7 @@
 [
   (block)
   (for_statement)
+  (asm_procedure)
   (procedure)
   (switch_case)
 ] @local.scope

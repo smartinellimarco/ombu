@@ -4,6 +4,10 @@
   (procedure
     (block) @function.inside)) @function.around
 
+(procedure_declaration
+  (asm_procedure
+    (asm_code) @function.inside)) @function.around
+
 (overloaded_procedure_declaration) @function.around
 
 [

@@ -1,6 +1,7 @@
 ; From Helix (MPL-2.0).
 
 [
+  (asm_procedure)
   (bit_field_declaration)
   (block)
   (block_comment)
