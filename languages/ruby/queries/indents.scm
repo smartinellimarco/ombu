@@ -6,12 +6,10 @@
   (assignment)
   (begin)
   (binary)
-  (block)
   (call)
   (case)
   (case_match)
   (class)
-  (do_block)
   (for)
   (hash)
   (if)
@@ -27,6 +25,28 @@
   (until)
   (while)
 ] @indent
+
+; The body of a block counts from the line of the name it's given to, however many its arguments take
+(call
+  method: (_) @anchor
+  block: (_) @indent)
+
+(lambda
+  (_) @indent)
+
+; What goes after `a b,` and `a(b,` goes under the `b`
+((argument_list
+  .
+  (_) @anchor) @align
+  (#same-line? @align @anchor))
+
+(chained_string
+  .
+  (_) @anchor) @align
+
+; The rest of a condition goes under where it starts: `if a &&`
+(_
+  condition: (binary) @align @anchor)
 
 [
   ")"
