@@ -1,8 +1,10 @@
 names = ["docker", "containerfile"]
 files = [
-    "*.Dockerfile", "Dockerfile", "*.dockerfile", "dockerfile", "dockerfile.*", "*.Containerfile",
-    "Containerfile", "Containerfile.*", "*.containerfile", "containerfile", "containerfile.*",
+    "*.Dockerfile", "Dockerfile", "*.dockerfile", "dockerfile", "*.Containerfile", "Containerfile",
+    "Containerfile.*", "*.containerfile", "containerfile",
     { glob = "Dockerfile.*", lacks = '<%|\{%' },
+    { glob = "dockerfile.*", contains = '(?mi)^from\s', lacks = '(?m)<%|\{%|^```|^(defmodule|import|package|use)\b' },
+    { glob = "containerfile.*", contains = '(?mi)^from\s', lacks = '(?m)<%|\{%|^```|^(defmodule|import|package|use)\b' },
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "  " }

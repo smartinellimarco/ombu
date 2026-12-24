@@ -1,4 +1,38 @@
-const string = $ => choice($.double_quoted_string, $.single_quoted_string, $.unquoted_string);
+const double = ($, start) =>
+  seq(
+    start,
+    repeat(
+      choice(
+        token.immediate(/[^"\n\\$]+/),
+        alias($.double_quoted_escape_sequence, $.escape_sequence),
+        "\\",
+        $._immediate_expansion,
+      ),
+    ),
+    '"',
+  );
+
+const single = ($, start) =>
+  seq(
+    start,
+    repeat(
+      choice(token.immediate(/[^'\n\\]+/), alias($.single_quoted_escape_sequence, $.escape_sequence), "\\"),
+    ),
+    "'",
+  );
+
+// a"b c"'d'
+const string = $ =>
+  seq(
+    choice($.double_quoted_string, $.single_quoted_string, $.unquoted_string),
+    repeat(
+      choice(
+        alias($._immediate_double_quoted_string, $.double_quoted_string),
+        alias($._immediate_single_quoted_string, $.single_quoted_string),
+        $.unquoted_string,
+      ),
+    ),
+  );
 
 // The way of before `=`: the rest of the line is the value
 const rest = $ =>
@@ -28,6 +62,21 @@ module.exports = grammar(upstream, {
       seq(
         alias(/[lL][aA][bB][eE][lL]/, "LABEL"),
         choice(repeat1($.label_pair), alias($._spaced_label_pair, $.label_pair)),
+      ),
+
+    label_pair: $ => seq(field("key", key($)), token.immediate("="), field("value", string($))),
+
+    env_pair: $ =>
+      seq(field("name", $._env_key), token.immediate("="), optional(field("value", string($)))),
+
+    _immediate_double_quoted_string: $ => double($, token.immediate('"')),
+
+    _immediate_single_quoted_string: $ => single($, token.immediate("'")),
+
+    // A `\` that continues no line is one of `C:\a`
+    unquoted_string: $ =>
+      prec.right(
+        repeat1(choice(token.immediate(/[^\s"'\\$]+/), token.immediate(/\\[^\r\n]/), $._immediate_expansion)),
       ),
 
     _spaced_label_pair: $ => seq(field("key", key($)), rest($)),

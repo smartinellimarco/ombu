@@ -1,4 +1,7 @@
-files = ["*.cabal", "*.cabal.in", "cabal.config", "cabal.project", "cabal.project.*"]
+files = [
+    "*.cabal", "*.cabal.in", "cabal.config", "cabal.project",
+    { glob = "cabal.project.*", lacks = '(?m)^main\s*=' },
+]
 comments = { line = ["--"] }
 indent = { width = 2, unit = "  " }
 roots = ["cabal.project", "Setup.hs"]

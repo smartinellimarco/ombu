@@ -1,7 +1,8 @@
 names = ["bzl", "bazel", "buck"]
 files = [
-    "*.bzl", "*.bazel", "*.star", "*.bxl", "BUILD", "BUCK", "BUILD.*", "WORKSPACE",
+    "*.bzl", "*.bazel", "*.star", "*.bxl", "BUILD", "BUCK", "WORKSPACE",
     "WORKSPACE.bzlmod", "PACKAGE", "*.BUILD",
+    { glob = "BUILD.*", contains = '(?m)^\w+\(' },
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }
