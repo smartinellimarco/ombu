@@ -5,6 +5,7 @@ use ropey::Rope;
 
 use crate::layer::Layer;
 use crate::query::Setting;
+use crate::stretches::As;
 use crate::syntax::Syntax;
 use crate::text;
 
@@ -35,10 +36,17 @@ impl Syntax {
                 captures.extend(layer.references(text, from, to, &mut groups));
             }
 
-            for (order, capture) in captures.into_iter().enumerate() {
-                let is_word = layer.stretches.is_word(capture.from, capture.to);
+            for (order, mut capture) in captures.into_iter().enumerate() {
+                let is_text = layer.stretches.kind(capture.from, capture.to).is_none_or(|kind| kind == As::Text);
 
-                if !is_word && !is_covered(&inside, text, capture.from, capture.to) {
+                // What stands for a word is painted as what it is.
+                if kind == "highlights" && !is_text {
+                    continue;
+                }
+
+                (capture.from, capture.to) = layer.stretches.without_breaks(capture.from, capture.to);
+
+                if !is_covered(&inside, text, capture.from, capture.to) {
                     found.push((layer.depth, order, capture));
                 }
             }

@@ -183,6 +183,19 @@ fn a_word_is_read_as_a_name_and_painted_by_the_language_around() {
 }
 
 #[test]
+fn a_break_starts_a_line_of_the_text_it_is_before() {
+    let source = r#"
+(string start: _ @injection.break)
+((string_content) @injection.content (#set! injection.language "lua") (#set! injection.combined))"#;
+    let lua = language("lua", &[("injections", source), ("folds", "(function_call) @call")]);
+    let (text, syntax) = fresh("t = { 'x = 1 --', 'f(2)' }", "lua", &languages(&[&lua]));
+
+    assert_eq!(layers(&syntax)[0].1, vec![(6, 7), (7, 15), (18, 19), (19, 23)]);
+    assert_eq!(captures(&syntax, &text, "folds"), ["call:f(2)"]);
+    assert_eq!(syntax.layers[1].stretches.without_breaks(6, 19), (7, 18), "a break is of nobody");
+}
+
+#[test]
 fn a_pattern_combined_by_lines_reads_the_ones_that_follow_one_another_with_their_breaks() {
     let source = r#"((comment_content) @injection.content (#set! injection.language "json") (#set! injection.combined "lines"))"#;
     let lua = language("lua", &[("injections", source), ("highlights", "(comment_content) @doc")]);

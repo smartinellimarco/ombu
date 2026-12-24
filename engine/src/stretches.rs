@@ -4,14 +4,24 @@ use tree_sitter::{InputEdit, Point, Range, Tree};
 use crate::text::chunk_at;
 
 const NAME: &[u8] = &[b'a'; 256];
+const BREAKS: &[u8] = &[b'\n'; 256];
+
+// What a stretch is read as: its own text, or one as long that stands for it. The `{x}` of a string is a
+// word, and the `<%` of a template is the break of a line.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum As {
+    Text,
+    Word,
+    Break,
+}
 
 // Where the text of a layer is: what tree-sitter calls its included ranges
-// (https://tree-sitter.github.io/tree-sitter/using-parsers/3-advanced-parsing.html). One that is a word is of
-// the language around, as the `{x}` of a string, and what is read there is a name as long as it.
+// (https://tree-sitter.github.io/tree-sitter/using-parsers/3-advanced-parsing.html). One that isn't read as
+// its text is of the language around.
 #[derive(Clone, Default, PartialEq)]
 pub(crate) struct Stretches {
     pub(crate) ranges: Vec<Range>,
-    words: Vec<bool>,
+    kinds: Vec<As>,
 }
 
 impl Stretches {
@@ -19,48 +29,70 @@ impl Stretches {
         let end = Point { row: usize::MAX, column: usize::MAX };
         let mut whole = Stretches::default();
 
-        whole.push(Range { start_byte: 0, end_byte: usize::MAX, start_point: Point::new(0, 0), end_point: end }, false);
+        whole.push(
+            Range { start_byte: 0, end_byte: usize::MAX, start_point: Point::new(0, 0), end_point: end },
+            As::Text,
+        );
 
         whole
     }
 
-    pub(crate) fn push(&mut self, range: Range, is_word: bool) {
+    pub(crate) fn push(&mut self, range: Range, kind: As) {
         let at = self.ranges.partition_point(|other| other.start_byte < range.start_byte);
 
         self.ranges.insert(at, range);
-        self.words.insert(at, is_word);
-    }
-
-    pub(crate) fn has_text(&self) -> bool {
-        self.words.contains(&false)
+        self.kinds.insert(at, kind);
     }
 
     pub(crate) fn text(&self) -> impl Iterator<Item = &Range> {
-        self.of(false)
+        self.ranges.iter().zip(&self.kinds).filter(|(_, kind)| **kind == As::Text).map(|(range, _)| range)
     }
 
-    pub(crate) fn is_word(&self, from: usize, to: usize) -> bool {
+    // What a place is read as, when one stretch has it whole.
+    pub(crate) fn kind(&self, from: usize, to: usize) -> Option<As> {
         let i = self.ranges.partition_point(|range| range.end_byte <= from);
+        let range = self.ranges.get(i)?;
 
-        self.words.get(i) == Some(&true) && self.ranges[i].start_byte <= from && to <= self.ranges[i].end_byte
+        (range.start_byte <= from && to <= range.end_byte).then(|| self.kinds[i])
+    }
+
+    // A node with no break where it starts nor where it ends: they are of the language around.
+    pub(crate) fn without_breaks(&self, mut from: usize, mut to: usize) -> (usize, usize) {
+        while from < to && self.kind(from, from + 1) == Some(As::Break) {
+            from += 1;
+        }
+
+        while from < to && self.kind(to - 1, to) == Some(As::Break) {
+            to -= 1;
+        }
+
+        (from, to)
     }
 
     // What tree-sitter reads at a place, up to the end of the stretch at most.
     pub(crate) fn read<'a>(&self, text: &'a Rope, at: usize) -> &'a [u8] {
         let i = self.ranges.partition_point(|range| range.end_byte <= at);
         let Some(range) = self.ranges.get(i).filter(|range| range.start_byte <= at) else { return chunk_at(text, at) };
-        let chunk = if self.words[i] { NAME } else { chunk_at(text, at) };
+        let chunk = match self.kinds[i] {
+            As::Text => chunk_at(text, at),
+            As::Word => NAME,
+            As::Break => BREAKS,
+        };
 
         &chunk[..chunk.len().min(range.end_byte - at)]
     }
 
     // The tree of `old` for a parse of these stretches. What was a word and is text now, or the other way
-    // round, reads another way with no edit in it, so it is told that there was one.
+    // round, reads another way with no edit in it, so the tree is told that there was one.
     pub(crate) fn tree(&self, old: &Stretches, tree: &Tree) -> Tree {
         let mut tree = tree.clone();
 
         for (a, b) in [(self, old), (old, self)] {
-            for range in a.of(true).filter(|range| !b.is_word(range.start_byte, range.end_byte)) {
+            for (range, kind) in a.ranges.iter().zip(&a.kinds) {
+                if *kind == As::Text || b.kind(range.start_byte, range.end_byte) == Some(*kind) {
+                    continue;
+                }
+
                 tree.edit(&InputEdit {
                     start_byte: range.start_byte,
                     old_end_byte: range.end_byte,
@@ -73,9 +105,5 @@ impl Stretches {
         }
 
         tree
-    }
-
-    fn of(&self, word: bool) -> impl Iterator<Item = &Range> {
-        self.ranges.iter().zip(&self.words).filter(move |(_, is_word)| **is_word == word).map(|(range, _)| range)
     }
 }
