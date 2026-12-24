@@ -1,0 +1,15 @@
+@def MAX(x, y)
+^^^^ @keyword
+     ^^^^^^^^^ @constant.macro
+@typedef timer_t
+^^^^^^^^ @keyword
+         ^^^^^^^ @type
+@var count
+^^^^ @keyword
+     ^^^^^ @variable
+@fn int a(int b)
+^^^ @keyword
+    ^^^ @type.builtin
+        ^ @function
+          ^^^ @type.builtin
+              ^ @variable.parameter

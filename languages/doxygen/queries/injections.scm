@@ -1,13 +1,18 @@
 ; From nvim-treesitter (Apache-2.0).
 
-; `\fn int a(int b)`, and not the `@fn` of a kernel-doc in the middle of a text
+; `\fn int a(int b)`, and not the `@fn` of a kernel-doc in the middle of a text. A name alone is no code, nor
+; is the `MAX(a, b)` of a `\def`.
 ((command
   (command_name) @_command
   (declaration) @injection.content)
-  (#not-match? @_command "^.fn$")
+  (#not-match? @_command "^.fn$|[^a-z]def$")
+  (#match? @injection.content "\\S\\s+\\S")
   (#set! injection.language "cpp"))
 
-((declaration) @injection.content
+((command
+  (command_name) @_command
+  (declaration) @injection.content)
+  (#not-match? @_command "[^a-z]def$")
   (#match? @injection.content "[(]")
   (#set! injection.language "cpp"))
 

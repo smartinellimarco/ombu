@@ -50,6 +50,23 @@
   (source)
 ] @markup.raw.block
 
+((command
+  (command_name) @_command
+  (declaration) @constant.macro)
+  (#match? @_command "[^a-z]def$"))
+
+((command
+  (command_name) @_command
+  (declaration) @type)
+  (#match? @_command "[^a-z]typedef$")
+  (#match? @type "^\\w+$"))
+
+((command
+  (command_name) @_command
+  (declaration) @variable)
+  (#match? @_command "[^a-z]var$")
+  (#match? @variable "^\\w+$"))
+
 (html_tag) @tag
 
 (escape_sequence) @constant.character.escape
