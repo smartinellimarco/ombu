@@ -40,7 +40,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: grammars
-          key: grammars-${{ hashFiles('languages/*/language.toml', 'languages/*/grammar.js', 'languages/*/scanner.c', 'languages/*/patches/*', 'tool/libc/*', 'tool/src/grammars.rs') }}
+          key: grammars-${{ hashFiles('languages/*/language.toml', 'languages/*/grammar.js', 'languages/*/scanner.*', 'languages/*/patches/*', 'tool/libc/*', 'tool/src/grammars.rs') }}
           restore-keys: grammars-
       - name: Install the WASI SDK
         run: |

@@ -172,7 +172,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
         let word = if reads("injection.word", "capital") { As::Capital } else { As::Word };
         let alone_breaks = reads("injection.alone", "break");
 
-        let (stands, blanks) = beside.of(&written, text);
+        let Neighbours { stands, blanks } = beside.of(&written, text);
 
         for (from, to) in blanks {
             for (from, to) in left(&taken, from, to) {
@@ -279,6 +279,13 @@ struct Beside {
     by_end: BTreeMap<usize, (usize, As)>,
 }
 
+// The ones that are of a text, and the blanks up to each one.
+#[derive(Default)]
+struct Neighbours {
+    stands: BTreeSet<(usize, usize, As)>,
+    blanks: BTreeSet<(usize, usize)>,
+}
+
 impl Beside {
     // Of two patterns that say what a node stands for, the later comes after.
     fn put(&mut self, from: usize, to: usize, kind: As) {
@@ -293,17 +300,16 @@ impl Beside {
 
     // The ones that are of a text, those it goes on into and those that go on into it, and the blanks there
     // are between them, which many grammars give to nobody.
-    fn of(&self, ranges: &[Range], text: &Rope) -> (BTreeSet<(usize, usize, As)>, BTreeSet<(usize, usize)>) {
-        let mut found = BTreeSet::new();
-        let mut blanks = BTreeSet::new();
+    fn of(&self, ranges: &[Range], text: &Rope) -> Neighbours {
+        let mut found = Neighbours::default();
 
         for range in ranges {
             let mut at = range.end_byte;
             let mut next = text::after_blanks(text, at);
 
             while let Some(&(to, kind)) = self.by_start.get(&next) {
-                found.insert((next, to, kind));
-                blanks.insert((at, next));
+                found.stands.insert((next, to, kind));
+                found.blanks.insert((at, next));
                 at = to;
                 next = text::after_blanks(text, at);
             }
@@ -312,8 +318,8 @@ impl Beside {
             next = text::before_blanks(text, at);
 
             while let Some(&(from, kind)) = self.by_end.get(&next) {
-                found.insert((from, next, kind));
-                blanks.insert((next, at));
+                found.stands.insert((from, next, kind));
+                found.blanks.insert((next, at));
                 at = from;
                 next = text::before_blanks(text, at);
 
@@ -323,7 +329,7 @@ impl Beside {
             }
         }
 
-        (found, blanks)
+        found
     }
 }
 
