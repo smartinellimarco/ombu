@@ -30,3 +30,13 @@
 
 ; What is put in reads as a word
 (interpolation) @injection.word
+
+; What a macro writes is Crystal, and the ones of a definition are one text
+((macro_content) @injection.content
+  (#set! injection.language "crystal")
+  (#set! injection.combined "macro_def"))
+
+[
+  (macro_expression)
+  (macro_var)
+] @injection.word

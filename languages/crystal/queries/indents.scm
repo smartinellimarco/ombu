@@ -18,7 +18,12 @@
   (if)
   (index_call)
   (lib_def)
+  (macro_begin)
   (macro_def)
+  (macro_for)
+  (macro_if)
+  (macro_unless)
+  (macro_verbatim)
   (method_def)
   (module_def)
   (named_tuple)
@@ -53,6 +58,16 @@
 
 (in
   "in" @outdent)
+
+[
+  (macro_else)
+  (macro_elsif)
+] @outdent
+
+(_
+  "{%" @outdent
+  .
+  "end")
 
 ; What is left open
 (ERROR
