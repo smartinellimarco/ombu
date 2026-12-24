@@ -1,0 +1,12 @@
+/** @param {{ a: (b: C) => Promise<void>, d: Array<{ e: f }>, g: h[], [i: string]: j[k][] }} l */
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+                 ^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+                  ^^^^ @parameter.around
+                  ^^^^ @parameter.inside
+                                          ^^^^^^^^^^^^^^^^^^^ @entry.around
+                                             ^^^^^^^^^^^^^^^ @entry.inside
+                                                     ^^^^ @entry.around
+                                                        ^ @entry.inside
+                                                              ^^^^^^^ @entry.around
+                                                                 ^^^ @entry.inside
+                                                                      ^^^^^^^^^^^^^^^^^^^ @entry.around

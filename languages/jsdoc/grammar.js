@@ -251,12 +251,13 @@ module.exports = grammar({
         prec(5, seq($._simple_type, token.immediate(choice("?", "!")))),
       ),
 
-    array_type: $ => prec(5, seq($._simple_type, token.immediate("["), "]")),
+    array_type: $ => prec(5, seq($._simple_type, token.immediate(prec(1, "[")), "]")),
 
-    index_type: $ => prec(5, seq($._simple_type, token.immediate("["), $._type, "]")),
+    index_type: $ => prec(5, seq($._simple_type, token.immediate(prec(1, "[")), $._type, "]")),
 
+    // In an object, `<` and `[` start a member too when they aren't beside the type
     generic_type: $ =>
-      prec(5, seq(choice($.named_type, $.import_type), token.immediate(/\.?</), list($._type), ">")),
+      prec(5, seq(choice($.named_type, $.import_type), token.immediate(prec(1, /\.?</)), list($._type), ">")),
 
     // import("a").b
     import_type: $ =>
