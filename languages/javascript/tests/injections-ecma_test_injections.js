@@ -3,7 +3,7 @@ html`<p></p>`;
 html(`<p></p>`);
       ^ @html
 svg`<p></p>`;
-      ^ @xml
+      ^ @html
 svg(`<p></p>`);
       ^ @javascript
 
@@ -12,9 +12,9 @@ html`<div>${body}</div>`;
                   ^ @html
 
 css`color: ${color};`;
-    ^ @styled
+    ^ @css
 
 // content after a substitution is part of the injected document
 `#graphql query B { b ${frag} c }`;
           ^ @comment
-                              ^ @javascript
+                              ^ @comment

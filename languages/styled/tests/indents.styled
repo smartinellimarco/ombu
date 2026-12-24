@@ -1,9 +1,0 @@
-display: flex;
-&:hover {
-  color: red;
-}
-@media (min-width: 100px) {
-  &:hover {
-    color: blue;
-  }
-}

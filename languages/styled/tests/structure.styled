@@ -1,8 +1,0 @@
-&:hover {
-^ @fold +2
-  color: red;
-}
-@media (min-width: 100px) {
-^ @fold +2
-  color: blue;
-}

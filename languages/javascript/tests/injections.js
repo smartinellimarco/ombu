@@ -18,10 +18,10 @@ gql`query { a }`;
 graphql("query { a }");
          ^^^^^ @graphql
 styled.div`color: ${ x };`;
-           ^^^^^ @styled
+           ^^^^^ @css
                      ^ @javascript
 styled(A).attrs({})`color: red;`;
-                    ^^^^^ @styled
+                    ^^^^^ @css
 a.innerHTML = "<p></p>";
                 ^ @html
 a.querySelector("p.a");
@@ -31,3 +31,20 @@ a.querySelector("p.a");
                                             ^ @css
 <style jsx>{`p { color: red }`}</style>;
              ^ @css
+css`
+  ${ mixin }
+     ^^^^^ @javascript
+  &:hover { width: ${ w }px; ${ other }; }
+  ^ @css
+                      ^ @javascript
+                         ^^ @css
+                                ^^^^^ @javascript
+`;
+sql("a = \"b\"\nor c");
+      ^ @sql
+           ^ @sql
+                ^^ @sql
+svg`<path d=${ x }></path>`;
+     ^^^^ @html
+               ^ @javascript
+                    ^^^^ @html

@@ -6,9 +6,7 @@
     name: (identifier) @_name)
   (jsx_expression
     (template_string
-      [
-          (string_fragment) @injection.content
-          (template_substitution)
-        ]+)))
+      (string_fragment) @injection.content)))
   (#eq? @_name "style")
-  (#set! injection.language "css"))
+  (#set! injection.language "css")
+  (#set! injection.combined "parent"))

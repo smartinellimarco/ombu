@@ -18,15 +18,22 @@
       property: (property_identifier) @injection.language)
   ]
   arguments: (template_string
-    [
-      (string_fragment) @injection.content
-      (template_substitution)
-    ]+))
+    (string_fragment) @injection.content))
   (#any-of? @injection.language
     "bash" "glsl" "graphql" "html" "javascript" "js" "json" "jsx" "markdown" "md" "python" "sh"
-    "sql" "svg" "ts" "typescript" "wgsl" "yaml"))
+    "sql" "ts" "typescript" "wgsl" "yaml")
+  (#set! injection.combined "parent"))
 
-; sql(`...`)
+; svg`...` is what goes in the `<svg>` of a page, where a value has quotes or doesn't
+((call_expression
+  function: (identifier) @_tag
+  arguments: (template_string
+    (string_fragment) @injection.content))
+  (#eq? @_tag "svg")
+  (#set! injection.language "html")
+  (#set! injection.combined "parent"))
+
+; sql(`...`), sql("...")
 ((call_expression
   function: [
     (identifier) @injection.language
@@ -35,23 +42,23 @@
   ]
   arguments: (arguments
     .
-    (template_string
-      [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+)))
-  (#any-of? @injection.language "css" "graphql" "html" "sql"))
+    [
+      (string
+        (string_fragment) @injection.content)
+      (template_string
+        (string_fragment) @injection.content)
+    ]))
+  (#any-of? @injection.language "css" "graphql" "html" "sql")
+  (#set! injection.combined "parent"))
 
 ; /* html */ `...`: a comment names it
 ((comment) @injection.language
   .
   (template_string
-    [
-      (string_fragment) @injection.content
-      (template_substitution)
-    ]+)
+    (string_fragment) @injection.content)
   (#match? @injection.language "^/\\*\\s*\\w+\\s*\\*/$")
-  (#offset! @injection.language 0 2 0 -2))
+  (#offset! @injection.language 0 2 0 -2)
+  (#set! injection.combined "parent"))
 
 ; $`...`, of zx, Bun and execa
 ((call_expression
@@ -61,67 +68,55 @@
       property: (property_identifier) @_tag)
   ]
   arguments: (template_string
-    [
-      (string_fragment) @injection.content
-      (template_substitution)
-    ]+))
+    (string_fragment) @injection.content))
   (#eq? @_tag "$")
-  (#set! injection.language "bash"))
+  (#set! injection.language "bash")
+  (#set! injection.combined "parent"))
 
 ((call_expression
   function: (identifier) @_tag
   arguments: [
     (template_string
+      (string_fragment) @injection.content)
+    (arguments
+      .
       [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+)
-    (arguments
-      .
-      (template_string
-        [
-          (string_fragment) @injection.content
-          (template_substitution)
-        ]+))
-    (arguments
-      .
-      (string
-        (string_fragment) @injection.content))
+        (string
+          (string_fragment) @injection.content)
+        (template_string
+          (string_fragment) @injection.content)
+      ])
   ])
-  (#any-of? @_tag "gql" "graphql")
-  (#set! injection.language "graphql"))
+  (#eq? @_tag "gql")
+  (#set! injection.language "graphql")
+  (#set! injection.combined "parent"))
 
 ([
   (string
     (string_fragment) @injection.content)
   (template_string
-    .
     (string_fragment) @injection.content)
-]
-  (#match? @injection.content "^\\s*#graphql")
-  (#set! injection.language "graphql"))
+] @_string
+  (#match? @_string "^.\\s*#graphql")
+  (#set! injection.language "graphql")
+  (#set! injection.combined "parent"))
 
 ((call_expression
   function: (identifier) @_tag
   arguments: (template_string
-    [
-      (string_fragment) @injection.content
-      (template_substitution)
-    ]+))
+    (string_fragment) @injection.content))
   (#eq? @_tag "hbs")
-  (#set! injection.language "handlebars"))
+  (#set! injection.language "handlebars")
+  (#set! injection.combined "parent"))
 
 ; styled-components and emotion: css`...`, styled.a`...`, styled(A).attrs(...)`...`
 ((call_expression
   function: (_) @_tag
   arguments: (template_string
-    [
-      (string_fragment) @injection.content
-      (template_substitution)
-    ]+))
+    (string_fragment) @injection.content))
   (#match? @_tag "^(createGlobalStyle|css|injectGlobal|keyframes|styled)\\b")
-  (#set! injection.language "styled")
-  (#set! injection.include-children))
+  (#set! injection.language "css")
+  (#set! injection.combined "parent"))
 
 ; element.innerHTML = "..."
 ((assignment_expression
@@ -131,13 +126,11 @@
     (string
       (string_fragment) @injection.content)
     (template_string
-      [
-        (string_fragment) @injection.content
-        (template_substitution)
-      ]+)
+      (string_fragment) @injection.content)
   ])
   (#any-of? @_name "innerHTML" "outerHTML")
-  (#set! injection.language "html"))
+  (#set! injection.language "html")
+  (#set! injection.combined "parent"))
 
 ; document.querySelector("...")
 ((call_expression
@@ -148,7 +141,8 @@
     (string
       (string_fragment) @injection.content)))
   (#any-of? @_name "closest" "matches" "querySelector" "querySelectorAll")
-  (#set! injection.language "css"))
+  (#set! injection.language "css")
+  (#set! injection.combined "parent"))
 
 ; @Component({ template: `...`, styles: [`...`] })
 ((decorator
@@ -162,14 +156,12 @@
             (string
               (string_fragment) @injection.content)
             (template_string
-              [
-                (string_fragment) @injection.content
-                (template_substitution)
-              ]+)
+              (string_fragment) @injection.content)
           ])))))
   (#eq? @_name "Component")
   (#eq? @_key "template")
-  (#set! injection.language "angular"))
+  (#set! injection.language "angular")
+  (#set! injection.combined "parent"))
 
 ((decorator
   (call_expression
@@ -182,25 +174,52 @@
             (string
               (string_fragment) @injection.content)
             (template_string
-              [
-                (string_fragment) @injection.content
-                (template_substitution)
-              ]+)
+              (string_fragment) @injection.content)
             (array
               [
                 (string
                   (string_fragment) @injection.content)
                 (template_string
-                  [
-                    (string_fragment) @injection.content
-                    (template_substitution)
-                  ]+)
+                  (string_fragment) @injection.content)
               ])
           ])))))
   (#eq? @_name "Component")
   (#eq? @_key "styles")
-  (#set! injection.language "css"))
+  (#set! injection.language "css")
+  (#set! injection.combined "parent"))
 
 ; `\"` is a `"` in what is of another language
 ((escape_sequence) @injection.escape
   (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))
+
+; and a `\n` breaks its line
+((escape_sequence) @injection.break
+  (#match? @injection.break "^\\\\[nr]$"))
+
+; What is put in reads as a word
+(template_substitution) @injection.word
+
+; and a whole line of CSS is only a break: ${mixin}
+((call_expression
+  function: (_) @_tag
+  arguments: (template_string
+    .
+    "`"
+    .
+    (template_substitution) @injection.break
+    .
+    (string_fragment) @_after))
+  (#match? @_tag "^(createGlobalStyle|css|injectGlobal|keyframes|styled)\\b")
+  (#match? @_after "^[ \t]*\n"))
+
+((call_expression
+  function: (_) @_tag
+  arguments: (template_string
+    (string_fragment) @_before
+    .
+    (template_substitution) @injection.break
+    .
+    (string_fragment) @_after))
+  (#match? @_tag "^(createGlobalStyle|css|injectGlobal|keyframes|styled)\\b")
+  (#match? @_before "(^|[;{}]|\\*/)\\s*$")
+  (#match? @_after "^[ \t]*\n"))
