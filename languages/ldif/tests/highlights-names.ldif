@@ -1,27 +1,106 @@
+version: 1
+^^^^^^^ @keyword
+         ^ @constant.numeric.integer
+
 # c
 ^^^ @comment.line
-dn: cn=Bab Jensen,dc=example\,x
-^^^ @keyword
+dn: cn=Bab Jensen+uid="a, b",dc=example\,x
+^^ @keyword
     ^^ @variable.other.member
       ^ @operator
        ^^^^^^^^^^ @string
-                 ^ @punctuation.delimiter
-                            ^^ @constant.character.escape
+                 ^ @operator
+                  ^^^ @variable.other.member
+                     ^ @operator
+                      ^^^^^^ @string
+                             ^^ @variable.other.member
+                               ^ @operator
+                                ^^^^^^^ @string
+                                       ^^ @constant.character.escape
+                                         ^ @string
+objectClass: person
+^^^^^^^^^^^ @variable.other.member
+             ^^^^^^ @type
+telephonenumber: +1 408 555 1212
+^^^^^^^^^^^^^^^ @variable.other.member
+                 ^^^^^^^^^^^^^^^ @string
+cn;lang-es: a long value that
+^^ @variable.other.member
+   ^^^^^^^ @attribute
+            ^^^^^^^^^^^^^^^^^ @string
+  goes on here
+  ^^^^^^^^^^^^ @string
+2.5.4.3: 12
+^^^^^^^ @variable.other.member
+         ^^ @constant.numeric.integer
+description:
+^^^^^^^^^^^ @variable.other.member
+photo:: aGVsbG8K
+^^^^^ @variable.other.member
+        ^^^^^^^^ @string.special
+ aGVsbG8K
+ ^^^^^^^^ @string.special
+more:< file:///a/b
+^^^^ @variable.other.member
+       ^^^^^^^^^^^ @string.special.url
+ok: TRUE
+^^ @variable.other.member
+    ^^^^ @constant.builtin.boolean
+
+dn: ${suffix}
+^^ @keyword
+    ^^^^^^^^^ @string
 changetype: modify
-^^^^^^^^^^^ @keyword
+^^^^^^^^^^ @keyword
             ^^^^^^ @constant.builtin
 add: mail
-^^^^ @keyword
+^^^ @keyword
      ^^^^ @variable.other.member
 mail: abc
-    ^ @punctuation.delimiter
+^^^^ @variable.other.member
+      ^^^ @string
 -
-^ @punctuation.delimiter
 replace: sn;lang;x
-           ^ @punctuation.delimiter
+^^^^^^^ @keyword
+         ^^ @variable.other.member
             ^^^^ @attribute
+                 ^ @attribute
 sn: b
+^^ @variable.other.member
+    ^ @string
 -
-dn: cn=y
-changetype: delete
+
+DN:: ZGM9YQ==
+^^ @keyword
+     ^^^^^^^^ @string.special
+changeType: delete
+^^^^^^^^^^ @keyword
             ^^^^^^ @constant.builtin
+
+dn: cn=y,dc=b
+^^ @keyword
+    ^^ @variable.other.member
+      ^ @operator
+       ^ @string
+         ^^ @variable.other.member
+           ^ @operator
+            ^ @string
+control: 1.2.840 true
+^^^^^^^ @keyword
+         ^^^^^^^^^^^^ @string
+changetype: modrdn
+^^^^^^^^^^ @keyword
+            ^^^^^^ @constant.builtin
+newrdn: cn=z
+^^^^^^ @keyword
+        ^^ @variable.other.member
+          ^ @operator
+           ^ @string
+deleteoldrdn: 1
+^^^^^^^^^^^^ @keyword
+              ^ @constant.numeric.integer
+newsuperior: dc=c
+^^^^^^^^^^^ @keyword
+             ^^ @variable.other.member
+               ^ @operator
+                ^ @string

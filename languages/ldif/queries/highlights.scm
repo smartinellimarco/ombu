@@ -1,61 +1,68 @@
-; From Helix (MPL-2.0).
-
-; The attributes of a record, and of its name
-(attributeType) @variable.other.member
-
-(ldap_oid) @constant.numeric.integer
-
-(options
-  (identifier) @attribute)
+(attribute_type) @variable.other.member
 
 (option) @attribute
 
 [
-  (distinguishedName)
-  (string)
+  (distinguished_name)
+  (value)
 ] @string
 
-(attributeTypeAndValue
-  (attributeType) @variable.other.member)
+((attribute
+  value: (value) @constant.numeric.integer)
+  (#match? @constant.numeric.integer "^-?[0-9]+$"))
 
-(value_spec) @string
+((attribute
+  value: (value) @constant.builtin.boolean)
+  (#any-of? @constant.builtin.boolean "FALSE" "TRUE"))
 
-(base64_string) @string.special
+; objectClass: person
+((attribute
+  name: (attribute_type) @_name
+  value: (value) @type)
+  (#match? @_name "^[oO]bject[cC]lass$"))
+
+(base64) @string.special
 
 (url) @string.special.url
 
-(pair) @constant.character.escape
+(escape_sequence) @constant.character.escape
 
 ; What a record says to do
 [
-  "add:"
-  "changetype:"
-  "delete:"
-  "dn:"
-  "newrdn:"
-  "replace:"
+  "DN"
+  "changeType"
+  "changetype"
+  "dn"
+  "increment"
+  "newRDN"
+  "newSuperior"
+  "newrdn"
+  "newsuperior"
+  "replace"
 ] @keyword
 
-[
-  "add"
-  "delete"
-  "moddn"
-  "modify"
-  "modrdn"
-] @constant.builtin
+(modification
+  operation: _ @keyword)
 
-; Signs
+((attribute
+  name: (attribute_type) @keyword)
+  (#any-of? @keyword "control" "deleteoldrdn" "deleteOldRDN" "include" "version"))
+
+(change_type
+  type: _ @constant.builtin)
+
 [
-  "="
   "+"
+  "="
 ] @operator
 
 [
   ","
   "-"
   ":"
+  "::"
+  ":<"
   ";"
-  "<"
 ] @punctuation.delimiter
 
 (comment) @comment.line

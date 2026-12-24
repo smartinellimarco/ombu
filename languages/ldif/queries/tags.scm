@@ -1,3 +1,3 @@
-(ldif_change_record
-  (dn_spec
-    (distinguishedName) @name)) @definition.module
+(record
+  (name
+    (distinguished_name) @name)) @definition.module

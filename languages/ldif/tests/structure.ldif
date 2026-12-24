@@ -13,4 +13,6 @@ changetype: modify
 add: mail
 ^ @entry.around +2
 mail: abc
+^^^^^^^^^ @entry.around
+      ^^^ @entry.inside
 -

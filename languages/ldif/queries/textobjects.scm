@@ -1,10 +1,21 @@
-(ldif_change_record
-  (changerecord) @class.inside) @class.around
+(record) @class.around
 
-(attributeTypeAndValue
-  (string) @entry.inside) @entry.around
+(record
+  (name)
+  .
+  (_)+ @class.inside)
 
-(mod_spec) @entry.around
+[
+  (attribute)
+  (modification)
+  (name_part)
+] @entry.around
+
+(attribute
+  value: _ @entry.inside)
+
+(name_part
+  value: _ @entry.inside)
 
 (comment) @comment.inside
 
