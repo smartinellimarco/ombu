@@ -59,6 +59,9 @@
 (field_access_expr
   (identifier) @variable.other.member)
 
+(accessor_function
+  (identifier) @variable.other.member)
+
 (tuple_access_expr
   index: (int) @variable.other.member)
 
@@ -78,6 +81,10 @@
   root: _ @punctuation.delimiter)
 
 ((identifier_pattern
+  (identifier) @variable.parameter)
+  (#has-ancestor? @variable.parameter "argument_patterns"))
+
+((as_pattern
   (identifier) @variable.parameter)
   (#has-ancestor? @variable.parameter "argument_patterns"))
 
@@ -161,6 +168,12 @@
   caller: (field_access_expr
     (identifier) @function.method))
 
+(record_expr
+  (variable_expr
+    (identifier) @function)
+  .
+  "<-")
+
 ; Literals
 
 [
@@ -194,6 +207,7 @@
   [
     "$("
     "${"
+    "\\("
     ")"
     "}"
   ] @punctuation.special)

@@ -9,6 +9,8 @@ enum Token {
   INDENT,
   DEDENT,
   APPLY,
+  APPLY_TYPE,
+  CONSTRAINT,
   HEADER_END,
   ELSE_IF,
   TYPE_COMMA,
@@ -17,6 +19,8 @@ enum Token {
 };
 
 typedef Array(uint16_t) Indents;
+
+enum Rest { NOTHING, BRANCH, DECLARATION };
 
 static bool is_blank(int32_t c) { return c == ' ' || c == '\t' || c == '\r' || c == '\f'; }
 
@@ -76,8 +80,70 @@ static bool has_header_word(TSLexer *lexer) {
   return false;
 }
 
-// The argument of `f a` goes after a space, in the same line. In `if a b` it isn't one.
-static bool scan_apply(TSLexer *lexer, bool in_header) {
+// a.Showable : where [a.show : a -> Str]
+static bool scan_constraint(TSLexer *lexer) {
+  while (is_letter(lexer->lookahead) || is_digit(lexer->lookahead)) {
+    lexer->advance(lexer, false);
+  }
+
+  if (lexer->lookahead != '.') {
+    return false;
+  }
+
+  lexer->advance(lexer, false);
+
+  return lexer->lookahead >= 'A' && lexer->lookahead <= 'Z';
+}
+
+static void skip_quoted(TSLexer *lexer, int32_t quote) {
+  while (!lexer->eof(lexer) && lexer->lookahead != '\n' && lexer->lookahead != quote) {
+    if (lexer->lookahead == '\\') {
+      lexer->advance(lexer, false);
+    }
+
+    lexer->advance(lexer, false);
+  }
+
+  if (lexer->lookahead == quote) {
+    lexer->advance(lexer, false);
+  }
+}
+
+// What the rest of the line says it is, out of its brackets: `=>` starts a branch in `{ A => b C => d }`, and `:` and
+// `=` a declaration.
+static enum Rest read_rest(TSLexer *lexer) {
+  unsigned depth = 0;
+  int32_t before = ' ';
+
+  while (!lexer->eof(lexer) && lexer->lookahead != '\n') {
+    int32_t c = lexer->lookahead;
+
+    lexer->advance(lexer, false);
+
+    if (c == '"' || c == '\'') {
+      skip_quoted(lexer, c);
+    } else if (c == '(' || c == '[' || c == '{') {
+      depth++;
+    } else if (depth > 0) {
+      depth -= c == ')' || c == ']' || c == '}';
+    } else if (c == ')' || c == ']' || c == '}' || c == ',') {
+      return NOTHING;
+    } else if (c == '=' && lexer->lookahead == '>') {
+      return BRANCH;
+    } else if (c == ':' || (c == '=' && lexer->lookahead != '=' && strchr("=<>!", (char)before) == NULL)) {
+      return DECLARATION;
+    }
+
+    before = c > 127 ? 'a' : c;
+  }
+
+  return NOTHING;
+}
+
+// The argument of `f a`, and the one of the type `List a`, that can go in a line below. A statement that starts with
+// `A b` is a type when it ends up being a declaration.
+static bool scan_apply(TSLexer *lexer, const bool *valid, bool has_line) {
+  bool is_type = valid[APPLY_TYPE];
   int32_t first = lexer->lookahead;
 
   if (is_letter(first)) {
@@ -88,11 +154,44 @@ static bool scan_apply(TSLexer *lexer, bool in_header) {
     if (is_keyword(word)) {
       return false;
     }
-  } else if (!is_digit(first) && (first == 0 || first > 127 || strchr("\"'([{\\@$", (char)first) == NULL)) {
+
+    while (lexer->lookahead == '.') {
+      lexer->advance(lexer, false);
+      read_word(lexer, word);
+    }
+
+    if (has_line && lexer->lookahead == '(') {
+      return false;
+    }
+  } else if (first == '.') {
+    lexer->advance(lexer, false);
+    is_type = false;
+
+    if (!is_letter(lexer->lookahead)) {
+      return false;
+    }
+  } else if (is_digit(first) || (first > 0 && first <= 127 && strchr("\"'\\@$", (char)first) != NULL)) {
+    is_type = false;
+  } else if (first == '*') {
+    lexer->result_symbol = APPLY_TYPE;
+    return is_type && !valid[APPLY];
+  } else if (first == 0 || first > 127 || strchr("([{", (char)first) == NULL) {
     return false;
   }
 
-  return !in_header || has_header_word(lexer);
+  if (valid[HEADER_END] && !is_type) {
+    return has_header_word(lexer);
+  }
+
+  enum Rest rest = read_rest(lexer);
+
+  if (valid[APPLY] && !has_line && !(is_type && rest == DECLARATION)) {
+    return rest != BRANCH;
+  }
+
+  lexer->result_symbol = APPLY_TYPE;
+
+  return is_type && !(has_line && rest == DECLARATION);
 }
 
 static bool scan_else_if(TSLexer *lexer) {
@@ -225,10 +324,16 @@ bool tree_sitter_roc_external_scanner_scan(void *payload, TSLexer *lexer, const 
     return scan_type_comma(lexer);
   }
 
-  if (valid[APPLY] && has_space && !has_line) {
+  if (has_line ? valid[APPLY_TYPE] && column > around : has_space && (valid[APPLY] || valid[APPLY_TYPE])) {
     lexer->result_symbol = APPLY;
 
-    return scan_apply(lexer, valid[HEADER_END]);
+    return scan_apply(lexer, valid, has_line);
+  }
+
+  if (valid[CONSTRAINT] && c >= 'a' && c <= 'z') {
+    lexer->result_symbol = CONSTRAINT;
+
+    return scan_constraint(lexer);
   }
 
   return false;

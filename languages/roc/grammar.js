@@ -4,6 +4,11 @@
 
 const list = (rule) => seq(rule, repeat(seq(",", rule)), optional(","));
 
+const SUFFIXED = /[0-9][0-9_]*(\.[0-9][0-9_]*)?([iu](8|16|32|64|128)|f32|f64|dec|nat)/;
+
+// Each of the two languages uses the word of the other as a name
+const named = ($, rule) => choice(rule, $._word_of_the_other);
+
 module.exports = grammar(upstream, {
   name: "roc",
 
@@ -12,6 +17,8 @@ module.exports = grammar(upstream, {
     $._indent,
     $._dedent,
     $._apply,
+    $._apply_type,
+    $._constraint,
     $._header_end,
     $._else_if_start,
     $._record_function_param_comma,
@@ -22,6 +29,9 @@ module.exports = grammar(upstream, {
   extras: $ => [/[\s\ufeff\u2060\u200b]/, $.line_comment, $.doc_comment],
 
   conflicts: ($, original) => original.concat([
+      [$.spread_pattern, $.long_identifier],
+      [$._tuple_body, $.line],
+      [$.function_type, $.static_dispatch],
     [$.record_field_expr, $.long_identifier],
     [$.disjunct_pattern, $._pattern_args],
     [$.record_field_expr, $.record_field_pattern, $.long_identifier],
@@ -29,7 +39,7 @@ module.exports = grammar(upstream, {
   ]),
 
   rules: {
-    _header: ($, original) => choice(original, $.interface_header, $.old_app_header),
+    _header: ($, original) => choice(original, $.interface_header, $.old_app_header, $.old_package_header),
 
     interface_header: $ => seq("interface", $.import_ident, "exposes", $.module_exposes, optional($.imports)),
 
@@ -37,18 +47,22 @@ module.exports = grammar(upstream, {
     old_app_header: $ =>
       seq("app", alias($.string, $.name), optional(seq("packages", $.packages_list)), optional($.imports), $.provides),
 
+    // package "hello" exposes [Greeting] packages {}
+    old_package_header: $ =>
+      seq("package", alias($.string, $.name), "exposes", $.module_exposes, "packages", $.packages_list),
+
     imports: $ => seq("imports", "[", optional(list(seq($.import_ident, optional(seq(".", $.imported_names))))), "]"),
 
     imported_names: $ => seq("{", list($.ident), "}"),
 
     _module_elem: ($, original) => {
       original.members[original.members.findIndex((it) => it.name === "expr_body")] = alias($.line, $.expr_body);
-      return original;
+      return choice(original, $.constraint_def);
     },
 
     line: $ => $._expr_inner,
 
-    parenthesized_expr: $ => seq("(", field("expression", alias($.line, $.expr_body)), ")"),
+    parenthesized_expr: $ => seq("(", field("expression", alias($.line, $.expr_body)), optional(","), ")"),
 
     // A body in the lines below is a block, and one in the same line an expression.
     expr_body: $ => $._body,
@@ -83,7 +97,25 @@ module.exports = grammar(upstream, {
 
     apply_expr: $ => prec.left(5, seq(field("caller", $._postfix_expr), repeat1(seq($._apply, field("args", $._postfix_expr))))),
 
-    _primary_expr: ($, original) => choice(original, $.when_expr),
+    _primary_expr: ($, original) => choice(original, $.when_expr, $.accessor_function),
+
+    _word_of_the_other: $ => choice(alias("match", $.identifier), alias("when", $.identifier)),
+
+    // List.map a .name
+    accessor_function: $ => seq(".", alias(token.immediate(/[\p{Ll}][\p{XID_Continue}]*!?/), $.identifier)),
+
+    // (-1, a)
+    tuple_expr: ($, original) =>
+      choice(
+        original,
+        seq(
+          "(",
+          field("expr", alias($._parenthesized_negative_value, $.prefixed_expression)),
+          ",",
+          list(field("expr", $._expr_inner)),
+          ")",
+        ),
+      ),
 
     anon_fun_expr: ($, original) =>
       choice(
@@ -175,7 +207,7 @@ module.exports = grammar(upstream, {
 
     // List a
     _apply_type_args: ($, original) =>
-      choice(original, prec.right(repeat1(seq($._apply, field("type_args", $._type_argument))))),
+      choice(original, prec.right(repeat1(seq($._apply_type, field("type_args", $._type_argument))))),
 
     _type_argument: $ =>
       choice(
@@ -189,27 +221,83 @@ module.exports = grammar(upstream, {
         $.tuple_type,
       ),
 
-    // where [a.Json.Parseable(b)]
-    static_dispatch: ($, original) => choice(original, seq($.bound_variable, ".", $.apply_type)),
+    // where [a.Json.Parseable(b)], where [a.b : C]
+    static_dispatch: $ =>
+      choice(seq($.static_dispatch_target, ":", $._non_atomic_type), seq($.bound_variable, ".", $.apply_type)),
+
+    // a.Showable : where [a.to_str : a -> Str]
+    constraint_def: $ =>
+      seq(
+        $._constraint,
+        alias($._lower_identifier, $.bound_variable),
+        ".",
+        $.apply_type,
+        ":",
+        alias("where", $.where),
+        $.static_dispatch_list,
+      ),
+
+    // [A]b, { a : B }*
+    tags_type: ($, original) => seq(original, optional($._extension)),
+
+    record_type: ($, original) => seq(original, optional($._extension)),
+
+    _extension: $ =>
+      choice(token.immediate("*"), alias(token.immediate(/_*[\p{Ll}][\p{XID_Continue}]*/), $.bound_variable)),
+
+    // when : A, B -> C
+    annotation_pre_colon: ($, original) => seq(optional("var"), named($, original)),
+
+    _assignment_pattern: ($, original) =>
+      choice(original, alias($._word_of_the_other, $.identifier_pattern)),
+
+    ident: ($, original) => named($, original),
+
+    // package [A.B] {}
+    provides_list: $ => seq("[", optional(list(choice($.identifier, $._module_path))), "]"),
+
+    _module_path: $ => seq($.module, repeat(seq(token.immediate("."), $.module))),
+
+    // |{ a } as b|
+    _pattern_args: $ => list(choice($._atomic_pattern, $.as_pattern)),
+
+    // for (var $a) in b
+    paren_pattern: $ => seq("(", choice($._pattern, $.mutable_pattern), ")"),
 
     // { a } = b, { a ?? "" }
     record_field_pattern: $ =>
       choice(
         prec.right(3, $.field_name),
-        seq($.field_name, ":", $._atomic_pattern),
-        seq($.field_name, alias("??", $.default_value), $._expr_inner),
+        seq($.field_name, ":", choice($._atomic_pattern, $.as_pattern)),
+        seq($.field_name, alias(choice("??", "?"), $.default_value), $._expr_inner),
       ),
 
-    // { a, b }, and `{ a }` is a block
+    // { a, b }, and `{ a }` is a block. The targets of a platform have files for names
     record_field_expr: $ =>
       choice(
         prec.dynamic(-1, prec.right(3, $.field_name)),
-        prec.right(seq($.field_name, ":", choice($.expr_body, alias("_", $.unset_record_field)))),
+        prec.right(seq(choice($.field_name, $.string), ":", choice($.expr_body, alias("_", $.unset_record_field)))),
       ),
 
-    // { a ?? Str }
+    spread_pattern: $ => prec.right(3, seq("..", optional(choice(seq("as", $.identifier), $.identifier)))),
+
+    // requires { a : B, C -> D, e : F }
+    typed_ident: ($, original) =>
+      choice(original, seq($.identifier, ":", alias($.record_function_type, $.function_type))),
+
+    // a -> ()
+    _function_type_result: ($, original) =>
+      choice(original, seq(choice($.arrow, $.fat_arrow), alias($._unit_type, $.tuple_type))),
+
+    _unit_type: _ => seq("(", ")"),
+
+    // { a ?? Str }, { a? : Str }
     record_field_type: ($, original) =>
-      choice(original, seq($._record_type_field_name, alias("??", $.default_value), $._type_annotation)),
+      choice(
+        original,
+        seq($._record_type_field_name, alias(choice("??", "?"), $.default_value), $._type_annotation),
+        seq($._record_type_field_name, alias(token.immediate("?"), $.optional_field), ":", $._type_annotation),
+      ),
 
     import_path: $ =>
       seq(
@@ -228,8 +316,12 @@ module.exports = grammar(upstream, {
 
     platform_ref: ($, original) => choice(original, seq($.identifier, ":", "platform", $.identifier)),
 
-    // Token := U64 implements [Eq]
-    nominal_type_def: ($, original) => seq(original, optional(seq("implements", $.tags_type))),
+    // Token := U64 implements [Eq, Encoding { encode: toBytes }]
+    nominal_type_def: ($, original) => seq(original, optional($.implements_clause)),
+
+    implements_clause: $ => seq("implements", $.implements_list),
+
+    implements_list: $ => seq("[", optional(list(seq($.concrete_type, optional($.record_expr)))), "]"),
 
     // a -> b where a implements Eq & Hash
     where_implements: ($, original) =>
@@ -247,16 +339,44 @@ module.exports = grammar(upstream, {
 
     ability: $ => seq($.bound_variable, "implements", $.concrete_type, repeat(seq("&", $.concrete_type))),
 
-    // { a & b: 1 }
-    _record_expr_fields: ($, original) => seq(optional(seq($._variable_expr, "&")), original),
+    // { a & b: 1 }, { a <- b: 1 }
+    _record_expr_fields: ($, original) => seq(optional(seq($._variable_expr, choice("&", "<-"))), original),
 
     // @Token
     _upper_identifier: _ => /@?[\p{Lu}][\p{XID_Continue}]*/,
 
-    // """a"""
-    string: ($, original) =>
+    // 1.5dec, and 5u8 of the first language
+    number_with_suffix: ($, original) => choice(original, SUFFIXED),
+
+    negative_number: ($, original) => choice(original, alias(token(seq("-", SUFFIXED)), $.number_with_suffix)),
+
+    // Ui.when(a, b)
+    function_call_pnc_expr: ($, original) =>
       choice(
         original,
+        seq(
+          field("caller", alias("when", $.identifier)),
+          token.immediate("("),
+          optional(field("args", $._expression_args)),
+          ")",
+        ),
+      ),
+
+    // """a"""
+    string: $ =>
+      choice(
+        seq(
+          '"',
+          repeat(
+            choice(
+              token.immediate(prec(0, /[^\n\\"]/)),
+              token.immediate("$"),
+              $.interpolation_char,
+              $.escape_char,
+            ),
+          ),
+          '"',
+        ),
         seq(
           '"""',
           repeat(
@@ -274,6 +394,7 @@ module.exports = grammar(upstream, {
 
     escape_char: _ => token.immediate(/\\([\\"'ntbrafv]|\$\{?|u\([0-9A-Fa-f]{1,8}\))/),
 
-    interpolation_char: ($, original) => choice(original, seq(token.immediate("$("), $._expr_inner, ")")),
+    interpolation_char: ($, original) =>
+      choice(original, seq(choice(token.immediate("$("), token.immediate("\\(")), $._expr_inner, ")")),
   },
 });

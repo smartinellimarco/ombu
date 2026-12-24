@@ -27,7 +27,7 @@ Token := U64 implements [Eq]
       ^^ @operator
          ^^^ @type.builtin
              ^^^^^^^^^^ @keyword
-                         ^^ @type.enum.variant
+                         ^^ @type
 
 area : Shape, List U8 -> Result F64 [Empty]
 ^^^^ @function

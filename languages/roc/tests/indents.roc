@@ -89,3 +89,7 @@ old = \input, start ->
 				1
 			else
 				start
+
+expect
+	total = old [1, 2]
+	total == 3

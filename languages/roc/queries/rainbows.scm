@@ -4,6 +4,7 @@
   (exposing)
   (function_call_pnc_expr)
   (function_type "(")
+  (implements_list)
   (imported_names)
   (imports)
   (interpolation_char)
@@ -43,6 +44,7 @@
 [
   "$("
   "${"
+  "\\("
   "("
   ")"
   ".("

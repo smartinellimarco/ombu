@@ -5,6 +5,7 @@
   (body_expression)
   (exposing)
   (function_call_pnc_expr)
+  (implements_list)
   (imported_names)
   (imports)
   (interface_header)
@@ -15,6 +16,8 @@
   (nominal_constructor_expr)
   (nominal_methods)
   (nominal_record_expr)
+  (old_app_header)
+  (old_package_header)
   (packages_list)
   (parenthesized_expr)
   (platform_exposes)
@@ -24,6 +27,7 @@
   (record_expr)
   (record_pattern)
   (record_type)
+  (requires)
   (static_dispatch_list)
   (tag_type)
   (tags_type)
@@ -50,6 +54,31 @@
   "=" @anchor
   .
   body: (_) @indent)
+
+(expect
+  "expect" @anchor
+  .
+  body: (_) @indent)
+
+(nominal_type_def
+  (colon_equals) @anchor
+  (implements_clause) @indent)
+
+((annotation_type_def
+  ":" @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+(annotation_type_def
+  ":" @anchor
+  .
+  (where_implements) @indent)
+
+; a |> b goes down as it is, and the other operations hang
+((bin_op_expr
+  (operator) @_operator) @indent
+  (#not-any-of? @_operator "->" "|>"))
 
 (match_branch
   [

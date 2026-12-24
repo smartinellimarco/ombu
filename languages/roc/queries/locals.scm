@@ -48,8 +48,13 @@
   (identifier) @local.definition.variable.parameter)
   (#has-ancestor? @local.definition.variable.parameter "argument_patterns"))
 
-(as_pattern
+((as_pattern
   (identifier) @local.definition.variable)
+  (#not-has-ancestor? @local.definition.variable "argument_patterns"))
+
+((as_pattern
+  (identifier) @local.definition.variable.parameter)
+  (#has-ancestor? @local.definition.variable.parameter "argument_patterns"))
 
 (var_declaration
   name: (identifier) @local.definition.variable)
