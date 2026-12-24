@@ -1,41 +1,83 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
+; All the code is one program, and each piece of it a line
 ([
   (directive
+    (expression_value) @injection.content)
+  (end_block
+    (expression_value) @injection.content)
+  (start_block
+    (expression_value) @injection.content)
+  (start_subblock
     (expression_value) @injection.content)
   (expression
     (expression_value) @injection.content)
 ]
-  (#set! injection.include-unnamed-children)
-  (#set! injection.language "elixir"))
-
-; What the code opens, more code closes
-((directive
-  [
-    (ending_expression_value)
-    (expression_value)
-    (partial_expression_value)
-  ] @injection.content)
-  (#match? @injection.content "(\\b(after|catch|do|else|rescue)|->)\\s*$|^\\s*end\\b")
   (#set! injection.combined)
   (#set! injection.include-unnamed-children)
   (#set! injection.language "elixir"))
 
-((tag
-  (start_tag
-    (tag_name) @_tag)
-  (text)+ @injection.content)
-  (#eq? @_tag "script")
+(_
+  [
+    "<%"
+    "<%/"
+    "<%="
+    "<%|"
+  ] @injection.break)
+
+(expression
+  "{" @injection.break)
+
+; A clause has nothing when what follows it is text
+((start_subblock
+  (expression_value) @_clause
+  "%>" @injection.word)
+  (#match? @_clause "->\\s*$"))
+
+((script_element
+  (start_tag) @_start
+  (raw_text) @injection.content)
+  (#not-match? @_start "\\s(lang|type)\\s*=")
+  (#set! injection.combined "script_element")
   (#set! injection.language "javascript"))
 
-((tag
+; <script type="text/typescript">, <script lang="ts">
+((script_element
   (start_tag
-    (tag_name) @_tag)
-  (text)+ @injection.content)
-  (#eq? @_tag "style")
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @injection.language)))
+  (raw_text) @injection.content)
+  (#any-of? @_name "lang" "type"))
+
+((script_element
+  (start_tag
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @_type)))
+  (raw_text) @injection.content)
+  (#eq? @_name "type")
+  (#any-of? @_type "" "application/ecmascript" "module" "text/babel" "text/ecmascript" "text/jsx")
+  (#set! injection.combined "script_element")
+  (#set! injection.language "javascript"))
+
+((script_element
+  (start_tag
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @_type)))
+  (raw_text) @injection.content)
+  (#eq? @_name "type")
+  (#match? @_type "^(importmap|speculationrules|.*\\+json)$")
+  (#set! injection.language "json"))
+
+((style_element
+  (raw_text) @injection.content)
+  (#set! injection.combined "style_element")
   (#set! injection.language "css"))
 
 ((attribute
@@ -51,3 +93,7 @@
     (attribute_value) @injection.content))
   (#match? @_name "^(on[a-z]+|x-.+|@.+)$")
   (#set! injection.language "javascript"))
+
+; What is put in reads as a word: `let a = <%= x %>;`
+(directive
+  "<%=") @injection.word

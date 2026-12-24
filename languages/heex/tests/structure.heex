@@ -12,3 +12,12 @@
       ^^^^^ @entry.around
         ^^^ @entry.inside
 </div>
+<%= if @a do %>
+^ @fold +4
+       ^^ @parameter.around
+       ^^ @parameter.inside
+          ^ @fold +4
+  <br>
+<% else %>
+  b
+<% end %>

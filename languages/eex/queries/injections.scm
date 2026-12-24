@@ -1,5 +1,3 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
@@ -7,18 +5,50 @@
   (#set! injection.combined)
   (#set! injection.language "html"))
 
-((directive
-  (expression) @injection.content)
-  (#set! injection.include-unnamed-children)
-  (#set! injection.language "elixir"))
-
-; What the code opens, more code closes
-((directive
-  [
-    (expression)
-    (partial_expression)
-  ] @injection.content)
-  (#match? @injection.content "(\\b(after|catch|do|else|rescue)|->)\\s*$|^\\s*end\\b")
+; All the code is one program, and each piece of it a line
+([
+  (directive
+    (expression_value) @injection.content)
+  (end_block
+    (expression_value) @injection.content)
+  (start_block
+    (expression_value) @injection.content)
+  (start_subblock
+    (expression_value) @injection.content)
+]
   (#set! injection.combined)
   (#set! injection.include-unnamed-children)
   (#set! injection.language "elixir"))
+
+(_
+  [
+    "<%"
+    "<%/"
+    "<%="
+    "<%|"
+  ] @injection.break)
+
+; A clause has nothing when what follows it is text
+((start_subblock
+  (expression_value) @_clause
+  "%>" @injection.word)
+  (#match? @_clause "->\\s*$"))
+
+; `<%% a %>` is of the template that this one makes
+((quoted_value) @injection.content
+  (#set! injection.combined)
+  (#set! injection.language "elixir"))
+
+(quoted_directive
+  [
+    "<%%"
+    "<%%="
+  ] @injection.break)
+
+; What is put in reads as a word: `<a class=<%= x %>>`
+[
+  (directive
+    "<%=")
+  (quoted_directive
+    "<%%=")
+] @injection.word

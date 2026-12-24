@@ -1,5 +1,3 @@
-; From Helix (MPL-2.0).
-
 (tag
   (start_tag)
   .
@@ -13,6 +11,12 @@
   (_)* @xml-element.inside
   .
   (end_component)) @xml-element.around
+
+(script_element
+  (raw_text)? @xml-element.inside) @xml-element.around
+
+(style_element
+  (raw_text)? @xml-element.inside) @xml-element.around
 
 (slot
   (start_slot)
@@ -28,6 +32,10 @@
 ] @xml-element.around
 
 (attribute
+  (_) @entry.inside
+  .) @entry.around
+
+(special_attribute
   (_) @entry.inside
   .) @entry.around
 

@@ -1,17 +1,24 @@
 [
+  (block)
   (component)
   (directive)
+  (end_block)
   (end_component)
   (end_slot)
   (end_tag)
   (expression)
+  (expression_value)
+  (script_element)
   (self_closing_component)
   (self_closing_slot)
   (self_closing_tag)
   (slot)
+  (start_block)
   (start_component)
   (start_slot)
+  (start_subblock)
   (start_tag)
+  (style_element)
   (tag)
 ] @rainbow.scope
 
@@ -20,9 +27,9 @@
   "/>"
   "<"
   "<%"
-  "<%%"
-  "<%%="
+  "<%/"
   "<%="
+  "<%|"
   "</"
   "</:"
   "<:"

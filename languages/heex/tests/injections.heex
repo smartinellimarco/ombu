@@ -1,15 +1,68 @@
 <%!-- TODO --%>
-      ^^^^ @comment
-<div class={@a} style="color: red">
+^^^^^^^^^^^^^^^ @comment
+<div class={@a} style="color: red" x-on:click="a = 1">
+^^^^^^^^^^^^ @heex
             ^^ @elixir
-                       ^^^^^ @css
+              ^^^^^^^^^ @heex
+                       ^^^^^^^^^^ @css
+                                 ^^^^^^^^^^^^^^ @heex
+                                               ^^^^^ @javascript
+                                                    ^^ @heex
   <%= if @a do %>
-      ^^ @elixir
-            ^^ @elixir
+  ^^^ @heex
+      ^^^^^^^^^ @elixir
+               ^^ @heex
+    b & c
+    ^^^^^ @heex
   <% else %>
-     ^^^^ @elixir
+  ^^ @heex
+     ^^^^^ @elixir
+          ^^ @heex
+    {@b}
+    ^ @heex
+     ^^ @elixir
+       ^ @heex
   <% end %>
-     ^^^ @elixir
+  ^^ @heex
+     ^^^^ @elixir
+         ^^ @heex
+  <%= cond do %>
+  ^^^ @heex
+      ^^^^^^^^ @elixir
+              ^^ @heex
+    <% @a -> %>
+    ^^ @heex
+       ^^^^^^ @elixir
+             ^^ @heex
+    <% true -> %>
+    ^^ @heex
+       ^^^^^^^^ @elixir
+               ^^ @heex
+      <br>
+      ^^^^ @heex
+  <% end %>
+  ^^ @heex
+     ^^^^ @elixir
+         ^^ @heex
 </div>
-<script>let a;</script>
-        ^^^ @javascript
+^^^^^^ @heex
+<script>
+^^^^^^^^ @heex
+  let a = <%= @b %>;
+  ^^^^^^^^ @javascript
+          ^^^ @heex
+              ^^^ @elixir
+                 ^^ @heex
+                   ^ @javascript
+  if (a < 1) { b("</b>") }
+  ^^^^^^^^^^^^^^^^^^^^^^^^ @javascript
+</script>
+^^^^^^^^^ @heex
+<script type="application/ld+json">{"a": 1}</script>
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @heex
+                                   ^^^^^^^^ @json
+                                           ^^^^^^^^^ @heex
+<style>a { b: c }</style>
+^^^^^^^ @heex
+       ^^^^^^^^^^ @css
+                 ^^^^^^^^ @heex

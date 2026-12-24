@@ -1,4 +1,4 @@
-files = ["*.eex"]
+files = ["*.eex", "*.leex"]
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 roots = ["mix.exs", "mix.lock"]
@@ -6,6 +6,4 @@ servers = ["expert", "elixir-ls"]
 
 [grammar]
 name = "eex"
-git = "https://github.com/connorlay/tree-sitter-eex"
-rev = "f742f2fe327463335e8671a87c0b9b396905d1d1"
 license = "MIT"

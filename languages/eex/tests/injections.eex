@@ -1,14 +1,65 @@
 <%# TODO %>
-    ^^^^ @comment
-<%= if @a do %>
-    ^^ @elixir
-       ^^ @elixir
-          ^^ @elixir
-  <b><%= @b %></b>
-   ^ @html
-         ^^ @elixir
-<% else %>
-   ^^^^ @elixir
-  x
+^^^^^^^^^^^ @comment
+<%= case @a do %>
+^^^ @eex
+    ^^^^^^^^^^^ @elixir
+               ^^ @eex
+  <% {:ok, "%{x}"} -> %>
+  ^^ @eex
+     ^^^^^^^^^^^^^^^^^ @elixir
+                      ^^ @eex
+    <b class=<%= @b %>><%= @b %></b>
+    ^^^^^^^^^ @html
+             ^^^ @eex
+                 ^^^ @elixir
+                    ^^ @eex
+                      ^ @html
+                       ^^^ @eex
+                           ^^^ @elixir
+                              ^^ @eex
+                                ^^^^ @html
+  <% :none -> %>
+  ^^ @eex
+     ^^^^^^^^^ @elixir
+              ^^ @eex
+  <% _ -> %>
+  ^^ @eex
+     ^^^^^ @elixir
+          ^^ @eex
+    x
+    ^ @html
 <% end %>
-   ^^^ @elixir
+^^ @eex
+   ^^^^ @elixir
+       ^^ @eex
+<%= f fn x -> %>
+^^^ @eex
+    ^^^^^^^^^^ @elixir
+              ^^ @eex
+  <%= if x do "a" else "b" end %>, <%= g x, do: "do" %>
+  ^^^ @eex
+      ^^^^^^^^^^^^^^^^^^^^^^^^^ @elixir
+                               ^^ @eex
+                                 ^^ @html
+                                   ^^^ @eex
+                                       ^^^^^^^^^^^^^^ @elixir
+                                                     ^^ @eex
+<% end) %>
+^^ @eex
+   ^^^^^ @elixir
+        ^^ @eex
+<%= if true do # else %><% end %>
+^^^ @eex
+    ^^^^^^^^^^^ @elixir
+               ^^^^^^^ @comment
+                      ^^^^ @eex
+                           ^^^^ @elixir
+                               ^^ @eex
+<%%= if @<%= name %> do %>
+^^^^^ @eex
+     ^^^^ @elixir
+         ^^^ @eex
+             ^^^^^ @elixir
+                  ^^^ @eex
+                     ^^^ @elixir
+                        ^^ @eex

@@ -1,27 +1,54 @@
 <%!-- note --%>
 ^^^^^^^^^^^^^^^ @comment.block
 <div class={@a} id="x" :if={@b}>
-^ @punctuation.bracket
  ^^^ @tag
      ^^^^^ @attribute
           ^ @operator
-           ^ @punctuation.special
-              ^ @punctuation.special
+            ^^ @attribute
+                ^^ @attribute
+                  ^ @operator
                    ^^^ @string
-                       ^^^ @keyword.directive
+                       ^^^ @keyword.control.conditional
+                          ^ @operator
+                            ^^ @attribute
   <.link href={~p"/"}>Hi {@name}</.link>
     ^^^^ @function
+         ^^^^ @attribute
+             ^ @operator
+               ^^^^^ @string.special
+                          ^^^^^ @attribute
                                    ^^^^ @function
   <Foo.bar><:slot :let={y}>{y}</:slot></Foo.bar>
    ^^^ @type
-      ^ @punctuation.delimiter
        ^^^ @function
              ^^^^ @tag
+                  ^^^^ @keyword.directive
+                      ^ @operator
+                        ^ @variable
+                            ^ @variable
+                                 ^^^^ @tag
+                                        ^^^ @type
+                                            ^^^ @function
   <%= if @a do %>
-  ^^^ @punctuation.special
-               ^^ @punctuation.special
+      ^^ @keyword.control.conditional
+         ^^ @attribute
+            ^^ @keyword
     <br/>
+     ^^ @tag
   <% end %>
+     ^^^ @keyword
   &amp;
   ^^^^^ @constant.character.escape
 </div>
+  ^^^ @tag
+<!DOCTYPE html>
+^^^^^^^^^^^^^^^ @keyword.directive
+<input :for={x <- @xs} {@rest} disabled />
+ ^^^^^ @tag
+       ^^^^ @keyword.control.repeat
+           ^ @operator
+             ^ @variable
+               ^^ @operator
+                  ^^^ @attribute
+                        ^^^^^ @attribute
+                               ^^^^^^^^ @attribute

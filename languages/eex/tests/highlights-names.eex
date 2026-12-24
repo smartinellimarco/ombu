@@ -1,9 +1,21 @@
 <%# note %>
-^^^^^^^^ @comment.block
+^^^^^^^^^^^ @comment.block
+<%!-- a -- b --%>
+^^^^^^^^^^^^^^^^^ @comment.block
 <%= if @a do %>
-^^^ @punctuation.special
-             ^^ @punctuation.special
+    ^^ @keyword.control.conditional
+       ^^ @attribute
+          ^^ @keyword
 <% end %>
-^^ @punctuation.special
+   ^^^ @keyword
 <%% q %>
 ^^^ @constant.character.escape
+    ^ @function
+      ^^ @constant.character.escape
+<%%= if @<%= name %> do %>
+^^^^ @constant.character.escape
+     ^^ @keyword.control.conditional
+        ^ @attribute
+             ^^^^ @variable
+                     ^^ @attribute
+                        ^^ @constant.character.escape

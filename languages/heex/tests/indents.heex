@@ -4,10 +4,22 @@
     d="e"
   >
     <br/>
+    <br>
   </.a>
   <A.b>
     <:c>
       d
     </:c>
   </A.b>
+  <%= case @a do %>
+    <% :a -> %>
+      <p>One</p>
+    <% _ -> %>
+      <p>Two</p>
+  <% end %>
+  <%= if @a do %>
+    <p>One</p>
+  <% else %>
+    <p>Two</p>
+  <% end %>
 </div>

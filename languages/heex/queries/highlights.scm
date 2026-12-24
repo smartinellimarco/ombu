@@ -1,5 +1,3 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 (tag_name) @tag
 
 (slot_name) @tag
@@ -17,10 +15,16 @@
 
 (special_attribute_name) @keyword.directive
 
-(special_attribute
-  "=" @operator)
+((special_attribute_name) @keyword.control.conditional
+  (#eq? @keyword.control.conditional ":if"))
+
+((special_attribute_name) @keyword.control.repeat
+  (#eq? @keyword.control.repeat ":for"))
 
 (attribute
+  "=" @operator)
+
+(special_attribute
   "=" @operator)
 
 [
@@ -32,27 +36,23 @@
 
 (doctype) @keyword.directive
 
+(comment) @comment.block
+
 [
   "%>"
   "<%"
+  "<%/"
   "<%="
+  "<%|"
   "{"
   "}"
 ] @punctuation.special
 
 [
-  "<%%"
-  "<%%="
-] @constant.character.escape
-
-[
   "/>"
   "<"
-  "<!"
-  "<:"
   "</"
   "</:"
+  "<:"
   ">"
 ] @punctuation.bracket
-
-(comment) @comment.block
