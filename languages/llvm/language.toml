@@ -1,4 +1,4 @@
-files = ["*.ll"]
+files = [{ glob = "*.ll", lacks = '(?m)^%(%|\{|option\b)' }]
 comments = { line = [";"] }
 indent = { width = 2, unit = "  " }
 
