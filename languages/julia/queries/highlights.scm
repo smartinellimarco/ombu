@@ -362,6 +362,7 @@
 (compound_statement
   [
     "begin"
+    "typegroup"
     "end"
   ] @keyword)
 
