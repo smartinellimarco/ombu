@@ -150,14 +150,20 @@ impl Reading {
         }
     }
 
-    // Each line against where enter would leave it, from the ones above.
+    // Each line against where enter would leave it, from the ones above, with what a level most likely is.
     fn indents(&mut self, text: &Rope, syntax: &Arc<Syntax>) {
         if self.lines > LONG || syntax.captures(text, "indents", 0, text.len()).is_empty() {
             return;
         }
 
         let indents = Indents { text, syntax, tab: TAB };
-        let Some(size) = unit(&indents, self.lines) else { return };
+        let found = units(&indents, self.lines).into_iter().map(|size| self.lines_elsewhere(&indents, size));
+
+        self.elsewhere = found.min_by_key(BTreeMap::len).unwrap_or_default();
+    }
+
+    fn lines_elsewhere(&self, indents: &Indents, size: usize) -> BTreeMap<usize, String> {
+        let mut elsewhere = BTreeMap::new();
 
         for line in 1..self.lines {
             let at = indents.first(line);
@@ -172,9 +178,11 @@ impl Reading {
             let (found, want) = (indents.columns_of(line, size), indents.columns(at));
 
             if found != want {
-                self.elsewhere.insert(line + 1, format!("enter goes to {found}, and it is in {want}"));
+                elsewhere.insert(line + 1, format!("enter goes to {found}, and it is in {want}"));
             }
         }
+
+        elsewhere
     }
 
     // The words of the language itself, which a grammar has with no name, that no query colors.
@@ -207,8 +215,9 @@ fn line_of(text: &Rope, at: usize) -> usize {
     text.byte_to_line_idx(at, LineType::LF)
 }
 
-// How many columns a file goes in each time: what most of its lines that go in do.
-fn unit(indents: &Indents, lines: usize) -> Option<usize> {
+// How many columns a file goes in each time: the two most of its lines that go in do. In one of long
+// signatures more of them go in twice than once.
+fn units(indents: &Indents, lines: usize) -> Vec<usize> {
     let mut times: BTreeMap<usize, usize> = BTreeMap::new();
     let mut above = 0;
 
@@ -228,7 +237,11 @@ fn unit(indents: &Indents, lines: usize) -> Option<usize> {
         above = columns;
     }
 
-    times.into_iter().max_by_key(|&(size, times)| (times, std::cmp::Reverse(size))).map(|(size, _)| size)
+    let mut sizes: Vec<usize> = times.keys().copied().collect();
+
+    sizes.sort_by_key(|size| std::cmp::Reverse(times[size]));
+    sizes.truncate(2);
+    sizes
 }
 
 fn summary(found: BTreeMap<String, Vec<Reading>>) {
