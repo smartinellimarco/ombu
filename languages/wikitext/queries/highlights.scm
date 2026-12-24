@@ -1,72 +1,52 @@
-; From Helix (MPL-2.0).
+; Headings
+(heading_marker) @markup.heading.marker
 
 (heading1
-  (heading_marker) @markup.heading.marker)
-
-(heading1
-  (text) @markup.heading.1)
+  (title) @markup.heading.1)
 
 (heading2
-  (heading_marker) @markup.heading.marker)
-
-(heading2
-  (text) @markup.heading.2)
+  (title) @markup.heading.2)
 
 (heading3
-  (heading_marker) @markup.heading.marker)
-
-(heading3
-  (text) @markup.heading.3)
+  (title) @markup.heading.3)
 
 (heading4
-  (heading_marker) @markup.heading.marker)
-
-(heading4
-  (text) @markup.heading.4)
+  (title) @markup.heading.4)
 
 (heading5
-  (heading_marker) @markup.heading.marker)
-
-(heading5
-  (text) @markup.heading.5)
+  (title) @markup.heading.5)
 
 (heading6
-  (heading_marker) @markup.heading.marker)
-
-(heading6
-  (text) @markup.heading.6)
+  (title) @markup.heading.6)
 
 ; Text
 (bold) @markup.bold
 
 (italic) @markup.italic
 
-(bold_italic) @markup.bold
-
 [
-  (tablecaption
-    (content) @markup.bold)
-  (table_header_block
-    (content) @markup.bold)
-  (table_header_inline
-    (content) @markup.bold)
-]
+  "''"
+  "'''"
+] @punctuation.bracket
 
-(unordered_list_item
-  (list_marker) @markup.list.unnumbered)
+(table_caption
+  (content) @markup.bold)
 
-(ordered_list_item
+(table_header
+  (content) @markup.bold)
+
+(ordered_item
   (list_marker) @markup.list.numbered)
 
 [
-  (definition_data
+  (definition_item
     (list_marker) @markup.list.unnumbered)
-  (definition_list_item
+  (unordered_item
     (list_marker) @markup.list.unnumbered)
 ]
 
 [
-  (preformatted_line)
+  (preformatted)
   (raw_text)
 ] @markup.raw.block
 
@@ -75,90 +55,64 @@
 (entity) @constant.character.escape
 
 ; Links
-[
-  (url)
-  (url_bare)
-  (wikilink_page)
-] @markup.link.url
-
-(external_link
-  (page_name_segment) @markup.link.text)
+(url) @markup.link.url
 
 (wikilink
-  display: (page_name_segment) @markup.link.text)
+  target: (_) @markup.link.url)
 
-[
-  (filename)
-  (gallery_filename)
-] @string.special.path
+(link_text) @markup.link.text
 
-[
-  (file_alignment_token)
-  (file_alt_token)
-  (file_format_token)
-  (file_link_token)
-  (file_size_token)
-] @attribute
+(file_link
+  target: (_) @string.special.path)
 
-(redirect
-  [
-    "#REDIRECT"
-    "#Redirect"
-    "#redirect"
-  ] @keyword.directive)
+(gallery_item
+  target: (_) @string.special.path)
+
+(file_option) @attribute
+
+(redirect_keyword) @keyword.directive
 
 ; Templates
 (template_name) @function
 
-(template_param_name) @variable.parameter
+((template_name) @variable.builtin
+  (#any-of? @variable.builtin
+    "!" "!!" "(!" "!)" "=" "BASEPAGENAME" "BASEPAGENAMEE" "CONTENTLANGUAGE" "CURRENTDAY" "CURRENTDAY2"
+    "CURRENTDAYNAME" "CURRENTDOW" "CURRENTHOUR" "CURRENTMONTH" "CURRENTMONTH1" "CURRENTMONTHABBREV"
+    "CURRENTMONTHNAME" "CURRENTTIME" "CURRENTTIMESTAMP" "CURRENTVERSION" "CURRENTWEEK" "CURRENTYEAR"
+    "DIRECTIONMARK" "FULLPAGENAME" "FULLPAGENAMEE" "LOCALDAY" "LOCALDAY2" "LOCALMONTH"
+    "LOCALMONTHNAME" "LOCALTIME" "LOCALTIMESTAMP" "LOCALYEAR" "NAMESPACE" "NAMESPACEE"
+    "NAMESPACENUMBER" "NUMBEROFACTIVEUSERS" "NUMBEROFADMINS" "NUMBEROFARTICLES" "NUMBEROFEDITS"
+    "NUMBEROFFILES" "NUMBEROFPAGES" "NUMBEROFUSERS" "PAGEID" "PAGELANGUAGE" "PAGENAME" "PAGENAMEE"
+    "REVISIONDAY" "REVISIONDAY2" "REVISIONID" "REVISIONMONTH" "REVISIONMONTH1" "REVISIONSIZE"
+    "REVISIONTIMESTAMP" "REVISIONUSER" "REVISIONYEAR" "ROOTPAGENAME" "ROOTPAGENAMEE" "SCRIPTPATH"
+    "SERVER" "SERVERNAME" "SHORTDESC" "SITENAME" "SUBJECTPAGENAME" "SUBJECTPAGENAMEE" "SUBJECTSPACE"
+    "SUBPAGENAME" "SUBPAGENAMEE" "TALKPAGENAME" "TALKPAGENAMEE" "TALKSPACE"))
+
+(function_name) @function.builtin
 
 [
-  (function_prefix)
-  (parser_function_name)
-  (template_name_hash)
-] @function.builtin
-
-(magic_word) @variable.builtin
+  (argument_name)
+  (parameter_name)
+] @variable.parameter
 
 [
-  (current_date)
-  (user_signature)
-  (user_signature_with_date)
+  (behavior_switch)
+  (signature)
 ] @variable.builtin
 
 ; Tags
-(html_tag_name) @tag
+(tag_name) @tag
 
-(html_attribute_name) @attribute
-
-(html_attribute_value) @string
+(attribute_name) @attribute
 
 [
-  (html_tag_close)
-  (html_tag_open)
-  (html_void_tag)
-] @tag
-
-[
-  "</syntaxhighlight>"
-  "<syntaxhighlight"
-  "gallery"
-  "math"
-  "nowiki"
-  "pre"
-] @tag
-
-"lang" @attribute
-
-(code_language) @string
+  (attribute_text)
+  (attribute_value)
+  (quoted_value)
+] @string
 
 ; Signs
-[
-  "''"
-  "'''"
-  "'''''"
-] @punctuation.bracket
-
 [
   "/>"
   "<"
@@ -169,20 +123,19 @@
   "]"
   "]]"
   "{{"
+  "{{{"
   "{|"
   "|}"
   "}}"
+  "}}}"
 ] @punctuation.bracket
 
 [
   "!"
-  "!!"
+  ":"
   "|"
   "|+"
   "|-"
-  "||"
-  (function_delimiter)
-  (template_name_colon)
 ] @punctuation.delimiter
 
 "=" @operator

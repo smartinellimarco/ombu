@@ -1,10 +1,12 @@
-; From Helix (MPL-2.0).
-
 [
+  (element)
   (gallery)
-  (html_tag)
+  (parameter)
+  (parser_function)
+  (raw_element)
   (section)
-  (syntaxhighlight)
   (table)
   (template)
 ] @fold
+
+(comment) @fold

@@ -4,21 +4,42 @@
   .
   (_)* @class.inside) @class.around
 
-(html_tag
-  content: (_)* @xml-element.inside) @xml-element.around
+(element
+  (start_tag)
+  _* @xml-element.inside
+  (end_tag)) @xml-element.around
 
-(template_argument
-  (template_param_value)? @parameter.inside) @parameter.around
+(raw_element
+  (raw_text)? @xml-element.inside) @xml-element.around
 
-[
-  (ordered_list_item
-    (list_item_content) @entry.inside)
-  (table_cell
-    (_
-      (content) @entry.inside))
-  (unordered_list_item
-    (list_item_content) @entry.inside)
-] @entry.around
+(gallery
+  (gallery_item)* @xml-element.inside) @xml-element.around
+
+(argument
+  value: (_)? @parameter.inside) @parameter.around
+
+(definition_item
+  .
+  (list_marker)
+  (_)* @entry.inside) @entry.around
+
+(ordered_item
+  .
+  (list_marker)
+  (_)* @entry.inside) @entry.around
+
+(unordered_item
+  .
+  (list_marker)
+  (_)* @entry.inside) @entry.around
+
+(table_cell
+  (content)? @entry.inside) @entry.around
+
+(table_header
+  (content)? @entry.inside) @entry.around
+
+(gallery_item) @entry.inside @entry.around
 
 (comment) @comment.inside
 

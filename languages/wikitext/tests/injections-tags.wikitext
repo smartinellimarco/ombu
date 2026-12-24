@@ -1,0 +1,26 @@
+<source lang=json>
+^^^^^^^^^^^^^^^^^^ @wikitext
+{"a": 1}
+^^^^^^^^ @json
+</source>
+^^^^^^^^^ @wikitext
+<math>\frac{a}{b}</math>
+^^^^^^ @wikitext
+      ^^^^^^^^^^^ @latex
+                 ^^^^^^^ @wikitext
+<templatedata>
+^^^^^^^^^^^^^^ @wikitext
+{"b": true}
+^^^^^^^^^^^ @json
+</templatedata>
+^^^^^^^^^^^^^^^ @wikitext
+<SyntaxHighlight lang='python' inline>def a(): pass</SyntaxHighlight>
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @wikitext
+                                      ^^^^^^^^^^^^^ @python
+                                                   ^^^^^^^^^^^^^^^^^^ @wikitext
+<pre lang="python">
+^^^^^^^^^^^^^^^^^^^ @wikitext
+def a
+^^^^^ @wikitext
+</pre>
+^^^^^^ @wikitext

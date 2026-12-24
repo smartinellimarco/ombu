@@ -1,0 +1,56 @@
+#REDIRECT [[Main page]]
+^^^^^^^^^ @keyword.directive
+            ^^^^^^^^^ @markup.link.url
+a < b, <expiry time> and {x} | y, [z], a = b
+l'''amour'' is not '''''both''' of them'' and '''open
+    ^^^^^ @markup.bold
+            ^^^^^^^ @markup.italic
+                                ^^^^^^^ @markup.bold
+                                          ^^^^ @markup.italic
+''s = H(S | c)''
+  ^^^^^^^^^^^^ @markup.italic
+don't &amp; & &#160; ~~~~ __TOC__ __init__
+      ^^^^^ @constant.character.escape
+              ^^^^^^ @constant.character.escape
+                     ^^^^ @variable.builtin
+                          ^^^^^^^ @variable.builtin
+* See https://a.b/c_(d), or mailto:a@b.c.
+^ @markup.list.unnumbered
+      ^^^^^^^^^^^^^^^^^ @markup.link.url
+                            ^^^^^^^^^^^^ @markup.link.url
+; term : what it is
+^ @markup.list.unnumbered
+       ^ @markup.list.unnumbered
+:* a
+^^ @markup.list.unnumbered
+  Two <nowiki>[[a]]</nowiki> '''b'''
+  ^^^^ @markup.raw.block
+       ^^^^^^ @tag
+              ^^^^^ @markup.raw.block
+                     ^^^^^^ @tag
+                                ^ @markup.bold
+------
+Not[[a <b>]] and [[Page#Part|text]]s
+        ^ @tag
+                   ^^^^^^^^^ @markup.link.url
+                             ^^^^ @markup.link.text
+[[File:A b.png|thumb|100x20px|alt=An a|A ''caption'' with [[a link]]]]
+  ^^^^^^^^^^^^ @string.special.path
+               ^^^^^ @attribute
+                     ^^^^^^^^ @attribute
+                              ^^^^^^^^ @attribute
+                                           ^^^^^^^ @markup.italic
+                                                            ^^^^^^ @markup.link.url
+[[Archivo:A.svg|izquierda]] [//a.b text] [https://a.b/c]
+  ^^^^^^^^^^^^^ @string.special.path
+                             ^^^^^ @markup.link.url
+                                   ^^^^ @markup.link.text
+                                          ^^^^^^^^^^^^^ @markup.link.url
+=== A = <code>b</code> === <!-- c -->
+^^^ @markup.heading.marker
+    ^^^^ @markup.heading.3
+         ^^^^ @tag
+              ^ @markup.heading.3
+                 ^^^^ @tag
+                       ^^^ @markup.heading.marker
+                           ^^^^^^^^^^ @comment.block

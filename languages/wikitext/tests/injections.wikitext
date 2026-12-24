@@ -1,7 +1,9 @@
 <!-- TODO -->
-     ^^^^ @comment
+^^^^^^^^^^^^^ @comment
 
 <syntaxhighlight lang="python">
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @wikitext
 import a
-^^^^^^ @python
+^^^^^^^^ @python
 </syntaxhighlight>
+^^^^^^^^^^^^^^^^^^ @wikitext

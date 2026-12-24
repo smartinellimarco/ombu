@@ -1,0 +1,57 @@
+{| class="wikitable" style="a: b"
+   ^^^^^ @attribute
+        ^ @operator
+         ^^^^^^^^^^^ @string
+                     ^^^^^ @attribute
+                          ^ @operator
+                           ^^^^^^ @string
+|+ class="c" | caption
+   ^^^^^ @attribute
+        ^ @operator
+         ^^^ @string
+               ^^^^^^^ @markup.bold
+! a !! scope="col" | b || c
+  ^^ @markup.bold
+       ^^^^^ @attribute
+            ^ @operator
+             ^^^^^ @string
+                     ^^ @markup.bold
+                          ^ @markup.bold
+|-
+! d
+  ^ @markup.bold
+| e || style="{{f}}" | g | h
+       ^^^^^ @attribute
+            ^ @operator
+             ^ @string
+                ^ @function
+                   ^ @string
+|- style="x" <!-- c -->
+   ^^^^^ @attribute
+        ^ @operator
+         ^^^ @string
+             ^^^^^^^^^^ @comment.block
+| bgcolor=red |
+  ^^^^^^^ @attribute
+         ^ @operator
+          ^^^ @string
+* a || b
+^ @markup.list.unnumbered
+[[i|j]] ! k
+  ^ @markup.link.url
+    ^ @markup.link.text
+| {{l
+    ^ @function
+| m}} || n
+:{|
+^ @markup.list.unnumbered
+| nested
+|}
+|}
+{|
+| never closed
+== A ==
+^^ @markup.heading.marker
+   ^^ @markup.heading.2
+     ^^ @markup.heading.marker
+| b

@@ -1,26 +1,22 @@
 = H1 =
 ^ @markup.heading.marker
- ^^^^ @markup.heading.1
+  ^^^ @markup.heading.1
+     ^ @markup.heading.marker
 == H2 ==
 ^^ @markup.heading.marker
-  ^^^^ @markup.heading.2
+   ^^^ @markup.heading.2
+      ^^ @markup.heading.marker
 '''bold''' ''it''
-^^^ @punctuation.bracket
    ^^^^ @markup.bold
-           ^^ @punctuation.bracket
              ^^ @markup.italic
 [[Link|text]] [[File:a.png|thumb|100px|caption]] [https://a.b label]
-^^ @punctuation.bracket
   ^^^^ @markup.link.url
-      ^ @punctuation.delimiter
        ^^^^ @markup.link.text
-           ^^ @punctuation.bracket
                 ^^^^^^^^^^ @string.special.path
                            ^^^^^ @attribute
-                                                 ^ @punctuation.bracket
+                                 ^^^^^ @attribute
                                                   ^^^^^^^^^^^ @markup.link.url
                                                               ^^^^^ @markup.link.text
-                                                                   ^ @punctuation.bracket
 * a
 ^ @markup.list.unnumbered
 
@@ -28,35 +24,29 @@
 ^ @markup.list.numbered
 
 {{Tpl|a|b=c}} {{#if:x|y}}
-^^ @punctuation.bracket
   ^^^ @function
         ^ @variable.parameter
          ^ @operator
-           ^^ @punctuation.bracket
-                ^ @function.builtin
-                 ^^ @function.builtin
-                   ^ @punctuation.delimiter
+                ^^^ @function.builtin
 
 {| class="a"
-^^ @punctuation.bracket
    ^^^^^ @attribute
+        ^ @operator
          ^^^ @string
 |+ cap
-  ^^^^ @markup.bold
+   ^^^ @markup.bold
 ! h1
- ^^^ @markup.bold
+  ^^ @markup.bold
 |-
-^^ @punctuation.delimiter
 | a || b
-    ^^ @punctuation.delimiter
 |}
-^^ @punctuation.bracket
 
 <ref>x</ref> <nowiki>x</nowiki>
-^ @punctuation.bracket
  ^^^ @tag
-             ^ @punctuation.bracket
+        ^^^ @tag
+              ^^^^^^ @tag
                      ^ @markup.raw.block
+                        ^^^^^^ @tag
 
 <!-- c -->
 ^^^^^^^^^^ @comment.block

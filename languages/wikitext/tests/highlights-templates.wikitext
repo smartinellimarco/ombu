@@ -1,0 +1,67 @@
+{{Infobox person
+  ^^^^^^^^^^^^^^ @function
+| name   = A <!-- c --> b
+  ^^^^ @variable.parameter
+         ^ @operator
+             ^^^^^^^^^^ @comment.block
+| image  = {{{image|{{PAGENAME}}}}}
+  ^^^^^ @variable.parameter
+         ^ @operator
+              ^^^^^ @variable.parameter
+                      ^^^^^^^^ @variable.builtin
+|<br>
+  ^^ @tag
+| 1 = a = b
+  ^ @variable.parameter
+    ^ @operator
+}}
+{{#if: {{{a|}}} | b = c | [[d|e]] }}
+  ^^^ @function.builtin
+          ^ @variable.parameter
+                            ^ @markup.link.url
+                              ^ @markup.link.text
+{{#switch: a | b = c | #default = d }}
+  ^^^^^^^ @function.builtin
+               ^ @variable.parameter
+                 ^ @operator
+                       ^^^^^^^^ @variable.parameter
+                                ^ @operator
+{{lc:A|b}} {{Template:A}} {{!}} {{subst:a|b}}
+  ^^ @function.builtin
+             ^^^^^^^^^^ @function
+                            ^ @variable.builtin
+                                  ^^^^^ @function.builtin
+{{{{{1}}}|x}} {{{{{{1}}}}}} {{ open
+     ^ @variable.parameter
+                    ^ @variable.parameter
+<ref name="a" group=b>{{cite|url=https://a.b/?c=d}}</ref> <ref name=a/>
+ ^^^ @tag
+     ^^^^ @attribute
+         ^ @operator
+          ^^^ @string
+              ^^^^^ @attribute
+                   ^ @operator
+                    ^ @string
+                        ^^^^ @function
+                             ^^^ @variable.parameter
+                                ^ @operator
+                                 ^^^^^^^^^^^^^^^^ @markup.link.url
+                                                     ^^^ @tag
+                                                           ^^^ @tag
+                                                               ^^^^ @attribute
+                                                                   ^ @operator
+                                                                    ^ @string
+<div style="a: {{b}};
+ ^^^ @tag
+     ^^^^^ @attribute
+          ^ @operator
+           ^^^^ @string
+                 ^ @function
+                    ^ @string
+c: d">e</div> <span> </div> <br> </br>
+^^^^^ @string
+         ^^^ @tag
+               ^^^^ @tag
+                       ^^^ @tag
+                             ^^ @tag
+                                   ^^ @tag
