@@ -3,6 +3,4 @@ indent = { width = 2, unit = "  " }
 
 [grammar]
 name = "xwiki"
-git = "https://github.com/battesonb/tree-sitter-xwiki"
-rev = "58010c62c63fabbf5a94762bfa8849d4733d1f6c"
 license = "MIT"

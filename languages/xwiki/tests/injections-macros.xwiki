@@ -1,0 +1,16 @@
+{{code language=json}}
+^^^^^^^^^^^^^^^^^^^^^^ @xwiki
+{"a": 1}
+^^^^^^^^ @json
+{{/code}}
+^^^^^^^^^ @xwiki
+{{formula}}\frac{a}{b}{{/formula}} {{groovy}}def a = 1{{/groovy}}
+^^^^^^^^^^^ @xwiki
+           ^^^^^^^^^^^ @latex
+                      ^^^^^^^^^^^^^^^^^^^^^^^ @xwiki
+                                             ^^^^^^^^^ @groovy
+                                                      ^^^^^^^^^^^ @xwiki
+{{code}}a{{/code}} {{comment}}TODO{{/comment}}
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @xwiki
+                              ^^^^ @comment
+                                  ^^^^^^^^^^^^ @xwiki

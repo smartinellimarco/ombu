@@ -1,10 +1,19 @@
 [
+  (group)
+  (link)
   (macro)
+  (parameters)
   (verbatim)
 ] @rainbow.scope
 
 [
+  "(%"
+  "((("
+  "%)"
+  ")))"
   "/}}"
+  "[["
+  "]]"
   "{{"
   "{{/"
   "{{{"

@@ -1,17 +1,33 @@
 (section
   .
-  [
-    (h1)
-    (h2)
-    (h3)
-    (h4)
-    (h5)
-    (h6)
-  ]
+  (_)
+  .
   (_)* @class.inside) @class.around
 
 (macro
-  (macro_content) @function.inside) @function.around
+  "}}"
+  .
+  (_)* @function.inside
+  "{{/") @function.around
 
-(macro_param
-  value: (_) @parameter.inside) @parameter.around
+(macro
+  "/}}") @function.around
+
+(attribute
+  value: (_)? @parameter.inside) @parameter.around
+
+(list_item
+  .
+  (list_marker)
+  (_)* @entry.inside) @entry.around
+
+(table_cell
+  (content)? @entry.inside) @entry.around
+
+(table_header
+  (content)? @entry.inside) @entry.around
+
+((macro
+  name: (macro_name) @_name
+  (raw_text) @comment.inside) @comment.around
+  (#eq? @_name "comment"))

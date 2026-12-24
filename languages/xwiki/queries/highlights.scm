@@ -1,29 +1,28 @@
-; From Helix (MPL-2.0).
+; Headings
+(heading_marker) @markup.heading.marker
 
-(h1) @markup.heading.1
+(heading1
+  (title) @markup.heading.1)
 
-(h2) @markup.heading.2
+(heading2
+  (title) @markup.heading.2)
 
-(h3) @markup.heading.3
+(heading3
+  (title) @markup.heading.3)
 
-(h4) @markup.heading.4
+(heading4
+  (title) @markup.heading.4)
 
-(h5) @markup.heading.5
+(heading5
+  (title) @markup.heading.5)
 
-(h6) @markup.heading.6
+(heading6
+  (title) @markup.heading.6)
 
-[
-  "="
-  "=="
-  "==="
-  "===="
-  "====="
-  "======"
-] @markup.heading.marker
+; Text
+(bold) @markup.bold
 
-(strong) @markup.bold
-
-(em) @markup.italic
+(italic) @markup.italic
 
 (underline) @markup.underline
 
@@ -34,23 +33,75 @@
   (verbatim)
 ] @markup.raw.inline
 
-(link) @markup.link.url
+(table_header
+  (content) @markup.bold)
 
 (block_quote) @markup.quote
 
-(horizontal_line) @punctuation.special
+(quote_marker) @punctuation.special
+
+(list_marker) @markup.list.unnumbered
+
+((list_marker) @markup.list.numbered
+  (#match? @markup.list.numbered "[.][:;]*$"))
+
+(horizontal_rule) @punctuation.special
+
+[
+  (escape)
+  (line_break)
+] @constant.character.escape
+
+; Links
+[
+  (reference)
+  (url)
+] @markup.link.url
+
+((reference) @string.special.path
+  (#match? @string.special.path "^image:"))
+
+((url) @string.special.path
+  (#match? @string.special.path "^image:"))
+
+(link_label) @markup.link.text
 
 ; Macros
 (macro_name) @function.macro
 
-(param_name) @attribute
-
-(string) @string
-
-(macro_content) @none
+(attribute_name) @attribute
 
 [
+  (attribute_value)
+  (quoted_value)
+] @string
+
+"=" @operator
+
+(macro
+  name: (macro_name) @_name
+  (raw_text) @comment.block
+  (#eq? @_name "comment"))
+
+; Signs
+[
+  "##"
+  "**"
+  ",,"
+  "--"
+  "//"
+  "^^"
+  "__"
+] @punctuation.bracket
+
+[
+  "(%"
+  "((("
+  "%)"
+  ")))"
   "/}}"
+  "[["
+  "]]"
   "{{"
   "{{/"
   "{{{"
@@ -58,17 +109,11 @@
   "}}}"
 ] @punctuation.bracket
 
-(macro
-  "macro_end" @function.macro)
-
 [
-  (parameters_close)
-  (parameters_open)
-] @punctuation.bracket
-
-[
-  (macro_param
-    "=" @operator)
-  (parameters
-    "=" @operator)
-]
+  "!!"
+  "!="
+  ">>"
+  "|"
+  "|="
+  "||"
+] @punctuation.delimiter

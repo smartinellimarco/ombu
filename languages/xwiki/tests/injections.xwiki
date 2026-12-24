@@ -1,9 +1,13 @@
 {{code language="python"}}
+^^^^^^^^^^^^^^^^^^^^^^^^^^ @xwiki
 return 1
-^^^^^^ @python
+^^^^^^^^ @python
 {{/code}}
+^^^^^^^^^ @xwiki
 
 {{html}}
+^^^^^^^^ @xwiki
 <b>x</b>
- ^ @html
+^^^^^^^^ @html
 {{/html}}
+^^^^^^^^^ @xwiki

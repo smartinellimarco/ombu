@@ -1,0 +1,51 @@
+=== Title **b** ===
+^^^ @markup.heading.marker
+    ^^^^^^ @markup.heading.3
+            ^ @markup.bold
+                ^^^ @markup.heading.marker
+a **b //c** d// ~** e -- f
+    ^^ @markup.bold
+        ^ @markup.italic
+                ^^ @constant.character.escape
+                  ^^^^ @markup.italic
+                         ^ @markup.strikethrough
+goes on
+^^^^^^^ @markup.strikethrough
+
+* a
+^ @markup.list.unnumbered
+11. b
+^^^ @markup.list.numbered
+*; c
+^^ @markup.list.unnumbered
+> q \\ r
+  ^^ @markup.quote
+    ^^ @constant.character.escape
+       ^ @markup.quote
+>> s
+   ^ @markup.quote
+,,a,, ^^b^^ http://a.b/c,d mailto:a@b image:a.png
+            ^^^^^^^^^^^^ @markup.link.url
+                           ^^^^^^^^^^ @markup.link.url
+                                      ^^^^^^^^^^^ @string.special.path
+(% class="a" %)
+   ^^^^^ @attribute
+        ^ @operator
+         ^^^ @string
+|=a|=(% style='b' %)c
+  ^ @markup.bold
+        ^^^^^ @attribute
+             ^ @operator
+              ^^^ @string
+                    ^ @markup.bold
+|d **e|(((
+     ^ @markup.bold
+* f
+^ @markup.list.unnumbered
+)))
+(% class=g %)!!h!!i
+   ^^^^^ @attribute
+        ^ @operator
+         ^ @string
+a | b != c
+         ^ @markup.bold

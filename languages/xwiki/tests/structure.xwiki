@@ -1,8 +1,8 @@
 = A =
 ^ @class.around +10
-^ @definition.section +10
 ^ @fold +10
-^^^^^ @name
+^^^^^ @definition.section
+  ^^ @name
 
 b
 ^ @class.inside +8
@@ -18,9 +18,9 @@ d
 
 == E ==
 ^ @class.around +2
-^ @definition.section +2
 ^ @fold +2
-^^^^^^^ @name
+^^^^^^^ @definition.section
+   ^^ @name
 
 f
 ^ @class.inside

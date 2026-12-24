@@ -1,10 +1,17 @@
-(section
-  .
-  [
-    (h1)
-    (h2)
-    (h3)
-    (h4)
-    (h5)
-    (h6)
-  ] @name) @definition.section
+(heading1
+  title: (title) @name) @definition.section
+
+(heading2
+  title: (title) @name) @definition.section
+
+(heading3
+  title: (title) @name) @definition.section
+
+(heading4
+  title: (title) @name) @definition.section
+
+(heading5
+  title: (title) @name) @definition.section
+
+(heading6
+  title: (title) @name) @definition.section

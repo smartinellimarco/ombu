@@ -1,0 +1,47 @@
+{{info title="a ~" b"}}
+  ^^^^ @function.macro
+       ^^^^^ @attribute
+            ^ @operator
+             ^^^^^^^^ @string
+**b** {{toc start=2 depth="3"/}} ((( {{/info}} c
+  ^ @markup.bold
+        ^^^ @function.macro
+            ^^^^^ @attribute
+                 ^ @operator
+                  ^ @string
+                    ^^^^^ @attribute
+                         ^ @operator
+                          ^^^ @string
+                                        ^^^^ @function.macro
+{{{**d** {{{e}}}}}} {{{}}} {{{ f
+   ^^^^^^^^^^^^^ @markup.raw.inline
+{{velocity filter="none"}}{{/velocity}} {{comment}}a **b**{{/comment}}
+  ^^^^^^^^ @function.macro
+           ^^^^^^ @attribute
+                 ^ @operator
+                  ^^^^^^ @string
+                             ^^^^^^^^ @function.macro
+                                          ^^^^^^^ @function.macro
+                                                   ^^^^^^^ @comment.block
+                                                             ^^^^^^^ @function.macro
+{{toc}} {{ g }} {{h "}} {{/i}}
+  ^^^ @function.macro
+[[label **b**>>doc:Main.Web||rel="a" target=_blank]] [[Main.Web]] [[image:a b.png||width="1"]]
+  ^^^^^^ @markup.link.text
+          ^ @markup.bold
+               ^^^^^^^^^^^^ @markup.link.url
+                             ^^^ @attribute
+                                ^ @operator
+                                 ^^^ @string
+                                     ^^^^^^ @attribute
+                                           ^ @operator
+                                            ^^^^^^ @string
+                                                       ^^^^^^^^ @markup.link.url
+                                                                    ^^^^^^^^^^^^^ @string.special.path
+                                                                                   ^^^^^ @attribute
+                                                                                        ^ @operator
+                                                                                         ^^^ @string
+[[[[image:c.png]]>>https://a.b||c]] [[ d
+    ^^^^^^^^^^^ @string.special.path
+                   ^^^^^^^^^^^ @markup.link.url
+                                ^ @attribute

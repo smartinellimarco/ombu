@@ -1,6 +1,7 @@
 [
-  (block_quote)
+  (group)
   (macro)
   (section)
+  (table)
   (verbatim)
 ] @fold
