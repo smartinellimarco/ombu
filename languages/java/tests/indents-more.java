@@ -25,6 +25,7 @@ class A {
         switch (x) {
             case 1:
                 g();
+                    ^ 16
             default:
                 h();
         }

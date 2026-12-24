@@ -87,3 +87,53 @@
   "->" @_sign
   body: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+; What comes after a case is still in it, until something leaves it
+(switch_block_statement_group) @extend
+
+(switch_block_statement_group
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+    (throw_statement)
+    (yield_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  "for" @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    ":"
+    "="
+    "?"
+    "do"
+    "else"
+    "||"
+  ] @indent @extend)
+
+; Nothing ended the statement
+(ERROR
+  [
+    (method_invocation)
+    (object_creation_expression)
+    (variable_declarator)
+  ] @indent @extend)
