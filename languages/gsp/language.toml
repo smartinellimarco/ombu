@@ -1,0 +1,8 @@
+names = ["groovy-server-pages"]
+files = ["*.gsp"]
+comments = { block = [["%{--", "--}%"], ["<%--", "--%>"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "gsp"
+license = "MIT"

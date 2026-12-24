@@ -1,0 +1,14 @@
+names = ["asp-vb", "aspx-vb", "classic-asp"]
+files = [
+    "*.asa", "*.asp",
+    { glob = "*.ascx", contains = '(?i)<%@[^%]*\blanguage\s*=\s*"?vb' },
+    { glob = "*.ashx", contains = '(?i)<%@[^%]*\blanguage\s*=\s*"?vb' },
+    { glob = "*.asmx", contains = '(?i)<%@[^%]*\blanguage\s*=\s*"?vb' },
+    { glob = "*.aspx", contains = '(?i)<%@[^%]*\blanguage\s*=\s*"?vb' },
+    { glob = "*.master", contains = '(?i)<%@[^%]*\blanguage\s*=\s*"?vb' },
+]
+comments = { block = [["<%--", "--%>"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+of = "aspx"

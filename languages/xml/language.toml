@@ -1,6 +1,6 @@
 names = ["rss", "xsd", "wsdl", "svg", "plist", "xslt"]
 files = [
-    "*.ascx", "*.atom", "*.axaml", "*.axml", "*.bpmn", "*.checkstyle", "*.cpt", "*.csl",
+    "*.atom", "*.axaml", "*.axml", "*.bpmn", "*.checkstyle", "*.cpt", "*.csl",
     "*.csproj.user", "*.dita", "*.ditamap", "*.dtml", "*.fods", "*.fodt", "*.fxml", "*.gir",
     "*.glif", "*.gpx", "*.iml", "*.isml", "*.itermcolors", "*.jmx", "*.kml", "*.launch", "*.menu",
     "*.mobileconfig", "*.mpd", "*.musicxml", "*.mxml", "*.ncx", "*.nuspec", "*.opml", "*.osc",

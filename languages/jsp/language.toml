@@ -1,0 +1,8 @@
+names = ["java-server-pages"]
+files = ["*.jsp", "*.jspf", "*.tag", "*.tagf"]
+comments = { block = [["<%--", "--%>"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "jsp"
+license = "MIT"

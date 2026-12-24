@@ -1,0 +1,8 @@
+names = ["asp.net", "aspx-cs", "webforms"]
+files = ["*.asax", "*.ascx", "*.ashx", "*.asmx", "*.aspx", "*.master"]
+comments = { block = [["<%--", "--%>"]] }
+indent = { width = 4, unit = "    " }
+
+[grammar]
+name = "aspx"
+license = "MIT"
