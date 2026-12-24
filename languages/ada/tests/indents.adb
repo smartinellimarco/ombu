@@ -3,7 +3,7 @@ package body A is
       C : D;
    end record;
    procedure E
-      (F : G)
+     (F : G)
    is
       H : I;
    begin
