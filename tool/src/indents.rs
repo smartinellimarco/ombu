@@ -20,11 +20,13 @@ pub enum Place {
     Code(Depth),
 }
 
-// The levels a line is in, and what they count from when it is aligned to something.
-#[derive(Clone, Copy, Default)]
+// The levels a line is in, and what they count from when it is aligned to something. `openers` are the
+// lines that opened them, from the innermost out.
+#[derive(Default)]
 pub struct Depth {
     pub levels: isize,
     pub aligned: Option<Aligned>,
+    openers: Vec<usize>,
 }
 
 // The column of an alignment, and the line that opened it.
@@ -43,6 +45,18 @@ struct Unfinished {
 const OPENERS: &[&str] = &["(", "[", "{"];
 const CLOSERS: &[&str] = &[")", "]", "}"];
 
+impl Depth {
+    fn open(&mut self, row: usize) {
+        self.levels += 1;
+        self.openers.push(row);
+    }
+
+    // The line that opened the first level after so many.
+    fn opener_after(&self, levels: isize) -> Option<usize> {
+        self.openers.iter().rev().nth(levels.max(0) as usize).copied().filter(|_| levels < self.levels)
+    }
+}
+
 impl Indents<'_> {
     // The columns the line `row` goes in. `size` is a level, in columns.
     pub fn columns_of(&self, row: usize, size: usize) -> usize {
@@ -59,8 +73,8 @@ impl Indents<'_> {
         text.map_or(0, |above| self.columns(self.first(above)))
     }
 
-    // As many levels from a line above as the syntax says. A line above that is inside of something else
-    // doesn't tell, and neither do the ones up to where that opened.
+    // As many levels from a line above as the syntax says. A line above that is inside of something this
+    // one isn't in doesn't tell, and neither do the ones up to where that opened.
     fn columns_from_above(&self, row: usize, depth: Depth, size: usize) -> usize {
         let last = depth.aligned.map_or(0, |aligned| aligned.opener);
         let column = depth.aligned.map(|aligned| aligned.column);
@@ -79,7 +93,10 @@ impl Indents<'_> {
                 Place::Margin => {}
                 Place::Text { opener } => above = opener + 1,
                 Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
-                    return add(self.columns(text), depth.levels - its.levels, size);
+                    match its.opener_after(depth.levels) {
+                        Some(opener) if opener < above => above = opener + 1,
+                        _ => return add(self.columns(text), depth.levels - its.levels, size),
+                    }
                 }
                 Place::Code(its) => above = its.aligned.map_or(above, |aligned| aligned.opener + 1),
             }
@@ -117,7 +134,7 @@ impl Indents<'_> {
         if let Some(Unfinished { from, only_opener: true }) = goes_on {
             reaches = from;
             opened.insert(self.line(from));
-            depth.levels = 1;
+            depth.open(self.line(from));
         }
 
         // From the innermost out: the first alignment replaces what is outside it.
@@ -145,12 +162,12 @@ impl Indents<'_> {
             }
 
             if c.name == "indent.always" {
-                depth.levels += 1;
+                depth.open(top);
             }
 
             if c.name == "indent" && !opened.contains(&top) {
                 self.open(top, &mut opened);
-                depth.levels += 1;
+                depth.open(top);
             }
 
             // What opens on the same line, further in, already says how far to go.
