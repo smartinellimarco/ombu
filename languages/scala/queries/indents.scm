@@ -20,9 +20,6 @@
 [
   ")"
   "]"
-  "catch"
-  "else"
-  "finally"
   "}"
   (end_marker)
 ] @outdent
@@ -126,3 +123,16 @@
     ])
   "." @_dot) @indent
   (#not-same-line? @_end @_dot))
+
+; What is left open
+(ERROR
+  [
+    "="
+    "=>"
+    "catch"
+    "else"
+    "match"
+    "then"
+    "try"
+    "yield"
+  ] @indent @extend)
