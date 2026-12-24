@@ -17,7 +17,19 @@ module.exports = grammar({
   conflicts: $ => [[$.reference, $.definition]],
 
   rules: {
-    document: $ => repeat(choice($.host, $.block, $.special_block, $.include_block, $.ignore_block)),
+    document: $ =>
+      seq(optional($.command), repeat(choice($.host, $.block, $.special_block, $.include_block, $.ignore_block))),
+
+    // `// re2rust $INPUT -o $OUTPUT`, how it is run, and with that what it's written in
+    command: $ =>
+      seq(
+        token(prec(3, /(\/\/|#|--|\(\*)([ \t]*|go:generate )re2/)),
+        choice(
+          token.immediate("c"),
+          alias(token.immediate(/d|go|hs|java|js|ocaml|py|rust|swift|v|zig/), $.language),
+        ),
+        token.immediate(/[^\w\n][^\n]*/),
+      ),
 
     // What is around of the blocks
 
@@ -85,7 +97,7 @@ module.exports = grammar({
     configuration: $ =>
       seq("re2c:", $.option, "=", optional(field("value", $._value)), ";"),
 
-    _value: $ => choice($.string, $.number, $.list, alias($._naked, $.value)),
+    _value: $ => choice(repeat1($.string), $.number, $.list, alias($._naked, $.value)),
 
     list: $ => seq("[", optional(seq($.string, repeat(seq(",", $.string)))), "]"),
 

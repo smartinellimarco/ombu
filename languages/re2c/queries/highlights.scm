@@ -99,6 +99,7 @@
 ] @punctuation.delimiter
 
 [
+  (command)
   (comment)
   (line_directive)
 ] @comment
