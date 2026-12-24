@@ -54,3 +54,9 @@
   ">" @outdent)
 
 (comment) @opaque
+
+; The blanks of these are of their text
+((element
+  (start_tag
+    (tag_name) @_tag)) @opaque
+  (#any-of? @_tag "pre" "textarea"))

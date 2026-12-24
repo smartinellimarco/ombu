@@ -52,3 +52,9 @@
   (comment)
   (raw_text)
 ] @opaque
+
+; The blanks of these are of their text
+((tag
+  (start_tag
+    (tag_name) @_tag)) @opaque
+  (#any-of? @_tag "pre" "textarea"))
