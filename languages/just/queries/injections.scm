@@ -57,3 +57,6 @@
   (#match? @_shell "powershell|pwsh")
   (#set! injection.language "powershell")
   (#set! injection.combined "parent"))
+
+; What is put in reads as a word
+(interpolation) @injection.word

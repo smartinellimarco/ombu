@@ -19,3 +19,7 @@
 ; `\"` is a `"` in what is of another language
 ((escape) @injection.escape
   (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))
+
+; and a `\n` breaks its line
+((escape) @injection.break
+  (#match? @injection.break "^\\\\[nr]$"))

@@ -21,3 +21,6 @@
   (#match? @injection.content "^#/")
   (#offset! @injection.content 0 2 0 -2)
   (#set! injection.language "regex"))
+
+; What is put in reads as a word
+(interpolated_expression) @injection.word

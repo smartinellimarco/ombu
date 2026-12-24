@@ -11,3 +11,6 @@
     (template_interpolation)
   ]+
   (heredoc_identifier) @injection.language)
+
+; What is put in reads as a word
+(template_interpolation) @injection.word

@@ -160,3 +160,10 @@
   (#eq? @_into "-v")
   (#set! injection.language "printf")
   (#set! injection.combined "parent"))
+
+; What is put in reads as a word
+[
+  (command_substitution)
+  (expansion)
+  (simple_expansion)
+] @injection.word

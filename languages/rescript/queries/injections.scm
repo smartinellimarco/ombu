@@ -41,3 +41,6 @@
 ((regex
   pattern: (regex_pattern) @injection.content)
   (#set! injection.language "regex"))
+
+; What is put in reads as a word
+(template_substitution) @injection.word

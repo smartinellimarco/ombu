@@ -74,3 +74,9 @@
   (#any-of? @_command "awk" "gawk")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "awk"))
+
+; What is put in reads as a word
+[
+  (command_substitution)
+  (variable_expansion)
+] @injection.word

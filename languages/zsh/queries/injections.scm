@@ -81,3 +81,9 @@
   argument: (string) @injection.content)
   (#any-of? @_command "eval" "trap")
   (#set! injection.language "zsh"))
+
+; What is put in reads as a word
+[
+  (command_substitution)
+  (expansion)
+] @injection.word

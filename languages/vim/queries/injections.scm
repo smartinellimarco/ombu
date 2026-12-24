@@ -45,3 +45,6 @@
   ])
   (#any-of? @_name "pe" "per" "perl")
   (#set! injection.language "perl"))
+
+; What is put in reads as a word
+(interpolation) @injection.word

@@ -31,3 +31,7 @@
 ; `\"` is a `"` in what is of another language
 ((character_escape_seq) @injection.escape
   (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))
+
+; and a `\n` breaks its line
+((character_escape_seq) @injection.break
+  (#match? @injection.break "^\\\\[nr]$"))
