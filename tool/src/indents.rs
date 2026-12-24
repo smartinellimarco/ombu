@@ -141,7 +141,11 @@ impl Indents<'_> {
         // From the innermost out: the first alignment replaces what is outside it.
         for c in found.iter().rev() {
             let anchor = anchors.get(&c.group).copied();
-            let top = self.line(anchor.filter(|_| c.name != "align").unwrap_or(c.from));
+            let top = self.line(match anchor {
+                Some(anchor) if c.name == "align" => anchor.min(c.from),
+                Some(anchor) => anchor,
+                None => c.from,
+            });
             let is_unfinished = goes_on.as_ref().is_some_and(|it| c.from <= it.from && c.to >= reaches);
             let holds = top < row && c.from <= ahead && (c.to > at || is_unfinished);
 
