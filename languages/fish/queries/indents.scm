@@ -25,3 +25,14 @@
 ] @opaque
 
 (case_clause) @extend
+
+; What is left open
+(ERROR
+  [
+    "begin"
+    "for"
+    "function"
+    "if"
+    "switch"
+    "while"
+  ] @opener) @indent @extend

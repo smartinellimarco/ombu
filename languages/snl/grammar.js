@@ -1,10 +1,15 @@
+// inherits: _last_line
 // https://epics-modules.github.io/sequencer/Reference.html
 const separated = rule => seq(rule, repeat(seq(",", rule)));
 
 module.exports = grammar(upstream, {
   name: "snl",
 
+  externals: $ => [$._file_end],
+
   rules: {
+    ...last_line(upstream),
+
     _c_code: $ =>
       choice(
         seq("%{", optional(alias(/([^}]|\}+[^}%])+/, $.c_code)), "}%"),

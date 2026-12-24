@@ -29,18 +29,32 @@
 ] @indent
 
 ; What goes below its sign
-(([
-  (bind
-    "=" @_sign
-    .
-    (_) @_value)
-  (field
-    [
-      ":"
-      "::"
-      ":::"
-    ] @_sign
-    .
-    (_) @_value)
-]) @indent
+((bind
+  "=" @_sign
+  .
+  (comment)*
+  .
+  (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+((field
+  [
+    ":"
+    "::"
+    ":::"
+  ] @_sign
+  .
+  (comment)*
+  .
+  (_) @_value) @indent
+  (#not-same-line? @_sign @_value))
+
+; What is left open
+(ERROR
+  [
+    "+"
+    ":"
+    "="
+    "else"
+    "then"
+  ] @indent @extend)

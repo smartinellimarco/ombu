@@ -12,6 +12,7 @@ local c(d) = {
   ),
   j:
     if k then l
+               ^ 2 eof
     else m,
   n: |||
     o

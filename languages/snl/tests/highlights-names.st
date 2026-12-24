@@ -108,10 +108,11 @@ struct point {
                         ^^^^^^^^^ @variable.other.member
 };
 
-int scale(const int by, struct point *at);
+int scale(int const by, struct point *at);
 ^^^ @type.builtin
     ^^^^^ @function
-                ^^^ @type.builtin
+          ^^^ @type.builtin
+              ^^^^^ @keyword.storage.modifier
                     ^^ @variable.parameter
                         ^^^^^^ @keyword.storage.type
                                ^^^^^ @type

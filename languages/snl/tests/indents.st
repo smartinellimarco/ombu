@@ -29,6 +29,7 @@ ss e
 #endif
             if (f > 1 &&
                 f < 3)
+                      ^ 12 eof
                 j(f,
                     f);
             %%i();

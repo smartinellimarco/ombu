@@ -1,0 +1,32 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -11,6 +11,7 @@
+ #include <assert.h>
+ 
+ #include "tree_sitter/parser.h"
++#include "_last_line.h"
+ 
+ 
+ #if defined(_MSC_VER)
+@@ -30,7 +31,8 @@ enum TokenType {
+ 	PATH,
+ 	LOGICAL_AND,
+ 	BITWISE_AND,
+-	AMPERSAND_CHAR
++	AMPERSAND_CHAR,
++	FILE_END
+ };
+ 
+ typedef struct scannerState_s {
+@@ -859,6 +861,10 @@ bool tree_sitter_t32_external_scanner_scan(
+ 
+ 	scannerState_t *const state = (scannerState_t *) payload;
+ 
++	if (IsEof(lexer)) {
++		return scan_file_end(lexer, valid_symbols, FILE_END);
++	}
++
+ 	if (IsSpace(lexer->lookahead)) {
+ 		return false;
+ 	}

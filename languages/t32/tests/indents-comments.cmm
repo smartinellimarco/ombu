@@ -1,0 +1,32 @@
+RePeaT 10. PRINT "A"
+
+RePeaT &a
+  ; below
+  print
+
+REPEAT 0xaAfF09
+               ^ 2 eof
+( ; after
+  cont
+)
+
+RPT
+(
+  ; below
+  b
+)
+
+rpt
+   ^ 2 eof
+( ; after
+  s
+)
+WHILE &a
+
+REPEAT TRUE()
+; comment
+(
+  ; below
+  cont
+)
+
