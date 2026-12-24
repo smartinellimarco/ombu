@@ -4,26 +4,24 @@
   (array_literal)
   (array_type)
   (attribute)
+  (block)
   (class_body)
-  (computed_getter)
-  (computed_modify)
   (computed_property)
-  (computed_setter)
   (dictionary_literal)
   (dictionary_type)
-  (didset_clause)
   (enum_class_body)
   (enum_type_parameters)
   (function_body)
   (lambda_literal)
+  (parameters)
   (protocol_body)
   (protocol_property_requirements)
   (switch_entry)
   (tuple_expression)
   (tuple_type)
+  (type_arguments)
   (type_parameters)
   (value_arguments)
-  (willset_clause)
   (willset_didset_block)
 ] @indent
 
@@ -46,45 +44,89 @@
 (switch_entry
   ":" @indent @extend)
 
-(catch_block
-  "{" @anchor) @indent
-
-(do_statement
-  "{" @anchor) @indent
-
-(for_statement
-  "{" @anchor) @indent
+; if
+;   a,
+;   b
+; {
+(guard_statement
+  "guard" @anchor
+  condition: (_) @indent @extend)
 
 (guard_statement
-  "{" @anchor) @indent
+  "guard" @anchor
+  "," @indent @extend)
+
+(guard_statement
+  "guard" @indent @extend)
 
 (if_statement
-  "{" @anchor) @indent
+  "if" @anchor
+  condition: (_) @indent @extend)
 
-(repeat_while_statement
-  "{" @anchor) @indent
+(if_statement
+  "if" @anchor
+  "," @indent @extend)
+
+(if_statement
+  "if" @indent @extend)
 
 (while_statement
-  "{" @anchor) @indent
+  "while" @anchor
+  condition: (_) @indent @extend)
 
-; Its parameters, one on each line
-(function_declaration
-  "(" @anchor) @indent
+(while_statement
+  "while" @anchor
+  "," @indent @extend)
 
-(init_declaration
-  "(" @anchor) @indent
+(while_statement
+  "while" @indent @extend)
 
-(protocol_function_declaration
-  "(" @anchor) @indent
+; where
+;   A: B
+(type_constraints) @indent
 
-(subscript_declaration
-  "(" @anchor) @indent
+(class_declaration
+  declaration_kind: _ @anchor
+  (inheritance_specifier) @indent)
 
-(additive_expression) @indent
+(protocol_declaration
+  "protocol" @anchor
+  (inheritance_specifier) @indent)
 
-(conjunction_expression) @indent
+[
+  (additive_expression)
+  (as_expression)
+  (bitwise_operation)
+  (check_expression)
+  (comparison_expression)
+  (conjunction_expression)
+  (disjunction_expression)
+  (equality_expression)
+  (infix_expression)
+  (multiplicative_expression)
+  (nil_coalescing_expression)
+  (range_expression)
+  (ternary_expression)
+] @indent
 
-(disjunction_expression) @indent
+; a:
+;   b
+((dictionary_literal
+  key: (_) @anchor
+  .
+  value: (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+((parameter
+  ":" @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+((value_argument
+  name: (_) @anchor
+  value: (_) @indent)
+  (#not-same-line? @anchor @indent))
 
 ; A chain that goes on in the next line
 ([
@@ -107,12 +149,9 @@
   (navigation_expression
     target: (call_expression
       (call_suffix
-        [
-          (value_arguments
-            ")" @_end)
-          (lambda_literal
-            "}" @_end)
-        ]))
+        (value_arguments
+          ")" @_end)
+        .))
     suffix: (navigation_suffix
       "." @_dot))) @indent
   (#not-same-line? @_end @_dot))
@@ -126,3 +165,15 @@
   "=" @_sign
   value: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+; a(b: c,
+;   d: e)
+([
+  (parameters
+    .
+    (_) @anchor)
+  (value_arguments
+    .
+    (_) @anchor)
+] @align
+  (#same-line? @align @anchor))

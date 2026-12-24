@@ -107,7 +107,7 @@ func process(_ direction: Direction, count: Int) {
   }
 
   let result = compute(width: 10,
-    height: 20)
+                       height: 20)
   print(result)
 }
 

@@ -19,10 +19,10 @@
   (computed_property) @function.inside) @function.around
 
 (computed_getter
-  (statements)? @function.inside) @function.around
+  (block)? @function.inside) @function.around
 
 (computed_setter
-  (statements)? @function.inside) @function.around
+  (block)? @function.inside) @function.around
 
 (lambda_literal
   (statements)? @function.inside) @function.around

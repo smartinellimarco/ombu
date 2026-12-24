@@ -1,0 +1,143 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -3,7 +3,7 @@
+ #include <string.h>
+ #include <wctype.h>
+ 
+-#define TOKEN_COUNT 34
++#define TOKEN_COUNT 35
+ 
+ enum TokenType {
+     BLOCK_COMMENT,
+@@ -39,7 +39,8 @@
+     DIRECTIVE_ELSEIF,
+     DIRECTIVE_ELSE,
+     DIRECTIVE_ENDIF,
+-    FAKE_TRY_BANG
++    FAKE_TRY_BANG,
++    IN_STRING
+ };
+ 
+ #define OPERATOR_COUNT 20
+@@ -693,7 +694,10 @@
+             if (!token_is_immediate && !valid_symbols[NIL_COALESCING_OPERATOR]) {
+                 return false;
+             }
+-            matched_symbol = token_is_immediate
++            // `a??b` has a value at each side, and `A??)` has a type that ends
++            bool ends = !valid_symbols[NIL_COALESCING_OPERATOR] || iswspace(lexer->lookahead) ||
++                        (lexer->lookahead != 0 && lexer->lookahead < 128 && strchr(".,:;)]}", lexer->lookahead));
++            matched_symbol = token_is_immediate && ends
+                              ? DOUBLE_OPTIONAL
+                              : NIL_COALESCING_OPERATOR;
+         }
+@@ -783,6 +787,7 @@
+             if (semi_is_valid) {
+                 ws_directive = STOP_PARSING_TOKEN_FOUND;
+                 lexer->advance(lexer, false);
++                lexer->mark_end(lexer);
+             }
+ 
+             break;
+@@ -1059,7 +1064,51 @@
+ 
+     return false;
+ }
++
++// Whether what follows a `/` ends in another one of its line, with no blank before it nor a `)` left over.
++static bool closes_regex(TSLexer *lexer) {
++    int32_t prior = '/';
++    int32_t depth = 0;
+ 
++    while (lexer->lookahead != '\n' && !lexer->eof(lexer)) {
++        if (lexer->lookahead == '/') {
++            return !iswspace(prior);
++        }
++
++        if (lexer->lookahead == '(') {
++            depth++;
++        } else if (lexer->lookahead == ')' && --depth < 0) {
++            return false;
++        }
++
++        prior = lexer->lookahead;
++        lexer->advance(lexer, false);
++
++        if (prior == '\\' && lexer->lookahead != '\n') {
++            lexer->advance(lexer, false);
++        }
++    }
++
++    return false;
++}
++
++// Whether what follows is `name: {`, a closure more of the call of the line before
++static bool labels_closure(TSLexer *lexer) {
++    while (iswalnum(lexer->lookahead) || lexer->lookahead == '_') {
++        lexer->advance(lexer, false);
++    }
++
++    if (lexer->lookahead != ':') {
++        return false;
++    }
++
++    do {
++        lexer->advance(lexer, false);
++    } while (iswspace(lexer->lookahead));
++
++    return lexer->lookahead == '{';
++}
++
+ bool tree_sitter_swift_external_scanner_scan(
+     void *payload,
+     TSLexer *lexer,
+@@ -1068,6 +1117,11 @@
+     // Figure out our scanner state
+     struct ScannerState *state = (struct ScannerState *)payload;
+ 
++    // The text of a string can start as a comment does: "/*"
++    if (valid_symbols[IN_STRING] && !valid_symbols[FAKE_TRY_BANG]) {
++        return false;
++    }
++
+     // Consume any whitespace at the start.
+     bool token_is_immediate = !should_treat_as_wspace(lexer->lookahead);
+     enum TokenType ws_result;
+@@ -1130,6 +1184,25 @@
+     if (comment == STOP_PARSING_END_OF_FILE) {
+         return false;
+     }
++    // Where a value starts, `/^a/` is a regular expression, and `/A.b` and `/)` have an operator
++    if (
++        comment == CONTINUE_PARSING_SLASH_CONSUMED &&
++        valid_symbols[RAW_STR_PART] &&
++        !valid_symbols[RAW_STR_CONTINUING_INDICATOR] &&
++        !valid_symbols[IMPLICIT_SEMI] &&
++        !iswspace(lexer->lookahead) && lexer->lookahead != ')' && lexer->lookahead != ','
++    ) {
++        bool is_prefix = iswalpha(lexer->lookahead) && valid_symbols[CUSTOM_OPERATOR];
++        lexer->mark_end(lexer);
++
++        if (closes_regex(lexer) || !is_prefix) {
++            return false;
++        }
++
++        lexer->result_symbol = CUSTOM_OPERATOR;
++        return true;
++    }
++
+     // Now consume any operators that might cause our whitespace to be suppressed.
+     enum TokenType operator_result;
+     bool saw_operator = eat_operators(
+@@ -1148,6 +1221,10 @@
+     }
+ 
+     if (has_ws_result) {
++        if (ws_result == IMPLICIT_SEMI && !valid_symbols[FAKE_TRY_BANG] && labels_closure(lexer)) {
++            return false;
++        }
++
+         // Don't `mark_end`, since we may have advanced through some operators.
+         lexer->result_symbol = ws_result;
+         return true;

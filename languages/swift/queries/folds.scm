@@ -3,6 +3,7 @@
 [
   (array_literal)
   (array_type)
+  (block)
   (class_body)
   (computed_getter)
   (computed_property)

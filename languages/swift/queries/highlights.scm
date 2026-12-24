@@ -104,6 +104,8 @@
 
 (call_expression
   .
+  (module_selector)?
+  .
   (simple_identifier) @function)
 
 ((call_expression
@@ -114,6 +116,8 @@
     "preconditionFailure" "print" "readLine" "sequence" "stride" "swap" "type" "withUnsafePointer" "zip"))
 
 ((call_expression
+  .
+  (module_selector)?
   .
   (simple_identifier) @constructor)
   (#match? @constructor "^[A-Z]"))
@@ -161,9 +165,6 @@
 (key_path_expression
   "\\" @operator)
 
-(pattern
-  "case" @keyword.control.conditional)
-
 (attribute
   "@" @attribute)
 
@@ -175,9 +176,15 @@
     (type_identifier) @attribute))
 
 [
-  (self_expression)
+  "self"
   (super_expression)
 ] @variable.builtin
+
+(metatype
+  [
+    "Protocol"
+    "Type"
+  ] @type.builtin)
 
 ((simple_identifier) @variable.builtin
   (#match? @variable.builtin "^\\$[0-9]+$"))
@@ -186,6 +193,11 @@
   (#any-of? @variable.builtin "newValue" "oldValue" "self"))
 
 (statement_label) @label
+
+(module_selector) @namespace
+
+(module_selector
+  "::" @punctuation.delimiter)
 
 ; Literals
 [
@@ -257,7 +269,6 @@
   "any"
   "associatedtype"
   "didSet"
-  "each"
   "get"
   "operator"
   "set"
@@ -266,6 +277,33 @@
   "willSet"
   (where_keyword)
 ] @keyword
+
+(attribute
+  [
+    "borrow"
+    "inout"
+  ] @keyword)
+
+(getter_specifier
+  [
+    "_read"
+    "borrow"
+    "borrowing"
+    "consuming"
+    "read"
+    "unsafeAddress"
+    "yielding"
+  ] @keyword)
+
+(modify_specifier
+  [
+    "borrowing"
+    "consuming"
+    "modify"
+    "mutate"
+    "unsafeMutableAddress"
+    "yielding"
+  ] @keyword)
 
 [
   "actor"
@@ -286,14 +324,10 @@
   "distributed"
   "dynamic"
   "indirect"
-  "infix"
   "inout"
-  "lazy"
   "nonisolated"
   "optional"
   "override"
-  "postfix"
-  "prefix"
   "required"
   "static"
   "unowned"
@@ -329,6 +363,7 @@
 ] @keyword.control.return
 
 [
+  "case"
   "fallthrough"
   "guard"
   "if"
@@ -337,9 +372,6 @@
   (else)
 ] @keyword.control.conditional
 
-(switch_entry
-  "case" @keyword.control.conditional)
-
 (enum_entry
   "case" @keyword.storage.type)
 
@@ -347,7 +379,6 @@
   "break"
   "continue"
   "for"
-  "repeat"
   "while"
 ] @keyword.control.repeat
 
@@ -356,6 +387,22 @@
 
 (lambda_literal
   "in" @keyword)
+
+(repeat_while_statement
+  "repeat" @keyword.control.repeat)
+
+(operator_declaration
+  [
+    "infix"
+    "postfix"
+    "prefix"
+  ] @keyword.storage.modifier)
+
+(type_parameter_pack
+  "each" @keyword)
+
+(value_parameter_pack
+  "each" @keyword)
 
 (value_pack_expansion
   "repeat" @keyword)
