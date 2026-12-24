@@ -1,9 +1,12 @@
 (function_definition
   name: (_) @name) @definition.function
 
-(method_definition
-  name: (_) @name) @definition.method
+(class_body
+  (function_definition
+    name: (_) @name) @definition.method)
 
 (class_definition
-  .
-  (class_identifier) @name) @definition.class
+  name: (_) @name) @definition.class
+
+(interface_definition
+  name: (_) @name) @definition.interface

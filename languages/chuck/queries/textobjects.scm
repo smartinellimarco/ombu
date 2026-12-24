@@ -1,37 +1,40 @@
-(class_definition
-  (block
+(function_definition
+  body: (block
     "{"
     .
-    (_)* @class.inside
-    "}")) @class.around
+    (_)* @function.inside
+    "}")) @function.around
 
 [
-  (function_definition
-    (block
+  (class_definition
+    body: (class_body
       "{"
       .
-      (_)* @function.inside
+      (_)* @class.inside
       "}"))
-  (method_definition
-    (block
+  (interface_definition
+    body: (class_body
       "{"
       .
-      (_)* @function.inside
+      (_)* @class.inside
       "}"))
-] @function.around
+] @class.around
 
-(function_call
-  argument: (_) @parameter.inside @parameter.around
-  .
-  ","? @parameter.around)
+(parameters
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
+
+(arguments
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
 
 (array
   ((_) @entry.inside
     .
     ","? @entry.around) @entry.around)
 
-(line_comment) @comment.inside
+(comment) @comment.inside
 
-(line_comment)+ @comment.around
-
-(block_comment) @comment.inside @comment.around
+(comment)+ @comment.around

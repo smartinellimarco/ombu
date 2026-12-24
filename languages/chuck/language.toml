@@ -5,6 +5,4 @@ indent = { width = 4, unit = "    " }
 
 [grammar]
 name = "chuck"
-git = "https://github.com/tymbalodeon/tree-sitter-chuck"
-rev = "68fb7bdba480915d87177feaa5593a666c0bb602"
 license = "MIT"

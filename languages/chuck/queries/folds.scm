@@ -1,6 +1,10 @@
 [
+  (arguments)
   (array)
   (block)
-  (block_comment)
-  (class_definition)
+  (class_body)
+  (parameters)
+  (print_expression)
 ] @fold
+
+(comment)+ @fold

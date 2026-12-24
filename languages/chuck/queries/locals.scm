@@ -1,32 +1,27 @@
 [
   (block)
-  (for_each_loop)
-  (for_loop)
+  (class_body)
+  (for_each_statement)
+  (for_statement)
   (function_definition)
-  (method_definition)
 ] @local.scope
 
-[
-  (function_definition
-    parameter: (variable_declaration
-      (variable_identifier) @local.definition.variable.parameter))
-  (method_definition
-    parameter: (variable_declaration
-      (variable_identifier) @local.definition.variable.parameter))
-]
+(parameter
+  name: (identifier) @local.definition.variable.parameter)
 
-(chuck_operation
-  (variable_declaration
-    (variable_identifier) @local.definition.variable))
+((declarator
+  name: (identifier) @local.definition.variable)
+  (#not-match? @local.definition.variable "^[A-Z]"))
 
-(variable_identifier) @local.reference
+(identifier) @local.reference
 
 [
-  (function_call
-    .
-    (variable_identifier) @_)
-  (member_identifier
-    (_)
-    .
-    (variable_identifier) @_)
+  (call_expression
+    function: (identifier) @_)
+  (duration
+    unit: (identifier) @_)
+  (member_expression
+    property: (identifier) @_)
+  (type
+    (identifier) @_)
 ]

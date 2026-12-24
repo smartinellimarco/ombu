@@ -1,71 +1,175 @@
-; From Helix (MPL-2.0).
+(identifier) @variable
 
-(variable_identifier) @variable
-
-((variable_identifier) @constant
-  (#match? @constant "^[A-Z][A-Z\\d_]+$"))
+((identifier) @constant
+  (#match? @constant "^_*[A-Z][A-Z0-9_]+$"))
 
 ; Types
-(class_identifier) @type
 
-[
-  (primitive_type)
-  (reference_type)
-] @type.builtin
+(type
+  (identifier) @type)
 
-(duration_identifier) @type
+((type
+  (identifier) @type.builtin)
+  (#any-of? @type.builtin
+    "auto" "complex" "dur" "float" "int" "polar" "string" "time" "vec2" "vec3" "vec4" "void"))
+
+(class_definition
+  name: (identifier) @type)
+
+(interface_definition
+  name: (identifier) @type)
+
+; 2::second
+
+(duration
+  unit: (identifier) @type)
+
+((identifier) @type.builtin
+  (#any-of? @type.builtin "day" "hour" "minute" "ms" "samp" "second" "week")
+  (#has-parent? @type.builtin "duration"))
+
+; Names
+
+(parameter
+  name: (identifier) @variable.parameter)
+
+(member_expression
+  property: (identifier) @variable.other.member)
 
 ; Functions
+
 (function_definition
-  name: (_) @function)
+  name: (identifier) @function)
 
-(method_definition
-  name: (_) @function.method)
-
-[
-  (method_definition
-    "@construct" @constructor)
-  (method_definition
-    "@destruct" @constructor)
-]
-
-(function_call
-  .
-  (variable_identifier) @function)
-
-(member_identifier
-  (_)
-  .
-  (variable_identifier) @variable.other.member)
-
-(function_call
-  .
-  (member_identifier
-    (_)
-    .
-    (variable_identifier) @function.method))
-
-(function_call
-  .
-  (member_identifier
-    .
-    _
-    .
-    (variable_identifier) @function.method
-    .))
-
-[
+(class_body
   (function_definition
-    parameter: (variable_declaration
-      (variable_identifier) @variable.parameter))
-  (method_definition
-    parameter: (variable_declaration
-      (variable_identifier) @variable.parameter))
-]
+    name: (identifier) @function.method))
 
-"spork" @keyword
+(function_definition
+  name: [
+    "@construct"
+    "@destruct"
+  ] @constructor)
+
+(function_definition
+  name: (operator) @operator)
+
+(call_expression
+  function: (identifier) @function)
+
+(call_expression
+  function: (member_expression
+    property: (identifier) @function.method))
+
+; What the language brings
+
+((identifier) @constant.builtin
+  (#any-of? @constant.builtin "NULL" "maybe" "null" "pi")
+  (#not-has-parent? @constant.builtin "member_expression" "declarator" "parameter"))
+
+((identifier) @constant.builtin.boolean
+  (#any-of? @constant.builtin.boolean "false" "true"))
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin
+    "adc" "blackhole" "chout" "cherr" "dac" "me" "now" "super" "this"))
+
+(member_expression
+  property: (identifier) @variable.other.member
+  (#any-of? @variable.other.member "adc" "chout" "cherr" "dac" "me" "now"))
+
+; Literals
+
+(integer) @constant.numeric.integer
+
+(float) @constant.numeric.float
+
+(string) @string
+
+(character) @constant.character
+
+(import_statement
+  (string) @string.special.path)
+
+(example_statement
+  (string) @string.special.path)
+
+(doc_statement
+  (string) @comment.block.documentation)
+
+(escape_sequence) @constant.character.escape
+
+(comment) @comment.line
+
+((comment) @comment.block
+  (#match? @comment.block "^/[*]"))
+
+; Signs
+
+(binary_expression
+  operator: _ @operator)
+
+(chuck_expression
+  operator: _ @operator)
+
+(unary_expression
+  operator: _ @operator)
+
+(update_expression
+  [
+    "++"
+    "--"
+  ] @operator)
+
+(cast_expression
+  "$" @operator)
+
+(duration
+  "::" @operator)
+
+(type
+  "@" @operator)
+
+(conditional_expression
+  [
+    ":"
+    "?"
+  ] @operator)
+
+[
+  ","
+  "."
+  ";"
+] @punctuation.delimiter
+
+(for_each_statement
+  ":" @punctuation.delimiter)
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @punctuation.bracket
+
+(type
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+[
+  "#("
+  "%("
+  "<<<"
+  ">>>"
+  "@("
+] @punctuation.special
 
 ; Keywords
+
 [
   "class"
   "interface"
@@ -79,6 +183,7 @@
 
 [
   "const"
+  "external"
   "global"
   "private"
   "protected"
@@ -92,99 +197,32 @@
   "implements"
 ] @keyword
 
-"@import" @keyword.control.import
+[
+  "@doc"
+  "@example"
+  "@import"
+] @keyword.directive
 
 [
   "else"
   "if"
-  "switch"
 ] @keyword.control.conditional
 
 [
+  "break"
+  "continue"
   "do"
   "for"
   "repeat"
   "until"
   "while"
-  (control_structure_keyword)
 ] @keyword.control.repeat
 
 "return" @keyword.control.return
 
-"new" @keyword.operator
-
 [
-  "me"
-  "super"
-  "this"
-  (global_unit_generator)
-] @variable.builtin
-
-; Literals
-(string) @string
-
-(import_expression
-  (string) @string.special.path)
-
-(escape_character) @constant.character.escape
-
-[
-  (hexidecimal)
-  (int)
-] @constant.numeric.integer
-
-(float) @constant.numeric.float
-
-(boolean_literal_value) @constant.builtin.boolean
-
-(special_literal_value) @constant.builtin
-
-; Signs
-[
-  (chuck_operator)
-  (operator)
-  "!"
-  "$"
-  "++"
-  "-"
-  "--"
-  "::"
-  "@"
-  "~"
-] @operator
-
-(for_each_loop
-  ":" @punctuation.delimiter)
-
-(ternary_expression
-  [
-    "?"
-    ":"
-  ] @operator)
-
-[
-  ","
-  "."
-  ";"
-] @punctuation.delimiter
-
-[
-  "#("
-  "%("
-  "("
-  ")"
-  "<<<"
-  ">>>"
-  "@("
-  "["
-  "]"
-  "[]"
-  "{"
-  "}"
-] @punctuation.bracket
-
-(line_comment) @comment.line
-
-(block_comment) @comment.block
-
-"@doc" @attribute
+  "new"
+  "sizeof"
+  "spork"
+  "typeof"
+] @keyword.operator
