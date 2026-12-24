@@ -159,7 +159,7 @@ impl Reading {
             return;
         }
 
-        let indents = Indents { text, syntax, tab: TAB };
+        let indents = Indents::new(text, syntax, TAB);
         let found = units(&indents, self.lines).into_iter().map(|size| self.lines_elsewhere(&indents, size));
 
         self.elsewhere = found.min_by_key(BTreeMap::len).unwrap_or_default();
@@ -173,7 +173,7 @@ impl Reading {
 
             if at == indents.end(line)
                 || self.unread.contains_key(&(line + 1))
-                || matches!(indents.place(line), Place::Text { .. })
+                || matches!(*indents.place(line), Place::Text { .. })
             {
                 continue;
             }

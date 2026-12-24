@@ -72,9 +72,9 @@ pub fn indents(library: &Library, language: &str, path: &Path) -> Result<Vec<Str
 
 impl Report<'_> {
     fn the_line(&mut self, text: &Rope, syntax: &Arc<Syntax>, line: usize, size: usize) {
-        let indents = Indents { text, syntax, tab: TAB };
-        let found = match indents.place(line) {
-            Place::Margin { column } => column as isize,
+        let indents = Indents::new(text, syntax, TAB);
+        let found = match &*indents.place(line) {
+            Place::Margin { column } => *column as isize,
             Place::Text { .. } | Place::Aside(_) => return,
             Place::Code(depth) => {
                 depth.aligned.map_or(0, |aligned| aligned.column) as isize + depth.levels * size as isize
@@ -88,14 +88,14 @@ impl Report<'_> {
     }
 
     fn enter_at_the_end(&mut self, text: &Rope, syntax: &Arc<Syntax>, line: usize, size: usize, entry: &Entry) {
-        let indents = Indents { text, syntax, tab: TAB };
+        let indents = Indents::new(text, syntax, TAB);
         let next = line + 1;
         let is_said = self.file.carets.iter().any(|it| it.line == line && it.column >= self.file.code[line].len());
 
         if is_said
             || next == self.file.code.len()
             || !self.file.is_code(next, entry)
-            || matches!(indents.place(next), Place::Text { .. } | Place::Aside(_))
+            || matches!(*indents.place(next), Place::Text { .. } | Place::Aside(_))
         {
             return;
         }
@@ -154,7 +154,7 @@ fn caret(line: &str) -> Option<(usize, usize, bool)> {
 // The columns enter leaves the cursor in. The trees move with the line break, and there is no need to
 // parse again.
 fn enter(text: &Rope, syntax: &Arc<Syntax>, line: usize, column: usize, size: usize) -> usize {
-    let indents = Indents { text, syntax, tab: TAB };
+    let indents = Indents::new(text, syntax, TAB);
     let mut at = indents.start(line);
 
     while at < indents.end(line) && indents.columns(at) < column {
@@ -167,5 +167,5 @@ fn enter(text: &Rope, syntax: &Arc<Syntax>, line: usize, column: usize, size: us
     text.insert(at, "\n");
     syntax.shift(&text, &[Edit { from: at, removed: String::new(), new_to: at + 1 }]);
 
-    Indents { text: &text, syntax: &Arc::new(syntax), tab: TAB }.columns_of(line + 1, size)
+    Indents::new(&text, &Arc::new(syntax), TAB).columns_of(line + 1, size)
 }

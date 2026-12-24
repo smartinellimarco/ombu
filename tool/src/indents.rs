@@ -1,4 +1,6 @@
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 use std::sync::Arc;
 
 use ombu::{Capture, Node, Syntax};
@@ -7,9 +9,11 @@ use ropey::{LineType, Rope};
 // How far in the lines of a text go, as the `indents` query of its language says: the reference of what
 // its captures mean, which `languages/README.md` tells in words. Columns count a tab as `tab`.
 pub struct Indents<'a> {
-    pub text: &'a Rope,
-    pub syntax: &'a Arc<Syntax>,
-    pub tab: usize,
+    text: &'a Rope,
+    syntax: &'a Arc<Syntax>,
+    tab: usize,
+    // A line asks for the ones above it until one tells, which may be the first of the file.
+    places: RefCell<HashMap<usize, Rc<Place>>>,
 }
 
 // Where a line goes: in the first column of its text whatever is around it, as the text of a long string
@@ -60,11 +64,15 @@ impl Depth {
     }
 }
 
-impl Indents<'_> {
+impl<'a> Indents<'a> {
+    pub fn new(text: &'a Rope, syntax: &'a Arc<Syntax>, tab: usize) -> Self {
+        Indents { text, syntax, tab, places: RefCell::default() }
+    }
+
     // The columns the line `row` goes in. `size` is a level, in columns.
     pub fn columns_of(&self, row: usize, size: usize) -> usize {
-        match self.place(row) {
-            Place::Margin { column } => column,
+        match &*self.place(row) {
+            Place::Margin { column } => *column,
             Place::Text { .. } => self.columns_above(row),
             Place::Code(depth) | Place::Aside(depth) => self.columns_from_above(row, depth, size),
         }
@@ -78,7 +86,7 @@ impl Indents<'_> {
 
     // As many levels from a line above as the syntax says. A line above that is inside of something this
     // one isn't in doesn't tell, and neither do the ones up to where that opened.
-    fn columns_from_above(&self, row: usize, depth: Depth, size: usize) -> usize {
+    fn columns_from_above(&self, row: usize, depth: &Depth, size: usize) -> usize {
         let last = depth.aligned.map_or(0, |aligned| aligned.opener);
         let column = depth.aligned.map(|aligned| aligned.column);
         let mut above = row;
@@ -92,7 +100,7 @@ impl Indents<'_> {
                 continue;
             }
 
-            match self.place(above) {
+            match &*self.place(above) {
                 Place::Margin { .. } | Place::Aside(_) => {}
                 Place::Text { opener } => above = opener + 1,
                 Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
@@ -108,7 +116,19 @@ impl Indents<'_> {
         add(column.unwrap_or(0), depth.levels, size)
     }
 
-    pub fn place(&self, row: usize) -> Place {
+    pub fn place(&self, row: usize) -> Rc<Place> {
+        let known = self.places.borrow().get(&row).cloned();
+
+        known.unwrap_or_else(|| {
+            let place = Rc::new(self.find_place(row));
+
+            self.places.borrow_mut().insert(row, place.clone());
+
+            place
+        })
+    }
+
+    fn find_place(&self, row: usize) -> Place {
         let at = self.first(row);
         let last = self.text_before(at);
         let ahead = self.text_after(at);
