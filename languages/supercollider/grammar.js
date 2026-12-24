@@ -24,7 +24,6 @@ module.exports = grammar({
   supertypes: $ => [$._expression],
 
   conflicts: $ => [
-    [$._item, $._range],
     [$.class_definition, $._expression],
     [$.class_body, $.function],
     [$.class_variable, $.variable],
@@ -284,8 +283,8 @@ module.exports = grammar({
 
     _range: $ =>
       choice(
-        seq($._expression, optional(seq(",", $._expression)), "..", optional($._expression)),
-        seq("..", $._expression),
+        seq($._item, optional(seq(",", $._item)), "..", optional($._item)),
+        seq("..", $._item),
       ),
 
     // {: a, a <- b, c }
