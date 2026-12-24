@@ -144,7 +144,7 @@ module.exports = grammar({
     heading3: $ => heading($, $._heading3, "==="),
     heading4: $ => heading($, $._heading4, "===="),
     heading5: $ => heading($, $._heading5, "====="),
-    heading6: $ => heading($, $._heading6, /={6,}/),
+    heading6: $ => heading($, $._heading6, /=======*/),
     _heading: $ =>
       choice($.heading1, $.heading2, $.heading3, $.heading4, $.heading5, $.heading6),
     title: $ => prec.right(repeat1($._inline)),

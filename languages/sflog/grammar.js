@@ -50,7 +50,7 @@ module.exports = grammar(upstream, {
         optional($.warning),
       ),
 
-    warning: _ => /\*{4,}[^\r\n]*/,
+    warning: _ => /\*{4}[^\r\n]*/,
 
     event_detail: $ => seq("|", optional($.event_detail_value)),
 

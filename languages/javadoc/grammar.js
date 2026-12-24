@@ -33,7 +33,7 @@ module.exports = grammar(upstream, {
 
     _slashes: _ => token(prec(-1, /\/{1,2}/)),
 
-    markdown_fenced_code_block: _ => token(/`{3,}[^`]+`{3,}/),
+    markdown_fenced_code_block: _ => token(/````*[^`]+````*/),
 
     snippet_tag: $ =>
       seq(

@@ -5,6 +5,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use anyhow::{Context, Result, bail};
+use regex::Regex;
 use tree_sitter_generate::{
     ALLOC_HEADER, ARRAY_HEADER, OptLevel, PARSER_HEADER, generate_parser_for_grammar, load_grammar_file,
 };
@@ -211,6 +212,11 @@ fn extended(source: &Path, ours: &Path, has_upstream: bool) -> Result<String> {
 
     for folder in lineage(ours)? {
         code += &std::fs::read_to_string(folder.join("grammar.js"))?;
+    }
+
+    // tree-sitter 0.27 reads `a{2,}` as `a{2}`
+    if let Some(it) = Regex::new(r"[^\\]\{([2-9]|\d\d+),\}")?.find(&code) {
+        bail!("`{}` would only match its least: write the rest with a `*`", it.as_str());
     }
 
     std::fs::write(&file, format!("{upstream}\n{code}"))?;

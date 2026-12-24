@@ -1,0 +1,5 @@
+======= Six =======
+^^^^^^^ @markup.heading.marker
+        ^^^^ @markup.heading.6
+            ^^^^^^^ @markup.heading.marker
+text

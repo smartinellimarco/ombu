@@ -52,7 +52,7 @@ module.exports = grammar({
 
     range: $ => seq($.character, "..", $.character),
 
-    // ?, *, +, {2}, {2,}, {,3}
+    // ?, *, +, {2}, {2,3}, {,3}
     postfix_operator: $ =>
       choice(
         "*",
