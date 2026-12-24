@@ -13,3 +13,7 @@
 
 (effect_annotations
   ">" @outdent)
+
+; What is left open
+(ERROR
+  "<" @indent @extend .)

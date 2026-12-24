@@ -8,6 +8,6 @@ class Something {
 void test() {
   Something(
     1,
-    (int number) {
+    (int number) {},
   );
 }

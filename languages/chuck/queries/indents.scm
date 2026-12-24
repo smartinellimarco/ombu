@@ -42,4 +42,38 @@
   (_) @_first) @indent
   (#not-one-line? @_first))
 
+; What is left open
+(ERROR
+  [
+    "for"
+    "if"
+    "until"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  "else" @indent @extend)
+
 (comment) @opaque
+
+; The parser gives an empty statement to the ones that have none yet
+([
+  (for_statement
+    ")" @indent @extend
+    .
+    (empty_statement) @_body)
+  (if_statement
+    (condition) @indent @extend
+    .
+    (empty_statement) @_body)
+  (while_statement
+    (condition) @indent @extend
+    .
+    (empty_statement) @_body)
+]
+  (#match? @_body "^\\s*$"))
+
+(ERROR
+  "<<<" @opener) @indent @extend

@@ -99,3 +99,44 @@
   operator: (_) @_sign
   right: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  "for" @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    ":"
+    "="
+    "?"
+    "FROM"
+    "SELECT"
+    "WHERE"
+    "do"
+    "else"
+    "||"
+  ] @indent @extend)
+
+; Nothing ended the statement
+(ERROR
+  [
+    (method_invocation)
+    (object_creation_expression)
+    (variable_declarator)
+  ] @indent @extend)

@@ -117,3 +117,78 @@
     selection_operator: _ @_dot)
 ] @indent
   (#not-same-line? @_end @_dot))
+
+; What comes after a case is still in it, until something leaves it
+[
+  (switch_case)
+  (switch_default)
+] @extend
+
+(switch_case
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+(switch_default
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  [
+    ":"
+    "="
+    "==>"
+    "=>"
+    "?"
+    "do"
+    "else"
+    "return"
+  ] @indent @extend)
+
+; An operand that starts its line has the next one under it
+((ERROR
+  _ @_before
+  .
+  (_) @_first
+  .
+  [
+    "&&"
+    "."
+    "||"
+  ] @indent @extend)
+  (#same-line? @_before @_first))
+
+(ERROR
+  .
+  _
+  .
+  [
+    "&&"
+    "."
+    "||"
+  ] @indent @extend)
+
+(ERROR
+  (xhp_open) @opener) @indent @extend
+
+(ERROR
+  "<" @opener
+  .
+  (xhp_identifier)) @indent @extend

@@ -35,7 +35,6 @@
 
 ((function
   "=>" @anchor
-  .
   body: (_) @indent)
   (#not-kind-eq? @indent "block" "parenthesized_expression" "record"))
 
@@ -57,3 +56,20 @@
 
 (jsx_opening_element
   ">" @outdent)
+
+; What is left open
+(ERROR
+  [
+    "->"
+    ":"
+    "="
+    "=>"
+    "?"
+    "|"
+  ] @indent @extend)
+
+(ERROR
+  "switch" @opener) @indent @extend
+
+(ERROR
+  (jsx_opening_element) @opener) @indent @extend

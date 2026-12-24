@@ -35,3 +35,11 @@
     "then"
     "when"
   ] @indent @extend)
+
+; What is left open
+(ERROR
+  [
+    "function"
+    "query"
+    "rule"
+  ] @opener) @indent @extend

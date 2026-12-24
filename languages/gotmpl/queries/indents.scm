@@ -32,4 +32,14 @@
     "end"
   ])
 
+; What is left open
+(ERROR
+  [
+    "block"
+    "define"
+    "if"
+    "range"
+    "with"
+  ] @opener) @indent @extend
+
 (comment) @opaque

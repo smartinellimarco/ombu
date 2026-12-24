@@ -32,8 +32,28 @@
   right: (_) @_right) @indent
   (#not-same-line? @_operator @_right))
 
+; What is left open
 (ERROR
-  "do" @indent @extend)
+  [
+    "do"
+    "fn"
+  ] @opener) @indent @extend
+
+; `true ->` and `a =`, which nothing follows
+(ERROR
+  (operator_identifier) @indent @extend)
+
+(stab_clause
+  "->" @indent
+  (body) @extend
+  (#match? @extend "^\\s*$"))
 
 (ERROR
   "->" @indent @extend)
+
+(ERROR
+  (identifier)
+  .
+  (call)
+  .
+  "," @indent @extend .)

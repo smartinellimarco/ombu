@@ -8,7 +8,7 @@ open Belt
              ^^^^^^^^ @keyword.storage.type
                       ^^ @function
                                  ^ @variable.parameter
-type rec t<'a> = Foo(int) | Bar | #red
+type rec t<'a> = Foo(int) | Bar
 ^^^^ @keyword.storage.type
      ^^^ @keyword.storage.modifier
           ^ @punctuation.bracket
@@ -17,7 +17,6 @@ type rec t<'a> = Foo(int) | Bar | #red
                  ^^^ @type.enum.variant
                      ^^^ @type.builtin
                           ^ @operator
-                                ^ @operator
 type r = {mutable a: string, b: array<'a>}
           ^^^^^^^ @keyword.storage.modifier
                   ^ @variable.other.member

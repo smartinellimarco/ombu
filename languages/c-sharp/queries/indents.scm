@@ -98,3 +98,44 @@
   body: (_) @indent
   (#has-parent? @indent "do_statement" "for_statement" "foreach_statement" "lock_statement" "using_statement" "while_statement")
   (#not-kind-eq? @indent "block")) @anchor
+
+; What comes after a case is still in it, until something leaves it
+(switch_section) @extend
+
+(switch_section
+  [
+    (break_statement)
+    (continue_statement)
+    (goto_statement)
+    (return_statement)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "foreach"
+    "if"
+    "using"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  "=" @opener) @indent @extend
+
+(ERROR
+  [
+    "=>"
+    "do"
+    "else"
+  ] @indent @extend)
+
+; Nothing ended the statement
+(ERROR
+  [
+    (invocation_expression)
+    (variable_declaration)
+  ] @indent @extend)

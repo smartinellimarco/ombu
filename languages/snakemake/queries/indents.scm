@@ -27,3 +27,7 @@
 
 (directive
   body: (_)) @extend
+
+; What is left open
+(_
+  ":" @extend .)

@@ -29,10 +29,14 @@
 (function_declaration
   "(" @anchor
   .
+  (comment)*
+  .
   (parameters) @indent @extend)
 
 (anonymous_function
   "(" @anchor
+  .
+  (comment)*
   .
   (parameters) @indent @extend)
 
@@ -95,3 +99,56 @@
   .
   (_) @_body) @indent
   (#not-kind-eq? @_body "block"))
+
+; What comes after a case is still in it, until something leaves it
+[
+  (case_statement)
+  (default_statement)
+] @extend
+
+(case_statement
+  [
+    (break)
+    (continue)
+    (return)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+(default_statement
+  [
+    (break)
+    (continue)
+    (return)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  [
+    "for"
+    "foreach"
+    "switch"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(while_statement
+  ")" @indent @extend .)
+
+(ERROR
+  [
+    "&&"
+    ":"
+    "="
+    "?"
+    "else"
+    "||"
+  ] @indent @extend)

@@ -17,3 +17,16 @@
   ">"
   "}"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    "="
+    "inherited"
+    "inline"
+    "item"
+    "object"
+  ] @opener) @indent @extend
+
+(ERROR
+  "<" @opener) @indent @extend

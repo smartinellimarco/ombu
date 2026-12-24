@@ -14,6 +14,7 @@
   ] @_head
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment")
   (#same-line? @_head @anchor))
 
 ((_
@@ -103,7 +104,6 @@
   "(" @anchor) @align
   (#offset! @anchor 0 2 0 2))
 
-
 ((list
   call: (symbol) @_head @anchor) @align
   (#match? @_head "^(do|doto|when|while|with-open|eval-compiler|macros|tail!)\\s*$")
@@ -141,3 +141,56 @@
 (table_metadata
   .
   (_) @anchor) @align
+
+; What goes below a comment after what opens
+((_
+  [
+    "("
+    "["
+    "{"
+  ] @anchor
+  .
+  (comment)) @align
+  (#offset! @anchor 0 1 0 1))
+
+; What is left open
+(ERROR
+  "(" @opener
+  .
+  (_) @anchor) @align @extend
+
+((ERROR
+  "(" @opener
+  .
+  [
+    (symbol)
+    (multi_symbol)
+    (multi_symbol_method)
+  ] @_head
+  .
+  (_) @anchor) @align @extend
+  (#not-kind-eq? @anchor "comment")
+  (#same-line? @_head @anchor))
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @_head @anchor) @align @extend
+  (#match? @_head "^(do|doto|when|while|with-open|eval-compiler|macros|tail!)\\s*$")
+  (#offset! @anchor 0 1 0 1))
+
+(ERROR
+  [
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @_head @anchor) @align @extend
+  (#match? @_head "^(accumulate|case|case-try|collect|each|faccumulate|fcollect|fn|for|icollect|lambda|let|macro|match|match-try|λ)\\s*$")
+  (#offset! @anchor 0 1 0 1))

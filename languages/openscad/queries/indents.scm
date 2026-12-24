@@ -34,12 +34,36 @@
 ((function_item
   "=" @_sign
   .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
   (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
 ((var_declaration
   (assignment
     "=" @_sign
-    .
     value: (_) @_value)) @indent
   (#not-same-line? @_sign @_value))
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "if"
+  ] @opener
+  .
+  [
+    (assignments)
+    (parenthesized_expression)
+  ] @indent @extend)
+
+(ERROR
+  [
+    "="
+    "else"
+  ] @indent @extend)
+
+(module_call) @indent @extend

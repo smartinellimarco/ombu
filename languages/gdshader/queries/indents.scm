@@ -42,3 +42,47 @@
 ((while_statement
   consequence: (_) @_body) @indent
   (#not-kind-eq? @_body "compound_statement"))
+
+; What comes after a case is still in it, until something leaves it
+(case_statement) @extend
+
+(case_statement
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthical_expression) @indent @extend)
+
+(ERROR
+  "for" @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "="
+    "?"
+    "else"
+  ] @indent @extend)
+
+(ERROR
+  (_)
+  .
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "||"
+  ] @indent @extend)

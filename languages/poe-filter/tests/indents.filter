@@ -6,7 +6,7 @@ Show
 
 Hide
     Class "Gems"
-                ^ 4 eof
+                ^ 4
 Minimal
        ^ 4 eof
     Quality > 10

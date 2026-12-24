@@ -75,6 +75,40 @@
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "statement_block"))
 
+; What is left open
+(ERROR
+  [
+    "for"
+    "foreach"
+    "if"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  (probe_point)
+  .
+  "," @indent @extend)
+
+(ERROR
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    ":"
+    "="
+    "?"
+    "else"
+    "||"
+  ] @indent @extend)
+
+(ERROR
+  .
+  "," @indent @extend)
+
 [
   (comment)
   (string)

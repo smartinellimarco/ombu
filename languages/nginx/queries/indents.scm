@@ -21,3 +21,7 @@
   .
   (string) @anchor) @align
   (#eq? @_name "log_format"))
+
+; What is left open
+(ERROR
+  (name) @indent @extend .)

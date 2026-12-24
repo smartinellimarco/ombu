@@ -17,6 +17,7 @@ const d = e
 if (
   a === 1 &&
   b ===
+       ^ 2 eof
     2 &&
   c
 ) {

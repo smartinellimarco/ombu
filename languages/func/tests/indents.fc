@@ -24,4 +24,5 @@
 //^ 0
 int mul(int x) asm
 //                ^ 4
+                  ^ 0 eof
     "MUL";

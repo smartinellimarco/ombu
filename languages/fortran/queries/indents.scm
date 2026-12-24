@@ -80,3 +80,24 @@
   (rank_statement)
   (type_statement)
 ] @extend
+
+; What is left open
+(ERROR
+  [
+    "associate"
+    "block"
+    "if"
+    "where"
+    (block_data_statement)
+    (derived_type_statement)
+    (do_statement)
+    (function_statement)
+    (interface_statement)
+    (module_statement)
+    (program_statement)
+    (submodule_statement)
+    (subroutine_statement)
+  ] @opener) @indent @extend
+
+(ERROR
+  "select" @opener) @indent.none

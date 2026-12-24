@@ -9,3 +9,10 @@
   "$else"
   "$endif"
 ] @outdent
+
+; What is left open
+(ERROR
+  "$if" @opener) @indent @extend
+
+(ERROR
+  "$else" @outdent)

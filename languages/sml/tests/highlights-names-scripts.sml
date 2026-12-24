@@ -46,10 +46,17 @@ Theorem b = REFL “x:num”
                   ^ @variable
                     ^^^ @type.builtin
                        ^ @string.special
-Triviality c: T Proof simp [] QED
+Triviality c:
 ^^^^^^^^^^ @keyword.storage.type
-           ^ @variable
-              ^^^^^^^^^^^^^^^^^^^ @string.special
+           ^ @function
+  T
+  ^ @constant.builtin.boolean
+Proof
+^^^^^ @keyword
+  simp []
+  ^^^^ @function
+QED
+^^^ @keyword
 
 Definition f_def[nocompute]:
 ^^^^^^^^^^ @keyword.storage.type
@@ -70,15 +77,17 @@ Termination
 End
 ^^^ @keyword
 
-Datatype: tree = Leaf | Node tree End
+Datatype:
 ^^^^^^^^ @keyword.storage.type
-          ^^^^ @type
-               ^ @operator
-                 ^^^^ @type.enum.variant
-                      ^ @operator
-                        ^^^^ @type.enum.variant
-                             ^^^^ @type
-                                  ^^^ @type
+  tree = Leaf | Node tree
+  ^^^^ @type
+       ^ @operator
+         ^^^^ @type.enum.variant
+              ^ @operator
+                ^^^^ @type.enum.variant
+                     ^^^^ @type
+End
+^^^ @keyword
 Overload "+"[local] = “plus”
 ^^^^^^^^ @keyword.storage.type
          ^^^ @string
@@ -95,11 +104,12 @@ Type t = “:num list”
            ^^^ @type.builtin
                ^^^^ @type.builtin
                    ^ @string.special
-Quote p = lang$q:
+Quote p = lang.q:
 ^^^^^ @keyword.storage.type
       ^ @variable
         ^ @operator
-          ^^^^ @function
+          ^^^^ @namespace
+               ^ @function
   any text
   ^^^^^^^^ @string.special
 End

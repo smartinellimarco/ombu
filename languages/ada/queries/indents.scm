@@ -44,17 +44,31 @@
   (variant)
 ] @indent @extend
 
-; What is left without its end
-(ERROR
-  [
-    "begin"
-    "loop"
-    "record"
-    "then"
-  ] @indent @extend)
-
 ((assignment_statement
   ":=" @_sign
   .
+  (comment)*
+  .
   (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+; What is left open
+(ERROR
+  [
+    "case"
+    "declare"
+    "if"
+    "loop"
+    "package"
+    "record"
+    "select"
+    "task"
+    (function_specification)
+    (procedure_specification)
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    ":="
+    "=>"
+  ] @indent @extend)

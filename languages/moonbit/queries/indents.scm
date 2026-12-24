@@ -111,6 +111,11 @@
 ((append_expression
   "<+" @_sign
   .
+  [
+    (block_comment)
+    (comment)
+  ]*
+  .
   (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
@@ -131,5 +136,16 @@
     (block_expression) @align @indent.always)
 ] @anchor
   (#not-same-line? @anchor @align))
+
+; What is left open
+(ERROR
+  [
+    "&&"
+    "->"
+    "="
+    "=>"
+    "|>"
+    "||"
+  ] @indent @extend)
 
 (block_comment) @opaque

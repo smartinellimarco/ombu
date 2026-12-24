@@ -33,7 +33,7 @@ struct S { m: map<Int, Cell>; }
            ^^^^^^ @keyword.function
                   ^^^ @function
                       ^ @variable.parameter
-asm(a -> 1) extends fun g(self: Int): Int { 1 PUSHINT b{0101} <{ NOP }>c }
+asm(a -> 1) extends fun g(self: Int): Int { 1 PUSHINT b{0101} <{ NOP }>c PUSHCONT }
 ^^^ @keyword.function
     ^ @variable.parameter
             ^^^^^^^ @keyword.storage.modifier

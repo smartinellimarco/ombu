@@ -16,6 +16,7 @@ h if {
     j with k as {
         "l": 1,
     }
+     ^ 4 eof
         with m as n
     o := p(
         q,

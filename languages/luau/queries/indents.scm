@@ -36,17 +36,21 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "do"
+    "for"
+    "function"
+    "if"
+    "repeat"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  "=" @indent @extend)
+
 [
   (comment)
   (string)
 ] @opaque
-
-; A block with no `end` yet.
-(ERROR
-  [
-    "do"
-    "else"
-    "function"
-    "repeat"
-    "then"
-  ] @indent @extend)

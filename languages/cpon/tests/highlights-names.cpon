@@ -4,11 +4,11 @@
   ^ @punctuation.delimiter
    ^ @constant.numeric.integer
       ^^^ @variable.other.member
-i{ 1: {"b": [true, null, "c\n", x"ab", d"2020-01-01T00:00Z"]} }
+i{ 1: {"b": [true, null, "c\n", x"ab", d"2020-01-01T00:00:00Z"]} }
 ^ @punctuation.special
        ^^^ @variable.other.member
              ^^^^ @constant.builtin.boolean
                    ^^^^ @constant.builtin
                            ^^ @constant.character.escape
                                 ^ @string.special
-                                       ^^ @none
+                                       ^^ @string.special

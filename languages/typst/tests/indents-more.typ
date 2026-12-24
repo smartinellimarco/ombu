@@ -12,4 +12,5 @@
 }
 
 - item
+      ^ 0 eof
   - inner

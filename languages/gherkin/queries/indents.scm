@@ -23,4 +23,8 @@
   (when_step)
 ] @indent
 
+; What is left open
+(ERROR
+  (examples_line) @indent @extend)
+
 (doc_string_content) @opaque

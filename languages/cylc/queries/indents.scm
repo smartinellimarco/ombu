@@ -22,3 +22,7 @@
 ]
 
 (line_continuation) @indent.always
+
+; What is left open
+(ERROR
+  "\"\"\"" @indent @extend .)

@@ -54,15 +54,6 @@
     !then)
 ] @indent @extend
 
-(ERROR
-  [
-    "="
-    "else"
-    "then"
-    "try"
-  ] @indent @extend
-  .)
-
 [
   "catch"
   "else"
@@ -82,6 +73,31 @@
   (return)
   (throw)
 ] @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "if"
+    "loop"
+    "match"
+    "switch"
+    "try"
+    "until"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "->"
+    "="
+  ] @indent @extend)
+
+(ERROR
+  "else" @outdent)
+
+(entry_block
+  ":" @indent @extend .)
 
 [
   (comment)

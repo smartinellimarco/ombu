@@ -42,6 +42,7 @@ begin
     end loop;
   end process p1;
   u1 : entity work.foo(rtl)
+                           ^ 2 eof
     generic map (W => 1)
     port map (
       a => cnt(0),

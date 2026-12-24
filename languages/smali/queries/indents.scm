@@ -25,3 +25,11 @@
   ".end subannotation"
   "}"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    ".array-data"
+    ".packed-switch"
+    ".sparse-switch"
+  ] @opener) @indent @extend

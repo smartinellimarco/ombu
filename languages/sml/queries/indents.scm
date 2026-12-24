@@ -35,11 +35,15 @@
 
 (fmrule
   "=" @anchor
-  .
   body: (_) @indent)
 
 (valbind
   "=" @anchor
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
   .
   (_) @indent)
 
@@ -81,6 +85,11 @@
   (mrule
     "=>" @anchor
     .
+    [
+      (block_comment)
+      (line_comment)
+    ]*
+    .
     (_) @indent))
 
 ; if a
@@ -99,6 +108,11 @@
     "then"
     "else"
   ] @anchor
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
   .
   (_) @indent)
   (#not-kind-eq? @indent cond_exp))
@@ -202,6 +216,68 @@
   (datbind
     "|" @outdent)
 ]
+
+; What is left open
+(ERROR
+  [
+    "let"
+    "local"
+    "sig"
+    "struct"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "="
+    "=>"
+    "do"
+    "else"
+    "then"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+(ERROR
+  "let" @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+(ERROR
+  "Theorem"
+  ":" @indent @extend)
+
+; case a of
+;   B => c
+(ERROR
+  "case" @opener @anchor
+  "of" .) @align @indent.always @extend
+
+(dependencies_dec
+  [
+    "Ancestors"
+    "Libs"
+  ] @extend .)
+
+(ERROR
+  "datatype"
+  "=" @indent.always @extend .)
+
+; let
+;   a
+; in
+;   b
+(ERROR
+  "let" @opener @anchor
+  "in") @align @indent.always @extend
 
 [
   (block_comment)

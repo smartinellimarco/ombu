@@ -5,6 +5,7 @@ open Parser
 let digit = ['0'-'9']
 let number =
   digit+
+        ^ 0 eof
   ('.' digit*)?
 
 rule token = parse
@@ -15,8 +16,10 @@ rule token = parse
       raise Error;
     INT n
   }
+   ^ 0 eof
   | "a"
   | "b"
+       ^ 2 eof
     { let a = 1 in
       A a }
 

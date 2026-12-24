@@ -81,11 +81,21 @@
 ((const_section
   "const" @_open
   .
+  [
+    (block_comment)
+    (comment)
+  ]*
+  .
   (_) @_first) @indent @extend
   (#not-same-line? @_open @_first))
 
 ((let_section
   "let" @_open
+  .
+  [
+    (block_comment)
+    (comment)
+  ]*
   .
   (_) @_first) @indent @extend
   (#not-same-line? @_open @_first))
@@ -93,17 +103,32 @@
 ((type_section
   "type" @_open
   .
+  [
+    (block_comment)
+    (comment)
+  ]*
+  .
   (_) @_first) @indent @extend
   (#not-same-line? @_open @_first))
 
 ((using_section
   "using" @_open
   .
+  [
+    (block_comment)
+    (comment)
+  ]*
+  .
   (_) @_first) @indent @extend
   (#not-same-line? @_open @_first))
 
 ((var_section
   "var" @_open
+  .
+  [
+    (block_comment)
+    (comment)
+  ]*
   .
   (_) @_first) @indent @extend
   (#not-same-line? @_open @_first))
@@ -156,3 +181,9 @@
   (block_documentation_comment)
   (long_string_literal)
 ] @opaque
+
+(enum_type
+  "enum" @indent @extend .)
+
+(object_type
+  "object" @indent @extend .)

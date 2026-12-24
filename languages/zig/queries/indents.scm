@@ -32,6 +32,8 @@
 ((variable_declaration
   "=" @_sign
   .
+  (comment)*
+  .
   (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
@@ -48,3 +50,29 @@
   body: (_) @indent
   (#not-kind-eq? @indent "block" "block_expression")) @anchor
 
+; What is left open
+(ERROR
+  [
+    "for"
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (_) @indent @extend)
+
+(ERROR
+  [
+    "for"
+    "if"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "="
+    "=>"
+    "else"
+  ] @indent @extend)

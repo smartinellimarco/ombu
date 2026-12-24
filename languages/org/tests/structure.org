@@ -14,6 +14,6 @@
 #+begin_src d
 ^ @fold +2
 ^ @function.around +2
-e
-^ @function.inside
+int e;
+^^^^^^ @function.inside
 #+end_src

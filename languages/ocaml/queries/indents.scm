@@ -23,4 +23,31 @@
   "end"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "begin"
+    "object"
+    "sig"
+    "struct"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "->"
+    "="
+    "do"
+    "else"
+    "in"
+    "let"
+    "of"
+    "then"
+  ] @indent @extend)
+
+; What a binding has goes on in the error
+(_
+  (let_binding) @anchor
+  .
+  (ERROR) @indent @extend)
+
 (comment) @opaque

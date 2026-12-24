@@ -55,4 +55,47 @@
   alternative: (_) @indent
   (#not-same-line? @anchor @indent))
 
+; What is left open
+(ERROR
+  [
+    "channel"
+    "clauses"
+    "const"
+    "equation"
+    "event"
+    "free"
+    "fun"
+    "lemma"
+    "letfun"
+    "noninterf"
+    "not"
+    "nounif"
+    "process"
+    "query"
+    "reduc"
+    "set"
+    "table"
+    "type"
+    "weaksecret"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "="
+    "else"
+  ] @indent @extend)
+
+; Nothing says yet what they hold
+(let_process
+  "=" @indent @extend
+  .
+  (identifier) @_name
+  (#match? @_name "^\\s*$"))
+
+(if_process
+  "else" @indent @extend
+  .
+  (nil) @_name
+  (#match? @_name "^\\s*$"))
+
 (comment) @opaque

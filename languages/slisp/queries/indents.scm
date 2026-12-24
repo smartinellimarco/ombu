@@ -12,14 +12,11 @@
 
 ; (head
 ;  argument
-[
-  (apply_stmt
-    .
-    (_) @anchor)
-  (quasi_list
-    .
-    (_) @anchor)
-] @align
+((_
+  .
+  (_) @anchor) @align
+  (#kind-eq? @align "apply_stmt" "quasi_list")
+  (#not-kind-eq? @anchor "comment"))
 
 ; (head argument
 ;       argument
@@ -28,6 +25,7 @@
   (symbol) @_head
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment")
   (#same-line? @_head @anchor))
 
 [
@@ -43,5 +41,42 @@
     .
     "(" @anchor)
 ] @align
+
+; What goes below a comment after what opens
+((_
+  "(" @anchor
+  .
+  (comment)) @align
+  (#offset! @anchor 0 1 0 1))
+
+; What is left open
+((ERROR
+  "(" @opener
+  .
+  (_) @anchor) @align @extend
+  (#not-kind-eq? @anchor "comment"))
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @_head
+  .
+  (_) @anchor) @align @extend
+  (#not-kind-eq? @anchor "comment")
+  (#same-line? @_head @anchor))
+
+(ERROR
+  "(" @opener
+  .
+  "(" @anchor) @align @extend
+
+; The body of a form goes one level in
+(ERROR
+  "(" @opener
+  .
+  [
+    "def"
+    "let"
+  ]) @indent @extend
 
 (string) @opaque

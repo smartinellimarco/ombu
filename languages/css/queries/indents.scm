@@ -21,4 +21,22 @@
 (media_statement
   (block) @align @indent.always) @anchor
 
+; What is left open
+(_
+  [
+    ","
+    ":"
+  ] @extend .)
+
+((declaration
+  (string_value) @extend .)
+  (#not-one-line? @extend))
+
+(ERROR
+  [
+    ":"
+    "@media"
+    "@supports"
+  ] @opener) @indent @extend
+
 (comment) @opaque

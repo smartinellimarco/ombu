@@ -62,24 +62,45 @@
 (binding
   "=" @anchor
   .
+  (comment)*
+  .
   (definition) @indent)
 
 (let
   "=" @anchor
+  .
+  (comment)*
   .
   (definition) @indent)
 
 (anonymous_function
   "->" @anchor
   .
+  (comment)*
+  .
   (_) @indent)
 
 (named_arg
   "=" @anchor
-  .
   value: (_) @indent)
 
 (record_entry
   "=" @anchor
-  .
   value: (_) @indent)
+
+; What is left open
+(ERROR
+  [
+    "begin"
+    "def"
+    "for"
+    "if"
+    "try"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "->"
+    "="
+  ] @indent @extend)

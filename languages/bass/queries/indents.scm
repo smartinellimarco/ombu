@@ -31,3 +31,33 @@
 (scope
   .
   (_) @anchor) @align
+
+; What is left open
+(ERROR
+  "(" @opener
+  .
+  (_) @anchor) @align @extend
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @_head
+  .
+  (_) @anchor) @align @extend
+  (#same-line? @_head @anchor))
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @_head @anchor) @align @extend
+  (#match? @_head "^(def(n|op)?|fn|op|let|case|cond|if|when|each|for|do|provide|from|with-[a-z-]+)\\s*$")
+  (#offset! @anchor 0 1 0 1))
+
+(ERROR
+  [
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend

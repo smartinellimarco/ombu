@@ -12,3 +12,14 @@
 (help_text) @indent.always @extend
 
 "endchoice" @outdent
+
+; What is left open
+(ERROR
+  [
+    "choice"
+    "comment"
+    "config"
+    "if"
+    "menu"
+    "menuconfig"
+  ] @opener) @indent @extend

@@ -13,6 +13,7 @@ struct A {
   func d(b: C)
   where
     A: B,
+         ^ 2 eof
     C: D
   {
     body
@@ -42,6 +43,7 @@ struct A {
       b
     }
     guard
+         ^ 4 eof
       let a,
       b
 //     ^ 6
@@ -50,6 +52,7 @@ struct A {
     }
     guard let a = b,
       let c = d else {
+                      ^ 8 eof
       return
     }
     while a,

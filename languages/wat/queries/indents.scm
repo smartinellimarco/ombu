@@ -39,4 +39,21 @@
     "delegate"
   ] @outdent)
 
+; What is left open
+(ERROR
+  [
+    "block"
+    "func"
+    "if"
+    "loop"
+    "module"
+    "try"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "else"
+    "then"
+  ] @indent @extend)
+
 (comment_block) @opaque

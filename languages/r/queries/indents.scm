@@ -13,37 +13,31 @@
 
 ((if_statement
   ")" @anchor
-  .
   consequence: (_) @indent)
   (#not-kind-eq? @indent "braced_expression"))
 
 ((if_statement
   "else" @anchor
-  .
   alternative: (_) @indent)
   (#not-kind-eq? @indent "braced_expression"))
 
 ((for_statement
   ")" @anchor
-  .
   body: (_) @indent)
   (#not-kind-eq? @indent "braced_expression"))
 
 ((while_statement
   ")" @anchor
-  .
   body: (_) @indent)
   (#not-kind-eq? @indent "braced_expression"))
 
 ((repeat_statement
   "repeat" @anchor
-  .
   body: (_) @indent)
   (#not-kind-eq? @indent "braced_expression"))
 
 ((function_definition
   (parameters) @anchor
-  .
   body: (_) @indent)
   (#not-kind-eq? @indent "braced_expression"))
 
@@ -63,3 +57,10 @@
 ] @outdent
 
 (string) @opaque
+
+; What is left open
+((ERROR
+  "(" @opener
+  .
+  (_) @anchor) @align @extend
+  (#same-line? @opener @anchor))

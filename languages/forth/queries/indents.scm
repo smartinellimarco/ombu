@@ -4,4 +4,8 @@
 
 (end_definition) @outdent
 
+; What is left open
+(ERROR
+  (start_definition) @opener) @indent @extend
+
 (block_comment) @opaque

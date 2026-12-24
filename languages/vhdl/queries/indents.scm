@@ -77,3 +77,20 @@
 
 (else_generate
   "else" @outdent)
+
+; What is left open
+(ERROR
+  [
+    "architecture"
+    "component"
+    "entity"
+    "package"
+    "process"
+    "record"
+    (case_expression)
+    (for_loop)
+    (if_statement)
+  ] @opener) @indent @extend
+
+(ERROR
+  "else" @indent @extend)

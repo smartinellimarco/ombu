@@ -30,6 +30,18 @@
   "}"
 ] @outdent
 
+; What is left open
+; What a line that ends in one goes on with
+(ERROR
+  [
+    "|"
+    "="
+    (operator)
+  ] @indent @extend)
+
+((ERROR) @indent @extend
+  (#match? @extend "`\\s*$"))
+
 [
   (comment)
   (here_string)

@@ -52,4 +52,18 @@
   (else_clause)
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "class"
+    "elif"
+    "else"
+    "for"
+    "func"
+    "if"
+    "match"
+    "var"
+    "while"
+  ] @opener) @indent @extend
+
 (string) @opaque

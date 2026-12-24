@@ -1,0 +1,20 @@
+# the share of what fails
+sum by (
+  # below
+  job
+) ( # after
+  rate(
+    # below
+    http_requests_total{ # after
+      code="500",
+      job="api"
+    }[5m]
+  )
+)
+/
+(
+  # below
+  a
+  +
+  b
+)

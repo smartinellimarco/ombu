@@ -14,3 +14,7 @@
 ] @outdent
 
 (def_datablock) @opaque
+
+; What is left open
+(ERROR
+  "cmd" @opener) @indent @extend

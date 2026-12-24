@@ -33,19 +33,6 @@
 (subscript
   "[" @anchor) @indent
 
-; Workaround for the tree-sitter grammar creating large errors when a
-; try_statement is missing the except/finally clause
-(ERROR
-  "try"
-  .
-  ":" @indent @extend)
-(ERROR
-  .
-  "def") @indent @extend
-(ERROR
-  (block) @indent @extend
-  )
-
 [
   (if_statement)
   (for_statement)
@@ -126,6 +113,31 @@
   (concatenated_string)) @indent
 
 (lambda) @indent
+
+; What is left open
+(ERROR
+  "try"
+  .
+  ":" @indent @extend)
+
+(ERROR
+  .
+  "def") @indent @extend
+
+(ERROR
+  (block) @indent @extend)
+
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+(line_continuation) @indent @extend
 
 ; String bodies (triple-quoted strings span lines) are literal content.
 (string) @opaque

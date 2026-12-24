@@ -1,4 +1,5 @@
 function test(a::Number,
+                        ^ 4 eof
               b::Float64,
               c::Union{Float64, Integer},
               d::Bool)

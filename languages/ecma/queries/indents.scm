@@ -200,3 +200,161 @@
     (object)
   ] @indent.always
   (#not-same-line? @_consequence @indent.always))
+
+; What comes after a case is still in it, until something leaves it
+[
+  (switch_case)
+  (switch_default)
+] @extend
+
+(switch_case
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+(switch_default
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  "for" @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    ":"
+    "="
+    "=>"
+    "?"
+    "do"
+    "else"
+  ] @indent @extend)
+
+; An operand that starts its line has the next one under it
+((ERROR
+  _ @_before
+  .
+  (_) @_first
+  .
+  [
+    "!="
+    "!=="
+    "&&"
+    "*"
+    "+"
+    "-"
+    "<"
+    "<="
+    "=="
+    "==="
+    ">"
+    ">="
+    "??"
+    "||"
+  ] @indent @extend)
+  (#same-line? @_before @_first))
+
+((ERROR
+  .
+  (_) @_first
+  .
+  [
+    "!="
+    "!=="
+    "&&"
+    "*"
+    "+"
+    "-"
+    "<"
+    "<="
+    "=="
+    "==="
+    ">"
+    ">="
+    "??"
+    "||"
+  ] @indent @extend) @_error
+  (#same-line? @_error @_first))
+
+((ERROR
+  (_)
+  .
+  "(" @_bracket
+  .
+  (_) @_first
+  .
+  [
+    "!="
+    "!=="
+    "&&"
+    "*"
+    "+"
+    "-"
+    "<"
+    "<="
+    "=="
+    "==="
+    ">"
+    ">="
+    "??"
+    "||"
+  ] @indent @extend)
+  (#same-line? @_bracket @_first))
+
+; `? {` under what it asks
+(ERROR
+  (_) @_before
+  .
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  [
+    "["
+    "{"
+  ] @opener
+  (#not-same-line? @_before @_sign)) @indent @indent.always
+
+(ERROR
+  (_) @_before
+  .
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  (identifier)
+  .
+  "(" @opener
+  (#not-same-line? @_before @_sign)) @indent @indent.always
+
+; The body is still to come
+[
+  (for_in_statement
+    !body)
+  (for_statement
+    !body)
+  (if_statement
+    !consequence)
+  (while_statement
+    !body)
+] @indent @extend

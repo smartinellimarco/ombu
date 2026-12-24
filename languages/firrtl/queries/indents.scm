@@ -42,3 +42,7 @@
   "else" @outdent)
 
 "]" @outdent
+
+; What is left open
+(ERROR
+  ":" @indent @extend)

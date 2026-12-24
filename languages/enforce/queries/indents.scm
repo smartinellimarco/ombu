@@ -86,3 +86,21 @@
   (preproc_ifndef)
   (preproc_include)
 ] @aside
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "foreach"
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "="
+    "else"
+  ] @indent @extend)

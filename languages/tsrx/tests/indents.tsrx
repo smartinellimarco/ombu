@@ -7,6 +7,7 @@ export function App({
 }: Props) @{
   const a = b
     ? {
+       ^ 6 eof
         c: 1,
       }
     : null;

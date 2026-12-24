@@ -29,6 +29,11 @@
 ((let_binding
   (assign_operator) @_sign
   .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
   (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 

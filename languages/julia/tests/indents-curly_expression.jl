@@ -1,4 +1,5 @@
 function test(a::Union{Number,
+                              ^ 4 eof
                        String,
                        Nothing},
               b::Number)

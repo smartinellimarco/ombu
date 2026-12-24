@@ -79,6 +79,8 @@
     "→"
   ] @_arrow
   .
+  (comment)*
+  .
   (_) @_next) @align
   (#not-same-line? @_arrow @_next))
 
@@ -89,6 +91,8 @@
     "->"
     "→"
   ] @_arrow
+  .
+  (comment)*
   .
   (expr) @_value) @indent
   (#not-same-line? @_arrow @_value))
@@ -133,4 +137,37 @@
   (lhs) @anchor
   (where) @indent)
 
+; What is left open
+[
+  (abstract)
+  (instance)
+  (mutual)
+  (postulate)
+  (private)
+  (record)
+  (where)
+] @extend
+
+(ERROR
+  [
+    "->"
+    "="
+    "do"
+    "record"
+    "→"
+  ] @indent @extend)
+
 (comment) @opaque
+
+(ERROR
+  "let" @opener
+  .
+  (declarations
+    .
+    (_) @anchor)
+  (#same-line? @opener @anchor)) @align @extend
+
+(lambda
+  "where") @extend
+
+(do) @extend

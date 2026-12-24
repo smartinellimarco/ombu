@@ -24,4 +24,11 @@
   (slot_tag_end)
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    (for_tag_start)
+    (if_tag_start)
+  ] @opener) @indent @extend
+
 (comment_tag) @opaque

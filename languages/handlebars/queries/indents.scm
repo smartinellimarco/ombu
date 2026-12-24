@@ -25,6 +25,10 @@
   "~}}"
 ] @outdent
 
+; What is left open
+(ERROR
+  (block_start) @opener) @indent @extend
+
 [
   (comment)
   (raw_content)

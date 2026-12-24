@@ -1,0 +1,12 @@
+model
+  # below
+  schema 1.1
+
+type a # after
+  relations
+    # below
+    define b: c
+
+condition d(e: int) { # after
+  e == 1
+}

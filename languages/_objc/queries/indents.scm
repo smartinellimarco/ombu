@@ -21,3 +21,7 @@
   "@catch"
   "@finally"
 ] @extend.prevent-once
+
+; What is left open
+(ERROR
+  (visibility_specification) @indent @extend)

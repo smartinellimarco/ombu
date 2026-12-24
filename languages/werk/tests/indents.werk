@@ -8,4 +8,5 @@ build "e" {
     }
 }
 let i = j
+         ^ 0 eof
     | join ","

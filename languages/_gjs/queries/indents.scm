@@ -3,3 +3,7 @@
 (glimmer_template) @indent
 
 (glimmer_closing_tag) @outdent
+
+; What is left open
+(ERROR
+  (glimmer_opening_tag) @opener) @indent @extend

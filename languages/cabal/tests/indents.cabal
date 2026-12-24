@@ -7,7 +7,9 @@ library
     text
   if flag(dev)
     buildable: False
+                    ^ 4
   else
     buildable: True
+                   ^ 4
 test-suite spec
   type: exitcode-stdio-1.0

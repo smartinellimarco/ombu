@@ -14,11 +14,13 @@ SELECT
 FROM Account
 WHERE
     Name = 'a'
+              ^ 0 eof
     AND (
         Phone = null
         OR Fax = null
                      ^ 8
     )
+     ^ 0 eof
     AND BillingCity IN (
         'b',
         'c'

@@ -40,3 +40,10 @@
   (component_switch_default_case)
   (component_switch_expression_case)
 ] @extend
+
+; What is left open
+(ERROR
+  [
+    "<"
+    (tag_start)
+  ] @opener) @indent @extend

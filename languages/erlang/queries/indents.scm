@@ -63,13 +63,35 @@
     .
     "->" @outdent))
 
+; What is left open
+(ERROR
+  [
+    "begin"
+    "case"
+    "if"
+    "receive"
+    "try"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "("
+    "->"
+    "="
+    "after"
+    "fun"
+    "of"
+    "when"
+  ] @indent @extend)
+
+((_) @anchor
+  .
+  (ERROR
+    .
+    ","
+    .) @indent @extend)
+
 [
   (comment)
   (string)
 ] @opaque
-
-(ERROR
-  [
-    "->"
-    "of"
-  ] @indent @extend)

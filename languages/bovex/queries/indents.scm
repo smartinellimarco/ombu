@@ -25,6 +25,19 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "fun"
+    "let"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "="
+    "=>"
+  ] @indent @extend)
+
 [
   (comment)
   (layout)

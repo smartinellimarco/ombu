@@ -40,6 +40,8 @@
   (text
     (placeholder))
   .
+  (line_comment)*
+  .
   (curly_group) @indent
   (#match? @anchor "[:_]")
   (#not-same-line? @anchor @indent))
@@ -73,3 +75,8 @@
     name: (_
       (_) @_name)) @indent @extend
   (#not-any-of? @_name "document" "documentation" "environment" "implementation" "macro" "macrocode" "variable"))
+
+; What is left open
+((generic_command
+  command: (command_name) @_name) @indent @extend
+  (#match? @_name "^\\\\\\["))

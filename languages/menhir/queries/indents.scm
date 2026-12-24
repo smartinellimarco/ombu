@@ -39,6 +39,18 @@
   (_)
   "|" @outdent)
 
+; What is left open
+(ERROR
+  [
+    "%token"
+    ":"
+  ] @indent @extend)
+
+(ERROR
+  "|"
+  .
+  (producer) @indent @extend)
+
 [
   (comment)
   (ocaml_comment)

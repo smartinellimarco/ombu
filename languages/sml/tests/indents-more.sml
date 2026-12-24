@@ -4,10 +4,12 @@ structure A =
         B
       | C of int
     datatype d = E
+                  ^ 4 eof
                | F
 
     fun g x =
       h x
+         ^ 4 eof
       | g y =
         h y
 

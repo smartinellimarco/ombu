@@ -114,11 +114,21 @@
 ((dictionary_literal
   key: (_) @anchor
   .
+  [
+    (comment)
+    (multiline_comment)
+  ]*
+  .
   value: (_) @indent)
   (#not-same-line? @anchor @indent))
 
 ((parameter
   ":" @anchor
+  .
+  [
+    (comment)
+    (multiline_comment)
+  ]*
   .
   (_) @indent)
   (#not-same-line? @anchor @indent))
@@ -177,3 +187,47 @@
     (_) @anchor)
 ] @align
   (#same-line? @align @anchor))
+
+; What comes after a case is still in it, until something leaves it
+(switch_entry) @extend
+
+(switch_entry
+  (statements
+    (control_transfer_statement) .) .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "&&"
+    "+"
+    "->"
+    ":"
+    "<"
+    "="
+    "?"
+    (where_keyword)
+    "||"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "guard"
+    "if"
+    "while"
+  ] @opener) @indent @extend
+
+; Its `{` opens the level the conditions had
+(ERROR
+  [
+    "guard"
+    "if"
+    "while"
+  ] @anchor
+  "{" @opener) @indent @extend
+
+(ERROR
+  "switch"
+  .
+  (_)
+  .
+  "{" @opener) @indent.none

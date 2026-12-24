@@ -1,31 +1,43 @@
 ; What hangs from its sign
 (value_declaration
   (eq) @anchor
-  .
   body: (_) @indent)
 
 (case_of_branch
   (arrow) @anchor
-  .
   expr: (_) @indent)
 
 (anonymous_function_expr
   (arrow) @anchor
-  .
   expr: (_) @indent)
 
 (if_else_expr
   "then" @anchor
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
   .
   (_) @indent)
 
 (if_else_expr
   "else" @anchor
   .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
   (_) @indent)
 
 (field
   (eq) @anchor
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
   .
   (_) @indent)
 
@@ -65,11 +77,33 @@
 (tuple_expr
   "(" @anchor) @align
 
-
 [
   ")"
   "]"
   "}"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    "else"
+    "let"
+    "then"
+    (arrow)
+    (eq)
+    (of)
+  ] @indent @extend)
+
+(ERROR
+  (type) @opener
+  .
+  (upper_case_identifier) @indent @extend)
+
+; `[ a` has the next one below, as `, b`
+(ERROR
+  [
+    "["
+    "{"
+  ] @opener) @indent.none
 
 (block_comment) @opaque

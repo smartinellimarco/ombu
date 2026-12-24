@@ -19,3 +19,5 @@
              ^^^^ @variable
                      ^^ @keyword
                         ^^ @constant.character.escape
+<%% end %>
+    ^^^ @keyword

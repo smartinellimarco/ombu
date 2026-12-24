@@ -78,3 +78,25 @@
   (safety_test_decl)
   (send_stmt)
 ] @indent
+
+; What is left open
+(ERROR
+  [
+    "foreach"
+    "if"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "->"
+    ":"
+    "="
+    "else"
+  ] @indent @extend)
+
+(ERROR
+  "assert"
+  "," @indent @extend)

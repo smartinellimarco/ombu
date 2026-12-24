@@ -34,3 +34,15 @@
   "|}"
   "}"
 ] @outdent
+
+; What is left open
+(property_list
+  ";" @extend .)
+
+((triples_same_subject
+  .
+  (_) @_subject
+  .
+  (property_list
+    ";" @extend .) @indent)
+  (#same-line? @_subject @indent))

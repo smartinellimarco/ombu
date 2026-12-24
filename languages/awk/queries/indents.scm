@@ -25,3 +25,8 @@
   (nextfile_statement)
   (return_statement)
 ] @extend.prevent-once
+
+; What is left open
+(ERROR
+  "switch"
+  "{" @opener .) @indent.none

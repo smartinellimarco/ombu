@@ -68,3 +68,24 @@
     (tuple_type)
   ] @indent.always
   (#not-same-line? @_consequence @indent.always))
+
+; What is left open
+(ERROR
+  [
+    "&"
+    "<"
+    "extends"
+    "|"
+  ] @indent @extend)
+
+(ERROR
+  (_) @_before
+  .
+  "|" @_sign
+  .
+  [
+    "("
+    "["
+    "{"
+  ] @opener
+  (#not-same-line? @_before @_sign)) @indent @indent.always

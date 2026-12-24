@@ -41,7 +41,6 @@
 
 ((variable_declaration_statement
   "=" @_sign
-  .
   value: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 

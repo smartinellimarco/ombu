@@ -65,3 +65,28 @@
   (precondition)
   (rescue)
 ] @extend
+
+; What is left open
+(ERROR
+  [
+    "class"
+    "feature"
+    "from"
+    "if"
+    "inspect"
+    (new_feature)
+    (routine_mark)
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "else"
+    "loop"
+    "until"
+  ] @indent @extend)
+
+(feature_clause
+  "feature"
+  .
+  "\n" @extend
+  .)

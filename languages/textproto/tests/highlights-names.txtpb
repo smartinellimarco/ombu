@@ -1,9 +1,9 @@
 # note
 ^^^^^^ @comment.line
-name: "a«\n"»
+name: "a\n"
 ^^^^ @variable.other.member
     ^ @punctuation.delimiter
-      ^^^ @string
+      ^^ @string
 b {
   ^ @punctuation.bracket
   c: 1

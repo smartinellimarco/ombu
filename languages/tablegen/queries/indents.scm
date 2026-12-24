@@ -32,3 +32,7 @@
 
 (record_body
   (parent_class_list) @indent)
+
+; What is left open
+(ERROR
+  "<" @opener) @indent @extend

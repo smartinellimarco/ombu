@@ -240,9 +240,9 @@ s = (stream : source(audio=pcm(stereo), video=none))
                                ^^^^^^ @variable
                                         ^^^^^ @variable.other.member
                                               ^^^^ @type
-f = (double : (int, ~scale: float) -> [string] as json.object)
+f = (double : (int, scale : float) -> [string] as json.object)
 ^ @variable
-                     ^^^^^ @variable.parameter
+                    ^^^^^ @variable.parameter
                             ^^^^^ @type.builtin
                                                ^^ @keyword.operator
                                                   ^^^^ @type

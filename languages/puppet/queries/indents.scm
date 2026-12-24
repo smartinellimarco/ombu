@@ -28,6 +28,20 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  (resource_body) @opener) @indent @extend
+
+(ERROR
+  "," @extend)
+
+(ERROR
+  [
+    ":"
+    "="
+    "=>"
+  ] @indent @extend)
+
 [
   (comment)
   (heredoc_body)

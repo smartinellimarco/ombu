@@ -38,5 +38,30 @@
   "#undef"
 ] @margin
 
+; What is left open
+(ERROR
+  "<" @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+((ERROR
+  "=" @_sign
+  .
+  (_) @anchor
+  .
+  ",") @align @extend
+  (#same-line? @_sign @anchor))
+
+(ERROR
+  [
+    "<"
+    "="
+  ] @indent @extend)
+
 ((comment) @opaque
   (#match? @opaque "^/[*]"))
+
+(ERROR
+  "=" @opener
+  "," @indent @extend .)

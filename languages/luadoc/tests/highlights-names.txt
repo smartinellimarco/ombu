@@ -81,16 +81,16 @@
                ^^^^^^ @type.builtin
                        ^ @type.parameter
                         ^^^ @operator
-@overload async fun<R>(cb: fun(R...)): R, nil
+@overload async fun<R>(cb: fun(...: R...)): R, nil
 ^^^^^^^^^ @keyword
           ^^^^^ @keyword
                 ^^^ @keyword.function
                     ^ @type.parameter
                        ^^ @variable.parameter
                            ^^^ @keyword.function
-                                ^^^ @variable.parameter
-                                       ^ @type.parameter
-                                          ^^^ @type.builtin
+                                     ^^^ @operator
+                                            ^ @type.parameter
+                                               ^^^ @type.builtin
 @alias app.Level | "debug" | "info"
 ^^^^^^ @keyword
        ^^^^^^^^^ @type

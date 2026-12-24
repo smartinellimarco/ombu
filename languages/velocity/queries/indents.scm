@@ -25,6 +25,15 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "#define"
+    "#foreach"
+    "#if"
+    "#macro"
+  ] @opener) @indent @extend
+
 [
   (block_comment)
   (raw_text)

@@ -11,7 +11,6 @@ theorem a (b : Nat) :
     ]
 
 theorem b (c : Nat)
---                                       ^ 2
     (d : c = 1) : c = 1 := by
   -- a comment
   have e : c = 1 :=
@@ -61,6 +60,7 @@ def main : IO Unit := do
     n
 --                                       ^ 4
   foo a
+       ^ 2 eof
     b
 
 inductive T where
@@ -71,7 +71,6 @@ inductive T where
       text -/
 @[simp]
 structure S (a : Nat)
---                                       ^ 2
     (b : Nat) where
   /-- One -/
   c : Nat := 1
@@ -88,6 +87,7 @@ instance : A S where
       d := x }
 
 def c : Nat → Nat
+                   ^ 4 eof
   | 0 => 1
   | n + 1 =>
     go n

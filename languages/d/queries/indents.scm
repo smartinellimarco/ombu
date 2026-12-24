@@ -111,3 +111,38 @@
   "=" @_sign
   (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+; What comes after a case is still in it, until something leaves it
+(case_statement) @extend
+
+(case_statement
+  [
+    (break_statement)
+    (continue_statement)
+    (goto_statement)
+    (return_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    (else)
+    "="
+  ] @indent @extend)
+
+(ERROR
+  [
+    (for)
+    (foreach)
+    (if)
+    (while)
+  ] @opener
+  .
+  (if_condition) @indent @extend)
+
+(ERROR
+  [
+    (case)
+    (default)
+  ] @opener
+  ":" @indent @extend)

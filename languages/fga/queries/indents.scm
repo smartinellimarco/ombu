@@ -17,6 +17,8 @@
 (source_file
   (model) @anchor
   .
+  (comment)*
+  .
   (schema) @indent @extend)
 
 [

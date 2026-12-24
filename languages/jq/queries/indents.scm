@@ -42,6 +42,23 @@
 (funcdef
   ";" @outdent)
 
+; What is left open
+(ERROR
+  [
+    "def"
+    "foreach"
+    "if"
+    "reduce"
+    "try"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    ":"
+    "as"
+    "|"
+  ] @indent @extend)
+
 [
   (raw_string)
   (string)

@@ -1,4 +1,5 @@
 interface A<T>
+              ^ 0 eof
     where T : B
 {
     associatedtype C : B;

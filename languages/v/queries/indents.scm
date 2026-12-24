@@ -4,7 +4,6 @@
   (argument_list)
   (array_creation)
   (asm_statement)
-  (attribute)
   (block)
   (enum_body)
   (import_names)
@@ -19,6 +18,9 @@
   (struct_body)
   (sum_type)
 ] @indent
+
+((attribute) @indent
+  (#not-one-line? @indent))
 
 ; const (
 ;	a = 1
@@ -67,6 +69,12 @@
 
 ; mut:
 (field_scope) @outdent
+
+; What is left open
+((const_definition
+  "=" @indent @extend
+  (identifier) @_name)
+  (#match? @_name "^\\s*$"))
 
 [
   (block_comment)

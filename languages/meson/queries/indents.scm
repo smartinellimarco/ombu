@@ -24,4 +24,43 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "!="
+    "*"
+    "+"
+    "+="
+    "-"
+    "/"
+    ":"
+    "<"
+    "<="
+    "="
+    "=="
+    ">"
+    ">="
+    "?"
+    "and"
+    "in"
+    "or"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "foreach"
+    "if"
+    "testcase"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
 (string) @opaque

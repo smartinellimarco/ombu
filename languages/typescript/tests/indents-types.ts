@@ -1,5 +1,6 @@
 type A =
   | B
+     ^ 0 eof
   | {
       a: string;
     }
@@ -24,6 +25,7 @@ type E<T> = T extends F
 interface G {
   a:
     | string
+            ^ 2 eof
     | number;
   b: null | {
     c: string;

@@ -32,3 +32,11 @@
   (ELSE_clause
     "ELSE" @outdent)
 ]
+
+; What is left open
+(ERROR
+  [
+    "cdef"
+    "cpdef"
+  ] @opener
+  ":" @indent @extend .)

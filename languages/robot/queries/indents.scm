@@ -29,3 +29,13 @@
   "EXCEPT"
   "FINALLY"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    "FOR"
+    "GROUP"
+    "IF"
+    "TRY"
+    "WHILE"
+  ] @opener) @indent @extend

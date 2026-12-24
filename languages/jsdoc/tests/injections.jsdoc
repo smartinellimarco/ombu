@@ -9,9 +9,9 @@
  ^ @jsdoc
  * ```ts
  ^^^^^^^ @jsdoc
- *   @a() let b: c = 1;
+ *   @a() class B { }
  ^^ @jsdoc
-     ^^^^^^^^^^^^^^^^^^ @typescript
+     ^^^^^^^^^^^^^^^^ @typescript
  *
  ^ @jsdoc
  *   d();

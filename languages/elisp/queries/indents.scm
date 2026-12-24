@@ -82,3 +82,68 @@
 ((macro_definition
   "defmacro" @anchor) @align
   (#offset! @anchor 0 1 0 1))
+
+; What goes below a comment after what opens
+((_
+  [
+    "("
+    "["
+  ] @anchor
+  .
+  (comment)) @align
+  (#offset! @anchor 0 1 0 1))
+
+; What is left open
+(ERROR
+  "(" @opener
+  .
+  (_) @anchor) @align @extend
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @_head
+  .
+  (_) @anchor) @align @extend
+  (#same-line? @_head @anchor))
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @_head @anchor) @align @extend
+  (#match? @_head "^(cl-(defun|defmacro|defmethod|defgeneric|block|flet|labels|letf|case|dolist|dotimes)|def[a-z]+|define-[a-z-]+|with-[a-z-]+|when(-let\\*?)?|unless|dolist|dotimes|pcase(-let\\*?)?|(if|and)-let\\*?|save-[a-z-]+|eval-[a-z-]+|condition-case-unless-debug|use-package|declare|dlet|let-alist|ignore-errors)\\s*$"
+)
+  (#offset! @anchor 0 1 0 1))
+
+(ERROR
+  "[" @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+((ERROR
+  "(" @opener
+  .
+  [
+    (symbol)
+    "catch"
+    "condition-case"
+    "defconst"
+    "defmacro"
+    "defsubst"
+    "defun"
+    "defvar"
+    "lambda"
+    "let"
+    "let*"
+    "prog1"
+    "prog2"
+    "progn"
+    "save-current-buffer"
+    "save-excursion"
+    "save-restriction"
+    "unwind-protect"
+    "while"
+  ] @_head @anchor) @align @extend
+  (#match? @_head "^(catch|condition-case|def.*|lambda|let[*]?|prog[12n]|save-.*|unwind-protect|while)\\s*$")
+  (#offset! @anchor 0 1 0 1))

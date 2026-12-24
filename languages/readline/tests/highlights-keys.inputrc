@@ -1,6 +1,3 @@
-x=
-^ @constant.character
- ^ @operator
 TAB: complete
      ^^^^^^^^ @function
 C-a: "b"

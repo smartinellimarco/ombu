@@ -6,7 +6,9 @@ Feature: A
   @c
   Scenario Outline: d
     Given e
+           ^ 4 eof
       | f |
+           ^ 4 eof
       | 1 |
     When g
     Then h

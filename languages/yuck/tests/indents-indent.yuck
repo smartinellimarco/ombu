@@ -13,5 +13,3 @@
   (box one
   )
 )
-
-(defwidget name

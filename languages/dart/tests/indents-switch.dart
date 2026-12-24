@@ -25,6 +25,7 @@ void test_break_dedent() {
 void test_multi_case() {
   switch(x) { 
     case 1:
+           ^ 6
     case 2:
   }
 }

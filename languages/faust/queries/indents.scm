@@ -22,6 +22,8 @@
 ((_
   "(" @anchor
   .
+  (comment)*
+  .
   (arguments) @indent)
   (#not-same-line? @anchor @indent))
 
@@ -50,6 +52,22 @@
   "]"
   "}"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    "="
+    "=>"
+  ] @indent @extend)
+
+((ERROR
+  .
+  (identifier)
+  .
+  "(" @opener
+  .
+  (_) @anchor) @align @extend
+  (#same-line? @opener @anchor))
 
 [
   (comment)

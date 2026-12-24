@@ -10,16 +10,6 @@
   (with_docker_command)
 ] @indent
 
-; Until they have their END they go on
-(ERROR
-  [
-    "FOR"
-    "IF"
-    "TRY"
-    "WAIT"
-    "WITH DOCKER"
-  ] @indent @extend)
-
 ; The lines a command goes on in
 [
   (build_command)
@@ -38,3 +28,34 @@
   "END"
   "FINALLY"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    "FOR"
+    "IF"
+    "TRY"
+    "WAIT"
+  ] @opener) @indent @extend
+
+; A `\` at the end of the text leaves nothing to read after it
+([
+  (_
+    (_) @anchor
+    .
+    (ERROR) @indent @extend)
+  (ERROR
+    (_) @anchor
+    .
+    (ERROR) @indent @extend)
+]
+  (#match? @extend "^\\s*$"))
+
+((ERROR)
+  .
+  (line_continuation) @indent @extend)
+
+((ERROR
+  (line_continuation))
+  .
+  (line_continuation) @extend.prevent-once)

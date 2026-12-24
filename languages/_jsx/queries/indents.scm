@@ -32,3 +32,35 @@
     (jsx_self_closing_element)
   ] @indent.always
   (#not-same-line? @_consequence @indent.always))
+
+(ERROR
+  "<" @opener
+  .
+  [
+    (identifier)
+    (member_expression)
+  ]) @indent @extend
+
+; What is left open
+; What is left open
+(ERROR
+  (jsx_opening_element) @opener) @indent @extend
+
+(ERROR
+  "<" @opener
+  .
+  [
+    (identifier)
+    (member_expression)
+  ]) @indent @extend
+
+(ERROR
+  (_) @_before
+  .
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  "<" @opener
+  (#not-same-line? @_before @_sign)) @indent @indent.always

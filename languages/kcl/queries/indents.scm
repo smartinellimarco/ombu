@@ -27,4 +27,30 @@
   "}"
 ] @outdent
 
+; What is left open
+[
+  (schema_statement)
+  (protocol_statement)
+  (mixin_statement)
+  (rule_statement)
+] @extend
+
+(check_block
+  ":" @extend .)
+
+(ERROR
+  [
+    "check"
+    "for"
+    "if"
+    "lambda"
+    "mixin"
+    "protocol"
+    "rule"
+    "schema"
+  ] @opener) @indent @extend
+
+(ERROR
+  "=" @indent @extend)
+
 (string) @opaque

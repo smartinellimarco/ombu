@@ -15,3 +15,18 @@
   "{%" @outdent
   .
   "</")
+
+; What is left open
+(ERROR
+  "{%"
+  .
+  "<" @opener
+  .
+  (component_name)
+  ">") @indent @extend
+
+((ERROR
+  (tag_name) @opener
+  .
+  (_)) @indent @extend
+  (#eq? @opener "component"))

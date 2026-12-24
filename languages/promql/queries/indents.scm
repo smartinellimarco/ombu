@@ -17,6 +17,8 @@
 (_
   "(" @anchor
   .
+  (comment)*
+  .
   (_) @indent
   .
   ")")

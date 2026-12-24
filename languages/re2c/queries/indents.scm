@@ -16,4 +16,8 @@
 (list
   "]" @outdent)
 
+; What is left open
+(ERROR
+  "=" @indent @extend)
+
 (comment) @opaque

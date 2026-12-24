@@ -2,17 +2,17 @@
 ^^^^^^^^^^^^^^^^^^^^^ @keyword.directive
 // c
 ^^^^ @comment.line
-«/**
-  ^^ @operator
+/**
+ ^^ @comment.block.documentation
  * doc
- ^ @operator
-   ^^^ @variable
+ ^ @comment.block.documentation
+   ^^^ @comment.block.documentation
  * @param a b
- ^ @operator
-   ^^^^^^ @attribute
-          ^ @variable
- */»
- ^ @operator
+ ^ @comment.block.documentation
+   ^^^^^^ @keyword
+          ^ @variable.parameter
+ */
+ ^ @comment.block.documentation
 package a.b
 ^^^^^^^ @keyword.control.import
         ^ @namespace

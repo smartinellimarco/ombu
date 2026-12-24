@@ -23,6 +23,8 @@
 (alt
   "->" @anchor
   .
+  (comment)*
+  .
   (_) @indent)
 
 ; [ a
@@ -48,5 +50,18 @@
   "]"
   "}"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    "->"
+    "="
+    "do"
+    "else"
+    "let"
+    "of"
+    "then"
+    (where)
+  ] @indent @extend)
 
 (comment) @opaque

@@ -10,6 +10,7 @@ let slow =
 let over = (limit: int) {
     slow
     | where Duration > limit
+                            ^ 4 eof
         and Host in (
             "a",
             "b"

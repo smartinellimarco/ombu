@@ -25,15 +25,19 @@
   ")"
 ] @outdent
 
-; A block with no `end` yet.
+; What is left open
 (ERROR
   [
     "do"
-    "else"
+    "for"
     "function"
+    "if"
     "repeat"
-    "then"
-  ] @indent @extend)
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  "=" @indent @extend)
 
 [
   (string)

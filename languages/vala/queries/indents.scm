@@ -36,8 +36,6 @@
 (switch_statement
   "{" @anchor) @indent
 
-(switch_section) @extend
-
 (switch_section
   [
     (break_statement)
@@ -48,27 +46,18 @@
   .)
 
 ; A body of one statement, without braces
-([
-  (if_statement
-    ")"
-    .
-    (_) @indent)
-  (while_statement
-    ")"
-    .
-    (_) @indent)
-  (for_statement
-    ")"
-    .
-    (_) @indent)
-  (foreach_statement
-    ")"
-    .
-    (_) @indent)
-  (else_statement
-    (_) @indent)
-] @anchor
-  (#not-kind-eq? @indent "block" "if_statement" "elseif_statement"))
+((_
+  ")"
+  .
+  (comment)*
+  .
+  (_) @indent) @anchor
+  (#kind-eq? @anchor "for_statement" "foreach_statement" "if_statement" "while_statement")
+  (#not-kind-eq? @indent "block"))
+
+((else_statement
+  (_) @indent) @anchor
+  (#not-kind-eq? @indent "block" "if_statement"))
 
 ; A chain that goes on in the next line
 ((member_access_expression
@@ -81,8 +70,38 @@
   (assignment
     "=" @_sign
     .
+    (comment)*
+    .
     (_) @_value)) @indent
   (#not-same-line? @_sign @_value))
+
+; What comes after a case is still in it, until something leaves it
+(switch_section) @extend
+
+(switch_section
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "foreach"
+    "if"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "="
+    "else"
+  ] @indent @extend)
 
 ((comment) @opaque
   (#match? @opaque "^/[*]"))

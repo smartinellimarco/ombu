@@ -30,11 +30,11 @@ el.innerHTML = "<i>\"</i>";
                    ^ @tsrx
                     ^^^^^ @html
                          ^^ @tsrx
-<style>.a { color: red; }</style>;
-^^^^^^^ @tsrx
-       ^^^^^^^^^^^^^^^^^^ @css
-                         ^^^^^^^^^ @tsrx
-<script>let a = 1;</script>;
-^^^^^^^^ @tsrx
-        ^^^^^^^^^^ @typescript
-                  ^^^^^^^^^^ @tsrx
+const s = <style>.a { color: red; }</style>;
+^^^^^^^^^^^^^^^^^ @tsrx
+                 ^^^^^^^^^^^^^^^^^^ @css
+                                   ^^^^^^^^^ @tsrx
+const j = <script>let a = 1;</script>;
+^^^^^^^^^^^^^^^^^^ @tsrx
+                  ^^^^^^^^^^ @typescript
+                            ^^^^^^^^^^ @tsrx

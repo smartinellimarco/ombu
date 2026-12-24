@@ -104,6 +104,60 @@
   ")"
 ] @outdent
 
+; What comes after a case is still in it, until something leaves it
+[
+  (switch_statement_case)
+  (switch_statement_default)
+] @extend
+
+(switch_statement_case
+  [
+    (break_statement)
+    (continue_statement)
+    (expression_statement
+      (rethrow_expression))
+    (expression_statement
+      (throw_expression))
+    (return_statement)
+  ] .) @extend.prevent-once
+
+(switch_statement_default
+  [
+    (break_statement)
+    (continue_statement)
+    (expression_statement
+      (rethrow_expression))
+    (expression_statement
+      (throw_expression))
+    (return_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  "for" @opener
+  .
+  (for_loop_parts) @indent @extend)
+
+(ERROR
+  [
+    "&&"
+    ":"
+    "="
+    "=>"
+    "?"
+    "else"
+    "||"
+  ] @indent @extend)
+
 [
   (comment)
   (string_literal)

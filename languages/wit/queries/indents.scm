@@ -22,4 +22,12 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "("
+    "<"
+    "{"
+  ] @indent @extend)
+
 (block_comment) @opaque

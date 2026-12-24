@@ -40,3 +40,7 @@
   (case_label)
   .
   (case_label) @outdent)
+
+; What is left open
+(ERROR
+  (case_label) @indent @extend)

@@ -310,7 +310,7 @@ extern struct Later : IShape;
                             ^ @constant.numeric.integer
                                  ^^^^^^ @type.builtin
                                         ^^^^ @variable
-T operator +<T>(T a, T b, ) where T : IShape { return a; }
+T operator +<T>(T a, T b) where T : IShape { return a; }
 ^ @type.parameter
   ^^^^^^^^ @keyword
            ^ @operator
@@ -319,8 +319,8 @@ T operator +<T>(T a, T b, ) where T : IShape { return a; }
                   ^ @variable.parameter
                      ^ @type.parameter
                        ^ @variable.parameter
-                            ^^^^^ @keyword.storage.type
-                                  ^ @type.parameter
-                                      ^^^^^^ @type
-                                               ^^^^^^ @keyword.control.return
-                                                      ^ @variable.parameter
+                          ^^^^^ @keyword.storage.type
+                                ^ @type.parameter
+                                    ^^^^^^ @type
+                                             ^^^^^^ @keyword.control.return
+                                                    ^ @variable.parameter

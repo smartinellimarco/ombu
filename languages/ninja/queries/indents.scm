@@ -27,6 +27,9 @@
 ; The line after a `$` goes two levels in
 (split) @extend
 
+((text) @extend
+  (#match? @extend "\\$\\s*$"))
+
 [
   (dependencies)
   (outputs)
@@ -39,3 +42,8 @@
 
 (subninja
   (path) @indent.always)
+
+; What is left open
+((ERROR) @indent @extend
+  (#match? @extend "\\$\\s*$"))
+

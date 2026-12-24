@@ -130,6 +130,7 @@ struct TestDefaults {
     dataList      = ["garply", "waldo", "fred"],
     structList    = [
       (textField = "x " "structlist"
+                                    ^ 7 eof
                    " 1"),
       (textField = "x structlist 2"),
       (textField = "x structlist 3")],
@@ -717,6 +718,7 @@ struct TestConstants {
     dataList      = ["garply", "waldo", "fred"],
     structList    = [
       (textField = "x " "structlist"
+                                    ^ 7 eof
                    " 1"),
       (textField = "x structlist 2"),
       (textField = "x structlist 3")],

@@ -33,7 +33,6 @@
 
 ((case_clause
   "->" @_sign
-  .
   value: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
@@ -44,6 +43,26 @@
 
 ((let
   "=" @_sign
-  .
   value: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
+
+; What is left open
+(ERROR
+  [
+    "!="
+    "&&"
+    "*"
+    "+"
+    "-"
+    "->"
+    "/"
+    "<"
+    "<="
+    "<>"
+    "="
+    "=="
+    ">"
+    ">="
+    "|>"
+    "||"
+  ] @indent @extend)

@@ -13,6 +13,12 @@
     "[" @outdent)
 ]
 
+; What is left open
+[
+  (condition)
+  (else_clause)
+] @extend
+
 [
   (comment)
   (multiline_assignment)

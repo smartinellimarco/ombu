@@ -40,6 +40,7 @@
     .
     (_) @_first)
 ] @align @indent.always
+  (#not-kind-eq? @_first "comment")
   (#same-line? @anchor @_first))
 
 ; [ a,
@@ -87,8 +88,24 @@
   (string)
 ] @opaque
 
-((comment) @opaque
-  (#match? @opaque "^/[*]"))
+; What is left open
+(ERROR
+  [
+    "-->"
+    "->"
+    ":-"
+    ";"
+  ] @indent @extend)
 
 (ERROR
-  (neck) @indent @extend)
+  [
+    "("
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+((comment) @opaque
+  (#match? @opaque "^/[*]"))

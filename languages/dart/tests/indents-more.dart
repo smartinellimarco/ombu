@@ -12,6 +12,7 @@ class Test {
     switch (b) {
       case 1:
         c();
+            ^ 8
       default:
         d();
     }

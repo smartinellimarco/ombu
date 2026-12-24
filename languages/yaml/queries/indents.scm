@@ -54,3 +54,19 @@
   ) @indent.always @extend
   (#not-same-line? @key @val)
 )
+
+; What goes below `- a: 1` is of the same mapping
+((block_sequence_item
+  (block_node
+    (block_mapping))) @indent.always @extend
+  (#one-line? @extend))
+
+; a: &b
+((block_mapping_pair
+  value: (flow_node
+    .
+    [
+      (anchor)
+      (tag)
+    ]
+    .)) @indent.always @extend)

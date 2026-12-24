@@ -92,16 +92,16 @@ v = if True then "a" else Just _
                      ^^^^ @keyword.control.conditional
                           ^^^^ @type.enum.variant
                                ^ @variable
-c = \\z -> case z of { Just w -> w; _ -> error "b" }
-    ^^ @operator
-      ^ @variable.parameter
-           ^^^^ @keyword.control.conditional
-                  ^^ @keyword.control.conditional
-                       ^^^^ @type.enum.variant
-                            ^ @variable
-                                 ^ @variable
-                                    ^ @variable.builtin
-                                         ^^^^^ @keyword.control.exception
+c = \z -> case z of { Just w -> w; _ -> error "b" }
+    ^ @operator
+     ^ @variable.parameter
+          ^^^^ @keyword.control.conditional
+                 ^^ @keyword.control.conditional
+                      ^^^^ @type.enum.variant
+                           ^ @variable
+                                ^ @variable
+                                   ^ @variable.builtin
+                                        ^^^^^ @keyword.control.exception
 p = f . g <$> xs
     ^ @function
       ^ @operator

@@ -27,6 +27,7 @@ public class A {
             FROM Account
             WHERE
                 Name = :b
+                         ^ 12 eof
                 AND Id IN :j
             LIMIT 1
         ];

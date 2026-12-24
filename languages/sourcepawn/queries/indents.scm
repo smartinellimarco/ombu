@@ -104,6 +104,35 @@
   value: (preproc_arg) @_value) @indent.always
   (#match? @_value "\\\\\r?\n"))
 
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  "for" @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "="
+    "do"
+    "else"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "case"
+    "default"
+  ] @opener
+  ":" @indent @extend)
+
 ; The branches of a conditional that cuts a statement stay as they are
 [
   (comment)

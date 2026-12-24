@@ -161,4 +161,26 @@
   (raw_string_literal)
 ] @opaque
 
+; What is left open
+(ERROR
+  "let" @opener) @indent @extend
+
+; Nothing says yet that it goes on in a block
+(_
+  (where_clause) @indent @extend
+  .
+  (MISSING ";"))
+
+(ERROR
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "="
+    "=>"
+    "||"
+  ] @indent @extend)
+
 (block_comment) @opaque

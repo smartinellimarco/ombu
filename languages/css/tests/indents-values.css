@@ -8,5 +8,6 @@
   color: red;
   grid-template-areas:
     "a b"
+         ^ 2 eof
     "c d";
 }

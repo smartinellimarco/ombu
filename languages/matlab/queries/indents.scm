@@ -40,3 +40,33 @@
   (case_clause)
   (otherwise_clause)
 ] @indent @extend
+
+; What is left open
+(ERROR
+  [
+    "classdef"
+    "enumeration"
+    "events"
+    "for"
+    "function"
+    "if"
+    "methods"
+    "parfor"
+    "properties"
+    "switch"
+    "try"
+    "while"
+  ] @opener) @indent @extend
+
+((ERROR)
+  .
+  (line_continuation) @indent @extend)
+
+((ERROR
+  (line_continuation))
+  .
+  (line_continuation) @extend.prevent-once)
+
+((function_definition
+  _ @_last .) @extend
+  (#not-match? @_last "^end"))

@@ -8,6 +8,13 @@
 
 "}" @outdent
 
+; What is left open
+(ERROR
+  [
+    (plus_symbol)
+    (statement_keyword)
+  ] @indent @extend)
+
 [
   (comment)
   (string)

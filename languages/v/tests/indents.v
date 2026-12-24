@@ -42,11 +42,13 @@ fn b(a int,
 	asm amd64 {
 		mov rax, 1
 		; +r (a)
+                ^ 8 eof
 		  r (b)
 		; memory
 	}
 	$if windows {
 		#include "a.h"
+                      ^ 0 eof
 		#flag -lb
 	}
 	p := '

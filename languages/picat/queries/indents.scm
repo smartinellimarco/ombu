@@ -30,13 +30,21 @@
 (do_statement
   "while" @outdent)
 
+; What is left open
 (ERROR
   [
+    "foreach"
+    "if"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    ","
+    ":-"
+    ":="
+    "="
     "=>"
-    "?=>"
-    "do"
-    "else"
-    "then"
   ] @indent @extend)
 
 ((comment) @opaque

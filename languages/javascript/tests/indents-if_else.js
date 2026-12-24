@@ -15,5 +15,3 @@ if (cond1) {
 if (true)
   console.log('hi')
 console.log('hi')
-
-if (true)

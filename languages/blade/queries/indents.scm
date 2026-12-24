@@ -26,4 +26,8 @@
     "}}"
   ] @outdent)
 
+; What is left open
+(ERROR
+  (directive_start) @opener) @indent @extend
+
 (php_only) @opaque

@@ -15,6 +15,7 @@ build a.o $
     b.h
 build b.o: cc b.c
 build c.o: cc c.c
+                 ^ 0 eof
   cflags = -O2
   pool = links
               ^ 2 eof
@@ -24,4 +25,4 @@ default a.o $
 include $
     a.ninja
 rule last
-         ^ 2 eof
+  command = d

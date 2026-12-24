@@ -30,3 +30,7 @@
 
 (ERROR
   "{" @indent @extend)
+
+; What is left open
+(_
+  ":" @extend .)

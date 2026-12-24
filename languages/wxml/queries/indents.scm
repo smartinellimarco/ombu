@@ -19,4 +19,11 @@
 (self_closing_tag
   "/>" @outdent)
 
+; What is left open
+(ERROR
+  [
+    "<"
+    (start_tag)
+  ] @opener) @indent @extend
+
 (comment) @opaque

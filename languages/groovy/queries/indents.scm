@@ -127,3 +127,35 @@
 ((assignment_expression
   right: (_) @_value) @indent
   (#not-same-line? @indent @_value))
+
+; What comes after a case is still in it, until something leaves it
+(switch_case) @extend
+
+(switch_case
+  [
+    (break_statement)
+    (continue_statement)
+    (return_statement)
+    (throw_statement)
+  ] .) @extend.prevent-once
+
+; What is left open
+(ERROR
+  [
+    "if"
+    "switch"
+    "while"
+  ] @opener
+  .
+  (parenthesized_expression) @indent @extend)
+
+(ERROR
+  [
+    "("
+    ","
+    "->"
+    "="
+    "["
+    "else"
+    "{"
+  ] @indent @extend)

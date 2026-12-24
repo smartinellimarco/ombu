@@ -44,3 +44,16 @@
 (concatenated_string
   .
   (string) @anchor) @align
+
+; What is left open
+(ERROR
+  "=" @indent @extend)
+
+(ERROR
+  [
+    "("
+    "["
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend

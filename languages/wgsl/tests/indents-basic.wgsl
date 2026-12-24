@@ -11,7 +11,7 @@ fn vertex(vertex: Vertex) -> VertexOutput {
         out.a = 3;
     }
     if (2) {
-        dsa;
+        dsa();
     }
 
     loop {
@@ -55,6 +55,5 @@ fn bar(
 fn baz(
     a: u32,
 ) {}
-
 fn qux(
-)
+) {}

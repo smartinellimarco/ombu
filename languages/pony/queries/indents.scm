@@ -52,3 +52,25 @@
 ; The cases of a match are at its level
 (match_case
   "|" @outdent)
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "fun"
+    "if"
+    "match"
+    "repeat"
+    "try"
+    "while"
+    "with"
+  ] @opener) @indent @extend
+
+(ERROR
+  "=>" @indent @extend)
+
+(ERROR
+  [
+    "else"
+    "elseif"
+  ] @outdent)

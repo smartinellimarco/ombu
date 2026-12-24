@@ -27,4 +27,14 @@
   "}"
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "="
+    "=>"
+  ] @indent @extend)
+
+(_
+  "=>" @indent @extend .)
+
 (block_comment) @opaque

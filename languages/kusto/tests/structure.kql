@@ -40,7 +40,7 @@ K
 | where l == 5
 | project m
 T | join (U
-^ @fold +4
+^ @fold +3
           ^ @fold +1
 | where n) on o
 | extend p = toscalar(V
@@ -48,9 +48,10 @@ T | join (U
                       ^ @parameter.around +1
                       ^ @parameter.inside +1
 | count)
+
 .create table W (q: string)
-                 ^ @parameter.around
-                 ^ @parameter.inside
+^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.struct
+              ^ @name
 
 .create function r(s: long) {
 ^ @definition.function +2

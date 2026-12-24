@@ -71,6 +71,46 @@
     "end" @outdent)
 ]
 
+; What is left open
+(ERROR
+  [
+    "begin"
+    "do"
+    "for"
+    "function"
+    "if"
+    "let"
+    "macro"
+    "quote"
+    "struct"
+    "try"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  (operator) @indent @extend)
+
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend
+
+; The bracket of a call has no node of its own until the call has something
+((ERROR
+  (_) @opener .) @indent @extend
+  (#match? @extend "[(\\[{]\\s*$"))
+
+((ERROR
+  "("
+  .
+  (_) @anchor) @align @extend
+  (#match? @extend ",\\s*$"))
+
 [
   (block_comment)
   (command_literal)

@@ -45,13 +45,13 @@ defmodule Foo.Bar do
                             ^^ @operator
                                ^ @variable.parameter
                                      ^^^ @keyword
-    if true do "b«#{x}"» else 'c' end
+    if true do "b#{x}" else 'c' end
     ^^ @keyword.control.conditional
        ^^^^ @constant.builtin.boolean
-               ^^^ @string
-                     ^ @punctuation.special
-                         ^^^^ @keyword.control.conditional
-                              ^^^ @string
+               ^^ @string
+                    ^ @punctuation.special
+                       ^^^^ @keyword.control.conditional
+                            ^^^ @string
     case a do _ -> @limit end
     ^^^^ @keyword.control.conditional
               ^ @variable.parameter

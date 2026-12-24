@@ -48,6 +48,35 @@
   "else" @indent) @anchor
   (#not-same-line? @_then @anchor))
 
+; What is left open
+(ERROR
+  [
+    "class"
+    "if"
+    "let"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
+    "="
+    "do"
+  ] @indent @extend)
+
+(ERROR
+  (operator) @indent @extend)
+
+(if_expression
+  [
+    "else"
+    "then"
+  ] @indent @extend
+  .
+  (identifier) @_next
+  (#match? @_next "^\\s*$"))
+
+(ERROR
+  "else" @indent @extend)
+
 [
   (comment)
   (string_literal)

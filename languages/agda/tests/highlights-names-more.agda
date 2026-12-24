@@ -22,9 +22,9 @@ variable
    ^ @variable.other.member
         ^ @variable.other.member
               ^^^ @type.builtin
-  .i @0 j : Prop₁
-   ^ @variable.other.member
-     ^^ @attribute
+  @0 .i j : Prop₁
+  ^^ @attribute
+      ^ @variable.other.member
         ^ @variable.other.member
             ^^^^^ @type.builtin
 f : ∀ {x} (y : A) → (let z = y) → z ⟶ g y

@@ -21,7 +21,16 @@
 
 (comment) @opaque
 
+; What comes after a case is still in it, until something leaves it
 (case) @indent @extend
+
+(case
+  [
+    (break)
+    (continue)
+    (return_expression)
+    (throw_expression)
+  ] .) @extend.prevent-once
 
 ; Bodies without braces
 ((if_expression

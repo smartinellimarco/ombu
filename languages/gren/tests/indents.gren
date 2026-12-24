@@ -1,5 +1,6 @@
 type Msg
     = Up
+        ^ 0 eof
     | Down
 
 type alias A =

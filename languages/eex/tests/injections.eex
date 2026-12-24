@@ -32,7 +32,7 @@
 ^^ @eex
    ^^^^ @elixir
        ^^ @eex
-<%= f fn x -> %>
+<%= f(fn x -> %>
 ^^^ @eex
     ^^^^^^^^^^ @elixir
               ^^ @eex
@@ -63,3 +63,5 @@
                   ^^ @eex
                      ^^^ @elixir
                         ^^ @eex
+<%% end %>
+   ^^^^^ @elixir

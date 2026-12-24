@@ -15,10 +15,14 @@ c d, e {
      ^ @parameter.inside
        ^ @class.around +2
        ^ @fold +2
-  f(1, g)
-  ^^^^^^^ @class.inside
-   ^^^^^^ @parameter.around
-   ^^^^^^ @parameter.inside
+  x f(1, g)
+  ^^^^^^^^^ @class.inside
+    ^^^^^^^ @parameter.around
+    ^^^^^^^ @parameter.inside
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^ @parameter.around
+         ^ @parameter.inside
 }
 h = {i: 1, j: 2}
      ^^^^ @entry.around

@@ -90,5 +90,43 @@
   (raw_content)
 ] @opaque
 
+; What is left open
+(ERROR
+  [
+    "capture"
+    "case"
+    "comment"
+    "doc"
+    "for"
+    "form"
+    "if"
+    "ifchanged"
+    "javascript"
+    "liquid"
+    "paginate"
+    "render"
+    "style"
+    "stylesheet"
+    "tablerow"
+    "unless"
+    "when"
+  ] @opener) @indent @extend
+
+(ERROR
+  (when_clause) @extend
+  .)
+
+(ERROR
+  (when_clause)
+  .
+  (else_clause) @indent @extend
+  .)
+
+(ERROR
+  [
+    (else_clause)
+    (elsif_clause)
+  ] @outdent)
+
 (doc_example
   (code) @opaque)

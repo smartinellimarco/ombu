@@ -2,5 +2,5 @@
    ^^^^ @comment
 type A {
 	B string `json:"TODO"`
-	                ^^^^ @goctl
+                 ^^^^ @goctl
 }

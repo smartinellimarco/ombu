@@ -101,6 +101,7 @@ func process(_ direction: Direction, count: Int) {
 //                ^ 4
   case .south where count > 5:
     print("down")
+                 ^ 4
   default:
     print("side")
 //               ^ 4

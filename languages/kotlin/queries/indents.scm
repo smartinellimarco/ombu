@@ -83,3 +83,10 @@
         "?."
       ] @_dot))) @indent
   (#not-same-line? @_end @_dot))
+
+; What is left open
+(ERROR
+  [
+    "="
+    "else"
+  ] @indent @extend)

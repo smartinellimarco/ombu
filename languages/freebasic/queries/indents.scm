@@ -14,4 +14,20 @@
 
 (access_label) @outdent
 
+; What is left open
+(ERROR
+  [
+    "asm"
+    "enum"
+    "function"
+    "namespace"
+    "sub"
+    "type"
+    "union"
+    (do_clause)
+    (for_clause)
+    (if_clause)
+    (while_clause)
+  ] @opener) @indent @extend
+
 (comment) @opaque

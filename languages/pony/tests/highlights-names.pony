@@ -1,8 +1,8 @@
 // c
 ^^^^ @comment.line
-«"""
+"""
 Doc
-"""»
+"""
 use "collections"
 ^^^ @keyword.control.import
     ^^^^^^^^^^^^^ @string.special.path

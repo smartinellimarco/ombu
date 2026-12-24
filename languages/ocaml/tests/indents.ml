@@ -5,6 +5,7 @@ let process items =
     total := !total + v) items;
   match !total with
   | 0 -> "zero"
+               ^ 0 eof
   | _ -> "many"
 
 let config = {

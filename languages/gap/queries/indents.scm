@@ -22,3 +22,16 @@
   "od"
   "until"
 ] @outdent
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "function"
+    "if"
+    "repeat"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  ":=" @indent @extend)

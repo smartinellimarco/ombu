@@ -1,8 +1,9 @@
 ; (head
 ;  argument
-(list_lit
+((list_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
 
 ; (head argument
 ;       argument
@@ -14,6 +15,7 @@
   ] @_head
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment")
   (#same-line? @_head @anchor))
 
 ; (let (...)
@@ -29,30 +31,85 @@
   (#offset! @anchor 0 1 0 1))
 
 ; The rest is aligned to what comes first
-(map_lit
+((map_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
 
-(set_lit
+((set_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
 
-(vec_lit
+((vec_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
 
-(anon_fn_lit
+((anon_fn_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
 
-(ns_map_lit
+((ns_map_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
 
-(read_cond_lit
+((read_cond_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
 
-(splicing_read_cond_lit
+((splicing_read_cond_lit
   .
   (_) @anchor) @align
+  (#not-kind-eq? @anchor "comment"))
+
+; What goes below a comment after what opens
+((_
+  [
+    "("
+    "["
+    "{"
+  ] @anchor
+  .
+  (comment)) @align
+  (#offset! @anchor 0 1 0 1))
+
+; What is left open
+((ERROR
+  "(" @opener
+  .
+  (_) @anchor) @align @extend
+  (#not-kind-eq? @anchor "comment"))
+
+((ERROR
+  "(" @opener
+  .
+  [
+    (sym_lit)
+    (kwd_lit)
+  ] @_head
+  .
+  (_) @anchor) @align @extend
+  (#not-kind-eq? @anchor "comment")
+  (#same-line? @_head @anchor))
+
+((ERROR
+  "(" @opener
+  .
+  (sym_lit) @_head @anchor) @align @extend
+  (#match? @_head "^((clojure.core/)?(def[a-z-]*|with-[a-z-]*|(cond|if|when)(-[a-z]+|->>?)?|alt!!?|are|as->|binding|bound-fn|case|catch|comment|condp|delay|do|doseq|dosync|dotimes|doto|extend|extend-protocol|extend-type|finally|fn|for|future|go|go-loop|let|letfn|locking|loop|ns|proxy|reify|testing|thread|try|while))\\s*$"
+)
+  (#not-match? @_head "^(default|deflate|defer)\\s*$")
+  (#offset! @anchor 0 1 0 1))
+
+(ERROR
+  [
+    "["
+    "{"
+  ] @opener
+  .
+  (_) @anchor
+  (#same-line? @opener @anchor)) @align @extend

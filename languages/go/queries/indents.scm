@@ -54,10 +54,31 @@
   (raw_string_literal)
 ] @opaque
 
-; What goes below the last line of a case is still of it
+; What comes after a case is still in it
 [
   (communication_case)
   (default_case)
   (expression_case)
   (type_case)
 ] @extend
+
+; What is left open
+((ERROR
+  [
+    "select"
+    "switch"
+  ] @_head
+  "{" @opener) @indent.none
+  (#same-line? @_head @opener))
+
+(ERROR
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    ":="
+    "="
+    "||"
+  ] @indent @extend)

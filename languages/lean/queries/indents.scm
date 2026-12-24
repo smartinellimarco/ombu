@@ -104,9 +104,10 @@
     ] @anchor)
 ] @indent
 
-(command
+((command
   name: (_) @anchor
   !command) @indent
+  (#not-match? @indent "@\\[[^]]*\\]\\s*$"))
 
 ; A statement opens a level where it starts, unless what it is the body of starts there. The `|` of a
 ; `match` are under it.
@@ -209,17 +210,37 @@
   (anonymous
     ":=" @anchor
     .
+    [
+      (block_comment)
+      (line_comment)
+    ]*
+    .
     body: (_) @indent)
   (braces
     ":=" @anchor
+    .
+    [
+      (block_comment)
+      (line_comment)
+    ]*
     .
     body: (_) @indent)
   (parens
     ":=" @anchor
     .
+    [
+      (block_comment)
+      (line_comment)
+    ]*
+    .
     body: (_) @indent)
   (updates
     ":=" @anchor
+    .
+    [
+      (block_comment)
+      (line_comment)
+    ]*
     .
     body: (_) @indent)
 ]
@@ -294,6 +315,24 @@
   ":" @extend
   .)
 
+; What is left open
+[
+  (inductive)
+  (structure)
+] @extend
+
+(ERROR
+  [
+    ":="
+    "=>"
+    "by"
+    "do"
+    "else"
+    "from"
+    "then"
+    "where"
+  ] @indent @extend)
+
 [
   (block_comment)
   (doc_comment)
@@ -301,3 +340,30 @@
   (module_doc)
   (string)
 ] @opaque
+
+; A signature with no `:=` yet
+[
+  (declaration
+    [
+      (braces)
+      (parens)
+      (type)
+    ] @extend .)
+  (structure
+    [
+      (braces)
+      (parens)
+      (type)
+    ] @extend .)
+]
+
+(calc) @extend
+
+(ERROR
+  "·" @opener) @indent @extend
+
+((fun
+  "=>" @indent @extend
+  .
+  (body) @_body)
+  (#match? @_body "^\\s*$"))

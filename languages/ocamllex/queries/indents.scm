@@ -27,4 +27,23 @@
   (#has-ancestor? @outdent lexer_case)
   (#not-has-ancestor? @outdent parenthesized_regexp))
 
+; What is left open
+; The code of a header isn't a level in
+(ERROR
+  "{" @opener
+  .
+  (ocaml)) @indent.none
+
+(ERROR
+  [
+    "="
+    "parse"
+    "shortest"
+  ] @indent @extend)
+
+(ERROR
+  "|"
+  (_) @indent @extend
+  .)
+
 (comment) @opaque

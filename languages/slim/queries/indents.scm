@@ -46,6 +46,13 @@
     "}"
   ] @outdent)
 
+; What is left open
+((control) @extend
+  (#match? @extend "^-\\s*(case|for|if|unless|until|while)\\b"))
+
+((control) @extend
+  (#match? @extend "\\bdo\\b[^\\n]*$"))
+
 [
   (comment_text)
   (engine_text)

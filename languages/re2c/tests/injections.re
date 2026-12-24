@@ -12,7 +12,7 @@ int next(char *at) {
         "b" := return 1;
         ^^^^^^ @re2c
                ^^^^^^^^^ @cpp
-    */
-    ^^ @cpp
+*/
+^^ @re2c
 }
-^ @re2c
+^ @cpp

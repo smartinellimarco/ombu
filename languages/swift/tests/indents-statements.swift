@@ -8,6 +8,7 @@ func Test() {
   switch x {
   case "1":
     print("x")
+              ^ 4
   default:
     print("y")
 //            ^ 4

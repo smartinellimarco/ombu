@@ -26,26 +26,35 @@
 ; The cases of a switch are at its level
 (case) @indent @extend
 
-(ERROR
-  "case"
-  "=>" @indent @extend)
-
 ((_
   "}" @outdent) @_block
   (#not-kind-eq? @_block "match_expression" "switch_expression"))
 
-(([
-  (const_declaration
-    "=" @_sign
-    .
-    (_) @_value)
-  (global_binding
-    "=" @_sign
-    .
-    (_) @_value)
-  (let_declaration
-    "=" @_sign
-    .
-    (_) @_value)
-]) @indent
+((_
+  "=" @_sign
+  .
+  (comment)*
+  .
+  (_) @_value) @indent
+  (#kind-eq? @indent "const_declaration" "global_binding" "let_declaration")
   (#not-same-line? @_sign @_value))
+
+; What is left open
+(ERROR
+  "switch"
+  .
+  (_)
+  .
+  "{" @opener) @indent.none
+
+(ERROR
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "="
+    "=>"
+    "||"
+  ] @indent @extend)

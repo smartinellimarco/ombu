@@ -299,3 +299,18 @@
       (tuple_type))
   ] @indent.always
   (#not-same-line? @_consequence @indent.always))
+
+; What is left open
+(ERROR
+  [
+    (jsx_opening_element)
+    "<style"
+  ] @opener) @indent @extend
+
+(ERROR
+  (type_parameters) @indent @extend)
+
+(ERROR
+  "<" @opener
+  .
+  (identifier)) @indent @extend
