@@ -9,10 +9,11 @@ diff --git a/src/scanner.c b/src/scanner.c
  };
  
  typedef struct {
-@@ -100,9 +101,32 @@
+@@ -100,12 +101,62 @@
      }
  }
  
+-static String scan_tag_name(TSLexer *lexer) {
 +static inline bool starts_name(int32_t c) { return iswalpha(c) || c == ':' || c == '@' || c == '.'; }
 +
 +static bool continues_name(int32_t c) {
@@ -32,18 +33,56 @@ diff --git a/src/scanner.c b/src/scanner.c
 +    }
 +}
 +
-+// The name of a tag is all up to a blank, a `/` or a `>`
- static String scan_tag_name(TSLexer *lexer) {
++// `{{a}}`, or `<%a%>`
++#define MIN_PUT_IN 5
++
++// The one of HTML, or of a custom element
++static bool is_whole(const String *tag_name) {
++    return tag_type_for_name(tag_name) != CUSTOM ||
++           (tag_name->size > 0 && *array_back(tag_name) != '-' && memchr(tag_name->contents, '-', tag_name->size));
++}
++
++// The name of a tag is all up to a blank, a `/` or a `>`. In a template, what is put in after it is an attribute:
++// `<div{{ attributes }}>`, which reads as `<divAAAA`, where `<h{{ level }}>` is a name. How long what is put in is says
++// nothing: `<{{ tag }}{{ attributes }}>` ends with `</{{ tag }}>`.
++static String scan_tag_name(TSLexer *lexer, bool marks) {
      String tag_name = array_new();
 -    while (iswalnum(lexer->lookahead) || lexer->lookahead == '-' || lexer->lookahead == ':') {
+-        array_push(&tag_name, towupper(lexer->lookahead));
 +    if (!starts_name(lexer->lookahead)) {
 +        return tag_name;
 +    }
++
++    unsigned whole = 0;
++    unsigned put_in = 0;
 +    while (continues_name(lexer->lookahead)) {
-         array_push(&tag_name, towupper(lexer->lookahead));
++        if (lexer->lookahead != 'A') {
++            whole = 0;
++            put_in = 0;
++        } else if (put_in++ == 0 && is_whole(&tag_name)) {
++            whole = tag_name.size;
++            if (marks) lexer->mark_end(lexer);
++        }
++        if (put_in <= MIN_PUT_IN) array_push(&tag_name, towupper(lexer->lookahead));
          advance(lexer);
      }
-@@ -194,6 +218,14 @@
++
++    if (whole > 0 && put_in >= MIN_PUT_IN) {
++        tag_name.size = whole;
++    } else if (marks) {
++        lexer->mark_end(lexer);
++    }
+     return tag_name;
+ }
+ 
+@@ -188,12 +239,20 @@
+         }
+     }
+ 
+-    String tag_name = scan_tag_name(lexer);
++    String tag_name = scan_tag_name(lexer, false);
+     if (tag_name.size == 0 && !lexer->eof(lexer)) {
+         array_delete(&tag_name);
          return false;
      }
  
@@ -58,7 +97,7 @@ diff --git a/src/scanner.c b/src/scanner.c
      Tag next_tag = tag_for_name(tag_name);
  
      if (is_closing_tag) {
-@@ -206,7 +238,7 @@
+@@ -206,7 +265,7 @@
          // Otherwise, dig deeper and queue implicit end tags (to be nice in
          // the case of malformed HTML)
          for (unsigned i = scanner->tags.size; i > 0; i--) {
@@ -67,7 +106,7 @@ diff --git a/src/scanner.c b/src/scanner.c
                  pop_tag(scanner);
                  lexer->result_symbol = IMPLICIT_END_TAG;
                  tag_free(&next_tag);
-@@ -216,8 +248,7 @@
+@@ -216,8 +275,7 @@
      } else if (
          parent &&
          (
@@ -77,7 +116,25 @@ diff --git a/src/scanner.c b/src/scanner.c
          )
      ) {
          pop_tag(scanner);
-@@ -287,6 +318,14 @@
+@@ -231,7 +289,7 @@
+ }
+ 
+ static bool scan_start_tag_name(Scanner *scanner, TSLexer *lexer) {
+-    String tag_name = scan_tag_name(lexer);
++    String tag_name = scan_tag_name(lexer, true);
+     if (tag_name.size == 0) {
+         array_delete(&tag_name);
+         return false;
+@@ -254,7 +312,7 @@
+ }
+ 
+ static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer) {
+-    String tag_name = scan_tag_name(lexer);
++    String tag_name = scan_tag_name(lexer, true);
+ 
+     if (tag_name.size == 0) {
+         array_delete(&tag_name);
+@@ -287,6 +345,14 @@
  }
  
  static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
@@ -92,7 +149,7 @@ diff --git a/src/scanner.c b/src/scanner.c
      if (valid_symbols[RAW_TEXT] && !valid_symbols[START_TAG_NAME] && !valid_symbols[END_TAG_NAME]) {
          return scan_raw_text(scanner, lexer);
      }
-@@ -305,6 +344,14 @@
+@@ -305,6 +371,14 @@
                  return scan_comment(lexer);
              }
  
@@ -107,7 +164,7 @@ diff --git a/src/scanner.c b/src/scanner.c
              if (valid_symbols[IMPLICIT_END_TAG]) {
                  return scan_implicit_end_tag(scanner, lexer);
              }
-@@ -323,7 +370,9 @@
+@@ -323,7 +397,9 @@
              break;
  
          default:

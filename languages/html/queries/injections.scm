@@ -90,3 +90,8 @@
   (text) @injection.content)
   (#any-of? @_tag "py-repl" "py-script")
   (#set! injection.language "python"))
+
+; What is put in after the name of a tag is an attribute, and the scanner knows it by its capitals:
+; `<div{{ attributes }}>`
+((document)
+  (#set! injection.word "capital"))
