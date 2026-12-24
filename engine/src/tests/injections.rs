@@ -196,6 +196,18 @@ fn a_break_starts_a_line_of_the_text_it_is_before() {
 }
 
 #[test]
+fn of_two_patterns_that_say_what_a_node_stands_for_the_later_one_does() {
+    let source = r#"
+(escape_sequence) @injection.word
+((escape_sequence) @injection.break (#eq? @injection.break "\\n"))
+((string_content) @injection.content (#set! injection.language "lua"))"#;
+    let lua = language("lua", &[("injections", source), ("folds", "(identifier) @name")]);
+    let (text, syntax) = fresh(r"x = 'a\nb = c\t'", "lua", &languages(&[&lua]));
+
+    assert_eq!(captures(&syntax, &text, "folds"), ["name:x", "name:a", "name:b", r"name:c\t"]);
+}
+
+#[test]
 fn a_pattern_combined_by_lines_reads_the_ones_that_follow_one_another_with_their_breaks() {
     let source = r#"((comment_content) @injection.content (#set! injection.language "json") (#set! injection.combined "lines"))"#;
     let lua = language("lua", &[("injections", source), ("highlights", "(comment_content) @doc")]);

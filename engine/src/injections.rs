@@ -17,14 +17,13 @@ pub(crate) struct Part {
     pub(crate) stretches: Stretches,
 }
 
-// What a match of `injections` says: a language and the nodes that are in it, a node that stands for what
-// is after its first character, as `\"` does, or one that does for a word or for the break of a line.
+// What a match of `injections` says: a language and the nodes that are in it, or a node that stands for
+// something else in the text it is beside: what is after its first character, as `\"` does, a word or the
+// break of a line.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Injection {
     Text(Said),
-    Escape { from: usize, to: usize },
-    Word { from: usize, to: usize },
-    Break { from: usize, to: usize },
+    Stands { from: usize, to: usize, pattern: usize, kind: As },
 }
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -62,12 +61,14 @@ struct Stretch<'a> {
 impl Fact for Injection {
     fn read(query: &Query, found: &Match, text: &Rope, out: &mut Vec<Injection>) {
         for f in &found.found {
-            match query.name(f.capture) {
-                "injection.escape" => out.push(Injection::Escape { from: f.from, to: f.to }),
-                "injection.word" => out.push(Injection::Word { from: f.from, to: f.to }),
-                "injection.break" => out.push(Injection::Break { from: f.from, to: f.to }),
-                _ => {}
-            }
+            let kind = match query.name(f.capture) {
+                "injection.escape" => As::Text,
+                "injection.word" => As::Word,
+                "injection.break" => As::Break,
+                _ => continue,
+            };
+
+            out.push(Injection::Stands { from: f.from, to: f.to, pattern: found.pattern, kind });
         }
 
         let Some(name) = named(query, found, text) else { return };
@@ -90,7 +91,7 @@ impl Fact for Injection {
     fn shift(&mut self, edit: &InputEdit) {
         match self {
             Injection::Text(said) => said.contents.iter_mut().for_each(|content| content.shift(edit)),
-            Injection::Escape { from, to } | Injection::Word { from, to } | Injection::Break { from, to } => {
+            Injection::Stands { from, to, .. } => {
                 *from = moved(*from, edit);
                 *to = moved(*to, edit);
             }
@@ -111,9 +112,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
 
     for (i, injection) in layer.injections.facts().iter().enumerate() {
         match injection {
-            Injection::Escape { from, to } => beside.put(*from, *to, As::Text),
-            Injection::Word { from, to } => beside.put(*from, *to, As::Word),
-            Injection::Break { from, to } => beside.put(*from, *to, As::Break),
+            Injection::Stands { from, to, kind, .. } => beside.put(*from, *to, *kind),
             Injection::Text(said) => match languages.get(&*said.name) {
                 Some(Some(_)) => stretches.extend(stretches_of(query, root, i, said)),
                 Some(None) => {}
@@ -239,13 +238,15 @@ struct Beside {
 }
 
 impl Beside {
+    // Of two patterns that say what a node stands for, the later comes after.
     fn put(&mut self, from: usize, to: usize, kind: As) {
         self.by_end.insert(to, (from, kind));
 
         // A break is only of the text it is before.
-        if kind != As::Break {
-            self.by_start.insert(from, (to, kind));
-        }
+        match kind {
+            As::Break => self.by_start.remove(&from),
+            _ => self.by_start.insert(from, (to, kind)),
+        };
     }
 
     // The ones that are of a text: those it goes on into, and those that go on into it.
