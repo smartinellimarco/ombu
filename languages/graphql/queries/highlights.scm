@@ -104,6 +104,8 @@
 (description
   (string_value) @comment.block.documentation)
 
+(escape_sequence) @constant.character.escape
+
 (int_value) @constant.numeric.integer
 
 (float_value) @constant.numeric.float

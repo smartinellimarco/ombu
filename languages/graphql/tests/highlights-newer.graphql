@@ -1,0 +1,75 @@
+"a \"b\""
+^^^ @comment.block.documentation
+   ^^ @constant.character.escape
+     ^ @comment.block.documentation
+      ^^ @constant.character.escape
+        ^ @comment.block.documentation
+type A implements B & C {
+^^^^ @keyword.storage.type
+     ^ @type
+       ^^^^^^^^^^ @keyword.storage.type
+                  ^ @type
+                    ^ @operator
+                      ^ @type
+  """
+  ^^^ @comment.block.documentation
+  c `d` \""" e
+  ^^ @comment.block.documentation
+     ^ @markup.raw.inline
+        ^^^^ @constant.character.escape
+             ^ @comment.block.documentation
+  """
+  ^^^ @comment.block.documentation
+  f(g: H = "\u00e9"): I
+  ^ @variable.other.member
+    ^ @variable.parameter
+       ^ @type
+         ^ @operator
+           ^ @string
+            ^^^^^^ @constant.character.escape
+                  ^ @string
+                      ^ @type
+}
+extend schema @link(url: "a", import: ["@b"]) @c
+^^^^^^ @keyword
+       ^^^^^^ @keyword
+              ^^^^^ @attribute
+                    ^^^ @variable.parameter
+                         ^^^ @string
+                              ^^^^^^ @variable.parameter
+                                       ^^^^ @string
+                                              ^^ @attribute
+"d"
+^^^ @comment.block.documentation
+query E("f" $g: H) {
+^^^^^ @keyword.function
+      ^ @function
+        ^^^ @comment.block.documentation
+            ^^ @variable.parameter
+                ^ @type
+  # ...
+  ^^^^^ @comment.line
+}
+fragment I($j: K) on L {
+^^^^^^^^ @keyword.function
+         ^ @function
+           ^^ @variable.parameter
+               ^ @type
+                  ^^ @keyword
+                     ^ @type
+  ...M(n: $j) @o
+  ^^^ @operator
+     ^ @function
+       ^ @variable.parameter
+          ^^ @variable.parameter
+              ^^ @attribute
+  p @q @r(s: 1)
+  ^ @variable.other.member
+    ^^ @attribute
+       ^^ @attribute
+          ^ @variable.parameter
+             ^ @constant.numeric.integer
+}
+type T {}
+^^^^ @keyword.storage.type
+     ^ @type
