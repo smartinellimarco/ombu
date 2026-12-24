@@ -16,3 +16,19 @@
 (jsx_opening_element ">" @outdent)
 
 (jsx_expression) @indent
+
+(ternary_expression
+  condition: (_) @_condition
+  consequence: [
+    (jsx_element)
+    (jsx_self_closing_element)
+  ] @indent.always
+  (#not-same-line? @_condition @indent.always))
+
+(ternary_expression
+  consequence: (_) @_consequence
+  alternative: [
+    (jsx_element)
+    (jsx_self_closing_element)
+  ] @indent.always
+  (#not-same-line? @_consequence @indent.always))

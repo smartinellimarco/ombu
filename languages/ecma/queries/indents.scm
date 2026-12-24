@@ -118,6 +118,22 @@
     "augmented_assignment_expression" "arrow_function" "field_definition" "public_field_definition" "pair"
     "template_substitution"))
 
+; a &&
+;   b ===
+;     c
+(binary_expression
+  (binary_expression
+    operator: [
+      "!="
+      "!=="
+      "<"
+      "<="
+      "=="
+      "==="
+      ">"
+      ">="
+    ]) @indent)
+
 (_
   [
     ":"
@@ -159,3 +175,28 @@
   condition: (_) @_condition
   "?" @_sign) @indent
   (#not-same-line? @_condition @_sign))
+
+; and a value that opens a bracket beside the sign counts from where the value is
+(ternary_expression
+  condition: (_) @_condition
+  consequence: [
+    (array)
+    (arrow_function)
+    (call_expression)
+    (function_expression)
+    (new_expression)
+    (object)
+  ] @indent.always
+  (#not-same-line? @_condition @indent.always))
+
+(ternary_expression
+  consequence: (_) @_consequence
+  alternative: [
+    (array)
+    (arrow_function)
+    (call_expression)
+    (function_expression)
+    (new_expression)
+    (object)
+  ] @indent.always
+  (#not-same-line? @_consequence @indent.always))
