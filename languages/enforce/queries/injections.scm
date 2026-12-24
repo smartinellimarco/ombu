@@ -11,3 +11,6 @@
   (doc_line)
 ] @injection.content
   (#set! injection.language "doxygen"))
+
+((preproc_code) @injection.content
+  (#set! injection.language "enforce"))

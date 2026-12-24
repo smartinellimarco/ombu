@@ -73,15 +73,16 @@
   (#not-kind-eq? @_body "block"))
 
 [
+  (comment_block)
+  (doc_block)
+] @opaque
+
+; Some are written in the first column and some with the code
+[
   (preproc_define)
   (preproc_else)
   (preproc_endif)
   (preproc_ifdef)
   (preproc_ifndef)
   (preproc_include)
-] @margin
-
-[
-  (comment_block)
-  (doc_block)
-] @opaque
+] @aside

@@ -34,12 +34,12 @@ class Door : House
 				i
 			);
 
-#ifdef SERVER
+		#ifdef SERVER
 		while (true)
 		{
 			b++;
 		}
-#endif
+		#endif
 
 		switch (a)
 		{
