@@ -126,6 +126,11 @@
 (record_assignments
   "{" @anchor) @align
 
+((record_assignments
+  "record" @anchor
+  "{" @indent)
+  (#not-same-line? @anchor @indent))
+
 (lambda
   "{" @anchor) @align
 

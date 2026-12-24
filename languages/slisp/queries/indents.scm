@@ -18,6 +18,16 @@
   (#kind-eq? @align "apply_stmt" "quasi_list")
   (#not-kind-eq? @anchor "comment"))
 
+; (
+;  head
+((_
+  "(" @anchor
+  .
+  (_) @_first) @align
+  (#kind-eq? @align "apply_stmt" "quasi_list")
+  (#not-same-line? @anchor @_first)
+  (#offset! @anchor 0 1 0 1))
+
 ; (head argument
 ;       argument
 ((apply_stmt

@@ -223,11 +223,7 @@ impl<'a> Indents<'a> {
         // From the innermost out: the first alignment replaces what is outside it.
         for c in found.iter().rev() {
             let anchor = anchors.get(&c.group).copied();
-            let top = self.line(match anchor {
-                Some((from, _)) if c.name == "align" => from.min(c.from),
-                Some((from, _)) => from,
-                None => c.from,
-            });
+            let top = self.line(anchor.map_or(c.from, |(from, _)| from));
             let is_left_open = goes_on.as_ref().is_some_and(|it| self.is_left_open(&found, c, it));
             let holds = top < row && c.from <= ahead && (c.to > at || is_left_open);
 
