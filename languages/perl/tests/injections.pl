@@ -1,7 +1,9 @@
 # TODO
 ^^^^^^ @comment
 $a =~ s/b/f(1)/e;
-^^^^^^^^^^^^^^^^^ @perl
+^^^^^^^^ @perl
+        ^ @regex
+         ^^^^^^^^ @perl
 my $s = <<SQL;
 ^^^^^^^^^^^^^^ @perl
 SELECT 1
@@ -16,3 +18,9 @@ my $c = sprintf '%s', 2;
 ^^^^^^^^^^^^^^^^^ @perl
                  ^^ @printf
                    ^^^^^ @perl
+my $r = qr/\d+\/$a[bc]/x;
+^^^^^^^^^^^ @perl
+           ^^^^^ @regex
+                ^^ @perl
+                  ^^^^ @regex
+                      ^^^ @perl

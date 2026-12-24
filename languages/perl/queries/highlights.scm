@@ -76,6 +76,10 @@
 ; Functions
 (function) @function
 
+; \&name
+(function
+  (varname) @function)
+
 ((function) @function.builtin
   (#any-of? @function.builtin "accept"
     "atan2" "bind" "binmode" "bless" "chmod" "chown" "connect" "crypt" "dbmopen" "exec" "fcntl" "flock"
@@ -128,6 +132,15 @@
   (string_literal)
   (transliteration_content)
 ] @string
+
+(fileglob_expression
+  (string_content) @string)
+
+(format_statement
+  "format" @keyword.storage.type
+  (bareword) @function
+  "=" @operator
+  (format_content) @string)
 
 [
   (command_heredoc_token)
@@ -217,6 +230,7 @@
   "and"
   "cmp"
   "eq"
+  "eqr"
   "equ"
   "ge"
   "gt"
@@ -241,6 +255,8 @@
 ] @keyword.control.conditional
 
 [
+  "break"
+  "continue"
   "for"
   "foreach"
   "last"
@@ -280,6 +296,43 @@
   "=>"
 ] @operator
 
+; $a->@*
+(array_deref_expression
+  [
+    "*"
+    "@"
+  ] @operator)
+
+(arraylen_deref_expression
+  [
+    "$#"
+    "*"
+  ] @operator)
+
+(hash_deref_expression
+  [
+    "%"
+    "*"
+  ] @operator)
+
+(scalar_deref_expression
+  [
+    "$"
+    "*"
+  ] @operator)
+
+(amper_deref_expression
+  [
+    "&"
+    "*"
+  ] @operator)
+
+(glob_deref_expression
+  "*" @operator)
+
+(logical_not_expression
+  "not" @keyword.operator)
+
 (lowprec_logical_expression
   operator: _ @keyword.operator)
 
@@ -287,6 +340,7 @@
   operator: [
     "cmp"
     "eq"
+    "eqr"
     "equ"
     "ne"
   ] @keyword.operator)

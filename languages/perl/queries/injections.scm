@@ -37,7 +37,8 @@
       (string_content) @injection.content)
   ])
   (#any-of? @_name "printf" "sprintf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
 
 ((ambiguous_function_call_expression
   function: (function) @_name
@@ -57,4 +58,27 @@
       (string_content) @injection.content)
   ])
   (#any-of? @_name "printf" "sprintf")
-  (#set! injection.language "printf"))
+  (#set! injection.language "printf")
+  (#set! injection.combined "parent"))
+
+; m/a/, qr/a/ and s/a//, without what their names stand for
+((regexp_content
+  [
+    (array)
+    (array_element_expression)
+    (escape_sequence) @injection.content
+    (escaped_delimiter) @injection.content
+    (hash_element_expression)
+    (scalar)
+    (slice_expression)
+    "not-interpolated"
+  ]*) @injection.content
+  (#set! injection.include-unnamed-children)
+  (#set! injection.language "regex"))
+
+; `\"` is a `"` in what is of another language
+([
+  (escape_sequence)
+  (escaped_delimiter)
+] @injection.escape
+  (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))
