@@ -53,7 +53,10 @@
   "%ifversion"
 ] @margin
 
-(string) @opaque
+[
+  (comment)
+  (string)
+] @opaque
 
 ; What hangs from its sign
 (binding

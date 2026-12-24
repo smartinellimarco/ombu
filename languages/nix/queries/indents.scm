@@ -48,4 +48,7 @@
   "}"
 ] @outdent
 
-(indented_string_expression) @opaque
+[
+  (block_comment)
+  (indented_string_expression)
+] @opaque

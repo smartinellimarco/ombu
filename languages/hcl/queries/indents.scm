@@ -16,4 +16,7 @@
   (tuple_end)
 ] @outdent
 
-(heredoc_template) @opaque
+[
+  (comment)
+  (heredoc_template)
+] @opaque

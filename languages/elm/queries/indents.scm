@@ -71,3 +71,5 @@
   "]"
   "}"
 ] @outdent
+
+(block_comment) @opaque

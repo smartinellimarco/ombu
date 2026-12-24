@@ -23,3 +23,5 @@
   (set_tag_end)
   (slot_tag_end)
 ] @outdent
+
+(comment_tag) @opaque

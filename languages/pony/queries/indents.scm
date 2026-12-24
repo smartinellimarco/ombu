@@ -32,7 +32,10 @@
   "}"
 ] @outdent
 
-(string) @opaque
+[
+  (block_comment)
+  (string)
+] @opaque
 
 (entity) @indent @extend
 

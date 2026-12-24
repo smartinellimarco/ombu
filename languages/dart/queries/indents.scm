@@ -104,4 +104,7 @@
   ")"
 ] @outdent
 
-(string_literal) @opaque
+[
+  (comment)
+  (string_literal)
+] @opaque

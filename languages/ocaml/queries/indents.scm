@@ -22,3 +22,5 @@
   "]"
   "end"
 ] @outdent
+
+(comment) @opaque

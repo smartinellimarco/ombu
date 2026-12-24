@@ -7,3 +7,5 @@
   ")"
   "}"
 ] @outdent
+
+(comment) @opaque

@@ -48,3 +48,5 @@
   (else_clause)
   (else_if_clause)
 ] @indent
+
+(comment) @opaque

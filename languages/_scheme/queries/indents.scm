@@ -28,3 +28,5 @@
 (vector
   .
   (_) @anchor) @align
+
+(block_comment) @opaque

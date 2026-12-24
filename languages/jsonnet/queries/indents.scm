@@ -12,7 +12,10 @@
   "}"
 ] @outdent
 
-(string) @opaque
+[
+  (comment)
+  (string)
+] @opaque
 
 [
   (functioncall

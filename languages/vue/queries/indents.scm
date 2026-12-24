@@ -52,3 +52,5 @@
 (interpolation) @indent
 
 "}}" @outdent
+
+(comment) @opaque

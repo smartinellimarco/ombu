@@ -17,3 +17,5 @@
 
 (string
   "'''") @opaque
+
+(comment) @opaque

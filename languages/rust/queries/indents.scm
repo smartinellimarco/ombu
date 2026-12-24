@@ -160,3 +160,5 @@
   (string_literal)
   (raw_string_literal)
 ] @opaque
+
+(block_comment) @opaque

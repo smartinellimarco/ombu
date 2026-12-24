@@ -13,3 +13,13 @@
   ")"
   "}"
 ] @outdent
+
+; The queries of a media go one level in, and its block starts from where it does
+(media_statement
+  (_) @indent
+  (#not-kind-eq? @indent "block")) @anchor
+
+(media_statement
+  (block) @align @indent.always) @anchor
+
+(comment) @opaque

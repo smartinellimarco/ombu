@@ -52,3 +52,5 @@
 
 (end_tag
   ">" @outdent)
+
+(comment) @opaque

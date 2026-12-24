@@ -31,3 +31,5 @@
     "else"
     "end"
   ])
+
+(comment) @opaque

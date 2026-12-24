@@ -11,3 +11,5 @@
   ")"
   "}"
 ] @outdent
+
+(comment) @opaque

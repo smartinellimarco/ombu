@@ -146,7 +146,7 @@ A line is as many levels in as there are lines above it where a node that holds 
 | `align` | its lines go under the `anchor` of the match |
 | `anchor` | where an `align` aligns, and where an `indent` opens when it isn't on its own first line |
 | `margin` | a line that starts with it goes in the first column, as a `#if` of C |
-| `opaque` | its lines are text, as those of a long string: they stay as they are |
+| `opaque` | its lines are text, as those of a long string or of a block comment: they stay as they are |
 
 `../tool/src/indents.rs` is these rules in code.
 

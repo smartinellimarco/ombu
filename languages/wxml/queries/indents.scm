@@ -18,3 +18,5 @@
 
 (self_closing_tag
   "/>" @outdent)
+
+(comment) @opaque

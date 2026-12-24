@@ -21,3 +21,5 @@
 
 (return_stmt
   (binary_expr) @indent)
+
+(comment) @opaque

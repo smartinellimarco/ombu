@@ -18,4 +18,7 @@
 (call_expression
   "(") @indent
 
-(raw_string) @opaque
+[
+  (comment)
+  (raw_string)
+] @opaque

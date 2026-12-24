@@ -9,3 +9,5 @@
   "]"
   "}"
 ] @outdent
+
+(comment) @opaque

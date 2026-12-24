@@ -16,3 +16,5 @@
   (alt_arm)
   (cond_arm)
 ] @indent
+
+(block_comment) @opaque
