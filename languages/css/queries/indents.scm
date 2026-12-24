@@ -3,6 +3,7 @@
 [
   (arguments)
   (block)
+  (declaration)
   (keyframe_block_list)
   (parenthesized_value)
 ] @indent

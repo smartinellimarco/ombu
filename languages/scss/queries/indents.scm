@@ -3,6 +3,7 @@
 [
   (arguments)
   (block)
+  (declaration)
   (list_value)
   (map_value)
   (mixin_block)

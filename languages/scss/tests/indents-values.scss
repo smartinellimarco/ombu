@@ -1,0 +1,10 @@
+$fonts:
+  "A",
+  "B";
+
+.a {
+  transition:
+    color 0.2s,
+    opacity 0.2s;
+  color: red;
+}

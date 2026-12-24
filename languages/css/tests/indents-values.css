@@ -1,0 +1,12 @@
+.a {
+  background:
+    url("a.svg") no-repeat,
+    linear-gradient(
+      red,
+      blue
+    );
+  color: red;
+  grid-template-areas:
+    "a b"
+    "c d";
+}
