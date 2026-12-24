@@ -1,37 +1,47 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 [
-  (defProc)
-  (exceptionHandler)
-  (lambda)
+  (anonymous_procedure)
+  (exception_handler)
+  (procedure_declaration)
+  (procedure_definition)
 ] @local.scope
 
-(defProc
-  header: (declProc
-    args: (declArgs
-      (declArg
-        name: (identifier) @local.definition.variable.parameter))))
+(parameter
+  name: (identifier) @local.definition.variable.parameter)
 
-(lambda
-  args: (declArgs
-    (declArg
-      name: (identifier) @local.definition.variable.parameter)))
-
-(defProc
-  local: (declVars
-    (declVar
+(procedure_definition
+  (var_section
+    (var_declaration
       name: (identifier) @local.definition.variable)))
 
-(exceptionHandler
+(procedure_definition
+  (const_section
+    (const_declaration
+      name: (identifier) @local.definition.constant)))
+
+(var_statement
+  name: (identifier) @local.definition.variable)
+
+(for_statement
+  "var"
   variable: (identifier) @local.definition.variable)
+
+(exception_handler
+  name: (identifier) @local.definition.variable)
 
 (identifier) @local.reference
 
-(exprDot
-  rhs: (identifier) @_)
-
-(exprCall
-  entity: (identifier) @_)
-
-(typeref
-  (identifier) @_)
+; Names of something else
+[
+  (accessor
+    (identifier) @_)
+  (call_expression
+    function: (identifier) @_)
+  (field_constant
+    name: (identifier) @_)
+  (inherited
+    name: (identifier) @_)
+  (member_expression
+    member: (identifier) @_)
+  (named_argument
+    name: (identifier) @_)
+]

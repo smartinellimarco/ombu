@@ -1,25 +1,28 @@
-(defProc
-  header: (declProc
-    name: (_) @name)) @definition.function
+(procedure_definition
+  name: (_) @name) @definition.function
 
-(declType
+(type_declaration
   name: (_) @name
-  type: (declClass)) @definition.class
+  type: [
+    (class_type)
+    (helper_type)
+  ]) @definition.class
 
-(declType
+(type_declaration
   name: (_) @name
-  type: (declIntf)) @definition.interface
+  type: (interface_type)) @definition.interface
 
-(declType
+(type_declaration
   name: (_) @name
-  type: (type
-    (declEnum))) @definition.enum
+  type: (record_type)) @definition.struct
 
-(declConst
+(type_declaration
+  name: (_) @name
+  type: (enum_type)) @definition.enum
+
+(const_declaration
   name: (identifier) @name) @definition.constant
 
-(unit
-  (moduleName) @name) @definition.module
-
-(program
-  (moduleName) @name) @definition.module
+(source_file
+  (unit_declaration
+    name: (_) @name)) @definition.module

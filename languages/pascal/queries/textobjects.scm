@@ -1,27 +1,34 @@
-; From Helix (MPL-2.0).
-
-(defProc
+(procedure_definition
   body: (_) @function.inside) @function.around
 
-(declType
+(anonymous_procedure
+  body: (_) @function.inside) @function.around
+
+(procedure_declaration) @function.around
+
+(type_declaration
   type: [
-    (declClass)
-    (declIntf)
+    (class_type)
+    (helper_type)
+    (interface_type)
+    (record_type)
   ] @class.inside) @class.around
 
-(declArgs
-  ((declArg) @parameter.inside
+(parameters
+  ((parameter) @parameter.inside
     .
     ";"? @parameter.around) @parameter.around)
 
-(exprArgs
+(arguments
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(declField) @entry.inside @entry.around
+(field_declaration) @entry.inside @entry.around
 
-(declEnumValue) @entry.inside @entry.around
+(enum_value) @entry.inside @entry.around
+
+(field_constant) @entry.inside @entry.around
 
 (comment) @comment.inside
 

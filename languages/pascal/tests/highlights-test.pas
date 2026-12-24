@@ -8,8 +8,8 @@ var
        ^ @type
   foo: foo.bar<t>;
    ^ @variable
-       ^ @variable
-           ^ @variable
+       ^ @namespace
+           ^ @type
                ^ @type
 begin
    ^ @keyword

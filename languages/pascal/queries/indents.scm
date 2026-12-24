@@ -1,101 +1,113 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 [
-  (arrInitializer)
-  (asm)
+  (array_constant)
+  (asm_block)
   (block)
-  (case)
-  (declClass)
-  (declConsts)
-  (declEnum)
-  (declIntf)
-  (declTypes)
-  (declUses)
-  (declVars)
-  (recInitializer)
-  (repeat)
-  (try)
+  (case_statement)
+  (class_type)
+  (const_section)
+  (enum_type)
+  (exports_clause)
+  (finalization_section)
+  (helper_type)
+  (initialization_section)
+  (interface_type)
+  (label_section)
+  (parameters)
+  (property_declaration)
+  (record_constant)
+  (record_type)
+  (repeat_statement)
+  (try_statement)
+  (type_section)
+  (uses_clause)
+  (var_section)
 ] @indent
 
-(declArgs) @indent
+(call_expression
+  (arguments
+    "(" @anchor)) @indent
 
-(exprCall
-  "(" @anchor) @indent
+[
+  (index_expression)
+  (parenthesized_expression)
+  (set)
+] @indent
 
-(exprBrackets) @indent
+; A procedure inside of another, and what is said of one in the lines after its heading
+(procedure_definition
+  .
+  _ @anchor
+  (procedure_definition) @indent)
 
-(exprParens) @indent
+(_
+  [
+    "constructor"
+    "destructor"
+    "function"
+    "operator"
+    "procedure"
+  ] @anchor
+  (modifier) @indent)
+
+; A value in the lines after its name
+(_
+  [
+    "="
+    ":="
+  ] @anchor
+  value: (_) @indent)
+
+(if_statement
+  "if" @anchor
+  condition: (_) @indent)
+
+(while_statement
+  "while" @anchor
+  condition: (_) @indent)
+
+(assignment
+  _ @anchor
+  right: (_) @indent)
 
 ; A body of one statement, in the line after then, else or do
-((if
-  (kThen) @anchor
-  then: (_) @indent)
+((if_statement
+  "then" @anchor
+  consequence: (_) @indent)
   (#not-kind-eq? @indent "block"))
 
-((ifElse
-  (kThen) @anchor
-  then: (_) @indent)
-  (#not-kind-eq? @indent "block"))
+((if_statement
+  "else" @anchor
+  alternative: (_) @indent)
+  (#not-kind-eq? @indent "block" "if_statement"))
 
-((ifElse
-  (kElse) @anchor
-  else: (_) @indent)
-  (#not-kind-eq? @indent "block" "if" "ifElse"))
-
-((for
-  (kDo) @anchor
+((_
+  "do" @anchor
   body: (_) @indent)
   (#not-kind-eq? @indent "block"))
 
-((foreach
-  (kDo) @anchor
+(case_arm
+  ":" @anchor
   body: (_) @indent)
-  (#not-kind-eq? @indent "block"))
 
-((while
-  (kDo) @anchor
-  body: (_) @indent)
-  (#not-kind-eq? @indent "block"))
-
-((with
-  (kDo) @anchor
-  body: (_) @indent)
-  (#not-kind-eq? @indent "block"))
-
-((exceptionHandler
-  (kDo) @anchor
-  body: (_) @indent)
-  (#not-kind-eq? @indent "block"))
-
-((caseCase
-  label: (_) @anchor
-  body: (_) @indent)
-  (#not-kind-eq? @indent "block"))
-
-((kEnd) @outdent
-  (#not-has-parent? @outdent "library" "program" "unit"))
+; The one of the file closes nothing
+("end" @outdent
+  (#not-has-parent? @outdent "source_file"))
 
 [
-  (kExcept)
-  (kFinally)
-  (kUntil)
+  "until"
   ")"
   "]"
+  (except_clause)
+  (finally_clause)
+  (case_else)
+  (except_else)
+  (visibility)
 ] @outdent
 
-(case
-  (kElse) @outdent)
-
-(declSection
-  [
-    (kPrivate)
-    (kProtected)
-    (kPublic)
-    (kPublished)
-    (kStrict)
-  ] @outdent)
+(preproc_directive) @aside
 
 [
+  (asm_body)
   (comment)
-  (literalString)
+  (string)
 ] @opaque

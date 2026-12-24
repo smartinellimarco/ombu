@@ -1,5 +1,3 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
-
 (identifier) @variable
 
 ((identifier) @constant
@@ -9,159 +7,192 @@
   (#match? @variable.builtin "(?i)^(result|self)$"))
 
 ; Types
-(typeref
-  (identifier) @type)
+(type_identifier) @type
 
-(typeref
-  (typerefPtr
-    (identifier) @type))
+((type_identifier) @type.builtin
+  (#match? @type.builtin
+    "(?i)^(ansichar|ansistring|boolean|byte|bytebool|cardinal|char|codepointer|comp|currency|double|extended|int64|integer|longbool|longint|longword|nativeint|nativeuint|olevariant|pansichar|pbyte|pchar|pinteger|pointer|ptrint|ptruint|pwidechar|qword|rawbytestring|real|shortint|shortstring|single|smallint|string|text|uint64|unicodechar|unicodestring|utf8string|variant|widechar|widestring|word|wordbool)$"))
 
-(typeref
-  (typerefDot
-    (identifier) @type))
+(qualified_type
+  scope: (type_identifier) @namespace)
 
-(typeref
-  (typerefTpl
-    (identifier) @type))
-
-(typerefArgs
-  (identifier) @type)
-
-((typeref
-  (identifier) @type.builtin)
-  (#match? @type.builtin "(?i)^(ansichar|ansistring|boolean|byte|bytebool|cardinal|char|comp|currency|double|extended|int64|integer|longbool|longint|longword|nativeint|nativeuint|pansichar|pbyte|pchar|pinteger|pointer|pwidechar|qword|real|shortint|shortstring|single|smallint|string|uint64|unicodestring|variant|widechar|widestring|word|wordbool)$"
-))
-
-(declString
-  (kString) @type.builtin)
-
-(declType
+(type_declaration
   name: (identifier) @type)
 
-(declType
-  name: (genericTpl
-    entity: (identifier) @type))
-
-(genericArg
+(type_parameter
   name: (identifier) @type.parameter)
 
-(exceptionHandler
-  exception: (typeref
-    (identifier) @type))
-
-(declEnumValue
+(enum_value
   name: (identifier) @type.enum.variant)
 
-(declConst
+(const_declaration
   name: (identifier) @constant)
 
+(guid) @string.special
+
 ; Members and parameters
-(declField
+(field_declaration
   name: (identifier) @variable.other.member)
 
-(declSection
-  (declVars
-    (declVar
-      name: (identifier) @variable.other.member)))
-
-(declProp
+(property_declaration
   name: (identifier) @variable.other.member)
 
-(declProp
-  getter: (identifier) @variable.other.member)
+(accessor
+  (identifier) @variable.other.member)
 
-(declProp
-  setter: (identifier) @variable.other.member)
-
-(exprDot
-  rhs: (identifier) @variable.other.member)
-
-(recInitializerField
+(field_constant
   name: (identifier) @variable.other.member)
 
-(declArg
+(member_expression
+  member: (identifier) @variable.other.member)
+
+(parameter
   name: (identifier) @variable.parameter)
 
-; Functions: a statement that is only a name calls it
-(declProc
-  name: (identifier) @function)
+(named_argument
+  name: (identifier) @variable.parameter)
 
-(declProc
-  name: (genericDot
-    lhs: (identifier) @type))
+; Procedures: a statement that is only a name calls it
+[
+  (procedure_declaration
+    name: (identifier) @function)
+  (procedure_definition
+    name: (identifier) @function)
+  (export
+    name: (dotted_name) @function)
+]
 
-(declProc
-  name: (genericDot
-    rhs: (identifier) @function.method))
+(procedure_declaration
+  name: (generic_name
+    name: (identifier) @function))
 
-(declProc
-  name: (genericTpl
-    entity: (identifier) @function))
+(procedure_definition
+  name: (generic_name
+    name: (identifier) @function))
 
-(exprCall
-  entity: (identifier) @function)
+(qualified_name
+  scope: (identifier) @type)
 
-(exprCall
-  entity: (exprDot
-    rhs: (identifier) @function.method))
+(qualified_name
+  scope: (generic_name
+    name: (identifier) @type))
 
-(exprCall
-  entity: (exprTpl
-    entity: (identifier) @function))
+(qualified_name
+  scope: (qualified_name
+    name: (identifier) @type))
 
-(statement
+(qualified_name
+  name: (identifier) @function.method)
+
+(qualified_name
+  scope: (qualified_name
+    name: (identifier) @type))
+
+(qualified_name
+  name: (generic_name
+    name: (identifier) @function.method))
+
+(operator_name) @operator
+
+(call_expression
+  function: (identifier) @function)
+
+(call_expression
+  function: (member_expression
+    member: (identifier) @function.method))
+
+(call_expression
+  function: (generic_expression
+    name: (identifier) @function))
+
+(call_expression
+  function: (generic_expression
+    name: (member_expression
+      member: (identifier) @function.method)))
+
+(expression_statement
   (identifier) @function)
 
-(statement
-  (exprDot
-    rhs: (identifier) @function.method))
+(expression_statement
+  (member_expression
+    member: (identifier) @function.method))
 
 (inherited
-  (identifier) @function.method)
+  name: (identifier) @function.method)
 
-((exprCall
-  entity: (identifier) @function.builtin)
-  (#match? @function.builtin "(?i)^(abs|assert|assigned|chr|copy|dec|delete|dispose|exclude|fillchar|freemem|getmem|high|inc|include|insert|length|low|move|new|odd|ord|pos|pred|randomize|random|read|readln|reallocmem|round|setlength|sizeof|sqr|sqrt|str|succ|trunc|typeinfo|upcase|val|write|writeln)$"
-))
+((call_expression
+  function: (identifier) @type.builtin)
+  (#match? @type.builtin
+    "(?i)^(ansichar|ansistring|boolean|byte|cardinal|char|double|int64|integer|longint|longword|nativeint|nativeuint|pansichar|pbyte|pchar|pointer|ptrint|ptruint|pwidechar|qword|rawbytestring|single|smallint|string|uint64|unicodestring|utf8string|widechar|widestring|word)$"))
 
-((statement
+((call_expression
+  function: (identifier) @function.builtin)
+  (#match? @function.builtin
+    "(?i)^(abs|addr|assert|assigned|chr|concat|copy|dec|default|delete|dispose|exclude|fillchar|finalize|freeandnil|freemem|getmem|halt|hi|high|inc|include|initialize|insert|length|lo|low|move|new|odd|ord|pos|pred|randomize|random|read|readln|reallocmem|round|setlength|setstring|sizeof|sqr|sqrt|str|succ|swap|trunc|typeinfo|upcase|val|write|writeln)$"))
+
+((expression_statement
+  (identifier) @function.builtin)
+  (#match? @function.builtin "(?i)^(halt|randomize|readln|writeln)$"))
+
+(generic_expression
+  name: (identifier) @type)
+
+(call_expression
+  function: (generic_expression
+    name: (identifier) @function))
+
+((expression_statement
   [
     (identifier) @keyword.control.return
-    (exprCall
-      entity: (identifier) @keyword.control.return)
+    (call_expression
+      function: (identifier) @keyword.control.return)
   ])
-  (#match? @keyword.control.return "(?i)^(exit)$"))
+  (#match? @keyword.control.return "(?i)^exit$"))
 
-((statement
+((expression_statement
   (identifier) @keyword.control.repeat)
   (#match? @keyword.control.repeat "(?i)^(break|continue)$"))
 
 ; Modules
-(moduleName
-  (identifier) @namespace)
+(unit_declaration
+  name: (dotted_name
+    (identifier) @namespace))
+
+(used_unit
+  name: (dotted_name
+    (identifier) @namespace))
+
+(used_unit
+  path: (string) @string.special.path)
 
 ; Literals
-(literalString) @string
-
-(literalNumber) @constant.numeric
+(string) @string
 
 [
-  (kFalse)
-  (kTrue)
-] @constant.builtin.boolean
+  (character)
+  (escape_sequence)
+] @constant.character.escape
 
-(kNil) @constant.builtin
+(number) @constant.numeric.integer
 
-(guid) @string.special
+((number) @constant.numeric.float
+  (#match? @constant.numeric.float "^[0-9_]+(\\.|[eE][+-]?[0-9]+$)"))
 
-(label
-  (identifier) @label)
+(boolean) @constant.builtin.boolean
 
-(declLabel
-  name: (identifier) @label)
+(nil) @constant.builtin
 
-(goto
-  (identifier) @label)
+(labeled_statement
+  label: _ @label)
+
+(label_section
+  [
+    (identifier)
+    (number)
+  ] @label)
+
+(goto_statement
+  label: _ @label)
 
 (comment) @comment.line
 
@@ -171,187 +202,246 @@
 ((comment) @comment.block
   (#match? @comment.block "^(\\{|\\(\\*)"))
 
-(pp) @keyword.directive
+((comment) @comment.block.documentation
+  (#match? @comment.block.documentation "^(\\{\\*|\\{\\!|\\(\\*\\*)[^*]"))
 
-(rttiAttributes) @attribute
+(preproc_directive) @keyword.directive
+
+(attribute_list
+  [
+    "["
+    "]"
+  ] @attribute)
+
+(attribute
+  (dotted_name
+    (identifier) @attribute))
+
+(attribute_call
+  name: (dotted_name
+    (identifier) @attribute))
 
 ; Keywords
 [
-  (kAbsolute)
-  (kAsm)
-  (kBegin)
-  (kEnd)
-  (kExports)
-  (kFinalization)
-  (kImplementation)
-  (kImplements)
-  (kInherited)
-  (kInitialization)
-  (kInterface)
-  (kLabel)
-  (kRead)
-  (kWith)
-  (kWrite)
+  "absolute"
+  "asm"
+  "begin"
+  "end"
+  "finalization"
+  "implementation"
+  "inherited"
+  "initialization"
+  "interface"
+  "read"
+  "with"
+  "write"
 ] @keyword
 
 [
-  (kConstructor)
-  (kDestructor)
-  (kFunction)
-  (kOperator)
-  (kProcedure)
-  (kReference)
+  "constructor"
+  "destructor"
+  "function"
+  "operator"
+  "procedure"
+  "reference to"
 ] @keyword.function
 
 [
-  (kArray)
-  (kClass)
-  (kConst)
-  (kDispInterface)
-  (kFile)
-  (kHelper)
-  (kLibrary)
-  (kObjccategory)
-  (kObjcclass)
-  (kObjcprotocol)
-  (kObject)
-  (kOf)
-  (kProgram)
-  (kProperty)
-  (kRecord)
-  (kResourcestring)
-  (kSet)
-  (kString)
-  (kThreadvar)
-  (kType)
-  (kUnit)
-  (kVar)
+  "array"
+  "class"
+  "const"
+  "cppclass"
+  "dispinterface"
+  "file"
+  "helper"
+  "label"
+  "library"
+  "objccategory"
+  "objcclass"
+  "objcprotocol"
+  "object"
+  "of"
+  "package"
+  "program"
+  "property"
+  "record"
+  "resourcestring"
+  "set"
+  "threadvar"
+  "type"
+  "unit"
+  "var"
 ] @keyword.storage.type
 
-(declIntf
-  (kInterface) @keyword.storage.type)
+(interface_type
+  "interface" @keyword.storage.type)
 
-(declString
-  (kString) @type.builtin)
+(helper_type
+  "interface" @keyword.storage.type)
 
 [
-  (kConstref)
-  (kDefault)
-  (kGeneric)
-  (kIndex)
-  (kNodefault)
-  (kOptional)
-  (kOut)
-  (kPacked)
-  (kPrivate)
-  (kProtected)
-  (kPublic)
-  (kPublished)
-  (kRequired)
-  (kSpecialize)
-  (kStored)
-  (kStrict)
-  (procAttribute)
+  "abstract"
+  "add"
+  "align"
+  "bitpacked"
+  "constref"
+  "default"
+  "delayed"
+  "dependency"
+  "dispid"
+  "generic"
+  "implements"
+  "index"
+  "name"
+  "nested"
+  "nodefault"
+  "out"
+  "packed"
+  "private"
+  "protected"
+  "public"
+  "published"
+  "readonly"
+  "remove"
+  "resident"
+  "sealed"
+  "specialize"
+  "stored"
+  "strict"
+  "writeonly"
+  (modifier_name)
 ] @keyword.storage.modifier
 
-(declArg
-  (kConst) @keyword.storage.modifier)
-
-(declArg
-  (kVar) @keyword.storage.modifier)
-
-(procAttribute
-  (identifier) @string.special)
+(parameter
+  [
+    "const"
+    "var"
+  ] @keyword.storage.modifier)
 
 [
-  (kAnd)
-  (kAs)
-  (kDiv)
-  (kIn)
-  (kIs)
-  (kMod)
-  (kNot)
-  (kOr)
-  (kShl)
-  (kShr)
-  (kXor)
+  "and"
+  "as"
+  "div"
+  "in"
+  "is"
+  "mod"
+  "not"
+  "or"
+  "shl"
+  "shr"
+  "xor"
 ] @keyword.operator
 
+(procedure_type
+  "is" @keyword.storage.modifier)
+
 [
-  (kCase)
-  (kElse)
-  (kIf)
-  (kThen)
+  "case"
+  "else"
+  "if"
+  "otherwise"
+  "then"
 ] @keyword.control.conditional
 
-(case
-  (kOf) @keyword.control.conditional)
+(case_statement
+  [
+    "end"
+    "of"
+  ] @keyword.control.conditional)
 
 [
-  (kDo)
-  (kDownto)
-  (kFor)
-  (kRepeat)
-  (kTo)
-  (kUntil)
-  (kWhile)
+  "do"
+  "downto"
+  "for"
+  "repeat"
+  "to"
+  "until"
+  "while"
 ] @keyword.control.repeat
 
-(foreach
-  (kIn) @keyword.control.repeat)
+(for_statement
+  [
+    "in"
+    "var"
+  ] @keyword.control.repeat)
+
+(helper_type
+  "for" @keyword.storage.type)
+
+(with_statement
+  "do" @keyword)
 
 [
-  (kExcept)
-  (kFinally)
-  (kOn)
-  (kRaise)
-  (kTry)
+  "at"
+  "except"
+  "finally"
+  "on"
+  "raise"
+  "try"
 ] @keyword.control.exception
 
-(kGoto) @keyword.control
+(try_statement
+  "end" @keyword.control.exception)
 
-(kUses) @keyword.control.import
+(exception_handler
+  "do" @keyword.control.exception)
 
-(case
-  (kEnd) @keyword.control.conditional)
+(except_else
+  "else" @keyword.control.exception)
 
-(try
-  (kEnd) @keyword.control.exception)
+"goto" @keyword.control
 
-(declClass
-  (kEnd) @keyword.storage.type)
+[
+  "contains"
+  "exports"
+  "requires"
+  "uses"
+] @keyword.control.import
 
-(declIntf
-  (kEnd) @keyword.storage.type)
+(used_unit
+  "in" @keyword.control.import)
+
+(class_type
+  "end" @keyword.storage.type)
+
+(helper_type
+  "end" @keyword.storage.type)
+
+(interface_type
+  "end" @keyword.storage.type)
+
+(record_type
+  "end" @keyword.storage.type)
 
 ; Signs
 [
+  "*"
+  "**"
+  "*="
+  "+"
+  "+="
+  "-"
+  "-="
   ".."
-  (kAdd)
-  (kAssign)
-  (kAssignAdd)
-  (kAssignDiv)
-  (kAssignMul)
-  (kAssignSub)
-  (kAt)
-  (kEq)
-  (kFdiv)
-  (kGt)
-  (kGte)
-  (kHat)
-  (kLt)
-  (kLte)
-  (kMul)
-  (kNeq)
-  (kSub)
+  "/"
+  "/="
+  ":="
+  "<"
+  "<="
+  "<>"
+  "="
+  ">"
+  "><"
+  ">="
+  "@"
+  "^"
 ] @operator
 
 [
   ","
+  "."
   ":"
   ";"
-  (kDot)
-  (kEndDot)
 ] @punctuation.delimiter
 
 [
@@ -360,3 +450,74 @@
   "["
   "]"
 ] @punctuation.bracket
+
+(type_arguments
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(type_parameters
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(attribute_list
+  [
+    "["
+    "]"
+  ] @attribute)
+
+; What an `asm` has, as gas and nasm say it
+(asm_instruction
+  (identifier) @variable)
+
+((asm_instruction
+  (identifier) @constant)
+  (#match? @constant "^[A-Z][A-Z0-9_]*_[A-Z0-9_]+$"))
+
+((asm_instruction
+  (identifier) @variable.builtin)
+  (#match? @variable.builtin
+    "(?i)^([er]?([abcd]x|[sd]i|[sb]p|ip)|[abcd][hl]|(si|di|sp|bp)l|r[0-9]+[bdlw]?|[xyz]?mm[0-9]+|st|[cdefgs]s|[cd]r[0-9]+|[dqsvwx][0-9]+|lr|pc|[wx]zr|ctr)$"))
+
+((asm_instruction
+  (identifier) @type.builtin)
+  (#match? @type.builtin "(?i)^([bdoqtxyz]?word|dqword|byte|[xyz]mmword|single|double|extended)$"))
+
+((asm_instruction
+  (identifier) @keyword.operator)
+  (#match? @keyword.operator "(?i)^(ptr|offset|type|size|vmtoffset|dmtindex|near|short|far)$"))
+
+(asm_instruction
+  name: (identifier) @keyword.operator)
+
+((asm_instruction
+  name: (identifier) @keyword.storage.type)
+  (#match? @keyword.storage.type "(?i)^d[bdqtw]$"))
+
+(asm_prefix) @keyword.storage.modifier
+
+; Labels, and what jumps to them
+[
+  (asm_label
+    name: (_) @label)
+  (asm_instruction
+    (asm_name) @label)
+]
+
+(asm_instruction
+  name: (asm_name) @keyword.directive)
+
+((asm_instruction
+  name: (identifier) @_jump
+  .
+  (identifier) @label)
+  (#match? @_jump "(?i)^(j[a-z]+|loop[a-z]*)$"))
+
+((asm_instruction
+  name: (identifier) @_jump
+  .
+  (identifier) @function .)
+  (#match? @_jump "(?i)^call$"))
