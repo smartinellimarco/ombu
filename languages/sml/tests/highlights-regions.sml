@@ -1,0 +1,104 @@
+type 'a pair `[r1 r2] = ('a * 'a)`r1 list`r2
+^^^^ @keyword.storage.type
+     ^^ @type.parameter
+        ^^^^ @type
+               ^^ @label
+                  ^^ @label
+                      ^ @operator
+                         ^^ @type.parameter
+                            ^ @operator
+                              ^^ @type.parameter
+                                  ^^ @label
+                                     ^^^^ @type.builtin
+                                          ^^ @label
+val name : string`r -> unit #e -> int = f
+^^^ @keyword.storage.type
+    ^^^^ @variable
+           ^^^^^^ @type.builtin
+                  ^ @label
+                    ^^ @operator
+                       ^^^^ @type.builtin
+                            ^ @operator
+                             ^ @label
+                               ^^ @operator
+                                  ^^^ @type.builtin
+                                      ^ @operator
+                                        ^ @variable
+fun copy `[r1 r2] (s: string`r1) : string`r2 = s ^ ""
+^^^ @keyword.function
+    ^^^^ @function
+           ^^ @label
+              ^^ @label
+                   ^ @variable
+                      ^^^^^^ @type.builtin
+                             ^^ @label
+                                   ^^^^^^ @type.builtin
+                                          ^^ @label
+                                             ^ @operator
+                                               ^ @function
+                                                 ^ @operator
+                                                   ^^ @string
+fun spawn `[e1 e2] (f: unit #e1 -> 'a) (k: 'a #e2 -> 'b) : 'b while e1 ## e2 =
+^^^ @keyword.function
+    ^^^^^ @function
+            ^^ @label
+               ^^ @label
+                    ^ @variable
+                       ^^^^ @type.builtin
+                            ^ @operator
+                             ^^ @label
+                                ^^ @operator
+                                   ^^ @type.parameter
+                                        ^ @variable
+                                           ^^ @type.parameter
+                                              ^ @operator
+                                               ^^ @label
+                                                  ^^ @operator
+                                                     ^^ @type.parameter
+                                                           ^^ @type.parameter
+                                                              ^^^^^ @keyword
+                                                                    ^^ @label
+                                                                       ^^ @operator
+                                                                          ^^ @label
+                                                                             ^ @operator
+  let with r
+  ^^^ @keyword
+      ^^^^ @keyword
+           ^ @label
+      val x = (3, "a"`r)`atbot r
+      ^^^ @keyword.storage.type
+          ^ @variable
+            ^ @operator
+               ^ @constant.numeric.integer
+                  ^^^ @string
+                      ^ @label
+                         ^^^^^ @keyword.storage.modifier
+                               ^ @label
+  in copy `[sat r attop r] (#2 x)
+  ^^ @keyword
+     ^^^^ @function
+            ^^^ @keyword.storage.modifier
+                ^ @label
+                  ^^^^^ @keyword.storage.modifier
+                        ^ @label
+                            ^ @operator
+                             ^ @variable.other.member
+                               ^ @variable
+  end
+  ^^^ @keyword
+val rec run `e : (unit #e -> unit) while noput e = fn () => ()
+^^^ @keyword.storage.type
+    ^^^ @keyword
+        ^^^ @variable
+             ^ @label
+                  ^^^^ @type.builtin
+                       ^ @operator
+                        ^ @label
+                          ^^ @operator
+                             ^^^^ @type.builtin
+                                   ^^^^^ @keyword
+                                         ^^^^^ @type.builtin
+                                               ^ @label
+                                                 ^ @operator
+                                                   ^^ @keyword.function
+                                                         ^^ @operator

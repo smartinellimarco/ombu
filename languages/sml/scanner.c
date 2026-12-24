@@ -1,3 +1,4 @@
+#include "tree_sitter/alloc.h"
 #include "tree_sitter/parser.h"
 
 #include <string.h>
@@ -16,6 +17,8 @@ static const char *const WORDS[] = {
 };
 
 enum { WORD_COUNT = sizeof WORDS / sizeof *WORDS };
+
+enum { REGION_MARK = FIRST_WORD + WORD_COUNT };
 
 static void advance(TSLexer *lexer) {
     lexer->advance(lexer, false);
@@ -56,16 +59,9 @@ static void skip_line(TSLexer *lexer) {
     }
 }
 
-// `(* a (* b *) *)`, and `(*) a` up to the end of its line
-static bool read_comment(TSLexer *lexer) {
+// Up to the `*)` of a `(*`
+static bool skip_comment(TSLexer *lexer) {
     unsigned depth = 1;
-
-    if (lexer->lookahead == ')') {
-        skip_line(lexer);
-        lexer->mark_end(lexer);
-        lexer->result_symbol = LINE_COMMENT;
-        return true;
-    }
 
     while (depth > 0) {
         int32_t c = lexer->lookahead;
@@ -90,8 +86,21 @@ static bool read_comment(TSLexer *lexer) {
         }
     }
 
+    return true;
+}
+
+// `(* a (* b *) *)`, and `(*) a` up to the end of its line
+static bool read_comment(TSLexer *lexer) {
+    if (lexer->lookahead == ')') {
+        skip_line(lexer);
+        lexer->result_symbol = LINE_COMMENT;
+    } else if (skip_comment(lexer)) {
+        lexer->result_symbol = BLOCK_COMMENT;
+    } else {
+        return false;
+    }
+
     lexer->mark_end(lexer);
-    lexer->result_symbol = BLOCK_COMMENT;
     return true;
 }
 
@@ -132,17 +141,73 @@ static bool read_quoted_text(TSLexer *lexer, const bool *valid) {
     return some;
 }
 
-void *tree_sitter_sml_external_scanner_create(void) {
-    return NULL;
+static bool starts_region(int32_t c) {
+    return c == '[' || (is_name(c) && !(c >= '0' && c <= '9'));
 }
 
-void tree_sitter_sml_external_scanner_destroy(void *payload) {}
+static void skip_string(TSLexer *lexer) {
+    while (!lexer->eof(lexer) && lexer->lookahead != '"') {
+        if (lexer->lookahead == '\\') {
+            advance(lexer);
+        }
+
+        advance(lexer);
+    }
+
+    advance(lexer);
+}
+
+// "`" goes before the regions of MLKit, and around the terms of HOL. The one that closes a term has no name after it,
+// but for some: the first one of a file looks at all of them, and says it for the others.
+static bool has_terms(TSLexer *lexer) {
+    while (!lexer->eof(lexer)) {
+        int32_t c = lexer->lookahead;
+
+        advance(lexer);
+
+        if (c == '"') {
+            skip_string(lexer);
+        } else if (c == '(' && lexer->lookahead == '*') {
+            advance(lexer);
+            skip_comment(lexer);
+        } else if (c == '`' && !starts_region(lexer->lookahead)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+static bool read_region_mark(TSLexer *lexer, bool *has_regions) {
+    advance(lexer);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = REGION_MARK;
+
+    if (!starts_region(lexer->lookahead)) {
+        return false;
+    }
+
+    *has_regions = *has_regions || !has_terms(lexer);
+
+    return *has_regions;
+}
+
+void *tree_sitter_sml_external_scanner_create(void) {
+    return ts_calloc(1, sizeof(bool));
+}
+
+void tree_sitter_sml_external_scanner_destroy(void *payload) {
+    ts_free(payload);
+}
 
 unsigned tree_sitter_sml_external_scanner_serialize(void *payload, char *buffer) {
-    return 0;
+    buffer[0] = *(bool *)payload;
+    return 1;
 }
 
-void tree_sitter_sml_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {}
+void tree_sitter_sml_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+    *(bool *)payload = length > 0 && buffer[0];
+}
 
 bool tree_sitter_sml_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid) {
     bool recovering = valid[QUOTED_TEXT] && valid[FIRST_WORD];
@@ -165,6 +230,10 @@ bool tree_sitter_sml_external_scanner_scan(void *payload, TSLexer *lexer, const 
 
         advance(lexer);
         return read_comment(lexer);
+    }
+
+    if (lexer->lookahead == '`') {
+        return valid[REGION_MARK] && read_region_mark(lexer, payload);
     }
 
     if (lexer->get_column(lexer) > 0) {

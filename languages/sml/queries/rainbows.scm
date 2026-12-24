@@ -10,6 +10,7 @@
   (record_exp)
   (record_pat)
   (record_ty)
+  (regions)
   (script_attributes)
   (sequence_exp)
   (tuple_exp)

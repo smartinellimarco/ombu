@@ -42,10 +42,22 @@
       (vid) @function
       .)))
 
+(app_exp
+  .
+  (region_exp
+    (vid_exp
+      (longvid
+        (vid) @function
+        .))))
+
 (valdesc
   .
   (vid) @function
-  (fn_ty))
+  [
+    (constrained_ty
+      (fn_ty))
+    (fn_ty)
+  ])
 
 (fmrule
   args: (vid_pat
@@ -71,6 +83,28 @@
 
 (overload_dec
   name: (vid) @function)
+
+; Regions of MLKit
+(region) @label
+
+(region_dec
+  (vid) @label)
+
+(constrained_ty
+  property: (region) @type.builtin)
+
+(effect
+  "#" @operator)
+
+(regions
+  "`" @punctuation.special)
+
+(regions
+  [
+    "atbot"
+    "attop"
+    "sat"
+  ] @keyword.storage.modifier)
 
 ; Scripts of HOL
 (theory_dec
@@ -220,6 +254,9 @@
 
 "while" @keyword.control.repeat
 
+(constrained_ty
+  "while" @keyword)
+
 (iter_exp
   "do" @keyword.control.repeat)
 
@@ -239,6 +276,7 @@
 ; Signs
 [
   "#"
+  "##"
   "*"
   "->"
   "..."

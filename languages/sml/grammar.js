@@ -26,6 +26,8 @@ const word = ($, name) => alias($[`_${name.toLowerCase()}_word`], name);
 const attributes = ($, open) =>
   seq(open, optional(seq($.script_attribute, repeat(seq(",", $.script_attribute)))), "]");
 
+const mark = $ => alias($._region_mark, "`");
+
 module.exports = grammar(upstream, {
   name: "sml",
 
@@ -33,13 +35,14 @@ module.exports = grammar(upstream, {
     ...original,
     $.quoted_text,
     ...WORDS.map(name => $[`_${name.toLowerCase()}_word`]),
+    $._region_mark,
   ],
 
   rules: {
     _program: $ =>
       seq(choice(repeat1($._topdec), $._exp), optional(seq(repeat1(";"), optional($._program)))),
 
-    _atexp: ($, original) => choice(original, $.foreign_exp, $.location_exp, $.quotation_exp),
+    _atexp: ($, original) => choice(original, $.foreign_exp, $.location_exp, $.quotation_exp, $.region_exp),
 
     _dec_no_local: ($, original) => choice(original, $.overload_dec, $.primitive_dec, $.region_dec, $._script_dec),
 
@@ -111,6 +114,60 @@ module.exports = grammar(upstream, {
 
     // MLKit: `let with r in f `r () end`
     region_dec: $ => prec.right(seq("with", repeat1($.vid))),
+
+    // The regions of MLKit, `"a"`r` and `f `[r1 atbot r2] ()`, and the effects of its functions
+    // https://github.com/melsman/mlkit/blob/master/src/Parsing/Topdec.grm
+    region_exp: $ => prec(11, seq($._atexp, alias($._placed_regions, $.regions))),
+
+    region_pat: $ => seq($.vid_pat, $.regions),
+
+    region_ty: $ =>
+      choice(
+        seq(choice($.record_ty, $.tycon_ty, $.paren_ty, $.region_ty), $.regions),
+        seq(mark($), $.region, $.longtycon),
+      ),
+
+    constrained_ty: $ =>
+      seq(
+        $._ty,
+        "while",
+        choice(
+          seq($.region, choice("#", "##", ":>"), $.region),
+          seq(field("property", $.region), $.region),
+        ),
+      ),
+
+    effect: $ => seq("#", $.region),
+
+    regions: $ => seq(mark($), choice($.region, seq("[", repeat1($.region), "]"))),
+
+    _placed_regions: $ => seq(mark($), choice($._placed_region, seq("[", $._placed_region, repeat(seq(optional(","), $._placed_region)), "]"))),
+
+    _placed_region: $ => prec.right(seq(optional(choice("atbot", "attop", "sat")), $.region)),
+
+    region: $ => $._alphaAlphaNumeric_ident,
+
+    _atpat: ($, original) => choice(original, $.region_pat),
+
+    _atty: ($, original) => choice(original, $.region_ty),
+
+    _ty: ($, original) => choice(original, $.constrained_ty),
+
+    fn_ty: $ => seq($._tuple_ty, optional($.effect), "->", $._fn_ty),
+
+    fmrule: ($, original) => {
+      const [heads, ...rest] = original.members;
+      const [prefix, ...infixes] = heads.members;
+      const [op, name, args] = prefix.content.members;
+
+      return seq(choice(prec(2, seq(op, name, optional($.regions), args)), ...infixes), ...rest);
+    },
+
+    typbind: ($, original) => {
+      const [variables, name, ...rest] = original.members;
+
+      return seq(variables, name, optional($.regions), ...rest);
+    },
 
     // HOL: “x:num”, `x`, ``x``. In them "`" is a string, and ^` a sign.
     quotation_exp: _ =>

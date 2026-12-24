@@ -86,7 +86,7 @@ fun f () = let with r val x = 1 in x end
          ^ @operator
            ^^^ @keyword
                ^^^^ @keyword
-                    ^ @variable
+                    ^ @label
                       ^^^ @keyword.storage.type
                           ^ @variable
                             ^ @operator
