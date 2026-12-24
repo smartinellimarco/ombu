@@ -1,0 +1,78 @@
+@INCLUDE_PATH = a "b c"
+^^^^^^^^^^^^^ @keyword.control.import
+              ^ @operator
+                ^ @string
+                  ^^^^^ @string
+PROJECT_NAME = "a \"b\" $(HOME) ${VERSION} @VERSION@ $file c@d" # e
+^^^^^^^^^^^^ @variable.other.member
+             ^ @operator
+               ^^^ @string
+                  ^^ @constant.character.escape
+                    ^ @string
+                     ^^ @constant.character.escape
+                        ^^^^^^^ @variable
+                                ^^^^^^^^^^ @variable
+                                           ^^^^^^^^^ @variable
+                                                     ^^^^^ @variable
+                                                           ^^^^ @string
+                                                                ^^^ @comment.line
+PROJECT_NUMBER = 1.2.3
+^^^^^^^^^^^^^^ @variable.other.member
+               ^ @operator
+                 ^^^^^ @string
+INPUT = $(A)/b.c, @C@/d \
+^^^^^ @variable.other.member
+      ^ @operator
+        ^^^^ @variable
+            ^^^^ @string
+                  ^^^ @variable
+                     ^^ @string
+                        ^ @constant.character.escape
+        C:\e\f # g
+        ^^^^^^ @string
+               ^^^ @comment.line
+ALIASES = "a{1}=\ref b \"\1\"" c="\par d"
+^^^^^^^ @variable.other.member
+        ^ @operator
+          ^ @string
+           ^ @function.macro
+            ^^^ @variable.parameter
+               ^ @operator
+                ^^^^ @keyword
+                     ^ @label
+                       ^^ @constant.character.escape
+                         ^^ @string
+                           ^^ @constant.character.escape
+                             ^ @string
+                               ^ @function.macro
+                                ^ @operator
+                                 ^ @string
+                                  ^^^^ @keyword
+                                       ^^ @markup.heading
+PREDEFINED += A(x,y)=x B:=1 "C(x)= x" D
+^^^^^^^^^^ @variable.other.member
+           ^^ @operator
+              ^ @constant.macro
+               ^^^^^ @variable.parameter
+                    ^ @operator
+                     ^ @string
+                       ^ @constant.macro
+                        ^^ @operator
+                          ^ @string
+                            ^ @string
+                             ^ @constant.macro
+                              ^^^ @variable.parameter
+                                 ^ @operator
+                                   ^^ @string
+                                      ^ @constant.macro
+FILTER_PATTERNS = *.c="sed -e 's/a/b/'"
+^^^^^^^^^^^^^^^ @variable.other.member
+                ^ @operator
+                  ^^^ @string.special.path
+                     ^ @operator
+                      ^ @string
+                       ^^^ @function
+                           ^^ @variable.parameter
+                              ^^^^^^^^^ @string
+@EXTRA@
+^^^^^^^ @variable

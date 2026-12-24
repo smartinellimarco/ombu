@@ -1,0 +1,22 @@
+ALIASES = "a{1}=\ref b" "b=c"
+^^^^^^^^^^^^^^^^ @doxyfile
+                ^^^^^^ @doxygen
+                      ^^^^^ @doxyfile
+                           ^ @doxygen
+                            ^ @doxyfile
+INPUT_FILTER = "sed -e \"s/a/$b/\""
+^^^^^^^^^^^^^^^^ @doxyfile
+                ^^^^^^^ @bash
+                       ^ @doxyfile
+                        ^^^^^ @bash
+                             ^^ @doxyfile
+                               ^ @bash
+                                ^ @doxyfile
+                                 ^ @bash
+                                  ^ @doxyfile
+FILTER_PATTERNS = *.c="cat -" "*.h=cat -"
+^^^^^^^^^^^^^^^^^^^^^^^ @doxyfile
+                       ^^^^^ @bash
+                            ^^^^^^^ @doxyfile
+                                   ^^^^^ @bash
+                                        ^ @doxyfile

@@ -5,14 +5,25 @@ PROJECT_NAME = "My Project"
              ^ @operator
                ^^^^^^^^^^^^ @string
 OUTPUT = a/b
+^^^^^^ @variable.other.member
+       ^ @operator
          ^^^ @string
 INPUT = src \
+^^^^^ @variable.other.member
+      ^ @operator
+        ^^^ @string
             ^ @constant.character.escape
         include
         ^^^^^^^ @string
 TAB_SIZE = 4
+^^^^^^^^ @variable.other.member
+         ^ @operator
            ^ @constant.numeric.integer
 RECURSIVE = YES
+^^^^^^^^^ @variable.other.member
+          ^ @operator
             ^^^ @constant.builtin.boolean
 FILE_PATTERNS += *.c
+^^^^^^^^^^^^^ @variable.other.member
               ^^ @operator
+                 ^^^ @string

@@ -8,6 +8,7 @@ C = d
 ^ @name
 ^^^^^ @definition.constant
 ^^^^^ @entry.around
+    ^ @entry.around
     ^ @entry.inside
 E = "f" \
 ^ @name
@@ -15,4 +16,10 @@ E = "f" \
 ^ @entry.around +1
 ^ @fold +1
     ^ @entry.inside +1
+    ^^^ @entry.around
+    ^^^ @entry.inside
+        ^ @entry.around
+        ^ @entry.inside
     g
+    ^ @entry.around
+    ^ @entry.inside
