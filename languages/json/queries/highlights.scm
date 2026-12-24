@@ -6,6 +6,8 @@
 ] @constant.builtin.boolean
 (null) @constant.builtin
 
+(name) @constant
+
 (number) @constant.numeric.integer
 
 ((number) @constant.numeric.float

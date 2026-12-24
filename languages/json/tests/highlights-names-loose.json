@@ -1,0 +1,8 @@
+{ "a": NaN, b: [undefined, true, truer] }
+  ^^^ @variable.other.member
+       ^^^ @constant
+            ^ @variable.other.member
+                ^^^^^^^^^ @constant
+                           ^^^^ @constant.builtin.boolean
+                                 ^^^^ @constant.builtin.boolean
+                                     ^ @constant
