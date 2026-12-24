@@ -1,0 +1,27 @@
+agentflow LR
+^^^^^^^^^ @keyword
+          ^^ @constant.builtin
+    flow support["Support"]
+    ^^^^ @keyword.storage.type
+         ^^^^^^^ @namespace
+                 ^^^^^^^^^ @string
+        ask[Ask] --> llm
+        ^^^ @variable
+            ^^^ @string
+                 ^^^ @operator
+                     ^^^ @variable
+    end
+    ^^^ @keyword
+    global tools
+    ^^^^^^ @keyword.storage.type
+           ^^^^^ @namespace
+        search
+        ^^^^^^ @variable
+    end
+    ^^^ @keyword
+    connector github["GitHub"]@{ protocol: "http" }
+    ^^^^^^^^^ @keyword.storage.type
+              ^^^^^^ @variable
+                     ^^^^^^^^ @string
+                                 ^^^^^^^^ @variable.other.member
+                                           ^^^^^^ @string

@@ -1,0 +1,14 @@
+stateDiagram-v2
+    state Busy {
+    ^ @class.around +3
+    ^ @definition.type +3
+          ^^^^ @name
+               ^ @fold +3
+        Read --> Write
+        ^ @class.inside +1
+        Write --> Read
+    }
+    note right of Busy
+    ^ @fold +2
+        Text
+    end note

@@ -1,11 +1,72 @@
 stateDiagram-v2
 ^^^^^^^^^^^^^^^ @keyword
-  [*] --> Still
-  ^^^ @variable
-      ^^^ @operator
-          ^^^^^ @variable
-  state Moving {
-  ^^^^^ @keyword
-    a --> b : go
-              ^^ @string
-  }
+    direction LR
+    ^^^^^^^^^ @keyword
+              ^^ @constant.builtin
+    hide empty description
+    ^^^^^^^^^^^^^^^^^^^^^^ @keyword
+    [*] --> Idle
+    ^^^ @constant.builtin
+        ^^^ @operator
+            ^^^^ @variable
+    Idle --> Busy : a request # one at a time
+    ^^^^ @variable
+         ^^^ @operator
+             ^^^^ @variable
+                    ^^^^^^^^^ @string
+                              ^^^^^^^^^^^^^^^ @comment.line
+    Busy : It works
+    ^^^^ @variable
+           ^^^^^^^^ @string
+    state "Waits for all" as Wait
+    ^^^^^ @keyword.storage.type
+          ^^^^^^^^^^^^^^^ @string
+                          ^^ @keyword.operator
+                             ^^^^ @variable
+    state fork <<fork>>
+    ^^^^^ @keyword.storage.type
+          ^^^^ @variable
+               ^^^^^^^^ @attribute
+    state Busy {
+    ^^^^^ @keyword.storage.type
+          ^^^^ @variable
+        Read --> Write
+        ^^^^ @variable
+             ^^^ @operator
+                 ^^^^^ @variable
+        --
+        Log
+        ^^^ @variable
+    }
+    note right of Idle
+    ^^^^ @keyword
+         ^^^^^^^^ @keyword.operator
+                  ^^^^ @variable
+        Nothing to do
+        ^^^^^^^^^^^^^ @string
+    end note
+    ^^^^^^^^ @keyword
+    note left of Busy : hot
+    ^^^^ @keyword
+         ^^^^^^^ @keyword.operator
+                 ^^^^ @variable
+                        ^^^ @string
+    Idle:::calm --> [*]
+    ^^^^ @variable
+           ^^^^ @label
+                ^^^ @operator
+                    ^^^ @constant.builtin
+    classDef calm fill:#eef
+    ^^^^^^^^ @keyword.storage.type
+             ^^^^ @label
+                  ^^^^ @variable.other.member
+                       ^^^^ @constant.numeric
+    class Busy,Wait calm
+    ^^^^^ @keyword
+          ^^^^ @variable
+               ^^^^ @variable
+                    ^^^^ @label
+    scale 350 width
+    ^^^^^ @keyword
+          ^^^ @constant.numeric
+              ^^^^^ @keyword

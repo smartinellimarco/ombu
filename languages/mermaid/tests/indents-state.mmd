@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Busy
+    state Busy {
+        Read --> Write
+        state Write {
+            One --> Two
+        }
+        --
+        Log
+    }
+    note right of Busy
+        It takes a while
+        to end
+    end note
+    Busy --> [*]

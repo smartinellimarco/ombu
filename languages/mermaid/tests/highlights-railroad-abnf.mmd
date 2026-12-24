@@ -1,0 +1,16 @@
+railroad-abnf
+^^^^^^^^^^^^^ @keyword
+    number = 1*DIGIT [ "." digits ] ; with a point
+    ^^^^^^ @function
+           ^ @operator
+             ^^ @operator
+               ^^^^^ @variable
+                       ^^^ @string
+                           ^^^^^^ @variable
+                                    ^^^^^^^^^^^^^^ @comment.line
+    letter = %x41-5A / "_" ;
+    ^^^^^^ @function
+           ^ @operator
+             ^^^^^^^ @constant.builtin
+                     ^ @operator
+                       ^^^ @string

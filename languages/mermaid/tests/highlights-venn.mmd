@@ -1,0 +1,21 @@
+venn
+^^^^ @keyword
+    set Cats["The cats"]:20
+    ^^^ @keyword.storage.type
+        ^^^^ @variable
+             ^^^^^^^^^^ @string
+                         ^^ @constant.numeric
+    union Cats,Dogs:3
+    ^^^^^ @keyword.storage.type
+          ^^^^ @variable
+               ^^^^ @variable
+                    ^ @constant.numeric
+        text both["Pets"]
+        ^^^^ @keyword
+             ^^^^ @variable
+                  ^^^^^^ @string
+    style Cats fill:#f00
+    ^^^^^ @keyword
+          ^^^^ @variable
+               ^^^^ @variable.other.member
+                    ^^^^ @constant.numeric

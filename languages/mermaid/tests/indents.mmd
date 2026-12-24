@@ -1,10 +1,24 @@
-sequenceDiagram
-    A->>B: c
-    alt d
-        A->>B: e
-    else f
-        B->>A: g
+flowchart LR
+    a --> b
+    subgraph one [The first]
+        direction TB
+        c --> d
+        subgraph two
+            e
+        end
+        f
     end
-    loop h
-        A->>B: i
-    end
+    a@{
+        shape: rect
+        label: "One"
+    }
+    a --> one
+    accDescr {
+        What it tells
+        in two lines
+    }
+    mermaid login["To log in"] {
+        sequenceDiagram
+            Ann->>Shop: Hello
+    }
+    b --> c

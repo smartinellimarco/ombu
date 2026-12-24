@@ -1,0 +1,40 @@
+c4-beta container
+^^^^^^^ @keyword
+        ^^^^^^^^^ @keyword
+    person ann "Ann" "Buys" :::outside
+    ^^^^^^ @keyword.storage.type
+           ^^^ @variable
+               ^^^^^ @string
+                     ^^^^^^ @string
+                               ^^^^^^^ @label
+    softwareSystem shop "Shop" {
+    ^^^^^^^^^^^^^^ @keyword.storage.type
+                   ^^^^ @variable
+                        ^^^^^^ @string
+        container api "API" "Serves" "Kotlin"
+        ^^^^^^^^^ @keyword.storage.type
+                  ^^^ @variable
+                      ^^^^^ @string
+                            ^^^^^^^^ @string
+                                     ^^^^^^^^ @string
+    }
+    deploymentNode server "Server" instances "2..4"
+    ^^^^^^^^^^^^^^ @keyword.storage.type
+                   ^^^^^^ @variable
+                          ^^^^^^^^ @string
+                                   ^^^^^^^^^ @keyword
+                                             ^^^^^^ @string
+    1: ann --> api : "Reads" "HTTPS"
+    ^ @constant.numeric
+       ^^^ @variable
+           ^^^ @operator
+               ^^^ @variable
+                     ^^^^^^^ @string
+                             ^^^^^^^ @string
+    container --- api
+    ^^^^^^^^^ @variable
+              ^^^ @operator
+                  ^^^ @variable
+    legend off
+    ^^^^^^ @keyword
+           ^^^ @constant.builtin

@@ -1,0 +1,8 @@
+railroad-ebnf
+sum = term ,
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+^^^ @name
+      ^ @function.inside +1
+    { "+" , term } ;

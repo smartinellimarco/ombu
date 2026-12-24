@@ -1,0 +1,14 @@
+erDiagram
+    CUSTOMER {
+    ^ @class.around +3
+    ^ @definition.class +3
+    ^^^^^^^^ @name
+             ^ @fold +3
+        string name PK
+        ^ @class.inside +1
+        ^^^^^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^^^^^ @entry.inside
+        int age
+        ^^^^^^^ @entry.around
+        ^^^^^^^ @entry.inside
+    }

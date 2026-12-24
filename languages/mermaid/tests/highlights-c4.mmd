@@ -1,0 +1,27 @@
+C4Context
+^^^^^^^^^ @keyword
+    title The bank
+    ^^^^^ @keyword
+          ^^^^^^^^ @markup.heading
+    Enterprise_Boundary(bank, "The bank") {
+    ^^^^^^^^^^^^^^^^^^^ @function.builtin
+                        ^^^^ @variable
+                              ^^^^^^^^^^ @string
+        Person(ann, "Ann", $tags="v1")
+        ^^^^^^ @function.builtin
+               ^^^ @variable
+                    ^^^^^ @string
+                           ^^^^^ @variable.other.member
+                                ^ @operator
+                                 ^^^^ @string
+        System_Ext(mail, "Mail")
+        ^^^^^^^^^^ @function.builtin
+                   ^^^^ @variable
+                         ^^^^^^ @string
+    }
+    Rel(ann, mail, "Reads", "IMAP")
+    ^^^ @function.builtin
+        ^^^ @variable
+             ^^^^ @variable
+                   ^^^^^^^ @string
+                            ^^^^^^ @string

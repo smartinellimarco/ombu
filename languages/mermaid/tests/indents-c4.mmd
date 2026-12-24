@@ -1,0 +1,8 @@
+C4Context
+Boundary(bank, "The bank") {
+    Person(ann, "Ann")
+    System_Boundary(core, "The core") {
+        System(mail, "Mail")
+    }
+}
+Rel(ann, mail, "Reads")

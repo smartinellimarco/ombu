@@ -1,3 +1,45 @@
-%% TODO
-   ^^^^ @comment
-pie
+---
+^^^ @mermaid
+title: Orders
+^^^^^^^^^^^^^ @yaml
+config:
+^^^^^^^ @yaml
+    theme: dark
+    ^^^^^^^^^^^ @yaml
+---
+^^^ @mermaid
+%%{init: {"theme": 'dark', flowchart: {curve: "basis"}}}%%
+^^ @mermaid
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @json5
+                                                        ^^ @mermaid
+%%{wrap}%%
+^^^^^^^^^^ @mermaid
+%% TODO: the last ones
+^^^^^^^^^^^^^^^^^^^^^^ @comment
+flowchart LR
+^^^^^^^^^^^^ @mermaid
+    a["`Read **this**`"] --> b["$$x^2$$ of it"]
+    ^^^^ @mermaid
+        ^^^^^^^^^^^^^ @markdown_inline
+                     ^^^^^^^^^^^ @mermaid
+                                ^^^^^^^ @latex
+                                        ^^^^^^^ @mermaid
+    a@{ shape: rect, label: "One" }
+    ^^ @mermaid
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @yaml
+    b@{
+    ^^^ @mermaid
+        shape: doc
+        ^^^^^^^^^^ @yaml
+        label: "Two"
+        ^^^^^^^^^^^^ @yaml
+    }
+    ^ @mermaid
+    mermaid login["To log in"] {
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @mermaid
+        sequenceDiagram
+        ^^^^^^^^^^^^^^^ @mermaid
+        Ann->>Shop: Hello
+        ^^^^^^^^^^^^^^^^^ @mermaid
+    }
+    ^ @mermaid

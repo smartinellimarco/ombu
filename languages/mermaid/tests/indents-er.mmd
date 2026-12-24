@@ -1,0 +1,12 @@
+erDiagram
+    CUSTOMER {
+        string name PK
+        int age
+    }
+    subgraph shop
+        ORDER {
+            int id
+        }
+        ITEM
+    end
+    CUSTOMER ||--o{ ORDER : places

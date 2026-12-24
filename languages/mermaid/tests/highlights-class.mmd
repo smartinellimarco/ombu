@@ -1,11 +1,128 @@
 classDiagram
 ^^^^^^^^^^^^ @keyword
-  class Animal {
-  ^^^^^ @keyword
-        ^^^^^^ @type
-    +int age
-    ^ @keyword.storage.modifier
-     ^^^^^^^ @variable.other.member
-  }
-  Animal <|-- Duck
-         ^^^^ @operator
+    class Shape~T~["A shape"]:::drawn {
+    ^^^^^ @keyword.storage.type
+          ^^^^^^^^ @type
+                   ^^^^^^^^^ @string
+                                ^^^^^ @label
+        <<interface>>
+        ^^^^^^^^^^^^^ @attribute
+        +String name
+        ^ @keyword.storage.modifier
+         ^^^^^^ @type
+                ^^^^ @variable.other.member
+        -List~int~ sides
+        ^ @keyword.storage.modifier
+         ^^^^^^^^^ @type
+                   ^^^^^ @variable.other.member
+        #ids: int[]
+        ^ @keyword.storage.modifier
+         ^^^ @variable.other.member
+              ^^^ @type
+        +area(int scale, Unit unit) float
+        ^ @keyword.storage.modifier
+         ^^^^ @function.method
+              ^^^ @type
+                  ^^^^^ @variable.parameter
+                         ^^^^ @type
+                              ^^^^ @variable.parameter
+                                    ^^^^^ @type
+        +draw(on: Canvas)*
+        ^ @keyword.storage.modifier
+         ^^^^ @function.method
+              ^^ @variable.parameter
+                  ^^^^^^ @type
+        +move(List~int~ steps, to: List~int~)
+        ^ @keyword.storage.modifier
+         ^^^^ @function.method
+              ^^^^^^^^^ @type
+                        ^^^^^ @variable.parameter
+                               ^^ @variable.parameter
+                                   ^^^^^^^^^ @type
+        ~count()$ int
+        ^ @keyword.storage.modifier
+         ^^^^^ @function.method
+                  ^^^ @type
+    }
+    class `The square`
+    ^^^^^ @keyword.storage.type
+          ^^^^^^^^^^^^ @type
+    Shape <|-- `The square`
+    ^^^^^ @type
+          ^^^^ @operator
+               ^^^^^^^^^^^^ @type
+    Shape "1" *-- "many" Side : has
+    ^^^^^ @type
+          ^^^ @string
+              ^^^ @operator
+                  ^^^^^^ @string
+                         ^^^^ @type
+                                ^^^ @string
+    Shape ..> Canvas
+    ^^^^^ @type
+          ^^^ @operator
+              ^^^^^^ @type
+    Pen --|> Shape
+    ^^^ @type
+        ^^^^ @operator
+             ^^^^^ @type
+    Pen ..o Side
+    ^^^ @type
+        ^^^ @operator
+            ^^^^ @type
+    Pen ()-- Shape
+    ^^^ @type
+        ^^^^ @operator
+             ^^^^^ @type
+    Side : +int length
+    ^^^^ @type
+           ^ @keyword.storage.modifier
+            ^^^ @type
+                ^^^^^^ @variable.other.member
+    <<enumeration>> Unit
+    ^^^^^^^^^^^^^^^ @attribute
+                    ^^^^ @type
+    namespace Draw.Tools {
+    ^^^^^^^^^ @keyword.storage.type
+              ^^^^^^^^^^ @namespace
+        class Pen
+        ^^^^^ @keyword.storage.type
+              ^^^ @type
+    }
+    note for Pen "It is <i>blue</i>"
+    ^^^^ @keyword
+         ^^^ @keyword
+             ^^^ @type
+                 ^^^^^^^ @string
+                        ^^^ @tag
+                           ^^^^ @string
+                               ^^^^ @tag
+                                   ^ @string
+    note "Shapes"
+    ^^^^ @keyword
+         ^^^^^^^^ @string
+    link Pen "https://example.com" "Open it" _self
+    ^^^^ @keyword
+         ^^^ @type
+             ^^^^^^^^^^^^^^^^^^^^^ @string
+                                   ^^^^^^^^^ @string
+                                             ^^^^^ @constant.builtin
+    callback Pen "open" "Open it"
+    ^^^^^^^^ @keyword
+             ^^^ @type
+                 ^^^^^^ @string
+                        ^^^^^^^^^ @string
+    cssClass "Pen,Side" drawn
+    ^^^^^^^^ @keyword
+             ^^^^^^^^^^ @string
+                        ^^^^^ @label
+    classDef drawn fill:#fff
+    ^^^^^^^^ @keyword.storage.type
+             ^^^^^ @label
+                   ^^^^ @variable.other.member
+                        ^^^^ @constant.numeric
+    style Pen stroke:red
+    ^^^^^ @keyword
+          ^^^ @type
+              ^^^^^^ @variable.other.member
+                     ^^^ @constant.builtin

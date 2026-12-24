@@ -1,14 +1,40 @@
-%% a
-^^^^ @comment.around
-^^^^ @comment.inside
+---
+^ @fold +2
+title: Orders
+^^^^^^^^^^^^^ @entry.around
+       ^^^^^^ @entry.inside
+---
 flowchart LR
-^ @class.around +3
-^ @fold +3
-  subgraph b
-  ^ @class.around +2
-  ^ @definition.module +2
-  ^ @fold +2
-           ^ @name
-    c --> d
-    ^^^^^^^ @class.inside
-  end
+    %% one
+    ^ @comment.around +1
+    ^^^^^^ @comment.inside
+    %% two
+    ^^^^^^ @comment.inside
+    subgraph back [Back office]
+    ^ @class.around +3
+    ^ @definition.module +3
+    ^ @fold +3
+             ^^^^ @name
+        a --> b
+        ^ @class.inside +1
+        style a fill:red, stroke:blue
+                ^^^^^^^^ @entry.around
+                     ^^^ @entry.inside
+                          ^^^^^^^^^^^ @entry.around
+                                 ^^^^ @entry.inside
+    end
+    mermaid login {
+    ^ @definition.module +2
+    ^ @fold +2
+            ^^^^^ @name
+        pie
+    }
+    click a call pay(order, "now")
+                     ^^^^^ @parameter.inside
+                     ^^^^^^ @parameter.around
+                            ^^^^^ @parameter.around
+                            ^^^^^ @parameter.inside
+    accDescr {
+    ^ @fold +2
+        Text
+    }

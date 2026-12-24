@@ -1,0 +1,27 @@
+json
+^^^^ @keyword
+    direction LR
+    ^^^^^^^^^ @keyword
+              ^^ @constant.builtin
+    classDef hot fill:#fff5ad
+    ^^^^^^^^ @keyword.storage.type
+             ^^^ @label
+                 ^^^^ @variable.other.member
+                      ^^^^^^^ @constant.numeric
+    class fruits[1],address.city hot
+    ^^^^^ @keyword
+          ^^^^^^^^^ @variable.other.member
+                    ^^^^^^^^^^^^ @variable.other.member
+                                 ^^^ @label
+    style address stroke:#ca8a04
+    ^^^^^ @keyword
+          ^^^^^^^ @variable.other.member
+                  ^^^^^^ @variable.other.member
+                         ^^^^^^^ @constant.numeric
+    fruits[2]@{ view: collapsed }
+    ^^^^^^^^^ @variable.other.member
+                ^^^^ @variable.other.member
+                      ^^^^^^^^^ @string
+{ "fruits": ["apple"] }
+  ^^^^^^^^ @variable.other.member
+             ^^^^^^^ @string

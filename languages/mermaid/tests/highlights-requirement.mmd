@@ -1,0 +1,52 @@
+requirementDiagram
+^^^^^^^^^^^^^^^^^^ @keyword
+    requirement fast_start {
+    ^^^^^^^^^^^ @keyword.storage.type
+                ^^^^^^^^^^ @variable
+        id: 1.2
+        ^^ @variable.other.member
+            ^^^ @string
+        text: It starts in a second
+        ^^^^ @variable.other.member
+              ^^^^^^^^^^^^^^^^^^^^^ @string
+        risk: high # for now
+        ^^^^ @variable.other.member
+              ^^^^ @constant.builtin
+                   ^^^^^^^^^ @comment.line
+        verifyMethod: test
+        ^^^^^^^^^^^^ @variable.other.member
+                      ^^^^ @constant.builtin
+    }
+    functionalRequirement save:::done {
+    ^^^^^^^^^^^^^^^^^^^^^ @keyword.storage.type
+                          ^^^^ @variable
+                                 ^^^^ @label
+        text: "It saves"
+        ^^^^ @variable.other.member
+              ^^^^^^^^^^ @string
+    }
+    element the editor {
+    ^^^^^^^ @keyword.storage.type
+            ^^^^^^^^^^ @variable
+        type: program
+        ^^^^ @variable.other.member
+              ^^^^^^^ @string
+        docRef: docs/editor
+        ^^^^^^ @variable.other.member
+                ^^^^^^^^^^^ @string
+    }
+    the editor - satisfies -> fast_start
+    ^^^^^^^^^^ @variable
+               ^ @operator
+                 ^^^^^^^^^ @keyword.operator
+                           ^^ @operator
+                              ^^^^^^^^^^ @variable
+    save <- contains - fast_start
+    ^^^^ @variable
+         ^^ @operator
+            ^^^^^^^^ @keyword.operator
+                     ^ @operator
+                       ^^^^^^^^^^ @variable
+    save:::done
+    ^^^^ @variable
+           ^^^^ @label

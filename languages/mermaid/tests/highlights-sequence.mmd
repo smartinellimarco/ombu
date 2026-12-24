@@ -1,15 +1,218 @@
 sequenceDiagram
 ^^^^^^^^^^^^^^^ @keyword
-  participant A as Alice
-  ^^^^^^^^^^^ @keyword
-              ^ @variable
-                ^^ @keyword
-                   ^^^^^ @string
-  A->>John: Hello
-  ^ @variable
-   ^^^ @operator
+    title: Buying a book
+    ^^^^^ @keyword
+           ^^^^^^^^^^^^^ @markup.heading
+    autonumber 10 5
+    ^^^^^^^^^^ @keyword
+               ^^ @constant.numeric
+                  ^ @constant.numeric
+    actor Ann
+    ^^^^^ @keyword.storage.type
+          ^^^ @variable
+    participant S as The <b>shop</b>
+    ^^^^^^^^^^^ @keyword.storage.type
+                ^ @variable
+                  ^^ @keyword.operator
+                     ^^^^ @string
+                         ^^^ @tag
+                            ^^^^ @string
+                                ^^^^ @tag
+    create participant D@{ "type": "database" } as Stock
+    ^^^^^^ @keyword.storage.type
+           ^^^^^^^^^^^ @keyword.storage.type
+                       ^ @variable
+                           ^^^^^^ @variable.other.member
+                                   ^^^^^^^^^^ @string
+                                                ^^ @keyword.operator
+                                                   ^^^^^ @string
+    box Aqua Back office
+    ^^^ @keyword.storage.type
+        ^^^^^^^^^^^^^^^^ @string
+        participant Van driver
+        ^^^^^^^^^^^ @keyword.storage.type
+                    ^^^^^^^^^^ @variable
+    end
+    ^^^ @keyword
+    Ann->>+S: Is it #quot;in#quot; stock?; S->>D: find
+    ^^^ @variable
+       ^^^^ @operator
+           ^ @variable
+              ^^^^^^ @string
+                    ^^^^^^ @constant.character.escape
+                          ^^ @string
+                            ^^^^^^ @constant.character.escape
+                                   ^^^^^^ @string
+                                           ^ @variable
+                                            ^^^ @operator
+                                               ^ @variable
+                                                  ^^^^ @string
+    D-->>-S: 3 left # not sold yet
+    ^ @variable
+     ^^^^^ @operator
+          ^ @variable
+             ^^^^^^ @string
+                    ^^^^^^^^^^^^^^ @comment.line
+    S-xAnn: Sorry
+    ^ @variable
+     ^^ @operator
+       ^^^ @variable
             ^^^^^ @string
-  Note right of John: Rational
-  ^^^^ @keyword
-       ^^^^^^^^ @keyword
-                      ^^^^^^^^ @string
+    S--)Ann: later
+    ^ @variable
+     ^^^ @operator
+        ^^^ @variable
+             ^^^^^ @string
+    Ann<<->>S: both
+    ^^^ @variable
+       ^^^^^ @operator
+            ^ @variable
+               ^^^^ @string
+    Ann-|\S: half
+    ^^^ @variable
+       ^^^ @operator
+          ^ @variable
+             ^^^^ @string
+    Ann->S: a
+    ^^^ @variable
+       ^^ @operator
+         ^ @variable
+            ^ @string
+    Ann-->S: b
+    ^^^ @variable
+       ^^^ @operator
+          ^ @variable
+             ^ @string
+    Ann-)S: c
+    ^^^ @variable
+       ^^ @operator
+         ^ @variable
+            ^ @string
+    Ann--xS: d
+    ^^^ @variable
+       ^^^ @operator
+          ^ @variable
+             ^ @string
+    Ann->>()S: central
+    ^^^ @variable
+       ^^^^^ @operator
+            ^ @variable
+               ^^^^^^^ @string
+    Note right of Ann: She waits
+    ^^^^ @keyword
+         ^^^^^^^^ @keyword.operator
+                  ^^^ @variable
+                       ^^^^^^^^^ @string
+    note over Ann,Van driver: a road
+    ^^^^ @keyword
+         ^^^^ @keyword.operator
+              ^^^ @variable
+                  ^^^^^^^^^^ @variable
+                              ^^^^^^ @string
+    activate S
+    ^^^^^^^^ @keyword
+             ^ @variable
+    deactivate S
+    ^^^^^^^^^^ @keyword
+               ^ @variable
+    link S: Site @ https://example.com
+    ^^^^ @keyword
+         ^ @variable
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^ @string
+    loop Every day
+    ^^^^ @keyword.control.repeat
+         ^^^^^^^^^ @string
+        S->>D: count
+        ^ @variable
+         ^^^ @operator
+            ^ @variable
+               ^^^^^ @string
+    end
+    ^^^ @keyword.control.repeat
+    alt there is one
+    ^^^ @keyword.control.conditional
+        ^^^^^^^^^^^^ @string
+        S->>Ann: yes
+        ^ @variable
+         ^^^ @operator
+            ^^^ @variable
+                 ^^^ @string
+    else there is none
+    ^^^^ @keyword.control.conditional
+         ^^^^^^^^^^^^^ @string
+        S->>Ann: no
+        ^ @variable
+         ^^^ @operator
+            ^^^ @variable
+                 ^^ @string
+    end
+    ^^^ @keyword.control.conditional
+    par a
+    ^^^ @keyword.control
+        ^ @string
+        S->>D: a
+        ^ @variable
+         ^^^ @operator
+            ^ @variable
+               ^ @string
+    and b
+    ^^^ @keyword.control
+        ^ @string
+        S->>D: b
+        ^ @variable
+         ^^^ @operator
+            ^ @variable
+               ^ @string
+    end
+    ^^^ @keyword.control
+    critical pay
+    ^^^^^^^^ @keyword.control
+             ^^^ @string
+        Ann->>S: money
+        ^^^ @variable
+           ^^^ @operator
+              ^ @variable
+                 ^^^^^ @string
+    option no money
+    ^^^^^^ @keyword.control.conditional
+           ^^^^^^^^ @string
+        S->>Ann: bye
+        ^ @variable
+         ^^^ @operator
+            ^^^ @variable
+                 ^^^ @string
+    end
+    ^^^ @keyword.control
+    break shop is shut
+    ^^^^^ @keyword.control
+          ^^^^^^^^^^^^ @string
+        S->>Ann: bye
+        ^ @variable
+         ^^^ @operator
+            ^^^ @variable
+                 ^^^ @string
+    end
+    ^^^ @keyword.control
+    opt a gift
+    ^^^ @keyword.control.conditional
+        ^^^^^^ @string
+        S->>S: wrap it
+        ^ @variable
+         ^^^ @operator
+            ^ @variable
+               ^^^^^^^ @string
+    end
+    ^^^ @keyword.control.conditional
+    rect rgb(0, 0, 0)
+    ^^^^ @keyword.storage.type
+         ^^^^^^^^^^^^ @string
+        S->>S: count
+        ^ @variable
+         ^^^ @operator
+            ^ @variable
+               ^^^^^ @string
+    end
+    ^^^ @keyword
+    destroy D
+    ^^^^^^^ @keyword
+            ^ @variable

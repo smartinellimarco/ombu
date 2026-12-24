@@ -1,14 +1,44 @@
 gantt
 ^^^^^ @keyword
-  title A
-  ^^^^^ @keyword
-        ^ @markup.heading
-  dateFormat YYYY-MM-DD
-  ^^^^^^^^^^ @keyword
-             ^^^^^^^^^^ @string.special
-  section S
-  ^^^^^^^ @keyword
-          ^ @markup.heading
-  Task : a1, 30d
-  ^^^^ @variable
-         ^^^^^^^ @string
+    title Building a house
+    ^^^^^ @keyword
+          ^^^^^^^^^^^^^^^^ @markup.heading
+    dateFormat YYYY-MM-DD
+    ^^^^^^^^^^ @keyword
+               ^^^^^^^^^^ @string.special
+    excludes weekends
+    ^^^^^^^^ @keyword
+             ^^^^^^^^ @string.special
+    inclusiveEndDates
+    ^^^^^^^^^^^^^^^^^ @keyword
+    section The walls
+    ^^^^^^^ @keyword
+            ^^^^^^^^^ @markup.heading
+        Dig 5% more :done, dig, 2024-01-06, 2024-01-08
+        ^^^^^^^^^^^ @string
+                     ^^^^ @constant.builtin
+                           ^^^ @variable
+                                ^^^^^^^^^^ @constant.numeric
+                                            ^^^^^^^^^^ @constant.numeric
+        Put bricks, one by one :crit, bricks, after dig, 3d
+        ^^^^^^^^^^^^^^^^^^^^^^ @string
+                                ^^^^ @constant.builtin
+                                      ^^^^^^ @variable
+                                              ^^^^^ @keyword.operator
+                                                    ^^^ @variable
+                                                         ^^ @constant.numeric
+        Paint :until bricks
+        ^^^^^ @string
+               ^^^^^ @keyword.operator
+                     ^^^^^^ @variable
+    click dig href "https://example.com"
+    ^^^^^ @keyword
+          ^^^ @variable
+              ^^^^ @keyword
+                   ^^^^^^^^^^^^^^^^^^^^^ @string
+    click dig call open(dig)
+    ^^^^^ @keyword
+          ^^^ @variable
+              ^^^^ @keyword
+                   ^^^^ @function
+                        ^^^ @variable

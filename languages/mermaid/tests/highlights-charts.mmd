@@ -1,0 +1,27 @@
+xychart horizontal
+^^^^^^^ @keyword
+        ^^^^^^^^^^ @constant.builtin
+    title Sales
+    ^^^^^ @keyword
+          ^^^^^ @markup.heading
+    x-axis "Months" [jan, feb]
+    ^^^^^^ @keyword
+           ^^^^^^^^ @string
+                     ^^^ @string
+                          ^^^ @string
+    y-axis Money 0 --> 100
+    ^^^^^^ @keyword
+           ^^^^^ @string
+                 ^ @constant.numeric
+                   ^^^ @operator
+                       ^^^ @constant.numeric
+    bar [5, 10.5]
+    ^^^ @keyword
+         ^ @constant.numeric
+            ^^^^ @constant.numeric
+    line "Best" [8 "peak", 9]
+    ^^^^ @keyword
+         ^^^^^^ @string
+                 ^ @constant.numeric
+                   ^^^^^^ @string
+                           ^ @constant.numeric

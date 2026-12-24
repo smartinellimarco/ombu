@@ -1,0 +1,48 @@
+usecase
+^^^^^^^ @keyword
+    actor Ann("A customer"), Bob
+    ^^^^^ @keyword.storage.type
+          ^^^ @variable
+              ^^^^^^^^^^^^ @string
+                             ^^^ @variable
+    systemBoundary shop(The shop)
+    ^^^^^^^^^^^^^^ @keyword.storage.type
+                   ^^^^ @namespace
+                        ^^^^^^^^ @string
+        pay(Pay it) <<Main>>:::big
+        ^^^ @variable
+            ^^^^^^ @string
+                    ^^^^^^^^ @attribute
+                               ^^^ @label
+    end
+    ^^^ @keyword
+    Ann -- each month --> pay
+    ^^^ @variable
+        ^^ @operator
+           ^^^^^^^^^^ @string
+                      ^^^ @operator
+                          ^^^ @variable
+    Ann one@--> "Look around"
+    ^^^ @variable
+        ^^^ @label
+            ^^^ @operator
+                ^^^^^^^^^^^^^ @string
+    pay ..> : include login
+    ^^^ @variable
+        ^^^ @operator
+              ^^^^^^^ @keyword.operator
+                      ^^^^^ @variable
+    Bob --|> Ann
+    ^^^ @variable
+        ^^^^ @operator
+             ^^^ @variable
+    note for pay It takes a while
+    ^^^^ @keyword
+         ^^^ @keyword
+             ^^^ @variable
+                 ^^^^^^^^^^^^^^^^ @string
+    json card@{ "number": 1 }
+    ^^^^ @keyword
+         ^^^^ @variable
+                ^^^^^^^^ @variable.other.member
+                          ^ @constant.numeric.integer

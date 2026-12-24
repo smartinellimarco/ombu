@@ -1,0 +1,14 @@
+zenuml
+    Ann->Shop.buy(item) {
+        if (free) {
+            return order
+        } else {
+            pay()
+        }
+        try {
+            ship()
+        } catch (error) {
+            cancel()
+        }
+    }
+    Ann->Shop: Bye

@@ -1,0 +1,31 @@
+architecture-beta
+^^^^^^^^^^^^^^^^^ @keyword
+    group api(cloud)[API]
+    ^^^^^ @keyword.storage.type
+          ^^^ @variable
+              ^^^^^ @string.special
+                     ^^^ @string
+    service db(logos:postgres)[The data] in api
+    ^^^^^^^ @keyword.storage.type
+            ^^ @variable
+               ^^^^^^^^^^^^^^ @string.special
+                               ^^^^^^^^ @string
+                                         ^^ @keyword
+                                            ^^^ @variable
+    junction center
+    ^^^^^^^^ @keyword.storage.type
+             ^^^^^^ @variable
+    db:R -[reads]-> L:center{group}
+    ^^ @variable
+       ^ @constant.builtin
+         ^ @operator
+           ^^^^^ @string
+                 ^^ @operator
+                    ^ @constant.builtin
+                      ^^^^^^ @variable
+                             ^^^^^ @keyword
+    align row db center
+    ^^^^^ @keyword
+          ^^^ @keyword
+              ^^ @variable
+                 ^^^^^^ @variable

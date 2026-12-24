@@ -1,0 +1,34 @@
+classDiagram
+    class Shape {
+    ^ @class.around +3
+    ^ @definition.class +3
+          ^^^^^ @name
+                ^ @fold +3
+        +int sides
+        ^ @class.inside +1
+        ^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^ @entry.inside
+        +area(int scale, on: Unit) float
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+         ^^^^ @name
+         ^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.method
+              ^^^^^^^^^ @parameter.inside
+              ^^^^^^^^^^ @parameter.around
+                         ^^^^^^^^ @parameter.around
+                         ^^^^^^^^ @parameter.inside
+    }
+    namespace Draw {
+    ^ @class.around +2
+    ^ @definition.module +2
+              ^^^^ @name
+                   ^ @fold +2
+        class Pen
+        ^^^^^^^^^ @class.inside
+        ^^^^^^^^^ @definition.class
+              ^^^ @name
+    }
+    Shape : +name
+    ^^^^^^^^^^^^^ @entry.around
+    ^^^^^^^^^^^^^ @entry.inside

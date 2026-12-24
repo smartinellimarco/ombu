@@ -1,0 +1,49 @@
+eventmodeling
+^^^^^^^^^^^^^ @keyword
+    tf 01 ui Shop.Cart
+    ^^ @keyword.storage.type
+       ^^ @constant.numeric
+          ^^ @keyword.storage.type
+             ^^^^^^^^^ @variable
+    tf 02 cmd AddItem ->> 01 [[Item]] `json` { "a": 1 }
+    ^^ @keyword.storage.type
+       ^^ @constant.numeric
+          ^^^ @keyword.storage.type
+              ^^^^^^^ @variable
+                      ^^^ @operator
+                          ^^ @constant.numeric
+                               ^^^^ @variable
+                                       ^^^^ @attribute
+                                               ^^^ @variable.other.member
+                                                    ^ @constant.numeric.integer
+    rf 03 evt Added // in the end
+    ^^ @keyword.storage.type
+       ^^ @constant.numeric
+          ^^^ @keyword.storage.type
+              ^^^^^ @variable
+                    ^^^^^^^^^^^^^ @comment.line
+    entity Shop.Item
+    ^^^^^^ @keyword.storage.type
+           ^^^^^^^^^ @variable
+    data Item `json` {
+    ^^^^ @keyword.storage.type
+         ^^^^ @variable
+               ^^^^ @attribute
+    "price": 2
+    ^^^^^^^ @variable.other.member
+             ^ @constant.numeric.integer
+}
+    gwt 01 given evt Added when cmd AddItem then evt Added
+    ^^^ @keyword.storage.type
+        ^^ @constant.numeric
+           ^^^^^ @keyword.control.conditional
+                 ^^^ @keyword.storage.type
+                     ^^^^^ @variable
+                           ^^^^ @keyword.control.conditional
+                                ^^^ @keyword.storage.type
+                                    ^^^^^^^ @variable
+                                            ^^^^ @keyword.control.conditional
+                                                 ^^^ @keyword.storage.type
+                                                     ^^^^^ @variable
+    /* nothing else */
+    ^^^^^^^^^^^^^^^^^^ @comment.block

@@ -1,0 +1,40 @@
+block
+^^^^^ @keyword
+    columns 3
+    ^^^^^^^ @keyword
+            ^ @constant.numeric
+    a["A block"] wide:2
+    ^ @variable
+      ^^^^^^^^^ @string
+                 ^^^^ @variable
+                     ^^ @constant.numeric
+    space:2 b
+    ^^^^^ @keyword
+         ^^ @constant.numeric
+            ^ @variable
+    block:group:3
+    ^^^^^ @keyword
+          ^^^^^ @variable
+               ^^ @constant.numeric
+        columns auto
+        ^^^^^^^ @keyword
+                ^^^^ @constant.builtin
+        inner
+        ^^^^^ @variable
+    end
+    ^^^ @keyword
+    down<["to"]>(down)
+    ^^^^ @variable
+          ^^^^ @string
+                 ^^^^ @constant.builtin
+    a -- "goes to" --> b
+    ^ @variable
+      ^^ @operator
+         ^^^^^^^^^ @string
+                   ^^^ @operator
+                       ^ @variable
+    style a fill:#fff
+    ^^^^^ @keyword
+          ^ @variable
+            ^^^^ @variable.other.member
+                 ^^^^ @constant.numeric

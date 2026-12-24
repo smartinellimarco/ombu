@@ -1,0 +1,12 @@
+eventmodeling
+data Item `json` {
+^ @definition.type +2
+     ^^^^ @name
+                 ^ @fold +2
+  "price": 2
+  ^^^^^^^^^^ @entry.around
+           ^ @entry.inside
+}
+entity Shop.Cart
+^^^^^^^^^^^^^^^^ @definition.type
+       ^^^^^^^^^ @name

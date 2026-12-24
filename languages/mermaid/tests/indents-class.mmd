@@ -1,0 +1,13 @@
+classDiagram
+    class Shape {
+        <<interface>>
+        +int sides
+        +area() float
+    }
+    namespace Draw {
+        class Pen {
+            +int width
+        }
+        class Ink
+    }
+    Shape <|-- Pen

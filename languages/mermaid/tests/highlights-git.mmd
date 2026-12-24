@@ -1,0 +1,43 @@
+gitGraph LR:
+^^^^^^^^ @keyword
+         ^^ @constant.builtin
+    title Releases
+    ^^^^^ @keyword
+          ^^^^^^^^ @markup.heading
+    commit
+    ^^^^^^ @keyword
+    commit id: "first" msg: "Start" tag: "v1" type: HIGHLIGHT
+    ^^^^^^ @keyword
+           ^^ @variable.other.member
+               ^^^^^^^ @string
+                       ^^^ @variable.other.member
+                            ^^^^^^^ @string
+                                    ^^^ @variable.other.member
+                                         ^^^^ @string
+                                              ^^^^ @variable.other.member
+                                                    ^^^^^^^^^ @constant.builtin
+    branch feature/save order: 2
+    ^^^^^^ @keyword.storage.type
+           ^^^^^^^^^^^^ @variable
+                        ^^^^^ @variable.other.member
+                               ^ @constant.numeric
+    checkout feature/save
+    ^^^^^^^^ @keyword
+             ^^^^^^^^^^^^ @variable
+    commit "Save it"
+    ^^^^^^ @keyword
+           ^^^^^^^^^ @string
+    switch main
+    ^^^^^^ @keyword
+           ^^^^ @variable
+    merge feature/save tag: "v2"
+    ^^^^^ @keyword
+          ^^^^^^^^^^^^ @variable
+                       ^^^ @variable.other.member
+                            ^^^^ @string
+    cherry-pick id: "first" parent: "zero"
+    ^^^^^^^^^^^ @keyword
+                ^^ @variable.other.member
+                    ^^^^^^^ @string
+                            ^^^^^^ @variable.other.member
+                                    ^^^^^^ @string

@@ -1,0 +1,28 @@
+C4Context
+Boundary(bank, "The bank") {
+^ @class.around +2
+^ @definition.type +2
+         ^^^^ @name
+         ^^^^ @parameter.inside
+         ^^^^^ @parameter.around
+               ^^^^^^^^^^ @parameter.around
+               ^^^^^^^^^^ @parameter.inside
+                           ^ @fold +2
+    Person(ann, $tags="v1")
+    ^^^^^^^^^^^^^^^^^^^^^^^ @class.inside
+    ^^^^^^^^^^^^^^^^^^^^^^^ @definition.type
+           ^^^ @name
+           ^^^ @parameter.inside
+           ^^^^ @parameter.around
+                ^^^^^^^^^^ @entry.around
+                ^^^^^^^^^^ @parameter.around
+                ^^^^^^^^^^ @parameter.inside
+                      ^^^^ @entry.inside
+}
+Rel(ann, mail, "Reads")
+    ^^^ @parameter.inside
+    ^^^^ @parameter.around
+         ^^^^ @parameter.inside
+         ^^^^^ @parameter.around
+               ^^^^^^^ @parameter.around
+               ^^^^^^^ @parameter.inside

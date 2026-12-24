@@ -1,0 +1,169 @@
+---
+title: Orders
+^^^^^ @variable.other.member
+       ^^^^^^ @string
+---
+%%{init: {"theme": "dark"}}%%
+^^ @keyword.directive
+   ^^^^ @variable.other.member
+          ^^^^^^^ @variable.other.member
+                   ^^^^^^ @string
+                           ^^ @keyword.directive
+%% The way of an order
+^^^^^^^^^^^^^^^^^^^^^^ @comment.line
+flowchart LR
+^^^^^^^^^ @keyword
+          ^^ @constant.builtin
+    accTitle: Orders
+    ^^^^^^^^^ @keyword
+              ^^^^^^ @string
+    order[An order] --> check{"Is it <b>paid</b>? #9829;"}
+    ^^^^^ @variable
+          ^^^^^^^^ @string
+                    ^^^ @operator
+                        ^^^^^ @variable
+                              ^^^^^^^ @string
+                                     ^^^ @tag
+                                        ^^^^ @string
+                                            ^^^^ @tag
+                                                ^^ @string
+                                                  ^^^^^^ @constant.character.escape
+                                                        ^ @string
+    check -->|yes| pack([Pack it]) & invoice[(Invoices)]
+    ^^^^^ @variable
+          ^^^ @operator
+              ^^^ @string
+                   ^^^^ @variable
+                         ^^^^^^^ @string
+                                     ^^^^^^^ @variable
+                                              ^^^^^^^^ @string
+    check -- not yet --> wait((Wait))
+    ^^^^^ @variable
+          ^^ @operator
+             ^^^^^^^ @string
+                     ^^^ @operator
+                         ^^^^ @variable
+                               ^^^^ @string
+    wait -. again .-> check
+    ^^^^ @variable
+         ^^ @operator
+            ^^^^^ @string
+                  ^^^ @operator
+                      ^^^^^ @variable
+    pack ==> ship[/Ship/]:::done
+    ^^^^ @variable
+         ^^^ @operator
+             ^^^^ @variable
+                   ^^^^ @string
+                            ^^^^ @label
+    ship ~~~ map@{ shape: doc }
+    ^^^^ @variable
+         ^^^ @operator
+             ^^^ @variable
+                   ^^^^^ @variable.other.member
+                          ^^^ @string
+    ship slow@--x lost>Lost]
+    ^^^^ @variable
+         ^^^^ @label
+              ^^^ @operator
+                  ^^^^ @variable
+                       ^^^^ @string
+    a --- b --o c ===> d -.-> e <==> f
+    ^ @variable
+      ^^^ @operator
+          ^ @variable
+            ^^^ @operator
+                ^ @variable
+                  ^^^^ @operator
+                       ^ @variable
+                         ^^^^ @operator
+                              ^ @variable
+                                ^^^^ @operator
+                                     ^ @variable
+    a --> b
+    ^ @variable
+      ^^^ @operator
+          ^ @variable
+        --> c
+        ^^^ @operator
+            ^ @variable
+    g(((Three))) --> h{{Six}} --> i[/Slanted\] --> j[[Sub]]
+    ^ @variable
+        ^^^^^ @string
+                 ^^^ @operator
+                     ^ @variable
+                        ^^^ @string
+                              ^^^ @operator
+                                  ^ @variable
+                                     ^^^^^^^ @string
+                                               ^^^ @operator
+                                                   ^ @variable
+                                                      ^^^ @string
+    subgraph back [Back office]
+    ^^^^^^^^ @keyword.storage.type
+             ^^^^ @namespace
+                   ^^^^^^^^^^^ @string
+        direction TB
+        ^^^^^^^^^ @keyword
+                  ^^ @constant.builtin
+        ledger-1 <--> audit
+        ^^^^^^^^ @variable
+                 ^^^^ @operator
+                      ^^^^^ @variable
+    end
+    ^^^ @keyword
+    classDef done,big fill:#9f6,stroke-width:2px,font-family:Georgia, serif
+    ^^^^^^^^ @keyword.storage.type
+             ^^^^ @label
+                  ^^^ @label
+                      ^^^^ @variable.other.member
+                           ^^^^ @constant.numeric
+                                ^^^^^^^^^^^^ @variable.other.member
+                                             ^^^ @constant.numeric
+                                                 ^^^^^^^^^^^ @variable.other.member
+                                                             ^^^^^^^ @constant.builtin
+                                                                      ^^^^^ @constant.builtin
+    class invoice big
+    ^^^^^ @keyword
+          ^^^^^^^ @variable
+                  ^^^ @label
+    style lost color:rgb(200, 0, 0)
+    ^^^^^ @keyword
+          ^^^^ @variable
+               ^^^^^ @variable.other.member
+                     ^^^ @function.builtin
+                         ^^^ @constant.numeric
+                              ^ @constant.numeric
+                                 ^ @constant.numeric
+    linkStyle 0,1 interpolate basis stroke:red
+    ^^^^^^^^^ @keyword
+              ^ @constant.numeric
+                ^ @constant.numeric
+                  ^^^^^^^^^^^ @keyword
+                              ^^^^^ @constant.builtin
+                                    ^^^^^^ @variable.other.member
+                                           ^^^ @constant.builtin
+    linkStyle default stroke:blue
+    ^^^^^^^^^ @keyword
+              ^^^^^^^ @keyword
+                      ^^^^^^ @variable.other.member
+                             ^^^^ @constant.builtin
+    click order href "https://example.com" "Open it" _blank
+    ^^^^^ @keyword
+          ^^^^^ @variable
+                ^^^^ @keyword
+                     ^^^^^^^^^^^^^^^^^^^^^ @string
+                                           ^^^^^^^^^ @string
+                                                     ^^^^^^ @constant.builtin
+    click check call pay(order, "now")
+    ^^^^^ @keyword
+          ^^^^^ @variable
+                ^^^^ @keyword
+                     ^^^ @function
+                         ^^^^^ @variable
+                                ^^^^^ @string
+    click pack track "Follow it"
+    ^^^^^ @keyword
+          ^^^^ @variable
+               ^^^^^ @function
+                     ^^^^^^^^^^^ @string

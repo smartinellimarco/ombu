@@ -1,0 +1,15 @@
+usecase
+    actor Ann, Bob
+          ^^^ @definition.type
+          ^^^ @name
+               ^^^ @definition.type
+               ^^^ @name
+    systemBoundary shop
+    ^ @class.around +2
+    ^ @definition.module +2
+    ^ @fold +2
+                   ^^^^ @name
+        pay
+        ^^^ @class.inside
+    end
+    Ann --> pay

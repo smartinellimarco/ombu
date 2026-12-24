@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant Ann
+    ^^^^^^^^^^^^^^^ @definition.type
+                ^^^ @name
+    alt it is open
+    ^ @fold +4
+        Ann->>Shop: Hi
+    else it is shut
+    ^ @fold +1
+        Ann->>Shop: Bye
+    end

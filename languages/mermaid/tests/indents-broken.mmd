@@ -1,0 +1,9 @@
+sequenceDiagram
+    Ann->>Shop: Hello
+    Ann->>
+    loop Every day
+        Shop->>Ann: Hi
+        alt it is open
+            Ann->>Shop: One
+        else it is shut
+            Ann->>Shop: Two

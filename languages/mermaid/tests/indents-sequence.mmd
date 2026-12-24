@@ -1,0 +1,30 @@
+sequenceDiagram
+    box Aqua Back office
+        participant Ann
+        participant Shop
+    end
+    loop Every day
+        Ann->>Shop: Hello
+        alt it is open
+            Shop->>Ann: Hi
+        else it is shut
+            Shop->>Ann: Bye
+            Note over Ann: She goes
+        end
+        par
+            Ann->>Shop: One
+        and then
+            Ann->>Shop: Two
+        end
+    end
+    critical pay
+        Ann->>Shop: Money
+    option none
+        Ann->>Shop: Sorry
+    end
+    rect rgb(0, 0, 0)
+        opt a gift
+            Ann->>Shop: Wrap it
+        end
+    end
+    Ann->>Shop: Bye

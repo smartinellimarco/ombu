@@ -1,0 +1,36 @@
+eventmodeling
+^^^^^^^^^^^^^ @mermaid
+tf 01 cmd Add `json` { "a": 1 }
+^^^^^^^^^^^^^^^^^^^^^ @mermaid
+                     ^^^^^^^^^^ @json
+data Item `json` {
+^^^^^^^^^^^^^^^^^ @mermaid
+                 ^ @json
+  "price": 2
+  ^^^^^^^^^^ @json
+}
+^ @json
+note 01 `md` {
+^^^^^^^^^^^^^^ @mermaid
+A **note**
+^^^^^^^^^^ @markdown_inline
+}
+^ @mermaid
+data Page `html` {
+^^^^^^^^^^^^^^^^^^ @mermaid
+<b>Hi</b>
+^^^^^^^^^ @html
+}
+^ @mermaid
+data Plain {
+^^^^^^^^^^^^ @mermaid
+a: 1
+^^^^ @mermaid
+}
+^ @mermaid
+data Twice `json` {
+^^^^^^^^^^^^^^^^^^^ @mermaid
+{ "a": 1 }
+^^^^^^^^^^ @json
+}
+^ @mermaid

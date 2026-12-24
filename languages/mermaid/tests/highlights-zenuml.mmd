@@ -1,0 +1,58 @@
+zenuml
+^^^^^^ @keyword
+    title Orders
+    ^^^^^ @keyword
+          ^^^^^^ @markup.heading
+    @Actor Ann #FFEBE6
+    ^^^^^^ @attribute
+           ^^^ @variable
+               ^^^^^^^ @constant.numeric
+    Shop as "The shop"
+    ^^^^ @variable
+         ^^ @keyword.operator
+            ^^^^^^^^^^ @string
+    // She buys
+    ^^^^^^^^^^^ @comment.line
+    Ann->Shop.buy(item, 2) {
+    ^^^ @variable
+       ^^ @operator
+         ^^^^^^^^ @function
+                  ^^^^ @variable
+                        ^ @constant.numeric
+        order = new Order(item)
+        ^^^^^ @variable
+              ^ @operator
+                ^^^ @keyword.operator
+                    ^^^^^ @function
+                          ^^^^ @variable
+        if (item.free) {
+        ^^ @keyword.control.conditional
+            ^^^^^^^^^ @variable
+            return order
+            ^^^^^^ @keyword.control.return
+                   ^^^^^ @variable
+        } else {
+          ^^^^ @keyword.control.conditional
+            Shop->Ann: pay it
+            ^^^^ @variable
+                ^^ @operator
+                  ^^^ @variable
+                       ^^^^^^ @string
+        }
+        while (waiting) {
+        ^^^^^ @keyword.control.repeat
+               ^^^^^^^ @variable
+            Ann.wait()
+            ^^^^^^^^ @function
+        }
+        try {
+        ^^^ @keyword.control.exception
+            pay()
+            ^^^ @function
+        } catch (error) {
+          ^^^^^ @keyword.control.exception
+                 ^^^^^ @variable
+            cancel()
+            ^^^^^^ @function
+        }
+    }

@@ -1,0 +1,56 @@
+wardley
+^^^^^^^ @keyword
+    size [1100, 800]
+    ^^^^ @keyword
+          ^^^^ @constant.numeric
+                ^^^ @constant.numeric
+    evolution Genesis@0.2 / Idea -> Custom
+    ^^^^^^^^^ @keyword
+              ^^^^^^^ @variable
+                      ^^^ @constant.numeric
+                            ^^^^ @variable
+                                 ^^ @operator
+                                    ^^^^^^ @variable
+    anchor People [0.95, 0.63]
+    ^^^^^^ @keyword.storage.type
+           ^^^^^^ @variable
+                   ^^^^ @constant.numeric
+                         ^^^^ @constant.numeric
+    component Cup of tea [0.79, 0.61] label [-85, 10] (buy) inertia
+    ^^^^^^^^^ @keyword.storage.type
+              ^^^^^^^^^^ @variable
+                          ^^^^ @constant.numeric
+                                ^^^^ @constant.numeric
+                                      ^^^^^ @keyword
+                                             ^^^ @constant.numeric
+                                                  ^^ @constant.numeric
+                                                       ^^^ @constant.builtin
+                                                            ^^^^^^^ @constant.builtin
+    pipeline Kettle {
+    ^^^^^^^^ @keyword.storage.type
+             ^^^^^^ @variable
+        component Gas [0.3]
+        ^^^^^^^^^ @keyword.storage.type
+                  ^^^ @variable
+                       ^^^ @constant.numeric
+    }
+    People -> Cup of tea; drink it
+    ^^^^^^ @variable
+           ^^ @operator
+              ^^^^^^^^^^ @variable
+                          ^^^^^^^^ @string
+    evolve Kettle 0.62
+    ^^^^^^ @keyword
+           ^^^^^^ @variable
+                  ^^^^ @constant.numeric
+    note "It is hot" [0.1, 0.2]
+    ^^^^ @keyword
+         ^^^^^^^^^^^ @string
+                      ^^^ @constant.numeric
+                           ^^^ @constant.numeric
+    annotation 1, [0.4, 0.5] "Here"
+    ^^^^^^^^^^ @keyword.storage.type
+               ^ @constant.numeric
+                   ^^^ @constant.numeric
+                        ^^^ @constant.numeric
+                             ^^^^^^ @string

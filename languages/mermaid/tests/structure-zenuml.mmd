@@ -1,0 +1,15 @@
+zenuml
+    Ann->Shop.buy(item) {
+    ^ @function.around +5
+                  ^^^^ @parameter.around
+                  ^^^^ @parameter.inside
+                        ^ @fold +5
+        if (free) {
+        ^ @function.inside +3
+            ^^^^ @parameter.around
+            ^^^^ @parameter.inside
+                  ^ @fold +2
+            give()
+        }
+        pay()
+    }

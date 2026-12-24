@@ -1,0 +1,18 @@
+railroad-ebnf
+^^^^^^^^^^^^^ @keyword
+    (* A sum *)
+    ^^^^^^^^^^^ @comment.block
+    sum = term , { ("+" | "-") , term } ;
+    ^^^ @function
+        ^ @operator
+          ^^^^ @variable
+               ^ @operator
+                    ^^^ @string
+                        ^ @operator
+                          ^^^ @string
+                               ^ @operator
+                                 ^^^^ @variable
+    space = ? a blank ? ;
+    ^^^^^ @function
+          ^ @operator
+            ^^^^^^^^^^^ @constant.builtin
