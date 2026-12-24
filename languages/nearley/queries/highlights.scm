@@ -1,71 +1,61 @@
-; From Helix (MPL-2.0).
-
 (identifier) @variable
 
-(rule_name
-  (identifier) @function)
+(rule
+  name: (identifier) @function)
 
 ; Macros
-(macro_name
-  .
-  (identifier) @function.macro)
+(rule
+  name: (identifier) @function.macro
+  (parameters))
 
-(macro_name
-  "["
+(call
+  name: (identifier) @function.macro)
+
+(parameters
   (identifier) @variable.parameter)
 
-(generic
-  .
-  (identifier) @function.macro)
-
-(macro_arg) @variable.parameter
+(parameter) @variable.parameter
 
 ; What a rule says
 (string) @string
 
-(string
-  "i" @keyword.storage.modifier)
+(escape_sequence) @constant.character.escape
 
-(charset) @string.regexp
+(flag) @keyword.storage.modifier
+
+(character_class) @string.regexp
 
 (token) @constant
 
+(any_character) @variable.builtin
+
+(null) @constant.builtin
+
 (quantifier) @operator
-
-(wildcard) @variable.builtin
-
-((symbol
-  (identifier) @constant.builtin)
-  (#eq? @constant.builtin "null"))
 
 ; Directives
 (directive_name) @keyword.directive
 
-((directive
-  (directive_name) @keyword.control.import)
+((directive_name) @keyword.control.import
   (#any-of? @keyword.control.import "@builtin" "@include"))
 
-(directive_value
-  (string) @string.special.path)
+(directive
+  value: (string) @string.special.path)
 
-(directive_value
-  (identifier) @constant)
+(directive
+  value: (identifier) @constant)
 
-[
-  (ifdef_else)
-  (ifdef_endif)
-  (ifdef_start)
-] @keyword.directive
+(code_block
+  "@" @punctuation.special)
 
-; Signs
 [
   "%}"
-  "@{%"
   "{%"
 ] @punctuation.special
 
 [
   "->"
+  "=>"
   "|"
 ] @operator
 
@@ -74,8 +64,6 @@
 [
   "("
   ")"
-  "<"
-  ">"
   "["
   "]"
 ] @punctuation.bracket

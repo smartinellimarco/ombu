@@ -1,21 +1,12 @@
-; From Helix (MPL-2.0).
-
 [
-  (cont_block)
-  (cont_inline)
-  (generic)
+  (arguments)
   (group)
-  (macro_name)
+  (parameters)
 ] @rainbow.scope
 
 [
-  "%}"
   "("
   ")"
-  "<"
-  ">"
-  "@{%"
   "["
   "]"
-  "{%"
 ] @rainbow.bracket

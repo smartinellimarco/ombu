@@ -1,8 +1,7 @@
 (rule
-  (rule_name
-    (identifier) @name)) @definition.function
+  name: (identifier) @name
+  !parameters) @definition.function
 
 (rule
-  (macro_name
-    .
-    (identifier) @name)) @definition.macro
+  name: (identifier) @name
+  parameters: (_)) @definition.macro

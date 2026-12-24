@@ -1,4 +1,5 @@
 [
-  (cont_block)
+  (code_block)
+  (postprocessor)
   (rule)
 ] @fold

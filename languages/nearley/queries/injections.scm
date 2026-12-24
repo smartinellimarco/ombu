@@ -3,5 +3,5 @@
 ((comment) @injection.content
   (#set! injection.language "comment"))
 
-((cont) @injection.content
+((code) @injection.content
   (#set! injection.language "javascript"))

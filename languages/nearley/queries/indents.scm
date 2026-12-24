@@ -1,16 +1,16 @@
 (rule) @indent @extend
 
-(ERROR
-  "->" @indent @extend)
+[
+  (arguments)
+  (code_block)
+  (group)
+  (postprocessor)
+] @indent
 
-; The grammar doesn't read a `|` that starts a line
-(source_file
-  (rule) @anchor
-  .
-  (ERROR) @indent @extend)
+[
+  "%}"
+  ")"
+  "]"
+] @outdent
 
-(group) @indent
-
-")" @outdent
-
-(cont) @opaque
+(code) @opaque
