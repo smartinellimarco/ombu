@@ -120,8 +120,9 @@ the names no definition reaches.
 ### injections
 
 `injection.content` is a stretch in another language. `(#set! injection.language "sql")` says which, or
-`injection.language` captures the text that does, by any name `language.toml` has. The rest says what
-the stretch is:
+`injection.language` captures the text that does, by any name `language.toml` has. `injection.escape`, in
+a pattern of its own, is an escape that stands for what is after its first character, as `\\` and `\"`: it
+is of the text it goes on from, whatever language that is in. The rest says what the stretch is:
 
 | Setting | What |
 |---|---|

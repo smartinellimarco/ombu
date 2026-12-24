@@ -16,9 +16,16 @@ pub(crate) struct Part {
     pub(crate) ranges: Vec<Range>,
 }
 
-// What a match of `injections` says: a language, and the nodes that are in it.
+// What a match of `injections` says: a language and the nodes that are in it, or a node that stands for
+// what is after its first character, as `\"` does.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub(crate) struct Injection {
+pub(crate) enum Injection {
+    Text(Said),
+    Escape { from: usize, to: usize },
+}
+
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) struct Said {
     contents: Vec<Content>,
     pattern: usize,
     name: Arc<str>,
@@ -51,6 +58,10 @@ struct Stretch<'a> {
 
 impl Fact for Injection {
     fn read(query: &Query, found: &Match, text: &Rope, out: &mut Vec<Injection>) {
+        for f in found.found.iter().filter(|f| query.name(f.capture) == "injection.escape") {
+            out.push(Injection::Escape { from: f.from, to: f.to });
+        }
+
         let Some(name) = named(query, found, text) else { return };
         let says = |key| query.setting(found.pattern, key).is_some();
         let mut contents = Vec::new();
@@ -65,15 +76,13 @@ impl Fact for Injection {
             contents.push(Content { from: f.from, to: f.to, kind: f.node.kind_id(), holes });
         }
 
-        out.push(Injection { contents, pattern: found.pattern, name: name.into() });
+        out.push(Injection::Text(Said { contents, pattern: found.pattern, name: name.into() }));
     }
 
     fn shift(&mut self, edit: &InputEdit) {
-        for content in &mut self.contents {
-            content.from = moved(content.from, edit);
-            content.to = moved(content.to, edit);
-
-            for (from, to) in &mut content.holes {
+        match self {
+            Injection::Text(said) => said.contents.iter_mut().for_each(|content| content.shift(edit)),
+            Injection::Escape { from, to } => {
                 *from = moved(*from, edit);
                 *to = moved(*to, edit);
             }
@@ -90,14 +99,21 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     let Some(query) = layer.language.query("injections") else { return Vec::new() };
     let root = layer.tree.root_node();
     let mut stretches = Vec::new();
+    let mut escapes = Escapes::default();
 
     for (i, injection) in layer.injections.facts().iter().enumerate() {
-        match languages.get(&*injection.name) {
-            Some(Some(_)) => stretches.extend(stretches_of(query, root, i, injection)),
-            Some(None) => {}
-            None => {
-                missing.insert(injection.name.to_string());
+        match injection {
+            Injection::Escape { from, to } => {
+                escapes.by_start.insert(*from, *to);
+                escapes.by_end.insert(*to, *from);
             }
+            Injection::Text(said) => match languages.get(&*said.name) {
+                Some(Some(_)) => stretches.extend(stretches_of(query, root, i, said)),
+                Some(None) => {}
+                None => {
+                    missing.insert(said.name.to_string());
+                }
+            },
         }
     }
 
@@ -136,6 +152,13 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     let mut parts: Vec<Part> = parts.into_values().collect();
 
     for part in &mut parts {
+        for (from, to) in escapes.beside(&part.ranges) {
+            for (from, to) in left(&taken, from + 1, to) {
+                taken.insert(from, to);
+                part.ranges.push(text::range(text, from, to));
+            }
+        }
+
         part.ranges.sort_by_key(|range| range.start_byte);
     }
 
@@ -157,8 +180,8 @@ fn named(query: &Query, m: &Match, text: &Rope) -> Option<String> {
     query.setting(m.pattern, "injection.language")?.value.clone()
 }
 
-fn stretches_of<'a>(query: &Query, root: Node, i: usize, injection: &'a Injection) -> Vec<Stretch<'a>> {
-    let Injection { contents, pattern, name } = injection;
+fn stretches_of<'a>(query: &Query, root: Node, i: usize, said: &'a Said) -> Vec<Stretch<'a>> {
+    let Said { contents, pattern, name } = said;
     let combined = query.setting(*pattern, "injection.combined").map(|setting| setting.value.as_deref());
     let mut out = Vec::new();
 
@@ -192,7 +215,48 @@ fn join_lines(stretches: &mut [Stretch], text: &Rope) {
     }
 }
 
+#[derive(Default)]
+struct Escapes {
+    by_start: BTreeMap<usize, usize>,
+    by_end: BTreeMap<usize, usize>,
+}
+
+impl Escapes {
+    // The ones that are of a text: those it goes on into, and those that go on into it.
+    fn beside(&self, ranges: &[Range]) -> BTreeSet<(usize, usize)> {
+        let mut found = BTreeSet::new();
+
+        for range in ranges {
+            let mut at = range.end_byte;
+
+            while let Some(&to) = self.by_start.get(&at) {
+                found.insert((at, to));
+                at = to;
+            }
+
+            at = range.start_byte;
+
+            while let Some(&from) = self.by_end.get(&at) {
+                found.insert((from, at));
+                at = from;
+            }
+        }
+
+        found
+    }
+}
+
 impl Content {
+    fn shift(&mut self, edit: &InputEdit) {
+        self.from = moved(self.from, edit);
+        self.to = moved(self.to, edit);
+
+        for (from, to) in &mut self.holes {
+            *from = moved(*from, edit);
+            *to = moved(*to, edit);
+        }
+    }
+
     // The node it is in. Its kind tells it from a child as long as it is.
     fn parent(&self, root: Node) -> usize {
         let mut node = root.descendant_for_byte_range(self.from, self.to);

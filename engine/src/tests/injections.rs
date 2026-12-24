@@ -142,6 +142,19 @@ fn a_pattern_combined_by_its_parent_reads_what_one_node_has_as_one_text() {
 }
 
 #[test]
+fn an_escape_is_what_it_stands_for() {
+    let source = r#"
+(escape_sequence) @injection.escape
+((string_content) @injection.content (#set! injection.language "json"))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let known = languages(&[&lua, &language("json", &[("folds", "(string) @a")])]);
+    let (text, syntax) = fresh(r#"x = "[\"a\"]""#, "lua", &known);
+
+    assert_eq!(layers(&syntax), [("json".into(), vec![(5, 6), (7, 8), (8, 9), (10, 11), (11, 12)])]);
+    assert_eq!(captures(&syntax, &text, "folds"), [r#"a:"a\""#]);
+}
+
+#[test]
 fn a_pattern_combined_by_lines_reads_the_ones_that_follow_one_another_with_their_breaks() {
     let source = r#"((comment_content) @injection.content (#set! injection.language "json") (#set! injection.combined "lines"))"#;
     let lua = language("lua", &[("injections", source), ("highlights", "(comment_content) @doc")]);
