@@ -5,8 +5,13 @@
   (for_statement)
   (function_declaration)
   (function_literal)
-  (static_method_declaration)
+  (if_expression)
+  (select_arm)
+  (short_lambda)
 ] @local.scope
+
+(const_definition
+  name: (identifier) @local.definition.constant)
 
 (parameter_declaration
   name: (identifier) @local.definition.variable.parameter)
@@ -14,33 +19,48 @@
 (receiver
   name: (identifier) @local.definition.variable.parameter)
 
-(var_declaration
-  var_list: (expression_list
-    (reference_expression
-      (identifier) @local.definition.variable)))
+(short_lambda
+  (identifier) @local.definition.variable.parameter)
+
+(short_lambda
+  body: (identifier) @_)
+
+(type_parameter
+  name: (type_identifier) @local.definition.type.parameter)
 
 (var_declaration
-  var_list: (expression_list
+  left: [
+    (identifier) @local.definition.variable
     (mutable_expression
-      (reference_expression
-        (identifier) @local.definition.variable))))
+      (identifier) @local.definition.variable)
+    (expression_list
+      (identifier) @local.definition.variable)
+    (expression_list
+      (mutable_expression
+        (identifier) @local.definition.variable))
+  ])
 
-(var_definition
-  name: (identifier) @local.definition.variable)
+(range_clause
+  left: (identifier) @local.definition.variable)
 
-(identifier) @local.reference
+[
+  (identifier)
+  (type_identifier)
+] @local.reference
 
-(selector_expression
-  field: (reference_expression
-    (identifier) @_))
-
-(field_name
-  (reference_expression
-    (identifier) @_))
-
+; The ones that aren't of a variable
 (call_expression
-  name: (reference_expression
+  function: (identifier) @_)
+
+(attribute
+  (_
     (identifier) @_))
 
-(type_reference_expression
+(import_path
   (identifier) @_)
+
+(label_name
+  (identifier) @_)
+
+(qualified_type
+  name: (type_identifier) @_)

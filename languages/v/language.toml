@@ -1,8 +1,8 @@
 names = ["vlang"]
 files = [
     "*.vv",
-    { glob = "*.vsh", contains = '(?m)^\s*(import|fn|module)\s|^#!' },
-    { glob = "*.v", contains = '(?m)\$(if|else)\s|^\s*(pub )?fn\s+[^\s()]+\(.*?\).*?\{|^\s*for\s*\{|^(module|import)\s+[\w.]+[ \t]*\n\s*(\n|import|fn|pub|struct|const|//|/\*)' },
+    { glob = "*.vsh", contains = '(?m)^\s*(import|fn|module)\s|^#!|^(mut )?\w+ := |^const \w+ = |^println\(' },
+    { glob = "*.v", contains = '(?m)\$(if|else)\s|^\s*(pub )?fn\s+[^\s()]+\(.*?\).*?\{|^\s*for\s*\{|^(pub )?(enum|interface|struct|type|union) [A-Z]|^module[ \t]+[\w.]+[ \t]*\r?\n\s*(\z|//|/\*|#?[a-zA-Z@$\[_])|^import [\w.]+( as \w+| \{.*)?\s*$|^(mut )?\w+ := |^for .* in |^println\(' },
 ]
 shebangs = ["v run"]
 comments = { line = ["//"], block = [["/*", "*/"]] }
@@ -13,7 +13,4 @@ format-on-save = true
 
 [grammar]
 name = "v"
-git = "https://github.com/vlang/v-analyzer"
-rev = "1edcc6f0a634c6943cbd9df748fb3c6d5b94c467"
-path = "tree_sitter_v"
 license = "MIT"

@@ -3,19 +3,61 @@
 [
   (argument_list)
   (array_creation)
+  (asm_statement)
+  (attribute)
   (block)
-  (const_declaration)
-  (enum_declaration)
-  (interface_declaration)
+  (enum_body)
+  (import_names)
+  (initializer_body)
+  (interface_body)
   (map_init_expression)
   (match_expression)
   (parameter_list)
   (parenthesized_expression)
   (select_expression)
-  (selective_import_list)
-  (struct_declaration)
-  (type_initializer_body)
+  (sql_expression)
+  (struct_body)
+  (sum_type)
 ] @indent
+
+; const (
+;	a = 1
+(const_declaration
+  "(" @anchor) @indent
+
+(global_var_declaration
+  "(" @anchor) @indent
+
+; a
+;	&& b
+[
+  (binary_expression)
+  (selector_expression)
+] @indent
+
+; a =
+;	b
+((assignment_statement
+  operator: _ @anchor
+  right: (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+((const_definition
+  "=" @anchor
+  value: (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+((var_declaration
+  ":=" @anchor
+  right: (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+; ; =r (a)
+;   =r (b)
+(asm_clause
+  ";"
+  .
+  _ @anchor) @align
 
 [
   ")"
@@ -23,10 +65,12 @@
   "}"
 ] @outdent
 
+; mut:
+(field_scope) @outdent
+
 [
   (block_comment)
+  (c_string_literal)
   (interpreted_string_literal)
   (raw_string_literal)
 ] @opaque
-
-(struct_field_scope) @outdent

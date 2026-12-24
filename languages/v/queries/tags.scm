@@ -1,25 +1,36 @@
 (function_declaration
   !receiver
-  name: (identifier) @name) @definition.function
+  !type
+  name: [
+    (foreign_name)
+    (identifier)
+  ] @name) @definition.function
 
 (function_declaration
   receiver: (_)
-  name: (identifier) @name) @definition.method
+  name: (_) @name) @definition.method
 
-(static_method_declaration
-  name: (identifier) @name) @definition.method
+(function_declaration
+  type: (_)
+  name: (_) @name) @definition.method
+
+(method_declaration
+  name: (field_identifier) @name) @definition.method
 
 (struct_declaration
-  name: (identifier) @name) @definition.struct
+  name: (_) @name) @definition.struct
 
 (enum_declaration
-  name: (identifier) @name) @definition.enum
+  name: (_) @name) @definition.enum
 
 (interface_declaration
-  name: (identifier) @name) @definition.interface
+  name: (_) @name) @definition.interface
 
 (type_declaration
-  name: (identifier) @name) @definition.type
+  name: (_) @name) @definition.type
 
 (const_definition
-  name: (identifier) @name) @definition.constant
+  name: (_) @name) @definition.constant
+
+(global_var_definition
+  name: (_) @name) @definition.variable

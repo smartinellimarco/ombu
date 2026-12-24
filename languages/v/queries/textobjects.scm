@@ -3,22 +3,25 @@
 ((function_declaration
   name: (identifier) @_name
   body: (block)? @test.inside) @test.around
-  (#match? @_name "^test"))
+  (#match? @_name "^test_"))
 
 (function_declaration
-  body: (block)? @function.inside) @function.around
-
-(static_method_declaration
   body: (block)? @function.inside) @function.around
 
 (function_literal
   body: (block)? @function.inside) @function.around
 
-[
-  (enum_declaration)
-  (interface_declaration)
-  (struct_declaration)
-] @class.around
+(short_lambda
+  body: (_) @function.inside) @function.around
+
+(struct_declaration
+  body: (_) @class.inside) @class.around
+
+(enum_declaration
+  body: (_) @class.inside) @class.around
+
+(interface_declaration
+  body: (_) @class.inside) @class.around
 
 (parameter_list
   ((_) @parameter.inside
@@ -30,14 +33,26 @@
     .
     ","? @parameter.around) @parameter.around)
 
-(struct_field_declaration) @entry.inside @entry.around
+(type_parameters
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
 
-(enum_field_definition) @entry.inside @entry.around
+(type_arguments
+  ((_) @parameter.inside
+    .
+    ","? @parameter.around) @parameter.around)
+
+(field_declaration) @entry.inside @entry.around
+
+(embedded_type) @entry.inside @entry.around
+
+(enum_member) @entry.inside @entry.around
 
 (keyed_element
   value: (_) @entry.inside) @entry.around
 
-(map_keyed_element
+(map_element
   value: (_) @entry.inside) @entry.around
 
 (array_creation

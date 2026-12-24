@@ -2,126 +2,206 @@
 
 (identifier) @variable
 
-; Types
-(type_reference_expression
-  (identifier) @type)
+(field_identifier) @variable.other.member
 
-((type_reference_expression
-  (identifier) @type.builtin)
+; Types
+(type_identifier) @type
+
+((type_identifier) @type.builtin
   (#any-of? @type.builtin "any"
-    "bool" "byte" "char" "f32" "f64" "i128" "i16" "i32" "i64" "i8" "int" "isize" "map" "rune" "string"
-    "thread" "u128" "u16" "u32" "u64" "u8" "usize" "voidptr"))
+    "bool" "byte" "byteptr" "char" "charptr" "f32" "f64" "i128" "i16" "i32" "i64" "i8" "int" "isize"
+    "map" "rune" "string" "type" "u128" "u16" "u32" "u64" "u8" "uint" "usize" "voidptr"))
+
+(type_parameter
+  name: (type_identifier) @type.parameter)
+
+(foreign_name) @type
+
+((foreign_name) @constant
+  (#match? @constant "\\.[A-Z][A-Z0-9_]*$"))
+
+(argument_list
+  (foreign_name) @constant)
+
+(lifetime) @label
+
+[
+  "chan"
+  "map"
+  "thread"
+  "typeof"
+] @type.builtin
+
+; $int, $struct
+(comptime_name) @type.builtin
+
+; Modules
+(module_clause
+  name: (identifier) @namespace)
+
+(import_path
+  (identifier) @namespace)
+
+(import_declaration
+  alias: (identifier) @namespace)
 
 (qualified_type
-  module: (reference_expression
-    (identifier) @namespace))
+  module: (identifier) @namespace)
 
-(struct_declaration
-  name: (identifier) @type)
+(qualified_type
+  module: (selector_expression
+    operand: (identifier) @namespace
+    field: (field_identifier) @namespace))
 
-(enum_declaration
-  name: (identifier) @type)
-
-(interface_declaration
-  name: (identifier) @type)
-
-(type_declaration
-  name: (identifier) @type)
-
-(static_receiver
-  (reference_expression
-    (identifier) @type))
-
-(generic_parameter
-  (identifier) @type.parameter)
-
-(enum_field_definition
-  name: (identifier) @type.enum.variant)
-
-(enum_fetch
-  (reference_expression
-    (identifier) @type.enum.variant))
-
+; Values with a name of their own
 (const_definition
-  name: (identifier) @constant)
+  name: [
+    (foreign_name)
+    (identifier)
+  ] @constant)
 
 ((identifier) @constant
   (#match? @constant "^[A-Z][A-Z0-9_]+$"))
 
-; Members and parameters
+(enum_member
+  name: (field_identifier) @type.enum.variant)
+
+(named_variant
+  name: (type_identifier) @type.enum.variant)
+
+(enum_fetch
+  name: (field_identifier) @type.enum.variant)
+
 (selector_expression
-  field: (reference_expression
-    (identifier) @variable.other.member))
+  operand: [
+    (qualified_type)
+    (type_identifier)
+  ]
+  field: (field_identifier) @type.enum.variant)
 
-(field_name
-  (reference_expression
-    (identifier) @variable.other.member))
+(pseudo_variable) @constant.builtin
 
-(struct_field_declaration
-  name: (identifier) @variable.other.member)
+; $if linux { … }, $if !windows && debug ? { … }
+(if_expression
+  "$if"
+  condition: [
+    (identifier) @constant.builtin
+    (option_propagation_expression
+      (identifier) @constant.builtin)
+    (unary_expression
+      operand: [
+        (identifier) @constant.builtin
+        (option_propagation_expression
+          (identifier) @constant.builtin)
+      ])
+    (binary_expression
+      [
+        (identifier) @constant.builtin
+        (option_propagation_expression
+          (identifier) @constant.builtin)
+        (unary_expression
+          operand: [
+            (identifier) @constant.builtin
+            (option_propagation_expression
+              (identifier) @constant.builtin)
+          ])
+      ])
+  ])
 
-(global_var_definition
-  name: (identifier) @variable.other.member)
-
+; Parameters
 (parameter_declaration
   name: (identifier) @variable.parameter)
 
 (receiver
   name: (identifier) @variable.parameter)
 
+(short_lambda
+  (identifier) @variable.parameter)
+
+(short_lambda
+  body: (identifier) @variable)
+
 ; Functions
 (function_declaration
-  name: (identifier) @function)
+  name: [
+    (foreign_name)
+    (identifier)
+  ] @function)
 
 (function_declaration
   receiver: (receiver)
   name: (identifier) @function.method)
 
-(static_method_declaration
+; fn Color.parse()
+(function_declaration
+  type: (type_identifier)
   name: (identifier) @function.method)
 
-(interface_method_definition
-  name: (identifier) @function.method)
+(method_declaration
+  name: (field_identifier) @function.method)
+
+(operator_name) @operator
 
 (call_expression
-  name: (reference_expression
-    (identifier) @function))
+  function: [
+    (foreign_name)
+    (identifier)
+    (index_expression
+      operand: (identifier))
+  ] @function)
 
 (call_expression
-  name: (selector_expression
-    field: (reference_expression
-      (identifier) @function.method)))
+  function: (selector_expression
+    field: (field_identifier) @function.method))
+
+(call_expression
+  function: (index_expression
+    operand: (selector_expression
+      field: (field_identifier) @function.method)))
+
+(call_expression
+  function: (comptime_name) @function.macro)
+
+(comptime_type
+  (comptime_name) @function.macro)
+
+(comptime_field
+  (comptime_name) @function.macro)
 
 ((call_expression
-  name: (reference_expression
-    (identifier) @function.builtin))
-  (#any-of? @function.builtin "cap"
-    "eprint" "eprintln" "exit" "free" "isreftype" "panic" "print" "print_backtrace" "println" "sizeof"
-    "typeof"))
+  function: (identifier) @function.builtin)
+  (#any-of? @function.builtin "__offsetof"
+    "_likely_" "_unlikely_" "arguments" "copy" "dump" "eprint" "eprintln" "exit" "flush_stderr"
+    "flush_stdout" "free" "isnil" "isreftype" "malloc" "memdup" "print" "print_backtrace" "println"
+    "sizeof" "typeof" "vcalloc" "vmemcpy" "vmemset"))
 
 ((call_expression
-  name: (reference_expression
-    (identifier) @keyword.control.exception))
+  function: (identifier) @keyword.control.exception)
   (#any-of? @keyword.control.exception "error" "error_with_code" "panic"))
-
-(overridable_operator) @operator
 
 ; The names a block is given: `it` in map and filter, `err` in or
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin "_" "err" "it"))
 
-(pseudo_compile_time_identifier) @constant.builtin
+; Attributes
+(attribute_name
+  (identifier) @attribute)
 
-(compile_time_if_expression
-  condition: (reference_expression
-    (identifier) @constant.builtin))
+(label_name
+  (identifier) @label)
 
-; Modules
-(module_clause
-  (identifier) @namespace)
+; asm
+(asm_instruction
+  name: (identifier) @function.builtin)
 
-(import_name
-  (identifier) @namespace)
+(asm_instruction
+  label: [
+    (identifier)
+    (int_literal)
+  ] @label)
+
+(asm_statement
+  modifier: (identifier) @type.builtin)
 
 ; Literals
 [
@@ -133,11 +213,6 @@
 (rune_literal) @constant.character
 
 (escape_sequence) @constant.character.escape
-
-[
-  (interpolation_closing)
-  (interpolation_opening)
-] @punctuation.special
 
 (format_specifier) @string.special
 
@@ -155,14 +230,7 @@
   (none)
 ] @constant.builtin
 
-(value_attribute
-  (reference_expression
-    (identifier) @attribute))
-
-(label_reference) @label
-
-(label_definition) @label
-
+; Comments
 (line_comment) @comment.line
 
 (block_comment) @comment.block
@@ -180,7 +248,7 @@
 
 (shebang) @keyword.directive
 
-(hash_statement) @keyword.directive
+(hash_line) @keyword.directive
 
 ; Keywords
 [
@@ -190,8 +258,20 @@
   "unsafe"
 ] @keyword
 
+(contract
+  [
+    "decreases"
+    "ensures"
+    "modifies"
+    "requires"
+  ] @keyword)
+
+(comptime_block
+  (comptime_name) @keyword)
+
 [
   "go"
+  "goto"
   "lock"
   "rlock"
   "spawn"
@@ -211,15 +291,21 @@
 
 [
   "__global"
-  "atomic"
+  "comptime"
   "implements"
-  "shared"
-  "static"
-  "volatile"
-  (mutability_modifiers)
-  (struct_field_scope)
-  (visibility_modifiers)
+  "pub"
+  (field_scope)
+  (modifier)
 ] @keyword.storage.modifier
+
+(asm_statement
+  "volatile" @keyword.storage.modifier)
+
+(field_declaration
+  [
+    "mut"
+    "volatile"
+  ] @keyword.storage.modifier)
 
 [
   "!in"
@@ -229,17 +315,21 @@
   "is"
 ] @keyword.operator
 
-(or_block
-  "or" @keyword.control.exception)
-
 [
   "$else"
   "$if"
+  "$match"
   "else"
   "if"
   "match"
   "select"
 ] @keyword.control.conditional
+
+(attribute
+  "if" @attribute)
+
+(sql_keyword
+  _ @keyword)
 
 [
   "$for"
@@ -251,17 +341,16 @@
 (range_clause
   "in" @keyword.control.repeat)
 
+"return" @keyword.control.return
+
 [
-  "return"
-] @keyword.control.return
-
-"goto" @keyword.control
-
-"assert" @keyword.control.exception
+  "assert"
+  "or"
+] @keyword.control.exception
 
 "import" @keyword.control.import
 
-(import_alias
+(import_declaration
   "as" @keyword.control.import)
 
 ; Signs
@@ -272,8 +361,11 @@
   "%="
   "&"
   "&&"
+  "&&="
   "&="
   "*"
+  "**"
+  "**="
   "*="
   "+"
   "++"
@@ -305,7 +397,9 @@
   "|"
   "|="
   "||"
+  "||="
   "~"
+  (asm_operator)
 ] @operator
 
 [
@@ -313,10 +407,11 @@
   "."
   ":"
   ";"
-  "?."
 ] @punctuation.delimiter
 
 [
+  "#["
+  "$("
   "("
   ")"
   "["
@@ -332,5 +427,8 @@
     "]"
   ] @attribute)
 
-(map_type
-  "map[" @type.builtin)
+(string_interpolation
+  [
+    "${"
+    "}"
+  ] @punctuation.special)

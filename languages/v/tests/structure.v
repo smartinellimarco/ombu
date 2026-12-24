@@ -25,8 +25,9 @@ fn b(c int, d int) {
 struct F {
 ^ @class.around +2
 ^ @definition.struct +2
-^ @fold +2
        ^ @name
+         ^ @class.inside +2
+         ^ @fold +2
 	g int
  ^^^^^ @entry.around
  ^^^^^ @entry.inside

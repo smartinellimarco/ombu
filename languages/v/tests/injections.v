@@ -1,3 +1,5 @@
+#define A 1
+        ^ @c
 // TODO
    ^^^^ @comment
 fn a() {

@@ -1,49 +1,52 @@
 [
-  (anon_struct_type)
-  (anon_struct_value_expression)
   (argument_list)
   (array_creation)
   (array_type)
+  (asm_clause)
+  (asm_instruction)
   (asm_statement)
   (attribute)
+  (attribute_arguments)
   (block)
   (capture_list)
-  (compile_time_selector_expression)
+  (comptime_field)
   (const_declaration "(")
-  (enum_declaration)
-  (fixed_array_creation)
+  (counted_array_type)
+  (defer_statement "(")
+  (enum_body)
   (fixed_array_type)
-  (generic_parameters)
+  (format_specifier)
   (global_var_declaration "(")
+  (import_names)
   (index_expression)
-  (interface_declaration)
+  (initializer_body)
+  (interface_body)
   (map_init_expression)
   (map_type)
   (match_expression)
   (multi_return_type)
+  (named_variant)
+  (operator_name)
   (parameter_list)
   (parenthesized_expression)
   (receiver)
   (select_expression)
-  (selective_import_list)
-  (slice_expression)
-  (special_argument_list)
   (sql_expression)
-  (struct_declaration)
-  (type_initializer_body)
-  (type_parameter_list)
+  (string_interpolation)
+  (struct_body)
+  (type_arguments)
   (type_parameters)
 ] @rainbow.scope
 
 [
   "#["
   "$("
+  "${"
   "("
   ")"
   "@["
   "["
   "]"
-  "map["
   "{"
   "}"
 ] @rainbow.bracket
