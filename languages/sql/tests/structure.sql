@@ -33,6 +33,8 @@ CREATE VIEW v AS SELECT 1;
 ^^^^^^^^^^^^^^^^^^^^^^^^^ @class.around
 ^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.struct
             ^ @name
+                        ^ @entry.around
+                        ^ @entry.inside
 
 CREATE FUNCTION f(a int, b int) RETURNS int AS $$ SELECT 1; $$ LANGUAGE sql;
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.function

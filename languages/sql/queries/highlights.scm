@@ -628,7 +628,7 @@
 (number) @constant.numeric.integer
 
 ((number) @constant.numeric.float
-  (#match? @constant.numeric.float "^[0-9_]*(\\.|[0-9]+[eE])"))
+  (#match? @constant.numeric.float "^[0-9_]*(\\.([^.]|$)|[0-9]+[eE])"))
 
 [
   (copy_data)
@@ -661,14 +661,19 @@
   "commit"
   "concurrently"
   "copy"
+  "declare global temporary"
+  "declare local temporary"
   "declare"
   "create"
+  "cycle"
   "default values"
   "delete"
   "deny"
   "desc"
   "distinct"
   "distribute by"
+  "do also"
+  "do instead"
   "do"
   "drop"
   "end"
@@ -701,6 +706,7 @@
   "on duplicate key"
   "on"
   "only"
+  "option"
   "order by"
   "output"
   "package"
@@ -712,11 +718,15 @@
   "qualify"
   "recursive"
   "references"
+  "replace table"
+  "replace using"
   "replace"
   "returning"
   "revoke"
   "rollback"
   "savepoint"
+  "search breadth first by"
+  "search depth first by"
   "security label"
   "select"
   "set"
@@ -727,13 +737,21 @@
   "trigger"
   "truncate"
   "union"
+  "update statistics"
   "update"
   "use"
+  "using key"
   "using"
   "values"
   "view"
   "where"
   "window"
+  "with cascaded check option"
+  "with check option"
+  "with local check option"
+  "with no data"
+  "with no schema binding"
+  "with read only"
   "with"
   (keyword)
 ] @keyword

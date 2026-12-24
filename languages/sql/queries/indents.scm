@@ -1,5 +1,6 @@
 [
-  (alter_statement)
+  (alter_statement
+    !body)
   (arguments)
   (array)
   (block)
@@ -7,10 +8,12 @@
   (case_statement)
   (column_definition)
   (column_definitions)
-  (command)
+  (command
+    !body)
   (constraint)
   (create_index)
-  (create_statement)
+  (create_statement
+    !body)
   (declaration)
   (delete_clause)
   (drop_statement)
@@ -27,12 +30,14 @@
   (limit_clause)
   (loop_statement)
   (merge_clause)
+  (option_clause)
   (order_clause)
   (parameters)
   (partition_clause)
   (qualify_clause)
   (repeat_statement)
   (returning_clause)
+  (rule_actions)
   (select_clause)
   (set_clause)
   (struct)
@@ -44,6 +49,7 @@
   (when_clause)
   (where_clause)
   (window_clause)
+  (with_option)
 ] @indent
 
 (if_statement
@@ -152,6 +158,12 @@
 
 (case_statement
   (else_clause) @indent)
+
+; `DO $$ … $$`
+(command
+  (term
+    (dollar_string
+      (dollar_tag) @outdent .)))
 
 [
   (comment)

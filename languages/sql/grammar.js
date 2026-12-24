@@ -19,6 +19,20 @@ const any_of = names => new RegExp(names.map(pattern).join("|"));
 
 const same_line = text => alias(token(prec(1, new RegExp(pattern(text).replace(/\\s\+/g, "[ \\t]+")))), text);
 
+// `AS SELECT a` and `AS BEGIN … END`, where it ends as what it says does. The words of a query could go on
+// with the ones of the definition too, which says less.
+const with_body = ($, definition) =>
+  prec.dynamic(
+    2,
+    seq(
+      definition,
+      choice(
+        seq(choice(word("as"), word("is")), field("body", $._statement_with_a_word)),
+        field("body", $.block),
+      ),
+    ),
+  );
+
 const list = rule => seq(rule, repeat(seq(",", rule)), optional(","));
 
 const JOIN = token(
@@ -53,7 +67,7 @@ const KINDS = [
 
 const EACH = {
   commands: ["declare", "desc", "do", "execute", "return", "truncate", "use"],
-  expressions: ["all", "as", "desc", "distinct", "is", "like", "not", "or", "output", "with"],
+  expressions: ["all", "desc", "distinct", "is", "like", "not", "or", "output", "with"],
   // In a definition the words of a clause open nothing: `ON DELETE SET NULL`
   definitions: [
     "copy", "delete", "do", "execute", "fetch", "for", "from", "insert", "into", "limit", "merge", "offset", "on",
@@ -77,28 +91,87 @@ module.exports = grammar({
     $.copy_data,
     $._recovering,
     $._end_of_text,
+    $._remark,
+    $._prompt,
+    $._option,
   ],
 
   word: $ => $.identifier,
 
+  reserved: {
+    global: $ => [],
+    // What starts what a definition says, and is never the name after an `AS`
+    alias: $ => ["begin", "declare", "insert", "merge", "select", "update"].map(text => new RegExp(pattern(text))),
+  },
+
   extras: $ => [/[\s\uFEFF]/, $.comment, $.meta_command, $.template_statement],
 
   conflicts: $ => [
-    [$._insert_alone, $._open_clause],
+    [$._alter],
+    [$._is_updated],
+    [$._other],
+    [$._routine],
+    [$._table],
+    [$._view],
+    [$.batch_end],
+    [$.conflict_clause],
+    [$.cycle_clause],
+    [$.declarations],
+    [$.explain_clause],
+    [$.if_statement],
+    [$.when_clause],
+    [$._alter, $._name],
+    [$._begin, $.block],
+    [$._command_with_body, $._word_of_term],
+    [$._command_with_body, $.term],
+    [$._command_word, $._word_of_term],
+    [$._command_word, $.block],
+    [$._command_word, $.while_statement],
+    [$._explained_definition, $._open_clause],
+    [$._explained_statement, $._open_clause],
     [$._insert_alone, $._inner_clause],
+    [$._insert_alone, $._open_clause],
+    [$._is_updated, $._word_of_term],
+    [$._routine_body, $._item],
+    [$._terms, $.when_branch],
+    [$.alter_statement, $._name],
+    [$.column_definition, $._name],
     [$.column_definitions, $._arguments],
     [$.column_definitions, $.group],
-    [$.routine, $._word_of_term], [$.parameter, $.term], [$.parameters, $.group], [$.declaration, $._name], [$._routine_body, $._item], [$.column_definition, $._name], [$.constraint, $._word_of_term], [$.loop_statement, $.while_statement], [$._terms, $.when_branch], [$.declarations], [$.create_routine, $._word_of_term], [$.create_view, $._word_of_term], [$.create_table, $._word_of_term], [$.when_clause], [$.declaration, $._word_of_term], [$._command_word, $.while_statement], [$.if_statement], [$.drop_statement, $._name], [$.alter_statement, $._name], [$.returning_clause, $._word_of_term], [$.insert_clause, $._name], [$.replace_clause, $._name], [$._begin, $.block], [$._command_word, $._word_of_term], [$._command_word, $.block], [$.with_clause, $._word_of_term], [$.batch_end], ],
+    [$.constraint, $._word_of_term],
+    [$.declaration, $._name],
+    [$.declaration, $._word_of_term],
+    [$.drop_statement, $._name],
+    [$.for_statement, $.term],
+    [$.insert_clause, $._name],
+    [$.join_clause, $._content],
+    [$.loop_statement, $.while_statement],
+    [$.parameter, $.term],
+    [$.parameters, $.group],
+    [$.query, $._clause],
+    [$.query, $._content],
+    [$.replace_clause, $._name],
+    [$.returning_clause, $._word_of_term],
+    [$.routine, $._word_of_term],
+    [$.rule_actions, $.group],
+    [$.select_clause, $._word_of_column],
+    [$.term, $._aliased],
+    [$.with_clause, $._word_of_term],
+  ],
 
   rules: {
     source_file: $ => optional($._statements),
 
-    // `#` starts a comment in MySQL and a name in Transact-SQL
-    comment: $ => token(choice(/--[^\n]*/, /#([ \t!][^\n]*)?/, seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"))),
+    // `#` starts a comment in MySQL and a name in Transact-SQL. A line of SQL*Plus with `REM` is one.
+    comment: $ =>
+      choice(token(choice(/--[^\n]*/, /#([ \t!][^\n]*)?/, seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"))), $._remark),
 
-    // Of psql, `\set a b`, and of sqlcmd, `:setvar a b`
+    // Of psql, `\set a b`, of sqlcmd, `:setvar a b`, and of SQL*Plus, `PROMPT a b`
     meta_command: $ =>
-      token(choice(/\\[A-Za-z!?.;][^\n]*/, /:(setvar|connect|on error|out|r)[ \t]+["$.\w][^\n]*/)),
+      choice(
+        token(choice(/\\[A-Za-z!?.][^\n]*/, /:(setvar|connect|on error|out|r)[ \t]+["$.\w][^\n]*/)),
+        $._prompt,
+      ),
 
     // Of Jinja, as in dbt
     template_statement: $ => token(choice(/\{%([^%]|%[^}])*%\}/, /\{#([^#]|#[^}])*#\}/)),
@@ -108,14 +181,17 @@ module.exports = grammar({
     // Statements
 
     // All of them end in the same: a `;`, or what the scanner finds to be the end where there is none
-    _statements: $ => repeat1(choice(";", $.batch_end, alias($._copy_with_rows, $.copy_statement), $._ended_statement)),
+    _statements: $ => repeat1(choice($._semicolon, $.batch_end, $.label, alias($._copy_with_rows, $.copy_statement), $._ended_statement)),
+
+    // `\;` is the one that psql sends with what is below
+    _semicolon: $ => choice(";", "\\;"),
 
     _ended_statement: $ =>
       choice(
-        seq(alias($._begin, $.transaction), choice(";", $._end_of_text)),
-        seq(alias($._insert_alone, $.query), choice(";", $._end_of_text)),
-        seq($._query_statement, choice(";", $._end_of_query)),
-        seq($._definition_statement, choice(";", $._end_of_definition)),
+        seq(alias($._begin, $.transaction), choice($._semicolon, $._end_of_text)),
+        seq(alias($._insert_alone, $.query), choice($._semicolon, $._end_of_text)),
+        seq($._query_statement, choice($._semicolon, $._end_of_query)),
+        seq($._definition_statement, choice($._semicolon, $._end_of_definition)),
       ),
 
     // `GO` of Transact-SQL and `/` of Oracle
@@ -123,7 +199,17 @@ module.exports = grammar({
 
     _query_statement: $ =>
       choice(
+        $._statement_with_a_word,
+        alias($._command_alone, $.command),
+        // `PREPARE a AS SELECT b`
+        alias($._command_with_body, $.command),
+      ),
+
+    _statement_with_a_word: $ =>
+      choice(
         $.query,
+        alias($._explained_statement, $.query),
+        alias($._insert_from_command, $.query),
         $.command,
         $.block,
         $.transaction,
@@ -133,10 +219,21 @@ module.exports = grammar({
         $.while_statement,
         $.repeat_statement,
         $.for_statement,
+        $._definition_with_body,
+      ),
+
+    _definition_with_body: $ =>
+      choice(
+        alias($._table_with_body, $.create_table),
+        alias($._view_with_body, $.create_view),
+        alias($._routine_with_body, $.create_routine),
+        alias($._other_with_body, $.create_statement),
+        alias($._alter_with_body, $.alter_statement),
       ),
 
     _definition_statement: $ =>
       choice(
+        alias($._explained_definition, $.query),
         $.create_table,
         $.create_view,
         $.create_index,
@@ -159,9 +256,19 @@ module.exports = grammar({
         ),
       ),
 
+    // `EXPLAIN EXECUTE a(1)`
+    _explained_statement: $ =>
+      seq($.explain_clause, choice($.command, alias($._command_alone, $.command), $._definition_with_body)),
+    _explained_definition: $ => seq($.explain_clause, $._definition_statement),
+
     // What a program puts in goes below: sql`INSERT INTO a ${rows}`
     // `INSERT INTO a (b) SETTINGS c = 1, d = 2 FORMAT CSV`
     _insert_alone: $ => seq($.insert_clause, optional($._terms), repeat($._inner_clause)),
+
+    // `INSERT INTO a EXEC b`
+    _insert_from_command: $ => seq($.insert_clause, alias($._execution, $.command)),
+    _execution: $ =>
+      prec.right(seq(field("word", choice(alias($._command_name, $.keyword), word("execute"))), $._terms)),
 
     // Below these another clause has to come
     _open_clause: $ => choice($.with_clause, $.explain_clause, $.insert_clause, $.update_clause, $.set_operation),
@@ -192,12 +299,14 @@ module.exports = grammar({
         $.for_clause,
         $.into_clause,
         $.on_clause,
+        $.option_clause,
         $.partition_clause,
         $.qualify_clause,
         $.returning_clause,
         $.using_clause,
         $.when_clause,
         $.window_clause,
+        $.with_option,
       ),
 
     // `WITH` is a word of a term too, as in `CREATE USER a WITH PASSWORD`
@@ -207,10 +316,19 @@ module.exports = grammar({
       seq(
         field("name", $._name),
         optional(field("columns", $.group)),
+        optional(seq(words("using key"), $.group)),
         word("as"),
         optional(seq(optional(word("not")), word("materialized"))),
         field("query", $.group),
+        optional($.search_clause),
+        optional($.cycle_clause),
       ),
+
+    // `SEARCH DEPTH FIRST BY a, b SET c`, `CYCLE a SET b USING c`
+    search_clause: $ =>
+      seq(choice(words("search depth first by"), words("search breadth first by")), list($._name), word("set"), $._name),
+    cycle_clause: $ =>
+      seq(words("cycle"), list($._name), word("set"), $.term, optional(seq(word("using"), $._name))),
 
     explain_clause: $ => seq(word("explain"), repeat(choice($._identifier, $.group, $.operator, $.string))),
 
@@ -224,6 +342,9 @@ module.exports = grammar({
           repeat(choice($._identifier, word("or"), word("replace"))),
           optional(seq(word("into"), optional(word("table")))),
           optional($._target),
+          optional(words("by name")),
+          // `REPLACE USING (a) SEQUENCE BY b`, of Databricks
+          optional(seq(words("replace using"), $.term)),
         ),
       ),
 
@@ -246,8 +367,9 @@ module.exports = grammar({
 
     set_operation: $ => $._operation,
 
-    // `UNION (SELECT a)`, and `* EXCEPT (a)`
-    operation_with_group: $ => prec.right(seq($._operation, list($.group))),
+    // `UNION (SELECT a)`, `* EXCEPT (a)` and `UNION TABLE a`
+    operation_with_group: $ =>
+      prec.right(seq($._operation, choice(list($.group), seq(word("table"), field("table", $._object))))),
 
     _operation: $ =>
       seq(
@@ -265,7 +387,7 @@ module.exports = grammar({
     having_clause: $ => seq(word("having"), $._terms),
 
     join_clause: $ =>
-      prec.right(seq(alias(JOIN, "join"), $._terms, optional(choice($.on_clause, $.using_clause)))),
+      prec.right(seq(alias(JOIN, "join"), optional($._terms), optional(choice($.on_clause, $.using_clause)))),
 
     limit_clause: $ => seq(choice(word("limit"), word("offset"), word("fetch")), $._terms),
 
@@ -280,21 +402,44 @@ module.exports = grammar({
 
     values_clause: $ => choice(seq(word("values"), $._terms), words("default values")),
 
+    // `WITH CHECK OPTION CONSTRAINT a`, of what is made with the query
+    with_option: $ =>
+      prec.right(
+        seq(
+          choice(
+            words("with read only"),
+            words("with check option"),
+            words("with cascaded check option"),
+            words("with local check option"),
+            words("with no data"),
+            words("with no schema binding"),
+          ),
+          optional($._words_of_definition),
+        ),
+      ),
+
+    // `OPTION (RECOMPILE)`, of Transact-SQL
+    option_clause: $ => seq(alias($._option, "option"), $.group),
+
     where_clause: $ => seq(choice(word("where"), word("prewhere")), $._terms),
 
     conflict_clause: $ =>
       seq(
         choice(words("on conflict"), words("on duplicate key")),
         optional($.term),
-        optional(word("where")),
-        choice(seq(word("do"), choice(word("nothing"), $.update_clause)), $.update_clause),
+        optional($.where_clause),
+        choice(
+          seq(word("do"), choice(word("nothing"), $.update_clause, seq(word("select"), optional($.for_clause)))),
+          $.update_clause,
+        ),
       ),
 
     for_clause: $ => prec.right(seq(word("for"), optional(word("update")), optional($._terms))),
 
     into_clause: $ => seq(word("into"), $._terms),
 
-    on_clause: $ => prec.right(seq(word("on"), optional($._terms))),
+    // `(ANALYZE ON, COSTS OFF)` too, where it opens nothing
+    on_clause: $ => prec.right(seq(word("on"), optional(","), optional($._terms))),
 
     partition_clause: $ => seq(words("partition by"), $._terms),
 
@@ -310,11 +455,25 @@ module.exports = grammar({
     window_clause: $ => seq(word("window"), $._terms),
 
     // What starts with no word of a clause: a call, an assignment, what a dialect adds
+    _command_alone: $ => prec.right(seq($._terms, repeat(choice($._open_clause, $._clause, $._inner_clause)))),
+
+    _command_with_body: $ =>
+      prec.dynamic(2, seq(alias($._term_with_body, $.term), word("as"), field("body", $._statement_with_a_word))),
+    _term_with_body: $ => repeat1($._item),
+
+    // `EXIT a WHEN b`
     command: $ =>
-      prec.right(seq(choice(seq(field("word", $._command_word), optional($._terms)), $._terms), repeat(choice($._open_clause, $._clause, $._inner_clause)))),
+      prec.right(
+        seq(
+          field("word", $._command_word),
+          optional($._terms),
+          optional(seq(word("when"), $.term)),
+          repeat(choice($._open_clause, $._clause, $._inner_clause)),
+        ),
+      ),
 
     _command_word: $ =>
-      choice(alias($._command_name, $.keyword), words("return query"), ...EACH.commands.map(word)),
+      choice(alias($._command_name, $.keyword), words("return query"), words("update statistics"), ...EACH.commands.map(word)),
 
     _command_name: $ => any_of(COMMANDS),
 
@@ -338,7 +497,6 @@ module.exports = grammar({
     block: $ =>
       prec.right(
         seq(
-          optional($.label),
           optional(seq(word("declare"), $.declarations)),
           choice(word("begin"), same_line("begin try"), same_line("begin catch"), words("begin atomic")),
           optional($._statements),
@@ -361,7 +519,7 @@ module.exports = grammar({
     if_statement: $ =>
       seq(
         word("if"),
-        field("condition", $.term),
+        field("condition", choice($.term, alias($._is_updated, $.term))),
         choice(
           seq(
             word("then"),
@@ -380,6 +538,15 @@ module.exports = grammar({
         ),
       ),
 
+    // `IF UPDATE(a) OR UPDATE(b)`, in a trigger of Transact-SQL
+    _is_updated: $ => {
+      const call = seq(optional(word("not")), alias($._call_of_update, $.call));
+
+      return seq(call, repeat(seq(choice(alias($._word_of_expression, $.keyword), word("or")), call)));
+    },
+    _call_of_update: $ =>
+      seq(field("name", alias(word("update"), $.identifier)), field("arguments", alias($._arguments, $.arguments))),
+
     elseif_clause: $ =>
       seq(choice(word("elsif"), word("elseif"), same_line("else if")), $.term, word("then"), optional($._statements)),
 
@@ -396,17 +563,16 @@ module.exports = grammar({
         optional($.term),
         repeat1(alias($._case_statement_branch, $.when_branch)),
         optional($.else_clause),
-        same_line("end case"),
+        choice(same_line("end case"), word("end")),
       ),
 
     _case_statement_branch: $ => seq(word("when"), $.term, word("then"), $._statements),
 
-    loop_statement: $ => seq(optional($.label), word("loop"), $._statements, $._loop_end),
+    loop_statement: $ => seq(word("loop"), $._statements, $._loop_end),
 
     while_statement: $ =>
       prec.right(
         seq(
-          optional($.label),
           word("while"),
           field("condition", $.term),
           choice(seq(choice(word("loop"), word("do")), $._statements, $._loop_end), $._body),
@@ -414,13 +580,13 @@ module.exports = grammar({
       ),
 
     repeat_statement: $ =>
-      seq(optional($.label), word("repeat"), $._statements, word("until"), $.term, same_line("end repeat")),
+      seq(word("repeat"), $._statements, word("until"), $.term, same_line("end repeat")),
 
     for_statement: $ =>
       seq(
-        optional($.label),
         word("for"),
-        $._terms,
+        // `FOR a AS SELECT b DO`, of Databricks
+        choice($._terms, seq(alias($._term_with_body, $.term), word("as"))),
         repeat(choice($._open_clause, $._clause)),
         choice(word("loop"), word("do")),
         $._statements,
@@ -434,17 +600,26 @@ module.exports = grammar({
 
     // Definitions
 
-    create_table: $ =>
-      prec.right(
-        seq(
-          $._create,
-          word("table"),
-          optional($._if_exists),
-          field("name", choice($._object, alias($._identifier_call, $.call), $._identifier_word)),
-          optional($.column_definitions),
-          repeat($._word_of_definition),
-          optional(seq(word("as"), $._body)),
+    create_table: $ => $._table,
+    _table_with_body: $ =>
+      choice(
+        with_body($, $._table),
+        // `CREATE TABLE a SELECT b`, of MySQL
+        prec.dynamic(2, seq($._table, field("body", alias($._selected, $.query)))),
+      ),
+    _selected: $ => prec.right(seq($.select_clause, repeat(choice($._open_clause, $._clause, $._inner_clause)))),
+
+    _table: $ =>
+      seq(
+        choice(
+          seq(choice($._create, words("declare global temporary"), words("declare local temporary")), word("table")),
+          // Of ClickHouse
+          words("replace table"),
         ),
+        optional($._if_exists),
+        field("name", choice($._object, alias($._identifier_call, $.call), $._identifier_word)),
+        optional($.column_definitions),
+        repeat($._word_of_definition),
       ),
 
     // CREATE TABLE IDENTIFIER(:a) (b INT)
@@ -456,16 +631,16 @@ module.exports = grammar({
 
     _identifier_word: $ => alias(new RegExp(pattern("identifier")), $.identifier),
 
-    create_view: $ =>
-      prec.right(
-        seq(
-          $._create,
-          word("view"),
-          optional($._if_exists),
-          field("name", $._object),
-          repeat($._word_of_definition),
-          optional(seq(word("as"), $._body)),
-        ),
+    create_view: $ => $._view,
+    _view_with_body: $ => with_body($, $._view),
+
+    _view: $ =>
+      seq(
+        $._create,
+        word("view"),
+        optional($._if_exists),
+        field("name", $._object),
+        repeat($._word_of_definition),
       ),
 
     create_index: $ =>
@@ -485,27 +660,28 @@ module.exports = grammar({
       ),
 
     create_routine: $ =>
-      prec.right(
-        seq(
-          $._create,
-          choice(...EACH.routines.map(word)),
-          optional(word("body")),
-          optional($._if_exists),
-          field("name", $._object),
-          optional($.parameters),
-          repeat($._word_of_definition),
-          optional(choice(seq(choice(word("as"), word("is")), optional($._routine_body)), field("body", $.block))),
-        ),
+      prec.right(seq($._routine, optional(seq(choice(word("as"), word("is")), optional($._routine_body))))),
+    _routine_with_body: $ => with_body($, $._routine),
+
+    _routine: $ =>
+      seq(
+        $._create,
+        choice(...EACH.routines.map(word)),
+        optional(word("body")),
+        optional($._if_exists),
+        field("name", $._object),
+        optional($.parameters),
+        repeat($._word_of_definition),
       ),
 
     _routine_body: $ =>
       prec.right(
         choice(
-          field("body", $._body),
+          field("body", $._definition_statement),
           // Of PostgreSQL, a text and the words that go after it
-          seq(choice($.string, $.dollar_string), repeat($._word_of_definition)),
+          prec.dynamic(3, seq(choice($.string, $.dollar_string, $.placeholder), repeat($._word_of_definition))),
           // Of Oracle, where what is declared goes first
-          seq($.declarations, choice(field("body", $.block), $._block_end)),
+          prec.dynamic(3, seq($.declarations, choice(field("body", $.block), $._block_end))),
         ),
       ),
 
@@ -539,12 +715,28 @@ module.exports = grammar({
 
     parameter: $ => repeat1($._item),
 
-    create_statement: $ =>
+    create_statement: $ => prec.right(seq($._other, optional($.rule_actions))),
+    _other_with_body: $ => with_body($, $._other),
+
+    _other: $ =>
+      seq(
+        $._create,
+        optional(
+          seq(
+            alias($._other_kind, $.keyword),
+            // `CREATE STAGE a TYPE = CSV`
+            choice(seq(optional($._if_exists), field("name", $._object)), alias("=", $.operator)),
+          ),
+        ),
+        repeat($._word_of_definition),
+      ),
+
+    // `DO INSTEAD (DELETE FROM a; NOTIFY b)`
+    rule_actions: $ =>
       prec.right(
         seq(
-          $._create,
-          optional(seq(alias($._other_kind, $.keyword), optional($._if_exists), field("name", $._object))),
-          repeat($._word_of_definition),
+          choice(words("do also"), words("do instead")),
+          choice($._body, seq("(", optional($._statements), ")"), word("nothing")),
         ),
       ),
 
@@ -552,7 +744,7 @@ module.exports = grammar({
       prec.right(
         seq(
           word("create"),
-          repeat(choice($._name, $.string, $.call, $.operator, $.variable, alias($._word_of_constraint, $.keyword), word("or"), word("replace"), word("alter"))),
+          repeat(choice($._name, $.string, $.call, $.operator, $.variable, $.placeholder, $.template, alias($._word_of_constraint, $.keyword), word("or"), word("replace"), word("alter"))),
         ),
       ),
 
@@ -560,15 +752,15 @@ module.exports = grammar({
 
     _kind: $ => choice(alias($._other_kind, $.keyword), ...EACH.routines.map(word), ...EACH.tables.map(word)),
 
-    alter_statement: $ =>
-      prec.right(
-        seq(
-          word("alter"),
-          repeat($._identifier),
-          optional(seq($._kind, optional($._if_exists), optional(word("only")), field("name", $._object))),
-          repeat($._word_of_definition),
-          optional($.block),
-        ),
+    alter_statement: $ => $._alter,
+    _alter_with_body: $ => with_body($, $._alter),
+
+    _alter: $ =>
+      seq(
+        word("alter"),
+        repeat($._identifier),
+        optional(seq($._kind, optional($._if_exists), optional(word("only")), field("name", $._object))),
+        repeat($._word_of_definition),
       ),
 
     drop_statement: $ =>
@@ -592,7 +784,7 @@ module.exports = grammar({
         $._words_of_definition,
         word("stdin"),
         optional($._words_of_definition),
-        choice(seq(";", optional($.copy_data)), $._end_of_definition),
+        choice(seq(";", optional($.copy_data)), "\\;", $._end_of_definition),
       ),
 
     utility_statement: $ =>
@@ -623,6 +815,8 @@ module.exports = grammar({
       choice(
         $._item,
         alias($._word_of_constraint, $.keyword),
+        // `CREATE RULE a AS ON INSERT TO b`
+        seq(word("as"), word("on")),
         word("references"),
         words("if exists"),
         words("if not exists"),
@@ -649,7 +843,7 @@ module.exports = grammar({
         $.dollar_string,
         $.field,
         $.group,
-        $.index,
+        $._indexed,
         $.null,
         $.number,
         $.operator,
@@ -658,9 +852,16 @@ module.exports = grammar({
         $.struct,
         $.template,
         $.variable,
+        $._aliased,
         $._switched_on,
         $._word_of_term,
       ),
+
+    // Alone, `[a]` is a name
+    _indexed: $ => prec.left(1, seq($._item, $.index)),
+
+    // It says what it is of, so that the body of a definition is no word of it
+    _aliased: $ => prec.right(1, seq(word("as"), choice(reserved("alias", $.identifier), $._item))),
 
     // `(a = ON, b = OFF)`, where it opens no clause
     _switched_on: $ => prec(1, seq(alias("=", $.operator), word("on"))),
@@ -689,6 +890,8 @@ module.exports = grammar({
       choice(
         seq($._terms, repeat(choice($._open_clause, $._clause, $._inner_clause))),
         repeat1(choice($._open_clause, $._clause, $._inner_clause)),
+        // `OPTION (HASH JOIN)`
+        seq(alias(JOIN, "join"), repeat(seq(",", $.term))),
       ),
 
     index: $ => seq(alias(token.immediate(prec(1, "[")), "["), optional($._terms), "]"),
@@ -725,7 +928,7 @@ module.exports = grammar({
         seq(
           choice($._identifier, $.qualified_name, $.placeholder, $.template),
           ".",
-          choice($._identifier, $.placeholder, $.template, "*"),
+          choice($._identifier, alias($._year, $.quoted_identifier), $.placeholder, $.template, $.operator, "*"),
         ),
       ),
 
@@ -741,19 +944,23 @@ module.exports = grammar({
 
     identifier: $ => /[\p{L}_#][\p{L}\p{N}_$#@]*/,
 
+    // `a.[2002]`: alone it is an array
+    _year: $ => /\[\d+\]/,
+
     quoted_identifier: $ =>
-      token(choice(/"([^"\\]|""|\\[^"]|\\")*"/, /`[^`]*`/, /\[[\p{L}_#]([^\]\n,'"]|\]\])*\]/)),
+      token(choice(/"([^"\\]|""|\\[^"]|\\")*"/, /`[^`]*`/, /\[(\d*[\p{L}_#])([^\]\n,'"]|\]\])*\]/, /\[(<[^>\n\]]*,[^>\n\]]*>|\$\([^\]\n)]*\))[^\]\n,'"]*\]/)),
 
     // `@a` and `@@a`
     variable: $ => /@@?[\p{L}\p{N}_$#.]+|@'[^']*'|@`[^`]*`/,
 
     // `:a`, `$1`, `?`, `%s`, `%(a)s` and `${a}`
     placeholder: $ =>
-      token(choice(/:[\p{L}_][\p{L}\p{N}_]*/, /:'[^'\n]*'/, /:"[^"\n]*"/, /\$\d+/, /\$[a-zA-Z_]\w*/, /\$\{[^}]*\}/, /\$\([^)]*\)/, "?", "%s", /%\(\w+\)s/, /<[\w ]+,[^,>\n]*,[^>\n]*>/, /&&?[a-zA-Z_]\w*\.?/)),
+      token(choice(/:[\p{L}_][\p{L}\p{N}_]*/, /:'[^'\n]*'/, /:"[^"\n]*"/, /\$\d+/, /\$[a-zA-Z_]\w*/, /\$\{[^}]*\}/, /\$\([^)]*\)/, "?", "%s", /%\(\w+\)s/, /<[\w @\-]+,[^,>\n]*,[^>\n]*>/, /&&?[a-zA-Z_]\w*\.?/)),
 
     // Literals
 
-    number: $ => /\d[\d_]*(\.\d+)?([eE][+-]?\d+)?|\.\d+([eE][+-]?\d+)?|0[xX][\da-fA-F_]+/,
+    // The `..` of `1..10` is no point of a number
+    number: $ => token(choice(/\d[\d_]*(\.[\d_]*)?([eE][+-]?\d+)?|\.\d+([eE][+-]?\d+)?|0[xX][\da-fA-F_]+/, /\d+\.\.\d*/)),
 
     operator: $ => choice("=", token(choice(/[+*%^~|&!<>=@#\-\/]/, /[<>=!~|&^*+%\-@#\/][<>=!~|&^*+%@#>]+/, /[+\-*\/%&|^]=/, "::", ":=", ":", "=>", "->", "->>", "<->", "-|-", "?|", "?&", "@?", ".."))),
   },

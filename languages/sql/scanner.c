@@ -13,9 +13,13 @@ enum Token {
   COPY_DATA,
   RECOVERING,
   END_OF_TEXT,
+  REMARK,
+  PROMPT,
+  OPTION,
 };
 
 #define TAG_SIZE 64
+#define WORD_SIZE 12
 
 // The name between the `$` of a string in dollars
 typedef struct {
@@ -57,7 +61,8 @@ static const char *const STARTS_OF_BOTH[] = {
 
 static const char *const STARTS_OF_QUERY[] = {
   "backup", "begin", "close", "commit", "dbcc", "deallocate", "delete", "execute", "if", "insert", "merge",
-  "open", "raiserror", "restore", "return", "rollback", "select", "set", "throw", "truncate", "update", "while",
+  "open", "raiserror", "restore", "return", "rollback", "select", "set", "spool", "throw", "truncate", "update",
+  "whenever", "while",
 };
 
 static bool is_one_of(const char *word, const char *const *words, size_t count) {
@@ -71,6 +76,9 @@ static bool is_one_of(const char *word, const char *const *words, size_t count) 
 }
 
 #define IS_ONE_OF(word, words) is_one_of(word, words, sizeof(words) / sizeof(words[0]))
+
+// The ones that say when a trigger runs or what is granted too, `AFTER INSERT OR UPDATE ON a`
+static const char *const ACTIONS[] = {"delete", "insert", "update"};
 
 // The words that close what a statement is in
 static const char *const CLOSERS[] = {"else", "elseif", "elsif", "end", "exception", "until"};
@@ -241,20 +249,126 @@ static bool scan_dollar_start(TSLexer *lexer, Tag *tag) {
   return true;
 }
 
-// `$$` and `//` end what has a `;` inside, as `DELIMITER` tells MySQL
+// `$$`, `//` and `~` end what has a `;` inside, as `DELIMITER` tells MySQL
 static bool scan_delimiter(TSLexer *lexer) {
   int32_t first = lexer->lookahead;
 
   advance(lexer);
 
-  if (lexer->lookahead != first) {
-    return false;
+  if (first != '~') {
+    if (lexer->lookahead != first) {
+      return false;
+    }
+
+    advance(lexer);
   }
 
-  advance(lexer);
   lexer->mark_end(lexer);
 
   return is_alone(lexer);
+}
+
+// `REM a b` and `PROMPT a b` of SQL*Plus, whose texts go up to the end of the line. It is after the word.
+static bool scan_line(TSLexer *lexer, const char *word) {
+  bool is_remark = !strcmp(word, "rem") || !strcmp(word, "remark");
+
+  if ((!is_remark && strcmp(word, "prompt")) || !(iswspace(lexer->lookahead) || lexer->eof(lexer))) {
+    return false;
+  }
+
+  while (!lexer->eof(lexer) && lexer->lookahead != '\n') {
+    advance(lexer);
+  }
+
+  lexer->mark_end(lexer);
+  lexer->result_symbol = is_remark ? REMARK : PROMPT;
+
+  return true;
+}
+
+static void read_word(TSLexer *lexer, char *word, unsigned length) {
+  while (is_word(lexer->lookahead)) {
+    if (length < WORD_SIZE - 1) {
+      word[length++] = (char)towlower(lexer->lookahead);
+    }
+
+    advance(lexer);
+  }
+
+  word[length] = 0;
+}
+
+// `IF(a, b, c)`, and not the `IF(a)` of a statement
+static bool is_function(TSLexer *lexer) {
+  int depth = 0;
+
+  while (!lexer->eof(lexer)) {
+    if (lexer->lookahead == ',' && depth == 1) {
+      return true;
+    }
+
+    if (lexer->lookahead == '(') {
+      depth++;
+    } else if (lexer->lookahead == ')') {
+      depth--;
+    }
+
+    if (depth == 0) {
+      return false;
+    }
+
+    advance(lexer);
+  }
+
+  return false;
+}
+
+static void read_next_word(TSLexer *lexer, char *word) {
+  while (iswspace(lexer->lookahead)) {
+    advance(lexer);
+  }
+
+  read_word(lexer, word, 0);
+}
+
+// `OPTION (a)`, and not a column that is called `option`. It is after the `OPTION`.
+static bool scan_option(TSLexer *lexer) {
+  lexer->mark_end(lexer);
+  lexer->result_symbol = OPTION;
+
+  while (iswspace(lexer->lookahead)) {
+    advance(lexer);
+  }
+
+  return lexer->lookahead == '(';
+}
+
+// `FETCH NEXT FROM a`, of a cursor, and not the `FETCH NEXT 5 ROWS ONLY` of a query. It is after the `FETCH`.
+static bool is_of_cursor(TSLexer *lexer) {
+  char word[WORD_SIZE];
+
+  read_next_word(lexer, word);
+  read_next_word(lexer, word);
+
+  return !strcmp(word, "from");
+}
+
+// `INSERT INTO a`, and not the `INSERT ON a` of a trigger. It is after the `INSERT`.
+static bool is_statement(TSLexer *lexer) {
+  char word[WORD_SIZE];
+
+  while (iswspace(lexer->lookahead)) {
+    advance(lexer);
+  }
+
+  if (lexer->lookahead == ',' || lexer->lookahead == ';' || lexer->lookahead == '(' || lexer->eof(lexer)) {
+    return false;
+  }
+
+  read_word(lexer, word, 0);
+
+  return strcmp(word, "on") && strcmp(word, "or") && strcmp(word, "of") && strcmp(word, "to") &&
+         strcmp(word, "as") && strcmp(word, "not") && strcmp(word, "using") && strcmp(word, "with");
 }
 
 // The end of a statement with no `;`. A string that is the next thing is read here too, as there is no
@@ -262,8 +376,7 @@ static bool scan_delimiter(TSLexer *lexer) {
 static bool scan_end(TSLexer *lexer, const bool *valid, Tag *tag) {
   bool is_new_line = false;
   bool has_comment = false;
-  char word[12];
-  unsigned length = 0;
+  char word[WORD_SIZE];
 
   lexer->result_symbol = valid[END_OF_QUERY] ? END_OF_QUERY : END_OF_DEFINITION;
   lexer->mark_end(lexer);
@@ -291,7 +404,8 @@ static bool scan_end(TSLexer *lexer, const bool *valid, Tag *tag) {
     has_comment = true;
   }
 
-  if (lexer->eof(lexer)) {
+  // The `)` is of the actions of a rule
+  if (lexer->eof(lexer) || lexer->lookahead == ')') {
     return true;
   }
 
@@ -299,21 +413,29 @@ static bool scan_end(TSLexer *lexer, const bool *valid, Tag *tag) {
     return scan_string(lexer, 0);
   }
 
+  // `\g` and `\gset`, of psql, run what is before them
+  if (lexer->lookahead == '\\') {
+    advance(lexer);
+    return lexer->lookahead == 'g';
+  }
+
+  if (!has_comment && lexer->lookahead == '~') {
+    return scan_delimiter(lexer);
+  }
+
   if (!has_comment && lexer->lookahead == '$') {
     return valid[DOLLAR_START] ? scan_dollar_start(lexer, tag) : scan_delimiter(lexer);
   }
 
-  while (is_word(lexer->lookahead)) {
-    if (length < sizeof(word) - 1) {
-      word[length++] = (char)towlower(lexer->lookahead);
-    }
+  bool is_line_start = lexer->get_column(lexer) == 0;
 
-    advance(lexer);
+  read_word(lexer, word, 0);
+
+  if (is_line_start && !has_comment && scan_line(lexer, word)) {
+    return true;
   }
 
-  word[length] = 0;
-
-  if (!has_comment && valid[STRING] && length == 1 && is_string_prefix(word[0]) &&
+  if (!has_comment && valid[STRING] && strlen(word) == 1 && is_string_prefix(word[0]) &&
       (lexer->lookahead == '\'' || lexer->lookahead == '&')) {
     return scan_string(lexer, word[0]);
   }
@@ -322,13 +444,20 @@ static bool scan_end(TSLexer *lexer, const bool *valid, Tag *tag) {
     return true;
   }
 
-  // The function, and not the statement
-  if (!strcmp(word, "if") && lexer->lookahead == '(') {
+  if (!has_comment && valid[OPTION] && !strcmp(word, "option")) {
+    return scan_option(lexer);
+  }
+
+  if (!strcmp(word, "if") && lexer->lookahead == '(' && is_function(lexer)) {
     return false;
   }
 
-  return is_new_line && (IS_ONE_OF(word, STARTS_OF_BOTH) ||
-                         (valid[END_OF_QUERY] && IS_ONE_OF(word, STARTS_OF_QUERY)));
+  if (!is_new_line) {
+    return false;
+  }
+
+  return IS_ONE_OF(word, STARTS_OF_BOTH) || (valid[END_OF_QUERY] && IS_ONE_OF(word, STARTS_OF_QUERY)) ||
+         (!strcmp(word, "fetch") && is_of_cursor(lexer)) || (IS_ONE_OF(word, ACTIONS) && is_statement(lexer));
 }
 
 static bool scan_dollar_tag(TSLexer *lexer, const Tag *tag) {
@@ -437,26 +566,36 @@ bool tree_sitter_sql_external_scanner_scan(void *payload, TSLexer *lexer, const 
     lexer->advance(lexer, true);
   }
 
-  if (valid[END_OF_TEXT] && lexer->eof(lexer)) {
+  // A command of psql, as `BEGIN \bind`, ends it too, but `\;` is a `;`
+  if (valid[END_OF_TEXT] && (lexer->eof(lexer) || lexer->lookahead == '\\')) {
     lexer->mark_end(lexer);
     lexer->result_symbol = END_OF_TEXT;
-    return true;
+    advance(lexer);
+    return lexer->lookahead != ';';
   }
 
   if (valid[DOLLAR_START] && lexer->lookahead == '$') {
     return scan_dollar_start(lexer, payload);
   }
 
-  if (!valid[STRING]) {
-    return false;
-  }
-
-  if (is_string_prefix(lexer->lookahead)) {
-    int32_t prefix = lexer->lookahead;
+  if (is_word(lexer->lookahead)) {
+    bool is_line_start = lexer->get_column(lexer) == 0;
+    int32_t first = lexer->lookahead;
+    char word[WORD_SIZE] = {(char)towlower(first)};
 
     advance(lexer);
 
-    return scan_string(lexer, prefix);
+    if (valid[STRING] && is_string_prefix(first) && (lexer->lookahead == '\'' || lexer->lookahead == '&')) {
+      return scan_string(lexer, first);
+    }
+
+    read_word(lexer, word, 1);
+
+    return is_line_start && scan_line(lexer, word);
+  }
+
+  if (!valid[STRING]) {
+    return false;
   }
 
   return lexer->lookahead == '\'' && scan_string(lexer, 0);

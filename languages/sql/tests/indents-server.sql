@@ -1,0 +1,53 @@
+CREATE PROCEDURE a
+AS
+BEGIN
+    CREATE TABLE #b
+    (
+        c int
+    )
+
+    INSERT #b (c)
+    SELECT c
+    FROM d
+    OPTION (RECOMPILE)
+
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        PRINT 'a'
+    END
+
+    FETCH NEXT FROM e INTO @f
+
+    IF UPDATE(c)
+    BEGIN
+        PRINT 'b'
+    END
+END
+GO
+
+CREATE TABLE g AS
+SELECT 1::int AS h, 2::int AS i
+FROM j;
+
+CREATE VIEW k AS
+SELECT l
+FROM m
+WITH READ ONLY;
+
+DELIMITER ~
+CREATE PROCEDURE n()
+BEGIN
+    SELECT 1;
+END~
+
+PREPARE o AS
+SELECT p
+FROM q;
+
+DO $$
+DECLARE
+    r int;
+BEGIN
+    r := 1;
+END;
+$$;

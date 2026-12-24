@@ -5,6 +5,7 @@
   (group)
   (index)
   (parameters)
+  (rule_actions)
   (struct)
 ] @rainbow.scope
 
