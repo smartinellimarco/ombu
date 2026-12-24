@@ -8,14 +8,15 @@ const prelude = $ => sep1(",", repeat1($._prelude));
 module.exports = grammar(upstream, {
   name: "css",
 
-  conflicts: ($, original) => original.concat([[$.postcss_statement, $._prelude], ]),
+  conflicts: ($, original) => original.concat([[$.postcss_statement, $._prelude], [$._selector, $._tight_declaration]]),
 
   rules: {
     // The last one of a `style="a: b"` needs no `;`
     stylesheet: $ =>
       seq(
         repeat(choice($._top_level_item, ";", alias(choice("<!--", "-->"), $.comment))),
-        optional(alias($.last_declaration, $.declaration)),
+        // Or the selectors alone of a `querySelector("a > b")`. In `a:b` the scanner can't tell which it is.
+        optional(choice(alias($.last_declaration, $.declaration), alias($._tight_declaration, $.declaration), $.selectors)),
       ),
 
     block: $ =>
@@ -113,6 +114,17 @@ module.exports = grammar(upstream, {
     declaration: $ => prec(1, seq($._declaration, ";")),
 
     last_declaration: $ => prec(1, $._declaration),
+
+    _tight_declaration: $ =>
+      prec.dynamic(
+        1,
+        seq(
+          alias($.identifier, $.property_name),
+          alias($._pseudo_class_selector_colon, ":"),
+          sep1(optional(","), $._value),
+          optional($.important),
+        ),
+      ),
 
     _declaration: $ =>
       seq(

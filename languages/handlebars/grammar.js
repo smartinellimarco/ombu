@@ -2,7 +2,7 @@
 // https://github.com/handlebars-lang/handlebars-parser/blob/main/src/handlebars.yy
 // https://mustache.github.io/mustache.5.html
 
-const NAME = /[^\s!"#$%&'()*+,.\/;<=>@\[\\\]^`{|}~][^\s!"#%&'()*+,.\/;<=>@\[\\\]^`{|}~]*/;
+const NAME = /[^\s!"#%&'()*+,.\/;<=>@\[\\\]^`{|}~]+/;
 
 module.exports = grammar({
   name: "handlebars",
@@ -33,9 +33,15 @@ module.exports = grammar({
     // {{a.b "c" d=e}}, {{{a}}}, {{&a}}
     mustache: $ =>
       choice(
+        seq($._open, alias($._dollar_call, $.call_expression), $._close),
         seq($._open, optional(choice("&", "*")), $._invocation, $._close),
         seq(choice("{{{", "{{~{"), $._invocation, choice("}}}", "}~}}")),
       ),
+
+    // {{$a "b"}} is of Meteor, and {{$a}} is a block of Mustache
+    _dollar_call: $ => seq(alias($._dollar, "$"), field("function", $.identifier), $._arguments),
+
+    _dollar: _ => token(prec(1, "$")),
 
     // {{> a/b c d=e}}
     partial: $ =>
@@ -47,9 +53,14 @@ module.exports = grammar({
     block_start: $ =>
       seq(
         $._open,
-        choice(seq("#", optional(choice("*", ">"))), "$", "<", "^"),
-        $._invocation,
-        optional($.block_params),
+        choice(
+          seq(
+            choice(seq("#", optional(choice("*", ">"))), "<", "^"),
+            $._invocation,
+            optional($.block_params),
+          ),
+          seq(alias($._dollar, "$"), $.identifier),
+        ),
         $._close,
       ),
 
