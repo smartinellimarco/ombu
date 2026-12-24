@@ -46,3 +46,7 @@
 
 (elementdecl
   ">" @outdent)
+
+; What is left open
+(ERROR
+  "ATTLIST" @opener) @indent @extend
