@@ -9,3 +9,7 @@
 ((content) @injection.content
   (#set! injection.combined)
   (#set! injection.language "html"))
+
+; What is put in reads as a word: `<a class={{ x }}>`
+(template
+  "{{" @injection.word)

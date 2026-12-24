@@ -17,3 +17,6 @@
   (#match? @injection.content "^##")
   (#set! injection.combined)
   (#set! injection.language "html"))
+
+; What is put in reads as a word: `<a class={{ x }}>`
+(render_expression) @injection.word

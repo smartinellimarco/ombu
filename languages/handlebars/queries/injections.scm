@@ -6,3 +6,6 @@
 
 ((comment) @injection.content
   (#set! injection.language "comment"))
+
+; What is put in reads as a word: `<a class={{x}}>`
+(mustache) @injection.word

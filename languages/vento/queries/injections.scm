@@ -12,3 +12,6 @@
 
 ((front_matter_content) @injection.content
   (#set! injection.language "yaml"))
+
+; What is put in reads as a word: `<a class={{ x }}>`
+(tag) @injection.word

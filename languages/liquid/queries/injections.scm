@@ -31,3 +31,6 @@
 ((doc_example
   (code) @injection.content)
   (#set! injection.language "liquid"))
+
+; What is put in reads as a word: `<a class={{ x }}>`
+(output) @injection.word
