@@ -1,6 +1,6 @@
 names = ["delphi", "objectpascal"]
 files = [
-    "*.pas", "*.lpr", "*.lfm", "*.dfm", "*.dpr", "*.pascal",
+    "*.pas", "*.lpr", "*.dpr", "*.pascal",
     { glob = "*.inc", contains = '(?mi)^\s*\{\$(mode|ifdef|undef|define)\b|^\s*end[.;]\s*$' },
     { glob = "*.pp", contains = '(?mi)^\s*end[.;]|^\s*(unit|program)\s+\w+\s*;' },
 ]
@@ -12,6 +12,4 @@ servers = ["pasls"]
 
 [grammar]
 name = "pascal"
-git = "https://github.com/Isopod/tree-sitter-pascal"
-rev = "576a5c2d1817ae4737e7159e72052eba9f0c6d82"
 license = "MIT"

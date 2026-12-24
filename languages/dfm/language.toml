@@ -1,0 +1,7 @@
+files = ["*.dfm", "*.fmx", "*.lfm", "*.xfm"]
+indent = { width = 2, unit = "  " }
+roots = ["*.dproj", "*.lpi", "*.lpk"]
+
+[grammar]
+name = "dfm"
+license = "MIT"
