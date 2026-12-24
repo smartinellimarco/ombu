@@ -11,24 +11,19 @@ module.exports = grammar(upstream, {
         seq("%%", optional(alias(token.immediate(/[^\n]+/), $.c_code)), "\n"),
       ),
 
-    // The state sets can be in what it includes
+    // One that others include has no `program`
+    _top_level_item: $ => choice($.program, $._part),
+
+    // What it includes can have the state sets
     program: $ =>
-      prec.right(
-        seq(
-          "program",
-          field("name", $.identifier),
-          optional($.program_param),
-          repeat($.initial_defn),
-          optional(seq(optional($.entry), repeat1($.state_set), optional($.exit), repeat($.final_defn))),
-        ),
-      ),
+      prec.right(seq("program", field("name", $.identifier), optional($.program_param), repeat($._part))),
+
+    _part: $ => choice($.initial_defn, $.entry, $.exit, $.state_set),
 
     // A name is a macro of the preprocessor
     program_param: $ => seq("(", choice($._string, $.identifier), ")"),
 
     _initial_defn_item: ($, original) => choice(original, $.macro_call),
-
-    final_defn: ($, original) => choice(original, $._preproc, $.declaration),
 
     ss_defn: ($, original) => choice(original, $._preproc, $.foreign_declaration, $.macro_call),
 
