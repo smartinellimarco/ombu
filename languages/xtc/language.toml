@@ -1,8 +1,6 @@
-files = ["*.xtc", "*.xpc", "*.xoa"]
+files = ["*.xoa", "*.xpc", { glob = "*.xtc", contains = "(?mi)^(;XENA|(\\d+/\\d+ +)?(P[A-Z]?|[CM])_[A-Z])" }]
 comments = { line = [";"] }
 
 [grammar]
 name = "xtc"
-git = "https://github.com/Alexis-Lapierre/tree-sitter-xtc"
-rev = "7bc11b736250c45e25cfb0215db2f8393779957e"
 license = "MIT"

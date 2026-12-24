@@ -1,23 +1,32 @@
-; From Helix (MPL-2.0).
+(command
+  name: (identifier) @function)
 
-(parameter) @function
+(port) @label
 
-(change_port) @label
+; Values
+(string) @string
 
-; Arguments
 [
-  (index)
-  (hex_argument)
-  (numeric_argument)
+  (hexadecimal)
+  (number)
 ] @constant.numeric.integer
 
-(ipv4_argument) @constant.numeric
+(ip_address) @constant.numeric
 
-(string_argument) @constant
+(constant) @constant
 
-(string_literal_argument) @string
+((constant) @constant.builtin.boolean
+  (#any-of? @constant.builtin.boolean "OFF" "ON" "off" "on"))
+
+(indexes
+  (identifier) @constant)
 
 (template) @variable.parameter
+
+(query) @operator
+
+(indexes
+  "*" @operator)
 
 "," @punctuation.delimiter
 
@@ -28,4 +37,6 @@
 
 (comment) @comment.line
 
-(port_comment) @label
+; ;Port: 7/1
+(comment
+  (field) @label)

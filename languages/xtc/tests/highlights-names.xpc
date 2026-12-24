@@ -1,18 +1,37 @@
-; c Port : 1/2
-^^^ @comment.line
-    ^^^^^^^^^^ @label
-0/1 P_RESET
-^^^ @label
-    ^^^^^^^ @function
+;XENAPORT
+^^^^^^^^^ @comment.line
+;Port: 1/2
+^ @comment.line
+ ^^^^^ @label
+       ^^^ @comment.line
+P_RESET
+^^^^^^^ @function
 0/1 PS_IFG [0] 0x1F "a" 192.168.1.1
-           ^ @punctuation.bracket
+^^^ @label
+    ^^^^^^ @function
             ^ @constant.numeric.integer
                ^^^^ @constant.numeric.integer
                     ^^^ @string
                         ^^^^^^^^^^^ @constant.numeric
 M_STAT [1, 2] ABC <T> -3 0xA<b>1
-         ^ @punctuation.delimiter
+^^^^^^ @function
+        ^ @constant.numeric.integer
+           ^ @constant.numeric.integer
               ^^^ @constant
                   ^^^ @variable.parameter
                       ^^ @constant.numeric.integer
+                         ^^^ @constant.numeric.integer
                             ^^^ @variable.parameter
+                               ^ @constant.numeric.integer
+P_TXENABLE  ON
+^^^^^^^^^^ @function
+            ^^ @constant.builtin.boolean
+PP_FEC [*] LAST2LAST
+^^^^^^ @function
+        ^ @operator
+           ^^^^^^^^^ @constant
+0/* P_SPEED ? ; b
+^^^ @label
+    ^^^^^^^ @function
+            ^ @operator
+              ^^^ @comment.line

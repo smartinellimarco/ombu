@@ -1,7 +1,12 @@
+(command) @entry.around
+
+(command
+  argument: (_) @parameter.inside @parameter.around)
+
 (indexes
-  ((_) @entry.inside
+  ((_) @parameter.inside
     .
-    ","? @entry.around) @entry.around)
+    ","? @parameter.around) @parameter.around)
 
 (comment) @comment.inside
 
