@@ -86,6 +86,7 @@ module.exports = grammar({
   conflicts: $ => [
     [$._insert_alone, $._open_clause],
     [$._insert_alone, $._inner_clause],
+    [$.column_definitions, $._arguments],
     [$.column_definitions, $.group],
     [$.routine, $._word_of_term], [$.parameter, $.term], [$.parameters, $.group], [$.declaration, $._name], [$._routine_body, $._item], [$.column_definition, $._name], [$.constraint, $._word_of_term], [$.loop_statement, $.while_statement], [$._terms, $.when_branch], [$.declarations], [$.create_routine, $._word_of_term], [$.create_view, $._word_of_term], [$.create_table, $._word_of_term], [$.when_clause], [$.declaration, $._word_of_term], [$._command_word, $.while_statement], [$.if_statement], [$.drop_statement, $._name], [$.alter_statement, $._name], [$.returning_clause, $._word_of_term], [$.insert_clause, $._name], [$.replace_clause, $._name], [$._begin, $.block], [$._command_word, $._word_of_term], [$._command_word, $.block], [$.with_clause, $._word_of_term], [$.batch_end], ],
 
@@ -159,7 +160,8 @@ module.exports = grammar({
       ),
 
     // What a program puts in goes below: sql`INSERT INTO a ${rows}`
-    _insert_alone: $ => seq($.insert_clause, optional($._identifier), repeat($._inner_clause)),
+    // `INSERT INTO a (b) SETTINGS c = 1, d = 2 FORMAT CSV`
+    _insert_alone: $ => seq($.insert_clause, optional($._terms), repeat($._inner_clause)),
 
     // Below these another clause has to come
     _open_clause: $ => choice($.with_clause, $.explain_clause, $.insert_clause, $.update_clause, $.set_operation),
@@ -438,12 +440,21 @@ module.exports = grammar({
           $._create,
           word("table"),
           optional($._if_exists),
-          field("name", $._object),
+          field("name", choice($._object, alias($._identifier_call, $.call), $._identifier_word)),
           optional($.column_definitions),
           repeat($._word_of_definition),
           optional(seq(word("as"), $._body)),
         ),
       ),
+
+    // CREATE TABLE IDENTIFIER(:a) (b INT)
+    _identifier_call: $ =>
+      seq(
+        field("name", $._identifier_word),
+        field("arguments", alias($._arguments, $.arguments)),
+      ),
+
+    _identifier_word: $ => alias(new RegExp(pattern("identifier")), $.identifier),
 
     create_view: $ =>
       prec.right(
