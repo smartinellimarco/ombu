@@ -1,0 +1,17 @@
+[DOCUMENT]
+^^^^^^^^^^ @strictdoc
+TITLE: A
+^^^^^^^^ @strictdoc
+OPTIONS:
+^^^^^^^^ @strictdoc
+  MARKUP: Text
+  ^^^^^^^^^^^^ @strictdoc
+
+[TEXT]
+^^^^^^ @strictdoc
+STATEMENT: >>>
+^^^^^^^^^^^^^^ @strictdoc
+*b*
+^^^ @strictdoc
+<<<
+^^^ @strictdoc

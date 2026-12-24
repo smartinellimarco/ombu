@@ -1,7 +1,12 @@
 [
-  (document_grammar)
-  (multi_line_string)
-  (sdoc_composite_node)
-  (sdoc_node)
-  (sdoc_section)
+  (composite_node)
+  (item)
+  (multiline_text)
+  (node)
 ] @fold
+
+(field
+  [
+    (field)
+    (item)
+  ]) @fold

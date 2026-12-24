@@ -1,12 +1,19 @@
 [DOCUMENT]
+^ @class.around +1
+^ @fold +1
 TITLE: A
+^^^^^^^^ @class.inside
+^^^^^^^^ @definition.module
+^^^^^^^^ @entry.around
+       ^ @entry.inside
+       ^ @name
 
 [TEXT]
 ^ @class.around +4
+^ @definition.struct +4
 ^ @fold +4
 UID: B
 ^ @class.inside +3
-^^^^^^ @definition.struct
 ^^^^^^ @entry.around
      ^ @entry.inside
      ^ @name

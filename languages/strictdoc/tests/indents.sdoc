@@ -1,0 +1,12 @@
+[DOCUMENT]
+TITLE: A
+OPTIONS:
+  VIEW_STYLE: Plain
+  ROOT: True
+
+[REQ]
+UID: G
+RELATIONS:
+- TYPE: Parent
+  VALUE: I
+  ROLE: J

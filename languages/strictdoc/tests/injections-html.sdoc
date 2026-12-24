@@ -1,0 +1,18 @@
+[DOCUMENT]
+^^^^^^^^^^ @strictdoc
+TITLE: A
+^^^^^^^^ @strictdoc
+OPTIONS:
+^^^^^^^^ @strictdoc
+  MARKUP: HTML
+  ^^^^^^^^^^^^ @strictdoc
+
+[TEXT]
+^^^^^^ @strictdoc
+STATEMENT: >>>
+^^^^^^^^^^^^^^ @strictdoc
+<b>c</b> [LINK: d]
+^^^^^^^^^ @html
+         ^^^^^^^^^ @strictdoc
+<<<
+^^^ @strictdoc

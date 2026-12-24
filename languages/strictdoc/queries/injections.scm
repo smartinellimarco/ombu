@@ -1,12 +1,17 @@
-; From Helix (MPL-2.0).
+((html) @injection.content
+  (#set! injection.combined "parent")
+  (#set! injection.language "html"))
 
-; What StrictDoc reads by default. The links and anchors between are its own.
-((text_part
-  [
-    (normal_string) @injection.content
-    (_)
-  ]+)
+((markdown) @injection.content
+  (#set! injection.combined "parent")
+  (#set! injection.language "markdown"))
+
+((rst) @injection.content
+  (#set! injection.combined "parent")
   (#set! injection.language "rst"))
 
-((single_line_normal_string) @injection.content
-  (#set! injection.language "rst"))
+; In all of them they read as a word
+[
+  (anchor)
+  (link)
+] @injection.word

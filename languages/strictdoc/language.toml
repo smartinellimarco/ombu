@@ -4,6 +4,4 @@ indent = { width = 2, unit = "  " }
 
 [grammar]
 name = "strictdoc"
-git = "https://github.com/manueldiagostino/tree-sitter-strictdoc"
-rev = "bba07bd4d41835e3e5f456a9603ce601b1be1937"
 license = "MIT"

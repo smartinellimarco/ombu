@@ -1,26 +1,36 @@
-; From Helix (MPL-2.0).
+((document
+  .
+  (node
+    type: (node_type) @_type
+    (field
+      name: (field_name) @_name
+      value: (value) @name) @definition.module))
+  (#eq? @_type "DOCUMENT")
+  (#eq? @_name "TITLE"))
 
-; StrictDoc symbols, mapped to recognized `@definition.*` kinds
-; (see book/src/guides/tags.md). The previous query used hierarchical
-; `definition.<area>.<field>` scopes that the symbol picker does not
-; recognize, so it produced no symbols. @definition.* captures the whole
-; item; @name captures the identifier shown in the picker.
+((composite_node
+  (field
+    name: (field_name) @_name
+    value: (value) @name)) @definition.section
+  (#eq? @_name "TITLE"))
 
-; Document
-(document_config
-  uid: (uid_string) @name) @definition.module
+((node
+  (field
+    name: (field_name) @_name
+    value: (value) @name)) @definition.struct
+  (#eq? @_name "UID"))
 
-; Sections
-(section_body
-  title: (single_line_string) @name) @definition.section
+; - TITLE: STATEMENT
+((item
+  .
+  (field
+    name: (field_name) @_name
+    value: (value) @name)) @definition.field
+  (#eq? @_name "TITLE"))
 
-; Requirements / nodes
-(sdoc_node_field_uid
-  uid: (uid_string) @name) @definition.struct
-
-(sdoc_composite_node_opening
-  node_type_opening: (sdoc_composite_node_type_name) @name) @definition.struct
-
-; Grammar field definitions
-(grammar_field_title
-  title: (field_name) @name) @definition.field
+((item
+  .
+  (field
+    name: (field_name) @_name
+    value: (value) @name)) @definition.class
+  (#eq? @_name "TAG"))

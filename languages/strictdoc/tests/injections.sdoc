@@ -1,10 +1,25 @@
 [DOCUMENT]
+^^^^^^^^^^ @strictdoc
 TITLE: Doc
+^^^^^^^^^^ @strictdoc
 
 [REQUIREMENT]
+^^^^^^^^^^^^^ @strictdoc
 STATEMENT: >>>
+^^^^^^^^^^^^^^ @strictdoc
 See *this* ok
-    ^^^^^^ @rst
+^^^^^^^^^^^^^ @rst
 <<<
+^^^ @strictdoc
 TITLE: A *b*
-         ^^^ @rst
+^^^^^^^^^^^^ @strictdoc
+RATIONALE: >>>
+^^^^^^^^^^^^^^ @strictdoc
+A *b [LINK: C, d] e* [ANCHOR: f, G h] ``i``
+^^^^^ @rst
+     ^^^^^^^^^^^^ @strictdoc
+                  ^^^ @rst
+                     ^^^^^^^^^^^^^^^^ @strictdoc
+                                      ^^^^^ @rst
+<<<
+^^^ @strictdoc

@@ -1,0 +1,75 @@
+[GRAMMAR]
+^ @class.around +10
+^ @fold +10
+ELEMENTS:
+^ @class.inside +9
+^ @fold +9
+- TAG: A
+^ @definition.class +8
+^ @entry.around +8
+^ @fold +8
+  ^ @entry.inside +8
+  ^^^^^^ @entry.around
+       ^ @entry.inside
+       ^ @name
+  PROPERTIES:
+  ^ @fold +1
+    IS_COMPOSITE: True
+    ^^^^^^^^^^^^^^^^^^ @entry.around
+                  ^^^^ @entry.inside
+  FIELDS:
+  ^ @fold +3
+  - TITLE: B
+  ^ @definition.field +2
+  ^ @entry.around +2
+  ^ @fold +2
+    ^ @entry.inside +2
+    ^^^^^^^^ @entry.around
+           ^ @entry.inside
+           ^ @name
+    TYPE: SingleChoice(C, "D(E)")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @entry.around
+          ^^^^^^^^^^^^^^^^^^^^^^^ @entry.inside
+    REQUIRED: False
+    ^^^^^^^^^^^^^^^ @entry.around
+              ^^^^^ @entry.inside
+  RELATIONS:
+  ^ @fold +1
+  - TYPE: File
+  ^^^^^^^^^^^^ @entry.around
+    ^^^^^^^^^^ @entry.around
+    ^^^^^^^^^^ @entry.inside
+          ^^^^ @entry.inside
+
+[[SECTION]]
+^ @class.around +9
+^ @definition.section +9
+^ @fold +9
+TITLE: F
+^ @class.inside +6
+^^^^^^^^ @entry.around
+       ^ @entry.inside
+       ^ @name
+
+[REQ]
+^ @class.around +4
+^ @definition.struct +4
+^ @fold +4
+UID: G
+^ @class.inside +3
+^^^^^^ @entry.around
+     ^ @entry.inside
+     ^ @name
+RELATIONS:
+^ @fold +2
+- TYPE: File
+^ @entry.around +1
+^ @fold +1
+  ^ @entry.inside +1
+  ^^^^^^^^^^ @entry.around
+        ^^^^ @entry.inside
+  VALUE: h.c
+  ^^^^^^^^^^ @entry.around
+         ^^^ @entry.inside
+
+[[/SECTION]]

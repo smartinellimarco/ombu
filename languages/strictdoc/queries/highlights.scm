@@ -1,151 +1,102 @@
-; From Helix (MPL-2.0).
-
 ; The parts of a document
 [
-  "[/SECTION]"
-  "[DOCUMENT]"
-  "[DOCUMENT_FROM_FILE]"
-  "[GRAMMAR]"
-  "[SECTION]"
+  (closing)
+  (opening)
 ] @markup.heading
 
-[
-  (sdoc_composite_node_closing)
-  (sdoc_composite_node_opening)
-  (sdoc_node_opening)
-] @markup.heading
+(node
+  [
+    "["
+    "]"
+  ] @markup.heading)
+
+(node
+  type: (node_type) @markup.heading)
 
 ; Fields
-[
-  "AUTO_LEVELS"
-  "CLASSIFICATION"
-  "DATE"
-  "DEFAULT_VIEW"
-  "ELEMENTS"
-  "ENABLE_MID"
-  "FIELDS"
-  "FILE"
-  "FORMAT"
-  "FUNCTION"
-  "HIDDEN_TAGS"
-  "HUMAN_TITLE"
-  "ID"
-  "IMPORT_FROM_FILE"
-  "IS_COMPOSITE"
-  "LAYOUT"
-  "LEVEL"
-  "LINE_RANGE"
-  "MARKUP"
-  "METADATA"
-  "MID"
-  "NAME"
-  "NODE_IN_TOC"
-  "OBJECT_TYPE"
-  "OPTIONS"
-  "PLACEMENT"
-  "PREFIX"
-  "PROPERTIES"
-  "RELATIONS"
-  "RELATIONS:"
-  "REQUIRED"
-  "REQUIREMENT_IN_TOC"
-  "REQUIREMENT_STYLE"
-  "REQ_PREFIX"
-  "ROLE"
-  "ROOT"
-  "TAG"
-  "TAGS"
-  "TITLE"
-  "TYPE"
-  "UID"
-  "VALUE"
-  "VERSION"
-  "VIEWS"
-  "VIEW_STYLE"
-  "VISIBLE_FIELDS"
-] @variable.other.member
-
 (field_name) @variable.other.member
 
-(document_custom_metadata_key) @variable.other.member
+(value) @string
 
-(grammar_field_title
-  title: (field_name) @label)
+((field
+  name: (field_name) @_name
+  value: (value) @constant.builtin)
+  (#any-of? @_name "MARKUP" "NODE_IN_TOC" "REQUIREMENT_IN_TOC" "REQUIREMENT_STYLE" "VIEW_STYLE"))
 
-; Values
-[
-  (date)
-  (file_path)
-  (single_line_string)
-] @string
+((field
+  name: (field_name) @_name
+  value: (value) @markup.heading)
+  (#eq? @_name "TITLE"))
 
-(source_file
-  title: (single_line_string) @markup.heading)
+; What a grammar defines is the name of a field
+(item
+  .
+  ((field
+    name: (field_name) @_name
+    value: (value) @variable.other.member)
+    (#eq? @_name "TITLE")))
 
-(section_body
-  title: (single_line_string) @markup.heading)
+((field
+  name: (field_name) @_name
+  value: (value) @string.special.symbol)
+  (#any-of? @_name "MID" "UID" "VALUE"))
 
-[
-  (req_reference_value_id)
-  (uid_string)
-] @string.special.symbol
+((field
+  name: (field_name) @_name
+  value: (value) @string.special.path)
+  (#any-of? @_name "FILE" "IMPORT_FROM_FILE" "PATH"))
 
-[
-  (requirement_type)
-  (role_id)
-] @type
+((field
+  name: (field_name) @_name
+  value: (value) @type)
+  (#any-of? @_name "OBJECT_TYPE" "ROLE" "TAG" "TYPE"))
 
-(grammar_element
-  requirement_type: (requirement_type) @type)
+((value) @constant.numeric.integer
+  (#match? @constant.numeric.integer "^[0-9]+$"))
 
-[
-  (auto_levels_choice)
-  (boolean_choice)
-] @constant.builtin.boolean
+((value) @constant.builtin.boolean
+  (#any-of? @constant.builtin.boolean "False" "Off" "On" "True"))
 
-[
-  "Off"
-  "On"
-] @constant.builtin.boolean
+((value) @constant.builtin
+  (#eq? @constant.builtin "None"))
 
-[
-  (layout_choice)
-  (markup_choice)
-  (style_choice)
-] @constant.builtin
+(choice_type) @type
 
-[
-  "Child"
-  "Default"
-  "File"
-  "Inline"
-  "MultipleChoice"
-  "Narrative"
-  "Parent"
-  "Plain"
-  "Simple"
-  "SingleChoice"
-  "String"
-  "Table"
-  "Tag"
-  "Zebra"
-] @constant.builtin
-
-(choice_option) @type.enum.variant
+(option) @type.enum.variant
 
 ; Text
 [
-  (multiline_closing_token)
-  (multiline_opening_token)
+  "<<<"
+  ">>>"
 ] @punctuation.special
 
-(anchor) @label
+(anchor
+  name: (identifier) @label)
 
-(inline_link) @markup.link.url
+(title) @markup.link.text
+
+(link
+  target: (identifier) @markup.link.url)
+
+[
+  "[ANCHOR:"
+  "[LINK:"
+] @keyword
+
+(anchor
+  "]" @keyword)
+
+(link
+  "]" @keyword)
 
 [
   ","
   ":"
 ] @punctuation.delimiter
+
+[
+  "("
+  ")"
+] @punctuation.bracket
 
 "-" @markup.list.unnumbered

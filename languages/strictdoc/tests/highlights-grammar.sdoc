@@ -1,0 +1,57 @@
+[GRAMMAR]
+^^^^^^^^^ @markup.heading
+ELEMENTS:
+^^^^^^^^ @variable.other.member
+- TAG: A
+^ @markup.list.unnumbered
+  ^^^ @variable.other.member
+       ^ @type
+  PROPERTIES:
+  ^^^^^^^^^^ @variable.other.member
+    IS_COMPOSITE: True
+    ^^^^^^^^^^^^ @variable.other.member
+                  ^^^^ @constant.builtin.boolean
+  FIELDS:
+  ^^^^^^ @variable.other.member
+  - TITLE: B
+  ^ @markup.list.unnumbered
+    ^^^^^ @variable.other.member
+           ^ @variable.other.member
+    TYPE: SingleChoice(C, "D(E)")
+    ^^^^ @variable.other.member
+          ^^^^^^^^^^^^ @type
+                       ^ @type.enum.variant
+                          ^^^^^^ @type.enum.variant
+    REQUIRED: False
+    ^^^^^^^^ @variable.other.member
+              ^^^^^ @constant.builtin.boolean
+  RELATIONS:
+  ^^^^^^^^^ @variable.other.member
+  - TYPE: File
+  ^ @markup.list.unnumbered
+    ^^^^ @variable.other.member
+          ^^^^ @type
+
+[[SECTION]]
+^^^^^^^^^^^ @markup.heading
+TITLE: F
+^^^^^ @variable.other.member
+       ^ @markup.heading
+
+[REQ]
+^^^^^ @markup.heading
+UID: G
+^^^ @variable.other.member
+     ^ @string.special.symbol
+RELATIONS:
+^^^^^^^^^ @variable.other.member
+- TYPE: File
+^ @markup.list.unnumbered
+  ^^^^ @variable.other.member
+        ^^^^ @type
+  VALUE: h.c
+  ^^^^^ @variable.other.member
+         ^^^ @string.special.symbol
+
+[[/SECTION]]
+^^^^^^^^^^^^ @markup.heading

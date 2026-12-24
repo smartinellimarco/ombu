@@ -1,0 +1,23 @@
+[DOCUMENT]
+^^^^^^^^^^ @strictdoc
+TITLE: A
+^^^^^^^^ @strictdoc
+OPTIONS:
+^^^^^^^^ @strictdoc
+  MARKUP: Markdown
+  ^^^^^^^^^^^^^^^^ @strictdoc
+  VIEW_STYLE: Plain
+  ^^^^^^^^^^^^^^^^^ @strictdoc
+METADATA:
+^^^^^^^^^ @strictdoc
+  OWNER: b
+  ^^^^^^^^ @strictdoc
+
+[TEXT]
+^^^^^^ @strictdoc
+STATEMENT: >>>
+^^^^^^^^^^^^^^ @strictdoc
+A **b** [c](d)
+^^^^^^^^^^^^^^ @markdown_inline
+<<<
+^^^ @strictdoc
