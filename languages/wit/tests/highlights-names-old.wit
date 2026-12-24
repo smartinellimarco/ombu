@@ -1,0 +1,47 @@
+package a:b
+^^^^^^^ @keyword.storage.type
+        ^ @namespace
+          ^ @namespace
+@since(version = 0.2.0)
+^^^^^^ @attribute
+       ^^^^^^^ @variable.parameter
+               ^ @operator
+                 ^^^^^ @constant.numeric
+interface c {
+^^^^^^^^^ @keyword.storage.type
+          ^ @namespace
+  use d.{e, f}
+  ^^^ @keyword.control.import
+      ^ @namespace
+         ^ @type
+            ^ @type
+  type g = u32
+  ^^^^ @keyword.storage.type
+       ^ @type
+         ^ @operator
+           ^^^ @type.builtin
+  h: func(i: string) -> result<string, e>
+  ^ @function
+     ^^^^ @keyword.function
+          ^ @variable.parameter
+             ^^^^^^ @type.builtin
+                     ^^ @operator
+                        ^^^^^^ @type.builtin
+                               ^^^^^^ @type.builtin
+                                       ^ @type
+  j: func()
+  ^ @function
+     ^^^^ @keyword.function
+}
+
+world k {
+^^^^^ @keyword.storage.type
+      ^ @namespace
+  import l
+  ^^^^^^ @keyword.control.import
+         ^ @namespace
+  export m: func()
+  ^^^^^^ @keyword.control.import
+         ^ @function
+            ^^^^ @keyword.function
+}

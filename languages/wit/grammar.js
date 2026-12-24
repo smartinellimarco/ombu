@@ -1,5 +1,21 @@
+// Until the end of 2023 there was no `;`, and those files are still around
+const { rules } = upstream.grammar;
+
+for (const name in rules) {
+  rules[name] = JSON.parse(JSON.stringify(rules[name]), (_, rule) =>
+    rule?.type === "STRING" && rule.value === ";" ? optional(";") : rule,
+  );
+}
+
 module.exports = grammar(upstream, {
   name: "wit",
+
+  conflicts: ($, original) => [
+    ...original,
+    // Of a package or of what is below: `package a:b • @1.0.0` and `package a:b • @since(…)`
+    [$.use_path],
+    [$.decl_head],
+  ],
 
   rules: {
     // `counter: get() -> u32;`
