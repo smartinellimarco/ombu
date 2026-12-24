@@ -240,6 +240,17 @@ fn the_blanks_between_a_text_and_what_stands_for_a_word_are_of_the_text() {
 }
 
 #[test]
+fn a_sign_a_recovery_made_up_stands_for_nothing() {
+    let source = r#"
+(arguments ")" @injection.word)
+((arguments (identifier) @injection.content) (#set! injection.language "json"))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let (_, syntax) = fresh("f(a", "lua", &languages(&[&lua, &language("json", &[])]));
+
+    assert!(syntax.layers[1].stretches.ranges.len() == 1);
+}
+
+#[test]
 fn of_two_patterns_that_say_what_a_node_stands_for_the_later_one_does() {
     let source = r#"
 (escape_sequence) @injection.word

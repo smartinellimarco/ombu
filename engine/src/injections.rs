@@ -71,7 +71,10 @@ impl Fact for Injection {
             // Where a text can start with a blank, the lexer of tree-sitter gives it to the token that comes after.
             let from = text::after_blanks(text, f.from).min(f.to);
 
-            out.push(Injection::Stands { from, to: f.to, pattern: found.pattern, kind });
+            // What a recovery made up is nowhere.
+            if from < f.to {
+                out.push(Injection::Stands { from, to: f.to, pattern: found.pattern, kind });
+            }
         }
 
         let Some(name) = named(query, found, text) else { return };
