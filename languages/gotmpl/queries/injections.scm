@@ -23,6 +23,49 @@
 ((escape_sequence) @injection.break
   (#match? @injection.break "^\\\\[nr]$"))
 
-; What is put in reads as a word: `<a class={{ .x }}>`
-(template
-  "{{" @injection.word)
+; What is put in reads as a word, from its first sign to its last: `<a class={{ .x }}>`
+([
+  (template
+    [
+      "-}}"
+      "{{"
+      "{{-"
+      "}}"
+    ] @injection.word)
+  (_
+    alternative: [
+      "-}}"
+      "{{"
+      "{{-"
+      "}}"
+    ] @injection.word)
+  (_
+    body: [
+      "-}}"
+      "{{"
+      "{{-"
+      "}}"
+    ] @injection.word)
+  (_
+    consequence: [
+      "-}}"
+      "{{"
+      "{{-"
+      "}}"
+    ] @injection.word)
+  (_
+    option: [
+      "-}}"
+      "{{"
+      "{{-"
+      "}}"
+    ] @injection.word)
+])
+
+(template_action
+  .
+  _ @injection.word
+  [
+    "-}}"
+    "}}"
+  ] @injection.word)

@@ -1,5 +1,8 @@
 names = ["hbs", "glimmer", "htmlbars", "mustache"]
-files = ["*.hbs", "*.handlebars", "*.mustache"]
+files = [
+    "*.hbs", "*.handlebars", "*.mustache",
+    { glob = "*.tmpl", contains = '\{\{#(each|if|unless|with)\b' },
+]
 comments = { block = [["{{!", "}}"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["{", "}"], ["(", ")"], ["<", ">"], ["'", "'"]]
