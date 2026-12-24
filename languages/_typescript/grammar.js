@@ -1,0 +1,192 @@
+// inherits: _javascript
+
+// `a<typeof import("b")>()` isn't known to have types until its `(`
+const UNKNOWN_YET = [
+  ["call_expression", "_type_query_call_expression"],
+  ["call_expression", "_type_query_call_expression_in_type_annotation"],
+  ["member_expression", "_type_query_member_expression_in_type_annotation"],
+];
+
+const typescript = dialect =>
+  grammar(upstream, {
+    name: dialect,
+
+    precedences: ($, original) =>
+      original.filter(([a, b]) => !UNKNOWN_YET.some(([x, y]) => a.name === x && b.name === y)),
+
+    conflicts: ($, original) => [
+      ...original,
+      [$.primary_expression, $._object_method],
+      ...UNKNOWN_YET.map(names => names.map(name => $[name])),
+    ],
+
+    // So that a word before a name is one of these or the name by what follows it
+    inline: ($, original) => [...original, $._modifiers, $._abstract],
+
+    rules: {
+      ...modern,
+
+      _reserved_identifier: ($, original) => choice(modern._reserved_identifier($, original), "abstract", "out"),
+
+      _resource: $ =>
+        seq(field("name", $.identifier), field("type", optional($.type_annotation)), $._initializer),
+
+      declaration: ($, original) => choice(original, $.using_declaration),
+      _for_header: ($, original) =>
+        choice(
+          original,
+          seq(
+            "(",
+            field("kind", choice("using", seq("await", "using"))),
+            field("left", choice($.identifier, alias("of", $.identifier))),
+            field("operator", "of"),
+            field("right", $._expressions),
+            ")",
+          ),
+        ),
+      assignment_expression: $ =>
+        prec.right(
+          "assign",
+          seq(
+            field("left", choice($.parenthesized_expression, $._lhs_expression)),
+            "=",
+            field("right", $.expression),
+          ),
+        ),
+
+      import_statement: $ =>
+        seq(
+          "import",
+          optional(choice("type", "typeof", ...PHASES)),
+          choice(
+            seq($.import_clause, $._from_clause),
+            $.import_require_clause,
+            field("source", $.string),
+          ),
+          optional($.import_attribute),
+          $._semicolon,
+        ),
+      _import_identifier: $ => choice(name($), alias("type", $.identifier)),
+
+      export_statement: ($, original) =>
+        choice(
+          original,
+          seq("export", "type", choice("*", $.namespace_export), $._from_clause, $._semicolon),
+        ),
+      export_specifier: $ =>
+        seq(
+          optional(choice("type", "typeof")),
+          field("name", $._exported),
+          optional(seq("as", field("alias", $._exported))),
+        ),
+      _exported: $ => choice($._module_export_name, alias("type", $.identifier)),
+
+      // The words before the name of a member go in any order
+      _modifiers: $ =>
+        repeat1(
+          choice(
+            "declare",
+            $.accessibility_modifier,
+            "static",
+            $.override_modifier,
+            "readonly",
+            "accessor",
+          ),
+        ),
+      _abstract: $ => seq("abstract", optional($._modifiers)),
+      public_field_definition: $ =>
+        seq(
+          repeat(field("decorator", $.decorator)),
+          optional($._modifiers),
+          optional($._abstract),
+          field("name", $._property_name),
+          optional(choice("?", "!")),
+          field("type", optional($.type_annotation)),
+          optional($._initializer),
+        ),
+      property_signature: $ =>
+        seq(
+          optional($._modifiers),
+          field("name", $._property_name),
+          optional("?"),
+          field("type", optional($.type_annotation)),
+        ),
+      method_signature: $ => seq(optional($._modifiers), method($)),
+      method_definition: $ =>
+        prec.left(seq(optional($._modifiers), method($), field("body", $.statement_block))),
+      abstract_method_signature: $ => seq(optional($._modifiers), $._abstract, method($)),
+
+      // An object has no such words
+      object: ($, original) => put($, original, "method_definition", "_object_method"),
+      _object_method: $ => prec.left(seq(method($), field("body", $.statement_block))),
+
+      index_signature: $ =>
+        seq(
+          choice(optional($._modifiers), seq(field("sign", choice("-", "+")), "readonly")),
+          "[",
+          choice(
+            seq(
+              field("name", choice($.identifier, alias($._reserved_identifier, $.identifier))),
+              ":",
+              field("index_type", $.type),
+            ),
+            $.mapped_type_clause,
+          ),
+          "]",
+          field(
+            "type",
+            choice(
+              $.type_annotation,
+              $.omitting_type_annotation,
+              $.adding_type_annotation,
+              $.opting_type_annotation,
+            ),
+          ),
+        ),
+
+      // `import("a").B<C>`
+      generic_type: ($, original) =>
+        choice(
+          original,
+          prec(
+            "call",
+            seq(
+              field("name", alias($._type_query_member_expression_in_type_annotation, $.member_expression)),
+              field("type_arguments", $.type_arguments),
+            ),
+          ),
+        ),
+
+      type_parameter: $ =>
+        seq(
+          repeat(choice("const", "in", "out")),
+          field("name", choice($._type_identifier, alias("out", $.type_identifier))),
+          field("constraint", optional($.constraint)),
+          field("value", optional($.default_type)),
+        ),
+    },
+  });
+
+// `kind` is `rule` inside of another, with the same name in the tree
+const put = ($, inside, kind, rule) => {
+  const { content, members } = inside;
+
+  if (inside.name === kind) {
+    return alias($[rule], $[kind]);
+  }
+
+  return {
+    ...inside,
+    ...(content && { content: put($, content, kind, rule) }),
+    ...(members && { members: members.map(it => put($, it, kind, rule)) }),
+  };
+};
+
+const method = $ =>
+  seq(
+    optional("async"),
+    optional(choice("get", "set", "*")),
+    field("name", $._property_name),
+    optional("?"),
+    $._call_signature,
+  );

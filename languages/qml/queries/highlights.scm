@@ -1,4 +1,4 @@
-; inherits: typescript
+; inherits: ecma,_typescript
 ; From Helix (MPL-2.0).
 
 ; The names of QML

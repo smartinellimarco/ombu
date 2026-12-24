@@ -1,0 +1,25 @@
+diff --git a/common/scanner.h b/common/scanner.h
+--- a/common/scanner.h
++++ b/common/scanner.h
+@@ -123,7 +123,6 @@
+         case '*':
+         case '%':
+         case '>':
+-        case '<':
+         case '=':
+         case '?':
+         case '^':
+@@ -139,11 +138,12 @@
+             }
+             break;
+ 
+-            // Don't insert a semicolon before a '[' or '(', unless we're parsing
++            // Don't insert a semicolon before a '[', '(' or '<', unless we're parsing
+             // a type. Detect whether we're parsing a type or an expression using
+             // the validity of a binary operator token.
+         case '(':
+         case '[':
++        case '<':
+             if (valid_symbols[LOGICAL_OR]) {
+                 return false;
+             }

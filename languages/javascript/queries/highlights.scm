@@ -6,3 +6,11 @@
 
 (export_specifier
   "default" @keyword.control.import)
+
+(field_definition
+  "accessor" @keyword.storage.modifier)
+
+[
+  "defer"
+  "source"
+] @keyword.control.import
