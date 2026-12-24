@@ -1,8 +1,36 @@
-let a(b: c) =
-        out(
-                d,
-                e
-        );
-        new f: g;
-        0.
-type f.
+fun a(b): c
+reduc forall x: b;
+  a(x) = x
+  otherwise forall x: b;
+  a(x) = fail.
+query x: b;
+  attacker(
+    x
+  );
+  event(c(x)).
+let a() =
+  (
+    in(c, x: b);
+    let y =
+      f(x) in
+    let z = f(y) in
+    if z = x then
+    out(
+      d,
+      e
+    );
+    new f: g;
+    0
+  ) | (
+    if x = y then (
+      0
+    ) else
+      out(c, x)
+  ).
+def H(k) {
+  type t.
+}
+process
+  (* a *)
+  !a() |
+  !b()

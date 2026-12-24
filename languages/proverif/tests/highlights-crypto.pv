@@ -1,0 +1,40 @@
+def Hash(key, f) {
+^^^ @keyword.storage.type
+    ^^^^ @function.macro
+         ^^^ @variable
+              ^ @variable
+  param n [bounded].
+  ^^^^^ @keyword.storage.type
+        ^ @variable
+           ^^^^^^^ @attribute
+  fun f(key): nat.
+  ^^^ @keyword.storage.type
+      ^ @function
+        ^^^ @type
+              ^^^ @type.builtin
+}
+expand Hash(k, h).
+^^^^^^ @keyword.storage.type
+       ^^^^ @function.macro
+            ^ @variable
+               ^ @variable
+proba P.
+^^^^^ @keyword.storage.type
+      ^ @variable
+proof { auto; success }
+^^^^^ @keyword
+implementation type key = 128 [pred = "a\n"]; fun f = "f".
+^^^^^^^^^^^^^^ @keyword.storage.type
+               ^^^^ @keyword.storage.type
+                    ^^^ @variable
+                        ^ @operator
+                          ^^^ @constant.numeric.integer
+                               ^^^^ @keyword.storage.type
+                                    ^ @operator
+                                      ^^ @string
+                                        ^^ @constant.character.escape
+                                          ^ @string
+                                              ^^^ @keyword.storage.type
+                                                  ^ @variable
+                                                    ^ @operator
+                                                      ^^^ @string

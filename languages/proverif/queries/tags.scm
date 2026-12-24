@@ -1,28 +1,31 @@
 [
-  (decl_event
-    name: (ident) @name)
-  (decl_pred
-    name: (ident) @name)
-  (decl_process_macro
-    name: (ident) @name)
-  (function_def
-    name: (ident) @name)
-  (function_macro_def
-    name: (ident) @name)
+  (function_declaration
+    name: (_) @name)
+  (letfun_declaration
+    name: (_) @name)
+  (predicate_declaration
+    name: (_) @name)
+  (process_declaration
+    name: (_) @name)
 ] @definition.function
 
-[
-  (decl_table
-    name: (ident) @name)
-  (type_def
-    name: (ident) @name)
-] @definition.type
+(macro_definition
+  name: (_) @name) @definition.macro
+
+(type_declaration
+  name: (_) @name) @definition.type
+
+(table_declaration
+  name: (_) @name) @definition.struct
+
+(event_declaration
+  name: (_) @name) @definition.event
 
 [
-  (decl_const
-    .
-    (ident) @name)
-  (decl_free
-    .
-    (ident) @name)
+  (const_declaration
+    name: (_) @name)
+  (free_declaration
+    name: (_) @name)
+  (channel_declaration
+    name: (_) @name)
 ] @definition.constant

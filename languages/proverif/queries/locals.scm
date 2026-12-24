@@ -1,50 +1,33 @@
 [
-  (decl_process_macro)
-  (decl_query)
-  (eqlist)
-  (function_macro_def)
-  (process)
+  (letfun_declaration)
+  (lemma_declaration)
+  (process_declaration)
+  (query_declaration)
+  (rule)
 ] @local.scope
 
-(typedecl
-  (ident) @local.definition.variable.parameter)
+(parameters
+  (typed_name
+    name: (identifier) @local.definition.variable.parameter))
 
-(process_new
-  .
-  (ident) @local.definition.variable)
+(parameters
+  (typed_names
+    (identifier) @local.definition.variable.parameter))
 
-(process_let
-  (pattern
-    (ident) @local.definition.variable))
+(parameters
+  (typed_names
+    (typed_name
+      name: (identifier) @local.definition.variable.parameter)))
 
-(process_input
-  (pattern
-    (ident) @local.definition.variable))
-
-(process_get
-  (pattern
-    (ident) @local.definition.variable))
-
-(source_file
-  (decl
-    [
-      (decl_const
-        (ident) @local.definition.constant)
-      (decl_free
-        (ident) @local.definition.constant)
-    ]))
-
-(ident) @local.reference
+(identifier) @local.reference
 
 [
-  (gterm_function_call
-    name: (ident) @_)
-  (process_function_call
-    name: (ident) @_)
-  (pterm_function_call
-    name: (ident) @_)
-  (term_function_call
-    name: (ident) @_)
-  (typeid
-    (ident) @_)
+  (_
+    type: (identifier) @_)
+  (types
+    (identifier) @_)
+  (application
+    name: (identifier) @_)
+  (call
+    name: (identifier) @_)
 ]

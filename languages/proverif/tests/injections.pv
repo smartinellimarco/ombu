@@ -1,2 +1,4 @@
-(* TODO *)
-   ^^^^ @comment
+(* TODO: a *)
+^^^^^^^^^^^^^ @comment
+type t.
+^^^^^^^ @proverif

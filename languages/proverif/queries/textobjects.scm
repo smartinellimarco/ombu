@@ -1,33 +1,29 @@
 [
-  (decl_process_macro
-    (process) @function.inside)
-  (function_macro_def
-    (pterm) @function.inside)
+  (letfun_declaration
+    body: (_) @function.inside)
+  (process_declaration
+    body: (_) @function.inside)
 ] @function.around
 
-(gterm_function_call
-  name: (_)
+(parameters
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(process_function_call
-  name: (_)
+(arguments
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(pterm_function_call
-  name: (_)
+(types
   ((_) @parameter.inside
     .
     ","? @parameter.around) @parameter.around)
 
-(term_function_call
-  name: (_)
-  ((_) @parameter.inside
+(tuple
+  ((_) @entry.inside
     .
-    ","? @parameter.around) @parameter.around)
+    ","? @entry.around) @entry.around)
 
 (comment) @comment.inside
 

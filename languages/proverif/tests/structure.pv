@@ -1,17 +1,52 @@
 (* a *)
 ^^^^^^^ @comment.around
 ^^^^^^^ @comment.inside
+type t.
+^^^^^^^ @definition.type
+     ^ @name
+table u(t).
+^^^^^^^^^^^ @definition.struct
+      ^ @name
+        ^ @parameter.around
+        ^ @parameter.inside
+event e(t).
+^^^^^^^^^^^ @definition.event
+      ^ @name
+        ^ @parameter.around
+        ^ @parameter.inside
+free k: t.
+^^^^^^^^^^ @definition.constant
+     ^ @name
 fun b(c, d): e.
 ^^^^^^^^^^^^^^^ @definition.function
     ^ @name
+      ^ @parameter.inside
+      ^^ @parameter.around
+         ^ @parameter.around
+         ^ @parameter.inside
 let f(g: h) =
 ^ @definition.function +1
 ^ @fold +1
 ^ @function.around +1
     ^ @name
+      ^^^^ @parameter.around
+      ^^^^ @parameter.inside
   out(i, j(k, l)).
   ^^^^^^^^^^^^^^^ @function.inside
            ^ @parameter.inside
            ^^ @parameter.around
               ^ @parameter.around
               ^ @parameter.inside
+letfun m(x: t) =
+^ @definition.function +1
+^ @fold +1
+^ @function.around +1
+       ^ @name
+         ^^^^ @parameter.around
+         ^^^^ @parameter.inside
+  (x, x).
+  ^^^^^^ @function.inside
+   ^ @entry.inside
+   ^^ @entry.around
+      ^ @entry.around
+      ^ @entry.inside

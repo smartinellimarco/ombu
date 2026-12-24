@@ -1,77 +1,261 @@
 (* c *)
 ^^^^^^^ @comment.block
-free c: channel.
+free c, d: channel.
 ^^^^ @keyword.storage.type
      ^ @constant
-      ^ @punctuation.delimiter
-        ^^^^^^^ @type.builtin
-               ^ @punctuation.delimiter
+        ^ @constant
+           ^^^^^^^ @type.builtin
 free s: bitstring [private].
+^^^^ @keyword.storage.type
+     ^ @constant
         ^^^^^^^^^ @type.builtin
                    ^^^^^^^ @attribute
+channel e.
+^^^^^^^ @keyword.storage.type
+        ^ @constant
+const k0: key [data].
+^^^^^ @keyword.storage.type
+      ^^ @constant
+          ^^^ @type
+               ^^^^ @attribute
 type key.
 ^^^^ @keyword.storage.type
      ^^^ @type
+table t(host, key).
+^^^^^ @keyword.storage.type
+      ^ @type
+        ^^^^ @type
+              ^^^ @type
+pred p(bitstring, nat) [block].
+^^^^ @keyword.storage.type
+     ^ @function
+       ^^^^^^^^^ @type.builtin
+                  ^^^ @type.builtin
+                        ^^^^^ @attribute
 fun enc(bitstring, key): bitstring.
 ^^^ @keyword.storage.type
     ^^^ @function
+        ^^^^^^^^^ @type.builtin
                    ^^^ @type
+                         ^^^^^^^^^ @type.builtin
+fun check(key): bool
+^^^ @keyword.storage.type
+    ^^^^^ @function
+          ^^^ @type
+                ^^^^ @type.builtin
+reduc forall k: key; check(k) = true
+^^^^^ @keyword.storage.type
+      ^^^^^^ @keyword.operator
+             ^ @variable
+                ^^^ @type
+                     ^^^^^ @function
+                           ^ @variable
+                              ^ @operator
+                                ^^^^ @constant.builtin.boolean
+otherwise forall k: key or fail; check(k) = fail [private].
+^^^^^^^^^ @keyword.operator
+          ^^^^^^ @keyword.operator
+                 ^ @variable
+                    ^^^ @type
+                        ^^ @keyword.operator
+                                 ^^^^^ @function
+                                       ^ @variable
+                                          ^ @operator
+                                            ^^^^ @constant.builtin
+                                                  ^^^^^^^ @attribute
 reduc forall m: bitstring, k: key; dec(enc(m, k), k) = m.
 ^^^^^ @keyword.storage.type
       ^^^^^^ @keyword.operator
-             ^ @variable.parameter
+             ^ @variable
+                ^^^^^^^^^ @type.builtin
+                           ^ @variable
+                              ^^^ @type
                                    ^^^ @function
-                                           ^ @variable.parameter
+                                       ^^^ @function
+                                           ^ @variable
+                                              ^ @variable
+                                                  ^ @variable
                                                      ^ @operator
+                                                       ^ @variable
+equation forall x: nat; f(x) = x + 1.
+^^^^^^^^ @keyword.storage.type
+         ^^^^^^ @keyword.operator
+                ^ @variable
+                   ^^^ @type.builtin
+                        ^ @function
+                          ^ @variable
+                             ^ @operator
+                               ^ @variable
+                                 ^ @operator
+                                   ^ @constant.numeric.integer
 event ev(bitstring).
 ^^^^^ @keyword.storage.type
       ^^ @function
-query x: bitstring; event(ev(x)) ==> inj-event(ev(x)).
+         ^^^^^^^^^ @type.builtin
+query x, y: bitstring, z: nat; event(ev(x)) ==> inj-event(ev(x)) && attacker(new k[y = x]).
 ^^^^^ @keyword
-                    ^^^^^ @keyword.operator
-                          ^^ @function
-                                 ^^^ @operator
-                                     ^^^^^^^^^ @keyword.operator
-                                                  ^ @variable.parameter
-query attacker(s).
+      ^ @variable
+         ^ @variable
+            ^^^^^^^^^ @type.builtin
+                       ^ @variable
+                          ^^^ @type.builtin
+                               ^^^^^ @keyword
+                                     ^^ @function
+                                        ^ @variable
+                                            ^^^ @operator
+                                                ^^^^^^^^^ @keyword.operator
+                                                          ^^ @function
+                                                             ^ @variable
+                                                                 ^^ @operator
+                                                                    ^^^^^^^^ @function.builtin
+                                                                             ^^^ @keyword.operator
+                                                                                 ^ @variable
+                                                                                   ^ @variable.other.member
+                                                                                     ^ @operator
+                                                                                       ^ @variable
+query attacker(s) phase 1; secret k public_vars a, b [real_or_random].
+^^^^^ @keyword
       ^^^^^^^^ @function.builtin
-               ^ @constant
+               ^ @variable
+                  ^^^^^ @keyword
+                        ^ @constant.numeric.integer
+                           ^^^^^^ @keyword
+                                  ^ @variable
+                                    ^^^^^^^^^^^ @keyword
+                                                ^ @variable
+                                                   ^ @variable
+                                                      ^^^^^^^^^^^^^^ @attribute
+noninterf s among (a, b).
+^^^^^^^^^ @keyword
+          ^ @variable
+            ^^^^^ @keyword.operator
+                   ^ @variable
+                      ^ @variable
+nounif x: bitstring; attacker(*x) / 6000 [hypothesis].
+^^^^^^ @keyword
+       ^ @variable
+          ^^^^^^^^^ @type.builtin
+                     ^^^^^^^^ @function.builtin
+                              ^ @operator
+                               ^ @variable
+                                  ^ @operator
+                                    ^^^^ @constant.numeric.integer
+                                          ^^^^^^^^^^ @attribute
+letfun g(x: bitstring) = let (y: nat, =x) = x in y else 0.
+^^^^^^ @keyword.storage.type
+       ^ @function
+         ^ @variable.parameter
+            ^^^^^^^^^ @type.builtin
+                       ^ @operator
+                         ^^^ @keyword
+                              ^ @variable
+                                 ^^^ @type.builtin
+                                      ^ @operator
+                                       ^ @variable.parameter
+                                          ^ @operator
+                                            ^ @variable.parameter
+                                              ^^ @keyword.operator
+                                                 ^ @variable
+                                                   ^^^^ @keyword.control.conditional
+                                                        ^ @constant.numeric.integer
 let P(k: key) =
 ^^^ @keyword
     ^ @function
       ^ @variable.parameter
-  in(c, x: bitstring);
+         ^^^ @type
+              ^ @operator
+  in(c, (x: bitstring, =k0));
   ^^ @function.builtin
-     ^ @constant
-  new n: nonce;
-  ^^^ @keyword
-         ^^^^^ @type
-  let y = dec(x, k) in
+     ^ @variable
+         ^ @variable
+            ^^^^^^^^^ @type.builtin
+                       ^ @operator
+                        ^^ @variable
+  new n[k]: nonce;
+  ^^^ @keyword.operator
       ^ @variable
+        ^ @variable.parameter
+            ^^^^^ @type
+  r <-R seed;
+  ^ @variable
+    ^^^ @operator
+        ^^^^ @type
+  let y = dec(x, k) in
+  ^^^ @keyword
+      ^ @variable
+        ^ @operator
+          ^^^ @function
+              ^ @variable
                  ^ @variable.parameter
-                    ^^ @keyword
-  if x = y && a <> b then out(c, (x, y))
+                    ^^ @keyword.operator
+  get t(=x, z) suchthat z <> y in
+  ^^^ @keyword
+      ^ @type
+        ^ @operator
+         ^ @variable
+            ^ @variable
+               ^^^^^^^^ @keyword.operator
+                        ^ @variable
+                          ^^ @operator
+                             ^ @variable
+                               ^^ @keyword.operator
+  if x = y && a <> b then out(c, choice[x, y])
   ^^ @keyword.control.conditional
      ^ @variable
+       ^ @operator
+         ^ @variable
            ^^ @operator
+              ^ @variable
                 ^^ @operator
+                   ^ @variable
                      ^^^^ @keyword.control.conditional
                           ^^^ @function.builtin
-                                  ^ @variable
-  else 0.
+                              ^ @variable
+                                 ^^^^^^ @function.builtin
+                                        ^ @variable
+                                           ^ @variable
+  else event ev(x); yield.
   ^^^^ @keyword.control.conditional
-       ^ @constant.builtin
+       ^^^^^ @keyword
+             ^^ @function
+                ^ @variable
+                    ^^^^^ @keyword.control.return
 set traceDisplay = long.
 ^^^ @keyword
     ^^^^^^^^^^^^ @variable.other.member
+                 ^ @operator
                    ^^^^ @constant.builtin
+set maxDepth = 3.
+^^^ @keyword
+    ^^^^^^^^ @variable.other.member
+             ^ @operator
+               ^ @constant.numeric.integer
+#define A
+^^^^^^^^^ @keyword.directive
 process
 ^^^^^^^ @keyword
-  (!P(k) | phase 1; insert t(k))
-   ^ @operator
+  (!P(k) | phase 1; insert t(k, s))
+   ^ @keyword.control.repeat
     ^ @function
+      ^ @variable
          ^ @operator
            ^^^^^ @keyword
                  ^ @constant.numeric.integer
                     ^^^^^^ @keyword
                            ^ @type
+                             ^ @variable
+                                ^ @variable
+  | foreach i <= n do Q
+  ^ @operator
+    ^^^^^^^ @keyword.control.repeat
+            ^ @variable
+              ^^ @operator
+                 ^ @variable
+                   ^^ @keyword.control.repeat
+                      ^ @function
+  | sync 1 [tag]; 0
+  ^ @operator
+    ^^^^ @keyword
+         ^ @constant.numeric.integer
+            ^^^ @label
+                  ^ @constant.builtin

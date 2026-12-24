@@ -1,234 +1,160 @@
-; From Helix (MPL-2.0).
-
-(ident) @variable
+(identifier) @variable
 
 ; Types
-(typeid) @type
 
-(typeid
-  (ident) @type)
+(_
+  type: (identifier) @type)
 
-((typeid
-  (ident) @type.builtin)
-  (#any-of? @type.builtin "bitstring" "bool" "nat"))
+(types
+  (identifier) @type)
 
-(type_def
-  name: (ident) @type)
+((identifier) @type.builtin
+  (#any-of? @type.builtin "bitstring" "bool" "channel" "nat" "time")
+  (#has-parent? @type.builtin
+    "const_declaration" "free_declaration" "function_declaration" "new_expression" "new_process"
+    "typed_name" "types"))
 
-(decl_table
-  name: (ident) @type)
+(type_declaration
+  name: (identifier) @type)
 
-[
-  (process_get
-    .
-    (ident) @type)
-  (process_item
-    "insert"
-    .
-    (ident) @type)
-]
+(table_declaration
+  name: (identifier) @type)
+
+(_
+  table: (identifier) @type)
 
 ; What is declared
-[
-  (decl_event
-    name: (ident) @function)
-  (decl_pred
-    name: (ident) @function)
-  (decl_process_macro
-    name: (ident) @function)
-  (function_def
-    name: (ident) @function)
-  (function_macro_def
-    name: (ident) @function)
-]
 
-[
-  (decl_const
-    (ident) @constant)
-  (decl_free
-    (ident) @constant)
-]
+(const_declaration
+  name: (identifier) @constant)
 
-(typedecl
-  (ident) @variable.parameter)
+(free_declaration
+  name: (identifier) @constant)
 
-(name
-  (ident) @variable.other.member)
+(channel_declaration
+  name: (identifier) @constant)
 
-(value
-  (ident) @constant.builtin)
+(event_declaration
+  name: (identifier) @function)
 
-; Calls
-[
-  (gformat_function_call
-    name: (ident) @function)
-  (gterm_function_call
-    name: (ident) @function)
-  (process_function_call
-    name: (ident) @function)
-  (pterm_function_call
-    name: (ident) @function)
-  (term_function_call
-    name: (ident) @function)
-]
+(function_declaration
+  name: (identifier) @function)
 
-(process_item
-  "event"
-  .
-  (ident) @function)
+(letfun_declaration
+  name: (identifier) @function)
 
-((gterm_function_call
-  name: (ident) @function.builtin)
-  (#any-of? @function.builtin "attacker" "mess"))
+(macro_definition
+  name: (identifier) @function.macro)
 
-[
-  (process_input
-    "in" @function.builtin)
-  (process_output
-    "out" @function.builtin)
-]
+(expand_declaration
+  name: (identifier) @function.macro)
 
-; Keywords
-[
-  "channel"
-  "clauses"
-  "const"
-  "def"
-  "equation"
-  "event"
-  "expand"
-  "free"
-  "fun"
-  "letfun"
-  "pred"
-  "proba"
-  "reduc"
-  "table"
-  "type"
-] @keyword.storage.type
+(predicate_declaration
+  name: (identifier) @function)
 
-(process_item
-  "event" @keyword)
+(process_declaration
+  name: (identifier) @function)
 
-[
-  "axiom"
-  "lemma"
-  "noninterf"
-  "nounif"
-  "query"
-  "restriction"
-  "secret"
-  "weaksecret"
-] @keyword
+(parameters
+  (typed_name
+    name: (identifier) @variable.parameter))
 
-[
-  "elimtrue"
-  "equivalence"
-  "let"
-  "param"
-  "process"
-  "proof"
-  "public_vars"
-  "set"
-] @keyword
+(parameters
+  (typed_names
+    (identifier) @variable.parameter))
 
-[
-  "among"
-  "forall"
-  "foreach"
-  "inj-event"
-  "suchthat"
-  "event"
-  "not"
-] @keyword.operator
+(parameters
+  (typed_names
+    (typed_name
+      name: (identifier) @variable.parameter)))
+
+(set_declaration
+  name: (identifier) @variable.other.member)
+
+(set_declaration
+  value: (identifier) @constant.builtin)
+
+(option
+  name: _ @attribute)
+
+(option
+  value: (identifier) @constant)
+
+(bindings
+  (binding
+    .
+    (identifier) @variable.other.member
+    "="))
+
+; What is called
+
+(application
+  name: (identifier) @function)
+
+((application
+  name: (identifier) @function.builtin)
+  (#any-of? @function.builtin "attacker" "is_nat" "mess" "subterm"))
+
+(application
+  name: "not" @function.builtin)
+
+(application_pattern
+  name: (identifier) @function)
+
+(call
+  name: (identifier) @function)
+
+(event_process
+  name: (identifier) @function)
+
+(event_expression
+  name: (identifier) @function)
+
+(application
+  name: "event"
+  arguments: (arguments
+    (identifier) @function))
+
+(application
+  name: "inj-event"
+  arguments: (arguments
+    (identifier) @function))
+
+(projection) @function.builtin
+
+(sync_process
+  (identifier) @label)
+
+(output_process
+  "out" @function.builtin)
 
 [
   "choice"
-  "get"
-  "insert"
-  "new"
-  "noselect"
-  "phase"
-  "putbegin"
-  "sync"
-  "yield"
-] @keyword
-
-(decl_event
-  "event" @keyword.storage.type)
-
-(typeid
-  "channel" @type.builtin)
-
-(process_item
-  "event" @keyword)
-
-[
-  "else"
-  "if"
-  "otherwise"
-  "then"
-] @keyword.control.conditional
-
-[
-  (process_get
-    "in" @keyword)
-  (process_let
-    "in" @keyword)
-]
-
-[
-  "fail"
-  (process_final_item
-    "0")
-] @constant.builtin
-
-[
-  "false"
-  "true"
-] @constant.builtin.boolean
-
-[
-  (nounifoption)
-  (option)
-] @attribute
-
-(process_final_item
-  "0" @constant.builtin)
+  "diff"
+] @function.builtin
 
 ; Literals
+
+((identifier) @constant.builtin.boolean
+  (#any-of? @constant.builtin.boolean "false" "true"))
+
+(boolean) @constant.builtin.boolean
+
+(fail) @constant.builtin
+
+(nil) @constant.builtin
+
+(integer) @constant.numeric.integer
+
 (string) @string
 
-[
-  (int)
-  (nat)
-] @constant.numeric.integer
+(escape_sequence) @constant.character.escape
+
+(comment) @comment.block
+
+(preproc) @keyword.directive
 
 ; Signs
-[
-  (infix)
-  "!"
-  "&&"
-  "*"
-  "+"
-  "-"
-  "->"
-  "/"
-  "<"
-  "<-"
-  "<->"
-  "<-R"
-  "<="
-  "<=>"
-  "<>"
-  "="
-  ">"
-  ">="
-  "@"
-  "==>"
-  "|"
-  "||"
-] @operator
 
 [
   ","
@@ -246,4 +172,129 @@
   "}"
 ] @punctuation.bracket
 
-(comment) @comment.block
+(binary_expression
+  operator: _ @operator)
+
+(addition_pattern
+  "+" @operator)
+
+(wildcard
+  "*" @operator)
+
+(binding
+  "!" @operator)
+
+(replication
+  "!" @keyword.control.repeat)
+
+[
+  "->"
+  "/"
+  "<-"
+  "<-R"
+  "<->"
+  "<=>"
+  "="
+  "@"
+  "|"
+] @operator
+
+(foreach_process
+  "<=" @operator)
+
+(replication
+  "<=" @operator)
+
+; Keywords
+
+[
+  "channel"
+  "clauses"
+  "const"
+  "def"
+  "equation"
+  "event"
+  "expand"
+  "free"
+  "fun"
+  "implementation"
+  "letfun"
+  "letproba"
+  "param"
+  "pred"
+  "proba"
+  "reduc"
+  "table"
+  "type"
+] @keyword.storage.type
+
+(channel_declaration
+  "channel" @keyword.storage.type)
+
+[
+  "axiom"
+  "elimtrue"
+  "equivalence"
+  "let"
+  "lemma"
+  "noninterf"
+  "noselect"
+  "nounif"
+  "process"
+  "proof"
+  "public_vars"
+  "putbegin"
+  "query"
+  "restriction"
+  "secret"
+  "select"
+  "set"
+  "weaksecret"
+] @keyword
+
+(not_declaration
+  "not" @keyword)
+
+(event_process
+  "event" @keyword)
+
+(event_expression
+  "event" @keyword)
+
+(application
+  name: "event" @keyword)
+
+[
+  "among"
+  "for"
+  "forall"
+  "in"
+  "inj-event"
+  "new"
+  "or"
+  "otherwise"
+  "suchthat"
+] @keyword.operator
+
+(input_process
+  "in" @function.builtin)
+
+[
+  "get"
+  "insert"
+  "phase"
+  "sync"
+] @keyword
+
+(yield) @keyword.control.return
+
+[
+  "else"
+  "if"
+  "then"
+] @keyword.control.conditional
+
+[
+  "do"
+  "foreach"
+] @keyword.control.repeat
