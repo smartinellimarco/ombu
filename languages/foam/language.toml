@@ -2,6 +2,7 @@ names = ["openfoam", "foamdict"]
 files = [
     "*Dict", "fvConstraints", "fvModels", "fvSchemes", "fvSolution",
     { glob = "*.foam", contains = '(?m)^FoamFile\b' },
+    { glob = "*.cfg", contains = 'OpenFOAM: The Open Source CFD Toolbox' },
     { glob = "*Properties", contains = '(?m)^FoamFile\b' },
     { glob = "0/{*,*/*}", contains = '(?m)^FoamFile\b' },
     { glob = "0.orig/{*,*/*}", contains = '(?m)^FoamFile\b' },

@@ -2,6 +2,7 @@ names = ["nginxconf"]
 files = [
     "sites-available/*.conf", "sites-enabled/*.conf", "nginx.conf", "conf.d/*.conf", "*.nginx",
     "*.nginxconf", "nginx/**/*.conf",
+    { glob = "*.conf", contains = '(?m)^\s*(http|events|stream|server|upstream\s+\S+|location\s+[^{\n]+)\s*\{\s*(#.*)?\n(\s*(#.*)?\n)*\s*\w[^\n;{=]*;|^\s*(fastcgi|scgi|uwsgi)_param\s' },
     { glob = "*.vhost", contains = '(?m)^\s*server\s*\{' },
 ]
 comments = { line = ["#"] }

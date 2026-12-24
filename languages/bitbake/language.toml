@@ -1,5 +1,7 @@
 files = [
-    "*.bb", "*.bbappend", "*.bbclass", "conf/*.conf", "conf/*/*.{inc,conf}", "recipe-*/*/*.inc",
+    "*.bb", "*.bbappend", "*.bbclass", "recipe-*/*/*.inc",
+    { glob = "conf/*.conf", contains = '(?m)^[A-Z][\w:${}./-]*(\[[\w-]+\])?\s*(\?|\?\?|:|\+|\.)?=[+.]?\s*["\x27]|^(require|inherit|INHERIT)\s' },
+    { glob = "conf/*/*.{inc,conf}", contains = '(?m)^[A-Z][\w:${}./-]*(\[[\w-]+\])?\s*(\?|\?\?|:|\+|\.)?=[+.]?\s*["\x27]|^(require|inherit|INHERIT)\s' },
 ]
 comments = { line = ["#"] }
 indent = { width = 4, unit = "    " }

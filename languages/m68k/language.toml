@@ -1,7 +1,7 @@
 names = ["68k", "68000", "asm68k", "motorola-68k"]
 files = [
     "*.x68", "*.X68", "*.68k", "*.a68",
-    { glob = "*.asm", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },
+    { glob = "*.asm", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s|dc\.[bwl]\s)|^\w+:?\s*(=|equ|:=)\s*\$[0-9a-f]' },
     { glob = "*.i", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },
     { glob = "*.inc", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },
     { glob = "*.s", contains = '(?im)^[^\s;*]*\s+(moveq(\.l)?\s+#|(move[amp]?|clr|tst|add[aqi]?|sub[aqi]?|cmp[aim]?|lea)(\.[bwl])?\s+([^;\n]*[,(])?[ad][0-7]\b|(dbra|dbf)\s+d[0-7],|movem\.[wl]\s|jsr\s+_?lvo|section\s+\S+,\s*(code|bss|data)|incdir\s)' },

@@ -1,7 +1,7 @@
 names = ["standard-ml"]
 files = [
     "*.sml", "*.sig", "*.fun", "*.ML",
-    { glob = "*.ml", contains = '(?m)^\s*(structure|functor|signature)\s+\w+|^\s*fun\s+[\w]+\s[^>\n]*=' },
+    { glob = "*.ml", contains = '(?m)^\s*(structure|functor|signature)\s+\w+|^\s*fun\s+\w+\s[^>?~\n]*=' },
 ]
 comments = { block = [["(*", "*)"]] }
 indent = { width = 2, unit = "  " }

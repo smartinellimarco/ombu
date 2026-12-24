@@ -1,4 +1,7 @@
-files = ["*.pv", "*.pvl", "*.pcv"]
+files = [
+    "*.pv", "*.pvl", "*.pcv",
+    { glob = "*.pi", contains = '(?m)^\s*(private\s+)?(free|fun|reduc|equation|query|noninterf|process)\b' },
+]
 comments = { block = [["(*", "*)"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["(", ")"], ["\"", "\""], ["'", "'"]]
