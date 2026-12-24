@@ -58,7 +58,7 @@ module.exports = grammar({
 
     expression: $ => seq("{", optional(alias($._code, $.expression_value)), "}"),
 
-    _code: $ => repeat1(choice(/([^{}\\]|\\.)+/, seq("{", optional($._code), "}"))),
+    _code: $ => repeat1(choice(/([^{}\\]|\\(.|\r?\n))+/, seq("{", optional($._code), "}"))),
 
     // <div>, <br>
 

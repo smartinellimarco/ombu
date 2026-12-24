@@ -73,6 +73,7 @@ module.exports = grammar({
     [$.comma_expression, $.array],
     [$.dimension, $.empty_dimension],
     [$._variables, $.new_expression],
+    [$._fields, $._expression],
   ],
 
   rules: {
@@ -586,7 +587,10 @@ module.exports = grammar({
     function_expression: $ => seq("function", optional(field("name", $.identifier)), $._function_of_code),
 
     // {1, 2, ...} and {a = 1, b = "c"}
-    array: $ => seq("{", list(choice($._expression, $.rest)), "}"),
+    array: $ => seq("{", list(choice($._expression, $._fields, $.rest)), "}"),
+
+    // In a struct the last one of a branch of an #if has no comma
+    _fields: $ => prec.right(seq($.assignment_expression, repeat1($.assignment_expression))),
 
     // Names and literals
 
