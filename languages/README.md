@@ -8,7 +8,8 @@ lua/
   queries/        what its tree says: one file per kind
   tests/          files of code that say what the queries find in them
   grammar.js      what is different in the grammar of its repository, or a whole one
-  scanner.c       the scanner of a whole one
+  scanner.c       the scanner, when it isn't the one of its repository
+  scanner.h       what of its scanner the ones that inherit from it have
   patches/        what was changed in the scanner of its repository
 ```
 
@@ -56,6 +57,10 @@ module.exports = grammar(upstream, {
 ```
 
 `upstream` is read from its `src/grammar.json`, so nothing it is written with is needed.
+
+A first line of `// inherits: a,b` puts before a file the ones of `a` and `b`: what `a` exports is in
+`module.exports`, and what it defines has its name. Next to the scanner there is a `.h` with the name of
+each of those folders, which is its `scanner.h`: a dialect of C has `#include "_c.h"`.
 
 ## Queries
 

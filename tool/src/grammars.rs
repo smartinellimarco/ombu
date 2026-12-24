@@ -90,6 +90,10 @@ fn one(grammar: &Source, ours: &Path, sources: &Path, out: &Path) -> Result<()> 
         std::fs::copy(ours.join("scanner.c"), source.join("scanner.c"))?;
     }
 
+    for (header, code) in headers(ours)? {
+        std::fs::write(source.join(header), code)?;
+    }
+
     let license = match &upstream {
         Some(_) => license(&[&inside, &folder, ours])?,
         None => license(&[&root()])?,
@@ -114,11 +118,55 @@ fn from(grammar: &Source, ours: &Path) -> Result<String> {
         from += &std::fs::read_to_string(patch)?;
     }
 
-    for file in ["LICENSE", "grammar.js", "scanner.c"] {
-        from += &std::fs::read_to_string(ours.join(file)).unwrap_or_default();
+    for folder in lineage(ours)? {
+        for file in ["LICENSE", "grammar.js", "scanner.c", "scanner.h"] {
+            from += &std::fs::read_to_string(folder.join(file)).unwrap_or_default();
+        }
     }
 
     Ok(sha256(from.as_bytes()))
+}
+
+// A `grammar.js` whose first line is `// inherits: _a,_b` goes after the ones of those folders, as the
+// queries do. The folders of one, from the first it comes from to its own.
+fn lineage(ours: &Path) -> Result<Vec<PathBuf>> {
+    let code = std::fs::read_to_string(ours.join("grammar.js")).unwrap_or_default();
+    let names = code.lines().next().and_then(|line| line.strip_prefix("// inherits: "));
+    let mut folders = Vec::new();
+
+    for name in names.into_iter().flat_map(|names| names.split(',')) {
+        let parent = ours.with_file_name(name.trim());
+
+        if !parent.join("grammar.js").exists() {
+            bail!("it inherits from {name}, which has no grammar.js");
+        }
+
+        for folder in lineage(&parent)? {
+            if !folders.contains(&folder) {
+                folders.push(folder);
+            }
+        }
+    }
+
+    folders.push(ours.to_path_buf());
+
+    Ok(folders)
+}
+
+// The `scanner.h` of each folder a scanner comes from, which it includes by the name of the folder: `_c.h`.
+fn headers(ours: &Path) -> Result<Vec<(String, String)>> {
+    let mut headers = Vec::new();
+
+    for folder in lineage(ours)? {
+        let name = folder.file_name().context("a language has a folder")?.to_string_lossy();
+        let header = folder.join("scanner.h");
+
+        if header.exists() {
+            headers.push((format!("{name}.h"), std::fs::read_to_string(header)?));
+        }
+    }
+
+    Ok(headers)
 }
 
 fn fetch(upstream: &Upstream, folder: &Path, patches: &[PathBuf]) -> Result<()> {
@@ -141,14 +189,18 @@ fn fetch(upstream: &Upstream, folder: &Path, patches: &[PathBuf]) -> Result<()> 
 // `upstream`: `grammar(upstream, { ... })`. It comes from `grammar.json`, which is data, so no code of
 // theirs runs: https://tree-sitter.github.io/tree-sitter/creating-parsers/3-writing-the-grammar.html
 fn extended(source: &Path, ours: &Path, has_upstream: bool) -> Result<String> {
-    let code = std::fs::read_to_string(ours.join("grammar.js"))?;
     let file = source.join("ombu.js");
     let mut upstream = String::new();
+    let mut code = String::new();
 
     if has_upstream {
         let theirs = std::fs::read_to_string(source.join("grammar.json"))?;
 
         upstream = format!("const upstream = {{ grammar: {{ precedences: [], reserved: {{}}, ...{theirs} }} }};");
+    }
+
+    for folder in lineage(ours)? {
+        code += &std::fs::read_to_string(folder.join("grammar.js"))?;
     }
 
     std::fs::write(&file, format!("{upstream}\n{code}"))?;
