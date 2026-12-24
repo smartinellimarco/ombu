@@ -1,0 +1,11 @@
+local a =
+  if (b)
+    c
+  else if (d)
+    e
+  else
+    f
+
+local g =
+  if (b) c
+  else d

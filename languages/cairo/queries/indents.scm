@@ -6,6 +6,8 @@
   (match_block)
   (arguments)
   (parameters)
+  (type_arguments)
+  (type_parameters)
   (declaration_list)
   (field_declaration_list)
   (field_initializer_list)
@@ -31,6 +33,12 @@
   "]"
   ")"
 ] @outdent
+
+(type_arguments
+  ">" @outdent)
+
+(type_parameters
+  ">" @outdent)
 
 ; Indent the right side of assignments.
 ; The #not-same-line? predicate is required to prevent an extra indent for e.g.
@@ -145,3 +153,7 @@
 [
   (string_literal)
 ] @opaque
+
+; What is left open
+(ERROR
+  "<" @opener) @indent @extend

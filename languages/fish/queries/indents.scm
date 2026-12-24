@@ -4,6 +4,7 @@
   (begin_statement)
   (brace_expansion)
   (case_clause)
+  (command)
   (command_substitution)
   (for_statement)
   (function_definition)
@@ -36,3 +37,8 @@
     "switch"
     "while"
   ] @opener) @indent @extend
+
+; A `\` goes on in the line below
+((command
+  (escape_sequence) @_cut .) @extend
+  (#match? @_cut "^\\\\\r?\n"))

@@ -43,12 +43,6 @@
 (expression
   "}" @outdent)
 
-[
-  (await_branch)
-  (else_clause)
-  (else_if_clause)
-] @indent
-
 ; What is left open
 ; An element with no `</a>` goes on, and in an error it is only its start
 ((element
@@ -72,3 +66,18 @@
   ] @opener) @indent @extend
 
 (comment) @opaque
+
+; A block with no `{/if}` too
+([
+  (await_block
+    (_) @_last .)
+  (each_block
+    (_) @_last .)
+  (if_block
+    (_) @_last .)
+  (key_block
+    (_) @_last .)
+  (snippet_block
+    (_) @_last .)
+] @extend
+  (#not-kind-eq? @_last "block_end"))

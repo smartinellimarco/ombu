@@ -4,7 +4,6 @@
   (argumentList)
   (classBody)
   (functionLiteralExpr)
-  (ifExpr)
   (letExpr)
   (objectBody)
   (parameterList)
@@ -16,7 +15,63 @@
   "}"
 ] @outdent
 
+([
+  (ifExpr
+    ")" @_sign
+    .
+    (_) @indent)
+  (ifExpr
+    "else" @_sign
+    .
+    (_) @indent)
+] @anchor
+  (#not-same-line? @_sign @indent))
+
+([
+  (classMethod
+    "=" @anchor
+    .
+    (_) @indent)
+  (classProperty
+    "=" @anchor
+    .
+    (_) @indent)
+  (objectEntry
+    "=" @anchor
+    .
+    (_) @indent)
+  (objectMethod
+    "=" @anchor
+    .
+    (_) @indent)
+  (objectProperty
+    "=" @anchor
+    .
+    (_) @indent)
+  (typeAlias
+    "=" @anchor
+    .
+    (_) @indent)
+]
+  (#not-same-line? @anchor @indent))
+
 [
   (blockComment)
   (mlStringLiteralExpr)
 ] @opaque
+
+; What is left open
+((_
+  [
+    "="
+    "else"
+  ] @indent @extend
+  .
+  (unqualifiedAccessExpr
+    (identifier) @_nothing))
+  (#eq? @_nothing ""))
+
+(ERROR
+  (_)
+  .
+  ")" @indent @extend)
