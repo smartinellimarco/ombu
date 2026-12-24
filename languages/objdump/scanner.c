@@ -310,14 +310,24 @@ static bool scan_path(TSLexer *lexer) {
 // `operator<<`: its signs don't open nor close anything.
 static void skip_operator(TSLexer *lexer) {
   int32_t sign = lexer->lookahead;
+  bool is_angle = sign == '<' || sign == '>';
 
-  if (sign != '<' && sign != '>' && sign != '-' && sign != '+') {
+  if (!is_angle && sign != '-' && sign != '+') {
     return;
   }
 
   advance(lexer);
 
-  while (lexer->lookahead == sign || lexer->lookahead == '=' || (sign != '+' && lexer->lookahead == '>')) {
+  // `->` is the longest of them, and the `>` after it closes the name
+  if (!is_angle) {
+    if (lexer->lookahead == sign || lexer->lookahead == '=' || (sign == '-' && lexer->lookahead == '>')) {
+      advance(lexer);
+    }
+
+    return;
+  }
+
+  while (lexer->lookahead == sign || lexer->lookahead == '=' || lexer->lookahead == '>') {
     advance(lexer);
   }
 }

@@ -41,4 +41,25 @@
   (else_if_clause)
 ] @outdent
 
+; What is left open
+(ERROR
+  [
+    "#if"
+    "for"
+    "function"
+    "if"
+    "sub"
+    "try"
+    "while"
+  ] @opener) @indent @extend
+
+(ERROR
+  "for each" @opener) @indent @extend
+
+(ERROR
+  [
+    "#else"
+    "else"
+  ] @outdent)
+
 (template_string) @opaque

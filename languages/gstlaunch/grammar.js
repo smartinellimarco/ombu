@@ -8,6 +8,8 @@ module.exports = grammar(upstream, {
         seq("'", repeat(choice($.escape_sequence, alias(token.immediate(prec(1, /[^'\\]+/)), $.string_content))), "'"),
       ),
 
+    value: $ => choice(token.immediate(/[^\s"';!,][^\s";!,]*/), $.string_literal),
+
     escape_sequence: _ => token.immediate(/\\(.|\r?\n)/),
 
     // `mux. ! filesink` takes any pad.

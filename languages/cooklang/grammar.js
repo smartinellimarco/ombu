@@ -38,7 +38,7 @@ module.exports = grammar({
 
     _item_of_step: $ => choice($._text, $.ingredient, $.cookware, $.timer, $.block_comment),
 
-    _text: _ => token(choice(/[^@#~\[\-\n]+/, prec(-1, /[@#~\[\-]/))),
+    _text: _ => token(choice(/[^@#~\[\-\n]+/, /[@#~][ \t]/, prec(-1, /[@#~\[\-]/))),
 
     comment: _ => token(prec(1, /--[^\n]*/)),
 
@@ -48,6 +48,7 @@ module.exports = grammar({
 
     cookware: $ => prec.right(seq("#", optional($.modifier), $._item, optional($.preparation))),
 
+    // `~ 6` is text
     timer: $ => seq("~", choice($._item, $._amount)),
 
     // `@&` is one said before, `@@` another recipe, `@?` one that can be left out

@@ -129,12 +129,13 @@ module.exports = grammar({
     class_body: $ =>
       repeat1(seq(choice($.field, $.function_declaration, $.annotation, $.compile_if), $._end)),
 
+    // a as string = "b", and a = [] as string[]
     field: $ =>
       seq(
         repeat($._modifier),
         field("name", $._member_name),
-        optional(seq("=", field("value", $._expression))),
         optional($._as_type),
+        optional(seq("=", field("value", $._expression), optional($._as_type))),
       ),
 
     interface_declaration: $ =>

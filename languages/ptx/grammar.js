@@ -148,7 +148,9 @@ module.exports = grammar({
         "}",
       ),
 
-    source_text: _ => token(prec(-1, repeat1(choice(/[^.\s]+/, ".", /\s+/)))),
+    source_text: $ => repeat1($._source_line),
+
+    _source_line: _ => token(prec(-1, /[^\s][^\n]*/)),
 
     // Functions
 

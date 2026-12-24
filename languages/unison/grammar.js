@@ -316,7 +316,7 @@ module.exports = grammar({
 
     record_section: $ => seq("@", alias($._wordy, $.field_name)),
 
-    literal_termlink: $ => seq("termLink", choice($._reference, $.parenthesized_operator)),
+    literal_termlink: $ => seq("termLink", choice($._reference, $.operator, $.parenthesized_operator)),
 
     literal_typelink: $ => seq("typeLink", $._reference),
 

@@ -143,6 +143,17 @@
 
 )
 
+; What is left open
+(ERROR
+  [
+    "&&"
+    "+"
+    "="
+    "=>"
+    "where"
+    "||"
+  ] @indent @extend)
+
 ; Multi-line string / raw-string bodies are literal content: preserve them.
 [
   (string_literal)

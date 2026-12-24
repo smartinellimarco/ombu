@@ -8,6 +8,7 @@ module Shop
     ) -> void
 
     def map: [U] () { (T) -> U } -> Array[U]
+                                            ^ 4 eof
            | () -> Enumerator[T]
 
     interface _Named
@@ -16,6 +17,7 @@ module Shop
   end
 
   type kind = :a
+                ^ 2 eof
             | :b
 
   type row = {

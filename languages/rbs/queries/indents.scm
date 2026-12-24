@@ -28,3 +28,18 @@
   "=" @anchor
   (type
     (union_type)) @align)
+
+; What is left open
+((class_type
+  (class_name) .) @indent @extend
+  (#match? @extend "^(class|module)"))
+
+(ERROR
+  [
+    "class"
+    "interface"
+    "module"
+  ] @opener) @indent @extend
+
+(inline_type
+  (inline_class_annotation)) @indent @extend

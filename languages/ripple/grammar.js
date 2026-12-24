@@ -115,7 +115,17 @@ module.exports = grammar(upstream, {
 
     // #{ a: 1 }
     reactive_object: $ =>
-      seq("#{", list($.method_definition, $.pair, $.shorthand_property_identifier, $.spread_element), "}"),
+      seq(
+        "#{",
+        list(
+          $.method_definition,
+          $.pair,
+          $.shorthand_property_identifier,
+          $.spread_element,
+          $.unbox_expression,
+        ),
+        "}",
+      ),
 
     // Elements
 

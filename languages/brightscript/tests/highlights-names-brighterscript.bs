@@ -51,7 +51,7 @@ namespace Town.Houses
           ^^^^^ @type
         public name as string = "a"
         ^^^^^^ @keyword.storage.modifier
-                       ^^^^^^ @variable
+                       ^^^^^^ @type.builtin
                                 ^^^ @string
         private rooms = [] as Room[]
         ^^^^^^^ @keyword.storage.modifier

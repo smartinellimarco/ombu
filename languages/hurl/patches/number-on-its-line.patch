@@ -1,0 +1,16 @@
+diff --git a/src/scanner.c b/src/scanner.c
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -136,6 +136,12 @@
+       return true;
+     }
+   }
++  // In an array or an object the number can be on a line of its own.
++  if (valid_symbols[JSON_NUMBER] && !valid_symbols[BRACKETED_KEY_START]) {
++    while (lexer->lookahead == ' ' || (lexer->lookahead >= '\t' && lexer->lookahead <= '\r')) {
++      lexer->advance(lexer, true);
++    }
++  }
+   if (valid_symbols[JSON_NUMBER] &&
+       (lexer->lookahead == '-' || (lexer->lookahead >= '0' && lexer->lookahead <= '9'))) {
+     if (lexer->lookahead == '-') lexer->advance(lexer, false);

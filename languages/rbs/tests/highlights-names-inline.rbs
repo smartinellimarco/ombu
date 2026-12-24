@@ -60,5 +60,5 @@
                   ^^^^^ @constant.builtin.boolean
 #| | (Integer) -> nil
 ^^ @comment.line
-   ^ @operator
+   ^ @comment.line
                   ^^^ @type.builtin

@@ -4,5 +4,4 @@
             ^ @variable.other.member
                 ^^^^^^^^^ @constant
                            ^^^^ @constant.builtin.boolean
-                                 ^^^^ @constant.builtin.boolean
-                                     ^ @constant
+                                 ^^^^^ @constant

@@ -25,3 +25,10 @@
   (comment)
   (source_text)
 ] @opaque
+
+; What is left open
+(ERROR
+  (identifier) @opener
+  .
+  (space)
+  "," @indent @extend)

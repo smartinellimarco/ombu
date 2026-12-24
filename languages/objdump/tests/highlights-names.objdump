@@ -111,7 +111,8 @@ int count(int more) {
 
 0000000000401030 <operator->> (File Offset: 0x1030):
 ^^^^^^^^^^^^^^^^ @constant.numeric.integer
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @function
+                  ^^^^^^^^^^ @function
+                            ^ @punctuation.bracket
   401030:	00 00 
   ^^^^^^ @constant.numeric.integer
           ^^^^^ @comment

@@ -263,7 +263,7 @@ hashes = (foo#a1b2.1, ##Nat.toText, termLink Nat.+, typeLink Day)
              ^^^^^^^ @constant
                       ^^^^^^^^^^^^ @constant
                                     ^^^^^^^^ @keyword
-                                             ^^^^ @namespace
+                                             ^^^^ @operator
                                                     ^^^^^^^^ @keyword
                                                              ^^^ @type
 typed = (total : Nat)

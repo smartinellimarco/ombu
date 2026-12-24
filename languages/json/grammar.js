@@ -3,6 +3,8 @@ const list = rule => optional(seq(rule, repeat(seq(",", rule)), optional(",")));
 module.exports = grammar(upstream, {
   name: "json",
 
+  word: $ => $.name,
+
   rules: {
     // The comma of the end is of JSONC, and in a template what goes after it can be of the other language
     object: $ => seq("{", list($.pair), "}"),

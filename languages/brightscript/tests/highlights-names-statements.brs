@@ -68,9 +68,9 @@ Sub Main()
         ^^^^ @variable
             ^ @operator
              ^^^^ @attribute
-    node?.go(1)?[2]
-          ^^ @function.method
-               ^ @punctuation.bracket
+    b = node?.go(1)?[2]
+              ^^ @function.method
+                   ^ @punctuation.bracket
     rows = [{ a: 1 }
     ^^^^ @variable
               ^ @variable.other.member

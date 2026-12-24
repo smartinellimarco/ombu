@@ -112,7 +112,7 @@ module.exports = grammar({
     function_call: $ =>
       seq(field("function", choice($.identifier, $.scoped_identifier)), field("arguments", $.arguments)),
 
-    arguments: $ => seq("(", list(choice($._expression, $.ordering)), ")"),
+    arguments: $ => seq("(", list(choice($._expression, $.ordering, $.tuple)), ")"),
 
     // order(year desc)
     ordering: $ => seq($._expression, choice("asc", "desc")),
@@ -126,7 +126,8 @@ module.exports = grammar({
       ),
 
     // person.(name, age), of a selector.
-    tuple: $ => seq("(", $._expression, repeat1(seq(",", $._expression)), ")"),
+    tuple: $ => seq("(", $._selected, repeat1(seq(",", $._selected)), ")"),
+    _selected: $ => choice($._expression, $.tuple),
 
     dereference: $ =>
       prec.left(PREC.traversal, seq($._expression, "->", optional(field("name", $.identifier)))),

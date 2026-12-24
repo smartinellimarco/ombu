@@ -7,7 +7,7 @@ a name="b c" ! d name='e f' mux. ! g
                ^ @type
                  ^^^^ @variable.other.member
                      ^ @operator
-                      ^^ @variable
+                      ^^ @string
                             ^^^ @variable
                                  ^ @operator
                                    ^ @type

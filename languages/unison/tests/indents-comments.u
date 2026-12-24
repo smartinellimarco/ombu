@@ -1,0 +1,34 @@
+classify n =
+  -- below
+  if n == 0 then -- after
+    "none"
+  else if n < 10 then
+    -- below
+    "few"
+  else -- after
+    "many"
+
+structural ability Store a where
+  -- below
+  get : a
+  put : a ->{Store a} ()
+
+run store = -- after
+  handle
+    -- below
+    store put
+    store get
+  with cases -- after
+    { get -> k } -> k 1
+    { value } ->
+      -- below
+      value
+
+later = do -- after
+  first = [
+    -- below
+    1,
+    2
+  ]
+   ^ 0 eof
+  first
