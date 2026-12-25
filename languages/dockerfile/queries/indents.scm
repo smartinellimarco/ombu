@@ -20,8 +20,6 @@
 ; A heredoc says how its lines go
 (heredoc_block) @opaque
 
-; What is left open
-((ERROR
-  "[" @anchor)
-  .
-  (line_continuation) @indent @extend)
+; In a command, the shell says
+((line_continuation) @join
+  (#not-has-parent? @join "shell_command"))

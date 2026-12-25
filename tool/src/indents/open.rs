@@ -111,7 +111,8 @@ impl Indents<'_> {
     // one deeper than it.
     pub(super) fn goes_on(&self, found: &[Capture], row: usize, last: usize, at: usize) -> Option<GoesOn> {
         let is_error = self.around(last).any(|node| is_error(&node));
-        let unfinished = self.unfinished(last, at);
+        let is_joined = found.iter().any(|c| self.is_join(c, self.text_before(at)));
+        let unfinished = self.unfinished(last, at, is_joined);
         let above = self.line(self.text_before(at));
         let mut ended = false;
 
@@ -120,7 +121,7 @@ impl Indents<'_> {
                 continue;
             }
 
-            if c.name == "extend.prevent-once" {
+            if c.name == "extend.prevent-once" && !is_joined {
                 ended = true;
             }
 
@@ -152,11 +153,11 @@ impl Indents<'_> {
     }
 
     // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
-    // no width to `at`.
-    fn unfinished(&self, last: usize, at: usize) -> Option<(usize, usize)> {
+    // no width to `at`. The mark at the end of a line leaves open all it ends, unless the query says that it joins it.
+    fn unfinished(&self, last: usize, at: usize, is_joined: bool) -> Option<(usize, usize)> {
         let is_ended = last > 0 && b";{}".contains(&self.text.byte(last - 1));
 
-        if !is_ended && self.is_mark(last, self.text_before(at)) {
+        if !is_ended && !is_joined && self.is_mark(last, self.text_before(at)) {
             return Some((last, last));
         }
 
@@ -263,6 +264,10 @@ impl Indents<'_> {
             let Some(comment) = self.around(self.right(at)).find(|node| node.from() == at && is_beside(node)) else {
                 break;
             };
+
+            if self.is_mark(comment.from(), comment.to()) {
+                break;
+            }
 
             if !self.ends_its_line(&comment) {
                 return None;

@@ -11,6 +11,7 @@ python do_f() {
         h(
             1
         )
+#                                       ^ 8
     else:
         i
 }

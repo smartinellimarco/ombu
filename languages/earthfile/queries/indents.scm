@@ -29,6 +29,8 @@
   "FINALLY"
 ] @outdent
 
+(line_continuation) @join
+
 ; What is left open
 (ERROR
   [
@@ -37,25 +39,3 @@
     "TRY"
     "WAIT"
   ] @opener) @indent @extend
-
-; A `\` at the end of the text leaves nothing to read after it
-([
-  (_
-    (_) @anchor
-    .
-    (ERROR) @indent @extend)
-  (ERROR
-    (_) @anchor
-    .
-    (ERROR) @indent @extend)
-]
-  (#match? @extend "^\\s*$"))
-
-((ERROR)
-  .
-  (line_continuation) @indent @extend)
-
-((ERROR
-  (line_continuation))
-  .
-  (line_continuation) @extend.prevent-once)

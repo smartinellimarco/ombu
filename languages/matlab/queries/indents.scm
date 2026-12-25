@@ -41,6 +41,8 @@
   (otherwise_clause)
 ] @indent @extend
 
+(line_continuation) @join
+
 ; What is left open
 (ERROR
   [
@@ -57,15 +59,6 @@
     "try"
     "while"
   ] @opener) @indent @extend
-
-((ERROR)
-  .
-  (line_continuation) @indent @extend)
-
-((ERROR
-  (line_continuation))
-  .
-  (line_continuation) @extend.prevent-once)
 
 ((function_definition
   _ @_last .) @extend

@@ -6,7 +6,7 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
-use ombu::{Node, Syntax};
+use ombu::{Capture, Node, Syntax};
 use ropey::{LineType, Rope};
 
 // How far in the lines of a text go, as the `indents` query of its language says: the reference of what
@@ -30,13 +30,17 @@ pub enum Place {
 }
 
 // The levels a line is in, and what they count from when it is aligned to something. `openers` are the
-// lines that opened them, from the innermost out. `closes` is whether the line starts by closing one.
+// lines that opened them, from the innermost out. `closes` is whether the line starts by closing one. `joined` is the
+// first of the lines it is one with, as the ones that end in a `\` are, and `is_head` whether the ones joined to it go
+// two levels in.
 #[derive(Clone, Default)]
 pub struct Depth {
     pub levels: isize,
     pub aligned: Option<Aligned>,
     openers: Vec<usize>,
     closes: bool,
+    joined: Option<usize>,
+    is_head: bool,
 }
 
 // The column of an alignment, and the line that opened it.
@@ -273,6 +277,10 @@ impl<'a> Indents<'a> {
                 depth.closes = true;
             }
 
+            if c.name == "join.twice" && is_first {
+                depth.is_head = true;
+            }
+
             if !holds || depth.aligned.is_some() {
                 continue;
             }
@@ -298,12 +306,62 @@ impl<'a> Indents<'a> {
             }
         }
 
+        depth.joined = self.joined_to(&found, row);
+
+        for first in self.joined(&depth) {
+            if opened.insert(first) {
+                depth.open(first);
+            }
+
+            if self.is_head(first) {
+                depth.open(first);
+            }
+        }
+
         // What closes something aligned stays aligned.
         if depth.closes && (depth.levels > 0 || depth.aligned.is_none()) {
             depth.levels -= 1;
         }
 
         if is_aside { Place::Aside(depth) } else { Place::Code(depth) }
+    }
+
+    // The first of the lines that `row` is one with. The last of them can start by closing what another opened.
+    fn joined_to(&self, found: &[Capture], row: usize) -> Option<usize> {
+        let join = found.iter().find(|c| self.is_join(c, self.text_before(self.start(row))))?;
+        let above = self.line(join.from);
+
+        if above + 1 != row {
+            return None;
+        }
+
+        let opener = self.opened_at(above).unwrap_or(above);
+
+        Some(self.first_joined(above).or(self.first_joined(opener)).unwrap_or(opener))
+    }
+
+    // Whether it is what joins the line that ends at `end` to the one below.
+    pub(super) fn is_join(&self, c: &Capture, end: usize) -> bool {
+        c.name == "join" && c.from < end && end <= c.to
+    }
+
+    fn first_joined(&self, row: usize) -> Option<usize> {
+        match &*self.place(row) {
+            Place::Code(depth) | Place::Aside(depth) => depth.joined,
+            _ => None,
+        }
+    }
+
+    fn is_head(&self, row: usize) -> bool {
+        matches!(&*self.place(row), Place::Code(depth) | Place::Aside(depth) if depth.is_head)
+    }
+
+    // The first lines of the joined ones that a line is in: its own, and the ones of what it is in.
+    fn joined(&self, depth: &Depth) -> Vec<usize> {
+        let last = depth.aligned.map(|aligned| aligned.opener);
+        let openers = depth.openers.iter().filter_map(|&opener| self.first_joined(opener));
+
+        depth.joined.into_iter().chain(openers).filter(|&first| last.is_none_or(|last| first > last)).collect()
     }
 
     // The first column of the text a node is in, which starts the line `row`: the one of the file, or for a text inside

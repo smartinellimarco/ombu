@@ -159,6 +159,8 @@ A line is as many levels in as there are lines above it where a node that holds 
 | `anchor` | where an `align` aligns, and where an `indent` opens when it isn't on its own first line |
 | `margin` | a line that starts with it goes in the first column of its text, as a `#if` of C: the one of the file, or of the first line of what is inside of another language |
 | `aside` | a line that starts with it goes as far from the code as the last one is, or in the first column if that one does, and the ones below don't count from where it is, unless it is an `outdent` too, whole levels in |
+| `join` | it makes one line of its own and the one below, as a `\` at the end does: all the ones after the first go one level in from it |
+| `join.twice` | the ones joined to a line that starts with it go two levels in, so that they aren't where its body goes |
 | `opener` | in an error, the piece that opens what the match says, until one closes it |
 | `indent.none` | with an `opener`, that the bracket opens nothing |
 | `opaque` | its lines are text, as those of a long string or of a block comment: they stay as they are |
