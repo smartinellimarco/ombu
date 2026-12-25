@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
@@ -21,3 +22,12 @@
   (heredoc_content)
   (pod)
 ] @opaque
+
+; What has no `;` yet goes on below
+(expression_statement) @indent @extend
+
+(ERROR
+  [
+    "and"
+    "or"
+  ] @indent @extend .)

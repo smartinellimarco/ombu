@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; From nvim-treesitter (Apache-2.0).
 
 [
@@ -7,6 +8,7 @@
   (class_expression)
   (default_statement)
   (enum_declaration)
+  (return)
   (switch_statement)
   (table)
 ] @indent
@@ -152,11 +154,9 @@
 
 (ERROR
   [
-    "&&"
     ":"
     "="
     "?"
     "do"
     "else"
-    "||"
   ] @indent @extend)

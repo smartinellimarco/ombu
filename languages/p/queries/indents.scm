@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (fun_call_expr)
   (fun_call_stmt)

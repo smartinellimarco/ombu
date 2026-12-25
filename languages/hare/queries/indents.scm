@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
@@ -15,9 +16,6 @@
 ] @outdent
 
 (raw_string) @opaque
-
-(function_declaration
-  "(" @anchor) @indent
 
 ; The cases of a switch are at its level
 (case) @indent @extend

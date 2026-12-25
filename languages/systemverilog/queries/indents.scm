@@ -1,19 +1,21 @@
+; inherits: _semicolon
 [
-  (seq_block)
-  (par_block)
-  (generate_block)
+  (case_statement)
   (checker_declaration)
   (class_declaration)
   (clocking_declaration)
   (config_declaration)
+  (continuous_assign)
   (covergroup_declaration)
+  (function_body_declaration)
+  (generate_block)
+  (generate_region)
   (interface_class_declaration)
+  (par_block)
   (property_declaration)
+  (seq_block)
   (sequence_declaration)
   (specify_block)
-  (case_statement)
-  (function_body_declaration)
-  (generate_region)
   (task_body_declaration)
 ] @indent
 

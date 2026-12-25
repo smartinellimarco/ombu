@@ -17,7 +17,6 @@ class A<T>
             o);
 
         return
-              ^ 8 eof
             p
             || q;
     }

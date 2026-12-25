@@ -1,6 +1,9 @@
+; inherits: _semicolon
 [
   (case_statement)
+  (expression_statement)
   (return_statement)
+  (variable_declaration)
 ] @indent
 
 (comment) @opaque

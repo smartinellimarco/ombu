@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (attribute_args)
   (protocol_declaration)

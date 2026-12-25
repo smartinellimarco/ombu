@@ -5,7 +5,6 @@ impl<T: A, const N: u8> Trait<T>
     type Of<'a>
         = Other<'a>
     where
-//       ^ 4 eof
         T: 'a;
 
     const LONG: &'static str =
@@ -42,7 +41,6 @@ impl<T: A, const N: u8> Trait<T>
         }
         match x {
             Some(y)
-//                 ^ 12 eof
                 if y > 1 =>
             {
                 y

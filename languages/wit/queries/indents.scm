@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; From Helix (MPL-2.0).
 
 [

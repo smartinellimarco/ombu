@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (call)
   (expression_list)

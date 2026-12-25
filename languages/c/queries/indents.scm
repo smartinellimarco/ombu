@@ -176,6 +176,39 @@
 ] @indent.always
   (#match? @indent.always "\\\\\r?\n"))
 
+; What has no `;` yet goes on below, and a macro can have none
+([
+  (case_statement
+    (_) @indent @extend .)
+  (compound_statement
+    (_) @indent @extend .)
+  (declaration
+    (init_declarator) @indent @extend .)
+  (expression_statement) @indent @extend
+  (return_statement) @indent @extend
+]
+  (#not-match? @extend "[:;{}]\\s*$|^(#|//|/[*]|\\[|[A-Z_][A-Z0-9_]*(\\(|$)|\\s*$)"))
+
+; A string goes on below where it starts
+([
+  (assignment_expression
+    right: [
+      (concatenated_string)
+      (string_literal)
+    ] @anchor)
+  (init_declarator
+    value: [
+      (concatenated_string)
+      (string_literal)
+    ] @anchor)
+  (return_statement
+    [
+      (concatenated_string)
+      (string_literal)
+    ] @anchor)
+] @align.always @extend
+  (#not-match? @extend ";\\s*$"))
+
 ; What is left open
 ([
   (compound_statement

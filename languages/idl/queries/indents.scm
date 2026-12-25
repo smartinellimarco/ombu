@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; The brace can be in a line of its own, and an annotation above it
 (_
   "{" @anchor) @indent

@@ -61,7 +61,6 @@ public class A : B<C>,
             || z;
 
         return
-              ^ 8 eof
             a
             ?? b;
 

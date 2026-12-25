@@ -1,3 +1,9 @@
+; inherits: _semicolon
+[
+  (expression_statement)
+  (return_statement)
+] @indent
+
 ; A body without braces
 ([
   (do_statement

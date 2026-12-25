@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (assignment_statement)
   (constant_declaration)

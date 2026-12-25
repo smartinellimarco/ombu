@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 (switch_block_statement_group) @indent
@@ -144,19 +145,6 @@
     "do"
     "else"
   ] @indent @extend)
-
-((ERROR
-  (_) @_left
-  .
-  [
-    "&&"
-    "*"
-    "+"
-    "-"
-    "/"
-    "||"
-  ] @indent @extend)
-  (#not-first-on-line? @_left))
 
 ; Nothing ended the statement
 (ERROR

@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (directive)
   (if_directive)

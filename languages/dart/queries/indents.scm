@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; As `dart format` writes it, by dart_style's `Indent`: each expression that goes on below goes two levels in, apart from
 ; the others and from what brackets open, and a block or a cascade goes one.
 ; https://github.com/dart-lang/dart_style/blob/main/lib/src/back_end/code_writer.dart
@@ -374,7 +375,7 @@
     "=>"
     "?"
     (label)
-  ] @indent.always.twice @extend)
+  ] @indent.twice @extend)
 
 ; An operand below a sign has the next one under it, and one that is cut in lines already goes in
 ((ERROR
@@ -451,3 +452,58 @@
   (comment)
   (string_literal)
 ] @opaque
+
+; What has no `;` yet goes on below, two levels in when it is an expression
+((ERROR
+  [
+    ";"
+    "{"
+    "}"
+  ] @_before
+  .
+  (_) @indent.twice)
+  (#one-line? @indent.twice)
+  (#not-match? @indent.twice "[({\\[]\\s*$|^(case|const|default|final|late|var)$")
+  (#not-kind-eq? @indent.twice
+    "comment" "constructor_signature" "identifier" "method_signature" "switch_statement_case"
+    "type_identifier"))
+
+((ERROR
+  [
+    ";"
+    "{"
+    "}"
+  ] @_before
+  .
+  (_) @indent.twice
+  .
+  [
+    "."
+    "="
+  ])
+  (#kind-eq? @indent.twice "identifier" "type_identifier"))
+
+((ERROR
+  "return" @_before
+  .
+  (_) @indent.twice)
+  (#same-line? @_before @indent.twice))
+
+((ERROR
+  (initialized_variable_definition
+    "=" @_before
+    value: (_) @indent.twice @extend .))
+  (#same-line? @_before @indent.twice)
+  (#not-match? @extend "[({\\[]\\s*$"))
+
+((declaration
+  [
+    (constant_constructor_signature)
+    (constructor_signature)
+    (factory_constructor_signature)
+  ] @indent @extend .)
+  (#not-match? @extend "[;}]\\s*$"))
+
+((class_definition
+  ";" @_end) @indent.twice @extend
+  (#eq? @_end ""))

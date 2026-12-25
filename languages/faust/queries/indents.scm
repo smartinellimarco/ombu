@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (bargraph)
   (ffunction)

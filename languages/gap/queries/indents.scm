@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (atomic_function)
   (atomic_statement)

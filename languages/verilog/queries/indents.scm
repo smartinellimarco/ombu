@@ -1,2 +1,2 @@
-; inherits: systemverilog
+; inherits: _semicolon,systemverilog
 

@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (assembly_statement)
   (block_statement)
@@ -8,22 +9,10 @@
   (yul_function_call)
 ] @indent
 
-(call_expression
-  "(" @anchor) @indent
-
-(emit_statement
-  "(" @anchor) @indent
-
 (call_argument
   "{") @indent
 
 (function_definition
-  "(" @anchor) @indent
-
-(constructor_definition
-  "(" @anchor) @indent
-
-(modifier_definition
   "(" @anchor) @indent
 
 (return_type_definition) @indent
@@ -150,25 +139,6 @@
     "is"
     "return"
   ] @indent @extend)
-
-((ERROR
-  (_) @_first
-  .
-  [
-    "!="
-    "&&"
-    "*"
-    "+"
-    "-"
-    "/"
-    "<"
-    "<="
-    "=="
-    ">"
-    ">="
-    "||"
-  ] @indent @extend)
-  (#not-first-on-line? @_first))
 
 (ERROR
   [

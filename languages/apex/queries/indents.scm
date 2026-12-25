@@ -1,4 +1,6 @@
-; inherits: _soql,_sosl
+; inherits: _semicolon,_soql,_sosl
+(return_statement) @indent
+
 
 (block) @indent
 
@@ -6,9 +8,6 @@
 (trigger_declaration
   body: (trigger_body
     (block) @align @indent.always)) @anchor
-
-(trigger_declaration
-  "(" @anchor) @indent
 
 (annotation_argument_list
   ")" @outdent)
@@ -37,6 +36,8 @@
 
 ((binary_expression) @indent
   (#not-has-ancestor? @indent "parenthesized_expression"))
+
+(ternary_expression) @indent
 
 ; A body of one statement, without braces
 (if_statement
@@ -109,20 +110,6 @@
     "WHERE"
     "do"
     "else"
-  ] @indent @extend)
-
-; a ||
-;     b ||
-(ERROR
-  (_) @anchor
-  .
-  [
-    "&&"
-    "*"
-    "+"
-    "-"
-    "/"
-    "||"
   ] @indent @extend)
 
 ; Nothing ended the statement

@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (enum_decl)
   (rpc_decl)

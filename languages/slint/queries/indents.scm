@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
@@ -13,6 +14,3 @@
   (block_comment)
   (string_value)
 ] @opaque
-
-(function_definition
-  "(" @anchor) @indent

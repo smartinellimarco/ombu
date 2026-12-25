@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; a
 ;   .b()
 ;   .c()
@@ -47,6 +48,11 @@
 ((function_declaration
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "block"))
+
+; What has no `;` yet goes on below
+((block
+  (_) @indent @extend .)
+  (#not-match? @extend "[:;}]\\s*$|^(@|//|/[*])"))
 
 ; What is left open
 (ERROR

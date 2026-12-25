@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (asm_block)
   (block)

@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
@@ -136,6 +137,14 @@
     (return_statement)
   ] .) @extend.prevent-once
 
+; A call reads as a type and its parameters until it has its `;`
+(ERROR
+  "=" @opener
+  .
+  (type)
+  .
+  (parameters) .) @indent @extend
+
 ; What is left open
 (ERROR
   [
@@ -145,11 +154,7 @@
     (finally)
     (synchronized)
     (try)
-    "&&"
-    "+"
     "="
-    "||"
-    "~"
   ] @indent @extend)
 
 (ERROR

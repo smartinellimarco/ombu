@@ -1,1 +1,1 @@
-; inherits: wesl
+; inherits: _semicolon,wesl

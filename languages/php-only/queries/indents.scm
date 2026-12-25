@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
@@ -188,30 +189,6 @@
     "extends"
     "implements"
   ] @indent @extend)
-
-; An operand that starts its line has the next one under it
-((ERROR
-  _ @_before
-  .
-  (_) @anchor
-  .
-  [
-    "&&"
-    "."
-    "||"
-  ] @indent @extend)
-  (#same-line? @_before @anchor))
-
-((ERROR
-  .
-  (_) @_first
-  .
-  [
-    "&&"
-    "."
-    "||"
-  ] @indent @extend) @_error
-  (#same-line? @_error @_first))
 
 (ERROR
   [

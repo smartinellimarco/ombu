@@ -208,6 +208,8 @@ the last section of its query:
 
 The first are words that open until the error ends, and the second signs that open only when they are the last thing.
 
+A language whose statements end in a `;` inherits `_semicolon`, where one that has none yet goes on below.
+
 `../tool/src/indents` is these rules in code.
 
 ### folds, textobjects and tags

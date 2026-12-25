@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (array)
   (attribute_modifier)
@@ -221,30 +222,6 @@
     "return"
   ] @indent @extend)
 
-; An operand that starts its line has the next one under it
-((ERROR
-  _ @_before
-  .
-  (_) @anchor
-  .
-  [
-    "&&"
-    "."
-    "||"
-  ] @indent @extend)
-  (#same-line? @_before @anchor))
-
-((ERROR
-  .
-  _ @anchor
-  .
-  [
-    "&&"
-    "."
-    "||"
-  ] @indent @extend) @_error
-  (#same-line? @_error @anchor))
-
 (ERROR
   (xhp_open) @opener) @indent @extend
 
@@ -252,3 +229,15 @@
   "<" @opener
   .
   (xhp_identifier)) @indent @extend
+
+; class A⏎ extends B
+(ERROR
+  [
+    "class"
+    "interface"
+    "trait"
+  ] @opener
+  .
+  (identifier)
+  .
+  (type_parameters)? .) @indent @extend

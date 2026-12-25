@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; From Helix (MPL-2.0).
 
 [
@@ -13,18 +14,15 @@
 
 (block_comment) @opaque
 
+; What has no `;` yet goes on below
+((block
+  (_) @indent @extend .)
+  (#not-match? @extend "[;}]\\s*$|^(#|//|/[*])"))
+
 ; What is left open
 (ERROR
   [
-    "&"
-    "*"
-    "+"
-    "-"
-    "<"
     "="
     "=>"
-    ">"
     "|"
-    "||"
-    (binary_operator)
   ] @indent @extend .)

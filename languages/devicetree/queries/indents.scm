@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; From nvim-treesitter (Apache-2.0).
 
 (node

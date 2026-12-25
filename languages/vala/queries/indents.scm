@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (array_creation_expression)
   (class_declaration)

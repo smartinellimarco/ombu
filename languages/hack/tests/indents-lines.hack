@@ -4,7 +4,6 @@ type A =
   shape();
 
 final class B
-             ^ 0 eof
   extends C
   implements
     D,

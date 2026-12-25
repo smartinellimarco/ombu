@@ -1,3 +1,4 @@
+; inherits: _semicolon
 ; From nvim-treesitter (Apache-2.0).
 
 [
@@ -7,6 +8,7 @@
   (ct_if_stmt)
   (ct_switch_stmt)
   (declaration)
+  (return_stmt)
 ] @indent
 
 [

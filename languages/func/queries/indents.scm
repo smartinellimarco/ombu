@@ -1,3 +1,4 @@
+; inherits: _semicolon
 [
   (asm_function_body)
   (const_var_declarations)

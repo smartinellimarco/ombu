@@ -1,3 +1,4 @@
+; inherits: _semicolon
 (call_expression) @indent
 
 ; A body without braces

@@ -23,9 +23,7 @@ mixin G
 }
 
 class J extends K
-                 ^ 0 eof
     with G
-          ^ 0 eof
     implements L, M {
   J(this.b)
     : c = b,
@@ -105,6 +103,8 @@ void p(
     ..ae()
     ..af = ag;
   final ah = ai()
+                 ^ 4
+                 ^ 6 eof
     ..aj();
   ak(
     al:
