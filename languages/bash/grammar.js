@@ -76,6 +76,7 @@ module.exports = grammar({
     $._heredoc_body_start,
     $._heredoc_text,
     $.heredoc_end,
+    $._heredoc_end_with_tabs,
     /\n/,
     $._continued_end,
     $._recovering,
@@ -283,8 +284,13 @@ module.exports = grammar({
         $.heredoc_start,
       ),
 
-    // It starts where its line ends, whatever the line goes on with after `<<EOF`
-    heredoc_body: $ => seq($._heredoc_body_start, optional($.heredoc_content), $.heredoc_end),
+    // It starts where its line ends, whatever the line goes on with after `<<EOF`. The one of a `<<-` is indented
+    heredoc_body: $ =>
+      seq(
+        $._heredoc_body_start,
+        optional($.heredoc_content),
+        choice($.heredoc_end, field("indented", alias($._heredoc_end_with_tabs, $.heredoc_end))),
+      ),
 
     heredoc_content: $ => repeat1(choice($._heredoc_text, $._expansion)),
 
@@ -443,11 +449,13 @@ module.exports = grammar({
     string: $ =>
       seq(
         choice('"', '$"'),
-        repeat(choice($.string_content, $._expansion, alias($._string_dollar, $.string_content))),
+        repeat(choice($.string_content, $.escape_sequence, $._expansion, alias($._string_dollar, $.string_content))),
         token.immediate('"'),
       ),
 
-    string_content: _ => token.immediate(/([^"`$\\]|\\(.|\r?\n))+/),
+    string_content: _ => token.immediate(/([^"`$\\]|\\[^"`$\\\r\n])+/),
+
+    escape_sequence: _ => token.immediate(/\\(["`$\\]|\r?\n)/),
 
     // Expansions
     _expansion: $ =>

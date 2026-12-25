@@ -69,7 +69,9 @@ RUN --mount=type=bind,target=$HOME/a,readonly set -eux; \
        ^^^ @string
   echo "\"#"; \
   ^^^^ @function.builtin
-       ^^^^^ @string
+       ^ @string
+        ^^ @constant.character.escape
+          ^^ @string
   cat <<< $A
   ^^^ @function
       ^^^ @operator

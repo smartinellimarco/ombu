@@ -7,7 +7,7 @@
   (command)
   (command_substitution)
   (compound_statement)
-  (function_definition)
+  (declaration_command)
   (process_substitution)
   (subshell)
   (if_statement)
@@ -16,6 +16,7 @@
   (case_statement)
   (case_item)
   (pipeline)
+  (unset_command)
 ] @indent
 
 [
@@ -30,23 +31,34 @@
   "esac"
 ] @outdent
 
-; `a &&` goes on below, and what an `elif` asks is already in its `if`
-((list) @indent
-  (#not-has-parent? @indent "elif_clause" "list"))
+; `a &&` goes on below, and what an `elif` asks is already in its `if`. A function defined below a `||` stays where it is
+((list
+  (_) @_last .) @indent
+  (#not-has-parent? @indent "elif_clause" "list")
+  (#not-kind-eq? @_last "function_definition"))
 
 ; What is quoted is as it is
 [
   (ansi_c_string)
-  (heredoc_body)
+  (heredoc_content)
   (raw_string)
   (string)
 ] @opaque
 
 ; The lines of a heredoc start at the margin, as the word that ends it
-[
-  (heredoc_content)
-  (heredoc_end)
-] @margin
+(heredoc_body
+  !indented
+  [
+    (heredoc_content)
+    (heredoc_end)
+  ] @margin)
+
+; The ones of a `<<-` are in what opens it
+(_
+  (_) @anchor
+  .
+  (heredoc_body
+    indented: (heredoc_end) @outdent) @indent)
 
 ; What is left open
 (ERROR

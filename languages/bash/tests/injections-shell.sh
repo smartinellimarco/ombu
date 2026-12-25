@@ -28,3 +28,9 @@ select 1
 ^^^^^^^^ @sql
 SQL
 ^^^ @bash
+alias a="awk '\$4==\"Z\"' b"
+^^^^^^^^^^^^^^ @bash
+               ^^^^ @awk
+                    ^^ @awk
+                       ^ @awk
+                        ^^^^ @bash

@@ -168,3 +168,7 @@
   (expansion)
   (simple_expansion)
 ] @injection.word
+
+; \$ is a $ of what the string has
+(string
+  (escape_sequence) @injection.escape)
