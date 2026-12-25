@@ -54,6 +54,12 @@
 
 (guard_statement
   "guard" @anchor
+  "="
+  .
+  (_) @indent @extend)
+
+(guard_statement
+  "guard" @anchor
   "," @indent @extend)
 
 (guard_statement
@@ -65,6 +71,12 @@
 
 (if_statement
   "if" @anchor
+  "="
+  .
+  (_) @indent @extend)
+
+(if_statement
+  "if" @anchor
   "," @indent @extend)
 
 (if_statement
@@ -73,6 +85,12 @@
 (while_statement
   "while" @anchor
   condition: (_) @indent @extend)
+
+(while_statement
+  "while" @anchor
+  "="
+  .
+  (_) @indent @extend)
 
 (while_statement
   "while" @anchor
@@ -93,7 +111,12 @@
   "protocol" @anchor
   (inheritance_specifier) @indent)
 
-[
+(ternary_expression) @indent
+
+; a =
+;   b
+;   && c
+([
   (additive_expression)
   (as_expression)
   (bitwise_operation)
@@ -106,8 +129,27 @@
   (multiplicative_expression)
   (nil_coalescing_expression)
   (range_expression)
-  (ternary_expression)
 ] @indent
+  (#not-has-parent? @indent "assignment" "property_declaration" "tuple_expression"))
+
+([
+  (additive_expression)
+  (as_expression)
+  (bitwise_operation)
+  (check_expression)
+  (comparison_expression)
+  (conjunction_expression)
+  (disjunction_expression)
+  (equality_expression)
+  (infix_expression)
+  (multiplicative_expression)
+  (nil_coalescing_expression)
+  (range_expression)
+] @indent
+  (#not-first-on-line? @indent))
+
+; Some have them with the code and some in the first column
+(directive) @aside
 
 ; a:
 ;   b
@@ -123,22 +165,50 @@
   (#not-same-line? @anchor @indent))
 
 ((parameter
-  ":" @anchor
+  ":" @_sign
   .
   [
     (comment)
     (multiline_comment)
   ]*
   .
-  (_) @indent)
-  (#not-same-line? @anchor @indent))
+  (_) @_first) @indent
+  (#not-same-line? @_sign @_first))
 
 ((value_argument
-  name: (_) @anchor
-  value: (_) @indent)
-  (#not-same-line? @anchor @indent))
+  name: (_) @_name
+  value: (_) @_value) @indent
+  (#not-same-line? @_name @_value))
 
-; A chain that goes on in the next line
+; func a()
+;   -> B
+(function_declaration
+  "func" @anchor
+  (throws) @indent)
+
+((function_declaration
+  "func" @anchor
+  "->" @indent @_arrow
+  .
+  (_) @indent)
+  (#first-on-line? @_arrow))
+
+(init_declaration
+  "init" @anchor
+  (throws) @indent)
+
+; var a:
+;   B
+((property_declaration
+  (value_binding_pattern) @anchor
+  (type_annotation
+    ":" @_sign
+    .
+    (_) @_type)) @indent
+  (#not-same-line? @_sign @_type))
+
+; a.b
+;   .c()
 ([
   (navigation_expression
     target: (_) @_object
@@ -159,12 +229,49 @@
   (navigation_expression
     target: (call_expression
       (call_suffix
-        (value_arguments
-          ")" @_end)
+        [
+          (lambda_literal
+            "}" @_end)
+          (value_arguments
+            ")" @_end)
+        ]
         .))
     suffix: (navigation_suffix
       "." @_dot))) @indent
-  (#not-same-line? @_end @_dot))
+  (#not-same-line? @_end @_dot)
+  (#not-first-on-line? @_end))
+
+;   .c()
+;   .d()
+((call_expression
+  .
+  (navigation_expression
+    target: (call_expression
+      .
+      (navigation_expression
+        suffix: (navigation_suffix
+          "." @anchor)))
+    suffix: (navigation_suffix
+      "." @_dot))) @align
+  (#first-on-line? @anchor)
+  (#first-on-line? @_dot))
+
+; a {
+; }
+; .b()
+((call_expression
+  .
+  (navigation_expression
+    target: (call_expression
+      (call_suffix
+        [
+          (lambda_literal
+            "}" @anchor)
+          (value_arguments
+            ")" @anchor)
+        ]
+        .)))) @align
+  (#first-on-line? @anchor))
 
 ((assignment
   "=" @_sign
