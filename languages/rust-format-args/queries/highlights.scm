@@ -18,7 +18,6 @@
 
 [
   (align)
-  (fill)
   (sign)
   "*"
   "#"

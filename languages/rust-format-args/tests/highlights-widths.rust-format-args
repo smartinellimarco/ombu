@@ -1,0 +1,13 @@
+{:5} {:-<5} {:>+08.3} {x:#?} {0:1$}
+  ^ @constant.numeric.integer
+       ^^ @operator
+         ^ @constant.numeric.integer
+              ^^ @operator
+                ^^ @constant.numeric.integer
+                   ^ @constant.numeric.integer
+                       ^ @variable
+                         ^ @operator
+                          ^ @type
+                              ^ @constant.numeric.integer
+                                ^ @constant.numeric.integer
+                                 ^ @operator
