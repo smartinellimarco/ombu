@@ -20,6 +20,7 @@ enum Test {
     HeldBy(Vec<String>),
     BreaksIn(Vec<String>),
     BreaksFirstIn(Vec<String>),
+    NextTo(u32),
     SameLine(u32),
     OneLine,
     FirstOnLine,
@@ -213,6 +214,7 @@ impl Filter {
             ("held-by?", kinds) => Test::HeldBy(strings(name, kinds)?),
             ("breaks-in?", kinds) => Test::BreaksIn(strings(name, kinds)?),
             ("breaks-first-in?", kinds) => Test::BreaksFirstIn(strings(name, kinds)?),
+            ("next-to?", [QueryPredicateArg::Capture(other)]) => Test::NextTo(*other),
             ("same-line?", [QueryPredicateArg::Capture(other)]) => Test::SameLine(*other),
             ("one-line?", []) => Test::OneLine,
             ("outermost?", []) => Test::Outermost,
@@ -248,6 +250,12 @@ impl Test {
                 edge.any(|it| is_asked(it) && has_break(it, text))
             }
             Test::BreaksFirstIn(kinds) => first_break(node, text).is_some_and(|holder| is(holder, kinds)),
+            Test::NextTo(other) => {
+                let Some(other) = found.iter().find(|f| f.capture == *other) else { return false };
+                let between = node.end_byte()..other.node.start_byte();
+
+                between.start <= between.end && text.slice(between).chars().all(char::is_whitespace)
+            }
             Test::SameLine(other) => {
                 let Some(other) = found.iter().find(|f| f.capture == *other) else { return false };
 
