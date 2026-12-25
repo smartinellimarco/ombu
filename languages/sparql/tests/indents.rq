@@ -1,5 +1,7 @@
 SELECT ?name
   ?email
+  (count(?a) AS ?b)
+                   ^ 2
 WHERE {
   ?person a foaf:Person ;
     foaf:name ?name ,
@@ -20,6 +22,8 @@ WHERE {
     (3 4)
   }
 }
+GROUP BY
+  ?name
 ORDER BY ?name
 
 CONSTRUCT WHERE {

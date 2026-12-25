@@ -7,8 +7,10 @@
   (build_in_function)
   (data_block)
   (expression_list)
+  (group_clause)
   (named_subquery)
   (object_list)
+  (order_clause)
   (quads_not_triples)
   (regex_expression)
   (select_clause)
@@ -20,6 +22,17 @@
 
 (construct_query
   "{") @indent
+
+; Each thing asked on a line of its own
+((select_clause) @extend
+  (#not-one-line? @extend))
+
+; What is left open
+(ERROR
+  [
+    "DISTINCT"
+    "SELECT"
+  ] @indent @extend .)
 
 (string) @opaque
 
