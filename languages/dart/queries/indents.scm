@@ -347,9 +347,20 @@
     "if"
     "switch"
     "while"
+  ]
+  .
+  "(" @opener) @indent.twice @extend
+
+(ERROR
+  [
+    "for"
+    "if"
+    "switch"
+    "while"
   ] @opener
   .
-  "(") @indent @extend
+  "("
+  ")" @indent @extend)
 
 (ERROR
   [
@@ -365,16 +376,76 @@
     (label)
   ] @indent.always.twice @extend)
 
+; An operand below a sign has the next one under it, and one that is cut in lines already goes in
 ((ERROR
   (_) @_left
   .
   [
+    "&"
     "??"
+    "^"
+    "|"
     (additive_operator)
+    (equality_operator)
     (logical_and_operator)
     (logical_or_operator)
-  ] @indent.always.twice @extend)
-  (#not-first-on-line? @_left))
+    (multiplicative_operator)
+    (relational_operator)
+    (shift_operator)
+  ] @indent.twice @extend)
+  (#not-first-on-line? @_left)
+  (#not-breaks-in? @_left))
+
+((ERROR
+  [
+    "("
+    ","
+    "["
+  ]
+  .
+  (_) @_left
+  .
+  [
+    "&"
+    "??"
+    "^"
+    "|"
+    (additive_operator)
+    (equality_operator)
+    (logical_and_operator)
+    (logical_or_operator)
+    (multiplicative_operator)
+    (relational_operator)
+    (shift_operator)
+  ] @indent.twice @extend)
+  (#first-on-line? @_left)
+  (#not-breaks-in? @_left))
+
+((ERROR
+  .
+  _ @indent.twice @extend
+  .)
+  (#kind-eq? @indent.twice
+    "!=" "%" "&" "&&" "*" "/" "<" "<=" "==" ">" ">=" "??" "^" "|" "||" "additive_operator" "equality_operator"
+    "logical_and_operator" "logical_or_operator" "multiplicative_operator" "relational_operator" "shift_operator" "~/"))
+
+((ERROR
+  (_) @_left
+  .
+  [
+    "&"
+    "??"
+    "^"
+    "|"
+    (additive_operator)
+    (equality_operator)
+    (logical_and_operator)
+    (logical_or_operator)
+    (multiplicative_operator)
+    (relational_operator)
+    (shift_operator)
+  ] @extend)
+  (#breaks-in? @_left))
 
 [
   (comment)

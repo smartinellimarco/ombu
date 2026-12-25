@@ -60,9 +60,7 @@ void p(
 }) {
   final s =
       t ??
-          ^ 2 eof
       u == null &&
-                  ^ 2 eof
           v;
   final w =
       x
@@ -78,20 +76,17 @@ void p(
       : gg;
   hh = ii &&
       jj &&
-           ^ 10 eof
       kk;
   if (ll &&
-           ^ 4 eof
       (mm ||
-            ^ 6 eof
           nn)) {
     oo();
   }
   if (pp?.qq(
-             ^ 4 eof
+             ^ 6 eof
         rr,
       ) ??
-          ^ 12 eof
+          ^ 8 eof
       false) {
     ss();
   }
@@ -123,7 +118,6 @@ void p(
     ax,
   ) as ay;
   while (az &&
-              ^ 8 eof
       ba)
     bb();
   return switch (bc) {

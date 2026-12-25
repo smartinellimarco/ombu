@@ -20,7 +20,7 @@ pub(super) struct GoesOn {
 
 struct Bracket {
     from: usize,
-    is_closed: bool,
+    closer: Option<usize>,
     is_brace: bool,
 }
 
@@ -41,7 +41,7 @@ impl Indents<'_> {
         let brackets: Vec<Bracket> = errors.iter().flat_map(|error| self.brackets(error, at)).collect();
         let openers: HashMap<usize, usize> =
             found.iter().filter(|c| c.name == "opener").map(|c| (c.group, c.from)).collect();
-        let is_closed = |from: usize| brackets.iter().any(|it| it.from == from && it.is_closed);
+        let is_closed = |from: usize| brackets.iter().any(|it| it.from == from && it.closer.is_some());
 
         found.retain(|c| openers.get(&c.group).is_none_or(|opener| !is_closed(*opener)));
 
@@ -54,7 +54,7 @@ impl Indents<'_> {
         };
         let mut closes = false;
 
-        for bracket in brackets.iter().filter(|it| !it.is_closed && !self.says("opener", it.from)) {
+        for bracket in brackets.iter().filter(|it| it.closer.is_none() && !self.says("opener", it.from)) {
             add("indent", bracket.from);
             closes = closes || errors.iter().any(|error| self.closes_at(error, at));
         }
@@ -67,7 +67,7 @@ impl Indents<'_> {
     // The body that an `if (a)` or an `else` was waiting for is the `{` after it.
     fn drop_what_a_brace_has(&self, found: &mut Vec<Capture>, error: &Node, at: usize) {
         let braces: Vec<usize> =
-            self.brackets(error, at).iter().filter(|it| it.is_brace && !it.is_closed).map(|it| it.from).collect();
+            self.brackets(error, at).iter().filter(|it| it.is_brace && it.closer.is_none()).map(|it| it.from).collect();
         let waits = |c: &Capture| c.from >= error.from() && braces.contains(&self.text_after(c.to));
         let waiting: Vec<usize> = found.iter().filter(|c| c.name == "extend" && waits(c)).map(|c| c.group).collect();
 
@@ -165,7 +165,7 @@ impl Indents<'_> {
         for node in self.around(last) {
             let brackets = if is_error(&node) { self.brackets(&node, at) } else { Vec::new() };
 
-            if let Some(opener) = brackets.iter().rfind(|it| !it.is_closed) {
+            if let Some(opener) = brackets.iter().rfind(|it| it.closer.is_none()) {
                 return Some((opener.from, last));
             }
 
@@ -203,7 +203,10 @@ impl Indents<'_> {
             return false;
         }
 
-        !self.around(c.to).any(|node| node.own_children().pop().is_some_and(is_closer))
+        let is_in = |it: Bracket| it.from < c.from && it.closer.is_some_and(|closer| c.to <= closer);
+        let is_closed = |node: Node| is_error(&node) && self.brackets(&node, last).into_iter().any(is_in);
+
+        !self.around(c.to).any(|node| node.own_children().pop().is_some_and(is_closer) || is_closed(node))
     }
 
     fn is_between_brackets(&self, c: &Capture) -> bool {
@@ -220,11 +223,11 @@ impl Indents<'_> {
 
         for (i, (from, said)) in pieces.iter().enumerate() {
             if is_opener(said) || said == "<" && waits_for_more(&pieces[i..]) {
-                brackets.push(Bracket { from: *from, is_closed: false, is_brace: said.ends_with('{') });
+                brackets.push(Bracket { from: *from, closer: None, is_brace: said.ends_with('{') });
             } else if is_closer(said)
-                && let Some(opener) = brackets.iter_mut().rfind(|it| !it.is_closed)
+                && let Some(opener) = brackets.iter_mut().rfind(|it| it.closer.is_none())
             {
-                opener.is_closed = true;
+                opener.closer = Some(*from);
             }
         }
 

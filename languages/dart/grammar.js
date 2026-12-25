@@ -24,6 +24,9 @@ module.exports = grammar(upstream, {
       ),
     on_clause: $ => seq("on", $._type_not_void_list),
 
+    // A sign of its own, that is in the tree also in what isn't whole yet
+    additive_operator: $ => choice("+", "-"),
+
     // `a && b || c && d`
     logical_or_expression: $ => prec.left(5, seq($._real_expression, $.logical_or_operator, $._real_expression)),
     logical_and_expression: $ => prec.left(6, seq($._real_expression, $.logical_and_operator, $._real_expression)),
