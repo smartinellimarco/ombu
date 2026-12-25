@@ -90,6 +90,12 @@
   (#eq? @_nothing ""))
 
 (ERROR
+  [
+    "->"
+    "="
+  ] @indent @extend .)
+
+(ERROR
   (_) @_before
   .
   ")" @indent @extend)

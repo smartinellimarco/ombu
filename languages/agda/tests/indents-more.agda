@@ -14,7 +14,6 @@ module _ {a} {A : Set a}
     x y : A
 
   f : ∀ {x} → A →
-                       ^ 4 eof
       A → A
   f x y = g x
              ^ 2 eof

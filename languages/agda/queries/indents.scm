@@ -155,12 +155,25 @@
 
 (ERROR
   [
-    "->"
     "="
     "do"
     "record"
-    "→"
   ] @indent @extend)
+
+; a : {b : C} ->
+;     D
+(ERROR
+  [
+    "("
+    ":"
+    "{"
+  ] @_before
+  .
+  _ @anchor
+  [
+    "->"
+    "→"
+  ] @align @extend .)
 
 (comment) @opaque
 

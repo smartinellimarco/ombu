@@ -345,6 +345,40 @@
     .
     (_) @anchor)) @align @extend
 
+; a +
+;   b
+(ERROR
+  [
+    (constructor_operator)
+    (operator)
+  ] @indent @extend .)
+
+; a +
+;   b +
+;   c
+(_
+  (_
+    (match
+      expression: (infix) @anchor))
+  .
+  (ERROR
+    .
+    [
+      (constructor_operator)
+      (operator)
+    ] @indent @extend .))
+
+(_
+  (exp
+    (infix) @anchor)
+  .
+  (ERROR
+    .
+    [
+      (constructor_operator)
+      (operator)
+    ] @indent @extend .))
+
 ; a :: b ->
 (_
   (signature) @anchor

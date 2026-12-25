@@ -131,4 +131,7 @@
   "else" @indent @extend)
 
 (ERROR
+  (variable_assignment) @indent @extend .)
+
+(ERROR
   (assertion) @indent @extend .)
