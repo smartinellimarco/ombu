@@ -29,7 +29,7 @@ struct Unfinished {
 struct Bracket {
     from: usize,
     closer: Option<usize>,
-    is_brace: bool,
+    kind: String,
 }
 
 // What a line ends in to go on below, when no token is made of it.
@@ -74,8 +74,8 @@ impl Indents<'_> {
 
     // The body that an `if (a)` or an `else` was waiting for is the `{` after it.
     fn drop_what_a_brace_has(&self, found: &mut Vec<Capture>, error: &Node, at: usize) {
-        let braces: Vec<usize> =
-            self.brackets(error, at).iter().filter(|it| it.is_brace && it.closer.is_none()).map(|it| it.from).collect();
+        let is_open_brace = |it: &&Bracket| it.kind.ends_with('{') && it.closer.is_none();
+        let braces: Vec<usize> = self.brackets(error, at).iter().filter(is_open_brace).map(|it| it.from).collect();
         let waits = |c: &Capture| c.from >= error.from() && braces.contains(&self.text_after(c.to));
         let waiting: Vec<usize> = found.iter().filter(|c| c.name == "extend" && waits(c)).map(|c| c.group).collect();
 
@@ -155,7 +155,25 @@ impl Indents<'_> {
             }
         }
 
+        // `a; \` ends the `a`, and what it is in goes on.
+        if unfinished.is_none() && !is_joined && self.is_ended(last) && self.ends_in_a_mark(last, at) {
+            return Some(GoesOn { from: last, to: last + 1, group: None, is_error, waits: false });
+        }
+
         unfinished.map(|Unfinished { from, to, waits }| GoesOn { from, to, group: None, is_error, waits })
+    }
+
+    fn is_ended(&self, last: usize) -> bool {
+        last > 0 && b";{}".contains(&self.text.byte(last - 1))
+    }
+
+    // A `\` can be of the text it is after, with the line break.
+    fn ends_in_a_mark(&self, last: usize, at: usize) -> bool {
+        let takes_the_break = self.around(last).next().is_some_and(|node| node.to() > last);
+        let slashes = self.text.chars_at(last).reversed().take_while(|c| *c == '\\').count();
+        let mark = if takes_the_break { last - slashes } else { last };
+
+        self.is_mark(mark, self.text_before(at))
     }
 
     fn is_deeper(&self, from: usize, at: usize) -> bool {
@@ -169,15 +187,10 @@ impl Indents<'_> {
 
     // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
     // no width to `at`. The mark at the end of a line leaves open all it ends, unless the query says that it joins it.
-    // A `\` can be of the text it is after, with the line break.
     fn unfinished(&self, last: usize, at: usize, is_joined: bool) -> Option<Unfinished> {
-        let is_ended = last > 0 && b";{}".contains(&self.text.byte(last - 1));
         let above = self.line(self.text_before(at));
-        let takes_the_break = self.around(last).next().is_some_and(|node| node.to() > last);
-        let slashes = self.text.chars_at(last).reversed().take_while(|c| *c == '\\').count();
-        let mark = if takes_the_break { last - slashes } else { last };
 
-        if !is_ended && !is_joined && self.is_mark(mark, self.text_before(at)) {
+        if !self.is_ended(last) && !is_joined && self.ends_in_a_mark(last, at) {
             return Some(Unfinished { from: last, to: last, waits: false });
         }
 
@@ -192,6 +205,7 @@ impl Indents<'_> {
 
             if let Some(closer) = children.pop()
                 && closer.from() == closer.to()
+                && !is_error(&closer)
                 && closer.to() <= self.right(at)
             {
                 let opener = children.iter().rfind(|it| is_closer(closer.kind()) && is_opener(it.kind()));
@@ -254,11 +268,15 @@ impl Indents<'_> {
 
         for (i, (from, said)) in pieces.iter().enumerate() {
             if is_opener(said) || said == "<" && waits_for_more(&pieces[i..]) {
-                brackets.push(Bracket { from: *from, closer: None, is_brace: said.ends_with('{') });
-            } else if is_closer(said)
-                && let Some(opener) = brackets.iter_mut().rfind(|it| it.closer.is_none())
-            {
-                opener.closer = Some(*from);
+                brackets.push(Bracket { from: *from, closer: None, kind: said.clone() });
+                continue;
+            }
+
+            let closed = brackets.iter().rposition(|it| it.closer.is_none() && is_pair(&it.kind, said));
+
+            // What opened after it and didn't close ends with it.
+            for bracket in brackets.iter_mut().skip(closed.unwrap_or(usize::MAX)) {
+                bracket.closer.get_or_insert(*from);
             }
         }
 
@@ -414,8 +432,16 @@ impl Indents<'_> {
             return self.code_before(node.from());
         }
 
-        let before =
-            self.around(last).next().and_then(|node| node.own_children().into_iter().rfind(|it| it.from() < last));
+        let Some(node) = self.around(last).next() else {
+            return last;
+        };
+
+        // The closer of a string can be the same sign.
+        if node.is_named() && self.is_mark(node.from(), last) {
+            return self.code_before(node.from());
+        }
+
+        let before = node.own_children().into_iter().rfind(|it| it.from() < last);
 
         before
             .filter(|node| is_error(node) || self.is_mark(node.to(), last))
@@ -426,8 +452,11 @@ impl Indents<'_> {
         self.syntax.captures(self.text, "indents", from, to).iter().any(|c| c.name == "join")
     }
 
+    // Each line of a few can have only its mark.
     fn is_mark(&self, from: usize, to: usize) -> bool {
-        MARKS.contains(&self.text.slice(from.min(to)..to).to_string().trim())
+        let text = self.text.slice(from.min(to)..to).to_string();
+
+        !text.trim().is_empty() && text.split_whitespace().all(|it| MARKS.contains(&it))
     }
 }
 
@@ -435,6 +464,10 @@ impl GoesOn {
     fn holds(&self, c: &Capture) -> bool {
         c.from <= self.from || self.group == Some(c.group) || self.waits && c.from == c.to
     }
+}
+
+fn is_pair(opener: &str, closer: &str) -> bool {
+    is_closer(closer) && OPENERS.iter().zip(CLOSERS).any(|(a, b)| opener.contains(*a) && closer.contains(*b))
 }
 
 // Some grammars have a node for the bracket alone.

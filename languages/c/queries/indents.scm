@@ -34,11 +34,15 @@
 (case_statement
   [
     (break_statement)
-    (compound_statement)
     (continue_statement)
     (goto_statement)
     (return_statement)
   ] @extend.prevent-once .)
+
+((case_statement
+  ":" @_sign
+  (compound_statement) @extend.prevent-once .)
+  (#same-line? @_sign @extend.prevent-once))
 
 ; A body without braces
 ([

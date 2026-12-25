@@ -4,7 +4,6 @@
   (arithmetic_command)
   (array)
   (c_style_for_statement)
-  (command)
   (command_substitution)
   (declaration_command)
   (if_statement)
@@ -12,7 +11,6 @@
   (while_statement)
   (case_statement)
   (case_item)
-  (pipeline)
   (unset_command)
 ] @indent
 
@@ -26,11 +24,17 @@
   "esac"
 ] @outdent
 
+((command) @indent
+  (#not-eq? @indent ""))
+
 ; `a &&` goes on below, and what an `elif` asks is already in its `if`. A function defined below a `||` stays where it is
 ((list
   (_) @_last .) @indent
   (#not-has-parent? @indent "elif_clause" "list")
   (#not-kind-eq? @_last "function_definition"))
+
+((pipeline) @indent
+  (#not-has-parent? @indent "list"))
 
 ; What is quoted is as it is
 [
@@ -70,28 +74,96 @@
   !termination) @extend
 
 (ERROR
+  _ @_before
+  .
+  [
+    "&&"
+    "|"
+    "||"
+  ] @indent @extend
+  (#not-kind-eq? @_before "list" "pipeline"))
+
+(ERROR
+  [
+    (list)
+    (pipeline)
+  ] @anchor
+  .
   [
     "&&"
     "|"
     "||"
   ] @indent @extend)
 
-; A `\` at the end of the text leaves nothing to read after it
-([
+; What it goes on with is under the one above
+((ERROR
+  [
+    "&&"
+    "|"
+    "||"
+  ] @_before
+  .
+  (_) @anchor
+  [
+    "&&"
+    "|"
+    "||"
+  ] @align @extend)
+  (#first-on-line? @anchor)
+  (#same-line? @anchor @align))
+
+[
   (_
     (_) @anchor
     .
-    (ERROR) @indent @extend)
+    (ERROR
+      .
+      [
+        "&&"
+        "|"
+        "||"
+      ] @indent @extend))
   (ERROR
     (_) @anchor
     .
-    (ERROR) @indent @extend)
+    (ERROR
+      .
+      [
+        "&&"
+        "|"
+        "||"
+      ] @indent @extend))
 ]
+
+; A `\` at the end of the text leaves the name of a command by itself. The words of a `for` are in it already
+(ERROR
+  _ @_before
+  .
+  (word) @anchor
+  .
+  (ERROR) @indent @extend
+  (#not-kind-eq? @_before "in" "word")
   (#match? @extend "^\\s*$"))
 
 ; The commands of a case go on until its `;;`
 (ERROR
   (case_item) @extend .)
+
+(ERROR
+  [
+    "in"
+    (case_item)
+  ] @_before
+  .
+  "("?
+  .
+  (_)
+  .
+  ("|"
+    .
+    (_))*
+  .
+  ")" @indent @extend .)
 
 (case_item
   [
