@@ -91,19 +91,46 @@
   ")" @indent @extend)
 
 (ERROR
-  "switch"
+  "switch" @_before
   .
   (condition_clause)
   .
   "{" @opener)
 
 (ERROR
-  (function_declarator)
+  "namespace" @_before
+  .
+  "{" @opener)
+
+(ERROR
+  "namespace" @_before
+  .
+  (_)
+  .
+  "{" @opener)
+
+(ERROR
+  "extern" @_before
+  .
+  (string_literal)
+  .
+  "{" @opener)
+
+((ERROR
+  "template" @_before
+  .
+  "<" @opener
+  .
+  (_) @anchor) @align @extend
+  (#same-line? @opener @anchor))
+
+(ERROR
+  (function_declarator) @_before
   .
   ":" @indent @extend)
 
 ((ERROR
-  (function_declarator)
+  (function_declarator) @_before
   .
   ":" @anchor
   .

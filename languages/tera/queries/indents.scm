@@ -18,7 +18,7 @@
 
 ; What is left open
 (ERROR
-  "{%"
+  "{%" @_before
   .
   "<" @opener
   .

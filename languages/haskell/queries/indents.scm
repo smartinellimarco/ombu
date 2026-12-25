@@ -334,7 +334,7 @@
 
 ; What is left open
 (ERROR
-  (_)
+  (_) @_before
   .
   "->" @indent @extend)
 

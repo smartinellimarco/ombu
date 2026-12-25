@@ -521,7 +521,7 @@
 
 ; `? {` under what it asks
 (ERROR
-  (_)
+  (_) @_before
   .
   [
     ":"
@@ -535,7 +535,7 @@
   (#first-on-line? @_sign)) @indent @indent.always
 
 (ERROR
-  (_)
+  (_) @_before
   .
   [
     ":"

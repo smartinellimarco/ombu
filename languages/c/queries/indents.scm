@@ -223,8 +223,25 @@
     "else"
   ] @indent @extend)
 
+; The parser makes up the `;` of a body that isn't there
+([
+  (for_statement
+    ")" @indent @extend
+    .
+    body: (_) @_nothing)
+  (if_statement
+    condition: (_
+      ")" @indent @extend)
+    consequence: (_) @_nothing)
+  (while_statement
+    condition: (_
+      ")" @indent @extend)
+    body: (_) @_nothing)
+]
+  (#eq? @_nothing ""))
+
 (ERROR
-  "switch"
+  "switch" @_before
   .
   (parenthesized_expression)
   .
@@ -237,7 +254,7 @@
   (#same-line? @opener @anchor)) @align @extend
 
 ((ERROR
-  "for"
+  "for" @_before
   .
   "(" @opener @anchor
   .
@@ -263,7 +280,10 @@
     "^"
     "|"
     "||"
-  ] @align @extend)
+  ] @align @extend
+  (#not-kind-eq? @anchor
+    "primitive_type" "sized_type_specifier" "storage_class_specifier" "struct_specifier" "type_identifier"
+    "type_qualifier"))
 
 (ERROR
   "?" @opener @anchor

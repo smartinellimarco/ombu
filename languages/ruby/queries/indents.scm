@@ -110,7 +110,7 @@
     .) @align @extend)
 
 ((ERROR
-  "elsif"
+  "elsif" @_before
   .
   (binary
     (_) @_operand .) @align @anchor @extend)

@@ -40,7 +40,7 @@
 
 ; What is left open
 (ERROR
-  "switch"
+  "switch" @_before
   .
   (_)
   .

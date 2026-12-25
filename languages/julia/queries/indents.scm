@@ -106,7 +106,7 @@
   (#match? @extend "[(\\[{]\\s*$"))
 
 ((ERROR
-  "("
+  "(" @_before
   .
   (_) @anchor) @align @extend
   (#match? @extend ",\\s*$"))

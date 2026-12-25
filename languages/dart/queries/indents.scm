@@ -347,7 +347,7 @@
     "if"
     "switch"
     "while"
-  ]
+  ] @_before
   .
   "(" @opener) @indent.twice @extend
 
@@ -401,7 +401,7 @@
     "("
     ","
     "["
-  ]
+  ] @_before
   .
   (_) @_left
   .

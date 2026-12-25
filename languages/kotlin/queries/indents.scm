@@ -347,7 +347,7 @@
     "if"
     "while"
   ]
-  "("
+  "(" @_before
   .
   (_) @anchor
   .

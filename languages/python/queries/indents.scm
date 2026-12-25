@@ -251,7 +251,7 @@
 
 ; What is left open
 (ERROR
-  "try"
+  "try" @_before
   .
   ":" @indent @extend)
 

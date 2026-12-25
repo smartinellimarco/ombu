@@ -2,6 +2,7 @@ use std::rc::Rc;
 
 use ombu::{Capture, Node};
 
+use super::open::is_error;
 use super::{Indents, is_closer, is_opener, is_outdent};
 
 // A node: its layer, from where to where it goes, and its kind.
@@ -21,34 +22,42 @@ impl Indents<'_> {
     // A bracket opens a level up to its closer, unless the query says something of it or of the node it is in. What is
     // aligned in brackets says where its closer goes too.
     pub(super) fn add_brackets(&self, found: &mut Vec<Capture>, last: usize, at: usize) {
+        let cut = self.cut_by_an_error(last, at);
+        let mut nodes = self.around_a_line(last, at);
         let mut added = Vec::new();
 
-        for node in self.around_a_line(last, at) {
-            if node.kind() == "ERROR" || !node.has_query("indents") || !self.is_line_of(node.layer(), at) {
+        nodes.retain(|node| !cut.contains(node));
+
+        for node in nodes.iter().chain(&cut) {
+            let is_cut = cut.contains(node);
+
+            if is_error(node) || !node.has_query("indents") || !self.is_line_of(node.layer(), at) {
                 continue;
             }
 
             let opens = |c: &Capture| {
-                ["indent", "indent.twice"].contains(&c.name) && is_of(c, &node) && !self.goes_in(found, c)
+                ["indent", "indent.twice"].contains(&c.name) && is_of(c, node) && !self.goes_in(found, c)
             };
             let is_level = found.iter().any(opens);
-            let is_aligned = found.iter().any(|c| c.name.starts_with("align") && is_of(c, &node));
+            let is_aligned = found.iter().any(|c| c.name.starts_with("align") && is_of(c, node));
 
-            for pair in self.pairs(&node).iter() {
-                let holds = if pair.closer.is_some() { pair.to > at } else { pair.to >= last };
+            for pair in self.pairs(node).iter() {
+                let goes_on = is_cut && pair.closer.is_none();
+                let to = if goes_on { at + 1 } else { pair.to };
+                let holds = if pair.closer.is_some() { to > at } else { to >= last };
 
                 if is_aligned || !holds || self.says("opener", pair.opener) && !self.opens_a_range(pair.opener) {
                     continue;
                 }
 
-                if !is_level && !self.says("opener", pair.opener) {
-                    added.push(("indent", pair.opener, pair.to));
+                if (goes_on || !is_level) && !self.says("opener", pair.opener) {
+                    added.push(("indent", pair.opener, to));
                 }
 
                 if let Some(closer) = pair.closer
                     && !found.iter().any(|c| is_outdent(c) && c.from == closer)
                 {
-                    added.push(("outdent", closer, pair.to));
+                    added.push(("outdent", closer, to));
                 }
             }
         }
@@ -82,6 +91,15 @@ impl Indents<'_> {
         }
 
         nodes
+    }
+
+    // The nodes that end right before the error a line is in. A body with no closer yet ends in what the parser could read
+    // of it, and what it leaves in the error is in the body too.
+    fn cut_by_an_error(&self, last: usize, at: usize) -> Vec<Node> {
+        let errors = self.around(last).chain(self.around(self.right(at))).filter(is_error);
+        let before = |error: Node| self.around(self.text_before(error.from())).take_while(move |it| it.to() <= error.from());
+
+        errors.flat_map(before).collect()
     }
 
     // Whether the bracket at `from` is where what the query says opens starts.

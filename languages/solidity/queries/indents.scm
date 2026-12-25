@@ -175,7 +175,7 @@
     "if"
     "while"
   ] @opener
-  "("
+  "(" @_before
   .
   (_)
   .

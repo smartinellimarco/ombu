@@ -26,7 +26,6 @@ defmodule A do
     end
 
     plug A.B,
-             ^ 4 eof
       at: "/",
       from: :c
 
@@ -39,7 +38,6 @@ defmodule A do
            } = o
 
     assert o == [
-                 ^ 6 eof
              1
            ]
 

@@ -397,7 +397,7 @@ fn waits_for_more(pieces: &[(usize, String)]) -> bool {
         && pieces.last().is_some_and(|(_, said)| [",", "<"].contains(&said.as_str()))
 }
 
-fn is_error(node: &Node) -> bool {
+pub(super) fn is_error(node: &Node) -> bool {
     node.kind() == "ERROR"
 }
 

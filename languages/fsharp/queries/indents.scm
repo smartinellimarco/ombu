@@ -314,7 +314,7 @@
 
 ; `let f` and what it takes, in the lines below
 ((ERROR
-  "let"
+  "let" @_before
   .
   [
     (function_declaration_left)

@@ -20,7 +20,7 @@
   [
     "pool"
     "rule"
-  ]
+  ] @_before
   .
   (identifier) @indent @extend)
 

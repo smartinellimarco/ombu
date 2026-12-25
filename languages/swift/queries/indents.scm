@@ -282,7 +282,7 @@
   "{" @opener) @indent @extend
 
 (ERROR
-  "switch"
+  "switch" @_before
   .
   (_)
   .

@@ -89,7 +89,7 @@
   ] @indent @extend)
 
 (ERROR
-  (_)
+  (_) @_before
   .
   [
     "&&"

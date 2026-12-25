@@ -81,7 +81,7 @@
   ")" @indent @extend)
 
 (ERROR
-  (probe_point)
+  (probe_point) @_before
   .
   "," @indent @extend)
 

@@ -7,7 +7,6 @@
 expr:
   | INT
   | PLUS
-        ^ 2 eof
     { 1 }
   | a = expr
     PLUS

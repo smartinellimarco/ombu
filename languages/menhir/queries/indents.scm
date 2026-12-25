@@ -45,7 +45,7 @@
   ] @indent @extend)
 
 (ERROR
-  "|"
+  "|" @_before
   .
   (producer) @indent @extend)
 

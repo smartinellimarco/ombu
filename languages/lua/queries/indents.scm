@@ -111,7 +111,7 @@
   .)
 
 ((ERROR
-  (variable_list)
+  (variable_list) @_before
   .
   "="
   .
@@ -122,7 +122,7 @@
   (#not-kind-eq? @_value "field"))
 
 ((ERROR
-  "return"
+  "return" @_before
   .
   (_) @_value
   .

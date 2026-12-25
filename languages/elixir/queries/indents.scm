@@ -213,7 +213,7 @@
   "->" @indent @extend)
 
 (ERROR
-  (identifier)
+  (identifier) @_before
   .
   [
     (alias)
@@ -262,7 +262,7 @@
     "++"
     "--"
     "<>"
-  ]
+  ] @_before
   .
   (_) @anchor
   .
@@ -274,7 +274,7 @@
 
 ; a b == [
 (ERROR
-  (identifier)
+  (identifier) @_before
   .
   (_) @anchor
   .

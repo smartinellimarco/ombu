@@ -30,7 +30,7 @@
 ; What is left open
 ; The quotes of an attribute
 (ERROR
-  "="
+  "=" @_before
   .
   "\"" @opener) @indent @extend
 

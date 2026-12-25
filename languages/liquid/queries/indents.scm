@@ -178,7 +178,7 @@
   .)
 
 (ERROR
-  (when_clause)
+  (when_clause) @_before
   .
   (else_clause) @indent @extend
   .)

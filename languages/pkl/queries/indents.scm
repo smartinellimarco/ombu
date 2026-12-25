@@ -90,7 +90,7 @@
   (#eq? @_nothing ""))
 
 (ERROR
-  (_)
+  (_) @_before
   .
   ")" @indent @extend)
 
