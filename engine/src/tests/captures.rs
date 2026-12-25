@@ -47,6 +47,8 @@ fn every_filter_keeps_what_it_says_and_its_not_the_rest() {
         (r#"((field value: (_) @v) (#not-kind-eq? @v number))"#, vec!["v:g(2)"]),
         (r#"((arguments) @a (#one-line? @a))"#, vec!["a:(1)", "a:(2)"]),
         (r#"((table_constructor) @a (#one-line? @a))"#, vec![]),
+        (r#"((number) @n (#first-on-line? @n))"#, vec!["n:3"]),
+        (r#"((number) @n (#not-first-on-line? @n))"#, vec!["n:1", "n:2"]),
         (r#"((table_constructor (field) @f) @_t (#same-line? @f @_t))"#, vec!["f:g(2)"]),
         (r#"((table_constructor (field) @f) @_t (#not-same-line? @f @_t))"#, vec!["f:3"]),
         (r#"((number) @n (#any-of? @n "1" "3"))"#, vec!["n:1", "n:3"]),

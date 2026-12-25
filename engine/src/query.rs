@@ -18,6 +18,7 @@ enum Test {
     Ancestor(Vec<String>),
     SameLine(u32),
     OneLine,
+    FirstOnLine,
 }
 
 struct Filter {
@@ -205,6 +206,7 @@ impl Filter {
             ("has-ancestor?", kinds) => Test::Ancestor(strings(name, kinds)?),
             ("same-line?", [QueryPredicateArg::Capture(other)]) => Test::SameLine(*other),
             ("one-line?", []) => Test::OneLine,
+            ("first-on-line?", []) => Test::FirstOnLine,
             _ => bail!("unknown predicate #{name}"),
         };
 
@@ -248,6 +250,11 @@ impl Test {
                 let blanks = blanks.take_while(|c| c.is_whitespace()).filter(|&c| c == '\n').count();
 
                 node.start_position().row == node.end_position().row - blanks
+            }
+            Test::FirstOnLine => {
+                let line = text.line_to_byte_idx(node.start_position().row, LineType::LF);
+
+                text.slice(line..node.start_byte()).chars().all(char::is_whitespace)
             }
         }
     }

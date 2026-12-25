@@ -81,6 +81,7 @@ All have a `not-` too, and when a capture has many nodes, it is true when it is 
 | `(#has-ancestor? @a "x" "y")` | something around `@a` is one of them |
 | `(#same-line? @a @b)` | the two start on the same line |
 | `(#one-line? @a)` | `@a` starts and ends on the same line |
+| `(#first-on-line? @a)` | `@a` is the first thing on its line |
 
 `(#offset! @a 0 1 0 -1)` moves the start and the end of `@a`, by rows and columns.
 
