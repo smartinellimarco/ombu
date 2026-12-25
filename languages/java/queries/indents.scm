@@ -35,7 +35,41 @@
   ":" @indent @extend)
 
 ((binary_expression) @indent
-  (#not-has-ancestor? @indent "parenthesized_expression"))
+  (#not-first-on-line? @indent))
+
+(ternary_expression) @indent
+
+; class A⏎ extends B, void a()⏎ throws C
+([
+  (class_declaration
+    [
+      (permits)
+      (super_interfaces)
+      (superclass)
+    ] @indent)
+  (constructor_declaration
+    (throws) @indent)
+  (enum_declaration
+    (super_interfaces) @indent)
+  (interface_declaration
+    [
+      (extends_interfaces)
+      (permits)
+    ] @indent)
+  (method_declaration
+    (throws) @indent)
+  (record_declaration
+    (super_interfaces) @indent)
+] @anchor)
+
+((return_statement
+  "return" @anchor
+  (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+(switch_rule
+  "->" @anchor
+  (expression_statement) @indent)
 
 ; A body of one statement, without braces
 (if_statement
@@ -102,6 +136,13 @@
 
 ; What is left open
 (ERROR
+  (identifier) @anchor
+  .
+  (formal_parameters)
+  .
+  (throws) @indent)
+
+(ERROR
   [
     "if"
     "switch"
@@ -117,18 +158,26 @@
 
 (ERROR
   [
-    "&&"
-    "*"
-    "+"
-    "-"
-    "/"
+    "->"
     ":"
     "="
     "?"
     "do"
     "else"
+  ] @indent @extend)
+
+((ERROR
+  (_) @_left
+  .
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
     "||"
   ] @indent @extend)
+  (#not-first-on-line? @_left))
 
 ; Nothing ended the statement
 (ERROR
