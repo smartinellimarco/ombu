@@ -34,3 +34,19 @@ class A
 #endif
 	}
 }
+class H
+{
+    int A(int value) => value switch
+    {
+        0 => C,
+        _ => value,
+    };
+
+    /// <summary>
+    /// Gets
+    /// <list>
+    /// d
+    /// </list>
+    /// </summary>
+    int d;
+}

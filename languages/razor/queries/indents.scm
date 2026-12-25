@@ -2,6 +2,18 @@
 
 (razor_section_body) @indent
 
+((block) @indent
+  (#has-parent? @indent "razor_statement"))
+
+([
+  (razor_block
+    (block
+      "{" @outdent) @indent)
+  (razor_code
+    (declaration_list
+      "{" @outdent) @indent)
+] @anchor)
+
 (razor_attribute_value) @indent
 
 [

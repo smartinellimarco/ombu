@@ -22,5 +22,21 @@ module.exports = grammar(upstream, {
         optional($.explicit_interface_specifier),
         $._method_signature,
       ),
+
+    // `(ref a) => b`, whose `(` is of the scanner
+    _lambda_parameters: $ =>
+      prec(
+        -1,
+        choice(
+          $.parameter_list,
+          alias($.identifier, $.implicit_parameter),
+          alias($.list_with_modifiers, $.parameter_list),
+        ),
+      ),
+    list_with_modifiers: $ =>
+      seq(
+        alias($._lambda_paren_open, "("),
+        ...upstream.grammar.rules._implicit_parameter_list_with_modifiers.members.slice(1),
+      ),
   },
 });

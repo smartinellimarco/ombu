@@ -213,6 +213,12 @@
 
 (attribute_target_specifier) @keyword
 
+(global_attribute
+  [
+    "assembly"
+    "module"
+  ] @keyword)
+
 ; Members
 
 (field_declaration
@@ -404,6 +410,7 @@
   "select"
   "set"
   "unchecked"
+  "unmanaged"
   "unsafe"
   "where"
   "with"
@@ -428,6 +435,7 @@
   "in"
   "out"
   "params"
+  "readonly"
   "ref"
   "scoped"
   "static"
