@@ -18,6 +18,10 @@ const last_line = ({ grammar: { rules } }, its = { line_end: "_line_end", file_e
     return rule.content ? rule.type !== "REPEAT" && is_line_end(rule.content) : LINE_ENDS.includes(rule.value);
   };
 
+  // `choice($.recipe, "\n")`
+  const can_be_line_end = rule =>
+    is_line_end(rule) || (rule.type === "CHOICE" && rule.members.some(is_line_end));
+
   const can_be_nothing = rule =>
     ["BLANK", "REPEAT"].includes(rule.type) ||
     (rule.type === "CHOICE" && rule.members.some(can_be_nothing)) ||
@@ -75,7 +79,7 @@ const last_line = ({ grammar: { rules } }, its = { line_end: "_line_end", file_e
       const members = rule.members.map(closed);
       const at = members.findLastIndex(it => !can_be_nothing(it));
 
-      if (at < 0 || !is_line_end(members[at])) {
+      if (at < 0 || !can_be_line_end(members[at])) {
         return { ...rule, members };
       }
 

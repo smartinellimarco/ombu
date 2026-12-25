@@ -279,6 +279,27 @@ unsigned tree_sitter_make_external_scanner_serialize(void *payload, char *buffer
 
 void tree_sitter_make_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {}
 
+// The end of the file, which can be the line that a `\` was to go on in.
+static bool file_ends(TSLexer *lexer, const bool *valid) {
+  while (is_blank(lexer->lookahead)) {
+    lexer->advance(lexer, true);
+  }
+
+  while (lexer->lookahead == '\\') {
+    lexer->advance(lexer, true);
+
+    if (!is_line_end(lexer->lookahead)) {
+      return false;
+    }
+
+    while (is_blank(lexer->lookahead) || is_line_end(lexer->lookahead)) {
+      lexer->advance(lexer, true);
+    }
+  }
+
+  return scan_file_end(lexer, valid, FILE_END);
+}
+
 static bool ends_line(TSLexer *lexer) {
   if (!is_end(lexer)) {
     return false;
@@ -319,7 +340,7 @@ bool tree_sitter_make_external_scanner_scan(void *payload, TSLexer *lexer, const
 
   // A line that can end has none of the others below
   if (valid[FILE_END] && !is_recovering) {
-    return scan_file_end(lexer, valid, FILE_END);
+    return file_ends(lexer, valid);
   }
 
   while (is_line_end(lexer->lookahead)) {

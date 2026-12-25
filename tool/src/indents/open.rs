@@ -169,11 +169,15 @@ impl Indents<'_> {
 
     // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
     // no width to `at`. The mark at the end of a line leaves open all it ends, unless the query says that it joins it.
+    // A `\` can be of the text it is after, with the line break.
     fn unfinished(&self, last: usize, at: usize, is_joined: bool) -> Option<Unfinished> {
         let is_ended = last > 0 && b";{}".contains(&self.text.byte(last - 1));
         let above = self.line(self.text_before(at));
+        let takes_the_break = self.around(last).next().is_some_and(|node| node.to() > last);
+        let slashes = self.text.chars_at(last).reversed().take_while(|c| *c == '\\').count();
+        let mark = if takes_the_break { last - slashes } else { last };
 
-        if !is_ended && !is_joined && self.is_mark(last, self.text_before(at)) {
+        if !is_ended && !is_joined && self.is_mark(mark, self.text_before(at)) {
             return Some(Unfinished { from: last, to: last, waits: false });
         }
 
@@ -234,11 +238,13 @@ impl Indents<'_> {
         !self.around(c.to).any(|node| node.own_children().pop().is_some_and(is_closer) || is_closed(node))
     }
 
+    // `(a)`, and `$(a)` too.
     fn is_between_brackets(&self, c: &Capture) -> bool {
         let text = self.text.slice(c.from..c.to.min(self.text.len())).to_string();
-        let opener = OPENERS.iter().position(|bracket| text.starts_with(*bracket));
+        let brackets = text.trim_start_matches(|c: char| c.is_ascii_punctuation() && !OPENERS.contains(&c));
+        let opener = OPENERS.iter().position(|bracket| brackets.starts_with(*bracket));
 
-        opener.is_some_and(|i| text.ends_with(CLOSERS[i]))
+        opener.is_some_and(|i| brackets.ends_with(CLOSERS[i]))
     }
 
     // The brackets an error has loose up to `at`.
