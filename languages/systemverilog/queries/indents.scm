@@ -114,6 +114,11 @@
       (statement
         (statement_item
           (_) @_body))) @indent)
+  (loop_statement
+    "foreach"
+    (statement
+      (statement_item
+        (_) @_body)) @indent)
   (case_item
     ":"
     .
@@ -221,13 +226,21 @@
     "="
     "always_comb"
     "always_ff"
+    "do"
     "else"
     "final"
+    "forever"
     "initial"
     (event_control)
   ] @indent @extend)
 
 (ERROR
-  "if" @opener
+  [
+    "for"
+    "foreach"
+    "if"
+    "repeat"
+    "while"
+  ] @opener
   "("
   ")" @indent @extend)
