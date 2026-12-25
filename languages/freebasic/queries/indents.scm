@@ -14,16 +14,24 @@
 ; What is left open
 (ERROR
   [
+    "#macro"
     "asm"
+    "constructor"
+    "destructor"
     "enum"
     "function"
     "namespace"
+    "operator"
+    "property"
+    "scope"
     "sub"
     "type"
     "union"
+    "with"
     (do_clause)
     (for_clause)
     (if_clause)
+    (select_clause)
     (while_clause)
   ] @opener) @indent @extend
 

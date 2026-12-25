@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use ombu::{Capture, Node};
 use ropey::LineType;
 
-use super::{CLOSERS, Indents, OPENERS, is_closer, is_opener};
+use super::{CLOSERS, Indents, OPENERS, is_closer, is_of_signs, is_opener};
 
 // What code still being written leaves open, and so what a line below it is in: a call with no `)` yet, an `if` with
 // no body, the `while` of a template. The parser says it in two ways: it makes up what is
@@ -145,10 +145,9 @@ impl Indents<'_> {
 
             let anchor = found.iter().find(|it| it.name == "anchor" && it.group == c.group);
             let from = anchor.map_or(c.from, |anchor| anchor.from.min(c.from));
-            let is_under = at == self.end(row) && above + 1 == row && self.has_comment(from, last, above);
-            let is_deeper = self.columns(at) > self.columns(self.first(self.line(from)));
+            let is_under = at == self.end(row) && above + 1 == row;
 
-            if is_under || is_deeper {
+            if self.is_deeper(from, at) || is_under && self.has_comment(from, last, above) {
                 let from = unfinished.as_ref().map_or(from, |it| it.from.max(from));
                 let waits = unfinished.is_some_and(|it| it.waits);
 
@@ -159,18 +158,20 @@ impl Indents<'_> {
         unfinished.map(|Unfinished { from, to, waits }| GoesOn { from, to, group: None, is_error, waits })
     }
 
-    // Whether the line `above`, where there is only a comment when the code ended before it, is of what starts at `from`.
-    // Only one that is deeper is.
-    fn has_comment(&self, from: usize, last: usize, above: usize) -> bool {
-        let column = self.columns(self.first(self.line(from)));
+    fn is_deeper(&self, from: usize, at: usize) -> bool {
+        self.columns(at) > self.columns(self.first(self.line(from)))
+    }
 
-        above == self.line(last) || self.columns(self.first(above)) > column
+    // Whether the line `above`, where there is only a comment when the code ended before it, is of what starts at `from`.
+    fn has_comment(&self, from: usize, last: usize, above: usize) -> bool {
+        above == self.line(last) || self.is_deeper(from, self.first(above))
     }
 
     // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
     // no width to `at`. The mark at the end of a line leaves open all it ends, unless the query says that it joins it.
     fn unfinished(&self, last: usize, at: usize, is_joined: bool) -> Option<Unfinished> {
         let is_ended = last > 0 && b";{}".contains(&self.text.byte(last - 1));
+        let above = self.line(self.text_before(at));
 
         if !is_ended && !is_joined && self.is_mark(last, self.text_before(at)) {
             return Some(Unfinished { from: last, to: last, waits: false });
@@ -191,10 +192,12 @@ impl Indents<'_> {
             {
                 let opener = children.iter().rfind(|it| is_closer(closer.kind()) && is_opener(it.kind()));
                 let from = opener.unwrap_or(&node).from();
-                let is_by_columns = opener.is_some_and(|it| it.from() == it.to());
+                let is_blank = at == self.end(self.line(at));
+                let is_in = if is_blank { self.has_comment(from, last, above) } else { self.is_deeper(from, at) };
 
-                if is_by_columns && !self.has_comment(from, last, self.line(self.text_before(at))) {
-                    return None;
+                // A block that is one by its columns has no comment that isn't deeper.
+                if !is_in && is_of_signs(closer.kind()) && opener.is_none_or(|it| it.from() == it.to()) {
+                    continue;
                 }
 
                 return Some(Unfinished { from, to: closer.to().min(at), waits: opener.is_none() });
