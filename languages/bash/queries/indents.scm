@@ -56,7 +56,7 @@
   ] @opener) @indent @extend
 
 (case_item
-  ")" @indent @extend)
+  !termination) @extend
 
 (ERROR
   [

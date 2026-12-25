@@ -77,6 +77,7 @@ module.exports = grammar({
     $._heredoc_text,
     $.heredoc_end,
     /\n/,
+    $._continued_end,
     $._recovering,
   ],
 
@@ -85,12 +86,12 @@ module.exports = grammar({
   word: $ => $.word,
 
   rules: {
-    program: $ => optional($._statements),
+    program: $ => seq(optional($._statements), optional($._continued_end)),
 
     // What a bracket closes needs no `;` at its end, and what a word does (`done`) needs it
     _statements: $ => seq(repeat($._terminated), $._statement, optional($._terminator)),
 
-    _body: $ => seq(repeat($._terminated), choice($._terminated, $._closed)),
+    _body: $ => seq(repeat($._terminated), choice($._terminated, $._closed_statement)),
 
     _terminated: $ => seq($._statement, $._terminator),
 
@@ -98,13 +99,22 @@ module.exports = grammar({
 
     _statement: $ => choice($.list, $._pipeline),
 
+    _closed_statement: $ => choice($._closed_pipelines, $.function_definition, alias($._closed_list, $.list)),
+
     list: $ => prec.left(seq($._statement, choice("&&", "||"), $._statement)),
+    _closed_list: $ => seq($._statement, choice("&&", "||"), $._closed_pipelines),
 
     _pipeline: $ => choice($._command, $.negated_command, $.pipeline, $.time_command),
 
-    pipeline: $ => seq($._command, repeat1(seq(choice("|", "|&"), $._command))),
+    _closed_pipelines: $ =>
+      choice($._closed, alias($._closed_pipeline, $.pipeline), alias($._closed_negated, $.negated_command)),
+
+    pipeline: $ => seq(repeat1($._piped), $._command),
+    _closed_pipeline: $ => seq(repeat1($._piped), $._closed),
+    _piped: $ => seq($._command, choice("|", "|&")),
 
     negated_command: $ => seq("!", $._pipeline),
+    _closed_negated: $ => seq("!", $._closed_pipelines),
 
     time_command: $ => prec.right(seq("time", optional("-p"), optional($._pipeline))),
 
@@ -136,7 +146,7 @@ module.exports = grammar({
 
     redirected_statement: $ => seq(field("body", $._closed), repeat1(field("redirect", $._redirect))),
 
-    compound_statement: $ => seq("{", $._body, "}"),
+    compound_statement: $ => seq("{", optional($._body), "}"),
 
     subshell: $ => seq("(", $._statements, ")"),
 
@@ -215,10 +225,8 @@ module.exports = grammar({
       seq(
         "@test",
         field("name", $.test_name),
-        field("body", choice($.compound_statement, alias($._nothing, $.compound_statement))),
+        field("body", $.compound_statement),
       ),
-
-    _nothing: _ => seq("{", "}"),
 
     test_name: $ => repeat1($._word),
 
@@ -298,7 +306,7 @@ module.exports = grammar({
 
     _negated_test: $ => alias($._not_test, $.unary_expression),
 
-    _not_test: $ => prec(PREC.unary, seq(field("operator", "!"), $._test)),
+    _not_test: $ => prec(PREC.unary, seq(field("operator", choice("!", alias("\\!", "!"))), $._test)),
 
     _unary_test: $ => alias($._unary_word_test, $.unary_expression),
 

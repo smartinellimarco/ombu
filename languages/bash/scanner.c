@@ -23,6 +23,7 @@ enum Token {
   HEREDOC_TEXT,
   HEREDOC_END,
   NEWLINE,
+  CONTINUED_END,
   RECOVERING,
 };
 
@@ -380,8 +381,8 @@ static bool backtick(Scanner *scanner, TSLexer *lexer, const bool *valid) {
   return found(lexer, scanner->in_backticks ? BACKTICK_OPEN : BACKTICK_CLOSE);
 }
 
-// The blanks before what comes next, and the lines when they end nothing.
-static bool blanks(Scanner *scanner, TSLexer *lexer, const bool *valid) {
+// The blanks before what comes next, and the lines when they end nothing. `is_continued` is whether a `\` took one.
+static bool blanks(Scanner *scanner, TSLexer *lexer, const bool *valid, bool *is_continued) {
   for (;;) {
     if (lexer->lookahead == '\n' && (scanner->count > 0 || valid[NEWLINE])) {
       return false;
@@ -392,9 +393,11 @@ static bool blanks(Scanner *scanner, TSLexer *lexer, const bool *valid) {
     } else if (lexer->lookahead == '\\') {
       skip(lexer);
 
-      if (!is_in(lexer->lookahead, "\r\n")) {
+      if (!is_in(lexer->lookahead, "\r\n") && !lexer->eof(lexer)) {
         return false;
       }
+
+      *is_continued = true;
 
       while (is_in(lexer->lookahead, "\r\n")) {
         skip(lexer);
@@ -434,7 +437,15 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid) {
     }
   }
 
-  bool is_there = blanks(scanner, lexer, valid);
+  bool is_continued = false;
+  bool is_there = blanks(scanner, lexer, valid, &is_continued);
+
+  // The lexer of tree-sitter can't end a file after a `\` and its line break
+  if (!is_there && lexer->eof(lexer) && valid[CONTINUED_END] && !is_recovering && is_continued) {
+    lexer->mark_end(lexer);
+
+    return found(lexer, CONTINUED_END);
+  }
 
   if (lexer->lookahead == '\n' && scanner->count > 0 && valid[HEREDOC_BODY_START]) {
     skip(lexer);
