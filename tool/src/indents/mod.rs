@@ -230,25 +230,25 @@ impl<'a> Indents<'a> {
             let top = self.line(anchor.map_or(c.from, |(from, _)| from));
             let is_left_open = goes_on.as_ref().is_some_and(|it| self.is_left_open(&found, c, it));
             let holds = top < row && c.from <= ahead && (c.to > at || is_left_open);
+            // Some closers take the blanks before them, and so does the text of a heredoc.
+            let is_first = c.to > at && (c.from == at || self.text_after(c.from) == at);
 
             if c.name == "opaque" && top < row && c.to > at {
                 return Place::Text { opener: top };
             }
 
             if c.name == "margin"
-                && c.from == at
-                && c.to > at
+                && is_first
                 && let Some(column) = self.margin(row, c.from, c.to)
             {
                 return Place::Margin { column };
             }
 
-            if c.name == "aside" && c.from == at && c.to > at {
+            if c.name == "aside" && is_first {
                 is_aside = true;
             }
 
-            // Some closers take the blanks before them.
-            if c.name == "outdent" && c.to > at && (c.from == at || self.text_after(c.from) == at) {
+            if c.name == "outdent" && is_first {
                 depth.closes = true;
             }
 
