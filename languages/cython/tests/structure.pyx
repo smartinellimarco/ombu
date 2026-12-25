@@ -1,8 +1,8 @@
 cdef int a(int b, c):
 ^ @definition.function +1
 ^ @function.around +1
+     ^ @fold +1
          ^ @name
-          ^ @fold +1
            ^^^^^ @parameter.inside
            ^^^^^^ @parameter.around
                   ^ @parameter.around
@@ -14,8 +14,8 @@ cdef struct D:
      ^ @definition.struct +1
      ^ @fold +1
             ^ @name
-              ^ @class.inside +1
     int e
+    ^^^^^ @class.inside
 cdef class F:
      ^ @class.around +2
      ^ @definition.class +2

@@ -1,28 +1,47 @@
 ; inherits: python
-; From Helix (MPL-2.0).
-
 (cdef_statement
-  (cvar_def
-    (maybe_typed_name
-      name: (identifier) @name)
-    (c_function_definition
-      (block)))) @definition.function
+  (c_function_definition
+    declarator: [
+      (function_declarator
+        declarator: (identifier) @name)
+      (pointer_declarator
+        (function_declarator
+          declarator: (identifier) @name))
+      (pointer_declarator
+        (pointer_declarator
+          (function_declarator
+            declarator: (identifier) @name)))
+    ])) @definition.function
 
-(struct
-  (c_identifier
-    name: (identifier) @name)) @definition.struct
+(struct_definition
+  name: (identifier) @name) @definition.struct
 
-(enum
-  (identifier) @name) @definition.enum
+(enum_definition
+  name: (identifier) @name) @definition.enum
 
-(cppclass
-  (c_identifier
-    name: (identifier) @name)) @definition.class
+(cppclass_definition
+  name: (identifier) @name) @definition.class
+
+(fused_definition
+  name: (identifier) @name) @definition.type
 
 (ctypedef_statement
-  [
-    (cvar_decl
-      (identifier) @name)
-    (fused
-      (identifier) @name)
-  ]) @definition.type
+  (c_declaration
+    declarator: [
+      (identifier) @name
+      (array_declarator
+        declarator: (identifier) @name)
+      (function_declarator
+        (parenthesized_declarator
+          (pointer_declarator
+            declarator: (identifier) @name)))
+      (pointer_declarator
+        declarator: (identifier) @name)
+    ])) @definition.type
+
+(DEF_statement
+  name: (identifier) @name) @definition.constant
+
+(class_definition
+  name: (dotted_name
+    (identifier) @name .)) @definition.class

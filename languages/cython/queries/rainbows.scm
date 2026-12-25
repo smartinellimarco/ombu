@@ -1,15 +1,23 @@
 ; inherits: python
 [
-  (c_function_argument_type)
-  (c_function_pointer_name)
+  (abstract_array_declarator)
+  (abstract_function_declarator)
+  (array_declarator)
+  (base_classes)
   (c_parameters)
-  (c_type "(")
   (cast_expression)
-  (class_definition "(")
-  (enum "(")
-  (external_definition)
-  (c_function_pointer_type)
+  (enum_definition)
+  (object_specification)
+  (operator_name)
+  (parenthesized_declarator)
   (sizeof_expression)
-  (template_params)
+  (template_parameters)
+  (tuple_type)
   (type_index)
 ] @rainbow.scope
+
+(cast_expression
+  [
+    "<"
+    ">"
+  ] @rainbow.bracket)
