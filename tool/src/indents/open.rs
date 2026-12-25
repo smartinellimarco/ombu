@@ -40,7 +40,7 @@ impl Indents<'_> {
 
         found.retain(|c| openers.get(&c.group).is_none_or(|opener| !is_closed(*opener)));
 
-        for c in found.iter_mut() {
+        for c in found.iter_mut().filter(|c| c.name != "anchor") {
             c.from = openers.get(&c.group).map_or(c.from, |opener| c.from.max(*opener));
         }
 

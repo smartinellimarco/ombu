@@ -154,6 +154,7 @@ A line is as many levels in as there are lines above it where a node that holds 
 | `extend` | it goes on after its end, as a Python function does |
 | `extend.prevent-once` | nothing comes after it in the block, as after a `return` |
 | `align` | its lines below the `anchor` of the match go under it |
+| `align.always` | the same, also when something further in opens on its line, whose levels count from there |
 | `anchor` | where an `align` aligns, and where an `indent` opens when it isn't on its own first line |
 | `margin` | a line that starts with it goes in the first column of its text, as a `#if` of C: the one of the file, or of the first line of what is inside of another language |
 | `aside` | a line that starts with it goes with the code, or where the last one is if it isn't with the code, and the ones below don't count from where it is |

@@ -249,10 +249,10 @@
     "LET"
   ] @opener @anchor) @align @indent.always @extend
 
-((identifier_ref) @anchor
+((identifier_ref)
   .
   (ERROR
-    "(" @opener) @align @indent.always @extend)
+    "(" @opener @anchor) @align @indent.always @extend)
 
 (ERROR
   [
@@ -269,7 +269,7 @@
   "QED" @extend .)
 
 ((_
-  (identifier_ref) @anchor .)
+  (identifier_ref) .)
   .
   (ERROR
-    "(" @opener) @align @indent.always @extend)
+    "(" @opener @anchor) @align @indent.always @extend)

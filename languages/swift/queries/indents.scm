@@ -222,7 +222,7 @@
     "guard"
     "if"
     "while"
-  ] @anchor
+  ]
   "{" @opener) @indent @extend
 
 (ERROR

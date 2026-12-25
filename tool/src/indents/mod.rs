@@ -257,18 +257,17 @@ impl<'a> Indents<'a> {
             }
 
             // What opens on the same line, further in, already says how far to go.
-            if opened.contains(&top) {
+            if opened.contains(&top) && c.name != "align.always" {
                 continue;
             }
 
             // A comment after what opens isn't the first thing in it, and nothing is aligned to it.
             let first = anchor.filter(|(from, to)| *from == c.from || !self.is_a_comment(*from, *to));
+            let is_align = c.name == "align" || c.name == "align.always";
 
-            if c.name == "align"
-                && let Some((first, _)) = first
-            {
+            if is_align && let Some((first, _)) = first {
                 depth.aligned = Some(Aligned { column: self.columns(first), opener: top });
-            } else if c.name == "align" || c.name == "indent" {
+            } else if is_align || c.name == "indent" {
                 self.open(top, &mut opened);
                 depth.open(top);
             }
