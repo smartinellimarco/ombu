@@ -165,8 +165,6 @@
 
 (regex) @string.regexp
 
-(regex_flags) @constant.character
-
 ; Signs
 [
   "!"
@@ -177,6 +175,7 @@
   "&&"
   "*"
   "**"
+  "**="
   "*="
   "+"
   "++"

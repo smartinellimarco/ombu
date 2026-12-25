@@ -1,0 +1,65 @@
+length > 80 { print $1, length > "f" ".txt" }
+^^^^^^ @function.builtin
+       ^ @operator
+         ^^ @constant.numeric.integer
+              ^^^^^ @function.builtin
+                    ^^ @variable.builtin
+                        ^^^^^^ @function.builtin
+                               ^ @operator
+                                 ^^^ @string
+                                     ^^^^^^ @string
+{ print a ? "b" : "c" >> f; x = $i++ / 2 }
+  ^^^^^ @function.builtin
+        ^ @variable
+          ^ @operator
+            ^^^ @string
+                ^ @operator
+                  ^^^ @string
+                      ^^ @operator
+                         ^ @variable
+                            ^ @variable
+                              ^ @operator
+                                ^ @operator
+                                 ^ @variable
+                                  ^^ @operator
+                                       ^ @constant.numeric.integer
+{ if (a) b; else c /= 2; "date" | getline d[1] }
+  ^^ @keyword.control.conditional
+      ^ @variable
+         ^ @variable
+            ^^^^ @keyword.control.conditional
+                 ^ @variable
+                   ^^ @operator
+                      ^ @constant.numeric.integer
+                         ^ @string
+                          ^^^^ @function
+                              ^ @string
+                                ^ @operator
+                                  ^^^^^^^ @function.builtin
+                                          ^ @variable
+                                            ^ @constant.numeric.integer
+/[/]/ && !/a\/b/ { a = 0x1F + .5; printf("%s", (b > c)) | "sort" }
+^ @string.regexp
+  ^ @constant.character
+    ^ @string.regexp
+      ^^ @operator
+         ^ @operator
+          ^^ @string.regexp
+            ^^ @constant.character.escape
+              ^^ @string.regexp
+                   ^ @variable
+                     ^ @operator
+                       ^^^^ @constant.numeric.integer
+                            ^ @operator
+                              ^^ @constant.numeric.float
+                                  ^^^^^^ @function.builtin
+                                         ^ @string
+                                           ^ @type
+                                            ^ @string
+                                                ^ @variable
+                                                  ^ @operator
+                                                    ^ @variable
+                                                        ^ @operator
+                                                          ^ @string
+                                                           ^^^^ @function
+                                                               ^ @string

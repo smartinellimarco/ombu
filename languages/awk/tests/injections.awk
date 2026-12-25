@@ -1,6 +1,5 @@
 # TODO
-^ @awk
-  ^^^^ @comment
+^^^^^^ @comment
 /^a+$/ { "ls -l" | getline }
 ^ @awk
  ^^^^ @regex
