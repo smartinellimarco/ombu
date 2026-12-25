@@ -5,10 +5,10 @@ class Test {
 
   void a(int b) {
     b
-      .c()
-      .d((e) {
-        return e;
-      });
+        .c()
+        .d((e) {
+          return e;
+        });
     switch (b) {
       case 1:
         c();

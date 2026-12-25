@@ -140,14 +140,15 @@
     (argument_part))
   (#match? @constructor "^_?[A-Z]"))
 
-((selector
-  [
-    (conditional_assignable_selector
-      (identifier) @function.method)
-    (unconditional_assignable_selector
-      (identifier) @function.method)
-  ])
-  .
+(selector_expression
+  (selector_expression
+    (selector
+      [
+        (conditional_assignable_selector
+          (identifier) @function.method)
+        (unconditional_assignable_selector
+          (identifier) @function.method)
+      ]))
   (selector
     .
     (argument_part)))
@@ -180,11 +181,12 @@
   (type_identifier) @constructor)
 
 ((expression_statement
-  (identifier) @function.builtin
-  .
-  (selector
+  (selector_expression
+    (identifier) @function.builtin
     .
-    (argument_part)))
+    (selector
+      .
+      (argument_part))))
   (#any-of? @function.builtin "identical" "print"))
 
 (annotation
@@ -336,6 +338,7 @@
 ] @keyword.control.return
 
 [
+  "case"
   "default"
   "else"
   "if"

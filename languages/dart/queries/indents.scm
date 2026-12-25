@@ -1,162 +1,393 @@
-; From Helix (MPL-2.0).
+; As `dart format` writes it, by dart_style's `Indent`: each expression that goes on below goes two levels in, apart from
+; the others and from what brackets open, and a block or a cascade goes one.
+; https://github.com/dart-lang/dart_style/blob/main/lib/src/back_end/code_writer.dart
 
-; things surrounded by ({[]})
+; What is in the parens of an `if` goes as far as an expression in it says
+((_
+  [
+    "for"
+    "if"
+    "switch"
+    "while"
+  ]
+  "(" @opener
+  .
+  (_) @_first)
+  (#same-line? @opener @_first))
+
+((for_loop_parts
+  "(" @opener
+  .
+  (_) @_first)
+  (#same-line? @opener @_first))
+
+((parenthesized_expression
+  "(" @opener
+  .
+  (_) @_first)
+  (#same-line? @opener @_first))
+
+; `(a, {` opens once
+(named_parameter_types
+  "{" @opener)
+
+(named_parameter_types
+  "}" @outdent)
+
+(optional_formal_parameters
+  [
+    "["
+    "{"
+  ] @opener)
+
+(optional_formal_parameters
+  [
+    "]"
+    "}"
+  ] @outdent)
+
+(optional_positional_parameter_types
+  "[" @opener)
+
+(optional_positional_parameter_types
+  "]" @outdent)
+
+((for_loop_parts
+  "in" @indent.twice) @anchor
+  (#first-on-line? @indent.twice))
+
+; Types in lines of their own
 [
-  (template_substitution)
-  (list_literal)
-  (set_or_map_literal)
-  (parenthesized_expression)
-  (arguments)
-  (index_selector)
-  (block)
-  (assertion_arguments)
-  (switch_block)
-  ; statements after a `case`/`default` label (the node also holds the label,
-  ; so the default tail scope indents only the body lines, not the label)
-  (switch_statement_case)
-  (switch_statement_default)
-  (catch_parameters)
-  (for_loop_parts)
-  (configuration_uri_condition)
-  (enum_body)
-  (class_body)
-  (extension_body)
-  (parameter_type_list)
-  (optional_positional_parameter_types)
-  (named_parameter_types)
-  (formal_parameter_list)
-  (optional_formal_parameters)
-] @indent
-
-; control flow statement which accept one line as body
-
-(for_statement
-  body: _ @indent
-  (#not-kind-eq? @indent block)
-
-)
-
-(while_statement
-  body: _ @indent
-  (#not-kind-eq? @indent block)
-
-)
-
-(do_statement
-  body: _ @indent
-  (#not-kind-eq? @indent block)
-
-)
-
-(if_statement
-  consequence: _ @indent
-  (#not-kind-eq? @indent block)
-
-)
-(if_statement
-  alternative: _ @indent
-  (#not-kind-eq? @indent if_statement)
-  (#not-kind-eq? @indent block)
-
-)
-(if_statement
-  "else" @else
-  alternative: (if_statement) @indent
-  (#not-same-line? @indent @else)
-
-)
-
-(if_element
-  consequence: _ @indent
-
-)
-(if_element
-  alternative: _ @indent
-  (#not-kind-eq? @indent if_element)
-
-)
-(if_element
-  "else" @else
-  alternative: (if_element) @indent
-  (#not-same-line? @indent @else)
-
-)
-
-(for_element
-  body: _ @indent
-
-)
-
-; simple statements
-[
-  (local_variable_declaration)
-  (break_statement)
-  (continue_statement)
-  (return_statement)
-  (yield_statement)
-  (yield_each_statement)
-  (expression_statement)
+  (type_arguments)
+  (type_parameters)
 ] @indent
 
 [
-  "}"
-  "]"
-  ")"
-] @outdent
+  (type_arguments
+    ">" @outdent)
+  (type_parameters
+    ">" @outdent)
+]
+
+; Bodies without braces
+([
+  (do_statement
+    "do" @anchor
+    body: (_) @indent)
+  (for_element
+    "for" @anchor
+    body: (_) @indent)
+  (for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (if_element
+    "if" @anchor
+    consequence: (_) @indent)
+  (if_statement
+    "if" @anchor
+    consequence: (_) @indent)
+  (while_statement
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#not-kind-eq? @indent "block"))
+
+([
+  (if_element
+    "else" @anchor
+    alternative: (_) @indent)
+  (if_statement
+    "else" @anchor
+    alternative: (_) @indent)
+]
+  (#not-kind-eq? @indent "block" "if_element" "if_statement"))
+
+([
+  (if_element
+    "else" @anchor
+    alternative: (if_element) @indent)
+  (if_statement
+    "else" @anchor
+    alternative: (if_statement) @indent)
+]
+  (#not-same-line? @anchor @indent))
 
 ; What comes after a case is still in it, until something leaves it
 [
   (switch_statement_case)
   (switch_statement_default)
-] @extend
+] @indent @extend
 
-(switch_statement_case
-  [
-    (break_statement)
-    (continue_statement)
-    (expression_statement
-      (rethrow_expression))
-    (expression_statement
-      (throw_expression))
-    (return_statement)
-  ] .) @extend.prevent-once
+([
+  (switch_statement_case
+    [
+      (break_statement)
+      (continue_statement)
+      (expression_statement
+        [
+          (rethrow_expression)
+          (throw_expression)
+        ])
+      (return_statement)
+    ] .)
+  (switch_statement_default
+    [
+      (break_statement)
+      (continue_statement)
+      (expression_statement
+        [
+          (rethrow_expression)
+          (throw_expression)
+        ])
+      (return_statement)
+    ] .)
+] @extend.prevent-once)
 
-(switch_statement_default
+; Below a sign
+([
+  (assignment_expression
+    left: (_) @anchor
+    right: (_) @indent.twice)
+  (assignment_expression_without_cascade
+    left: (_) @anchor
+    right: (_) @indent.twice)
+  (cascade_section
+    "=" @anchor
+    .
+    (_) @indent.twice)
+  (field_initializer
+    "=" @anchor
+    .
+    (_) @indent.twice)
+  (function_body
+    "=>" @anchor
+    .
+    (_) @indent.twice)
+  (function_expression_body
+    "=>" @anchor
+    .
+    (_) @indent.twice)
+  (initialized_identifier
+    "=" @anchor
+    .
+    (_) @indent.twice)
+  (initialized_variable_definition
+    "=" @anchor
+    value: (_) @indent.twice)
+  (named_argument
+    (label) @anchor
+    .
+    (_) @indent.twice)
+  (pair
+    ":" @anchor
+    value: (_) @indent.twice)
+  (pattern_assignment
+    "=" @anchor
+    .
+    (_) @indent.twice)
+  (pattern_variable_declaration
+    "=" @anchor
+    .
+    (_) @indent.twice)
+  (record_field
+    (label) @anchor
+    .
+    (_) @indent.twice)
+  (redirecting_factory_constructor_signature
+    "=" @anchor
+    .
+    (_) @indent.twice)
+  (static_final_declaration
+    "=" @anchor
+    .
+    (_) @indent.twice)
+  (type_alias
+    "=" @anchor
+    .
+    (_) @indent.twice)
+]
+  (#not-same-line? @anchor @indent.twice))
+
+((switch_expression_case
+  "=>" @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+; An expression cut at its operators. Below a sign, its operands are one under the other
+([
+  (additive_expression)
+  (bitwise_and_expression)
+  (bitwise_or_expression)
+  (bitwise_xor_expression)
+  (conditional_expression)
+  (equality_expression)
+  (if_null_expression)
+  (logical_and_expression)
+  (logical_or_expression)
+  (multiplicative_expression)
+  (relational_expression)
+  (shift_expression)
+  (type_cast_expression)
+  (type_test_expression)
+] @indent.twice
+  (#outermost? @indent.twice)
+  (#breaks-in? @indent.twice)
+  (#not-has-parent? @indent.twice
+    "assignment_expression" "assignment_expression_without_cascade" "cascade_section" "field_initializer" "function_body"
+    "function_expression_body" "initialized_identifier" "initialized_variable_definition" "named_argument" "pair"
+    "pattern_assignment" "pattern_variable_declaration" "record_field" "static_final_declaration"))
+
+([
+  (additive_expression)
+  (bitwise_and_expression)
+  (bitwise_or_expression)
+  (bitwise_xor_expression)
+  (conditional_expression)
+  (equality_expression)
+  (if_null_expression)
+  (logical_and_expression)
+  (logical_or_expression)
+  (multiplicative_expression)
+  (relational_expression)
+  (shift_expression)
+  (type_cast_expression)
+  (type_test_expression)
+] @indent.twice
+  (#breaks-in? @indent.twice)
+  (#not-first-on-line? @indent.twice)
+  (#has-parent? @indent.twice
+    "assignment_expression" "assignment_expression_without_cascade" "cascade_section" "field_initializer" "function_body"
+    "function_expression_body" "initialized_identifier" "initialized_variable_definition" "named_argument" "pair"
+    "pattern_assignment" "pattern_variable_declaration" "record_field" "static_final_declaration"))
+
+; `? a(` goes one more, by the width of the sign
+(conditional_expression
+  "?" @opener
+  consequence: (_) @closer) @indent.always
+
+((conditional_expression
+  ":" @opener
+  alternative: (_) @_last) @indent.always
+  (#not-kind-eq? @_last "conditional_expression"))
+
+; a
+;     .b()
+((selector_expression) @indent.twice
+  (#outermost? @indent.twice)
+  (#breaks-in? @indent.twice))
+
+; a
+;   ..b()
+((cascade_expression) @indent.always
+  (#breaks-in? @indent.always))
+
+; What goes on below its first line
+[
+  (combinator)
+  (import_specification)
+  (library_export)
+  (interfaces)
+  (mixins)
+  (on_clause)
+] @indent.twice
+
+([
+  (class_definition
+    [
+      interfaces: (_) @indent.twice
+      superclass: (_) @indent.twice
+    ])
+  (enum_declaration
+    [
+      (interfaces) @indent.twice
+      (mixins) @indent.twice
+    ])
+  (mixin_declaration
+    [
+      (interfaces) @indent.twice
+      (on_clause) @indent.twice
+    ])
+] @anchor
+  (#first-on-line? @indent.twice))
+
+((class_definition
+  superclass: (superclass
+    (mixins) @indent.twice) @_superclass) @anchor
+  (#first-on-line? @indent.twice)
+  (#not-first-on-line? @_superclass))
+
+((initialized_variable_definition
+  (initialized_identifier) @indent.twice) @anchor
+  (#first-on-line? @indent.twice))
+
+((initialized_identifier_list
+  (initialized_identifier) @indent.twice) @anchor
+  (#first-on-line? @indent.twice))
+
+((string_literal) @indent.twice
+  (#not-first-on-line? @indent.twice))
+
+; A(this.a)
+;   : b = a,
+;     super();
+((declaration
   [
-    (break_statement)
-    (continue_statement)
-    (expression_statement
-      (rethrow_expression))
-    (expression_statement
-      (throw_expression))
-    (return_statement)
-  ] .) @extend.prevent-once
+    (initializers)
+    (redirection)
+  ] @indent) @anchor
+  (#first-on-line? @indent))
+
+((method_signature
+  (initializers) @indent) @anchor
+  (#first-on-line? @indent))
+
+(initializers
+  .
+  ":"
+  .
+  (initializer_list_entry) @anchor) @align.always
+
+(redirection
+  ":"
+  .
+  (_) @anchor) @align.always
 
 ; What is left open
 (ERROR
   [
+    "for"
     "if"
     "switch"
     "while"
   ] @opener
   .
-  (parenthesized_expression) @indent @extend)
-
-(ERROR
-  "for" @opener
-  .
-  (for_loop_parts) @indent @extend)
+  "(") @indent @extend
 
 (ERROR
   [
-    "&&"
     ":"
+    "else"
+  ] @indent @extend)
+
+(ERROR
+  [
     "="
     "=>"
     "?"
-    "else"
-    "||"
-  ] @indent @extend)
+    (label)
+  ] @indent.twice @extend)
+
+((ERROR
+  (_) @_left
+  .
+  [
+    "??"
+    (additive_operator)
+    (logical_and_operator)
+    (logical_or_operator)
+  ] @indent.twice @extend)
+  (#not-first-on-line? @_left))
 
 [
   (comment)

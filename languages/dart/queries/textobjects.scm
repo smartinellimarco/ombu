@@ -91,7 +91,8 @@
 )
 
 (expression_statement
-  ((identifier) @_name (#any-of? @_name "test" "testWidgets"))
-  .
-  (selector (argument_part (arguments . (_) . (argument) @test.inside)))
+  (selector_expression
+    ((identifier) @_name (#any-of? @_name "test" "testWidgets"))
+    .
+    (selector (argument_part (arguments . (_) . (argument) @test.inside))))
 ) @test.around
