@@ -8,6 +8,28 @@
 
 (self_closing_tag) @indent
 
+; <a><b
+;     c="d"
+;   ></b></a>
+((element
+  (start_tag) @_outer
+  (element
+    [
+      (self_closing_tag)
+      (start_tag)
+    ] @indent.always))
+  (#same-line? @_outer @indent.always))
+
+((element
+  (start_tag) @_outer
+  (element
+    (element
+      [
+        (self_closing_tag)
+        (start_tag)
+      ] @indent.always)))
+  (#same-line? @_outer @indent.always))
+
 (end_tag) @outdent
 
 ; What follows `>` in its line goes with it, inside: `>text</a`

@@ -25,6 +25,34 @@
   "~}}"
 ] @outdent
 
+; <p>{{a
+;     b
+;   }}</p>
+((content) @_before
+  .
+  [
+    (block
+      .
+      (block_start) @indent.always)
+    (block_start) @indent.always
+    (mustache) @indent.always
+  ]
+  (#match? @_before "(^|<[\\w:@.])([^<>]*[^<>/])?>[^<>\\n]*$"))
+
+; <a><b>{{c
+;       d
+;     }}</b></a>
+((content) @_before
+  .
+  [
+    (block
+      .
+      (block_start) @indent.always)
+    (block_start) @indent.always
+    (mustache) @indent.always
+  ]
+  (#match? @_before "(^|<[\\w:@.])([^<>]*[^<>/])?><[\\w:@.]([^<>]*[^<>/])?>[^<>\\n]*$"))
+
 ; What is left open
 (ERROR
   (block_start) @opener) @indent @extend
