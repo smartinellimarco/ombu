@@ -53,19 +53,33 @@
 ; datatype a =
 ;     B
 ;   | C
-((datbind
+((_
   "=" @_is
   .
-  (conbind) @_first) @indent.always
+  [
+    (conbind)
+    (condesc)
+  ] @_first) @indent.always
   (#not-same-line? @_is @_first))
+
+((_
+  [
+    (conbind)
+    (condesc)
+  ] @_nothing) @indent.always
+  (#eq? @_nothing ""))
 
 ; datatype a = B
 ;            | C
-((datbind
+((_
   "=" @anchor
   .
-  (conbind) @_first) @align
-  (#same-line? @anchor @_first))
+  [
+    (conbind)
+    (condesc)
+  ] @_first) @align
+  (#same-line? @anchor @_first)
+  (#not-eq? @_first ""))
 
 ; | A =>
 ;     b
@@ -222,10 +236,13 @@
   "|" @align)
   (#offset! @anchor 0 -2 0 -2))
 
-((datbind
+((_
   "=" @_is
   .
-  (conbind) @anchor
+  [
+    (conbind)
+    (condesc)
+  ] @anchor
   "|" @align)
   (#not-same-line? @_is @anchor)
   (#offset! @anchor 0 -2 0 -2))
@@ -243,10 +260,45 @@
   [
     "="
     "=>"
+    "andalso"
     "do"
     "else"
+    "orelse"
     "then"
   ] @indent @extend)
+
+; val a : b ->
+(ERROR
+  ":" @opener
+  "->" .) @indent @extend
+
+; a +
+((app_exp
+  (vid_exp) @_sign .) @extend
+  (#match? @_sign "^[-!%&$#+/:<=>?@\\\\~`^|*]+$"))
+
+(ERROR
+  [
+    "of"
+    "|"
+  ] @_before
+  .
+  (_) @anchor
+  .
+  "=>" @align @indent.always @extend .)
+
+; The body of an `=>` is still to come
+((mrule
+  .
+  (_) @anchor
+  "=>" @extend
+  .
+  (_) @_nothing) @align @indent.always
+  (#eq? @_nothing "")
+  (#not-has-parent? @align fn_exp))
+
+(ERROR
+  ":" @indent @extend .)
 
 (ERROR
   [
@@ -280,9 +332,12 @@
     "Libs"
   ] @extend .)
 
-(ERROR
-  "datatype"
-  "=" @indent.always @extend .)
+((ERROR
+  "datatype" @_before
+  .
+  (tycon)
+  .
+  "=" @indent.always @extend .))
 
 ; let
 ;   a

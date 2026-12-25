@@ -322,7 +322,7 @@ impl<'a> Indents<'a> {
             }
 
             // A node that takes the line break after it ends before it.
-            if is_blank && c.to == self.right(at) {
+            if is_blank && c.from < c.to && c.to == self.right(at) {
                 c.to = at;
             }
         }

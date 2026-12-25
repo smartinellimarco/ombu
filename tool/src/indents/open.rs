@@ -6,8 +6,8 @@ use ropey::LineType;
 use super::{CLOSERS, Indents, OPENERS, is_closer, is_opener};
 
 // What code still being written leaves open, and so what a line below it is in: a call with no `)` yet, an `if` with
-// no body, the `while` of a template. The parser says it in two ways: it makes up a closer of no width, or when it
-// can't, it leaves an error with the pieces of what it couldn't end.
+// no body, the `while` of a template. The parser says it in two ways: it makes up what is
+// missing, of no width, or when it can't, it leaves an error with the pieces of what it couldn't end.
 
 // What ended above a line and goes on in it: from where to where, and the group of the capture that said so, whose
 // others can start further in. An error can cut what the line is in.
@@ -16,6 +16,14 @@ pub(super) struct GoesOn {
     to: usize,
     group: Option<usize>,
     is_error: bool,
+    waits: bool,
+}
+
+// The same, as the parser says it. It can wait for a node that the parser made up, which is still to be written below.
+struct Unfinished {
+    from: usize,
+    to: usize,
+    waits: bool,
 }
 
 struct Bracket {
@@ -144,29 +152,30 @@ impl Indents<'_> {
             if is_under || is_deeper {
                 let anchor = found.iter().find(|it| it.name == "anchor" && it.group == c.group);
                 let from = anchor.map_or(c.from, |anchor| anchor.from.min(c.from));
-                let from = unfinished.map_or(from, |(opener, _)| opener.max(from));
+                let from = unfinished.as_ref().map_or(from, |it| it.from.max(from));
+                let waits = unfinished.is_some_and(|it| it.waits);
 
-                return Some(GoesOn { from, to: last, group: Some(c.group), is_error });
+                return Some(GoesOn { from, to: last, group: Some(c.group), is_error, waits });
             }
         }
 
-        unfinished.map(|(from, to)| GoesOn { from, to, group: None, is_error })
+        unfinished.map(|Unfinished { from, to, waits }| GoesOn { from, to, group: None, is_error, waits })
     }
 
     // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
     // no width to `at`. The mark at the end of a line leaves open all it ends, unless the query says that it joins it.
-    fn unfinished(&self, last: usize, at: usize, is_joined: bool) -> Option<(usize, usize)> {
+    fn unfinished(&self, last: usize, at: usize, is_joined: bool) -> Option<Unfinished> {
         let is_ended = last > 0 && b";{}".contains(&self.text.byte(last - 1));
 
         if !is_ended && !is_joined && self.is_mark(last, self.text_before(at)) {
-            return Some((last, last));
+            return Some(Unfinished { from: last, to: last, waits: false });
         }
 
         for node in self.around(last) {
             let brackets = if is_error(&node) { self.brackets(&node, at) } else { Vec::new() };
 
             if let Some(opener) = brackets.iter().rfind(|it| it.closer.is_none()) {
-                return Some((opener.from, last));
+                return Some(Unfinished { from: opener.from, to: last, waits: false });
             }
 
             let mut children = node.own_children();
@@ -176,8 +185,9 @@ impl Indents<'_> {
                 && closer.to() <= self.right(at)
             {
                 let opener = children.iter().rfind(|it| is_closer(closer.kind()) && is_opener(it.kind()));
+                let from = opener.unwrap_or(&node).from();
 
-                return Some((opener.unwrap_or(&node).from(), closer.to().min(at)));
+                return Some(Unfinished { from, to: closer.to().min(at), waits: opener.is_none() });
             }
         }
 
@@ -387,7 +397,7 @@ impl Indents<'_> {
 
 impl GoesOn {
     fn holds(&self, c: &Capture) -> bool {
-        c.from <= self.from || self.group == Some(c.group)
+        c.from <= self.from || self.group == Some(c.group) || self.waits && c.from == c.to
     }
 }
 

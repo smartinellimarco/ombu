@@ -143,13 +143,6 @@
 (ERROR
   "is" @indent @extend)
 
-((expect
-  "expect" @indent @extend
-  (expr_body
-    (variable_expr
-      (identifier) @_name)))
-  (#match? @_name "^\\s*$"))
-
 (annotation_type_def
   ":" @indent @extend
   .

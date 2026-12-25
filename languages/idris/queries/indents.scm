@@ -138,13 +138,6 @@
 (statement
   (operator) .) @extend
 
-((exp_if
-  "else" @anchor
-  (exp_else
-    (literal
-      (number) @_nothing)) @indent @extend)
-  (#eq? @_nothing ""))
-
 ; if a
 ((ERROR
   "if" @opener @anchor

@@ -156,19 +156,6 @@
   "type"
   (typeid) .) @indent @extend
 
-((_
-  [
-    "->"
-    ":="
-    "="
-    "else"
-    "in"
-    "then"
-  ] @indent @extend
-  .
-  (expr) @_nothing)
-  (#eq? @_nothing ""))
-
 (ERROR
   [
     "->"

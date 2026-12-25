@@ -59,15 +59,6 @@
 (ERROR
   (operator) @indent @extend)
 
-(if_expression
-  [
-    "else"
-    "then"
-  ] @indent @extend
-  .
-  (identifier) @_next
-  (#match? @_next "^\\s*$"))
-
 (ERROR
   "else" @indent @extend)
 
