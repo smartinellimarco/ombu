@@ -72,7 +72,8 @@
   type: (_) @indent)
   (#not-same-line? @anchor @indent))
 
-(access_specifier) @outdent
+; ` public:` is a column in for some
+(access_specifier) @outdent @aside
 
 ; What is left open
 ((alias_declaration

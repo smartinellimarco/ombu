@@ -78,14 +78,17 @@ impl<'a> Indents<'a> {
             Place::Text { .. } => self.columns_above(row),
             Place::Code(depth) => self.columns_from_above(row, depth, size),
             Place::Aside(depth) => {
-                self.aside_above(row, size).unwrap_or_else(|| self.columns_from_above(row, depth, size))
+                let column = self.columns_from_above(row, depth, size);
+
+                self.aside_above(row, column, size).unwrap_or(column)
             }
         }
     }
 
-    // A file has its directives with the code or out of it, all of them. The column of the last one above that is out
-    // of it: one where the code is in the first column says nothing.
-    fn aside_above(&self, row: usize, size: usize) -> Option<usize> {
+    // A file has its directives with the code or out of it, all of them, and its `public:` some columns further in. A
+    // line whose code goes in `column` is as far from it as the last one above is from its own. One with the code in
+    // the first column says nothing.
+    fn aside_above(&self, row: usize, column: usize, size: usize) -> Option<usize> {
         let mut to = row;
         let mut lines = 32;
 
@@ -94,10 +97,10 @@ impl<'a> Indents<'a> {
 
             for above in self.asides(from, to) {
                 let Place::Aside(depth) = &*self.place(above) else { continue };
-                let column = self.columns_from_above(above, depth, size);
+                let (its, code) = (self.columns(self.first(above)), self.columns_from_above(above, depth, size));
 
-                if column > 0 {
-                    return Some(self.columns(self.first(above))).filter(|it| *it != column);
+                if its > 0 || code > 0 {
+                    return Some(if its == 0 { 0 } else { (column + its).saturating_sub(code) });
                 }
             }
 
@@ -151,20 +154,28 @@ impl<'a> Indents<'a> {
             let is_out = is_inside && self.columns(text) == 0;
 
             match &*self.place(above) {
-                Place::Margin { .. } | Place::Aside(_) => {}
+                Place::Margin { .. } => {}
+                Place::Aside(its) if !(its.closes && self.is_levels_in(above, its, size)) => {}
                 Place::Code(its) if (is_out || its.levels != depth.levels) && self.is_comment(text) => {}
                 Place::Text { opener } => above = opener + 1,
-                Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
+                Place::Code(its) | Place::Aside(its) if its.aligned.map(|aligned| aligned.column) == column => {
                     match its.opener_after(depth.levels) {
                         Some(opener) if opener < above => above = opener + 1,
                         _ => return add(self.columns(text), depth.levels - its.levels, size),
                     }
                 }
-                Place::Code(its) => above = its.aligned.map_or(above, |aligned| aligned.opener + 1),
+                Place::Code(its) | Place::Aside(its) => above = its.aligned.map_or(above, |aligned| aligned.opener + 1),
             }
         }
 
         add(column.unwrap_or(0), depth.levels, size)
+    }
+
+    // If a line is where its code goes, or whole levels further in. A `public:` with a blank before it isn't.
+    fn is_levels_in(&self, row: usize, depth: &Depth, size: usize) -> bool {
+        let (its, code) = (self.columns(self.first(row)), self.columns_from_above(row, depth, size));
+
+        its >= code && (its - code).is_multiple_of(size)
     }
 
     pub fn place(&self, row: usize) -> Rc<Place> {
