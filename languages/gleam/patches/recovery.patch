@@ -1,0 +1,14 @@
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -11,6 +11,11 @@
+ void tree_sitter_gleam_external_scanner_deserialize(void * payload, const char * buffer, unsigned length) {}
+ 
+ bool tree_sitter_gleam_external_scanner_scan(void * payload, TSLexer *lexer, const bool * valid_symbols) {
++  // The two are valid together only in a recovery, where a quote would be looked for up to the end of the file.
++  if (valid_symbols[QUOTED_CONTENT] && valid_symbols[DOC_COMMENT_CONTENT]) {
++    return false;
++  }
++
+   if (valid_symbols[QUOTED_CONTENT]) {
+     bool has_content = false;
+ 
