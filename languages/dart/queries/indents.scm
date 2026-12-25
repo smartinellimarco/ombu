@@ -56,19 +56,6 @@
   "in" @indent.always.twice) @anchor
   (#first-on-line? @indent.always.twice))
 
-; Types in lines of their own
-[
-  (type_arguments)
-  (type_parameters)
-] @indent
-
-[
-  (type_arguments
-    ">" @outdent)
-  (type_parameters
-    ">" @outdent)
-]
-
 ; Bodies without braces
 ([
   (do_statement

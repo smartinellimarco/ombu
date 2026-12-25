@@ -5,10 +5,7 @@
   (body)
   (list_initializer)
   (multiclass_body)
-  (template_args)
 ] @indent
-
-">" @outdent
 
 [
   (code)

@@ -16,10 +16,8 @@
   (self_closing_tag)
   (slot)
   (start_block)
-  (start_component)
   (start_slot)
   (start_subblock)
-  (start_tag)
   (style_element)
 ] @indent
 
@@ -32,14 +30,8 @@
   (end_tag)
 ] @outdent
 
-[
-  (start_component
-    ">" @outdent)
-  (start_slot
-    ">" @outdent)
-  (start_tag
-    ">" @outdent)
-]
+(start_slot
+  ">" @outdent)
 
 ; <% else %> goes with its <%= if %>, and <% :a -> %> inside of its <%= case %>
 ((start_subblock

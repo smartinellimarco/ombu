@@ -121,20 +121,35 @@ fn is_of(c: &Capture, node: &Node) -> bool {
     (c.from, c.to) == (node.from(), node.to())
 }
 
-// The children of a node, without the text of another language in it.
-pub(super) fn its_children(node: &Node) -> Vec<Node> {
-    node.children().into_iter().filter(|child| child.layer() == node.layer()).collect()
+// A `<` is a bracket when its `>` is in the same node, and a sign when it is alone. What a macro is given is loose
+// tokens, where a `>>` can close two and a `<` compare.
+fn are_angles_closed(children: &[Node]) -> bool {
+    let mut open = 0;
+
+    for child in children {
+        match child.kind() {
+            "<" => open += 1,
+            ">" if open == 0 => return false,
+            ">" => open -= 1,
+            _ => {}
+        }
+    }
+
+    open == 0
 }
 
 fn find_pairs(node: &Node) -> Vec<Pair> {
-    let children = its_children(node);
+    let children = node.own_children();
+    let has_angles = are_angles_closed(&children);
     let mut open = Vec::new();
     let mut pairs = Vec::new();
 
     for (i, child) in children.iter().enumerate().filter(|(_, child)| !child.is_named()) {
-        if is_opener(child.kind()) && child.from() < child.to() {
+        let kind = child.kind();
+
+        if (is_opener(kind) || has_angles && kind == "<") && child.from() < child.to() {
             open.push(child.from());
-        } else if is_closer(child.kind())
+        } else if (is_closer(kind) || has_angles && kind == ">")
             && let Some(opener) = open.pop()
         {
             let closer = Some(child.from()).filter(|&from| from < child.to());

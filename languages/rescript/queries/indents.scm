@@ -3,9 +3,6 @@
 [
   (function_type_parameters)
   (jsx_element)
-  (jsx_fragment)
-  (jsx_self_closing_element)
-  (type_arguments)
 ] @indent
 
 ; a(b
@@ -52,9 +49,6 @@
 
 (jsx_self_closing_element
   "/" @outdent)
-
-(jsx_opening_element
-  ">" @outdent)
 
 ; What is left open
 (ERROR

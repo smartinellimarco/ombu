@@ -4,8 +4,6 @@
   (jsx_self_closing_element)
   (script_element)
   (style_element)
-  (type_arguments)
-  (type_parameters)
 ] @indent
 
 [
@@ -19,19 +17,10 @@
 
 "</style>" @outdent
 
-(type_arguments
-  ">" @outdent)
-
-(type_parameters
-  ">" @outdent)
-
 [
   (jsx_closing_element)
   (jsx_closing_fragment)
 ] @outdent
-
-(jsx_opening_element
-  ">" @outdent)
 
 (jsx_self_closing_element
   "/>" @outdent)

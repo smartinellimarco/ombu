@@ -1,5 +1,3 @@
-(constant_arguments) @indent
-
 [
   (assignment_statement)
   (constant_declaration)

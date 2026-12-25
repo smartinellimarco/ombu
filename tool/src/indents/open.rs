@@ -3,7 +3,6 @@ use std::collections::HashMap;
 use ombu::{Capture, Node};
 use ropey::LineType;
 
-use super::brackets::its_children;
 use super::{CLOSERS, Indents, OPENERS, is_closer, is_opener};
 
 // What code still being written leaves open, and so what a line below it is in: a call with no `)` yet, an `if` with
@@ -169,7 +168,7 @@ impl Indents<'_> {
                 return Some((opener.from, last));
             }
 
-            let mut children = its_children(&node);
+            let mut children = node.own_children();
 
             if let Some(closer) = children.pop()
                 && closer.from() == closer.to()
@@ -203,7 +202,7 @@ impl Indents<'_> {
             return false;
         }
 
-        !self.around(c.to).any(|node| node.children().pop().is_some_and(is_closer))
+        !self.around(c.to).any(|node| node.own_children().pop().is_some_and(is_closer))
     }
 
     fn is_between_brackets(&self, c: &Capture) -> bool {
@@ -215,12 +214,13 @@ impl Indents<'_> {
 
     // The brackets an error has loose up to `at`.
     fn brackets(&self, error: &Node, at: usize) -> Vec<Bracket> {
+        let pieces = self.pieces(error, at);
         let mut brackets: Vec<Bracket> = Vec::new();
 
-        for (from, said) in self.pieces(error, at) {
-            if is_opener(&said) {
-                brackets.push(Bracket { from, is_closed: false, is_brace: said.ends_with('{') });
-            } else if is_closer(&said)
+        for (i, (from, said)) in pieces.iter().enumerate() {
+            if is_opener(said) || said == "<" && waits_for_more(&pieces[i..]) {
+                brackets.push(Bracket { from: *from, is_closed: false, is_brace: said.ends_with('{') });
+            } else if is_closer(said)
                 && let Some(opener) = brackets.iter_mut().rfind(|it| !it.is_closed)
             {
                 opener.is_closed = true;
@@ -241,7 +241,7 @@ impl Indents<'_> {
         let mut pieces = above.map_or(Vec::new(), |above| self.pieces(&above, at));
         let mut from = error.from();
 
-        for child in error.children().iter().take_while(|child| child.from() < at) {
+        for child in error.own_children().iter().take_while(|child| child.from() < at) {
             pieces.extend(self.characters(from, child.from()));
             pieces.push((child.from(), child.kind().to_string()));
             from = child.to();
@@ -362,7 +362,8 @@ impl Indents<'_> {
             return self.code_before(node.from());
         }
 
-        let before = self.around(last).next().and_then(|node| node.children().into_iter().rfind(|it| it.from() < last));
+        let before =
+            self.around(last).next().and_then(|node| node.own_children().into_iter().rfind(|it| it.from() < last));
 
         before
             .filter(|node| is_error(node) || self.is_mark(node.to(), last))
@@ -382,6 +383,14 @@ impl GoesOn {
     fn holds(&self, c: &Capture) -> bool {
         c.from <= self.from || self.group == Some(c.group)
     }
+}
+
+// Whether a `<` is a bracket, as in `Map<` and `Map<A,`, and not a sign: there is only a list after it, which goes on.
+fn waits_for_more(pieces: &[(usize, String)]) -> bool {
+    let is_in_a_list = |said: &str| said == "," || said.chars().all(|c| c.is_alphanumeric() || c == '_');
+
+    pieces[1..].iter().all(|(_, said)| is_in_a_list(said))
+        && pieces.last().is_some_and(|(_, said)| [",", "<"].contains(&said.as_str()))
 }
 
 fn is_error(node: &Node) -> bool {

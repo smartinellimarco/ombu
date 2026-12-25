@@ -22,9 +22,6 @@
 
 (ETag) @outdent
 
-(STag
-  ">" @outdent)
-
 (EmptyElemTag
   "/>" @outdent)
 

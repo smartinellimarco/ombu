@@ -1,16 +1,6 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
-[
-  (enum_declaration)
-  (type_arguments)
-  (type_parameters)
-] @indent
-
-(type_arguments
-  ">" @outdent)
-
-(type_parameters
-  ">" @outdent)
+(enum_declaration) @indent
 
 ; interface A
 ;   extends B,

@@ -10,10 +10,7 @@
   (switch_default)
   (tuple)
   (tuple_type_specifier)
-  (type_arguments)
-  (type_parameters)
   (xhp_expression)
-  (xhp_open)
   (xhp_open_close)
 ] @indent
 
@@ -24,15 +21,6 @@
   "{" @anchor) @indent
 
 (xhp_close) @outdent
-
-(type_arguments
-  ">" @outdent)
-
-(type_parameters
-  ">" @outdent)
-
-(xhp_open
-  ">" @outdent)
 
 (xhp_open_close
   "/>" @outdent)

@@ -3,8 +3,6 @@
 (node
   "{" @anchor) @indent
 
-(integer_cells) @indent
-
 [
   ")"
   ">"
@@ -50,10 +48,10 @@
   (#same-line? @_sign @anchor))
 
 (ERROR
-  [
-    "<"
-    "="
-  ] @indent @extend)
+  "=" @indent @extend)
+
+(ERROR
+  "<" @opener) @indent @extend
 
 ((comment) @opaque
   (#match? @opaque "^/[*]"))

@@ -1,0 +1,6 @@
+message A {
+  map<
+    string,
+    int32
+  > b = 1;
+}

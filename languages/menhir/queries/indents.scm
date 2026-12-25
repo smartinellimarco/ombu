@@ -2,7 +2,6 @@
   (new_rule)
   (old_rule)
   (production_group)
-  (type)
 ] @indent
 
 (declaration

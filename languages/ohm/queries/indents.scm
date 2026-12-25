@@ -1,11 +1,5 @@
 ; From Helix (MPL-2.0).
 
-[
-  (formals)
-  (params)
-  (rule)
-] @indent
-
-">" @outdent
+(rule) @indent
 
 (multiline_comment) @opaque

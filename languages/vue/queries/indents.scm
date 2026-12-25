@@ -11,6 +11,10 @@
 ((end_tag) @outdent
   (#not-has-parent? @outdent "script_element" "style_element"))
 
+; The element opens the level, and says where the `>` goes
+(start_tag
+  "<" @opener)
+
 ; What follows `>` in its line goes with it, inside: `>text</a`
 ((element
   (start_tag

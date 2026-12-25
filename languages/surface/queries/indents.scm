@@ -14,9 +14,7 @@
   (self_closing_slot)
   (self_closing_tag)
   (slot)
-  (start_component)
   (start_slot)
-  (start_tag)
 ] @indent
 
 [
@@ -27,14 +25,8 @@
   (end_tag)
 ] @outdent
 
-[
-  (start_component
-    ">" @outdent)
-  (start_slot
-    ">" @outdent)
-  (start_tag
-    ">" @outdent)
-]
+(start_slot
+  ">" @outdent)
 
 ; {#else} goes with its {#if}, and {#match} inside of its {#case}
 ((start_subblock

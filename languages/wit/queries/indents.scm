@@ -13,8 +13,6 @@
   (tuple)
 ] @indent
 
-">" @outdent
-
 ; What is left open
 (ERROR
   [

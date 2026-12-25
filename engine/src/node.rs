@@ -87,13 +87,16 @@ impl Node {
         self.syntax.host(self.layer)
     }
 
-    pub fn children(&self) -> Vec<Node> {
+    // The ones of its own layer.
+    pub fn own_children(&self) -> Vec<Node> {
         let node = self.node();
-        let mut out = Vec::new();
 
-        for child in node.children(&mut node.walk()) {
-            out.push(self.with(self.layer, child));
-        }
+        node.children(&mut node.walk()).map(|child| self.with(self.layer, child)).collect()
+    }
+
+    // Its own, and the roots of the layers that are in it.
+    pub fn children(&self) -> Vec<Node> {
+        let mut out = self.own_children();
 
         for (i, layer) in self.syntax.layers.iter().enumerate() {
             if layer.parent != Some(self.layer)

@@ -1,5 +1,4 @@
 [
-  (angle_group)
   (dictionary)
   (group)
   (list)
@@ -11,9 +10,6 @@
   "}"
   "#-}"
 ] @outdent
-
-(angle_group
-  ">" @outdent)
 
 ; What a function takes goes one level further in than what it does
 (operation

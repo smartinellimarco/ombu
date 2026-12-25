@@ -10,7 +10,6 @@
   (map)
   (property_definition)
   (self_closing_tag)
-  (start_tag)
   (state_definition)
 ] @indent
 
@@ -22,9 +21,6 @@
   "</>"
   (end_tag)
 ] @outdent
-
-(start_tag
-  ">" @outdent)
 
 ; What is left open
 (ERROR

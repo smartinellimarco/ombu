@@ -7,12 +7,6 @@
   (template_parameter_list)
 ] @indent
 
-(template_argument_list
-  ">" @outdent)
-
-(template_parameter_list
-  ">" @outdent)
-
 ((for_range_loop
   "for" @anchor
   body: (_) @indent)

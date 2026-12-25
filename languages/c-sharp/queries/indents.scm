@@ -5,8 +5,6 @@
   (parameter_list)
   (parenthesized_expression)
   (switch_section)
-  (type_argument_list)
-  (type_parameter_list)
 ] @indent
 
 [

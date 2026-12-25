@@ -9,9 +9,7 @@
   (struct_pattern)
   (trait_bounds)
   (tuple_struct_pattern)
-  (type_arguments)
   (type_cast_expression)
-  (type_parameters)
   (where_clause)
 ] @indent
 
@@ -20,13 +18,6 @@
   "]"
   "}"
 ] @outdent
-
-([
-  (type_arguments
-    ">" @outdent)
-  (type_parameters
-    ">" @outdent)
-])
 
 [
   (block_comment)

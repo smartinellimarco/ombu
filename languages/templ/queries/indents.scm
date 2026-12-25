@@ -29,9 +29,6 @@
   "}}"
 ] @outdent
 
-(tag_start
-  ">" @outdent)
-
 [
   (component_switch_default_case)
   (component_switch_expression_case)

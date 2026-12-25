@@ -1,5 +1,4 @@
 [
-  (collection)
   (item)
   (object)
 ] @indent
@@ -9,10 +8,7 @@
   "=" @anchor
   value: (string) @indent)
 
-[
-  "end"
-  ">"
-] @outdent
+"end" @outdent
 
 ; What is left open
 (ERROR

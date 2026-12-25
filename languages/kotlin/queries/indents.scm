@@ -4,8 +4,6 @@
   (catch_block)
   (context_receiver)
   (finally_block)
-  (type_arguments)
-  (type_parameters)
   (when_expression)
 ] @indent
 

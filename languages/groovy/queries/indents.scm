@@ -108,7 +108,6 @@
 (ERROR
   [
     "("
-    ","
     "->"
     "="
     "["
@@ -116,3 +115,14 @@
     "else"
     "{"
   ] @indent @extend)
+
+; `println a,`, and not `Map<A,`
+((ERROR
+  (_) @_last
+  .
+  "," @indent @extend)
+  (#not-kind-eq? @_last "type_identifier"))
+
+(ERROR
+  .
+  "," @indent @extend)

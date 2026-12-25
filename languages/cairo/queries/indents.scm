@@ -1,8 +1,6 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (type_arguments)
-  (type_parameters)
   (struct_pattern)
   (call_expression)
   (binary_expression)
@@ -17,12 +15,6 @@
   "]"
   ")"
 ] @outdent
-
-(type_arguments
-  ">" @outdent)
-
-(type_parameters
-  ">" @outdent)
 
 ; Indent the right side of assignments.
 ; The #not-same-line? predicate is required to prevent an extra indent for e.g.

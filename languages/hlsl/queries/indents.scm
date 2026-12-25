@@ -3,12 +3,7 @@
 (cbuffer_specifier
   "(") @indent
 
-(effect_annotations) @indent
-
 "CBUFFER_END" @outdent
-
-(effect_annotations
-  ">" @outdent)
 
 ; What is left open
 (ERROR
