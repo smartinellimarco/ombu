@@ -247,7 +247,7 @@ module.exports = grammar({
     // `?a`, `!a`, `a?` and `a!`
     optional_type: $ =>
       choice(
-        prec(4, seq(choice("?", "!"), $._simple_type)),
+        prec(4, seq(choice("?", "!"), choice($._simple_type, $.function_type))),
         prec(5, seq($._simple_type, token.immediate(choice("?", "!")))),
       ),
 
@@ -324,8 +324,13 @@ module.exports = grammar({
     tuple_element: $ =>
       seq(optional("..."), optional(seq(alias($._name, $.name), optional("?"), ":")), $._type),
 
-    // {a: string, b?: A, [c: string]: B, d(): C}
-    object_type: $ => seq("{", repeat(seq($.member, optional(choice(",", ";")))), "}"),
+    // {a: string, b?: A, [c: string]: B, d(): C}, and the {...A, ...} of Flow
+    object_type: $ =>
+      seq("{", repeat(choice(seq(choice($.member, $.rest), optional(choice(",", ";"))), $.comment)), "}"),
+
+    rest: $ => prec.right(seq("...", optional($._type))),
+
+    comment: _ => /\/\/[^\n]*/,
 
     member: $ =>
       prec.right(

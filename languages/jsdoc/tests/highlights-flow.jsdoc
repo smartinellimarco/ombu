@@ -1,0 +1,24 @@
+/**
+ * @param {{a: string, ...B, ...}} c
+   ^^^^^^ @keyword
+            ^ @variable.other.member
+               ^^^^^^ @type.builtin
+                       ^^^ @operator
+                          ^ @type
+                             ^^^ @operator
+                                   ^ @variable.parameter
+ * @param {?function(d): e} f
+   ^^^^^^ @keyword
+           ^ @operator
+            ^^^^^^^^ @keyword.function
+                     ^ @type
+                         ^ @type
+                            ^ @variable.parameter
+ * @returns {{
+   ^^^^^^^^ @keyword
+ *   g: number, // h
+     ^ @variable.other.member
+        ^^^^^^ @type.builtin
+                ^^^^ @comment.line
+ * }}
+ */

@@ -135,6 +135,8 @@
 
 "readonly" @keyword.storage.modifier
 
+(comment) @comment.line
+
 ; Signs
 [
   "!"
