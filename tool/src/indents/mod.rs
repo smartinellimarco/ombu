@@ -337,7 +337,11 @@ impl<'a> Indents<'a> {
             let is_whole = is_blank || self.is_bracket(c.from) || self.ends_in_its_closer(c.from, c.to);
             let opener = Opener { row: top, from: c.from, is_whole };
 
-            if c.name == "indent.always" {
+            if c.name == "indent.always" || c.name == "indent.twice" {
+                depth.open(opener);
+            }
+
+            if c.name == "indent.twice" {
                 depth.open(opener);
             }
 

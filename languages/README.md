@@ -80,11 +80,12 @@ All have a `not-` too, and when a capture has many nodes, it is true when it is 
 | `(#has-parent? @a "x" "y")` | the parent of `@a` is one of them |
 | `(#has-ancestor? @a "x" "y")` | something around `@a` is one of them |
 | `(#held-by? @a "x" "y")` | the innermost node that has `@a` and starts before it is one of them: `if (a && b && c)` holds `a && b` |
-| `(#breaks-in? @a "x" "y")` | one of them starts where `@a` does and has two children in lines of their own: a chain that is cut at a dot, with a call `f(⏎a)⏎.b()` first or not |
+| `(#breaks-in? @a "x" "y")` | one of them starts where `@a` does and has two children in lines of their own: a chain that is cut at a dot, with a call `f(⏎a)⏎.b()` first or not. With no kinds, one of the kind of `@a` |
 | `(#breaks-first-in? @a "x" "y")` | the first line break of `@a` is right in one of them: `a⏎.b()` breaks in the chain, and `f(⏎a)⏎.b()` in the arguments |
 | `(#same-line? @a @b)` | the two start on the same line |
 | `(#one-line? @a)` | `@a` starts and ends on the same line |
 | `(#first-on-line? @a)` | `@a` is the first thing on its line |
+| `(#outermost? @a)` | the parent of `@a` isn't of its kind, as `a + b + c` around `a + b` |
 
 `(#offset! @a 0 1 0 -1)` moves the start and the end of `@a`, by rows and columns.
 
@@ -158,6 +159,7 @@ The rest the query says:
 |---|---|
 | `indent` | its lines after the first go one level in |
 | `indent.always` | the same, and it counts apart from the others that open on its line |
+| `indent.twice` | the same as `indent.always`, two levels: what goes on of an expression in Dart |
 | `outdent` | a line that starts with it goes one level out |
 | `extend` | it goes on after its end, as a Python function does |
 | `extend.prevent-once` | nothing comes after it in the block, as after a `return` |

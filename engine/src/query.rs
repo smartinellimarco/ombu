@@ -22,6 +22,7 @@ enum Test {
     SameLine(u32),
     OneLine,
     FirstOnLine,
+    Outermost,
 }
 
 struct Filter {
@@ -212,6 +213,7 @@ impl Filter {
             ("breaks-first-in?", kinds) => Test::BreaksFirstIn(strings(name, kinds)?),
             ("same-line?", [QueryPredicateArg::Capture(other)]) => Test::SameLine(*other),
             ("one-line?", []) => Test::OneLine,
+            ("outermost?", []) => Test::Outermost,
             ("first-on-line?", []) => Test::FirstOnLine,
             _ => bail!("unknown predicate #{name}"),
         };
@@ -239,8 +241,9 @@ impl Test {
             }
             Test::BreaksIn(kinds) => {
                 let mut edge = std::iter::successors(Some(node), |node| node.child(0));
+                let is_asked = |it: Node| if kinds.is_empty() { it.kind() == node.kind() } else { is(it, kinds) };
 
-                edge.any(|node| is(node, kinds) && has_break(node))
+                edge.any(|it| is_asked(it) && has_break(it))
             }
             Test::BreaksFirstIn(kinds) => first_break(node, text).is_some_and(|holder| is(holder, kinds)),
             Test::SameLine(other) => {
@@ -255,6 +258,7 @@ impl Test {
 
                 node.start_position().row == node.end_position().row - blanks
             }
+            Test::Outermost => node.parent().is_none_or(|parent| parent.kind() != node.kind()),
             Test::FirstOnLine => {
                 let line = text.line_to_byte_idx(node.start_position().row, LineType::LF);
 

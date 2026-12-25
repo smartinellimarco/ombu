@@ -231,9 +231,11 @@ impl Indents<'_> {
         self.pieces(error, at + 1).pop().is_some_and(|(from, said)| from == at && is_closer(&said))
     }
 
-    // What an error has up to `at`: its children, and each character no token was made of.
+    // What an error has up to `at`: its children, and each character no token was made of. The parser can end one and
+    // start another right after it.
     fn pieces(&self, error: &Node, at: usize) -> Vec<(usize, String)> {
-        let mut pieces = Vec::new();
+        let above = error.prev().filter(is_error);
+        let mut pieces = above.map_or(Vec::new(), |above| self.pieces(&above, at));
         let mut from = error.from();
 
         for child in error.children().iter().take_while(|child| child.from() < at) {
