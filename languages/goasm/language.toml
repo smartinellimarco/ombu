@@ -1,0 +1,12 @@
+names = ["go-asm", "plan9-asm", "plan9asm"]
+files = [
+    { glob = "*.s", contains = '(?m)^\s*(TEXT|GLOBL|DATA)\s+[^\s,]+\((SB|\$?\d+)\)|^#include\s+"(asm_\w+|funcdata|go_asm|go_tls|textflag)\.h"' },
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 4, unit = "\t" }
+roots = ["go.mod", "go.work"]
+servers = ["asm-lsp"]
+
+[grammar]
+name = "goasm"
+license = "MIT"
