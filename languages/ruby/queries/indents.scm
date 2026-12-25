@@ -14,6 +14,7 @@
   (method)
   (method_parameters)
   (module)
+  (regex)
   (singleton_class)
   (singleton_method)
   (string_array)
@@ -58,6 +59,10 @@
   (in_clause)
 ] @outdent
 
+(regex
+  "/"
+  "/" @outdent)
+
 ; What is left open
 (ERROR
   [
@@ -86,14 +91,78 @@
   ] @indent @extend)
 
 (ERROR
-  (_) @opener @anchor
+  (_) @anchor
+  .
+  [
+    "!="
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "<<"
+    "=="
+    "||"
+    "and"
+    "or"
+  ] @indent @extend .)
+
+; a = %r{
+(ERROR
+  "=" @_before
+  .
+  "/" @indent @extend .)
+
+; if a &&
+;    b
+(ERROR
+  [
+    "elsif"
+    "if"
+    "unless"
+    "until"
+    "while"
+  ] @_before
+  .
+  (_) @anchor
   .
   [
     "&&"
     "+"
     "-"
     "||"
-  ] @align @extend)
+    "and"
+    "or"
+  ] @align @extend .)
+
+; f(a,
+;   b
+((ERROR
+  "(" @opener
+  .
+  (_) @anchor
+  ",") @align @extend
+  (#same-line? @opener @anchor))
+
+; def a
+;   b c,
+;     d
+((ERROR
+  (identifier) @_name
+  .
+  (_) @anchor
+  [
+    "&&"
+    "*"
+    "+"
+    ","
+    "-"
+    "<<"
+    "||"
+  ] @align @extend .)
+  (#next-to? @_name @anchor)
+  (#same-line? @_name @anchor)
+  (#same-line? @anchor @align))
 
 (ERROR
   "in" @opener

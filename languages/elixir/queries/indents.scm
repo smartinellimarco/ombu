@@ -232,6 +232,7 @@
     (string)
   ] @_first
   "," @indent @extend .)
+  (#next-to? @_before @_first)
   (#same-line? @_before @_first)
   (#same-line? @_first @indent))
 
