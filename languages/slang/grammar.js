@@ -23,6 +23,9 @@ module.exports = with_last(grammar(module.exports, {
 
   conflicts: ($, original) => [
     ...original,
+    [$.expression, $.macro_arguments, $.macro_words, $.macro_declaration, $.arrow_parameter],
+    [$.argument_list, $.macro_words, $.macro_declaration, $._mark],
+    [$.expression, $.argument_list, $.macro_words, $.macro_declaration],
     [$._declaration_specifiers, $.type_descriptor, $.arrow_parameter],
     [$.effect_annotations, $.effect_annotation, $.generic_parameter],
     [$.expression, $.layout_specification],

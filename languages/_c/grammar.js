@@ -10,8 +10,8 @@
 const DIRECTIVES = ["if", "ifdef", "ifndef", "elif", "elifdef", "elifndef", "else", "endif"];
 
 const MACROS = [
-  "_after_body", "_after_method", "_after_name", "_alone", "_as_declaration", "_as_enum", "_as_parameter",
-  "_as_type", "_before_initializer", "_before_method", "_before_name", "_before_parameter", "_before_pointer", "_before_tag",
+  "_after_body", "_after_method", "_after_name", "_alone", "_as_access", "_as_declaration", "_as_enum", "_as_parameter",
+  "_as_scope", "_as_type", "_before_initializer", "_before_method", "_before_name", "_before_parameter", "_before_pointer", "_before_tag",
   "_before_type", "_in_expression", "_in_if", "_in_list", "_in_method_type", "_in_parameters", "_in_type",
   "_with_block", "_with_body",
 ];
@@ -21,11 +21,16 @@ const TAGS = ["class_specifier", "enum_specifier", "struct_specifier", "union_sp
 // The rules that are a list of items
 const LISTS = ["compound_statement", "declaration_list", "field_declaration_list", "translation_unit"];
 
+// The `>` that closes a template goes before `>>`, and `>=` before it
+const GREATER_OR_EQUAL = alias(token(prec(1, ">=")), ">=");
+
 // `FOO(+=, a)`
 const SIGNS = [
   "!", "!=", "%", "%=", "&", "&&", "&=", "*", "*=", "+", "++", "+=", "-", "--", "-=", "/", "/=", "<", "<<", "<<=",
-  "<=", "=", "==", ">", ">=", ">>", ">>=", "^", "^=", "|", "|=", "||", "~",
+  "<=", "=", "==", ">", GREATER_OR_EQUAL, ">>", ">>=", "^", "^=", "|", "|=", "||", "~",
 ];
+
+const COMPARES = ["!=", "<", "<=", "==", ">", GREATER_OR_EQUAL];
 
 const CONVENTIONS = ["APIENTRY", "CALLBACK", "STDMETHODCALLTYPE", "WINAPI", "WINAPIV"];
 
@@ -63,6 +68,10 @@ const with_scanned_directives = rule =>
       return { type: "SYMBOL", name: "_line_end" };
     }
 
+    if (it.type === "STRING" && it.value === ">=") {
+      return GREATER_OR_EQUAL;
+    }
+
     return it;
   });
 
@@ -82,7 +91,7 @@ const signs_of = rules => {
 
   Object.values(rules).forEach(visit);
 
-  return [...signs];
+  return [...signs, GREATER_OR_EQUAL];
 };
 
 // The `a` of `"(" a, a, a ")"`
@@ -200,7 +209,7 @@ const with_macro_after_pointer = rules =>
         ($, original) =>
           change_inside(original, it =>
             it.name === "type_qualifier"
-              ? choice(it, $.attribute_specifier, alias($.macro_before_name, $.macro_modifier))
+              ? choice(it, $.attribute_specifier, $.ms_call_modifier, alias($.macro_before_name, $.macro_modifier))
               : it,
           ),
       ]),
@@ -220,9 +229,21 @@ const with_macro_in_parentheses = rules =>
       ]),
   );
 
-const with_macro_after = (name, declarator) => ({
+const with_macro_after = (name, declarator, is_cpp) => ({
   [name]: $ =>
-    prec.right(seq($[declarator], repeat1(choice($.attribute_declaration, alias($.macro_after_name, $.macro_modifier))))),
+    prec.right(
+      seq(
+        $[declarator],
+        repeat1(
+          choice(
+            $.attribute_declaration,
+            alias($.macro_after_name, $.macro_modifier),
+            // `int a alignas(8);`
+            ...(is_cpp ? [$.alignas_qualifier] : []),
+          ),
+        ),
+      ),
+    ),
 });
 
 // What the arguments of a macro can be and those of a function can't
@@ -235,6 +256,7 @@ const only_of_macros = ($, is_cpp) => [
   "struct",
   "union",
   ...SIGNS,
+  ...(is_cpp ? ["class", "<=>"] : []),
 ];
 
 const arguments_of = ($, original, is_cpp) => {
@@ -246,7 +268,18 @@ const arguments_of = ($, original, is_cpp) => {
     alias($.macro_if, $.if_statement),
     $.macro_declaration,
     $.macro_words,
-    seq($._modifiers, choice("&", "&&")),
+    seq($._modifiers, choice("&", "&&"), ...(is_cpp ? [optional($.noexcept)] : [])),
+    // `FOO(a, const& noexcept)`, `_Success_(return == 0)`, `assert((a == b) && ...)`
+    ...(is_cpp
+      ? [
+          seq(choice("&", "&&", $._modifiers), $.noexcept),
+          "noexcept",
+          alias($.fold_of_macro, $.fold_expression),
+          $.operator_name,
+          seq(optional($.noexcept), $.requires_clause),
+        ]
+      : []),
+    seq("return", choice(...COMPARES), $.expression),
     "break",
     "continue",
     seq("return", optional($.expression)),
@@ -475,12 +508,15 @@ function with_macros(upstream) {
         $._loose_directive,
         $._rest_start,
         $._rest_end,
+        $._skipped_if,
+        $.skipped_group,
         $._string_of,
+        $._template_start,
         $._recovering,
         ...original,
       ],
 
-      extras: ($, original) => [...original, $.preproc_line, $.preproc_rest],
+      extras: ($, original) => [...original, $.preproc_line, $.preproc_rest, $.preproc_skipped],
 
       conflicts: ($, original) => [
         ...original,
@@ -493,6 +529,9 @@ function with_macros(upstream) {
         [$.argument_list, $.initializer_pair],
         [$.concatenated_string, $.type_specifier],
         [$.macro_arguments, $.macro_declaration, $.type_descriptor],
+        [$.macro_arguments, $.macro_declaration, $.macro_words, $.type_descriptor],
+        [$.macro_declaration, $.macro_words, $.type_descriptor],
+        [$.macro_declaration, $.macro_words],
       ],
 
       rules: {
@@ -525,6 +564,16 @@ function with_macros(upstream) {
         preproc_rest: $ =>
           seq($._rest_start, repeat($._preproc_token), alias($._rest_end, $.preproc_directive)),
 
+        // `#if 0`, and what it leaves out, which can be any text. An `#else` below it is read as if it was alone.
+        // https://eel.is/c++draft/cpp.cond#17
+        preproc_skipped: $ =>
+          seq(
+            field("directive", alias($._skipped_if, $.preproc_directive)),
+            field("condition", $.number_literal),
+            $._line_end,
+            field("group", $.skipped_group),
+          ),
+
         _preproc_token: $ =>
           prec.right(
             choice(
@@ -534,6 +583,7 @@ function with_macros(upstream) {
               $.number_literal,
               $.primitive_type,
               $.string_literal,
+              ...(is_cpp ? [$.raw_string_literal] : []),
               seq(choice(".", "->"), alias($.identifier, $.field_identifier)),
             ),
           ),
@@ -673,9 +723,9 @@ function with_macros(upstream) {
             ),
         }),
 
-        ...with_macro_after("attributed_declarator", "_declarator"),
-        ...with_macro_after("attributed_field_declarator", "_field_declarator"),
-        ...with_macro_after("attributed_type_declarator", "_type_declarator"),
+        ...with_macro_after("attributed_declarator", "_declarator", is_cpp),
+        ...with_macro_after("attributed_field_declarator", "_field_declarator", is_cpp),
+        ...with_macro_after("attributed_type_declarator", "_type_declarator", is_cpp),
 
         // The grammar of C++ has one rule for `class`, `struct` and `union`
         ...(!is_cpp && with_macros_in_tag()),
@@ -685,6 +735,9 @@ function with_macros(upstream) {
           field_initializer: ($, original) =>
             seq(repeat(alias($.macro_before_initializer, $.macro_modifier)), original),
           macro_before_initializer: $ => macro($, $._before_initializer),
+          // The brackets of `assert((a == b) && ...)` are the ones of the macro
+          fold_of_macro: $ =>
+            seq(field("left", $.expression), field("operator", choice("&&", "||")), field("right", "...")),
         }),
 
         // `enum { A FOO = 1, FOO(b) FOO(c) }`
@@ -703,7 +756,7 @@ function with_macros(upstream) {
           insert_after(
             original,
             it => it.name === "name",
-            repeat(alias($.macro_after_name, $.macro_modifier)),
+            repeat(choice($.attribute_declaration, $.attribute_specifier, alias($.macro_after_name, $.macro_modifier))),
           ),
 
         // `FOO(a)` with no `;`
@@ -758,7 +811,7 @@ function with_macros(upstream) {
         macro_words: $ => {
           const word = choice($.identifier, $.number_literal, $.primitive_type, $.string_literal);
 
-          return prec.dynamic(-20, prec.right(seq($.type_specifier, repeat1(word))));
+          return prec.dynamic(-20, prec.right(seq(optional($._modifiers), $.type_specifier, repeat1(word))));
         },
 
         // `{ FOO(a) FOO(b) 1 }`
@@ -790,6 +843,8 @@ function with_macros(upstream) {
                   $.sized_type_specifier,
                   $.struct_specifier,
                   $.union_specifier,
+                  // `FOO(typename A::b)`
+                  ...(is_cpp ? [$.decltype, $.dependent_type] : []),
                 ),
               ),
               $._modifiers,
@@ -845,6 +900,22 @@ function with_macros(upstream) {
             $.string_literal,
             $.system_lib_string,
             alias($.preproc_qualified_identifier, $.qualified_identifier),
+            alias($.preproc_conditional_expression, $.conditional_expression),
+          ),
+        preproc_conditional_expression: $ =>
+          prec.right(
+            seq(
+              field("condition", $._preproc_expression),
+              "?",
+              field("consequence", $._preproc_expression),
+              ":",
+              field("alternative", $._preproc_expression),
+            ),
+          ),
+        // `BOOST_WORKAROUND(BOOST_MSVC, < 1900)`
+        preproc_argument_list: ($, original) =>
+          change_inside(original, it =>
+            it.name === "_preproc_expression" ? choice(it, seq(choice(...COMPARES), it)) : it,
           ),
         preproc_qualified_identifier: $ => seq($.identifier, repeat1(seq("::", $.identifier))),
 

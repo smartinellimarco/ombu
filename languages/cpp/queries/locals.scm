@@ -21,9 +21,15 @@
     (identifier) @local.definition.variable.parameter))
 
 (variadic_parameter_declaration
-  declarator: (reference_declarator
+  declarator: (_
     (variadic_declarator
       (identifier) @local.definition.variable.parameter)))
+
+(parameter_declaration
+  declarator: (array_declarator
+    (parenthesized_declarator
+      (reference_declarator
+        (identifier) @local.definition.variable.parameter))))
 
 (for_range_loop
   declarator: [

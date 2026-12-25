@@ -69,9 +69,15 @@
     (identifier) @variable.parameter))
 
 (variadic_parameter_declaration
-  declarator: (reference_declarator
+  declarator: (_
     (variadic_declarator
       (identifier) @variable.parameter)))
+
+(parameter_declaration
+  declarator: (array_declarator
+    (parenthesized_declarator
+      (reference_declarator
+        (identifier) @variable.parameter))))
 
 ; Functions
 
@@ -167,6 +173,11 @@
 
 (field_initializer
   (field_identifier) @variable.other.member)
+
+; `: Base<T>(a)`
+(field_initializer
+  (template_method
+    name: (field_identifier) @type))
 
 (using_declaration
   (qualified_identifier

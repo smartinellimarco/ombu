@@ -205,6 +205,9 @@
 ((comment) @comment.block
   (#match? @comment.block "^/\\*"))
 
+; What an `#if 0` leaves out
+(skipped_group) @comment.block
+
 ((comment) @comment.line.documentation
   (#match? @comment.line.documentation "^//[/!]"))
 

@@ -172,8 +172,16 @@
   (#match? @indent.always "\\\\\r?\n"))
 
 ; What is left open
-((_
-  open: _ @_open) @extend
+([
+  (compound_statement
+    open: _ @_open)
+  (declaration_list
+    open: _ @_open)
+  (enumerator_list
+    open: _ @_open)
+  (field_declaration_list
+    open: _ @_open)
+] @extend
   (#not-eq? @_open ""))
 
 ([
@@ -265,5 +273,6 @@
 [
   (comment)
   (preproc_rest)
+  (skipped_group)
   (string_literal)
 ] @opaque

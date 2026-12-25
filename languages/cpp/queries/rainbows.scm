@@ -15,7 +15,9 @@
   (for_range_loop)
   (lambda_capture_specifier)
   (new_declarator)
+  (new_expression "(")
   (noexcept "(")
+  (noexcept_expression "(")
   (raw_string_literal)
   (requirement_seq)
   (requires_clause "(")
@@ -23,6 +25,7 @@
   (structured_binding_declarator)
   (subscript_argument_list)
   (template_argument_list)
+  (template_declaration "(")
   (template_parameter_list)
   (throw_specifier)
 ] @rainbow.scope

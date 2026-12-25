@@ -8,3 +8,14 @@ void foo(int x)
 #endif
   x = x + 4;
 }
+void h(void)
+{
+  a();
+#if 0
+  it's b(
+  c
+#else
+  d();
+#endif
+  c();
+}

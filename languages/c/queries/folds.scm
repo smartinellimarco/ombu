@@ -19,6 +19,7 @@
   (preproc_else)
   (preproc_ifdef)
   (preproc_function_def)
+  (preproc_skipped)
   (initializer_list)
   (gnu_asm_expression)
   (preproc_include)+

@@ -17,6 +17,7 @@ module.exports = with_last(grammar(with_macros(upstream), {
 
   conflicts: ($, original) => [
     ...original,
+    [$.expression, $.argument_list, $.macro_words, $.macro_declaration],
     [$._declarator, $.type_specifier, $.array_type_specifier],
     [$._declaration_specifiers, $._declarator],
     [$.expression, $.argument_list, $.macro_declaration],
