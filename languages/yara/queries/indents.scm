@@ -20,6 +20,13 @@
 (ERROR
   "{" @indent @extend)
 
+; What comes after a line of a section is still in it
+[
+  (condition_section)
+  (meta_section)
+  (strings_section)
+] @extend
+
 ; What is left open
 (_
   ":" @extend .)

@@ -97,15 +97,37 @@
     ";"
   ] @indent @extend)
 
-(ERROR
+; (   a
+; ;   b
+((ERROR
+  "(" @anchor
+  [
+    "->"
+    ";"
+  ] @align)
+  (#first-on-line? @align))
+
+; ;   a,
+;     b
+((ERROR
+  [
+    "->"
+    ";"
+  ] @opener
+  .
+  (_) @anchor
+  ",") @align @extend
+  (#same-line? @opener @anchor))
+
+((ERROR
   [
     "("
     "["
     "{"
   ] @opener
   .
-  (_) @anchor
-  (#same-line? @opener @anchor)) @align @extend
+  (_) @anchor) @align @extend
+  (#same-line? @opener @anchor))
 
 ((comment) @opaque
   (#match? @opaque "^/[*]"))

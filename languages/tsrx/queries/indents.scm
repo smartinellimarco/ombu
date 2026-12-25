@@ -275,6 +275,8 @@
 
 (ERROR
   [
+    "="
+    "=>"
     "do"
     "else"
   ] @indent @extend)
@@ -282,6 +284,7 @@
 (ERROR
   [
     (jsx_opening_element)
+    (jsx_opening_fragment)
     "<style"
   ] @opener) @indent @extend
 

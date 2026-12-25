@@ -278,6 +278,13 @@
     (procedure_specification)
   ] @opener) @indent @extend
 
+(ERROR
+  "procedure" @opener
+  .
+  (identifier)
+  .
+  "is") @indent @extend
+
 ((ERROR
   [
     "function"
@@ -301,9 +308,69 @@
   (_) @anchor) @align @extend
   (#same-line? @opener @anchor))
 
-(ERROR
+; A : B :=
+;   C
+((ERROR
+  (identifier) @anchor
+  .
+  ":" @_sign
+  [
+    ":="
+    (binary_adding_operator)
+  ] @align @extend .)
+  (#first-on-line? @anchor)
+  (#offset! @anchor 0 2 0 2))
+
+((ERROR
+  (_) @anchor
+  .
   [
     ":="
     "=>"
-    "exception"
-  ] @indent @extend)
+  ] @align @extend .)
+  (#first-on-line? @anchor)
+  (#offset! @anchor 0 2 0 2))
+
+((ERROR
+  (_) @anchor
+  .
+  ":="
+  (binary_adding_operator) @align @extend .)
+  (#first-on-line? @anchor)
+  (#offset! @anchor 0 2 0 2))
+
+; (A &
+;    B
+((ERROR
+  [
+    "("
+    ","
+    "=>"
+  ] @_before
+  .
+  (term) @anchor
+  (binary_adding_operator) @align @extend .)
+  (#same-line? @_before @anchor)
+  (#offset! @anchor 0 2 0 2))
+
+((ERROR
+  [
+    "("
+    ","
+    "=>"
+  ] @_before
+  .
+  (term) @anchor
+  (binary_adding_operator) @align @extend .)
+  (#not-same-line? @_before @anchor))
+
+; when A =>
+;    B
+((ERROR
+  _ @_before
+  .
+  "=>" @indent @extend .)
+  (#not-first-on-line? @_before))
+
+(ERROR
+  "exception" @indent @extend)

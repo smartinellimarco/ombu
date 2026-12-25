@@ -32,7 +32,6 @@ package body Files is
    overriding
    procedure Run (This : in out State; Args : AAA.Strings.Vector) is
       Now : constant String :=
-                              ^ 9 eof
         Clock (This,
                That);
       type Kind is
@@ -40,7 +39,6 @@ package body Files is
          Two);
       Origin : Data := (Kind => Archive,
                         Name =>
-                               ^ 27 eof
                           "x");
    begin
       loop

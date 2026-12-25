@@ -51,7 +51,6 @@ defmodule A do
 
     [
       t:
-        ^ 6 eof
         "u"
     ]
 

@@ -146,7 +146,17 @@
     (_) @anchor
     (_) @align) @_arguments)
   (#not-same-line? @anchor @align)
+  (#not-eq? @align "")
   (#not-match? @_arguments "^\\("))
+
+((call
+  target: (identifier) @_name
+  (arguments
+    .
+    (_) @anchor
+    (_) @align .))
+  (#any-of? @_name "for" "raise" "with")
+  (#eq? @align ""))
 
 ; a b == [
 ;     c
@@ -212,7 +222,7 @@
 (ERROR
   "->" @indent @extend)
 
-(ERROR
+((ERROR
   (identifier) @_before
   .
   [
@@ -220,9 +230,59 @@
     (atom)
     (call)
     (string)
-  ]
-  .
+  ] @_first
   "," @indent @extend .)
+  (#same-line? @_before @_first)
+  (#same-line? @_first @indent))
+
+(ERROR
+  (keyword) @indent @extend .)
+
+; {a,
+;  b
+((ERROR
+  "{" @opener
+  .
+  (_) @anchor
+  .
+  "," @align @extend .)
+  (#same-line? @opener @anchor))
+
+; @type a :: %{
+;         b: c
+((ERROR
+  "@" @opener
+  .
+  (identifier) @_name
+  .
+  (_) @anchor) @align.always @extend
+  (#any-of? @_name "callback" "macrocallback" "opaque" "spec" "type" "typep"))
+
+; a b,
+;   c: d,
+((_
+  (call
+    target: [
+      (dot)
+      (identifier)
+    ] @_name) @anchor
+  .
+  (ERROR
+    .
+    "," @indent @extend .))
+  (#not-any-of? @_name "for" "raise" "with"))
+
+((_
+  (call
+    target: (identifier) @_name
+    (arguments
+      .
+      (_) @anchor))
+  .
+  (ERROR
+    .
+    "," @align @extend .))
+  (#any-of? @_name "for" "raise" "with"))
 
 ; a ==
 (ERROR
