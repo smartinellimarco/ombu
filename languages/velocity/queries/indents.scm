@@ -23,6 +23,10 @@
 ] @outdent
 
 ; What is left open
+((_
+  "#end" @_nothing) @indent
+  (#eq? @_nothing ""))
+
 (ERROR
   [
     "#define"

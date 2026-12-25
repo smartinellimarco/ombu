@@ -1,0 +1,14 @@
+= A =
+^^^^^ @xwiki
+
+a {{code}} b
+^^^^^^^^^^^^ @xwiki
+
+{{velocity}}
+^^^^^^^^^^^^ @xwiki
+#if ($b)
+^^^^^^^^ @velocity
+$c
+^^ @velocity
+#end
+^^^^ @velocity

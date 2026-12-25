@@ -143,15 +143,15 @@ impl Indents<'_> {
                 continue;
             }
 
+            let anchor = found.iter().find(|it| it.name == "anchor" && it.group == c.group);
+            let from = anchor.map_or(c.from, |anchor| anchor.from.min(c.from));
             // A comment is of it only when it is deeper.
-            let column = self.columns(self.first(self.line(c.from)));
+            let column = self.columns(self.first(self.line(from)));
             let is_of_it = above == self.line(last) || self.columns(self.first(above)) > column;
             let is_under = at == self.end(row) && above + 1 == row && is_of_it;
             let is_deeper = self.columns(at) > column;
 
             if is_under || is_deeper {
-                let anchor = found.iter().find(|it| it.name == "anchor" && it.group == c.group);
-                let from = anchor.map_or(c.from, |anchor| anchor.from.min(c.from));
                 let from = unfinished.as_ref().map_or(from, |it| it.from.max(from));
                 let waits = unfinished.is_some_and(|it| it.waits);
 

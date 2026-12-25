@@ -46,6 +46,7 @@ enum {
     VERBATIM,
     MACRO,
     RAW_MACRO,
+    CUT_MACRO,
     VOID_MACRO,
     LONE_MACRO,
     MACRO_END,
@@ -263,6 +264,8 @@ static bool pass_macro(const Scanner *scanner, TSLexer *lexer, uint16_t name, bo
         if (depth == 0) return true;
     }
 
+    if (is_token) lexer->mark_end(lexer);
+
     return false;
 }
 
@@ -330,7 +333,15 @@ static bool scan_braces(Scanner *scanner, TSLexer *lexer) {
 
     if (start == NO_MACRO) return found(lexer, LITERAL);
     if (start == WHOLE_MACRO) return found(lexer, VOID_MACRO);
-    if (!pass_macro(scanner, lexer, name, false)) return found(lexer, LONE_MACRO);
+
+    // One of code with nothing after it in its line is still being written, and has all that is below
+    bool is_block = is_raw(word) && lexer->lookahead == '\n';
+
+    if (!pass_macro(scanner, lexer, name, false)) {
+        bool is_cut = is_block && lexer->eof(lexer);
+        return is_cut ? found_open(scanner, lexer, CUT_MACRO, IN_RAW, name) : found(lexer, LONE_MACRO);
+    }
+
     if (is_raw(word)) return found_open(scanner, lexer, RAW_MACRO, IN_RAW, name);
 
     return found_open(scanner, lexer, MACRO, IN_MACRO, name);

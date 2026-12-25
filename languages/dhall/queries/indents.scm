@@ -179,3 +179,20 @@
     (arrow_operator)
     (assign_operator)
   ] @indent @extend)
+
+(ERROR
+  "let" @anchor
+  (assign_operator) @align @indent.always @indent.always.twice @extend .)
+
+(ERROR
+  [
+    ","
+    "{"
+  ] @_before
+  .
+  (label) @anchor
+  .
+  [
+    (assign_operator)
+    (type_operator)
+  ] @align @indent.always @extend .)

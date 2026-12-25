@@ -104,6 +104,7 @@ module.exports = grammar({
     $._verbatim,
     $._macro,
     $._raw_macro,
+    $._cut_macro,
     $._void_macro,
     $._lone_macro,
     $._macro_end,
@@ -277,6 +278,7 @@ module.exports = grammar({
       choice(
         seq($._void_macro, $._macro_name, attributes($, "void"), "/}}"),
         seq($._lone_macro, $._macro_name, attributes($, "macro"), "}}"),
+        seq($._cut_macro, $._macro_name, attributes($, "macro"), "}}", $.raw_text),
         seq(
           choice(
             seq($._macro, $._macro_name, attributes($, "macro"), "}}", repeat($._content)),
