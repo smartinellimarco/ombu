@@ -116,6 +116,16 @@ diff <(sort a) --b=<(sort c) 2>&1 4<> e {fd}> f <<< "g"
                                                   ^ @string
                                                     ^^ @operator
                                                        ^ @string
+[ $a $is "$b" -a -$is c ]
+      ^^ @variable
+         ^ @string
+              ^^ @operator
+                 ^ @string
+                   ^^ @variable
+                      ^ @string
+[ $not $a = "$b" ]
+   ^^^ @variable
+          ^ @operator
 [[ $a =~ ^(b|"c d")+[[:space:]]$ && ($d == *.[ch] || -z ${e[1]}) ]]
     ^ @variable
       ^^ @operator

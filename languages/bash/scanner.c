@@ -63,8 +63,21 @@ static bool is_letter(int32_t c) { return (c >= 'a' && c <= 'z') || (c >= 'A' &&
 
 static bool is_in(int32_t c, const char *signs) { return c > 0 && c < 128 && strchr(signs, c) != NULL; }
 
-// `<(` and `>(` go on with a word, and a `<` or a `>` alone ends it.
-static bool goes_on(Scanner *scanner, TSLexer *lexer) {
+static bool is_line_end(TSLexer *lexer) { return is_in(lexer->lookahead, "\r\n"); }
+
+// The one line end that a `\` takes.
+static void line_end(TSLexer *lexer) {
+  if (lexer->lookahead == '\r') {
+    skip(lexer);
+  }
+
+  if (lexer->lookahead == '\n') {
+    skip(lexer);
+  }
+}
+
+// `<(` and `>(` go on with a word, and a `<` or a `>` alone ends it. `is_continued` is whether a `\` took a line end.
+static bool goes_on(Scanner *scanner, TSLexer *lexer, bool *is_continued) {
   int32_t c = lexer->lookahead;
 
   if (lexer->eof(lexer) || is_blank(c) || is_in(c, "|&;()") || (c == '`' && scanner->in_backticks)) {
@@ -80,7 +93,14 @@ static bool goes_on(Scanner *scanner, TSLexer *lexer) {
   if (c == '\\') {
     next(lexer);
 
-    return lexer->lookahead != '\n' && lexer->lookahead != '\r';
+    if (!is_line_end(lexer)) {
+      return true;
+    }
+
+    line_end(lexer);
+    *is_continued = true;
+
+    return goes_on(scanner, lexer, is_continued);
   }
 
   return true;
@@ -381,7 +401,7 @@ static bool backtick(Scanner *scanner, TSLexer *lexer, const bool *valid) {
   return found(lexer, scanner->in_backticks ? BACKTICK_OPEN : BACKTICK_CLOSE);
 }
 
-// The blanks before what comes next, and the lines when they end nothing. `is_continued` is whether a `\` took one.
+// The blanks before what comes next, and the lines when they end nothing.
 static bool blanks(Scanner *scanner, TSLexer *lexer, const bool *valid, bool *is_continued) {
   for (;;) {
     if (lexer->lookahead == '\n' && (scanner->count > 0 || valid[NEWLINE])) {
@@ -393,15 +413,12 @@ static bool blanks(Scanner *scanner, TSLexer *lexer, const bool *valid, bool *is
     } else if (lexer->lookahead == '\\') {
       skip(lexer);
 
-      if (!is_in(lexer->lookahead, "\r\n") && !lexer->eof(lexer)) {
+      if (!is_line_end(lexer) && !lexer->eof(lexer)) {
         return false;
       }
 
+      line_end(lexer);
       *is_continued = true;
-
-      while (is_in(lexer->lookahead, "\r\n")) {
-        skip(lexer);
-      }
     } else {
       return !lexer->eof(lexer);
     }
@@ -412,13 +429,14 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid) {
   lexer->mark_end(lexer);
 
   bool is_recovering = valid[RECOVERING];
+  bool is_continued = false;
 
   if (!is_recovering) {
     if (valid[HEREDOC_TEXT] && scanner->count > 0) {
       return heredoc_lines(scanner, lexer);
     }
 
-    if (valid[CONCAT] && goes_on(scanner, lexer)) {
+    if (valid[CONCAT] && goes_on(scanner, lexer, &is_continued)) {
       return found(lexer, CONCAT);
     }
 
@@ -437,7 +455,6 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid) {
     }
   }
 
-  bool is_continued = false;
   bool is_there = blanks(scanner, lexer, valid, &is_continued);
 
   // The lexer of tree-sitter can't end a file after a `\` and its line break

@@ -54,7 +54,7 @@ module.exports = grammar({
   name: "bash",
 
   // `${#-x}` is the length of `$-`, or `$#` with a default
-  conflicts: $ => [[$._special_name, $.expansion]],
+  conflicts: $ => [[$._test, $._unknown_unary_test], [$._special_name, $.expansion]],
 
   externals: $ => [
     $._concat,
@@ -301,6 +301,8 @@ module.exports = grammar({
         $._negated_test,
         $._unary_test,
         alias($._binary_test, $.binary_expression),
+        alias($._unknown_binary_test, $.binary_expression),
+        alias($._unknown_unary_test, $.unary_expression),
         alias($._parenthesized_test, $.parenthesized_expression),
       ),
 
@@ -315,22 +317,29 @@ module.exports = grammar({
 
     _parenthesized_test: $ => seq("\\(", $._test, "\\)"),
 
+    _comparison: $ =>
+      prec(
+        PREC.compare,
+        seq(
+          field("left", $._word),
+          field(
+            "operator",
+            choice("=", "==", "!=", "\\<", "\\>", alias(choice(...BINARY_TESTS), $.test_operator)),
+          ),
+          field("right", $._word),
+        ),
+      ),
+
     _binary_test: $ =>
       choice(
-        prec(
-          PREC.compare,
-          seq(
-            field("left", $._word),
-            field(
-              "operator",
-              choice("=", "==", "!=", "\\<", "\\>", alias(choice(...BINARY_TESTS), $.test_operator)),
-            ),
-            field("right", $._word),
-          ),
-        ),
+        $._comparison,
         binary(prec.left, PREC.and, $._test, alias("-a", $.test_operator), $._test),
         binary(prec.left, PREC.or, $._test, alias("-o", $.test_operator), $._test),
       ),
+
+    // [ $a $is $b ], where only the shell knows the operator
+    _unknown_binary_test: $ => seq(field("left", $._word), field("operator", $._word), field("right", $._word)),
+    _unknown_unary_test: $ => prec.dynamic(-1, seq(field("operator", $._word), choice($._word, $._unary_test, alias($._comparison, $.binary_expression)))),
 
     _extended_test: $ =>
       choice(
