@@ -308,7 +308,9 @@ impl Indents<'_> {
 
         let before = self.around(last).next().and_then(|node| node.children().into_iter().rfind(|it| it.from() < last));
 
-        before.filter(|node| is_error(node) || self.is_mark(node.to(), last)).map_or(last, |node| node.to())
+        before
+            .filter(|node| is_error(node) || self.is_mark(node.to(), last))
+            .map_or(last, |node| self.text_before(node.to()))
     }
 
     fn is_mark(&self, from: usize, to: usize) -> bool {
