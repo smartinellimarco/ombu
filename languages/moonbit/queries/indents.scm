@@ -52,16 +52,6 @@
   "=" @anchor
   (external_source)) @indent
 
-; a
-; .b(
-;   c,
-; )
-(dot_apply_expression
-  "(" @anchor) @indent
-
-(dot_dot_apply_expression
-  "(" @anchor) @indent
-
 ; let a = b &&
 ;   c
 ((binary_expression

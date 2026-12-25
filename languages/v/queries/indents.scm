@@ -11,14 +11,6 @@
 ((attribute) @indent
   (#not-one-line? @indent))
 
-; const (
-;	a = 1
-(const_declaration
-  "(" @anchor) @indent
-
-(global_var_declaration
-  "(" @anchor) @indent
-
 ; a
 ;	&& b
 (binary_expression) @indent

@@ -3,9 +3,6 @@
 (atom
   "[" @anchor) @indent
 
-(atom
-  "(" @anchor) @indent
-
 (match_expr) @indent
 
 (let_binding

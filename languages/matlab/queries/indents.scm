@@ -27,9 +27,6 @@
 
 (comment) @opaque
 
-(function_call
-  "(" @anchor) @indent
-
 [
   (case_clause)
   (otherwise_clause)

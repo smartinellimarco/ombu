@@ -101,9 +101,6 @@
     (delegation_specifier)
   ] @indent)
 
-(primary_constructor
-  "(" @anchor) @indent
-
 (property_declaration
   (binding_pattern_kind) @anchor
   [
