@@ -32,12 +32,55 @@
 ] @align
   (#same-line? @align @anchor))
 
-(function_definition
-  (field_initializer_list) @indent) @anchor
+[
+  (class_specifier
+    (base_class_clause) @indent)
+  (function_declarator
+    (trailing_return_type) @indent)
+  (function_definition
+    (field_initializer_list) @indent)
+  (struct_specifier
+    (base_class_clause) @indent)
+] @anchor
+
+; `: a(1),` over `  b(2)`, and `: a(1)` over `, b(2)`
+([
+  (base_class_clause
+    ":" @anchor
+    .
+    (_) @_first)
+  (field_initializer_list
+    ":" @anchor
+    .
+    (_) @_first)
+] @align
+  (#same-line? @anchor @_first)
+  (#offset! @anchor 0 2 0 2))
+
+[
+  (base_class_clause
+    ":" @anchor
+    "," @align)
+  (field_initializer_list
+    ":" @anchor
+    "," @align)
+]
+
+((alias_declaration
+  "=" @anchor
+  .
+  type: (_) @indent)
+  (#not-same-line? @anchor @indent))
 
 (access_specifier) @outdent
 
 ; What is left open
+((alias_declaration
+  "=" @indent @extend
+  .
+  type: (_) @_nothing)
+  (#eq? @_nothing ""))
+
 (ERROR
   [
     "if"
@@ -63,5 +106,23 @@
   (function_declarator)
   .
   ":" @indent @extend)
+
+((ERROR
+  (function_declarator)
+  .
+  ":" @anchor
+  .
+  (field_initializer) @_first
+  "," @align @extend .)
+  (#same-line? @anchor @_first)
+  (#offset! @anchor 0 2 0 2))
+
+((ERROR
+  ":" @anchor
+  .
+  (access_specifier) @_first
+  "," @align @extend .)
+  (#same-line? @anchor @_first)
+  (#offset! @anchor 0 2 0 2))
 
 (raw_string_literal) @opaque
