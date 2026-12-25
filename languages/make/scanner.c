@@ -12,6 +12,7 @@ enum TokenType {
   FIRST_BARE,
   NEXT_BARE,
   CONDITION_END,
+  DEFINE_END,
   FILE_END,
 };
 
@@ -336,6 +337,11 @@ bool tree_sitter_make_external_scanner_scan(void *payload, TSLexer *lexer, const
     blanks(lexer);
 
     return ends_line(lexer);
+  }
+
+  // A `define` with no `endef` yet goes on up to the end
+  if (valid[DEFINE_END] && !is_recovering && scan_file_end(lexer, valid, DEFINE_END)) {
+    return true;
   }
 
   // A line that can end has none of the others below

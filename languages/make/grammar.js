@@ -95,7 +95,15 @@ const directive = (...names) => token(prec(1, seq(".", /[ \t]*/, choice(...names
 const make = grammar(upstream, {
   name: "make",
 
-  externals: $ => [$._recipe_tab, $._first_tab, $._loose_tab, $._first_bare, $._next_bare, $._condition_end],
+  externals: $ => [
+    $._recipe_tab,
+    $._first_tab,
+    $._loose_tab,
+    $._first_bare,
+    $._next_bare,
+    $._condition_end,
+    $._define_end,
+  ],
 
   word: $ => $._plain_word,
 
@@ -213,8 +221,7 @@ const make = grammar(upstream, {
         optional(WS),
         NL,
         optional(field("value", $.raw_text)),
-        token(prec(1, "endef")),
-        NL,
+        choice(seq(token(prec(1, "endef")), NL), alias($._define_end, "endef")),
       ),
 
     raw_text: $ => repeat1(choice($._rawline, $._rawdefine)),
@@ -223,7 +230,13 @@ const make = grammar(upstream, {
     _raw: _ => token(choice(/[^$\r\n]+/, "$")),
 
     // One that is in another
-    _rawdefine: $ => seq($._raw_define, NL, repeat(choice($._rawline, $._rawdefine)), $._raw_endef, NL),
+    _rawdefine: $ =>
+      seq(
+        $._raw_define,
+        NL,
+        repeat(choice($._rawline, $._rawdefine)),
+        choice(seq($._raw_endef, NL), $._define_end),
+      ),
     _raw_define: _ => token(prec(1, /define[ \t][^\r\n]*/)),
     _raw_endef: _ => token(prec(1, "endef")),
 

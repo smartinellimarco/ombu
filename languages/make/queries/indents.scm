@@ -19,6 +19,10 @@
 (bsd_for
   value: (text) @indent)
 
+; A command that is all in a variable
+((recipe_line) @indent
+  (#match? @indent "^@?\\$([({][^(){}]*[)}]|\\w)[ \t]*(\\\\|$)"))
+
 "endef" @outdent
 
 (function_call
@@ -46,8 +50,12 @@
       "else" @align)
   ]) @anchor
 
-(rule
-  (recipe)) @extend
+[
+  (makefile
+    (recipe) @extend .)
+  (rule
+    (recipe)) @extend
+]
 
 ; What is after an `else` goes as what is before it
 ((conditional
