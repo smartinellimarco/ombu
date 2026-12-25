@@ -20,6 +20,52 @@
 (use_statement
   "{" @anchor) @indent
 
+; class A
+;   extends B
+;   implements C {
+(_
+  [
+    (extends_clause)
+    (implements_clause)
+  ] @indent) @anchor
+
+; implements
+;   A,
+;   B
+[
+  (extends_clause)
+  (implements_clause)
+] @indent.always
+
+; attribute
+;   int a,
+;   string b;
+(xhp_attribute_declaration) @indent
+
+; const string A =
+;   b;
+((_
+  "=" @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent)
+  (#not-has-parent? @anchor "binary_expression"))
+
+(where_clause) @indent
+
+; 'a' =>
+;   b
+((element_initializer
+  "=>" @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+; a
+;   as b
+((as_expression) @indent
+  (#not-has-ancestor? @indent "parenthesized_expression"))
+
 (xhp_close) @outdent
 
 (xhp_open_close
@@ -63,8 +109,43 @@
 (switch_default
   ":" @indent @extend)
 
-((binary_expression) @indent
-  (#not-has-ancestor? @indent "parenthesized_expression"))
+; f(
+;   a .
+;   b,
+; )
+((binary_expression
+  operator: _ @_operator) @indent
+  (#not-kind-eq? @_operator "&&" "*" "+" "-" "." "/" "||")
+  (#not-has-parent? @indent "parenthesized_expression"))
+
+((binary_expression
+  operator: _ @_operator) @indent
+  (#kind-eq? @_operator "&&" "*" "+" "-" "." "/" "||")
+  (#not-has-parent? @indent
+    "argument" "array" "binary_expression" "collection" "parenthesized_expression" "tuple"))
+
+((argument
+  (binary_expression) @indent)
+  (#not-first-on-line? @indent))
+
+; a
+;   ? b
+;   : c(
+;       d,
+;     )
+((ternary_expression) @indent
+  (#not-has-parent? @indent "ternary_expression"))
+
+((ternary_expression
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  (_) @indent.always)
+  (#first-on-line? @_sign)
+  (#same-line? @_sign @indent.always)
+  (#not-kind-eq? @indent.always "ternary_expression"))
 
 ((return_statement
   (_) @_value) @indent
@@ -132,8 +213,11 @@
     "==>"
     "=>"
     "?"
+    "attribute"
     "do"
     "else"
+    "extends"
+    "implements"
     "return"
   ] @indent @extend)
 
@@ -141,24 +225,25 @@
 ((ERROR
   _ @_before
   .
-  (_) @_first
+  (_) @anchor
   .
   [
     "&&"
     "."
     "||"
   ] @indent @extend)
-  (#same-line? @_before @_first))
+  (#same-line? @_before @anchor))
 
-(ERROR
+((ERROR
   .
-  _
+  _ @anchor
   .
   [
     "&&"
     "."
     "||"
-  ] @indent @extend)
+  ] @indent @extend) @_error
+  (#same-line? @_error @anchor))
 
 (ERROR
   (xhp_open) @opener) @indent @extend

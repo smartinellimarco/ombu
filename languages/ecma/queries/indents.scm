@@ -477,7 +477,7 @@
 ((ERROR
   _ @_before
   .
-  (_) @_first
+  (_) @anchor
   .
   [
     "!="
@@ -495,11 +495,11 @@
     "??"
     "||"
   ] @indent @extend)
-  (#same-line? @_before @_first))
+  (#same-line? @_before @anchor))
 
 ((ERROR
   .
-  (_) @_first
+  (_) @anchor
   .
   [
     "!="
@@ -517,32 +517,7 @@
     "??"
     "||"
   ] @indent @extend) @_error
-  (#same-line? @_error @_first))
-
-((ERROR
-  (_)
-  .
-  "(" @_bracket
-  .
-  (_) @_first
-  .
-  [
-    "!="
-    "!=="
-    "&&"
-    "*"
-    "+"
-    "-"
-    "<"
-    "<="
-    "=="
-    "==="
-    ">"
-    ">="
-    "??"
-    "||"
-  ] @indent @extend)
-  (#same-line? @_bracket @_first))
+  (#same-line? @_error @anchor))
 
 ; `? {` under what it asks
 (ERROR

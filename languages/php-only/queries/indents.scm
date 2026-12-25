@@ -12,6 +12,16 @@
   (use_declaration)
 ] @indent
 
+; class A
+;     extends B
+;     implements C
+; {
+(_
+  [
+    (base_clause)
+    (class_interface_clause)
+  ] @indent) @anchor
+
 ; a
 ;     ->b()
 ;     ->c()
@@ -175,20 +185,22 @@
     "?"
     "do"
     "else"
+    "extends"
+    "implements"
   ] @indent @extend)
 
 ; An operand that starts its line has the next one under it
 ((ERROR
   _ @_before
   .
-  (_) @_first
+  (_) @anchor
   .
   [
     "&&"
     "."
     "||"
   ] @indent @extend)
-  (#same-line? @_before @_first))
+  (#same-line? @_before @anchor))
 
 ((ERROR
   .
