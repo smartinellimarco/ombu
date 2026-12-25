@@ -9,6 +9,7 @@
   (default_statement)
   (list_literal)
   (switch_block)
+  (use_declaration)
 ] @indent
 
 ; a
@@ -64,8 +65,24 @@
 (default_statement
   ":" @indent @extend)
 
-((binary_expression) @indent
+((binary_expression
+  operator: _ @_operator) @indent
+  (#not-kind-eq? @_operator ".")
   (#not-has-ancestor? @indent "parenthesized_expression"))
+
+; f(
+;     'a'
+;     .'b'
+; )
+((binary_expression
+  operator: ".") @indent
+  (#not-has-parent? @indent "argument" "binary_expression")
+  (#not-has-ancestor? @indent "parenthesized_expression"))
+
+((argument
+  (binary_expression
+    operator: ".") @indent)
+  (#not-first-on-line? @indent))
 
 ((return_statement
   (_) @_value) @indent
@@ -191,3 +208,10 @@
     (else_clause)
     (else_if_clause)
   ] @indent @extend)
+
+(ERROR
+  "use" @opener
+  .
+  (_)
+  ","
+  .) @indent @extend
