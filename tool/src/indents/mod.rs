@@ -131,10 +131,12 @@ impl<'a> Indents<'a> {
 
     // As many levels from a line above as the syntax says. A line above that is inside of something this
     // one isn't in doesn't tell, and neither do the ones up to where that opened. A comment
-    // can be in the end of what is above it and be of what is below.
+    // can be in the end of what is above it and be of what is below, and code commented out can be in the first column
+    // wherever it is.
     fn columns_from_above(&self, row: usize, depth: &Depth, size: usize) -> usize {
         let last = depth.aligned.map_or(0, |aligned| aligned.opener);
         let column = depth.aligned.map(|aligned| aligned.column);
+        let is_inside = depth.levels > 0 || column.is_some();
         let mut above = row;
 
         while above > last {
@@ -146,9 +148,11 @@ impl<'a> Indents<'a> {
                 continue;
             }
 
+            let is_out = is_inside && self.columns(text) == 0;
+
             match &*self.place(above) {
                 Place::Margin { .. } | Place::Aside(_) => {}
-                Place::Code(its) if its.levels != depth.levels && self.is_comment(text) => {}
+                Place::Code(its) if (is_out || its.levels != depth.levels) && self.is_comment(text) => {}
                 Place::Text { opener } => above = opener + 1,
                 Place::Code(its) if its.aligned.map(|aligned| aligned.column) == column => {
                     match its.opener_after(depth.levels) {
