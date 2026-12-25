@@ -1,1 +1,1 @@
-; inherits: ecma,_gjs
+; inherits: ecma,_javascript,_gjs

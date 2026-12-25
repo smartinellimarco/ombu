@@ -2,7 +2,6 @@
 
 [
   (enum_declaration)
-  (interface_declaration)
   (object_type)
   (parenthesized_type)
   (tuple_type)
@@ -15,6 +14,27 @@
 
 (type_parameters
   ">" @outdent)
+
+; interface A
+;   extends B,
+;     C {
+;   d: D;
+; }
+[
+  (extends_clause)
+  (extends_type_clause)
+  (implements_clause)
+] @indent
+
+((_
+  "interface" @anchor
+  [
+    (extends_type_clause)
+    (interface_body)
+  ] @indent))
+
+(interface_body
+  "{" @outdent)
 
 ; type A =
 ;   | B
@@ -30,21 +50,127 @@
   (union_type) @_value) @indent
   (#not-same-line? @_sign @_value))
 
+; a: A &
+;   B
+([
+  (type_alias_declaration
+    "=" @_sign
+    value: [
+      (intersection_type
+        .
+        (_) @_first)
+      (union_type
+        .
+        (_) @_first)
+    ] @indent)
+  (type_annotation
+    ":" @_sign
+    [
+      (intersection_type
+        .
+        (_) @_first)
+      (union_type
+        .
+        (_) @_first)
+    ] @indent)
+]
+  (#same-line? @_sign @indent)
+  (#one-line? @_first))
+
+; a: (
+;   A
+; ) &
+;   B
+([
+  (type_alias_declaration
+    "=" @_sign
+    value: [
+      (intersection_type
+        "&" @_and
+        .
+        (_) @_member)
+      (intersection_type
+        (intersection_type
+          "&" @_and
+          .
+          (_) @_member))
+    ] @indent)
+  (type_annotation
+    ":" @_sign
+    [
+      (intersection_type
+        "&" @_and
+        .
+        (_) @_member)
+      (intersection_type
+        (intersection_type
+          "&" @_and
+          .
+          (_) @_member))
+    ] @indent)
+]
+  (#same-line? @_sign @indent)
+  (#not-same-line? @_and @_member))
+
 ; | {
 ;     a: A;
 ;   }
+; | B<{
+;     c: C;
+;   }>
 (union_type
   .
   "|" @anchor
   .
-  (object_type) @indent.always)
+  [
+    (array_type)
+    (generic_type)
+    (object_type)
+    (parenthesized_type)
+    (tuple_type)
+  ] @indent.always)
 
 (union_type
   (_) @_before
   "|" @anchor
   .
-  (object_type) @indent.always
+  [
+    (array_type)
+    (generic_type)
+    (object_type)
+    (parenthesized_type)
+    (tuple_type)
+  ] @indent.always
   (#not-same-line? @_before @anchor))
+
+; () =>
+;   | A
+((function_type
+  "=>" @_sign
+  return_type: (_) @_value) @indent
+  (#not-same-line? @_sign @_value))
+
+; a as
+;   A
+((_
+  [
+    "as"
+    "satisfies"
+  ] @_sign
+  .
+  (_) @_type) @indent
+  (#not-same-line? @_sign @_type))
+
+; a: A =
+;   b;
+((public_field_definition
+  name: (_) @anchor
+  "=" @_sign
+  [
+    (comment)
+    value: (_)
+  ] @indent)
+  (#not-same-line? @_sign @indent))
 
 ((conditional_type
   left: (_) @_condition
@@ -74,7 +200,10 @@
   [
     "&"
     "<"
+    "as"
     "extends"
+    "implements"
+    "satisfies"
     "|"
   ] @indent @extend)
 

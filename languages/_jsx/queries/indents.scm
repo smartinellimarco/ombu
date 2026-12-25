@@ -17,31 +17,15 @@
 
 (jsx_expression) @indent
 
-(ternary_expression
-  condition: (_) @_condition
-  consequence: [
-    (jsx_element)
-    (jsx_self_closing_element)
-  ] @indent.always
-  (#not-same-line? @_condition @indent.always))
-
-(ternary_expression
-  consequence: (_) @_consequence
-  alternative: [
-    (jsx_element)
-    (jsx_self_closing_element)
-  ] @indent.always
-  (#not-same-line? @_consequence @indent.always))
-
-(ERROR
-  "<" @opener
+; {a &&
+;   b}
+(jsx_expression
   .
-  [
-    (identifier)
-    (member_expression)
-  ]) @indent @extend
+  "{" @_open
+  .
+  (binary_expression) @indent
+  (#same-line? @_open @indent))
 
-; What is left open
 ; What is left open
 (ERROR
   (jsx_opening_element) @opener) @indent @extend
@@ -55,7 +39,7 @@
   ]) @indent @extend
 
 (ERROR
-  (_) @_before
+  (_)
   .
   [
     ":"
@@ -63,4 +47,4 @@
   ] @_sign
   .
   "<" @opener
-  (#not-same-line? @_before @_sign)) @indent @indent.always
+  (#first-on-line? @_sign)) @indent @indent.always

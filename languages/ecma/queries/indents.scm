@@ -8,11 +8,10 @@
 
   (statement_block)
   (switch_statement)
+  (array_pattern)
   (object_pattern)
-  (class_body)
   (named_imports)
 
-  (parenthesized_expression)
   (return_statement)
   (template_substitution)
   (export_clause)
@@ -71,52 +70,118 @@
   (template_string)
 ] @opaque
 
-; A chain that goes on in the next line, `a.b()` and below `.c()`
-([
-  (member_expression
-    object: (_) @_object
-    [
-      "."
-      (optional_chain)
-    ] @_dot)
-  (call_expression
-    function: (member_expression
-      object: (_) @_object
-      [
-        "."
-        (optional_chain)
-      ] @_dot))
-] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
+; class A
+;   extends B {
+;   c() {}
+; }
+((_
+  "class" @anchor
+  [
+    (class_body)
+    (class_heritage)
+  ] @indent))
 
+(class_body
+  "{" @outdent)
+
+; (
+;   a
+; )
+((parenthesized_expression
+  (_) @_value) @indent
+  (#first-on-line? @_value))
+
+((parenthesized_expression
+  (_) @_value) @indent
+  (#not-kind-eq? @_value "ternary_expression"))
+
+; but for what is asked beside its bracket
+; (a
+;   ? b
+;   : c)
+((parenthesized_expression
+  (ternary_expression)
+  ")" @_end) @indent
+  (#first-on-line? @_end))
+
+; a[
+;   b
+; ]
+((subscript_expression
+  "[" @anchor
+  [
+    (comment)
+    index: (_)
+    "]"
+  ] @indent)
+  (#not-same-line? @anchor @indent))
+
+; for (
+;   a;
+;   b
+; ) {}
+((for_statement
+  "(" @anchor
+  [
+    condition: (_)
+    increment: (_)
+    initializer: (_)
+    ")"
+  ] @indent)
+  (#not-same-line? @anchor @indent))
+
+((for_in_statement
+  "(" @anchor
+  [
+    kind: _
+    left: (_)
+    right: (_)
+    ")"
+  ] @indent)
+  (#not-same-line? @anchor @indent))
+
+; a
+;   .b()
+;   .c()
 ([
   (member_expression
-    object: (call_expression
-      arguments: (arguments
-        ")" @_end))
     [
       "."
       (optional_chain)
     ] @_dot)
   (call_expression
     function: (member_expression
-      object: (call_expression
-        arguments: (arguments
-          ")" @_end))
       [
         "."
         (optional_chain)
       ] @_dot))
+  (call_expression
+    function: (member_expression
+      object: (member_expression
+        [
+          "."
+          (optional_chain)
+        ] @_dot)))
 ] @indent
-  (#not-same-line? @_end @_dot))
+  (#first-on-line? @_dot))
 
 ; The operands of `a && b` go one level into the first, and under it in parentheses and below a sign
 ((binary_expression) @indent
   (#not-has-parent? @indent
     "binary_expression" "parenthesized_expression" "variable_declarator" "assignment_expression"
     "augmented_assignment_expression" "arrow_function" "field_definition" "public_field_definition" "pair"
-    "template_substitution"))
+    "template_substitution" "ternary_expression" "jsx_expression" "arguments"))
+
+; but for `Boolean(a && b)`, which is as `if (a && b)`
+((call_expression
+  function: (_) @_function
+  arguments: (arguments
+    (binary_expression) @indent))
+  (#not-eq? @_function "Boolean"))
+
+(new_expression
+  arguments: (arguments
+    (binary_expression) @indent))
 
 ; a &&
 ;   b ===
@@ -132,6 +197,46 @@
       "==="
       ">"
       ">="
+    ]) @indent)
+
+; a &&
+;   b +
+;     c
+(binary_expression
+  operator: [
+    "!="
+    "!=="
+    "&&"
+    "<"
+    "<="
+    "=="
+    "==="
+    ">"
+    ">="
+    "??"
+    "||"
+  ]
+  (binary_expression
+    operator: [
+      "%"
+      "*"
+      "**"
+      "+"
+      "-"
+      "/"
+    ]) @indent)
+
+(binary_expression
+  operator: [
+    "+"
+    "-"
+  ]
+  (binary_expression
+    operator: [
+      "%"
+      "*"
+      "**"
+      "/"
     ]) @indent)
 
 (_
@@ -168,38 +273,213 @@
 
 ((arrow_function
   "=>" @_sign
-  body: (_) @_value) @indent
-  (#not-same-line? @_sign @_value))
+  [
+    (comment)
+    body: (_)
+  ] @indent) @anchor
+  (#not-same-line? @_sign @indent)
+  (#not-kind-eq? @indent "arrow_function"))
+
+; a = (b) =>
+;   (c) =>
+;   (d) => e
+((arrow_function
+  "=>" @_sign
+  body: (arrow_function) @indent) @anchor
+  (#not-same-line? @_sign @indent)
+  (#not-first-on-line? @anchor))
+
+(arguments
+  (arrow_function
+    "=>" @_sign
+    body: (arrow_function) @indent) @anchor
+  (#not-same-line? @_sign @indent)
+  (#first-on-line? @anchor))
+; a &&
+; b
+;   ? c
+;   : d
+((ternary_expression
+  condition: (_) @anchor
+  "?" @indent)
+  (#first-on-line? @indent))
 
 ((ternary_expression
-  condition: (_) @_condition
-  "?" @_sign) @indent
-  (#not-same-line? @_condition @_sign))
+  condition: (_) @anchor
+  "?" @_sign
+  [
+    ":"
+    (_)
+  ] @indent)
+  (#first-on-line? @_sign))
 
-; and a value that opens a bracket beside the sign counts from where the value is
+; a ?
+;   b :
+;   c
+((ternary_expression
+  condition: (_) @anchor
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  [
+    (comment)
+    (html_comment)
+  ]*
+  .
+  (_) @indent)
+  (#not-first-on-line? @_sign)
+  (#not-same-line? @_sign @indent))
+
+; ? // a
+;   b
+((ternary_expression
+  [
+    ":"
+    "?"
+  ] @anchor
+  .
+  [
+    (comment)
+    (html_comment)
+  ]+
+  .
+  (_) @indent)
+  (#first-on-line? @anchor)
+  (#not-same-line? @anchor @indent))
+
+; ? b(
+;     c
+;   )
+((ternary_expression
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  [
+    (comment)
+    (html_comment)
+  ]*
+  .
+  (_) @indent.always)
+  (#first-on-line? @_sign)
+  (#same-line? @_sign @indent.always)
+  (#not-kind-eq? @indent.always "binary_expression" "parenthesized_expression" "ternary_expression"))
+
+((ternary_expression
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  [
+    (comment)
+    (html_comment)
+  ]*
+  .
+  (parenthesized_expression
+    (_) @_value) @indent.always)
+  (#first-on-line? @_sign)
+  (#same-line? @_sign @indent.always)
+  (#not-kind-eq? @_value "binary_expression" "ternary_expression"))
+
+; ? (
+;     b && c
+;   )
+((ternary_expression
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  [
+    (comment)
+    (html_comment)
+  ]*
+  .
+  (parenthesized_expression
+    (_) @_value) @indent.always)
+  (#first-on-line? @_sign)
+  (#same-line? @_sign @indent.always)
+  (#first-on-line? @_value)
+  (#kind-eq? @_value "binary_expression" "ternary_expression"))
+
+; : b(
+;     c
+;   ) ||
+;   d
+((ternary_expression
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  [
+    (binary_expression
+      left: (call_expression) @indent.always)
+    (binary_expression
+      left: (binary_expression
+        left: (call_expression) @indent.always))
+    (ternary_expression
+      condition: (binary_expression
+        left: (call_expression) @indent.always))
+    (ternary_expression
+      condition: (binary_expression
+        left: (binary_expression
+          left: (call_expression) @indent.always)))
+    (parenthesized_expression
+      (binary_expression
+        left: [
+          (call_expression)
+          (subscript_expression)
+        ] @indent.always))
+  ])
+  (#first-on-line? @_sign)
+  (#same-line? @_sign @indent.always))
+
+; ? b &&
+;   c
 (ternary_expression
-  condition: (_) @_condition
   consequence: [
-    (array)
-    (arrow_function)
-    (call_expression)
-    (function_expression)
-    (new_expression)
-    (object)
-  ] @indent.always
-  (#not-same-line? @_condition @indent.always))
+    (binary_expression)
+    (ternary_expression
+      condition: (binary_expression))
+  ] @indent)
 
 (ternary_expression
-  consequence: (_) @_consequence
-  alternative: [
-    (array)
-    (arrow_function)
-    (call_expression)
-    (function_expression)
-    (new_expression)
-    (object)
-  ] @indent.always
-  (#not-same-line? @_consequence @indent.always))
+  alternative: (binary_expression) @indent)
+
+; return a
+;   ? b &&
+;       c
+;   : d
+(_
+  [
+    (ternary_expression
+      consequence: (binary_expression) @indent.always)
+    (ternary_expression
+      alternative: (binary_expression) @indent.always)
+  ] @_ternary
+  (#has-parent? @_ternary "arguments" "return_statement" "throw_statement"))
+
+(arguments
+  (ternary_expression
+    condition: (binary_expression) @indent))
+
+; : b &&
+;     c
+;   ? d
+(ternary_expression
+  alternative: (ternary_expression
+    condition: (binary_expression) @indent))
+
+(ternary_expression
+  alternative: (ternary_expression
+    condition: (binary_expression) @indent.always
+    "?" @_sign)
+  (#first-on-line? @_sign))
 
 ; What comes after a case is still in it, until something leaves it
 [
@@ -321,7 +601,7 @@
 
 ; `? {` under what it asks
 (ERROR
-  (_) @_before
+  (_)
   .
   [
     ":"
@@ -332,10 +612,10 @@
     "["
     "{"
   ] @opener
-  (#not-same-line? @_before @_sign)) @indent @indent.always
+  (#first-on-line? @_sign)) @indent @indent.always
 
 (ERROR
-  (_) @_before
+  (_)
   .
   [
     ":"
@@ -345,7 +625,7 @@
   (identifier)
   .
   "(" @opener
-  (#not-same-line? @_before @_sign)) @indent @indent.always
+  (#first-on-line? @_sign)) @indent @indent.always
 
 ; The body is still to come
 [
