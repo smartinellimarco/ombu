@@ -120,10 +120,6 @@
 ; f (a,
 ;    b)
 ([
-  (fctapp_strexp
-    "("
-    .
-    (_) @anchor)
   (list_exp
     .
     "["
@@ -172,6 +168,12 @@
 ] @align
   (#same-line? @align @anchor))
 
+((fctapp_strexp
+  "(" @_open
+  .
+  (_) @anchor) @align
+  (#same-line? @_open @anchor))
+
 ; let val a = b
 ;     val c = d
 ; in
@@ -210,12 +212,26 @@
   "}"
 ] @outdent
 
-[
-  (case_exp
-    "|" @outdent)
-  (datbind
-    "|" @outdent)
-]
+; The names of what is after each `|` are in one column
+((case_exp
+  "of"
+  .
+  [
+    (block_comment)
+    (line_comment)
+  ]*
+  .
+  (mrule) @anchor
+  "|" @align)
+  (#offset! @anchor 0 -2 0 -2))
+
+((datbind
+  "=" @_is
+  .
+  (conbind) @anchor
+  "|" @align)
+  (#not-same-line? @_is @anchor)
+  (#offset! @anchor 0 -2 0 -2))
 
 ; What is left open
 (ERROR
