@@ -6,13 +6,6 @@
   (dictionary)
   (set)
 
-  (if_statement)
-  (for_statement)
-  (while_statement)
-  (with_statement)
-  (try_statement)
-  (match_statement)
-  (case_clause)
   (import_from_statement)
 
   (parenthesized_expression)
@@ -21,33 +14,188 @@
   (set_comprehension)
   (dictionary_comprehension)
 
-  (tuple_pattern)
+  (class_pattern)
+  (dict_pattern)
   (list_pattern)
+  (tuple_pattern)
+  (type_parameter)
+  (union_pattern)
+  (with_clause)
   (argument_list)
   (parameters)
-
-  (function_definition)
-  (class_definition)
 ] @indent
 
 (subscript
   "[" @anchor) @indent
 
-[
-  (if_statement)
-  (for_statement)
-  (while_statement)
-  (with_statement)
-  (try_statement)
-  (match_statement)
-  (case_clause)
+; A body goes a level from where what it is of starts, and what is below it can be of it
+([
+  (case_clause
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (class_definition
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (elif_clause
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (else_clause
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (except_clause
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (finally_clause
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (for_statement
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (function_definition
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (if_statement
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (match_statement
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (try_statement
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (while_statement
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+  (with_statement
+    [
+      ":"
+      (ERROR)
+      (block)
+    ] @indent)
+] @anchor @extend)
 
-  (function_definition)
-  (class_definition)
+; The comments before a body are out of it
+([
+  (case_clause
+    ":"
+    .
+    (comment)+ @indent)
+  (class_definition
+    ":"
+    .
+    (comment)+ @indent)
+  (elif_clause
+    ":"
+    .
+    (comment)+ @indent)
+  (else_clause
+    ":"
+    .
+    (comment)+ @indent)
+  (except_clause
+    ":"
+    .
+    (comment)+ @indent)
+  (finally_clause
+    ":"
+    .
+    (comment)+ @indent)
+  (for_statement
+    ":"
+    .
+    (comment)+ @indent)
+  (function_definition
+    ":"
+    .
+    (comment)+ @indent)
+  (if_statement
+    ":"
+    .
+    (comment)+ @indent)
+  (match_statement
+    ":"
+    .
+    (comment)+ @indent)
+  (try_statement
+    ":"
+    .
+    (comment)+ @indent)
+  (while_statement
+    ":"
+    .
+    (comment)+ @indent)
+  (with_statement
+    ":"
+    .
+    (comment)+ @indent)
+] @anchor)
 
-  (except_clause)
-  (finally_clause)
-] @extend
+; They go where the body does until they are written
+(if_statement
+  "if" @anchor
+  [
+    (elif_clause
+      "elif" @indent @outdent)
+    (else_clause
+      "else" @indent @outdent)
+  ])
+
+(for_statement
+  "for" @anchor
+  (else_clause
+    "else" @indent @outdent))
+
+(try_statement
+  "try" @anchor
+  [
+    (else_clause
+      "else" @indent @outdent)
+    (except_clause
+      "except" @indent @outdent)
+    (finally_clause
+      "finally" @indent @outdent)
+  ])
+
+(while_statement
+  "while" @anchor
+  (else_clause
+    "else" @indent @outdent))
 
 [
   (return_statement)
@@ -62,14 +210,6 @@
   "]"
   "}"
 ] @outdent
-(elif_clause
-  "elif" @outdent)
-(else_clause
-  "else" @outdent)
-(except_clause
-  "except" @outdent)
-(finally_clause
-  "finally" @outdent)
 
 ; What follows the first one on the line of the bracket goes below it
 ([
