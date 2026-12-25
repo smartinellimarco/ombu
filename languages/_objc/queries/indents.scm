@@ -1,9 +1,7 @@
 [
   (array_literal)
   (dictionary_literal)
-  (instance_variables)
   (method_parameter)
-  (property_attributes_declaration)
 ] @indent
 
 ; What is inside of a class is at its level

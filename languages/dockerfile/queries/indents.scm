@@ -12,10 +12,7 @@
   (run_instruction)
   (shell_instruction)
   (volume_instruction)
-  (json_string_array)
 ] @indent
-
-"]" @outdent
 
 ; A heredoc says how its lines go
 (heredoc_block) @opaque

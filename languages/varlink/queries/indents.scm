@@ -1,9 +1,0 @@
-[
-  (enum)
-  (struct)
-] @indent
-
-[
-  ")"
-  "]"
-] @outdent

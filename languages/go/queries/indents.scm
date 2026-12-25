@@ -6,17 +6,12 @@
   (type_declaration)
   (type_spec)
   (func_literal)
-  (literal_value)
   (literal_element)
   (keyed_element)
   (expression_case)
   (default_case)
   (type_case)
   (communication_case)
-  (argument_list)
-  (parameter_list)
-  (field_declaration_list)
-  (block)
   (interface_type)
   (var_declaration)
   (binary_expression)
@@ -36,9 +31,6 @@
     field: (_) @_field)
 ] @indent
   (#not-same-line? @_dot @_field))
-
-(type_conversion_expression
-  "(" @anchor) @indent
 
 ; a :=
 ;	b

@@ -2,8 +2,4 @@
 
 (basic_block) @indent @extend
 
-(bundle) @indent
-
-"}" @outdent
-
 (multiline_comment) @opaque

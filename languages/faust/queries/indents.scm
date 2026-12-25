@@ -1,12 +1,10 @@
 [
   (bargraph)
-  (environment)
   (ffunction)
   (group)
   (iteration)
   (numeric_widget)
   (pattern)
-  (rec_environment)
   (route)
   (rule)
   (waveform)

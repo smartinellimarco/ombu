@@ -1,20 +1,13 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (aggregate_body)
-  (aggregate_initializer)
   (alias_initializer)
-  (arguments)
-  (array_literal)
   (assert_arguments)
   (case_statement)
   (declarator)
   (expression_statement)
-  (named_arguments)
-  (parameters)
   (return_statement)
   (template_arguments)
-  (template_parameters)
 ] @indent
 
 [

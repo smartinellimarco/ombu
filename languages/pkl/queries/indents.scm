@@ -2,12 +2,11 @@
 
 [
   (argumentList)
-  (classBody)
+  (extendsOrAmendsClause)
   (functionLiteralExpr)
+  (importClause)
+  (importGlobClause)
   (letExpr)
-  (objectBody)
-  (parameterList)
-  (parenthesizedExpr)
 ] @indent
 
 ; a
@@ -33,11 +32,6 @@
 ] @indent
   (#breaks-in? @indent)
   (#outermost? @indent))
-
-[
-  ")"
-  "}"
-] @outdent
 
 ([
   (ifExpr
@@ -99,3 +93,11 @@
   (_)
   .
   ")" @indent @extend)
+
+(ERROR
+  [
+    "amends"
+    "extends"
+    "import"
+    "import*"
+  ] @indent @extend)

@@ -153,12 +153,12 @@ A line is as many levels in as there are lines above it where a node that holds 
 string counts as the line it starts in. A bracket opens a level up to its closer, and a line that starts with the closer
 is out of it, unless the query says that its node is an `indent` or an `align`, or something with the bracket as an
 `opener`: what it says, or nothing, as `(switch_statement "{" @opener)` where the cases are at the level of the `switch`.
-The rest the query says:
+What a query says is the rest, and a language whose levels are all of brackets has an empty one:
 
 | Capture | What |
 |---|---|
 | `indent` | its lines after the first go one level in |
-| `indent.always` | the same, and it counts apart from the others that open on its line |
+| `indent.always` | the same, and it counts apart from the others that open on its line, the bracket its node starts with too |
 | `indent.twice` | two levels in, one when something else that opens on its line already says one: the arguments of GDScript |
 | `indent.always.twice` | the same as `indent.always`, two levels: what goes on of an expression in Dart |
 | `outdent` | a line that starts with it goes one level out |

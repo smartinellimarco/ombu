@@ -1,7 +1,4 @@
-[
-  (abstraction)
-  (parenthesized)
-] @indent
+(abstraction) @indent
 
 [
   (definition)

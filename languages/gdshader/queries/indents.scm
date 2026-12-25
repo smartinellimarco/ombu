@@ -1,19 +1,7 @@
 [
-  (argument_list)
   (case_statement)
-  (compound_statement)
-  (initializer_list)
-  (parameter_list)
-  (parenthical_expression)
   (return_statement)
-  (struct_fields)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 (comment) @opaque
 

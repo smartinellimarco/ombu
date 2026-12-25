@@ -1,15 +1,9 @@
 [
-  (arguments)
   (array)
   (attribute_modifier)
-  (braced_expression)
-  (capability_list)
   (collection)
-  (compound_statement)
   (list_expression)
-  (member_declarations)
   (parameters)
-  (parenthesized_expression)
   (shape)
   (shape_type_specifier)
   (switch_case)
@@ -23,31 +17,13 @@
   (xhp_open_close)
 ] @indent
 
-; Their attributes go above, at the same level
-(abstract_enum_class_declaration
-  "{" @anchor) @indent
-
-(enum_class_declaration
-  "{" @anchor) @indent
-
-(enum_declaration
-  "{" @anchor) @indent
-
-(switch_statement
-  "{" @anchor) @indent
-
 (trait_use_clause
   "{" @anchor) @indent
 
 (use_statement
   "{" @anchor) @indent
 
-[
-  ")"
-  "]"
-  "}"
-  (xhp_close)
-] @outdent
+(xhp_close) @outdent
 
 (type_arguments
   ">" @outdent)

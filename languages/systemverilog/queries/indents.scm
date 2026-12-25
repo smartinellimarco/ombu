@@ -45,12 +45,8 @@
 
 ; What goes between brackets
 [
-  (assignment_pattern)
   (bins_or_empty)
-  (concatenation)
-  (constraint_block)
   (hierarchical_instance)
-  (list_of_port_declarations)
   (parameter_port_list)
   (parameter_value_assignment)
   (range_list)
@@ -89,8 +85,6 @@
   "endtable"
   "endtask"
   ")"
-  "]"
-  "}"
   (join_keyword)
 ] @outdent
 

@@ -4,7 +4,6 @@
   (do_statement)
   (for_statement)
   (if_statement)
-  (parameters)
   (procedure)
   (type_definition)
   (while_statement)
@@ -25,8 +24,6 @@
 ] @indent
 
 [
-  ")"
-  "]"
   (else_clause)
   (elseif_clause)
   (end_clause)

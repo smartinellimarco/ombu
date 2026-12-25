@@ -17,11 +17,6 @@
 ] @indent
 
 [
-  "]"
-  "}"
-] @outdent
-
-[
   (comment)
   (quoted_word)
 ] @opaque

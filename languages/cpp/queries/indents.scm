@@ -3,10 +3,8 @@
 
 [
   (condition_clause)
-  (subscript_argument_list)
   (template_argument_list)
   (template_parameter_list)
-  (requirement_seq)
 ] @indent
 
 (template_argument_list

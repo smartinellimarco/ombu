@@ -1,21 +1,10 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (argument_list)
-  (array_creation)
   (asm_statement)
-  (block)
-  (enum_body)
-  (import_names)
-  (initializer_body)
-  (interface_body)
-  (map_init_expression)
   (match_expression)
-  (parameter_list)
-  (parenthesized_expression)
   (select_expression)
   (sql_expression)
-  (struct_body)
   (sum_type)
 ] @indent
 

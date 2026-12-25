@@ -22,7 +22,6 @@
   ] @indent @extend)
 
 [
-  ")"
   (else_command)
   (elseif_command)
   (endblock_command)

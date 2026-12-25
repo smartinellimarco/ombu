@@ -3,15 +3,9 @@
   (script_element)
 ] @indent
 
-[
-  (interpolation)
-  (self_closing_tag)
-] @indent
+(self_closing_tag) @indent
 
-[
-  "}}"
-  (end_tag)
-] @outdent
+(end_tag) @outdent
 
 (start_tag
   ">" @outdent)

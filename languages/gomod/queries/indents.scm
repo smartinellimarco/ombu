@@ -12,5 +12,3 @@
   (tool_directive
     "(")
 ] @indent
-
-")" @outdent

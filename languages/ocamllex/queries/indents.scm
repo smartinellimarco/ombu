@@ -2,7 +2,6 @@
   (lexer_case)
   (lexer_entry)
   (named_regexp)
-  (parenthesized_regexp)
   (refill_handler)
 ] @indent
 

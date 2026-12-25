@@ -10,9 +10,3 @@
     "[")
   (tuple)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent

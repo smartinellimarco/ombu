@@ -5,20 +5,10 @@
   (tuple)
   (dictionary)
   (set)
-
   (import_from_statement)
-
   (parenthesized_expression)
   (generator_expression)
-  (list_comprehension)
-  (set_comprehension)
-  (dictionary_comprehension)
-
   (class_pattern)
-  (dict_pattern)
-  (list_pattern)
-  (tuple_pattern)
-  (type_parameter)
   (union_pattern)
   (with_clause)
   (argument_list)

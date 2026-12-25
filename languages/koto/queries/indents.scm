@@ -1,13 +1,5 @@
 ; From Helix (MPL-2.0).
 
-[
-  (call_args)
-  (list)
-  (map)
-  (parenthesized)
-  (tuple)
-] @indent
-
 ; Blocks go on until a line comes back
 [
   (for)
@@ -59,12 +51,6 @@
   "else"
   "else if"
   "finally"
-] @outdent
-
-[
-  ")"
-  "]"
-  "}"
 ] @outdent
 
 [

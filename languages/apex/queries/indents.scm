@@ -1,22 +1,6 @@
 ; inherits: _soql,_sosl
 
-[
-  (accessor_list)
-  (annotation_argument_list)
-  (argument_list)
-  (array_initializer)
-  (block)
-  (class_body)
-  (constructor_body)
-  (element_value_array_initializer)
-  (enum_body)
-  (formal_parameters)
-  (interface_body)
-  (map_initializer)
-  (parenthesized_expression)
-  (query_expression)
-  (switch_block)
-] @indent
+(block) @indent
 
 ; The body goes one level into the trigger, however many lines are over its brace
 (trigger_declaration

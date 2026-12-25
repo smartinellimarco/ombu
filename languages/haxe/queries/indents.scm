@@ -1,18 +1,3 @@
-[
-  (access)
-  (arguments)
-  (array)
-  (block)
-  (class_body)
-  (enum_body)
-  (map)
-  (object)
-  (parameters)
-  (parenthesized_expression)
-  (structure_type)
-  (switch_body)
-] @indent
-
 ; a
 ;   .b()
 ;   .c()
@@ -21,12 +6,6 @@
   (member_expression)
 ] @indent
   (#breaks-in? @indent "member_expression"))
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 (comment) @opaque
 

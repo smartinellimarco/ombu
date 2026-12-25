@@ -4,5 +4,3 @@
   (use_directive
     "(")
 ] @indent
-
-")" @outdent

@@ -1,29 +1,6 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
-[
-  (annotation_argument_list)
-  (annotation_type_body)
-  (argument_list)
-  (array_initializer)
-  (block)
-  (class_body)
-  (constructor_body)
-  (element_value_array_initializer)
-  (enum_body)
-  (formal_parameters)
-  (interface_body)
-  (module_body)
-  (parenthesized_expression)
-  (resource_specification)
-  (switch_block)
-  (switch_block_statement_group)
-] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
+(switch_block_statement_group) @indent
 
 [
   (block_comment)

@@ -2,15 +2,12 @@
 
 [
   (assign)
-  (block)
   (call_expression)
-  (field_declaration_list)
   (function_declarator)
   (init_declarator)
   (init_expr)
   (macro_call)
   (return_statement)
-  (state_block)
   (state_set)
 ] @indent
 

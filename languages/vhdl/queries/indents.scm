@@ -5,7 +5,6 @@
   (architecture_definition)
   (assertion_statement)
   (association_element)
-  (association_list)
   (attribute_declaration)
   (attribute_specification)
   (block_configuration)
@@ -30,7 +29,6 @@
   (disconnection_specification)
   (element_association)
   (entity_declaration)
-  (enumeration_type_definition)
   (exit_statement)
   (file_declaration)
   (for_generate_statement)
@@ -48,8 +46,6 @@
   (package_definition)
   (package_instantiation_declaration)
   (parameter_list_specification)
-  (parenthesis_expression)
-  (parenthesis_group)
   (physical_type_definition)
   (port_clause)
   (private_variable_declaration)
@@ -80,7 +76,6 @@
 ] @indent
 
 [
-  ")"
   "begin"
   "elsif"
   (end_architecture)

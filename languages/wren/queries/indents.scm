@@ -1,19 +1,6 @@
 ; From Helix (MPL-2.0).
 
-[
-  (block)
-  (call_body)
-  (class_body)
-  (list)
-  (map)
-  (parameter_list)
-] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
+(parameter_list) @indent
 
 (call_expression
   "(") @indent

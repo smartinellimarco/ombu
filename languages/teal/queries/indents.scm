@@ -12,25 +12,19 @@
   (macroexp_declaration)
   (macroexp_statement)
   (numeric_for_statement)
-  (parenthesized_expression)
   (record_declaration)
   (repeat_statement)
   (return_statement)
-  (table_constructor)
-  (table_type)
   (var_assignment)
   (var_declaration)
   (while_statement)
 ] @indent
 
 [
-  ")"
-  "]"
   "else"
   "elseif"
   "end"
   "until"
-  "}"
 ] @outdent
 
 ; What is left open

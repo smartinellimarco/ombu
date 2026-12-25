@@ -304,7 +304,7 @@ impl<'a> Indents<'a> {
         for c in found.iter().rev() {
             let anchor = anchors.get(&c.group).copied();
             let top = self.line(anchor.map_or(c.from, |(from, _)| from));
-            let is_left_open = goes_on.as_ref().is_some_and(|it| self.is_left_open(&found, c, it));
+            let is_left_open = goes_on.as_ref().is_some_and(|it| self.is_left_open(c, it));
             let holds = top < row && c.from <= ahead && (c.to > at || is_left_open);
             // Some closers take the blanks before them, and so does the text of a heredoc.
             let is_first = c.to > at && (c.from == at || self.text_after(c.from) == at);
@@ -476,14 +476,17 @@ impl<'a> Indents<'a> {
         })
     }
 
-    // Whether what goes from `from` to `to` ends in a closer, which isn't the one of something in it.
-    fn ends_in_its_closer(&self, from: usize, to: usize) -> bool {
+    // Whether what goes from `from` to `to` ends in a closer, which isn't the one of something in it. A body still to
+    // come is after the closer.
+    pub(super) fn ends_in_its_closer(&self, from: usize, to: usize) -> bool {
         let to = to.min(self.text.len());
-        let found = self.said(self.left(to));
-        let Some(closer) = found.iter().find(|c| is_outdent(c) && c.to == to) else { return false };
-        let around = self.around(to).find(|node| node.from() < closer.from);
+        let bracket = self.around(to).next().filter(|node| !node.is_named() && is_closer(node.kind()));
+        let said = self.said(self.left(to)).iter().find(|c| is_outdent(c) && c.to == to).map(|c| c.from);
+        let Some(closer) = said.or(bracket.map(|node| node.from())) else { return false };
+        let Some(around) = self.around(to).find(|node| node.from() < closer) else { return false };
+        let is_unfinished = self.pairs(&around).iter().any(|pair| pair.to == to && !pair.is_last);
 
-        around.is_some_and(|node| node.from() == from)
+        around.from() == from && !is_unfinished
     }
 
     // Whether the line whose text starts at `at` is of a layer.
@@ -592,8 +595,18 @@ fn is_outdent(c: &Capture) -> bool {
     c.name == "outdent" || c.name == "outdent.twice"
 }
 
+// A `(`, a `{{-`, a `[|` or a `#{`.
+fn is_opener(kind: &str) -> bool {
+    kind.ends_with(OPENERS) || is_of_signs(kind) && kind.contains(OPENERS) && !kind.contains(CLOSERS)
+}
+
+// A `)`, a `-}}` or a `|]`.
 fn is_closer(kind: &str) -> bool {
-    kind.chars().all(|c| CLOSERS.contains(&c))
+    is_of_signs(kind) && kind.contains(CLOSERS) && !kind.contains(OPENERS)
+}
+
+fn is_of_signs(kind: &str) -> bool {
+    kind.chars().all(|c| c.is_ascii_punctuation())
 }
 
 fn add(columns: usize, levels: isize, size: usize) -> usize {

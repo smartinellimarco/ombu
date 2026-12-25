@@ -2,7 +2,6 @@
 
 [
   (anonymous_matrix_lambda_expression)
-  (arguments)
   (array_expression)
   (block_expression)
   (case_clause)
@@ -13,22 +12,13 @@
   (lexmatch_expression)
   (lexscan_case_clause)
   (lexscan_expression)
-  (map_expression)
   (match_expression)
   (noraise_clause)
   (package_apply_statement)
-  (parameters)
-  (parenthesized_expression)
-  (parenthesized_type)
   (struct_expression)
   (trait_method_declaration)
   (trait_method_extension)
   (try_catch_clause)
-  (tuple_expression)
-  (tuple_pattern)
-  (tuple_type)
-  (type_arguments)
-  (type_parameters)
 ] @indent
 
 [

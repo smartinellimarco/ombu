@@ -7,12 +7,9 @@
   (enum_type)
   (map)
   (matrix)
-  (parameters)
-  (parenthesized_expression)
   (struct)
   (struct_type)
   (switch_case)
-  (tuple_type)
   (union_type)
 ] @indent
 

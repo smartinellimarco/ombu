@@ -26,6 +26,25 @@ impl Node {
         Some(Node { syntax: syntax.clone(), layer, raw: node.into_raw() })
     }
 
+    // The smallest node over a range in each layer that goes over it, also between the pieces of one.
+    pub fn in_each_layer(syntax: &Arc<Syntax>, from: usize, to: usize) -> Vec<Node> {
+        let mut nodes = Vec::new();
+
+        for (layer, it) in syntax.layers.iter().enumerate() {
+            let root = it.tree.root_node();
+
+            if root.start_byte() > from || to > root.end_byte() {
+                continue;
+            }
+
+            if let Some(node) = root.descendant_for_byte_range(from, to) {
+                nodes.push(Node { syntax: syntax.clone(), layer, raw: node.into_raw() });
+            }
+        }
+
+        nodes
+    }
+
     pub fn kind(&self) -> &str {
         self.node().kind()
     }

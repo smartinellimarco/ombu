@@ -21,18 +21,4 @@
   .
   (schema) @indent @extend)
 
-[
-  (braced_condition)
-  (bracket_condition)
-  (condition_body)
-  (condition_declaration)
-  (direct_relationship)
-  (parenthesized_condition)
-  (parenthesized_relation)
-] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
+(condition_declaration) @indent

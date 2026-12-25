@@ -1,0 +1,21 @@
+{% if a
+  or b %}
+  c
+{%- elsif d
+  or e -%}
+  f
+{% endif %}
+{%- form "b",
+  c: d
+-%}
+  <a href="{{ b
+    | c }}" {% if d
+      and e %}f{% endif %}>
+    g
+  </a>
+{%- endform -%}
+{% liquid
+  if a
+    echo b
+  endif
+%}

@@ -2,17 +2,19 @@ use std::rc::Rc;
 
 use ombu::{Capture, Node};
 
-use super::{Indents, OPENERS, is_closer, is_outdent};
+use super::{Indents, is_closer, is_opener, is_outdent};
 
 // A node: its layer, from where to where it goes, and its kind.
 pub(super) type Key = (usize, usize, usize, String);
 
 // The brackets right in a node: where they open, where the closer starts and where they end. The parser makes a closer
-// of no width up, and there is none where the text of the node can end without it.
+// of no width up, and there is none where the text of the node can end without it. An opener of no width is of a layout.
 pub(super) struct Pair {
     opener: usize,
     closer: Option<usize>,
-    to: usize,
+    pub(super) to: usize,
+    // Whether nothing of the node is after the closer.
+    pub(super) is_last: bool,
 }
 
 impl Indents<'_> {
@@ -21,23 +23,25 @@ impl Indents<'_> {
     pub(super) fn add_brackets(&self, found: &mut Vec<Capture>, last: usize, at: usize) {
         let mut added = Vec::new();
 
-        for node in self.around(last) {
+        for node in self.around_a_line(last, at) {
             if node.kind() == "ERROR" || !node.has_query("indents") || !self.is_line_of(node.layer(), at) {
                 continue;
             }
 
-            let opens = |c: &Capture| c.name.starts_with("indent") && is_of(c, &node) && !self.goes_in(found, c);
+            let opens = |c: &Capture| {
+                ["indent", "indent.twice"].contains(&c.name) && is_of(c, &node) && !self.goes_in(found, c)
+            };
             let is_level = found.iter().any(opens);
             let is_aligned = found.iter().any(|c| c.name.starts_with("align") && is_of(c, &node));
 
             for pair in self.pairs(&node).iter() {
                 let holds = if pair.closer.is_some() { pair.to > at } else { pair.to >= last };
 
-                if is_aligned || !holds || self.says("opener", pair.opener) {
+                if is_aligned || !holds || self.says("opener", pair.opener) && !self.opens_a_range(pair.opener) {
                     continue;
                 }
 
-                if !is_level {
+                if !is_level && !self.says("opener", pair.opener) {
                     added.push(("indent", pair.opener, pair.to));
                 }
 
@@ -62,13 +66,41 @@ impl Indents<'_> {
         is_above && self.is_first(c.from) && !self.said(c.from).iter().any(|it| is_outdent(it) && it.from == c.from)
     }
 
+    // The nodes the text that ends at `last` is in, and the ones a line is in, whatever its language: `last` can be out
+    // of a piece of code that the line is in the middle of.
+    fn around_a_line(&self, last: usize, at: usize) -> Vec<Node> {
+        let mut nodes: Vec<Node> = self.around(last).collect();
+
+        for node in Node::in_each_layer(self.syntax, self.left(at), at) {
+            let layer = node.layer();
+
+            for node in std::iter::successors(Some(node), Node::parent).take_while(|it| it.layer() == layer) {
+                if nodes.contains(&node) {
+                    break;
+                }
+
+                nodes.push(node);
+            }
+        }
+
+        nodes
+    }
+
+    // Whether the bracket at `from` is where what the query says opens starts.
+    fn opens_a_range(&self, from: usize) -> bool {
+        let said = self.said(from);
+        let opener = said.iter().find(|c| c.name == "opener" && c.from == from);
+
+        opener.is_some_and(|opener| said.iter().any(|c| c.group == opener.group && c.name.starts_with("indent")))
+    }
+
     pub(super) fn says(&self, name: &str, from: usize) -> bool {
         self.said(from).iter().any(|c| c.name == name && c.from == from)
     }
 
     // A node is asked by each line in it, and the ones around all of a file have many children.
-    fn pairs(&self, node: &Node) -> Rc<Vec<Pair>> {
-        let key = (node.layer(), node.from(), node.to(), node.kind().to_string());
+    pub(super) fn pairs(&self, node: &Node) -> Rc<Vec<Pair>> {
+        let key = key(node);
         let known = self.pairs.borrow().get(&key).cloned();
 
         known.unwrap_or_else(|| {
@@ -81,27 +113,37 @@ impl Indents<'_> {
     }
 }
 
+fn key(node: &Node) -> Key {
+    (node.layer(), node.from(), node.to(), node.kind().to_string())
+}
+
 fn is_of(c: &Capture, node: &Node) -> bool {
     (c.from, c.to) == (node.from(), node.to())
 }
 
+// The children of a node, without the text of another language in it.
+pub(super) fn its_children(node: &Node) -> Vec<Node> {
+    node.children().into_iter().filter(|child| child.layer() == node.layer()).collect()
+}
+
 fn find_pairs(node: &Node) -> Vec<Pair> {
+    let children = its_children(node);
     let mut open = Vec::new();
     let mut pairs = Vec::new();
 
-    for child in node.children().iter().filter(|child| !child.is_named()) {
-        if child.kind().ends_with(OPENERS) {
+    for (i, child) in children.iter().enumerate().filter(|(_, child)| !child.is_named()) {
+        if is_opener(child.kind()) && child.from() < child.to() {
             open.push(child.from());
         } else if is_closer(child.kind())
             && let Some(opener) = open.pop()
         {
             let closer = Some(child.from()).filter(|&from| from < child.to());
 
-            pairs.push(Pair { opener, closer, to: child.to() });
+            pairs.push(Pair { opener, closer, to: child.to(), is_last: i + 1 == children.len() });
         }
     }
 
-    pairs.extend(open.into_iter().map(|opener| Pair { opener, closer: None, to: node.to() }));
+    pairs.extend(open.into_iter().map(|opener| Pair { opener, closer: None, to: node.to(), is_last: true }));
 
     pairs
 }

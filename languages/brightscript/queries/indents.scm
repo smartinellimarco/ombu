@@ -1,6 +1,4 @@
 [
-  (arguments)
-  (array)
   (class_declaration)
   (compile_if)
   (enum_declaration)
@@ -11,16 +9,11 @@
   (if_statement)
   (interface_declaration)
   (namespace_declaration)
-  (object)
-  (parameters)
-  (parenthesized_expression)
   (try_statement)
   (while_statement)
 ] @indent
 
 [
-  ")"
-  "]"
   "end class"
   "end enum"
   "end for"
@@ -32,7 +25,6 @@
   "end try"
   "end while"
   "next"
-  "}"
   "#end if"
   (catch_clause)
   (compile_else)

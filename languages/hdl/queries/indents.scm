@@ -3,9 +3,4 @@
   (part)
 ] @indent
 
-[
-  ")"
-  "}"
-] @outdent
-
 (comment) @opaque

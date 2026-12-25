@@ -1,18 +1,10 @@
 [
   (assembly_statement)
   (block_statement)
-  (contract_body)
-  (enum_body)
   (error_declaration)
   (event_definition)
-  (function_body)
   (import_directive)
-  (inline_array_expression)
-  (parenthesized_expression)
-  (struct_body)
   (struct_expression)
-  (tuple_expression)
-  (yul_block)
   (yul_function_call)
 ] @indent
 
@@ -21,8 +13,6 @@
 
 (emit_statement
   "(" @anchor) @indent
-
-(revert_arguments) @indent
 
 (call_argument
   "{") @indent
@@ -121,12 +111,6 @@
   (slice_access)
 ] @indent
   (#breaks-in? @indent "member_expression"))
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 ; A body without braces
 ([

@@ -1,17 +1,12 @@
 ; From nvim-treesitter (Apache-2.0).
 
 [
-  (actual_parameters)
-  (array_creation)
   (assignment)
   (block)
-  (class_body)
   (decl_variable)
-  (enum_body)
   (formal_parameters)
   (return)
   (statement_expression)
-  (switch_body)
   (switch_case)
   (switch_default)
 ] @indent
@@ -22,12 +17,6 @@
     (field_modifier)
     type: (_)
   ]) @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 ; What comes after a case is still in it, until something leaves it
 [

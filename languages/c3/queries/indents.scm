@@ -2,24 +2,11 @@
 
 [
   (assignment_expr)
-  (bitstruct_body)
-  (call_arg_list)
-  (compound_stmt)
   (ct_for_stmt)
   (ct_foreach_stmt)
   (ct_if_stmt)
   (ct_switch_stmt)
   (declaration)
-  (enum_body)
-  (enum_param_list)
-  (func_param_list)
-  (initializer_list)
-  (interface_body)
-  (macro_param_list)
-  (paren_cond)
-  (paren_expr)
-  (struct_body)
-  (switch_body)
 ] @indent
 
 [
@@ -28,9 +15,6 @@
   "$endforeach"
   "$endif"
   "$endswitch"
-  ")"
-  "]"
-  "}"
 ] @outdent
 
 ; A body without braces

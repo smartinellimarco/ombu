@@ -13,7 +13,4 @@
 
 (case_item) @indent @extend
 
-[
-  ")"
-  "end"
-] @outdent
+"end" @outdent

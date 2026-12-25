@@ -1,7 +1,6 @@
 ; From Helix (MPL-2.0).
 
 [
-  (actuals)
   (check)
   (conditional)
   (converters)
@@ -10,7 +9,6 @@
   (feature_adaptation)
   (feature_clause)
   (feature_declaration)
-  (formal_arguments)
   (inheritance)
   (initialization)
   (internal)
@@ -28,11 +26,7 @@
   (variant)
 ] @indent
 
-[
-  ")"
-  "]"
-  "}"
-] @outdent
+"]" @outdent
 
 [
   (comment)

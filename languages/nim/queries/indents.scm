@@ -2,7 +2,6 @@
 
 [
   (argument_list)
-  (array_construction)
   (assignment)
   (block)
   (call)
@@ -11,30 +10,24 @@
   (concept_declaration)
   (conditional_declaration)
   (converter_declaration)
-  (curly_construction)
   (defer)
   (do_block)
   (enum_declaration)
   (for)
   (func_declaration)
   (func_expression)
-  (generic_parameter_list)
   (if)
   (iterator_declaration)
   (iterator_expression)
   (macro_declaration)
   (method_declaration)
   (object_declaration)
-  (parameter_declaration_list)
-  (parenthesized)
-  (pragma_list)
   (pragma_statement)
   (proc_declaration)
   (proc_expression)
   (static_statement)
   (template_declaration)
   (try)
-  (tuple_construction)
   (tuple_type)
   (variable_declaration)
   (variant_declaration)
@@ -168,13 +161,6 @@
 
 (of_branch
   "of" @outdent)
-
-[
-  ")"
-  ".}"
-  "]"
-  "}"
-] @outdent
 
 [
   (block_comment)

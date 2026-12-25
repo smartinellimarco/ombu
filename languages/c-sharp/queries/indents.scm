@@ -1,16 +1,10 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (argument_list)
-  (attribute_argument_list)
-  (bracketed_argument_list)
-  (collection_expression)
   (conditional_expression)
   (parameter_list)
   (parenthesized_expression)
   (switch_section)
-  (tuple_expression)
-  (tuple_type)
   (type_argument_list)
   (type_parameter_list)
 ] @indent

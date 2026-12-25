@@ -1,7 +1,6 @@
 [
   (alias_command)
   (arithmetic_command)
-  (array)
   (assignment)
   (case_item)
   (command)
@@ -16,7 +15,6 @@
 ] @indent
 
 [
-  ")"
   "else"
   "end"
   "endif"

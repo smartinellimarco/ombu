@@ -1,28 +1,13 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (array_literal)
-  (array_type)
   (attribute)
-  (block)
-  (class_body)
-  (computed_property)
-  (dictionary_literal)
-  (dictionary_type)
-  (enum_class_body)
-  (enum_type_parameters)
-  (function_body)
-  (lambda_literal)
   (parameters)
-  (protocol_body)
-  (protocol_property_requirements)
   (switch_entry)
-  (tuple_expression)
   (tuple_type)
   (type_arguments)
   (type_parameters)
   (value_arguments)
-  (willset_didset_block)
 ] @indent
 
 [

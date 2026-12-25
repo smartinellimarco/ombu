@@ -1,11 +1,9 @@
 [
   (AttlistDecl)
-  (Enumeration)
   (GEDecl)
   (Mixed)
   (PEDecl)
   (children)
-  (conditionalSect)
   (elementdecl)
 ] @indent
 

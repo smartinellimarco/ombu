@@ -4,13 +4,10 @@
   (ability_declaration)
   (delay_block)
   (exp_let)
-  (literal_list)
   (match_expression)
   (match_expression_lambda)
   (pattern_case)
-  (record)
   (term_definition)
-  (tuple_or_parenthesized)
   (type_declaration)
   (type_signature)
 ] @indent

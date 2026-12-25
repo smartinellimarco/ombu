@@ -1,18 +1,13 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (annotation_targets)
   (const)
   (const_list)
   (enum)
   (field)
-  (generics)
   (group)
-  (implicit_generics)
   (interface)
   (method)
-  (method_parameters)
-  (named_return_types)
   (struct)
   (struct_shorthand)
   (union)

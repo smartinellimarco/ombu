@@ -1,9 +1,6 @@
 ; inherits: ecma,_typescript,_jsx
 
-[
-  (match_body)
-  (mixins_clause)
-] @indent
+(mixins_clause) @indent
 
 ((record_declaration
   "record" @anchor

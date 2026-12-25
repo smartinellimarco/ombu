@@ -3,7 +3,6 @@
 [
   (ambiguous_function_call_expression)
   (anonymous_array_expression)
-  (anonymous_hash_expression)
   (array_element_expression)
   (assignment_expression)
   (block)
@@ -16,12 +15,6 @@
   (signature)
   (variable_declaration)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 [
   (data_section)

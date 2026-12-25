@@ -7,9 +7,7 @@
   (expression_statement)
   (field_declaration_list)
   (init_declarator)
-  (initializer_list)
   (parameter_list)
-  (preproc_params)
   (return_statement)
 ] @indent
 

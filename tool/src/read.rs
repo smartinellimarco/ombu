@@ -142,7 +142,7 @@ fn of_file(library: &Library, path: &str, wanted: &BTreeSet<String>) -> Result<O
 impl Reading {
     // Each line against where enter would leave it, from the ones above, with what a level most likely is.
     fn indents(&mut self, text: &Rope, syntax: &Arc<Syntax>) {
-        if self.lines > LONG || syntax.captures(text, "indents", 0, text.len()).is_empty() {
+        if self.lines > LONG || !syntax.has_query("indents") {
             return;
         }
 

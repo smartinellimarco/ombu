@@ -2,12 +2,7 @@
 
 [
   (apply_expression)
-  (attrset_expression)
-  (formals)
-  (interpolation)
   (let_attrset_expression)
-  (list_expression)
-  (parenthesized_expression)
   (rec_attrset_expression)
 ] @indent
 
@@ -36,12 +31,6 @@
 (let_expression
   "let" @anchor
   (binding_set) @indent)
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 ; What is left open
 (ERROR

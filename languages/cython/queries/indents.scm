@@ -1,13 +1,9 @@
 ; inherits: python
 [
   (abstract_function_declarator)
-  (base_classes)
   (c_parameters)
-  (object_specification)
-  (parenthesized_declarator)
   (sizeof_expression)
   (template_parameters)
-  (tuple_type)
   (type_index)
 ] @indent
 

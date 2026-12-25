@@ -2,23 +2,13 @@
 
 [
   (anonymous_function_use_clause)
-  (arguments)
   (array_creation_expression)
   (case_statement)
   (colon_block)
-  (compound_statement)
   (conditional_expression)
-  (declaration_list)
   (default_statement)
-  (enum_declaration_list)
-  (formal_parameters)
   (list_literal)
-  (match_block)
-  (namespace_use_group)
-  (parenthesized_expression)
-  (property_hook_list)
   (switch_block)
-  (use_list)
 ] @indent
 
 ; a
@@ -33,12 +23,6 @@
   (subscript_expression)
 ] @indent
   (#breaks-in? @indent "member_access_expression" "member_call_expression" "nullsafe_member_access_expression" "nullsafe_member_call_expression"))
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 ; A body without braces
 ([

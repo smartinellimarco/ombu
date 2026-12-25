@@ -25,10 +25,6 @@
 (end_tag
   ">" @outdent)
 
-(interpolation) @indent
-
-"}}" @outdent
-
 [
   (element
     (start_tag

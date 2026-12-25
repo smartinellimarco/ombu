@@ -2,31 +2,21 @@
 
 [
   (app)
-  (arglist)
   (assoc)
   (block)
-  (coerce)
   (def)
   (encoder)
   (for)
   (if)
-  (list)
-  (list_pattern)
   (meth_pattern)
   (method_app)
-  (parens)
   (record)
-  (simple_fun)
   (try)
-  (tuple)
-  (tuple_pattern)
   (type)
   (while)
 ] @indent
 
 [
-  ")"
-  "]"
   "block_end"
   "catch"
   "def_end"
@@ -40,7 +30,6 @@
   "then"
   "try_end"
   "while_end"
-  "}"
 ] @outdent
 
 [

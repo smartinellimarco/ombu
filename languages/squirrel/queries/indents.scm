@@ -1,23 +1,15 @@
 ; From nvim-treesitter (Apache-2.0).
 
 [
-  (array)
-  (block)
   (call_expression)
   (case_statement)
   (class_declaration)
   (class_expression)
   (default_statement)
   (enum_declaration)
-  (parenthesized_expression)
   (switch_statement)
   (table)
 ] @indent
-
-[
-  "]"
-  "}"
-] @outdent
 
 (call_expression
   ")" @outdent)

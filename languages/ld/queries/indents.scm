@@ -18,8 +18,6 @@
     "{" @anchor)
 ] @indent
 
-"}" @outdent
-
 (comment) @opaque
 
 (preprocessor) @margin

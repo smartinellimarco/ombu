@@ -3,10 +3,7 @@
 [
   (asy_environment)
   (asydef_environment)
-  (brack_group)
   (comment_environment)
-  (curly_group)
-  (curly_group_key_value)
   (displayed_equation)
   (listing_environment)
   (luacode_environment)
@@ -54,16 +51,9 @@
   (#not-any-of? @_name "document" "documentation" "environment" "implementation" "macro" "macrocode" "variable"))
 
 [
-  "]"
-  "}"
-] @outdent
-
-[
   (comment)
   (source_code)
 ] @opaque
-
-"\\]" @outdent
 
 ((end
   name: (_

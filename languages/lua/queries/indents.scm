@@ -8,10 +8,7 @@
   (function_declaration)
   (function_definition)
   (if_statement)
-  (parameters)
-  (parenthesized_expression)
   (repeat_statement)
-  (table_constructor)
   (while_statement)
 ] @indent
 
@@ -20,8 +17,6 @@
   "until"
   "else"
   "elseif"
-  "}"
-  ")"
 ] @outdent
 
 ; a

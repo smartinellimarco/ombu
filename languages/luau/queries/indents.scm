@@ -6,7 +6,6 @@
   (attribute)
   (call_stmt)
   (do_stmt)
-  (exp_wrap)
   (fn_stmt)
   (for_in_stmt)
   (for_range_stmt)
@@ -17,8 +16,6 @@
   (paramtypelist)
   (repeat_stmt)
   (ret_stmt)
-  (table)
-  (tbtype)
   (type_fn_stmt)
   (type_stmt)
   (typepack)
@@ -27,13 +24,10 @@
 ] @indent
 
 [
-  ")"
-  "]"
   "else"
   "elseif"
   "end"
   "until"
-  "}"
 ] @outdent
 
 ; What is left open

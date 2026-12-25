@@ -1,15 +1,3 @@
-; The body of a form goes one level in
-[
-  (external_definition)
-  (function_definition)
-  (lambda_stmt)
-  (let_stmt)
-  (macro_definition)
-  (special_stmt)
-  (use_module)
-  (val_definition)
-] @indent
-
 ; (head
 ;  argument
 ((_

@@ -2,20 +2,13 @@
 
 [
   (aggregate)
-  (annotation_block)
   (arg_list)
   (bind)
-  (blank_node_property_list)
-  (bracketted_expression)
   (build_in_function)
-  (collection)
-  (construct_template)
   (data_block)
   (expression_list)
-  (group_graph_pattern)
   (named_subquery)
   (object_list)
-  (quads)
   (quads_not_triples)
   (regex_expression)
   (select_clause)
@@ -27,13 +20,6 @@
 
 (construct_query
   "{") @indent
-
-[
-  ")"
-  "]"
-  "|}"
-  "}"
-] @outdent
 
 (string) @opaque
 

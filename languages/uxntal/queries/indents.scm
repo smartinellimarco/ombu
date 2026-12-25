@@ -2,14 +2,6 @@
 
 (subroutine) @indent @extend
 
-[
-  (brackets)
-  (macro)
-] @indent
-
-[
-  "]"
-  "}"
-] @outdent
+(macro) @indent
 
 (comment) @opaque

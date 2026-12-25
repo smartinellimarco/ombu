@@ -1,0 +1,18 @@
+module a
+
+amends
+  "b"
+
+import
+  "c"
+//   ^ 0 eof
+  as d
+import "e"
+//        ^ 0 eof
+  as f
+import*
+  "g/*.pkl" as h
+
+i = import(
+  "j"
+)

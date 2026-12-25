@@ -15,8 +15,6 @@
 (jsx_self_closing_element "/>" @outdent)
 (jsx_opening_element ">" @outdent)
 
-(jsx_expression) @indent
-
 ; {a &&
 ;   b}
 (jsx_expression

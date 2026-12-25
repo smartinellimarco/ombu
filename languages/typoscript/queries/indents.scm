@@ -3,8 +3,6 @@
   (conditional)
 ] @indent
 
-"}" @outdent
-
 ; [else] and [end]
 [
   (conditional

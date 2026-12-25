@@ -1,6 +1,5 @@
 [
   (aggregate)
-  (conditions)
   (derives)
   (group)
   (joins)
@@ -10,8 +9,3 @@
   (variable)
   (window)
 ] @indent
-
-[
-  ")"
-  "}"
-] @outdent

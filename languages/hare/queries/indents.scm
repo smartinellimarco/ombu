@@ -1,15 +1,11 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (array_literal)
   (block)
   (call_expression)
   (enum_type)
   (struct_literal)
   (struct_type)
-  (tagged_union_type)
-  (tuple_literal)
-  (tuple_type)
   (union_type)
 ] @indent
 

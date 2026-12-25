@@ -5,17 +5,13 @@
   (collection)
   (conditions)
   (consequence)
-  (constraints)
   (function_declaration)
   (group_condition)
-  (list)
-  (map)
   (modify_statement)
   (path_step)
   (query_declaration)
   (rule_declaration)
   (template)
-  (timer)
   (type_declaration)
 ] @indent
 

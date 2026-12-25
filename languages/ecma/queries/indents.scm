@@ -1,21 +1,9 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (array)
-  (object)
-  (arguments)
-  (formal_parameters)
-
   (statement_block)
   (switch_statement)
-  (array_pattern)
-  (object_pattern)
-  (named_imports)
-
   (return_statement)
-  (template_substitution)
-  (export_clause)
-
 ] @indent
 
 [
@@ -26,12 +14,6 @@
 ; Handle partially typed code.
 (switch_case ":" @indent @extend)
 (switch_default ":" @indent @extend)
-
-[
-  "}"
-  "]"
-  ")"
-] @outdent
 
 ; A body without braces
 ([
@@ -340,6 +322,27 @@
   (#first-on-line? @_sign)
   (#same-line? @_sign @indent.always)
   (#not-kind-eq? @indent.always "binary_expression" "parenthesized_expression" "ternary_expression"))
+
+; ? {
+;       b: c,
+;     }
+((ternary_expression
+  [
+    ":"
+    "?"
+  ] @_sign
+  .
+  [
+    (comment)
+    (html_comment)
+  ]*
+  .
+  [
+    (array)
+    (object)
+  ] @indent.always)
+  (#first-on-line? @_sign)
+  (#same-line? @_sign @indent.always))
 
 ((ternary_expression
   [

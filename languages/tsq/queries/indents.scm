@@ -4,7 +4,4 @@
   (grouping)
   (list)
   (named_node)
-  (predicate)
 ] @indent
-
-"]" @outdent

@@ -12,9 +12,4 @@
   (typeGroupSpec)
 ] @indent
 
-[
-  ")"
-  "}"
-] @outdent
-
 (comment) @opaque

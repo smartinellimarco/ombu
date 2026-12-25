@@ -1,33 +1,9 @@
 [
-  (arguments)
-  (array)
-  (array_pattern)
-  (class_body)
-  (component_body)
-  (enum_body)
-  (export_clause)
-  (formal_parameters)
-  (interface_body)
   (jsx_element)
-  (jsx_expression)
   (jsx_fragment)
   (jsx_self_closing_element)
-  (jsx_statement_container)
-  (jsx_switch_body)
-  (jsx_template_block)
-  (module_body)
-  (named_imports)
-  (object)
-  (object_pattern)
-  (object_type)
-  (parenthesized_expression)
-  (parenthesized_type)
   (script_element)
-  (statement_block)
   (style_element)
-  (switch_body)
-  (template_substitution)
-  (tuple_type)
   (type_arguments)
   (type_parameters)
 ] @indent
@@ -41,12 +17,7 @@
 (switch_case ":" @indent @extend)
 (switch_default ":" @indent @extend)
 
-[
-  ")"
-  "</style>"
-  "]"
-  "}"
-] @outdent
+"</style>" @outdent
 
 (type_arguments
   ">" @outdent)

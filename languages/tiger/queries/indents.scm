@@ -12,21 +12,15 @@
   (let_expression)
   (method_call)
   (method_declaration)
-  (parameters)
   (record_expression)
-  (record_type)
-  (sequence_expression)
   (type_declaration)
   (variable_declaration)
   (while_expression)
 ] @indent
 
 [
-  ")"
-  "]"
   "end"
   "in"
-  "}"
 ] @outdent
 
 (if_expression

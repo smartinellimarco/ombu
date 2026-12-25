@@ -1,7 +1,5 @@
 ; inherits: html,c-sharp
 
-(razor_section_body) @indent
-
 ((block) @indent
   (#has-parent? @indent "razor_statement"))
 

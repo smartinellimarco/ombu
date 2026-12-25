@@ -20,9 +20,6 @@
   (elseif_clause)
   (else_clause)
   "#end"
-  ")"
-  "]"
-  "}"
 ] @outdent
 
 ; What is left open

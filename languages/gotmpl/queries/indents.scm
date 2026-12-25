@@ -1,25 +1,90 @@
+; What an action holds comes after its first `}}`
 [
-  (block_action)
-  (define_action)
-  (if_action)
-  (range_action)
-  (with_action)
+  (block_action
+    .
+    [
+      "{{"
+      "{{-"
+    ]
+    .
+    "block"
+    .
+    (_)
+    .
+    (_)
+    .
+    [
+      "-}}"
+      "}}"
+    ] @anchor)
+  (define_action
+    .
+    [
+      "{{"
+      "{{-"
+    ]
+    .
+    "define"
+    .
+    (_)
+    .
+    [
+      "-}}"
+      "}}"
+    ] @anchor)
+  (if_action
+    .
+    [
+      "{{"
+      "{{-"
+    ]
+    .
+    "if"
+    .
+    (_)
+    .
+    [
+      "-}}"
+      "}}"
+    ] @anchor)
+  (range_action
+    .
+    [
+      "{{"
+      "{{-"
+    ]
+    .
+    "range"
+    .
+    (_)
+    .
+    [
+      "-}}"
+      "}}"
+    ] @anchor)
+  (with_action
+    .
+    [
+      "{{"
+      "{{-"
+    ]
+    .
+    "with"
+    .
+    (_)
+    .
+    [
+      "-}}"
+      "}}"
+    ] @anchor)
 ] @indent.always
 
-[
+; The one right in `{{if a` is what its braces hold
+([
   (function_call)
   (method_call)
-  (parenthesized_pipeline)
-  (template_action)
 ] @indent
-
-")" @outdent
-
-(template_action
-  [
-    "-}}"
-    "}}"
-  ] @outdent)
+  (#not-has-parent? @indent "if_action" "range_action" "with_action"))
 
 ; The braces open the line
 ([
@@ -31,6 +96,14 @@
     "else"
     "end"
   ])
+
+; What goes on below in an `{{else if` is at the level of the block
+([
+  "{{"
+  "{{-"
+] @opener
+  .
+  "else")
 
 ; What is left open
 (ERROR

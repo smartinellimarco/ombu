@@ -1,12 +1,8 @@
 ; inherits: go
 [
-  (component_block)
   (component_switch_expression_case)
   (component_switch_default_case)
   (css_declaration)
-  (dynamic_class_attribute_value)
-  (rawgo_block)
-  (script_block)
   (script_element)
   (style_element)
 ] @indent

@@ -39,7 +39,6 @@
 ] @indent
 
 [
-  ")"
   "]"
   "else"
   "elsif"
@@ -47,7 +46,6 @@
   "ensure"
   "rescue"
   "when"
-  "}"
 ] @outdent
 
 [

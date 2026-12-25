@@ -1,10 +1,8 @@
 [
   (augroup_statement)
-  (dictionary)
   (for_loop)
   (function_definition)
   (if_statement)
-  (list)
   (try_statement)
   (while_loop)
 ] @indent
@@ -15,8 +13,6 @@
   "endif"
   "endtry"
   "endwhile"
-  "}"
-  "]"
   (catch_clause)
   (else_clause)
   (elseif_clause)

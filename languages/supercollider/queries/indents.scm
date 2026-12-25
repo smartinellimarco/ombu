@@ -1,18 +1,7 @@
 [
-  (arguments)
   (array)
-  (class_body)
-  (event)
-  (function)
-  (generator)
   (index_expression)
-  (range)
 ] @indent
-
-[
-  "]"
-  "}"
-] @outdent
 
 ([
   (arguments

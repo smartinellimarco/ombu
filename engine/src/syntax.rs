@@ -89,6 +89,11 @@ impl Syntax {
         ends
     }
 
+    // Whether one of its languages has a kind of query.
+    pub fn has_query(&self, kind: &str) -> bool {
+        self.layers.iter().any(|layer| layer.language.query(kind).is_some())
+    }
+
     // Whether a line is of a layer, and so what the layer has open says how far in it goes: when its text is in it, or
     // its blanks are and more of the layer comes after it, or it is between its pieces. The `///` of a comment
     // is out of the text it has, and what closes a fence is out of its code. `start` is where the line starts, and `at`

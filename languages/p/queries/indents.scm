@@ -1,39 +1,10 @@
 [
-  (compound_stmt)
   (fun_call_expr)
   (fun_call_stmt)
   (formatted_string)
-  (function_body)
-  (machine_body)
-  (named_tuple_expr)
-  (named_tuple_type)
-  (primitive_module_expr)
-  (unnamed_tuple_expr)
 ] @indent
 
-[
-  ")"
-  "]"
-  "}"
-] @outdent
-
 (block_comment) @opaque
-
-; Their brace can be in a line of its own
-(enum_type_def_decl
-  "{" @anchor) @indent
-
-(invariant_group_decl
-  "{" @anchor) @indent
-
-(proof_block_decl
-  "{" @anchor) @indent
-
-(receive_stmt
-  "{" @anchor) @indent
-
-(state_decl
-  "{" @anchor) @indent
 
 ; The parameters of a function
 (foreign_fun_decl

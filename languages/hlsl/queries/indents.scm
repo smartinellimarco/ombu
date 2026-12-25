@@ -3,11 +3,7 @@
 (cbuffer_specifier
   "(") @indent
 
-[
-  (effect_annotations)
-  (pass_list)
-  (state_list)
-] @indent
+(effect_annotations) @indent
 
 "CBUFFER_END" @outdent
 

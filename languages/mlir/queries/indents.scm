@@ -3,8 +3,6 @@
   (dictionary)
   (group)
   (list)
-  (metadata)
-  (region)
 ] @indent
 
 [

@@ -10,7 +10,6 @@
 ] @indent
 
 [
-  ")"
   (block_end)
   (object_end)
   (tuple_end)

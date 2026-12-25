@@ -4,5 +4,3 @@
 
 (optional
   "(" @anchor) @indent
-
-")" @outdent

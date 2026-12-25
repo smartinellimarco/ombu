@@ -1,0 +1,19 @@
+{{ if and
+  .a
+  .b }}
+  c
+{{- else if or
+  .d
+  .e -}}
+  f
+{{ end }}
+{{- with
+  .g -}}
+  <p class="{{ h
+    i }}">
+    c
+  </p>
+{{- end -}}
+{{- $a := dict
+  "b" "c"
+-}}

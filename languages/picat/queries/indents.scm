@@ -2,9 +2,7 @@
 
 [
   (action_rule)
-  (arguments)
   (array_expression)
-  (braced_goal)
   (do_statement)
   (foreach_statement)
   (function_fact)
@@ -12,19 +10,15 @@
   (if_statement)
   (list_expression)
   (nonbacktrackable_predicate_rule)
-  (parameters)
   (predicate_fact)
   (predicate_rule)
   (while_statement)
 ] @indent
 
 [
-  ")"
-  "]"
   "else"
   "elseif"
   "end"
-  "}"
 ] @outdent
 
 (do_statement

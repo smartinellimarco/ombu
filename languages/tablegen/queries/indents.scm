@@ -3,18 +3,12 @@
 [
   (block)
   (body)
-  (dag_initializer)
   (list_initializer)
   (multiclass_body)
   (template_args)
 ] @indent
 
-[
-  ")"
-  ">"
-  "]"
-  "}"
-] @outdent
+">" @outdent
 
 [
   (code)
@@ -23,12 +17,6 @@
 
 (let
   "{" @anchor) @indent
-
-(defset
-  "{" @anchor) @indent
-
-(operator
-  "(" @anchor) @indent
 
 (record_body
   (parent_class_list) @indent)

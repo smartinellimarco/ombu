@@ -1,11 +1,7 @@
 [
   (arguments)
-  (array)
-  (block)
-  (enum_body)
   (expression_statement)
   (index_expression)
-  (members)
   (parameters)
   (return_statement)
 ] @indent

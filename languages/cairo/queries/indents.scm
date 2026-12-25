@@ -1,31 +1,15 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (use_list)
-  (block)
-  (match_block)
-  (arguments)
-  (parameters)
   (type_arguments)
   (type_parameters)
-  (declaration_list)
-  (field_declaration_list)
-  (field_initializer_list)
   (struct_pattern)
-  (tuple_pattern)
-  (unit_expression)
-  (enum_variant_list)
   (call_expression)
   (binary_expression)
   (field_expression)
-  (tuple_expression)
-  (array_expression)
-
   (macro_definition)
   (token_repetition)
   (token_repetition_pattern)
-  (token_tree)
-  (token_tree_pattern)
 ] @indent
 
 [

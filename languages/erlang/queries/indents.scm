@@ -9,15 +9,11 @@
   (cr_clause)
   (export_attribute)
   (export_type_attribute)
-  (expr_args)
   (fun_clause)
   (function_clause)
   (if_clause)
   (if_expr)
   (import_attribute)
-  (list)
-  (list_comprehension)
-  (macro_call_args)
   (map_expr)
   (map_expr_update)
   (match_expr)
@@ -25,7 +21,6 @@
   (nominal)
   (opaque)
   (optional_callbacks_attribute)
-  (paren_expr)
   (pp_define)
   (receive_expr)
   (record_decl)
@@ -33,7 +28,6 @@
   (record_update_expr)
   (spec)
   (try_expr)
-  (tuple)
   (type_alias)
   (wild_attribute)
 ] @indent
@@ -45,14 +39,11 @@
   (#not-same-line? @_keyword @indent))
 
 [
-  ")"
   ">>"
-  "]"
   "after"
   "catch"
   "end"
   "of"
-  "}"
 ] @outdent
 
 ; f(X) when

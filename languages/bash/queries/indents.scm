@@ -6,10 +6,7 @@
   (c_style_for_statement)
   (command)
   (command_substitution)
-  (compound_statement)
   (declaration_command)
-  (process_substitution)
-  (subshell)
   (if_statement)
   (for_statement)
   (while_statement)
@@ -20,8 +17,6 @@
 ] @indent
 
 [
-  ")"
-  "}"
   "fi"
   "do"
   "elif"

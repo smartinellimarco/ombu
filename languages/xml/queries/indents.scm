@@ -2,7 +2,6 @@
 
 [
   (AttlistDecl)
-  (Enumeration)
   (GEDecl)
   (Mixed)
   (StyleSheetPI)

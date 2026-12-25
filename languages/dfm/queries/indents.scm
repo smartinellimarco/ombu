@@ -1,8 +1,6 @@
 [
-  (binary)
   (collection)
   (item)
-  (list)
   (object)
 ] @indent
 
@@ -13,9 +11,7 @@
 
 [
   "end"
-  ")"
   ">"
-  "}"
 ] @outdent
 
 ; What is left open

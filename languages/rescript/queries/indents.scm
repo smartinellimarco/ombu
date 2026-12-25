@@ -1,21 +1,10 @@
 ; From nvim-treesitter (Apache-2.0).
 
 [
-  (arguments)
-  (array)
-  (block)
-  (formal_parameters)
   (function_type_parameters)
   (jsx_element)
   (jsx_fragment)
   (jsx_self_closing_element)
-  (object)
-  (object_type)
-  (parenthesized_expression)
-  (record)
-  (record_pattern)
-  (record_type)
-  (tuple)
   (type_arguments)
 ] @indent
 
@@ -33,8 +22,6 @@
 
 [
   ")"
-  "]"
-  "}"
   (jsx_closing_element)
 ] @outdent
 

@@ -3,7 +3,8 @@ use std::collections::HashMap;
 use ombu::{Capture, Node};
 use ropey::LineType;
 
-use super::{CLOSERS, Indents, OPENERS, is_closer, is_outdent};
+use super::brackets::its_children;
+use super::{CLOSERS, Indents, OPENERS, is_closer, is_opener};
 
 // What code still being written leaves open, and so what a line below it is in: a call with no `)` yet, an `if` with
 // no body, the `while` of a template. The parser says it in two ways: it makes up a closer of no width, or when it
@@ -168,13 +169,13 @@ impl Indents<'_> {
                 return Some((opener.from, last));
             }
 
-            let mut children = node.children();
+            let mut children = its_children(&node);
 
             if let Some(closer) = children.pop()
                 && closer.from() == closer.to()
                 && closer.to() <= self.right(at)
             {
-                let opener = children.iter().rfind(|it| is_closer(closer.kind()) && it.kind().ends_with(OPENERS));
+                let opener = children.iter().rfind(|it| is_closer(closer.kind()) && is_opener(it.kind()));
 
                 return Some((opener.unwrap_or(&node).from(), closer.to().min(at)));
             }
@@ -184,11 +185,13 @@ impl Indents<'_> {
     }
 
     // Whether what a capture is of, which ended above, is around the line too.
-    pub(super) fn is_left_open(&self, found: &[Capture], c: &Capture, goes_on: &GoesOn) -> bool {
+    pub(super) fn is_left_open(&self, c: &Capture, goes_on: &GoesOn) -> bool {
         let is_cut = goes_on.is_error && self.is_cut(c, goes_on.to);
         let is_whole = goes_on.group.is_none() && self.is_between_brackets(c);
 
-        goes_on.holds(c) && (c.to >= goes_on.to && !(is_whole && is_closed(found, c)) || is_cut && !is_closed(found, c))
+        let is_closed = self.ends_in_its_closer(c.from, c.to);
+
+        goes_on.holds(c) && (c.to >= goes_on.to && !(is_whole && is_closed) || is_cut && !is_closed)
     }
 
     // An error cuts the `a.b` of `a` and `.b(function () {` below, but nothing in brackets that closed.
@@ -215,7 +218,7 @@ impl Indents<'_> {
         let mut brackets: Vec<Bracket> = Vec::new();
 
         for (from, said) in self.pieces(error, at) {
-            if said.ends_with(OPENERS) {
+            if is_opener(&said) {
                 brackets.push(Bracket { from, is_closed: false, is_brace: said.ends_with('{') });
             } else if is_closer(&said)
                 && let Some(opener) = brackets.iter_mut().rfind(|it| !it.is_closed)
@@ -379,13 +382,6 @@ impl GoesOn {
     fn holds(&self, c: &Capture) -> bool {
         c.from <= self.from || self.group == Some(c.group)
     }
-}
-
-// Whether a node has a closer of its own where it ends, and not the one of something further in.
-pub(super) fn is_closed(found: &[Capture], c: &Capture) -> bool {
-    let mut there = found.iter().filter(|it| it.to == c.to);
-
-    there.clone().any(is_outdent) && !there.any(|it| it.name.starts_with("indent") && it.from > c.from)
 }
 
 fn is_error(node: &Node) -> bool {

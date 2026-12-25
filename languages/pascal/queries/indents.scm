@@ -1,20 +1,16 @@
 [
-  (array_constant)
   (asm_block)
   (block)
   (case_statement)
   (class_type)
   (const_section)
-  (enum_type)
   (exports_clause)
   (finalization_section)
   (helper_type)
   (initialization_section)
   (interface_type)
   (label_section)
-  (parameters)
   (property_declaration)
-  (record_constant)
   (record_type)
   (repeat_statement)
   (try_statement)
@@ -27,11 +23,7 @@
   (arguments
     "(" @anchor)) @indent
 
-[
-  (index_expression)
-  (parenthesized_expression)
-  (set)
-] @indent
+(index_expression) @indent
 
 ; A procedure inside of another, with the comments before it, and what is said of one in the lines after its heading
 (procedure_definition

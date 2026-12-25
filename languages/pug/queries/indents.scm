@@ -15,13 +15,7 @@
   (while)
 ] @indent @extend
 
-[
-  (arguments)
-  (attributes)
-  (parameters)
-] @indent
-
-")" @outdent
+(arguments) @indent
 
 ; What has its text or its code on its line has nothing below
 ([

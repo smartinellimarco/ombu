@@ -1,19 +1,3 @@
-[
-  (arguments)
-  (array)
-  (block)
-  (class_body)
-  (condition)
-  (parameters)
-  (parenthesized_expression)
-] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
-
 ; A body without braces
 ([
   (do_statement

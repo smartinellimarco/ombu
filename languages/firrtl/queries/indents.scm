@@ -6,7 +6,6 @@
   (domain)
   (formal)
   (instance_choice)
-  (json)
   (layer)
   (layer_block)
   (match)
@@ -40,8 +39,6 @@
 
 (else_clause
   "else" @outdent)
-
-"]" @outdent
 
 ; What is left open
 (ERROR

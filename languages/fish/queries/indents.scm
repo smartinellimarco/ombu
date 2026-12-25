@@ -2,7 +2,6 @@
 
 [
   (begin_statement)
-  (brace_expansion)
   (case_clause)
   (command)
   (command_substitution)
@@ -14,10 +13,8 @@
 ] @indent
 
 [
-  ")"
   "else"
   "end"
-  "}"
 ] @outdent
 
 [

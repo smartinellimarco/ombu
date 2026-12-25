@@ -1,29 +1,10 @@
 [
   (arguments)
-  (array_initializer)
-  (block)
-  (class_body)
-  (closure)
   (command_expression)
-  (dimension)
-  (enum_body)
   (index_expression)
-  (list)
-  (map)
   (parameters)
-  (parenthesized_expression)
-  (resources)
-  (switch_body)
   (switch_case)
-  (tuple)
-  (variables)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 [
   (block_comment)

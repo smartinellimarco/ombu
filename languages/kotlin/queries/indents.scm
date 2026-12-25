@@ -2,19 +2,10 @@
 
 [
   (catch_block)
-  (collection_literal)
   (context_receiver)
   (finally_block)
-  (function_type_parameters)
-  (function_value_parameters)
-  (indexing_suffix)
-  (lambda_literal)
-  (multi_variable_declaration)
-  (parenthesized_expression)
-  (parenthesized_type)
   (type_arguments)
   (type_parameters)
-  (value_arguments)
   (when_expression)
 ] @indent
 

@@ -6,8 +6,6 @@
   (section)
 ] @indent
 
-"}" @outdent
-
 ; What is left open
 [
   (elif_clause)

@@ -3,12 +3,4 @@
 (ERROR
   "=" @indent @extend)
 
-(group) @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
-
 (comment) @opaque

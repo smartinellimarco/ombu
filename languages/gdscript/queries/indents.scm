@@ -9,9 +9,6 @@
 ] @indent.twice
 
 [
-  (array)
-  (dictionary)
-  (enumerator_list)
   (class_definition)
   (constructor_definition)
   (for_statement)
@@ -49,9 +46,6 @@
 ] @extend.prevent-once
 
 [
-  ")"
-  "]"
-  "}"
   (elif_clause)
   (else_clause)
 ] @outdent

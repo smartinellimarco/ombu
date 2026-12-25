@@ -1,13 +1,68 @@
+; What a tag holds comes after its first `}}`
 [
-  (default_block)
-  (export_block)
-  (for_block)
-  (fragment_block)
-  (function_block)
-  (if_block)
-  (layout_block)
-  (set_block)
-  (slot_block)
+  (default_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (export_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (for_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (fragment_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (function_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (if_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (layout_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (set_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
+  (slot_block
+    .
+    (_
+      [
+        "-}}"
+        "}}"
+      ] @anchor))
 ] @indent.always
 
 [
@@ -23,6 +78,13 @@
   (set_tag_end)
   (slot_tag_end)
 ] @outdent
+
+; What goes on below in an `{{ else if` is at the level of the block
+(else_if_tag
+  [
+    "{{"
+    "{{-"
+  ] @opener)
 
 ; What is left open
 (ERROR

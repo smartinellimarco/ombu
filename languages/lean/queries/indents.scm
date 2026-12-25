@@ -200,10 +200,7 @@
     ] @indent))
   (#not-same-line? @_opener @indent))
 
-[
-  (combined)
-  (group)
-] @indent
+(combined) @indent
 
 ; `{ a := b }`
 [
@@ -253,11 +250,7 @@
 
 [
   (anonymous)
-  (braces)
-  (group)
-  (list)
   (parens)
-  (quotation)
   (splice)
 ] @indent
 
@@ -267,14 +260,11 @@
   "|" @outdent)
 
 [
-  ")"
-  "]"
   "catch"
   "decreasing_by"
   "else"
   "finally"
   "termination_by"
-  "}"
   "⟩"
 ] @outdent
 

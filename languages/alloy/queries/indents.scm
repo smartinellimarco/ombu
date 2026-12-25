@@ -1,16 +1,4 @@
-[
-  (arguments)
-  (array)
-  (block)
-  (object)
-  (parenthesized_expression)
-] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
+(block) @indent
 
 [
   (comment)

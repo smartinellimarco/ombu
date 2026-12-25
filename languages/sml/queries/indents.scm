@@ -14,8 +14,6 @@
   (local_strdec)
   (notation_dec)
   (paren_exp)
-  (paren_pat)
-  (paren_ty)
   (quote_dec)
   (record_exp)
   (record_pat)
@@ -30,7 +28,6 @@
   (tuple_pat)
   (typbind)
   (valdesc)
-  (vec_exp)
 ] @indent
 
 (fmrule

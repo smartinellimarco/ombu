@@ -1,20 +1,15 @@
 [
-  (argument_list)
   (atomic_function)
   (atomic_statement)
   (for_statement)
   (function)
   (if_statement)
-  (list_expression)
-  (parenthesized_expression)
   (record_expression)
   (repeat_statement)
   (while_statement)
 ] @indent
 
 [
-  ")"
-  "]"
   "elif"
   "else"
   "end"

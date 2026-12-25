@@ -65,12 +65,6 @@
     "~}}"
   ] @outdent)
 
-[
-  ")"
-  "]"
-  "}"
-] @outdent
-
 ; What is left open
 (ERROR
   [

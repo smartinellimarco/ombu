@@ -7,9 +7,4 @@
   (setting)
 ] @indent
 
-[
-  ")"
-  "]"
-] @outdent
-
 (string) @opaque

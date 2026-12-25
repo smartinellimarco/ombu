@@ -6,11 +6,7 @@
 (atom
   "(" @anchor) @indent
 
-[
-  (match_expr)
-  (record_pattern)
-  (uni_record)
-] @indent
+(match_expr) @indent
 
 (let_binding
   "=" @anchor
@@ -35,12 +31,6 @@
 (ite_expr
   "else" @anchor
   t2: (_) @indent)
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 ; What is left open
 (ERROR

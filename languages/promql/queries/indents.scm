@@ -1,8 +1,4 @@
-[
-  (function_args)
-  (grouping)
-  (label_selectors)
-] @indent
+(grouping) @indent
 
 (function_args
   ")" @outdent)

@@ -18,17 +18,10 @@
   (variable_declaration)
 ] @indent
 
-[
-  "%)"
-  "%}"
-  ")"
-  "]"
-  "}"
-] @outdent
-
 ; The one of a definition is at its level, also below its probe points
 ((statement_block
-  "{" @opener) @_block
+  "{" @opener
+  "}" @outdent) @_block
   (#has-parent? @_block
     "function_definition" "probe_point_alias_epilogue" "probe_point_alias_prologue" "probe_point_definition"))
 

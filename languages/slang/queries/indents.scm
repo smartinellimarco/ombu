@@ -1,10 +1,5 @@
 ; inherits: hlsl
 
-[
-  (accessor_list)
-  (asm_block)
-] @indent
-
 ; The conditions of a type go one level in from its start
 ((_
   (where_clause) @indent) @anchor

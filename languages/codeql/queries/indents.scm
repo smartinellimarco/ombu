@@ -10,17 +10,9 @@
   (datatypeBranch)
   (memberPredicate)
   (module)
-  (par_expr)
   (qualifiedRhs)
   (quantified)
-  (set_literal)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 [
   (block_comment)

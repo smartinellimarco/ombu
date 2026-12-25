@@ -2,10 +2,7 @@
 
 [
   (condition)
-  (list_expression)
-  (map_expression)
   (module)
-  (select_cases)
   (select_expression)
   (select_pattern)
   (select_value)
@@ -19,12 +16,6 @@
     (interpreted_string_literal)
     (raw_string_literal)
   ]) @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 [
   (comment)

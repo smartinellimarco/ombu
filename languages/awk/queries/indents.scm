@@ -2,7 +2,6 @@
 
 [
   (assignment_exp)
-  (block)
   (func_call)
   (grouping)
   (print_statement)

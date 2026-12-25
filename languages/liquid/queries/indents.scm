@@ -1,27 +1,84 @@
+; What a tag holds comes after its first `%}`
 [
-  (output)
-  (tag)
+  (capture_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (case_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (comment
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (doc
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (for_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (form_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (if_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (ifchanged_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (javascript_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (paginate_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (style_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (stylesheet_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (tablerow_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (unless_statement
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
+  (when_clause
+    [
+      "%}"
+      "-%}"
+    ] @anchor)
 ] @indent.always
 
-(tag
-  [
-    "%}"
-    "-%}"
-  ] @outdent)
-
-(liquid_tag
-  [
-    "%}"
-    "-%}"
-  ] @outdent)
-
-(output
-  [
-    "-}}"
-    "}}"
-  ] @outdent)
-
-[
+; In a {% liquid %} there is none
+([
   (capture_statement)
   (case_statement)
   (comment)
@@ -31,7 +88,6 @@
   (if_statement)
   (ifchanged_statement)
   (javascript_statement)
-  (liquid_tag)
   (paginate_statement)
   (style_statement)
   (stylesheet_statement)
@@ -39,9 +95,14 @@
   (unless_statement)
   (when_clause)
 ] @indent.always
+  (#not-match? @indent.always "^\\{%"))
 
 (case_statement
   (else_clause) @indent.always)
+
+; What goes on below in an `{% elsif` is at the level of the block
+(elsif_clause
+  "{%" @opener)
 
 ; {% endif %}, and in {% liquid %}, endif
 (_

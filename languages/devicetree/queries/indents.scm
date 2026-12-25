@@ -3,11 +3,7 @@
 (node
   "{" @anchor) @indent
 
-[
-  (argument_list)
-  (byte_string_literal)
-  (integer_cells)
-] @indent
+(integer_cells) @indent
 
 [
   ")"

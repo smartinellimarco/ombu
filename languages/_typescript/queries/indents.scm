@@ -2,9 +2,6 @@
 
 [
   (enum_declaration)
-  (object_type)
-  (parenthesized_type)
-  (tuple_type)
   (type_arguments)
   (type_parameters)
 ] @indent

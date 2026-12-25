@@ -21,11 +21,6 @@
   (raises_expr)
 ] @indent
 
-[
-  ")"
-  "}"
-] @outdent
-
 (comment) @opaque
 
 [

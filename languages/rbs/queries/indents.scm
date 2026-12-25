@@ -5,10 +5,6 @@
   (class_decl)
   (interface_decl)
   (module_decl)
-  (parameters)
-  (record_type)
-  (tuple_type)
-  (type_arguments)
 ] @indent
 
 [

@@ -46,17 +46,12 @@
   ":" @anchor) @align
 
 [
-  (arguments)
   (block)
-  (class_body)
   (curve)
-  (data)
   (data_block)
   (description)
   (embedded_diagram)
-  (entity_body)
   (fragment)
-  (list)
   (pipeline)
   (rule)
   (set)

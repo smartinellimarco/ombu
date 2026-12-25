@@ -2,7 +2,6 @@
 
 [
   (argument_list)
-  (array)
   (assignment)
   (begin)
   (binary)
@@ -11,12 +10,10 @@
   (case_match)
   (class)
   (for)
-  (hash)
   (if)
   (method)
   (method_parameters)
   (module)
-  (parenthesized_statements)
   (singleton_class)
   (singleton_method)
   (string_array)

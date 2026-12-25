@@ -2,14 +2,8 @@
 
 [
   (json_array)
-  (json_object)
   (xml_tag)
 ] @indent
-
-[
-  "]"
-  "}"
-] @outdent
 
 (multiline_string) @opaque
 

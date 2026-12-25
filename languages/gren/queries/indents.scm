@@ -52,7 +52,6 @@
 [
   (bin_op_expr)
   (function_call_expr)
-  (parenthesized_expr)
   (port_annotation)
   (type_alias_declaration)
   (type_annotation)

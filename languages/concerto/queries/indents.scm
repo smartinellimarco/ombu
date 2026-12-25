@@ -1,16 +1,5 @@
 ; From Helix (MPL-2.0).
 
-[
-  (class_body)
-  (decorator_arguments)
-  (enum_body)
-  (import_types)
-  (map_body)
-] @indent
-
-[
-  ")"
-  "}"
-] @outdent
+(import_types) @indent
 
 (block_comment) @opaque

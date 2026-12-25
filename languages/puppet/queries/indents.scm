@@ -22,12 +22,6 @@
     "{" @anchor)
 ] @indent
 
-[
-  ")"
-  "]"
-  "}"
-] @outdent
-
 ; What is left open
 (ERROR
   (resource_body) @opener) @indent @extend

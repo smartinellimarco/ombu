@@ -7,5 +7,3 @@
   (response_block)
   (type_definition)
 ] @indent
-
-"}" @outdent

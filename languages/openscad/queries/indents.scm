@@ -1,18 +1,3 @@
-[
-  (arguments)
-  (assignments)
-  (list)
-  (parameters)
-  (parenthesized_expression)
-  (union_block)
-] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
-
 (block_comment) @opaque
 
 ; What a transformation is applied to, below it

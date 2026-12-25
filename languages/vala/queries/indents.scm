@@ -1,23 +1,14 @@
 [
   (array_creation_expression)
-  (block)
   (class_declaration)
   (enum_declaration)
   (errordomain_declaration)
-  (initializer)
   (interface_declaration)
   (namespace_declaration)
-  (object_initializers)
   (property_declaration)
   (struct_declaration)
   (switch_section)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 (verbatim_string) @opaque
 

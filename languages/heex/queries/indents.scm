@@ -10,7 +10,6 @@
   (block)
   (component)
   (directive)
-  (expression)
   (script_element)
   (self_closing_component)
   (self_closing_slot)
@@ -27,7 +26,6 @@
 [
   "%>"
   "/>"
-  "}"
   (end_block)
   (end_component)
   (end_slot)

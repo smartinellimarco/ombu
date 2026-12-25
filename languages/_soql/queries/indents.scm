@@ -1,10 +1,8 @@
 [
-  (comparable_list)
   (function_expression)
   (group_by_clause)
   (order_by_clause)
   (select_clause)
-  (subquery)
   (type_of_clause)
   (where_clause)
   (with_record_visibility_expression)

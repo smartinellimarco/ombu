@@ -5,7 +5,6 @@
 [
   (action)
   (definition)
-  (list)
 ] @indent
 
 [

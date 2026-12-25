@@ -1,28 +1,15 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (arguments)
-  (block)
-  (case_block)
   (case_clause)
   (class_parameters)
   (enum_body)
   (enumerators)
-  (parameters)
-  (parenthesized_expression)
   (template_body)
-  (tuple_expression)
-  (type_arguments)
-  (type_parameters)
   (with_template_body)
 ] @indent
 
-[
-  ")"
-  "]"
-  "}"
-  (end_marker)
-] @outdent
+(end_marker) @outdent
 
 [
   (block_comment)

@@ -1,5 +1,4 @@
 [
-  (action)
   (new_rule)
   (old_rule)
   (production_group)

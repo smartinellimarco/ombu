@@ -7,11 +7,6 @@
 ] @indent
 
 [
-  ")"
-  "}"
-] @outdent
-
-[
   (comment)
   (raw_blck)
   (string)

@@ -2,45 +2,23 @@
 
 [
   (apply_type)
-  (body_expression)
   (exposing)
   (function_call_pnc_expr)
-  (implements_list)
-  (imported_names)
   (imports)
   (interface_header)
-  (list_expr)
-  (list_pattern)
   (match_expr)
-  (module_exposes)
   (nominal_constructor_expr)
-  (nominal_methods)
   (nominal_record_expr)
   (old_app_header)
   (old_package_header)
-  (packages_list)
-  (parenthesized_expr)
   (platform_exposes)
   (platform_header)
-  (platform_symbol_map)
-  (provides_list)
   (record_expr)
-  (record_pattern)
   (record_type)
   (requires)
-  (static_dispatch_list)
   (tag_type)
   (tags_type)
-  (tuple_expr)
-  (tuple_pattern)
-  (tuple_type)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 (multiline_string) @opaque
 

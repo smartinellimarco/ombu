@@ -1,16 +1,4 @@
-[
-  (array)
-  (forloop)
-  (object)
-  (objforloop)
-  (parenthesis)
-] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
+(objforloop) @indent
 
 [
   (comment)

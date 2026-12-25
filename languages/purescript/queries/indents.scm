@@ -4,7 +4,6 @@
   (exp_ado)
   (exp_case)
   (exp_do)
-  (exp_parens)
   (foreign_import)
   (function)
   (newtype)

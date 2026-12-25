@@ -22,14 +22,11 @@
 ] @indent
 
 [
-  ")"
-  "]"
   "else"
   "elseif"
   "end"
   "then"
   "until"
-  "}"
 ] @outdent
 
 [

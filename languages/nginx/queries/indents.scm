@@ -1,9 +1,6 @@
 [
-  (block)
   (directive)
   (if_directive)
-  (lua_block)
-  (map_block)
   (map_entry)
   (rewrite_directive)
 ] @indent

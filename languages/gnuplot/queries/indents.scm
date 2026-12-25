@@ -8,11 +8,6 @@
   (multiplot_block)
 ] @indent
 
-[
-  ")"
-  "}"
-] @outdent
-
 (def_datablock) @opaque
 
 ; What is left open

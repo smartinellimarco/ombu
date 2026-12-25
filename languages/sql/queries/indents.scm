@@ -117,8 +117,6 @@
   (declarations) @indent)
 
 [
-  ")"
-  "]"
   "elseif"
   "elsif"
   "else if"
@@ -132,7 +130,6 @@
   "end while"
   "exception"
   "until"
-  "}"
 ] @outdent
 
 ; The one of a package closes nothing that is one level in

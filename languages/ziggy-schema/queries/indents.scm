@@ -4,5 +4,3 @@
   (struct)
   (union)
 ] @indent
-
-"}" @outdent

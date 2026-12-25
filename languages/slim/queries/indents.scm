@@ -37,8 +37,6 @@
   (ruby)
   .) @extend.prevent-once
 
-(attributes) @indent
-
 (attributes
   [
     ")"

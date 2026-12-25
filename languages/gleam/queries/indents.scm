@@ -1,35 +1,20 @@
 ; From nvim-treesitter (Apache-2.0).
 
 [
-  (arguments)
   (bit_array)
-  (block)
   (case)
   (constant)
-  (data_constructor_arguments)
   (external_function)
-  (function_parameter_types)
-  (function_parameters)
-  (list)
-  (list_pattern)
-  (record_pattern_arguments)
   (record_update_arguments)
   (todo)
   (tuple)
   (tuple_pattern)
   (tuple_type)
   (type_alias)
-  (type_arguments)
   (type_definition)
-  (unqualified_imports)
 ] @indent
 
-[
-  ")"
-  ">>"
-  "]"
-  "}"
-] @outdent
+">>" @outdent
 
 ((case_clause
   "->" @_sign

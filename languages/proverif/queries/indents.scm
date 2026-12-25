@@ -1,22 +1,6 @@
-[
-  (arguments)
-  (block)
-  (choice)
-  (input)
-  (macro_body)
-  (names)
-  (output)
-  (parameters)
-  (tuple)
-  (types)
-] @indent
+(choice) @indent
 
-[
-  ")"
-  "."
-  "]"
-  "}"
-] @outdent
+"." @outdent
 
 (function_declaration
   "reduc" @outdent)
