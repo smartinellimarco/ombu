@@ -116,6 +116,8 @@ impl<'a> Indents<'a> {
 
     // The columns the line `row` goes in. `size` is a level, in columns.
     pub fn columns_of(&self, row: usize, size: usize) -> usize {
+        let row = self.first_blank(row);
+
         if self.is_under_a_comment(row) {
             return self.columns(self.first(row));
         }
@@ -130,6 +132,18 @@ impl<'a> Indents<'a> {
                 self.aside_above(row, column, size).unwrap_or(column)
             }
         }
+    }
+
+    // Blank lines say nothing: one goes where the first of the ones above it does.
+    fn first_blank(&self, row: usize) -> usize {
+        let is_blank = |row: usize| self.first(row) == self.end(row);
+        let mut first = row;
+
+        while first > 0 && is_blank(first) && is_blank(first - 1) {
+            first -= 1;
+        }
+
+        first
     }
 
     // An `#endif` goes where its `#if` is. A file has the rest of its directives with the code or out of it, all of them,
