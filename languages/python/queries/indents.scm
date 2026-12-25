@@ -195,6 +195,13 @@
   (pass_statement)
 ] @extend.prevent-once
 
+; What is on the line of its head ends there
+((_
+  ":" @_sign
+  (block) @extend.prevent-once)
+  (#same-line? @_sign @extend.prevent-once)
+  (#not-eq? @extend.prevent-once ""))
+
 [
   ")"
   "]"

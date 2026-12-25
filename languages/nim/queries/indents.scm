@@ -136,6 +136,17 @@
   ] @indent
   .) @extend
 
+; What is on the line of its head ends there
+((_
+  [
+    ":"
+    "="
+  ] @_sign
+  (statement_list
+    .
+    (_) @_first) @extend.prevent-once)
+  (#same-line? @_sign @_first))
+
 [
   (break_statement)
   (continue_statement)
