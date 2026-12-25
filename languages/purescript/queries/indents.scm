@@ -1,5 +1,4 @@
 [
-  (class_declaration)
   (class_instance)
   (data)
   (exp_ado)
@@ -10,8 +9,36 @@
   (function)
   (newtype)
   (signature)
+  (statement)
   (type_alias)
 ] @indent
+
+(class_declaration
+  "class" @anchor) @indent
+
+((qualified_module) @anchor
+  .
+  (exports) @indent)
+
+; if a then
+;   b
+; else
+;   c
+(exp_if) @align @anchor
+
+((exp_if
+  [
+    "else"
+    "then"
+  ] @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent))
+
+(exp_if
+  "else" @anchor
+  .
+  (exp_if) @align)
 
 [
   (exp_do)
@@ -45,6 +72,9 @@
 (exports
   "(" @anchor) @align
 
+(constraints
+  "(" @anchor) @align
+
 [
   ")"
   "]"
@@ -54,14 +84,29 @@
 ; What is left open
 (ERROR
   [
-    "->"
-    "="
     "do"
-    "else"
     "let"
     "of"
-    "then"
     (where)
   ] @indent @extend)
+
+(ERROR
+  [
+    "->"
+    "::"
+    "="
+    "else"
+    "then"
+    (operator)
+  ] @indent @extend .)
+
+; module A
+;   ( b
+(ERROR
+  [
+    "instance"
+    "module"
+  ]
+  "(" @opener @anchor) @align @extend
 
 (comment) @opaque
