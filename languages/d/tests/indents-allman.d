@@ -42,3 +42,23 @@ class A
         }
     }
 }
+
+version (Posix)
+    int f;
+
+static if (is(T == int))
+{
+    int g;
+}
+else
+    int h;
+
+@safe nothrow
+{
+    int i;
+}
+
+extern (C)
+{
+    int j;
+}

@@ -22,11 +22,12 @@ void main() {
     else if (y)
         go();
     switch (x) {
-        case 1:
-            go();
-            break;
-        default:
-            go();
+    case 1:
+        go();
+        break;
+    default:
+        go();
+//                                      ^ 8
     }
     auto total =
         other;

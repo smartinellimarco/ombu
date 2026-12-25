@@ -3,70 +3,34 @@
 [
   (aggregate_body)
   (aggregate_initializer)
-  (anonymous_enum_declaration)
+  (alias_initializer)
   (arguments)
   (array_literal)
-  (asm_statement)
   (assert_arguments)
-  (block_statement)
   (case_statement)
-  (enum_declaration)
+  (declarator)
   (expression_statement)
   (named_arguments)
   (parameters)
+  (return_statement)
   (template_arguments)
-  (template_declaration)
   (template_parameters)
 ] @indent
-
-[
-  ")"
-  "]"
-  "}"
-] @outdent
 
 [
   (comment)
   (string_literal)
 ] @opaque
 
+; The cases of a switch are at its level
+(switch_statement
+  (scope_statement
+    (block_statement
+      "{" @opener)))
+
 ; What goes below a `case`, before it has anything
 (case_statement
   ":" @indent @extend)
-
-; These have their braces with no block around: a `{` in its own line is not in
-(anonymous_enum_declaration
-  "{" @outdent)
-
-(asm_statement
-  "{" @outdent)
-
-(attribute_declaration
-  "{") @indent
-
-(attribute_declaration
-  "{" @outdent)
-
-(enum_declaration
-  "{" @outdent)
-
-(template_declaration
-  "{" @outdent)
-
-(conditional_declaration
-  [
-    "{"
-    (else)
-  ] @outdent)
-
-; A chain of `else version` is one level, the one of the first
-((conditional_declaration) @indent
-  (#not-has-parent? @indent "conditional_declaration"))
-
-(conditional_declaration
-  "{"
-  (conditional_declaration) @indent
-  "}")
 
 ; The style of the language puts `private:` where the class starts
 (aggregate_body
@@ -75,42 +39,98 @@
     .) @outdent)
 
 ; A body of one statement, without braces
-((if_statement
-  consequence: (scope_statement
-    (_) @indent)) @anchor
+([
+  (catch_statement
+    (scope_statement
+      (_) @indent))
+  (conditional_statement
+    consequence: (scope_statement
+      (_) @indent))
+  (do_statement
+    (scope_statement
+      (_) @indent))
+  (finally_statement
+    (scope_statement
+      (_) @indent))
+  (for_statement
+    (scope_statement
+      (_) @indent))
+  (foreach_statement
+    (scope_statement
+      (_) @indent))
+  (if_statement
+    consequence: (scope_statement
+      (_) @indent))
+  (scope_guard_statement
+    (scope_statement
+      (_) @indent))
+  (synchronized_statement
+    (scope_statement
+      (_) @indent))
+  (try_statement
+    body: (scope_statement
+      (_) @indent))
+  (while_statement
+    (scope_statement
+      (_) @indent))
+  (with_statement
+    (scope_statement
+      (_) @indent))
+] @anchor
   (#not-kind-eq? @indent "block_statement"))
+
+((conditional_statement
+  (else) @anchor
+  alternative: (scope_statement
+    (_) @indent))
+  (#not-kind-eq? @indent "block_statement" "conditional_statement" "if_statement"))
 
 ((if_statement
   (else) @anchor
   alternative: (scope_statement
     (_) @indent))
-  (#not-kind-eq? @indent "block_statement" "if_statement"))
+  (#not-kind-eq? @indent "block_statement" "conditional_statement" "if_statement"))
 
-((foreach_statement
-  body: (scope_statement
-    (_) @indent)) @anchor
-  (#not-kind-eq? @indent "block_statement"))
+; version (a)
+;     b;
+; else
+;     c;
+((conditional_declaration
+  [
+    (condition)
+    (else)
+  ] @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent)
+  (#not-kind-eq? @indent
+    "class_declaration" "declaration_block" "else" "enum_declaration" "function_declaration" "interface_declaration"
+    "mixin_template_declaration" "struct_declaration" "template_declaration" "union_declaration"
+    "unittest_declaration"))
 
-((for_statement
-  body: (scope_statement
-    (_) @indent)) @anchor
-  (#not-kind-eq? @indent "block_statement"))
+(conditional_declaration
+  (condition) @indent @extend
+  .
+  ";" .)
 
-((while_statement
-  body: (scope_statement
-    (_) @indent)) @anchor
-  (#not-kind-eq? @indent "block_statement"))
+((static_foreach_declaration
+  ")" @anchor
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent)
+  (#not-kind-eq? @indent "declaration_block"))
 
-; What goes below its sign
-((auto_declaration
-  "=" @_sign
-  value: (_) @_value) @indent
-  (#not-same-line? @_sign @_value))
+; A condition goes on below further in than its body
+(if_condition
+  (binary_expression) @indent.always)
 
-((declarator
-  "=" @_sign
-  (_) @_value) @indent
-  (#not-same-line? @_sign @_value))
+(static_if_condition
+  (expression
+    (binary_expression) @indent.always))
+
+; The attributes before it can have lines of their own
+(auto_declaration
+  (identifier) @anchor) @indent
 
 ; What comes after a case is still in it, until something leaves it
 (case_statement) @extend
@@ -126,14 +146,21 @@
 ; What is left open
 (ERROR
   [
+    (condition)
+    (do)
     (else)
+    (finally)
+    (synchronized)
+    (try)
+    "&&"
+    "+"
     "="
+    "||"
+    "~"
   ] @indent @extend)
 
 (ERROR
   [
-    (for)
-    (foreach)
     (if)
     (while)
   ] @opener
@@ -142,7 +169,23 @@
 
 (ERROR
   [
+    (catch)
+    (for)
+    (foreach)
+    (scope)
+    (with)
+  ] @opener
+  .
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
     (case)
     (default)
   ] @opener
   ":" @indent @extend)
+
+(ERROR
+  (switch)
+  "{" @opener)

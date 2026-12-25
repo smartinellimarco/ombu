@@ -8,7 +8,7 @@
   (block_statement)
   (case_statement)
   (comment)
-  (conditional_declaration)
+  (declaration_block)
   (enum_declaration)
   (template_declaration)
   (token_string)
