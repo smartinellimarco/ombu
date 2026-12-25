@@ -232,6 +232,10 @@ command = "fennel-ls"
 command = "fish-lsp"
 args = ["start"]
 
+[flow]
+command = "flow"
+args = ["lsp"]
+
 [foam-ls]
 command = "foam-ls"
 args = ["--stdio"]

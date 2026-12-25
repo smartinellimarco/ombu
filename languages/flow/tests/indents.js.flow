@@ -1,0 +1,45 @@
+type A = {|
+  a: string,
+  +b?: ?{
+    c: number,
+  },
+|};
+
+type B =
+  | {|
+      a: string,
+    |}
+  | C;
+
+opaque type D: string =
+  E;
+
+export component Foo(
+  a: string,
+  "b" as c: number,
+) renders Bar {
+  const d = match (a) {
+    1 => "a",
+    2 =>
+      "b",
+    { const e } => {
+      return e;
+    },
+    _ => f(
+      a,
+    ),
+  };
+}
+
+declare class F {
+  a: string;
+  b(
+    c: number,
+  ): void;
+}
+
+const f = (a: string): ?{
+  a: string,
+} => {
+  return null;
+};

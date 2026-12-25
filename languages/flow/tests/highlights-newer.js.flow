@@ -1,0 +1,146 @@
+component Foo(a: string, "data-b" as b: T, c as d?: T = 1, ...rest: Props) renders? Bar {
+^^^^^^^^^ @keyword.function
+          ^^^ @function
+              ^ @variable.parameter
+                 ^^^^^^ @type.builtin
+                         ^^^^^^^^ @string
+                                  ^^ @keyword.operator
+                                     ^ @variable.parameter
+                                        ^ @type
+                                           ^ @variable.other.member
+                                             ^^ @keyword.operator
+                                                ^ @variable.parameter
+                                                    ^ @type
+                                                      ^ @operator
+                                                        ^ @constant.numeric.integer
+                                                           ^^^ @operator
+                                                              ^^^^ @variable.parameter
+                                                                    ^^^^^ @type
+                                                                           ^^^^^^^^ @keyword.operator
+                                                                                    ^^^ @type
+  return <div {...rest} />;
+  ^^^^^^ @keyword.control.return
+          ^^^ @tag
+               ^^^ @operator
+                  ^^^^ @variable.parameter
+}
+hook useFoo(x: number): void {}
+^^^^ @keyword.function
+     ^^^^^^ @function
+            ^ @variable.parameter
+               ^^^^^^ @type.builtin
+                        ^^^^ @type.builtin
+declare component Baz(a: string);
+^^^^^^^ @keyword
+        ^^^^^^^^^ @keyword.function
+                  ^^^ @function
+                      ^ @variable.parameter
+                         ^^^^^^ @type.builtin
+type A = component(a: T, ...Props) renders* Bar;
+^^^^ @keyword.storage.type
+     ^ @type
+       ^ @operator
+         ^^^^^^^^^ @keyword.function
+                   ^ @variable.parameter
+                      ^ @type
+                         ^^^ @operator
+                            ^^^^^ @type
+                                   ^^^^^^^^ @keyword.operator
+                                            ^^^ @type
+type B = hook (x: number) => void;
+^^^^ @keyword.storage.type
+     ^ @type
+       ^ @operator
+         ^^^^ @keyword.function
+               ^ @variable.parameter
+                  ^^^^^^ @type.builtin
+                          ^^ @operator
+                             ^^^^ @type.builtin
+enum E of string { A = "a", B = "b", ... }
+^^^^ @keyword.storage.type
+     ^ @type
+       ^^ @keyword.operator
+          ^^^^^^ @type.builtin
+                   ^ @type.enum.variant
+                     ^ @operator
+                       ^^^ @string
+                            ^ @type.enum.variant
+                              ^ @operator
+                                ^^^ @string
+                                     ^^^ @operator
+record R<T> implements I { a: T = 1, b() {} }
+^^^^^^ @keyword.storage.type
+       ^ @type
+         ^ @type.parameter
+            ^^^^^^^^^^ @keyword
+                       ^ @type
+                           ^ @variable.other.member
+                              ^ @type.parameter
+                                ^ @operator
+                                  ^ @constant.numeric.integer
+                                     ^ @function.method
+const r = R { a: 1 };
+^^^^^ @keyword.storage.type
+      ^ @variable
+        ^ @operator
+          ^ @constructor
+              ^ @variable.other.member
+                 ^ @constant.numeric.integer
+const m = match (x) {
+^^^^^ @keyword.storage.type
+      ^ @variable
+        ^ @operator
+          ^^^^^ @keyword.control.conditional
+                 ^ @variable
+  1 | -2 => "a",
+  ^ @constant.numeric.integer
+    ^ @operator
+      ^ @operator
+       ^ @constant.numeric.integer
+         ^^ @operator
+            ^^^ @string
+  { type: "b", const y, ...const rest } if (y) => y,
+    ^^^^ @variable.other.member
+          ^^^ @string
+               ^^^^^ @keyword.storage.type
+                     ^ @variable
+                        ^^^ @operator
+                           ^^^^^ @keyword.storage.type
+                                 ^^^^ @variable
+                                        ^^ @keyword.control.conditional
+                                            ^ @variable
+                                               ^^ @operator
+                                                  ^ @variable
+  [const z, ...] as w => z,
+   ^^^^^ @keyword.storage.type
+         ^ @variable
+            ^^^ @operator
+                 ^^ @keyword.operator
+                    ^ @variable
+                      ^^ @operator
+                         ^ @variable
+  Point { const x } => x,
+  ^^^^^ @constructor
+          ^^^^^ @keyword.storage.type
+                ^ @variable
+                    ^^ @operator
+                       ^ @variable
+  A.B => match(1),
+  ^ @type
+    ^ @variable.other.member
+      ^^ @operator
+         ^^^^^ @function
+               ^ @constant.numeric.integer
+  _ => 0,
+  ^ @variable
+    ^^ @operator
+       ^ @constant.numeric.integer
+};
+match (x) {
+^^^^^ @keyword.control.conditional
+       ^ @variable
+  "a" => { f(); }
+  ^^^ @string
+      ^^ @operator
+           ^ @function
+}

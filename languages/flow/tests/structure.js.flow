@@ -1,0 +1,44 @@
+export component Foo(a: string) {
+^ @function.around +4
+       ^ @definition.function +4
+       ^ @fold +4
+                 ^^^ @name
+                     ^^^^^^^^^ @parameter.around
+                     ^^^^^^^^^ @parameter.inside
+                                ^ @fold +4
+                                ^ @function.inside +4
+  match (a) {
+         ^ @parameter.around
+         ^ @parameter.inside
+            ^ @fold +2
+    1 => {}
+    ^^^^^^^ @entry.around
+         ^^ @entry.inside
+  }
+}
+hook useFoo(a: string) {}
+^^^^^^^^^^^^^^^^^^^^^^^^^ @definition.function
+^^^^^^^^^^^^^^^^^^^^^^^^^ @function.around
+     ^^^^^^ @name
+            ^^^^^^^^^ @parameter.around
+            ^^^^^^^^^ @parameter.inside
+                       ^^ @function.inside
+record R {
+^ @class.around +2
+^ @definition.class +2
+^ @fold +2
+       ^ @name
+         ^ @class.inside +2
+         ^ @fold +2
+  a: string,
+}
+opaque type T = {
+^ @class.around +2
+^ @definition.type +2
+            ^ @name
+                ^ @class.inside +2
+                ^ @fold +2
+  a: string,
+  ^^^^^^^^^ @entry.around
+     ^^^^^^ @entry.inside
+};

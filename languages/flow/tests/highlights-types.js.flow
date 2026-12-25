@@ -1,0 +1,147 @@
+// @flow strict
+^^^^^^^^^^^^^^^ @comment.line
+import type { A, B } from "a";
+^^^^^^ @keyword.control.import
+       ^^^^ @keyword.control.import
+              ^ @type
+                 ^ @type
+                     ^^^^ @keyword.control.import
+                          ^^^ @string
+import { type C, typeof D } from "b";
+^^^^^^ @keyword.control.import
+         ^^^^ @keyword.control.import
+              ^ @type
+                 ^^^^^^ @keyword.operator
+                        ^ @type
+                            ^^^^ @keyword.control.import
+                                 ^^^ @string
+export opaque type E<+T: mixed = empty>: ?string = $ReadOnly<{| +a: T, -b?: number, ... |}>;
+^^^^^^ @keyword.control.import
+       ^^^^^^ @keyword.storage.modifier
+              ^^^^ @keyword.storage.type
+                   ^ @type
+                     ^ @keyword.storage.modifier
+                      ^ @type.parameter
+                         ^^^^^ @type.builtin
+                               ^ @operator
+                                 ^^^^^ @type.builtin
+                                          ^^^^^^ @type.builtin
+                                                 ^ @operator
+                                                   ^^^^^^^^^ @type.builtin
+                                                                ^ @keyword.storage.modifier
+                                                                 ^ @variable.other.member
+                                                                    ^ @type.parameter
+                                                                       ^ @keyword.storage.modifier
+                                                                        ^ @variable.other.member
+                                                                            ^^^^^^ @type.builtin
+                                                                                    ^^^ @operator
+type F = (string, x?: Array<T>, ...rest: Array<*>) => void;
+^^^^ @keyword.storage.type
+     ^ @type
+       ^ @operator
+          ^^^^^^ @type.builtin
+                  ^ @variable.parameter
+                      ^^^^^ @type.builtin
+                            ^ @type
+                                ^^^ @operator
+                                   ^^^^ @variable.parameter
+                                         ^^^^^ @type.builtin
+                                               ^ @type.builtin
+                                                   ^^ @operator
+                                                      ^^^^ @type.builtin
+type G = { [key: string]: mixed, [[call]]: () => void, @@iterator(): Iterator<T>, ...A };
+^^^^ @keyword.storage.type
+     ^ @type
+       ^ @operator
+            ^^^ @variable.parameter
+                 ^^^^^^ @type.builtin
+                          ^^^^^ @type.builtin
+                                   ^^^^ @function.builtin
+                                              ^^ @operator
+                                                 ^^^^ @type.builtin
+                                                       ^^^^^^^^^^ @function.method
+                                                                     ^^^^^^^^ @type.builtin
+                                                                              ^ @type
+                                                                                  ^^^ @operator
+                                                                                     ^ @type
+type H = T?.["a"];
+^^^^ @keyword.storage.type
+     ^ @type
+       ^ @operator
+         ^ @type
+             ^^^ @string
+function f<T>(x: mixed): boolean %checks { return typeof (x: any) === "string"; }
+^^^^^^^^ @keyword.function
+         ^ @function
+           ^ @type.parameter
+              ^ @variable.parameter
+                 ^^^^^ @type.builtin
+                         ^^^^^^^ @type.builtin
+                                 ^^^^^^^ @keyword
+                                           ^^^^^^ @keyword.control.return
+                                                  ^^^^^^ @keyword.operator
+                                                          ^ @variable.parameter
+                                                             ^^^ @type.builtin
+                                                                  ^^^ @operator
+                                                                      ^^^^^^^^ @string
+function g(x: mixed): implies x is number { return true; }
+^^^^^^^^ @keyword.function
+         ^ @function
+           ^ @variable.parameter
+              ^^^^^ @type.builtin
+                      ^^^^^^^ @keyword.operator
+                              ^ @variable.parameter
+                                ^^ @keyword.operator
+                                   ^^^^^^ @type.builtin
+                                            ^^^^^^ @keyword.control.return
+                                                   ^^^^ @constant.builtin.boolean
+class I<-T> extends J<T> { static +a: T; #b: number = 1; }
+^^^^^ @keyword.storage.type
+      ^ @type
+        ^ @keyword.storage.modifier
+         ^ @type.parameter
+            ^^^^^^^ @keyword
+                    ^ @type
+                      ^ @type.parameter
+                           ^^^^^^ @keyword.storage.modifier
+                                  ^ @keyword.storage.modifier
+                                   ^ @variable.other.member
+                                      ^ @type.parameter
+                                         ^^ @variable.other.member.private
+                                             ^^^^^^ @type.builtin
+                                                    ^ @operator
+                                                      ^ @constant.numeric.integer
+declare export default class K mixins L { proto a: number; static (): void }
+^^^^^^^ @keyword
+        ^^^^^^ @keyword.control.import
+               ^^^^^^^ @keyword.control.import
+                       ^^^^^ @keyword.storage.type
+                             ^ @type
+                               ^^^^^^ @keyword
+                                      ^ @type
+                                          ^^^^^ @keyword.storage.modifier
+                                                ^ @variable.other.member
+                                                   ^^^^^^ @type.builtin
+                                                           ^^^^^^ @keyword.storage.modifier
+                                                                      ^^^^ @type.builtin
+declare module.exports: { a: string };
+^^^^^^^ @keyword
+        ^^^^^^ @keyword.storage.type
+               ^^^^^^^ @variable.other.member
+                          ^ @variable.other.member
+                             ^^^^^^ @type.builtin
+declare function h(string): number;
+^^^^^^^ @keyword
+        ^^^^^^^^ @keyword.function
+                 ^ @function
+                   ^^^^^^ @type.builtin
+                            ^^^^^^ @type.builtin
+type InOut<in A, out B> = C;
+^^^^ @keyword.storage.type
+     ^^^^^ @type
+          ^ @punctuation.bracket
+           ^^ @keyword.storage.modifier
+              ^ @type.parameter
+                 ^^^ @keyword.storage.modifier
+                     ^ @type.parameter
+                          ^ @type

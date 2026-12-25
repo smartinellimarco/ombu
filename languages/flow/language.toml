@@ -1,0 +1,17 @@
+names = ["flowtype"]
+files = [
+    "*.js.flow", "*.jsx.flow", "*.mjs.flow", "*.cjs.flow",
+    { glob = "*.{js,jsx,mjs,cjs}", contains = '(?m)^\s*(/?\*+|//).*@(no)?flow\b|^import (type|typeof) [\w{*]|^declare (class|export|function|module|opaque|type|var) |^(export )?(opaque )?type \w+(<.*>)? =|^\s*(async |export |default )*function \w*\(([^(){}=]*\w|\{[^(){}]*\})\??: |^\s*(const|let|var) \w+: |^[^?\n]*[\w)\]]: (any|boolean|mixed|number|string)\);$|^[^*/\n]*\(\w+\??: [^()\n]*\)(: \w+)? =>' },
+]
+comments = { line = ["//"], block = [["/*", "*/"]] }
+indent = { width = 2, unit = "  " }
+roots = [".flowconfig", "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock"]
+servers = ["flow"]
+language-id = "javascript"
+
+[grammar]
+name = "flow"
+git = "https://github.com/tree-sitter/tree-sitter-typescript"
+rev = "75b3874edb2dc714fb1fd77a32013d0f8699989f"
+path = "tsx"
+license = "MIT"

@@ -1,0 +1,14 @@
+/*:: type A = { a: string }; */
+^^^^ @comment
+     ^^^^^^^^^^^^^^^^^^^^^^^^ @flow
+                             ^^ @comment
+function f(a /*: A */) /*: void */ {}
+^^^^^^^^^^^^^ @flow
+             ^^ @comment
+               ^^^^ @flow
+                   ^^ @comment
+                     ^^ @flow
+                       ^^ @comment
+                         ^^^^^^^ @flow
+                                ^^ @comment
+                                   ^^ @flow
