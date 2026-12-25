@@ -2,6 +2,7 @@
 // https://github.com/tc39/proposal-explicit-resource-management
 // https://github.com/tc39/proposal-defer-import-eval
 // https://github.com/tc39/proposal-source-phase-imports
+// https://github.com/tc39/proposal-import-attributes
 // https://github.com/tc39/proposal-decorators
 
 const PHASES = ["defer", "source"];
@@ -27,6 +28,22 @@ const jsx_string = ($, quote, text) =>
     ),
     quote,
   );
+
+// What a rule is, where each `name` can be `other` too
+function either(rule, name, other) {
+  return change(rule, it => (it.name === name ? choice(it, other) : it));
+}
+
+// What a rule is, with each piece of it changed by `f`
+function change(rule, f) {
+  const changed = f(rule);
+  if (changed !== rule) return changed;
+
+  if (rule.members) return { ...rule, members: rule.members.map(it => change(it, f)) };
+  if (rule.content) return { ...rule, content: change(rule.content, f) };
+
+  return rule;
+}
 
 const alone = $ => [
   [$.primary_expression, $._shorthand],
@@ -96,6 +113,38 @@ const modern = {
     ),
   _resource: $ => seq(field("name", $.identifier), $._initializer),
 
+  // `export * from "a" with { type: "json" }`
+  _from_clause: ($, original) => seq(original, optional($.import_attribute)),
+
+  // `@(a[b])` and `@a.#b`
+  decorator: $ =>
+    seq(
+      "@",
+      choice(
+        $.identifier,
+        alias($.decorator_member_expression, $.member_expression),
+        alias($.decorator_call_expression, $.call_expression),
+        $.parenthesized_expression,
+      ),
+    ),
+  decorator_member_expression: $ =>
+    prec(
+      "member",
+      seq(
+        field("object", choice($.identifier, alias($.decorator_member_expression, $.member_expression))),
+        ".",
+        field("property", choice($.private_property_identifier, alias($.identifier, $.property_identifier))),
+      ),
+    ),
+
+  // `new new A()()`, and `new A()?.(b)`
+  ...Object.fromEntries(
+    ["call_expression", "member_expression", "new_expression", "subscript_expression"].map(rule => [
+      rule,
+      ($, original) => either(original, "primary_expression", $.new_expression),
+    ]),
+  ),
+
   // `{ ... }` and `f(...)` are what an example leaves out
   spread_element: $ => seq("...", optional($.expression)),
 };
@@ -124,9 +173,8 @@ const javascript = dialect =>
           "import",
           choice(
             seq(optional(choice(...PHASES)), $.import_clause, $._from_clause),
-            field("source", $.string),
+            seq(field("source", $.string), optional($.import_attribute)),
           ),
-          optional($.import_attribute),
           $._semicolon,
         ),
       import_clause: $ =>

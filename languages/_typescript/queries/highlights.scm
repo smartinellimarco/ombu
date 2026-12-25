@@ -216,6 +216,9 @@
   "?" @punctuation.special)
 
 (import_attribute
-  "assert" @keyword.control.import)
+  [
+    "assert"
+    "with"
+  ] @keyword.control.import)
 
 "using" @keyword.storage.type

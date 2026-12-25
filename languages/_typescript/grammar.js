@@ -11,8 +11,24 @@ const typescript = dialect =>
   grammar(upstream, {
     name: dialect,
 
-    precedences: ($, original) =>
-      original.filter(([a, b]) => !UNKNOWN_YET.some(([x, y]) => a.name === x && b.name === y)),
+    precedences: ($, original) => [
+      ...original.filter(
+        names =>
+          !UNKNOWN_YET.some(([a, b]) => names[0].name === a && names[1].name === b) &&
+          !names.includes("binary"),
+      ),
+      ["call", "instantiation", "unary", $.await_expression, $.arrow_function],
+      [$.lookup_type, $.array_type, $.readonly_type, $.type],
+      [
+        $.intersection_type,
+        $.union_type,
+        $.conditional_type,
+        $.function_type,
+        $.constructor_type,
+        "binary_relation",
+        $.type_predicate,
+      ],
+    ],
 
     conflicts: ($, original) => [
       ...original,
@@ -46,6 +62,14 @@ const typescript = dialect =>
             ")",
           ),
         ),
+      // In `a && !b!.c` it is `b` that isn't null
+      non_null_expression: $ => prec.left("member", seq(choice($.primary_expression, $.new_expression), "!")),
+      // `readonly A[] | B` is `(readonly A[]) | B`, and `keyof readonly A[]`
+      readonly_type: $ => seq("readonly", choice($.primary_type, $.readonly_type)),
+      index_type_query: $ => seq("keyof", choice($.primary_type, $.readonly_type)),
+      // They bind as `<` does: `a && b as C` is `a && (b as C)`
+      as_expression: $ => prec.left("binary_relation", seq($.expression, "as", choice("const", $.type))),
+      satisfies_expression: $ => prec.left("binary_relation", seq($.expression, "satisfies", $.type)),
       assignment_expression: $ =>
         prec.right(
           "assign",
@@ -63,9 +87,8 @@ const typescript = dialect =>
           choice(
             seq($.import_clause, $._from_clause),
             $.import_require_clause,
-            field("source", $.string),
+            seq(field("source", $.string), optional($.import_attribute)),
           ),
-          optional($.import_attribute),
           $._semicolon,
         ),
       _import_identifier: $ => choice(name($), alias("type", $.identifier)),
@@ -167,6 +190,9 @@ const typescript = dialect =>
             ),
           ),
         ),
+
+      // `a\`${b}`
+      template_literal_type: ($, original) => either(original, "template_type", $.escape_sequence),
 
       // `import("a").B<C>`
       generic_type: ($, original) =>

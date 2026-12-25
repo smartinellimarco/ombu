@@ -20,6 +20,9 @@
     (generator_function)
   ])
 
+(import_attribute
+  "with" @keyword.control.import)
+
 "static get" @keyword.storage.modifier
 
 "using" @keyword.storage.type
