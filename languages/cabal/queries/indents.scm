@@ -17,5 +17,11 @@
 (field
   ":" @extend .)
 
+((field
+  ":" @_sign
+  .
+  (value) @_value) @extend
+  (#not-same-line? @_sign @_value))
+
 (value
   (sign) @extend .)

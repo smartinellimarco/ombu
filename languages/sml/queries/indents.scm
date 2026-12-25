@@ -267,6 +267,56 @@
     "then"
   ] @indent @extend)
 
+; a andalso
+; b andalso
+((ERROR
+  [
+    (app_exp)
+    (paren_exp)
+    (vid_exp)
+  ] @anchor
+  [
+    "andalso"
+    "orelse"
+  ] @align @extend)
+  (#first-on-line? @anchor)
+  (#same-line? @anchor @align))
+
+(ERROR
+  [
+    (conj_exp)
+    (disj_exp)
+  ] @anchor
+  .
+  [
+    "andalso"
+    "orelse"
+  ] @align @extend)
+
+; if a andalso
+;    b
+((ERROR
+  [
+    "("
+    "if"
+    "while"
+  ] @_before
+  .
+  (_) @anchor
+  [
+    "andalso"
+    "orelse"
+  ] @align @extend)
+  (#same-line? @anchor @align))
+
+;   then a
+;   else b
+((_
+  "then" @anchor
+  (_) @align @extend .)
+  (#first-on-line? @anchor)
+  (#same-line? @anchor @align))
+
 ; val a : b ->
 (ERROR
   ":" @opener
