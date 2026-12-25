@@ -28,20 +28,29 @@
   value: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
-((if_statement
-  consequence: (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement"))
+; A body without braces
+([
+  (do_statement
+    "do" @anchor
+    consequence: (_) @indent)
+  (for_statement
+    "for" @anchor
+    consequence: (_) @indent)
+  (if_statement
+    "if" @anchor
+    consequence: (_) @indent)
+  (while_statement
+    "while" @anchor
+    consequence: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "compound_statement"))
 
-(if_statement
-  alternative: (else_clause) @outdent)
-
-((for_statement
-  consequence: (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement"))
-
-((while_statement
-  consequence: (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement"))
+((else_clause
+  "else" @anchor
+  (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "compound_statement" "if_statement"))
 
 ; What comes after a case is still in it, until something leaves it
 (case_statement) @extend
@@ -54,6 +63,18 @@
   ] .) @extend.prevent-once
 
 ; What is left open
+([
+  (for_statement
+    consequence: (expression_statement) @_nothing)
+  (if_statement
+    consequence: (expression_statement) @_nothing)
+  (while_statement
+    consequence: (expression_statement) @_nothing)
+  (else_clause
+    (expression_statement) @_nothing)
+] @indent @extend
+  (#match? @_nothing "^\\s*$"))
+
 (ERROR
   [
     "if"
@@ -62,6 +83,9 @@
   ] @opener
   .
   (parenthical_expression) @indent @extend)
+
+(for_statement
+  ")" @indent @extend .)
 
 (ERROR
   "for" @opener
@@ -72,6 +96,7 @@
   [
     "="
     "?"
+    "do"
     "else"
   ] @indent @extend)
 

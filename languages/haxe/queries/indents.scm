@@ -41,30 +41,48 @@
     (throw_expression)
   ] .) @extend.prevent-once
 
-; Bodies without braces
-((if_expression
-  consequence: (_) @_body) @indent
-  (#not-kind-eq? @_body "block")
-  (#not-kind-eq? @_body "object"))
+; A body without braces
+([
+  (do_expression
+    "do" @anchor
+    body: (_) @indent)
+  (for_expression
+    "for" @anchor
+    body: (_) @indent)
+  (if_expression
+    "if" @anchor
+    consequence: (_) @indent)
+  (while_expression
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block" "object"))
 
 ((if_expression
-  "else" @indent
-  .
-  alternative: (_) @_body)
-  (#not-kind-eq? @_body "block")
-  (#not-kind-eq? @_body "if_expression"))
-
-(if_expression
-  "else" @outdent)
-
-((for_expression
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "block"))
-
-((while_expression
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "block"))
+  "else" @anchor
+  alternative: (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block" "object" "if_expression"))
 
 ((function_declaration
   body: (_) @_body) @indent
   (#not-kind-eq? @_body "block"))
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "if"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+(ERROR
+  [
+    "="
+    "=>"
+    "do"
+    "else"
+  ] @indent @extend)

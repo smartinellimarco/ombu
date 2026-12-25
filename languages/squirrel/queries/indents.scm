@@ -65,40 +65,39 @@
 (default_statement
   ":" @indent @extend)
 
-; Bodies without braces
-((if_statement
-  consequence: (_) @_body
-  .) @indent
-  (#not-kind-eq? @_body "block"))
-
-((if_statement
-  consequence: (_) @indent
-  .
-  (else_statement)) @anchor
-  (#not-kind-eq? @indent "block"))
+; A body without braces
+([
+  (do_while_statement
+    "do" @anchor
+    .
+    (_) @indent)
+  (for_statement
+    "for" @anchor
+    ")"
+    .
+    (_) @indent)
+  (foreach_statement
+    "foreach" @anchor
+    ")"
+    .
+    (_) @indent)
+  (if_statement
+    "if" @anchor
+    consequence: (_) @indent)
+  (while_statement
+    "while" @anchor
+    ")"
+    .
+    (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block" "comment"))
 
 ((else_statement
-  alternative: (_) @_body) @indent
-  (#not-kind-eq? @_body "block")
-  (#not-kind-eq? @_body "if_statement"))
-
-((for_statement
-  ")"
-  .
-  (_) @_body) @indent
-  (#not-kind-eq? @_body "block"))
-
-((foreach_statement
-  ")"
-  .
-  (_) @_body) @indent
-  (#not-kind-eq? @_body "block"))
-
-((while_statement
-  ")"
-  .
-  (_) @_body) @indent
-  (#not-kind-eq? @_body "block"))
+  "else" @anchor
+  alternative: (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block" "comment" "if_statement"))
 
 ; What comes after a case is still in it, until something leaves it
 [
@@ -123,6 +122,22 @@
   ] .) @extend.prevent-once
 
 ; What is left open
+([
+  (else_statement
+    alternative: (identifier) @_nothing)
+  (for_statement
+    ")"
+    .
+    (identifier) @_nothing)
+  (foreach_statement
+    ")"
+    .
+    (identifier) @_nothing)
+  (if_statement
+    consequence: (identifier) @_nothing)
+] @indent @extend
+  (#match? @_nothing "^\\s*$"))
+
 (ERROR
   [
     "if"
@@ -149,6 +164,7 @@
     ":"
     "="
     "?"
+    "do"
     "else"
     "||"
   ] @indent @extend)

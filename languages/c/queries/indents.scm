@@ -47,9 +47,6 @@
   (do_statement
     "do" @anchor
     body: (_) @indent)
-  (else_clause
-    "else" @anchor
-    (_) @indent)
   (for_statement
     "for" @anchor
     body: (_) @indent)
@@ -66,6 +63,12 @@
 ]
   (#first-on-line? @indent)
   (#not-kind-eq? @indent "comment" "compound_statement"))
+
+((else_clause
+  "else" @anchor
+  (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "comment" "compound_statement" "if_statement"))
 
 ; What follows the first one on the line of the bracket goes below it
 ([

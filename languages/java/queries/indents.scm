@@ -71,26 +71,32 @@
   "->" @anchor
   (expression_statement) @indent)
 
-; A body of one statement, without braces
-(if_statement
-  consequence: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
+; A body without braces
+([
+  (do_statement
+    "do" @anchor
+    body: (_) @indent)
+  (enhanced_for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (if_statement
+    "if" @anchor
+    consequence: (_) @indent)
+  (while_statement
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block"))
 
-(if_statement
-  alternative: (_) @indent
-  (#not-kind-eq? @indent "block" "if_statement")) @anchor
-
-(while_statement
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
-
-(for_statement
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
-
-(enhanced_for_statement
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
+((if_statement
+  "else" @anchor
+  alternative: (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block" "if_statement"))
 
 ; a
 ;     .b()

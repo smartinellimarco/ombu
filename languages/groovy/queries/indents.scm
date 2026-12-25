@@ -43,22 +43,29 @@
 ((ternary_expression) @indent
   (#not-has-ancestor? @indent "parenthesized_expression"))
 
-; A body of one statement, without braces
-(if_statement
-  consequence: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
+; A body without braces
+([
+  (do_statement
+    "do" @anchor
+    body: (_) @indent)
+  (for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (if_statement
+    "if" @anchor
+    consequence: (_) @indent)
+  (while_statement
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block"))
 
-(if_statement
-  alternative: (_) @indent
-  (#not-kind-eq? @indent "block" "if_statement")) @anchor
-
-(while_statement
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
-
-(for_statement
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
+((if_statement
+  "else" @anchor
+  alternative: (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block" "if_statement"))
 
 ; a
 ;   .b()
@@ -92,6 +99,22 @@
   ] .) @extend.prevent-once
 
 ; What is left open
+([
+  (for_statement
+    body: (expression_statement) @_nothing)
+  (if_statement
+    consequence: (expression_statement) @_nothing
+    !alternative)
+  (while_statement
+    body: (expression_statement) @_nothing)
+] @indent @extend
+  (#match? @_nothing "^\\s*$"))
+
+((if_statement
+  "else" @indent @extend
+  alternative: (expression_statement) @_nothing)
+  (#match? @_nothing "^\\s*$"))
+
 (ERROR
   [
     "if"
@@ -108,6 +131,7 @@
     "->"
     "="
     "["
+    "do"
     "else"
     "{"
   ] @indent @extend)

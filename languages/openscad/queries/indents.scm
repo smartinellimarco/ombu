@@ -24,11 +24,15 @@
     body: (_) @indent)
   (if_block
     consequence: (_) @indent)
+  (if_block
+    "else"
+    alternative: (_) @indent)
   (intersection_for_block
     body: (_) @indent)
   (let_block
     body: (_) @indent)
 ] @anchor
+  (#first-on-line? @indent)
   (#not-kind-eq? @indent "union_block"))
 
 ((function_item

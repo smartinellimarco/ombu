@@ -10,6 +10,9 @@ module.exports = grammar(upstream, {
     // void f(const int a) { }
     parameter_declaration: ($, original) => seq(field("qualifier", optional("const")), original),
 
+    // for (;;) if (a) b();
+    for_statement: ($, original) => prec.right(original.content),
+
     // stencil_mode read, compare_equal, 1;
     render_mode_statement: ($, original) =>
       choice(

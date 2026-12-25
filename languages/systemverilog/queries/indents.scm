@@ -119,8 +119,7 @@
     (statement_or_null
       (statement
         (statement_item
-          (_) @_body))) @indent
-    .)
+          (_) @_body))) @indent)
   (case_item
     ":"
     .

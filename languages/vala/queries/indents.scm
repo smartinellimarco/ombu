@@ -40,8 +40,17 @@
   (#kind-eq? @anchor "elseif_statement" "for_statement" "foreach_statement" "if_statement" "while_statement")
   (#not-kind-eq? @indent "block"))
 
+((do_statement
+  "do" @anchor
+  .
+  (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "block"))
+
 ((else_statement
-  (_) @indent) @anchor
+  "else" @anchor
+  (_) @indent)
+  (#first-on-line? @indent)
   (#not-kind-eq? @indent "block" "if_statement"))
 
 ; a

@@ -79,37 +79,35 @@
   (template_string)
 ] @opaque
 
-; A body with no braces goes under its header
-(if_statement
-  consequence: (_) @_body
-  (#not-kind-eq? @_body "statement_block")
-  !alternative) @indent
+; A body without braces
+([
+  (do_statement
+    "do" @anchor
+    body: (_) @indent)
+  (for_in_statement
+    "for" @anchor
+    body: (_) @indent)
+  (for_of_statement
+    "for" @anchor
+    body: (_) @indent)
+  (for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (if_statement
+    "if" @anchor
+    consequence: (_) @indent)
+  (while_statement
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "comment" "statement_block"))
 
-(if_statement
-  consequence: (_) @indent
-  (#not-kind-eq? @indent "statement_block")
-  alternative: (_)) @anchor
-
-(if_statement
+((if_statement
   "else" @anchor
-  alternative: (_) @indent
-  (#not-kind-eq? @indent "if_statement" "statement_block"))
-
-(while_statement
-  body: (_) @_body
-  (#not-kind-eq? @_body "statement_block")) @indent
-
-(for_statement
-  body: (_) @_body
-  (#not-kind-eq? @_body "statement_block")) @indent
-
-(for_in_statement
-  body: (_) @_body
-  (#not-kind-eq? @_body "statement_block")) @indent
-
-(for_of_statement
-  body: (_) @_body
-  (#not-kind-eq? @_body "statement_block")) @indent
+  alternative: (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "comment" "statement_block" "if_statement"))
 
 ; A chain that goes on in the next line, `a.b()` and below `.c()`
 ([
@@ -301,6 +299,26 @@
   (#not-same-line? @_consequence @indent.always))
 
 ; What is left open
+([
+  (for_in_statement
+    body: (empty_statement) @_nothing)
+  (for_of_statement
+    body: (empty_statement) @_nothing)
+  (for_statement
+    body: (empty_statement) @_nothing)
+  (if_statement
+    consequence: (empty_statement) @_nothing)
+  (while_statement
+    body: (empty_statement) @_nothing)
+] @indent @extend
+  (#match? @_nothing "^\\s*$"))
+
+(ERROR
+  [
+    "do"
+    "else"
+  ] @indent @extend)
+
 (ERROR
   [
     (jsx_opening_element)
