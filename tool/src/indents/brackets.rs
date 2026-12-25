@@ -35,9 +35,8 @@ impl Indents<'_> {
                 continue;
             }
 
-            let opens = |c: &Capture| {
-                ["indent", "indent.twice"].contains(&c.name) && is_of(c, node) && !self.goes_in(found, c)
-            };
+            let opens =
+                |c: &Capture| ["indent", "indent.twice"].contains(&c.name) && is_of(c, node) && !self.goes_in(found, c);
             let is_level = found.iter().any(opens);
             let is_aligned = found.iter().any(|c| c.name.starts_with("align") && is_of(c, node));
 
@@ -97,7 +96,8 @@ impl Indents<'_> {
     // of it, and what it leaves in the error is in the body too.
     fn cut_by_an_error(&self, last: usize, at: usize) -> Vec<Node> {
         let errors = self.around(last).chain(self.around(self.right(at))).filter(is_error);
-        let before = |error: Node| self.around(self.text_before(error.from())).take_while(move |it| it.to() <= error.from());
+        let before =
+            |error: Node| self.around(self.text_before(error.from())).take_while(move |it| it.to() <= error.from());
 
         errors.flat_map(before).collect()
     }

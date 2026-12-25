@@ -1,6 +1,7 @@
 mod fixture;
 mod indented;
 mod names;
+mod steps;
 mod structure;
 mod typed;
 
@@ -72,6 +73,10 @@ pub fn queries(tests: &Tests, language: &str) -> Result<Vec<String>> {
     for (kind, query) in library.table.queries(language)? {
         if !KINDS.contains(&kind.as_str()) {
             wrong.push(format!("{language}: {kind} is no kind of query"));
+        }
+
+        for step in steps::steps(library, &query)? {
+            wrong.push(format!("{language}/{kind}: {step} is before a step in an error, and has no capture"));
         }
 
         for said in query.split("#set! injection.language \"").skip(1) {
