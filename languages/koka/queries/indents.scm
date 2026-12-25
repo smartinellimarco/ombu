@@ -1,42 +1,179 @@
-; From Helix (MPL-2.0).
+; a( b,
+;    c )
+([
+  (atom
+    [
+      "("
+      "["
+    ] @_open
+    .
+    (_
+      .
+      (_) @anchor) @align)
+  (externtype
+    "(" @_open
+    .
+    (parameters
+      .
+      (_) @anchor) @align)
+  (funbody
+    "(" @_open
+    .
+    (pparameters
+      .
+      (_) @anchor) @align)
+  (opexpr
+    [
+      "("
+      "["
+    ] @_open
+    .
+    (arguments
+      .
+      (_) @anchor) @align)
+]
+  (#same-line? @_open @anchor))
 
 [
-  (opexpr [index: (arguments) call: (arguments)]) ; Applications.
-  (atom ["[" "("]) ; Lists and tuples.
-  (funbody)
+  (atom)
   (block)
-  (constructor)
+  (externdecl)
+  (externimp)
+  (funbody)
   (handlerexpr)
-  (opclausex)
+  (matchexpr)
 ] @indent
 
+((opexpr
+  [
+    "("
+    "["
+    (block)
+  ]) @indent)
+
+; The braces the layout makes are where the line below them starts, so what opens is what is before them
 [
+  (eimport
+    "extern" @anchor
+    (externimpbody) @indent)
+  (import
+    (modulepath) @anchor
+    (importbody) @indent)
   (typedecl
-    [(typeid) (opdecls)]) ; Avoid matching single-operation effects.
-  (externdecl)
-  (matchexpr)
-  (matchrule)
-
-  ; For ifexprs, branches (once they exist) will contain blocks if they're
-  ; indented so we just need to make sure the initial indent happens when we're
-  ; creating them.
-  "then"
-  "else"
-] @indent @extend
-
-(matchrule "->" @indent @extend)
-
-; Handling for error recovery.
-(ERROR "fun") @indent @extend
-(ERROR "match") @indent @extend
-(ERROR "->" @indent.always @extend)
-
-; Don't outdent on function parameter declarations.
-(atom ")" @outdent @extend.prevent-once)
+    (typeid) @anchor
+    [
+      (conparams)
+      (typebody)
+    ] @indent)
+  (typedecl
+    (varid) @anchor
+    (opdecls) @indent)
+  (_
+    [
+      "->"
+      ":="
+      "="
+      "else"
+      "in"
+      "then"
+    ] @anchor
+    .
+    (expr
+      (block)) @indent @extend)
+]
 
 [
-  "]"
-  "}"
-] @outdent @extend.prevent-once
+  (funbody
+    (block))
+  (funbody
+    (bodyexpr
+      (expr
+        (block))))
+  (handlerexpr)
+  (matchexpr)
+] @extend
 
-(string) @opaque
+; ( a
+; , b )
+[
+  (atom
+    [
+      "("
+      "["
+    ] @anchor
+    .
+    (_
+      "," @align))
+  (opexpr
+    [
+      "("
+      "["
+    ] @anchor
+    .
+    (arguments
+      "," @align))
+]
+
+; if a then b
+; else c
+(ifexpr) @align @anchor
+
+; if a
+;   then b
+;   else c
+((ifexpr
+  "if" @_if
+  "then" @_then) @align @anchor @indent.always
+  (#not-same-line? @_if @_then))
+
+[
+  ")"
+  "]"
+] @outdent
+
+; The ones the layout makes have no text
+("}" @outdent
+  (#not-eq? @outdent ""))
+
+[
+  (blockcomment)
+  (string)
+] @opaque
+
+; What is left open
+(ERROR
+  [
+    "effect"
+    "extern"
+    "fun"
+    "handle"
+    "handler"
+    "if"
+    "match"
+  ] @opener) @indent @extend
+
+(typedecl
+  "type"
+  (typeid) .) @indent @extend
+
+((_
+  [
+    "->"
+    ":="
+    "="
+    "else"
+    "in"
+    "then"
+  ] @indent @extend
+  .
+  (expr) @_nothing)
+  (#eq? @_nothing ""))
+
+(ERROR
+  [
+    "->"
+    ":="
+    "="
+    "else"
+    "then"
+  ] @indent @extend .)
