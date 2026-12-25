@@ -237,20 +237,25 @@
 ] @align
   (#same-line? @align @anchor))
 
-; Lines joined with a backslash. Inside a bracket, the bracket says.
+; Inside of a bracket, the bracket says
+((line_continuation) @join
+  (#not-has-ancestor? @join
+    "argument_list" "c_parameters" "dictionary" "dictionary_comprehension" "generator_expression" "list"
+    "list_comprehension" "parameters" "parenthesized_expression" "set" "set_comprehension" "subscript" "tuple"))
+
+; The lines joined to a head go two levels in, as its body goes one
 ([
-  (binary_operator)
-  (boolean_operator)
-  (comparison_operator)
-] @indent
-  (#not-has-ancestor? @indent
-    "argument_list" "dictionary" "list" "parenthesized_expression" "set" "subscript" "tuple"))
-
-(assignment
-  right: (concatenated_string)) @indent
-
-(return_statement
-  (concatenated_string)) @indent
+  "async"
+  "case"
+  "class"
+  "def"
+  "elif"
+  "for"
+  "if"
+  "while"
+  "with"
+] @join.twice
+  (#first-on-line? @join.twice))
 
 (lambda) @indent
 
@@ -276,8 +281,6 @@
   .
   (_) @anchor
   (#same-line? @opener @anchor)) @align @extend
-
-(line_continuation) @indent @extend
 
 ; String bodies (triple-quoted strings span lines) are literal content.
 (string) @opaque

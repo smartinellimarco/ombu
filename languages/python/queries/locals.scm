@@ -49,9 +49,60 @@
   name: (aliased_import
     alias: (identifier) @local.definition.namespace))
 
-(type_parameter
-  (type
-    (identifier) @local.definition.type.parameter))
+; In `list[T]` the brackets only use it
+((type_parameter
+  [
+    (type
+      [
+        (identifier) @local.definition.type.parameter
+        (constrained_type
+          .
+          (type
+            (identifier) @local.definition.type.parameter))
+        (splat_type
+          (identifier) @local.definition.type.parameter)
+      ])
+    (_
+      name: (type
+        [
+          (identifier) @local.definition.type.parameter
+          (constrained_type
+            .
+            (type
+              (identifier) @local.definition.type.parameter))
+          (splat_type
+            (identifier) @local.definition.type.parameter)
+        ]))
+  ]) @_parameters
+  (#has-parent? @_parameters "class_definition" "function_definition"))
+
+(type_alias_statement
+  left: (type
+    (generic_type
+      (type_parameter
+        [
+          (type
+            [
+              (identifier) @local.definition.type.parameter
+              (constrained_type
+                .
+                (type
+                  (identifier) @local.definition.type.parameter))
+              (splat_type
+                (identifier) @local.definition.type.parameter)
+            ])
+          (_
+            name: (type
+              [
+                (identifier) @local.definition.type.parameter
+                (constrained_type
+                  .
+                  (type
+                    (identifier) @local.definition.type.parameter))
+                (splat_type
+                  (identifier) @local.definition.type.parameter)
+              ]))
+        ]))))
 
 (for_in_clause
   left: (identifier) @local.definition.variable)

@@ -17,10 +17,10 @@ rule a:
         "echo '{{x}}'"
         ^ @snakemake
          ^^^^^^ @bash
-               ^^ @snakemake
-                 ^ @bash
-                  ^^ @snakemake
-                    ^ @bash
+               ^ @snakemake
+                ^^ @bash
+                  ^ @snakemake
+                   ^^ @bash
                      ^ @snakemake
 rule b:
 ^^^^^^^ @snakemake

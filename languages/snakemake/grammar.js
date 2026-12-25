@@ -1,3 +1,4 @@
+// inherits: _python
 // https://snakemake.readthedocs.io/en/stable/snakefiles/writing_snakefiles.html#grammar
 // https://github.com/snakemake/snakemake/blob/main/src/snakemake/parser.py
 //
@@ -82,12 +83,10 @@ const DIRECTIVES_OF_MODULE = [
   "workdir",
 ];
 
-const suite = ($, body) => choice(seq($._indent, body), $._newline);
+const suite = ($, body) => choice(seq($._indent, body), $._no_block);
 
-module.exports = grammar(upstream, {
+module.exports = grammar(with_python(upstream), {
   name: "snakemake",
-
-  externals: ($, original) => original.concat([$._arguments_of_rule, $._end_of_arguments, $._start_of_wildcard]),
 
   rules: {
     _compound_statement: ($, original) =>
@@ -132,6 +131,7 @@ module.exports = grammar(upstream, {
           field("name", choice(...DIRECTIVES)),
           optional(field("tag", $.identifier)),
           ":",
+          $._arguments,
           optional(field("arguments", $.directive_arguments)),
           $._end_of_arguments,
         ),
@@ -152,6 +152,7 @@ module.exports = grammar(upstream, {
       seq(
         field("name", choice(...DIRECTIVES_OF_MODULE)),
         ":",
+        $._arguments,
         optional(field("arguments", $.directive_arguments)),
         $._end_of_arguments,
       ),

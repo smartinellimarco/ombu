@@ -1,3 +1,4 @@
+// inherits: _python
 // https://mojolang.org/docs/reference/
 //
 // Python, and what Mojo adds to it.
@@ -8,7 +9,7 @@ const list1 = (rule, separator) => seq(rule, repeat(seq(separator, rule)));
 
 const CONVENTIONS = ["mut", "out", "ref", "read", "var", "owned", "deinit", "inout", "borrowed", "imm"];
 
-module.exports = grammar(upstream, {
+module.exports = grammar(with_python(upstream), {
   name: "mojo",
 
   conflicts: ($, original) => original.concat([[$.primary_expression, $.generic_type], [$._collection_elements, $.origin], [$.union_type, $.reference_type], [$.member_type, $.reference_type], [$.union_type, $._return_type], [$.member_type, $._return_type], [$.as_pattern, $.type], [$.function_definition], [$._parameters], [$.match_statement, $._name], [$.parameter, $._name], [$.list_splat_pattern, $.keyword_separator], [$.class_definition, $.primary_expression], [$.primary_expression, $._name], ]),
@@ -45,13 +46,10 @@ module.exports = grammar(upstream, {
         optional(seq("=", field("value", choice($._right_hand_side, $.reference_type)))),
       ),
 
-    decorated_definition: $ =>
-      seq(
-        repeat1($.decorator),
-        choice(
-          field("definition", choice($.class_definition, $.function_definition)),
-          seq(field("definition", choice($.comptime_definition, $.assignment)), $._newline),
-        ),
+    decorated_definition: ($, original) =>
+      choice(
+        original,
+        seq(repeat1($.decorator), field("definition", choice($.comptime_definition, $.assignment)), $._newline),
       ),
 
     // The ones of an enum: `case some(T)`
@@ -61,25 +59,29 @@ module.exports = grammar(upstream, {
     comptime_block: $ => seq("comptime", choice($.if_statement, $.for_statement, $.while_statement, $.match_statement)),
 
     if_statement: $ =>
-      seq(
-        "if",
-        field("condition", $._condition),
-        ":",
-        field("consequence", $._suite),
-        repeat(field("alternative", $.elif_clause)),
-        optional(field("alternative", $.else_clause)),
+      prec.right(
+        seq(
+          "if",
+          field("condition", $._condition),
+          ":",
+          field("consequence", $._suite),
+          repeat(field("alternative", $.elif_clause)),
+          optional(field("alternative", $.else_clause)),
+        ),
       ),
 
     elif_clause: $ =>
       seq("elif", field("condition", $._condition), ":", field("consequence", $._suite)),
 
     while_statement: $ =>
-      seq(
-        "while",
-        field("condition", $._condition),
-        ":",
-        field("body", $._suite),
-        optional(field("alternative", $.else_clause)),
+      prec.right(
+        seq(
+          "while",
+          field("condition", $._condition),
+          ":",
+          field("body", $._suite),
+          optional(field("alternative", $.else_clause)),
+        ),
       ),
 
     _condition: $ => choice($.expression, $.case_condition),
@@ -101,16 +103,18 @@ module.exports = grammar(upstream, {
       ),
 
     for_statement: $ =>
-      seq(
-        optional("async"),
-        "for",
-        optional(choice("var", "ref", "mut")),
-        field("left", $._left_hand_side),
-        "in",
-        field("right", $._expressions),
-        ":",
-        field("body", $._suite),
-        field("alternative", optional($.else_clause)),
+      prec.right(
+        seq(
+          optional("async"),
+          "for",
+          optional(choice("var", "ref", "mut")),
+          field("left", $._left_hand_side),
+          "in",
+          field("right", $._expressions),
+          ":",
+          field("body", $._suite),
+          field("alternative", optional($.else_clause)),
+        ),
       ),
 
     pattern: ($, original) => choice(original, $.call),

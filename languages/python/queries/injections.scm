@@ -39,6 +39,9 @@
   (#set! injection.combined "concatenated_string"))
 
 ; `\"` is a `"` in what is of another language
+; `{{` is a brace
+(escape_interpolation) @injection.escape
+
 ((escape_sequence) @injection.escape
   (#match? @injection.escape "^\\\\[^a-zA-Z0-9\n]"))
 

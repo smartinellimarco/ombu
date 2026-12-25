@@ -157,7 +157,10 @@
 ] @keyword.function
 
 ; Import
-"import" @keyword.control.import
+[
+  "import"
+  "lazy"
+] @keyword.control.import
 
 (import_from_statement
   "from" @keyword.control.import)
@@ -328,14 +331,66 @@
   superclasses: (argument_list
     (identifier) @type))
 
-(type_parameter
-  (type
-    (identifier) @type.parameter))
+; In `list[T]` the brackets only use it. `(_ name: …)` is the one with a default, that Mojo hasn't.
+((type_parameter
+  [
+    (type
+      [
+        (identifier) @type.parameter
+        (constrained_type
+          .
+          (type
+            (identifier) @type.parameter))
+        (splat_type
+          (identifier) @type.parameter)
+      ])
+    (_
+      name: (type
+        [
+          (identifier) @type.parameter
+          (constrained_type
+            .
+            (type
+              (identifier) @type.parameter))
+          (splat_type
+            (identifier) @type.parameter)
+        ]))
+  ]) @_parameters
+  (#has-parent? @_parameters "class_definition" "function_definition"))
 
-((type
-  (identifier) @type.builtin)
+(type_alias_statement
+  left: (type
+    (generic_type
+      (type_parameter
+        [
+          (type
+            [
+              (identifier) @type.parameter
+              (constrained_type
+                .
+                (type
+                  (identifier) @type.parameter))
+              (splat_type
+                (identifier) @type.parameter)
+            ])
+          (_
+            name: (type
+              [
+                (identifier) @type.parameter
+                (constrained_type
+                  .
+                  (type
+                    (identifier) @type.parameter))
+                (splat_type
+                  (identifier) @type.parameter)
+              ]))
+        ]))))
+
+((identifier) @type.builtin
   (#any-of? @type.builtin
-    "bool" "bytes" "complex" "dict" "float" "frozenset" "int" "list" "object" "set" "str" "tuple"))
+    "bool" "bytes" "complex" "dict" "float" "frozenset" "int" "list" "object" "set" "str" "tuple")
+  (#has-ancestor? @type.builtin "type")
+  (#not-has-parent? @type.builtin "attribute"))
 
 ; `for _ in items`
 ((identifier) @variable.builtin

@@ -34,7 +34,7 @@ struct List[T: AnyType, //, N: Int = 1](Sized, Copyable where conforms_to(T, Cop
     ^^^ @keyword.storage.type
         ^^^^ @variable.other.member
               ^^^^^^^ @type
-                      ^ @type
+                      ^ @type.parameter
                          ^^^^^^^^^^^^^ @variable.parameter
                                       ^ @operator
                                         ^^^^^^ @type.enum.variant
