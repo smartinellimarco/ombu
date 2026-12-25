@@ -17,10 +17,46 @@
   (parameter_list)
   (field_declaration_list)
   (block)
+  (interface_type)
   (var_declaration)
-  (selector_expression)
   (binary_expression)
 ] @indent
+
+; a.
+;	b(
+;		c,
+;	)
+([
+  (call_expression
+    function: (selector_expression
+      "." @_dot
+      field: (_) @_field))
+  (selector_expression
+    "." @_dot
+    field: (_) @_field)
+] @indent
+  (#not-same-line? @_dot @_field))
+
+(type_conversion_expression
+  "(" @anchor) @indent
+
+; a :=
+;	b
+([
+  (assignment_statement
+    operator: _ @anchor
+    right: (_) @indent)
+  (const_spec
+    "=" @anchor
+    value: (_) @indent)
+  (short_var_declaration
+    ":=" @anchor
+    right: (_) @indent)
+  (var_spec
+    "=" @anchor
+    value: (_) @indent)
+]
+  (#not-same-line? @anchor @indent))
 
 [
   "]"
@@ -37,10 +73,20 @@
 )
 
 ; Handle partially typed code.
-(communication_case ":" @indent @extend)
-(expression_case ":" @indent @extend)
-(default_case ":" @indent @extend)
-(type_case ":" @indent @extend)
+(communication_case
+  "case" @anchor
+  ":" @indent @extend)
+
+(default_case
+  ":" @indent @extend)
+
+(expression_case
+  "case" @anchor
+  ":" @indent @extend)
+
+(type_case
+  "case" @anchor
+  ":" @indent @extend)
 
 ; Labels (`Loop:`, `done:`) are de-indented one level by gofmt.
 ; Capturing the label_name (a child, not an ancestor of the labeled body)
@@ -82,3 +128,8 @@
     "="
     "||"
   ] @indent @extend)
+
+(ERROR
+  (_) @anchor
+  .
+  "." @indent @extend)
