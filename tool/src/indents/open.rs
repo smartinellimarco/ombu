@@ -272,7 +272,7 @@ impl Indents<'_> {
 
         for child in error.own_children().iter().take_while(|child| child.from() < at) {
             pieces.extend(self.characters(from, child.from()));
-            pieces.push((child.from(), child.kind().to_string()));
+            pieces.push((child.from(), innermost(child).kind().to_string()));
             from = child.to();
         }
 
@@ -411,6 +411,14 @@ impl Indents<'_> {
 impl GoesOn {
     fn holds(&self, c: &Capture) -> bool {
         c.from <= self.from || self.group == Some(c.group) || self.waits && c.from == c.to
+    }
+}
+
+// Some grammars have a node for the bracket alone.
+fn innermost(node: &Node) -> Node {
+    match node.own_children().as_slice() {
+        [only] if (only.from(), only.to()) == (node.from(), node.to()) => innermost(only),
+        _ => node.clone(),
     }
 }
 
