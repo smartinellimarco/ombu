@@ -453,7 +453,9 @@ module.exports = grammar({
         token.immediate('"'),
       ),
 
-    string_content: _ => token.immediate(/([^"`$\\]|\\[^"`$\\\r\n])+/),
+    // In pieces, or a `#` in it is a comment from its first `\` on
+    string_content: _ =>
+      prec.right(repeat1(choice(token.immediate(prec(1, /[^"`$\\]+/)), token.immediate(prec(1, /\\[^"`$\\\r\n]/))))),
 
     escape_sequence: _ => token.immediate(/\\(["`$\\]|\r?\n)/),
 
