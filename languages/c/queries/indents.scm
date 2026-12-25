@@ -42,37 +42,30 @@
     (return_statement)
   ] @extend.prevent-once .)
 
-; Bodies without braces
-((if_statement
-  consequence: (_) @_body
-  !alternative) @indent
-  (#not-kind-eq? @_body "compound_statement"))
-
-((if_statement
-  consequence: (_) @indent
-  alternative: (_)) @anchor
-  (#not-kind-eq? @indent "compound_statement"))
-
-((else_clause
-  (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement")
-  (#not-kind-eq? @_body "if_statement"))
-
-((for_statement
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement"))
-
-((macro_statement
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement"))
-
-((while_statement
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement"))
-
-((do_statement
-  body: (_) @indent) @anchor
-  (#not-kind-eq? @indent "compound_statement"))
+; A body without braces
+([
+  (do_statement
+    "do" @anchor
+    body: (_) @indent)
+  (else_clause
+    "else" @anchor
+    (_) @indent)
+  (for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (if_statement
+    "if" @anchor
+    consequence: (_) @indent)
+  (macro_statement
+    .
+    _ @anchor
+    body: (_) @indent)
+  (while_statement
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "comment" "compound_statement"))
 
 ; What follows the first one on the line of the bracket goes below it
 ([

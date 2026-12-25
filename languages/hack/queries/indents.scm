@@ -61,6 +61,31 @@
 (xhp_open_close
   "/>" @outdent)
 
+; A body without braces
+([
+  (do_statement
+    "do" @anchor
+    body: (_) @indent)
+  (for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (foreach_statement
+    "foreach" @anchor
+    body: (_) @indent)
+  (if_statement
+    .
+    "if" @anchor
+    [
+      body: (_)
+      else: (_)
+    ] @indent)
+  (while_statement
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "comment" "compound_statement"))
+
 [
   (comment)
   (heredoc)
@@ -127,6 +152,14 @@
   ] @opener
   .
   (parenthesized_expression) @indent @extend)
+
+(ERROR
+  [
+    "for"
+    "foreach"
+  ] @opener
+  "("
+  ")" @indent @extend)
 
 (ERROR
   [

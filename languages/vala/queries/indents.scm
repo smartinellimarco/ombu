@@ -21,21 +21,6 @@
 
 (verbatim_string) @opaque
 
-; Each of what goes between parentheses and may be long
-[
-  (creation_method_declaration
-    "(" @anchor)
-  (method_call_expression
-    "(" @anchor)
-  (method_declaration
-    "(" @anchor)
-  (object_creation_expression
-    "(" @anchor)
-] @indent
-
-(switch_statement
-  "{" @anchor) @indent
-
 (switch_section
   [
     (break_statement)
@@ -52,7 +37,7 @@
   (comment)*
   .
   (_) @indent) @anchor
-  (#kind-eq? @anchor "for_statement" "foreach_statement" "if_statement" "while_statement")
+  (#kind-eq? @anchor "elseif_statement" "for_statement" "foreach_statement" "if_statement" "while_statement")
   (#not-kind-eq? @indent "block"))
 
 ((else_statement

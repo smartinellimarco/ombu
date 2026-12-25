@@ -65,6 +65,7 @@ abstract contract A is
             b;
         g(
             a ||
+//                                                  ^ 12 eof
                 b
         )
             .c();

@@ -33,6 +33,24 @@
   "}"
 ] @outdent
 
+; A body without braces
+([
+  (for_stmt
+    "for" @anchor
+    body: (_) @indent)
+  (foreach_stmt
+    "foreach" @anchor
+    body: (_) @indent)
+  (if_stmt
+    "if" @anchor
+    body: (_) @indent)
+  (while_stmt
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "compound_stmt"))
+
 [
   (block_comment)
   (bytes_literal)
@@ -66,3 +84,25 @@
     (nextcase_stmt)
     (return_stmt)
   ] @extend.prevent-once)
+
+; What is left open
+(ERROR
+  [
+    "for"
+    "foreach"
+    "foreach_r"
+    "if"
+    "while"
+  ] @opener
+  .
+  [
+    (for_cond)
+    (foreach_cond)
+    (paren_cond)
+  ] @indent @extend)
+
+(ERROR
+  [
+    "="
+    "do"
+  ] @indent @extend)

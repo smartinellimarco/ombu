@@ -40,6 +40,33 @@
   "}"
 ] @outdent
 
+; A body without braces
+([
+  (do_statement
+    "do" @anchor
+    body: (_) @indent)
+  (else_clause
+    "else" @anchor
+    body: (_) @indent)
+  (else_if_clause
+    "elseif" @anchor
+    body: (_) @indent)
+  (for_statement
+    "for" @anchor
+    body: (_) @indent)
+  (foreach_statement
+    "foreach" @anchor
+    body: (_) @indent)
+  (if_statement
+    "if" @anchor
+    body: (_) @indent)
+  (while_statement
+    "while" @anchor
+    body: (_) @indent)
+]
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "colon_block" "comment" "compound_statement"))
+
 [
   (comment)
   (heredoc)
@@ -90,7 +117,36 @@
     (return_statement)
   ] .) @extend.prevent-once
 
-; What is left open
+; What is left open. The parser makes up the `;` of a body that isn't there
+([
+  (else_if_clause
+    "elseif" @anchor
+    condition: (_
+      ")" @indent @extend)
+    body: (empty_statement) @_nothing)
+  (for_statement
+    "for" @anchor
+    ")" @indent @extend
+    .
+    ";" @_nothing)
+  (foreach_statement
+    "foreach" @anchor
+    ")" @indent @extend
+    .
+    ";" @_nothing)
+  (if_statement
+    "if" @anchor
+    condition: (_
+      ")" @indent @extend)
+    body: (empty_statement) @_nothing)
+  (while_statement
+    "while" @anchor
+    condition: (_
+      ")" @indent @extend)
+    body: (empty_statement) @_nothing)
+]
+  (#eq? @_nothing ""))
+
 (ERROR
   [
     "elseif"

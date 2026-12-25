@@ -16,8 +16,10 @@
   ">" @outdent)
 
 ((for_range_loop
-  body: (_) @_body) @indent
-  (#not-kind-eq? @_body "compound_statement"))
+  "for" @anchor
+  body: (_) @indent)
+  (#first-on-line? @indent)
+  (#not-kind-eq? @indent "comment" "compound_statement"))
 
 ([
   (condition_clause
