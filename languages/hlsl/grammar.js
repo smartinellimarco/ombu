@@ -22,7 +22,7 @@ const with_names = names =>
     ]),
   );
 
-module.exports = grammar(with_cpp_macros(upstream), {
+module.exports = with_last(grammar(with_cpp_macros(upstream), {
   name: "hlsl",
 
   // In `[[vk::binding(0)]] cbuffer A { }` it isn't a type
@@ -192,4 +192,4 @@ module.exports = grammar(with_cpp_macros(upstream), {
     // `compile vs_2_0 vertex()`
     compile_expression: $ => seq("compile", field("profile", $.identifier), field("function", $.identifier), $.argument_list),
   },
-});
+}));

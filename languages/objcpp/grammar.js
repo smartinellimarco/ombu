@@ -1,6 +1,6 @@
 // inherits: _cpp,_objc
 
-module.exports = grammar(with_objc(with_cpp_macros(upstream)), {
+module.exports = with_last(grammar(with_objc(with_cpp_macros(upstream)), {
   name: "objcpp",
 
   conflicts: ($, original) => [
@@ -11,4 +11,4 @@ module.exports = grammar(with_objc(with_cpp_macros(upstream)), {
   ],
 
   rules: {},
-});
+}));

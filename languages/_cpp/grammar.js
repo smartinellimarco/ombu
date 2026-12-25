@@ -362,7 +362,12 @@ const without = (rule, names) => ({
 });
 
 const with_name = ($, rest) =>
-  prec.right(choice(rest, seq(field("name", $._class_name), optional(choice($.attribute_specifier, rest)))));
+  prec.right(
+    choice(
+      rest,
+      seq(field("name", choice($._class_name, $.macro_type_specifier)), optional(choice($.attribute_specifier, rest))),
+    ),
+  );
 
 const body_of_tag = ($, body) =>
   prec.right(

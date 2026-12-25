@@ -3,7 +3,7 @@
 
 const three = sign => token(prec(1, seq(sign, /\s*/, sign, /\s*/, sign)));
 
-module.exports = grammar(with_cpp_macros(upstream), {
+module.exports = with_last(grammar(with_cpp_macros(upstream), {
   name: "cuda",
 
   rules: {
@@ -46,4 +46,4 @@ module.exports = grammar(with_cpp_macros(upstream), {
     kernel_call_syntax: $ =>
       seq(alias(three("<"), "<<<"), $.expression, repeat(seq(",", $.expression)), alias(three(">"), ">>>")),
   },
-});
+}));

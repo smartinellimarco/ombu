@@ -11,7 +11,7 @@ const DIRECTIVES = ["if", "ifdef", "ifndef", "elif", "elifdef", "elifndef", "els
 
 const MACROS = [
   "_after_body", "_after_method", "_after_name", "_alone", "_as_declaration", "_as_enum", "_as_parameter",
-  "_as_type", "_before_method", "_before_name", "_before_parameter", "_before_pointer", "_before_tag",
+  "_as_type", "_before_initializer", "_before_method", "_before_name", "_before_parameter", "_before_pointer", "_before_tag",
   "_before_type", "_in_expression", "_in_if", "_in_list", "_in_method_type", "_in_parameters", "_in_type",
   "_with_block", "_with_body",
 ];
@@ -163,7 +163,7 @@ const with_macros_in_tag = () =>
       name,
       ($, original) => {
         const with_macros = insert_after(
-          with_macro_after_body($, original),
+          with_macro_after_body($, name === "enum_specifier" ? original : with_macro_as_name($, original)),
           it => ["enum", "struct", "union"].includes(it.value),
           repeat(alias($.macro_before_tag, $.macro_modifier)),
         );
@@ -172,6 +172,10 @@ const with_macros_in_tag = () =>
       },
     ]),
   );
+
+// `struct FOO(a, b) c;`
+const with_macro_as_name = ($, rule) =>
+  change_inside(rule, it => (it.name === "_type_identifier" ? choice(it, $.macro_type_specifier) : it));
 
 const with_macro_after_body = ($, rule) =>
   change_inside(rule, it => {
@@ -221,30 +225,229 @@ const with_macro_after = (name, declarator) => ({
     prec.right(seq($[declarator], repeat1(choice($.attribute_declaration, alias($.macro_after_name, $.macro_modifier))))),
 });
 
+// What the arguments of a macro can be and those of a function can't
+const only_of_macros = ($, is_cpp) => [
+  $.initializer_pair,
+  ...(is_cpp ? [alias($.version, $.number_literal)] : []),
+  repeat1($.field_designator),
+  "...",
+  "enum",
+  "struct",
+  "union",
+  ...SIGNS,
+];
+
 const arguments_of = ($, original, is_cpp) => {
   const argument = choice(
     original,
     // Nothing is an `_in_expression`: with it the scanner knows that `a(b) * c` can be one
     $._in_expression,
-    $.initializer_pair,
-    $.macro_declaration,
-    $.macro_words,
-    ...(is_cpp ? [alias($.version, $.number_literal)] : []),
     alias($.macro_arguments, $.argument_list),
     alias($.macro_if, $.if_statement),
-    repeat1($.field_designator),
+    $.macro_declaration,
+    $.macro_words,
     seq($._modifiers, choice("&", "&&")),
-    "...",
     "break",
     "continue",
-    "enum",
-    "struct",
-    "union",
-    ...SIGNS,
     seq("return", optional($.expression)),
+    // `FOO(a, {0})`
+    ...(is_cpp ? [] : [$.initializer_list]),
+    ...only_of_macros($, is_cpp),
   );
 
   return seq("(", optional(argument), repeat(seq(choice(",", ";"), optional(argument))), ")");
+};
+
+// What a macro stands for ends with no `;`, `do { ... } while (0)`, with no body, `for (a; b; c)`, or in the middle
+// of a block, `if (a) {`. It is the last thing of a text, so each of these has a rule for when it's there, with
+// what is left of it with no end.
+const LAST_DECLARATIONS = [
+  "_empty_declaration", "alias_declaration", "concept_definition", "declaration", "function_definition",
+  "linkage_specification", "namespace_alias_definition", "namespace_definition", "static_assert_declaration",
+  "template_declaration", "type_definition", "using_declaration",
+];
+const LAST_STATEMENTS = [
+  "break_statement", "co_return_statement", "co_yield_statement", "compound_statement", "continue_statement",
+  "do_statement", "for_range_loop", "for_statement", "goto_statement", "if_statement",
+  "labeled_statement", "return_statement", "switch_statement", "throw_statement", "while_statement",
+];
+// And these are only in others
+const LAST_INSIDE = [
+  "case_statement", "constructor_or_destructor_definition", "else_clause", "field_declaration",
+  "inline_method_definition", ...TAGS,
+];
+// And these end in the middle, with what is left of what they have
+const LAST_BLOCKS = {
+  compound_statement: $ => optional($._last_item),
+  declaration_list: $ => optional($._last_item),
+  enumerator_list: _ => blank(),
+  field_declaration_list: $ => optional($._last_field),
+};
+
+const can_be_empty = rule =>
+  rule.type === "BLANK" ||
+  rule.type === "REPEAT" ||
+  (rule.type === "CHOICE" && rule.members.some(can_be_empty)) ||
+  (rule.type === "SEQ" && rule.members.every(can_be_empty)) ||
+  (/^(FIELD|PREC.*)$/.test(rule.type) && can_be_empty(rule.content));
+
+// The rule of the last one of these
+const last_name = name => (name.startsWith("_") ? `_last${name}` : `last_${name}`);
+
+// The `{` that nothing closes has a name, for who asks
+const with_no_close = (rule, last) =>
+  rule.type === "SEQ"
+    ? seq(field("open", rule.members[0]), ...rule.members.slice(1, -1), last)
+    : { ...rule, content: with_no_close(rule.content, last) };
+
+// All the ways a rule has to end in a `;` or in one of `names`, with no end
+const with_no_end = ($, rule, names, rules) => {
+  const { type, name, value, content, members } = rule;
+  const inside = it => with_no_end($, it, names, rules);
+
+  if (type === "STRING" && value === ";") {
+    return [blank()];
+  }
+
+  if (type === "SYMBOL" && name === "statement") {
+    return [blank(), $._last_statement];
+  }
+
+  if (type === "SYMBOL" && name === "_non_case_statement") {
+    return [$._last_non_case_statement];
+  }
+
+  if (type === "SYMBOL" && names.includes(name)) {
+    return [name.startsWith("_") ? $[last_name(name)] : alias($[last_name(name)], $[name])];
+  }
+
+  // The ones that aren't in the tree, which can have themselves inside
+  if (type === "SYMBOL" && name in rules && (name.startsWith("_") || name === "type_specifier")) {
+    const { [name]: hidden, ...others } = rules;
+
+    return with_no_end($, hidden, names, others);
+  }
+
+  if (type === "ALIAS") {
+    return inside(content).map(it => ({ ...rule, content: it }));
+  }
+
+  // With nothing where it can have nothing it is the whole one
+  if (type === "CHOICE") {
+    return members.flatMap(inside).filter(it => it.type !== "BLANK" || !can_be_empty(rule));
+  }
+
+  if (type === "REPEAT") {
+    return inside(content).filter(it => it.type !== "BLANK").map(it => seq(rule, it));
+  }
+
+  if (/^(FIELD|PREC.*)$/.test(type)) {
+    return inside(content).map(it => (it.type === "BLANK" ? it : { ...rule, content: it }));
+  }
+
+  if (type !== "SEQ" || members.length === 0) {
+    return [];
+  }
+
+  const before = members.slice(0, -1);
+
+  const here = inside(members.at(-1)).map(it => seq(...before, it));
+  const is_end = members.at(-1).value === ";";
+
+  return is_end || can_be_empty(members.at(-1)) ? [...here, ...inside(seq(...before))] : here;
+};
+
+// It goes over a whole grammar, when nothing is left to change in it
+const with_last = made => {
+  const { rules } = made.grammar;
+  const outside = [...LAST_DECLARATIONS, ...LAST_STATEMENTS].filter(name => name in rules);
+  const names = [...outside, ...[...LAST_INSIDE, ...Object.keys(LAST_BLOCKS)].filter(name => name in rules)];
+  const last = ($, among) => among.flatMap(name => with_no_end($, $[name], names, rules));
+  const last_of = name => $ =>
+    name in LAST_BLOCKS
+      ? with_no_close(rules[name], LAST_BLOCKS[name]($))
+      : choice(...with_no_end($, rules[name], names, rules));
+
+  const is_cpp = "class_specifier" in made.grammar.rules;
+
+  return grammar(made, {
+    name: made.grammar.name,
+
+    // What can be the start of a declaration can be the start of the last one
+    conflicts: ($, original) => [
+      ...original,
+      ...original
+        .map(them => [them, them.filter(it => outside.includes(it.name)).map(it => $[last_name(it.name)])])
+        .filter(([, last_ones]) => last_ones.length > 0)
+        .flatMap(([them, last_ones]) => [[...them, ...last_ones], [...them, ...last_ones, $._last]]),
+      [$.comma_expression, $._last_arguments],
+      [$.enum_specifier, $.last_enum_specifier],
+      [$.parameter_list, $.parenthesized_expression],
+      [$._declaration_specifiers, $.type_descriptor],
+      [$.init_declarator, $.parameter_declaration],
+      [$.type_specifier, $.untyped_declarator],
+      [$.declaration, $.type_specifier, $.last_declaration],
+      [$.expression, $.macro_arguments, $.macro_declaration],
+      [$._last, $.last_declaration],
+      [$.initializer_pair, $._last_non_case_statement],
+      [$.type_specifier, $.last_declaration],
+      [$.parameter_declaration, $.last_declaration],
+      [$.declaration, $.parameter_declaration, $.last_declaration],
+      [$._declaration_specifiers, $._last_empty_declaration],
+      [$.initializer_pair, $.macro_arguments],
+      [$.initializer_pair, $._last_arguments],
+      [$.comma_expression, $.initializer_list],
+      [$.comma_expression, $.initializer_pair],
+      [$.compound_statement, $.initializer_list],
+      ...(is_cpp ? [[$.parameter_list, $._fold_operator]] : []),
+    ],
+
+    rules: {
+      translation_unit: ($, original) =>
+        // `} while (0)`, with its `do {` in another macro
+        "_last" in made.grammar.rules ? original : seq(repeat(choice("}", "else")), original, optional($._last)),
+
+      _last: $ =>
+        choice(
+          $._last_item,
+          $._last_arguments,
+          $._modifiers,
+          "asm",
+          "try",
+          seq("=", choice("default", "delete"), ";"),
+          // `= 1`, `&& a`: what goes after a value
+          seq(choice("=", "&&", "||"), $.expression),
+        ),
+      _last_item: $ => choice($._last_statement, ...last($, names.filter(it => LAST_DECLARATIONS.includes(it)))),
+      _last_field: $ => choice(...last($, ["_field_declaration_list_item"]).filter(it => it.type !== "BLANK")),
+      // What a macro stands for can be what goes in a list: `{ .a = 1 }`, `.a = 1, .b = 2`, `, int a`, `<`
+      _last_arguments: $ => {
+        const alone = choice(
+          $.initializer_list,
+          $.parameter_declaration,
+          $.parameter_list,
+          alias($.last_cast, $.parenthesized_expression),
+          ...only_of_macros($, is_cpp),
+        );
+        const argument = choice($.expression, alone);
+
+        return prec.dynamic(-1, choice(alone, seq(optional(argument), repeat1(seq(",", optional(argument))))));
+      },
+      // `(int *)`
+      last_cast: $ => seq("(", $.type_descriptor, ")"),
+      _last_statement: $ => choice($._last_non_case_statement, ...last($, ["case_statement"])),
+      _last_non_case_statement: $ =>
+        choice(
+          $.expression,
+          $.comma_expression,
+          alias($.open_do, $.do_statement),
+          ...last($, names.filter(it => LAST_STATEMENTS.includes(it))),
+        ),
+      // `do {`, with its `while` in another macro
+      open_do: $ => seq("do", field("body", optional($._last_statement))),
+      ...Object.fromEntries(names.map(name => [last_name(name), last_of(name)])),
+    },
+  });
 };
 
 function with_macros(upstream) {
@@ -272,6 +475,7 @@ function with_macros(upstream) {
         $._loose_directive,
         $._rest_start,
         $._rest_end,
+        $._string_of,
         $._recovering,
         ...original,
       ],
@@ -365,19 +569,19 @@ function with_macros(upstream) {
         _declaration_specifiers: $ =>
           prec.right(seq(optional($._modifiers), field("type", $.type_specifier), optional($._modifiers_after))),
 
-        // `int a __attribute__((b)), c;`, `static FOO(a, b) = 1;`, `FOO(a) = { 1 };`, `static FOO(a)`, `auto a = 1;`
+        // `int a __attribute__((b)), __attribute__((c)) d;`, `static FOO(a, b) = 1;`, `FOO(a) = { 1 };`,
+        // `static FOO(a)`, `auto a = 1;`
         declaration: ($, original) =>
           choice(
-            insert_after(
+            [it => it.members?.[0].name === "gnu_asm_expression", it => it.value === ","].reduce(
+              (rule, is_it) => insert_after(rule, is_it, repeat($.attribute_specifier)),
               original,
-              it => it.members?.[0].name === "gnu_asm_expression",
-              repeat($.attribute_specifier),
             ),
             prec.right(
               seq(
                 optional($._modifiers),
                 field("declarator", alias($.macro_as_declaration, $.call_expression)),
-                repeat(alias($.macro_after_name, $.macro_modifier)),
+                repeat(choice($.attribute_specifier, alias($.macro_after_name, $.macro_modifier))),
                 optional(
                   choice(seq("=", field("value", choice($.initializer_list, $.expression)), ";"), ";"),
                 ),
@@ -419,6 +623,10 @@ function with_macros(upstream) {
         if_statement: ($, original) =>
           insert_after(original, it => it.value === "if", optional(alias($.macro_in_if, $.macro_modifier))),
         macro_in_if: $ => field("name", alias($._in_if, $.identifier)),
+
+        // `switch (a) case 0: b();`
+        switch_statement: ($, original) =>
+          change_inside(original, it => (it.name === "compound_statement" ? choice(it, $.case_statement) : it)),
 
         // `goto *a[1];`
         goto_statement: ($, original) => choice(original, seq("goto", $.pointer_expression, ";")),
@@ -472,6 +680,13 @@ function with_macros(upstream) {
         // The grammar of C++ has one rule for `class`, `struct` and `union`
         ...(!is_cpp && with_macros_in_tag()),
 
+        // `a() : FOO(1) b(2) {`
+        ...(is_cpp && {
+          field_initializer: ($, original) =>
+            seq(repeat(alias($.macro_before_initializer, $.macro_modifier)), original),
+          macro_before_initializer: $ => macro($, $._before_initializer),
+        }),
+
         // `enum { A FOO = 1, FOO(b) FOO(c) }`
         enumerator_list: $ =>
           with_loose_directives(
@@ -508,12 +723,6 @@ function with_macros(upstream) {
             seq(field("macro", alias($.macro_with_body, $.call_expression)), field("body", $.statement)),
           ),
         macro_with_body: $ => call_of_macro($, $._with_body),
-
-        // What a macro stands for, `#define A (b + 1)`, is read as a program too
-        translation_unit: ($, original) =>
-          seq(original, optional(choice($.expression, alias($.prototype, $.declaration)))),
-        // `int a(int b)`, as the documentation of one says it
-        prototype: $ => seq($._declaration_specifiers, field("declarator", $._declarator)),
 
         // `TEST("a") { ... }`, `TEST("a") FOO { ... }`, out of a function
         _top_level_item: ($, original) => choice(original, $.macro_definition),
@@ -588,22 +797,39 @@ function with_macros(upstream) {
           );
         },
 
-        // What a macro is goes on over its comments, and to where its last line ends
-        preproc_arg: _ =>
-          token(
+        // What a macro is goes on over its comments, and to where its last line ends. A `\` with nothing below isn't
+        // of it: what comes after the last token of a text can't be one. At the end of a file there is a `\x00`.
+        preproc_arg: _ => {
+          const pieces = [
+            /\\[^\r\n]/,
+            /\/[^*\/\\\n]/,
+            /\/\*([^*]|\*+[^*\/])*\*+\//,
+            /"([^"\\\n]|\\(.|\r?\n))*"/,
+          ];
+
+          return token(
             seq(
               /[^\s\/\\]/,
               repeat(
                 choice(
                   /[^\/\\\n]/,
-                  /\\(.|\r?\n)/,
-                  /\/[^*\/\\\n]/,
-                  /\/\*([^*]|\*+[^*\/])*\*+\//,
-                  /"([^"\\\n]|\\(.|\r?\n))*"/,
+                  ...pieces,
+                  seq(/(\\\r?\n[ \t\r]*)+/, choice(/[^\s\/\\\x00]/, ...pieces)),
                 ),
               ),
             ),
-          ),
+          );
+        },
+
+        // What a macro stands for makes names of pieces: `a##b`, `a ## b` and, after a comma, `##__VA_ARGS__`
+        identifier: (_, original) => {
+          const paste = /([ \t]|\\\r?\n)*##([ \t]|\\\r?\n)*/;
+
+          return token(seq(optional(/##[ \t]*/), original, repeat(seq(paste, /[\p{XID_Continue}$]+/u))));
+        },
+
+        // And `#a` is the string of `a`
+        string_literal: ($, original) => choice(original, $._string_of),
 
         // `#define A(b, c...)`, but not `#define A (b)`
         preproc_params: $ => {
@@ -626,11 +852,20 @@ function with_macros(upstream) {
         ...(is_cpp && { version: _ => /\d+\.\d+\.\d+/ }),
 
         // https://port70.net/~nsz/c/c11/n1570.html#6.4.8, but in C++ the end of one can be of the program
-        ...(!is_cpp && { number_literal: _ => token(/\.?[0-9]([eEpP][+-]|'?[0-9a-zA-Z_.])*/) }),
+        number_literal: (_, original) =>
+          token(
+            is_cpp
+              ? choice(original.content, /[0-9][\w.]*(##[\w.]+)+/)
+              : /\.?[0-9]([eEpP][+-]|'?[0-9a-zA-Z_.]|##)*/,
+          ),
 
         // `asm(FOO : "a"(b))`
         gnu_asm_expression: ($, original) =>
-          change_inside(original, it => (it.name === "assembly_code" ? field(it.name, choice(it.content, $.identifier)) : it)),
+          change_inside(original, it =>
+            it.name === "assembly_code"
+              ? field(it.name, choice(it.content, $.call_expression, $.identifier))
+              : it,
+          ),
 
         alignof_expression: ($, original) =>
           change_inside(original, it => (it.name === "type" ? choice(it, field("value", $.expression)) : it)),

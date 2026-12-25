@@ -16,6 +16,7 @@ enum {
     AS_ENUM,
     AS_PARAMETER,
     AS_TYPE,
+    BEFORE_INITIALIZER,
     BEFORE_METHOD,
     BEFORE_NAME,
     BEFORE_PARAMETER,
@@ -51,6 +52,7 @@ enum {
     REST_START,
     REST_END,
 
+    STRING_OF,
     RECOVERING,
     C_TOKENS,
 };
@@ -189,7 +191,8 @@ static Word read_word(TSLexer *lexer) {
     Word word = {.length = 0, .capitals = false};
     bool small = false;
 
-    while (starts_word(lexer->lookahead) || is_digit(lexer->lookahead)) {
+    // `a##b` is a word too
+    while (starts_word(lexer->lookahead) || is_digit(lexer->lookahead) || (word.length > 0 && lexer->lookahead == '#')) {
         int32_t c = lexer->lookahead;
 
         if (c >= 'a' && c <= 'z') {
@@ -1050,6 +1053,22 @@ static int over_a_call(TSLexer *lexer, const bool *valid) {
 
     int lines = skip_blanks(lexer);
 
+    // `foo(a) bar(b)` and no more, in what a macro stands for
+    while (lines == 0 && starts_word(lexer->lookahead)) {
+        read_word(lexer);
+        lines = skip_blanks(lexer);
+
+        if (lexer->lookahead != '(' || !skip_brackets(lexer)) {
+            return -1;
+        }
+
+        lines = skip_blanks(lexer);
+    }
+
+    if (lexer->eof(lexer)) {
+        return valid[ALONE] ? ALONE : -1;
+    }
+
     // `scoped_guard(a)` over `scoped_guard(b) {`
     if (!valid[WITH_BLOCK]) {
         return lexer->lookahead == '{' && valid[WITH_BODY] ? WITH_BODY : -1;
@@ -1145,11 +1164,15 @@ static int at_start(TSLexer *lexer, const bool *valid, const Word *macro, bool a
         return starts_method(lexer) ? alone : -1;
     }
 
-    // `{ a(); FOO }`
-    bool is_last = lexer->lookahead == '}' && macro->capitals && valid[WITH_BODY];
+    // `{ a(); FOO }`, and `struct { foo }`
+    bool is_last = lexer->lookahead == '}' && (is_item ? macro->capitals && valid[WITH_BODY] : valid[ALONE]);
 
-    if (is_last || (is_end(lexer) && lines > 0)) {
-        return macro->capitals || (arguments && is_item) ? alone : -1;
+    if (is_last) {
+        return alone;
+    }
+
+    if ((is_end(lexer) && lines > 0) || (lexer->eof(lexer) && !valid[ALONE])) {
+        return is_like_macro(macro) || (arguments && is_item) ? alone : -1;
     }
 
     // `FOO(1)` over `[[a]] int b()`, and over `[a b]` in a function
@@ -1203,14 +1226,15 @@ static int at_start(TSLexer *lexer, const bool *valid, const Word *macro, bool a
         return lines == 0 || goes_on_as_function(lexer) ? AS_TYPE : over_a_call(lexer, valid);
     }
 
-    // `FOO(a) b;`
-    if (arguments && valid[AS_TYPE] && !valid[IN_EXPRESSION] && follows == SOMETHING &&
-        is_one_of(lexer, valid[WITH_BODY] ? ";,[" : ";,[=)") && (macro->capitals || !valid[WITH_BODY])) {
-        return AS_TYPE;
-    }
-
     if (arguments && is_below) {
         return WITH_BODY;
+    }
+
+    // `FOO(a) b;`
+    if (arguments && valid[AS_TYPE] && !valid[IN_EXPRESSION] && follows == SOMETHING &&
+        (is_one_of(lexer, valid[WITH_BODY] ? ";,[" : ";,[=)") || (lexer->eof(lexer) && !valid[ALONE])) &&
+        (macro->capitals || !valid[WITH_BODY])) {
+        return AS_TYPE;
     }
 
     if (follows == AN_ELSE) {
@@ -1218,10 +1242,10 @@ static int at_start(TSLexer *lexer, const bool *valid, const Word *macro, bool a
     }
 
     if (macro->capitals && (follows == AN_ITEM || (follows == A_MACRO && (arguments || lines > 0)))) {
-        return ALONE;
+        return alone;
     }
 
-    if (arguments && lines == 0) {
+    if (arguments && lines == 0 && valid[WITH_BODY]) {
         return WITH_BODY;
     }
 
@@ -1230,7 +1254,7 @@ static int at_start(TSLexer *lexer, const bool *valid, const Word *macro, bool a
     }
 
     // Out of a function `FOO(a)` can be the type of what is below
-    return lines > 0 && (valid[WITH_BODY] || (arguments && follows != A_CALL)) ? ALONE : -1;
+    return lines > 0 && (valid[WITH_BODY] || (arguments && follows != A_CALL)) ? alone : -1;
 }
 
 // `{ FOO(a) FOO(b) 1 }`, `{ FOO BAR }`, but in `enum { A FOO }` it's the second one that is a macro
@@ -1284,7 +1308,9 @@ static bool goes_before_parameter(TSLexer *lexer) {
 }
 
 static bool scan_macro(TSLexer *lexer, const bool *valid) {
-    uint32_t column = valid[WITH_BODY] ? lexer->get_column(lexer) : 0;
+    uint32_t column = valid[WITH_BODY] || valid[AFTER_NAME] ? lexer->get_column(lexer) : 0;
+    // `FOO(a)` in the first column, below a `static FOO(b)`
+    bool is_new = valid[AFTER_NAME] && valid[ALONE] && column == 0;
     Word macro = read_word(lexer);
 
     if (is_keyword(&macro)) {
@@ -1300,6 +1326,12 @@ static bool scan_macro(TSLexer *lexer, const bool *valid) {
     }
 
     int lines = skip_blanks(lexer);
+
+    // `FOO ## a`, `FOO #a`
+    if (lines == 0 && lexer->lookahead == '#') {
+        return false;
+    }
+
     // The first letter of what it has
     int32_t first = 0;
     bool arguments = lines == 0 && lexer->lookahead == '(';
@@ -1372,6 +1404,12 @@ static bool scan_macro(TSLexer *lexer, const bool *valid) {
         return is_like_macro(&macro) && name.length > 0 && !is_like_macro(&name);
     }
 
+    // `a() : FOO(1) b(2) {`
+    if (valid[BEFORE_INITIALIZER]) {
+        lexer->result_symbol = BEFORE_INITIALIZER;
+        return is_like_macro(&macro) && starts_word(lexer->lookahead);
+    }
+
     if (valid[BEFORE_PARAMETER]) {
         lexer->result_symbol = BEFORE_PARAMETER;
         return is_like_macro(&macro) && goes_before_parameter(lexer);
@@ -1383,14 +1421,19 @@ static bool scan_macro(TSLexer *lexer, const bool *valid) {
     }
 
     // Where `a` can be a type too, `a b` is a declaration
-    if (valid[AFTER_NAME] && !(valid[BEFORE_NAME] && !arguments && (is_one_of(lexer, ",=") || !is_like_macro(&macro)))) {
+    bool is_name = valid[BEFORE_NAME] && !arguments && (is_one_of(lexer, ",=") || !is_like_macro(&macro));
+
+    if (valid[AFTER_NAME] && !(is_new && arguments) && !is_name) {
         lexer->result_symbol = AFTER_NAME;
         return goes_after_name(lexer, &macro, arguments);
     }
 
     if (valid[BEFORE_TAG]) {
-        lexer->result_symbol = BEFORE_TAG;
-        return goes_before_tag(lexer, &macro, arguments);
+        bool is_before = goes_before_tag(lexer, &macro, arguments);
+
+        // `struct FOO(a, b) c;`, but `struct a (*b)(int c);`
+        lexer->result_symbol = is_before ? BEFORE_TAG : AS_TYPE;
+        return is_before || (arguments && first != '*' && first != '&' && valid[AS_TYPE]);
     }
 
     if (valid[BEFORE_NAME] && !valid[BEFORE_TYPE]) {
@@ -1463,9 +1506,32 @@ static bool scan_attribute_start(TSLexer *lexer) {
     return is_one_of(lexer, "](,:");
 }
 
+// `#a`, in what a macro stands for
+static bool scan_string_of(TSLexer *lexer) {
+    next(lexer);
+
+    while (is_one_of(lexer, " \t")) {
+        next(lexer);
+    }
+
+    Word word = read_word(lexer);
+
+    lexer->mark_end(lexer);
+    lexer->result_symbol = STRING_OF;
+
+    return word.length > 0;
+}
+
 static bool scan_line_end(TSLexer *lexer) {
-    while (lexer->lookahead == ' ' || lexer->lookahead == '\t' || lexer->lookahead == '\r') {
+    // A `\` with nothing below doesn't go on
+    while (is_one_of(lexer, " \t\r\\")) {
+        bool goes_on = lexer->lookahead == '\\';
+
         lexer->advance(lexer, true);
+
+        if (goes_on && is_one_of(lexer, "\r\n")) {
+            lexer->advance(lexer, true);
+        }
     }
 
     if (lexer->lookahead != '\n' && !lexer->eof(lexer)) {
@@ -1492,10 +1558,25 @@ static bool scan_c(Conditionals *conditionals, TSLexer *lexer, const bool *valid
     bool starts_line = false;
     uint32_t blanks = 0;
 
-    while (is_one_of(lexer, " \t\r\n\f\v")) {
+    while (is_one_of(lexer, " \t\r\n\f\v\\")) {
+        // `\` and a line end: what is below goes on with the line
+        bool goes_on = lexer->lookahead == '\\';
+
         starts_line = starts_line || lexer->lookahead == '\n';
         blanks++;
         lexer->advance(lexer, true);
+
+        if (goes_on && lexer->lookahead == '\r') {
+            lexer->advance(lexer, true);
+        }
+
+        if (goes_on && lexer->lookahead != '\n') {
+            return false;
+        }
+
+        if (goes_on) {
+            lexer->advance(lexer, true);
+        }
     }
 
     // In `"#"` it isn't a directive
@@ -1503,7 +1584,11 @@ static bool scan_c(Conditionals *conditionals, TSLexer *lexer, const bool *valid
         bool is_first = starts_line || lexer->get_column(lexer) == blanks ||
                         (conditionals->depth > 0 && conditionals->open[conditionals->depth - 1] == REST_STARTS);
 
-        return is_first && scan_directive(conditionals, lexer, valid);
+        if (is_first) {
+            return scan_directive(conditionals, lexer, valid);
+        }
+
+        return valid[STRING_OF] && !valid[RECOVERING] && scan_string_of(lexer);
     }
 
     if (valid[ATTRIBUTE_START] && !valid[RECOVERING] && lexer->lookahead == '[') {

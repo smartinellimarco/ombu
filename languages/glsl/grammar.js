@@ -12,7 +12,7 @@ const EXTENSION_STORAGES = [
   "callableData", "callableDataIn", "hitAttribute", "rayPayload", "rayPayloadIn", "shaderRecord", "taskPayloadShared",
 ].flatMap(it => [`${it}EXT`, `${it}NV`]);
 
-module.exports = grammar(with_macros(upstream), {
+module.exports = with_last(grammar(with_macros(upstream), {
   name: "glsl",
 
   conflicts: ($, original) => [
@@ -101,4 +101,4 @@ module.exports = grammar(with_macros(upstream), {
         ),
       ),
   },
-});
+}));

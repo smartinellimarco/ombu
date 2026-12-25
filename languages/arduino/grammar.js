@@ -1,7 +1,7 @@
 // inherits: _cpp
 // https://docs.arduino.cc/language-reference/
 
-module.exports = grammar(with_cpp_macros(upstream), {
+module.exports = with_last(grammar(with_cpp_macros(upstream), {
   name: "arduino",
 
   rules: {
@@ -12,4 +12,4 @@ module.exports = grammar(with_cpp_macros(upstream), {
     // `B0101`
     number_literal: (_, original) => choice(original, /B[01]{1,8}/),
   },
-});
+}));

@@ -1,7 +1,7 @@
 // inherits: _c
 // https://bricxcc.sourceforge.net/nqc/doc/NQC_Guide.pdf
 
-module.exports = grammar(with_macros(upstream), {
+module.exports = with_last(grammar(with_macros(upstream), {
   name: "nqc",
 
   rules: {
@@ -42,4 +42,4 @@ module.exports = grammar(with_macros(upstream), {
     start_statement: $ => seq("start", field("task", $.identifier), ";"),
     stop_statement: $ => seq("stop", field("task", $.identifier), ";"),
   },
-});
+}));

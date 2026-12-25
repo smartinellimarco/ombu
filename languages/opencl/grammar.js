@@ -10,7 +10,7 @@ const OTHERS = [
 
 const both = (...names) => choice(...names.flatMap(it => [it, `__${it}`]));
 
-module.exports = grammar(with_macros(upstream), {
+module.exports = with_last(grammar(with_macros(upstream), {
   name: "opencl",
 
   rules: {
@@ -42,4 +42,4 @@ module.exports = grammar(with_macros(upstream), {
         it.name === "path" ? choice(it, field("path", alias(/[a-zA-Z_]\w*\([^)\n]*\/[^)\n]*\)/, $.system_lib_string))) : it,
       ),
   },
-});
+}));

@@ -3,7 +3,6 @@
 [
   (argument_list)
   (case_statement)
-  (declaration_list)
   (enumerator_list)
   (expression_statement)
   (field_declaration_list)
@@ -18,8 +17,10 @@
 ((compound_statement) @indent
   (#not-has-parent? @indent "switch_statement"))
 
+; What is in a `namespace` or in an `extern "C"` stays at its level
 ((_
   "}" @outdent) @_block
+  (#not-kind-eq? @_block "declaration_list")
   (#not-has-parent? @_block "switch_statement"))
 
 [
@@ -92,6 +93,23 @@
 ] @align
   (#same-line? @align @anchor))
 
+((for_statement
+  "(" @anchor
+  .
+  _ @_first
+  [
+    condition: (_)
+    update: (_)
+  ] @align)
+  (#same-line? @anchor @_first)
+  (#not-same-line? @anchor @align)
+  (#offset! @anchor 0 1 0 1))
+
+((comma_expression
+  left: (_) @anchor
+  right: (_) @align)
+  (#not-same-line? @anchor @align))
+
 (declaration
   type: (_)
   .
@@ -148,14 +166,32 @@
 
 ; A macro of several lines
 ([
-  (preproc_def
-    value: (preproc_arg) @_value)
-  (preproc_function_def
-    value: (preproc_arg) @_value)
+  (preproc_def)
+  (preproc_function_def)
 ] @indent.always
-  (#match? @_value "\\\\\r?\n"))
+  (#match? @indent.always "\\\\\r?\n"))
 
 ; What is left open
+((_
+  open: _ @_open) @extend
+  (#not-eq? @_open ""))
+
+([
+  (do_statement
+    "do" @indent @extend .)
+  (else_clause
+    "else" @indent @extend .)
+  (for_statement
+    ")" @indent @extend .)
+  (if_statement
+    condition: (_
+      ")" @indent @extend) .)
+  (while_statement
+    condition: (_
+      ")" @indent @extend) .)
+]
+  (#not-eq? @extend ""))
+
 (ERROR
   [
     "if"
@@ -191,6 +227,14 @@
   (_) @anchor
   (#same-line? @opener @anchor)) @align @extend
 
+((ERROR
+  "for"
+  .
+  "(" @opener @anchor
+  .
+  ";") @align @extend
+  (#offset! @anchor 0 1 0 1))
+
 (ERROR
   (_) @opener @anchor
   .
@@ -223,9 +267,3 @@
   (preproc_rest)
   (string_literal)
 ] @opaque
-
-; A `\` at the end of the text leaves nothing to read after it
-((ERROR
-  "#define" @anchor
-  (ERROR) @indent @extend .)
-  (#match? @extend "^\\s*$"))

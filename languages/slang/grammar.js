@@ -10,7 +10,7 @@ const size_with_layout = ($, word) =>
 
 const tokens_of_c = module.exports.grammar.rules._preproc_token.content.members;
 
-module.exports = grammar(module.exports, {
+module.exports = with_last(grammar(module.exports, {
   name: "slang",
 
   // In `struct A { } extern struct B { }` the second one isn't a name
@@ -23,9 +23,12 @@ module.exports = grammar(module.exports, {
 
   conflicts: ($, original) => [
     ...original,
+    [$._declaration_specifiers, $.type_descriptor, $.arrow_parameter],
     [$.effect_annotations, $.effect_annotation, $.generic_parameter],
     [$.expression, $.layout_specification],
+    [$._declaration_specifiers, $._mark],
     [$._declaration_specifiers, $.expression],
+    [$._declaration_specifiers, $.expression, $.arrow_parameter],
     [$._declarator, $.arrow_parameter],
     [$._mark, $.arrow_parameter],
     [$.expression, $.array_type_specifier],
@@ -47,9 +50,11 @@ module.exports = grammar(module.exports, {
     [$.type_specifier, $.array_type_specifier],
     [$.type_specifier, $.nested_type],
     [$.declaration, $.type_specifier, $._type_alone],
+    [$.last_declaration, $.type_specifier, $._type_alone],
     [$._declarator, $.macro_words, $.arrow_parameter],
     [$._declarator, $.type_specifier, $.array_type_specifier],
     [$.argument_list, $.macro_declaration, $._mark],
+    [$.macro_arguments, $.macro_declaration, $._mark, $.arrow_parameter],
     [$.declaration, $._declaration_specifiers, $._mark],
     [$.declaration, $._declaration_specifiers, $.expression],
     [$.expression, $.argument_list, $.macro_declaration],
@@ -219,7 +224,7 @@ module.exports = grammar(module.exports, {
       ),
 
     // `enum A : int, B`
-    _enum_base_clause: ($, original) => prec.left(seq(original, repeat(seq(",", $._class_name)))),
+    _enum_base_clause: ($, original) => prec.right(seq(original, repeat(seq(",", $._class_name)))),
 
     // `uint[4] a`
     array_type_specifier: $ =>
@@ -561,4 +566,4 @@ module.exports = grammar(module.exports, {
     // `__intrinsic_asm "a", b;`
     intrinsic_statement: $ => seq("__intrinsic_asm", several($.expression), ";"),
   },
-});
+}));

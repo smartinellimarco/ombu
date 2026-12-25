@@ -35,6 +35,10 @@
   (subscript_range_designator)
 ] @rainbow.scope
 
+; What a macro stands for can close what another one opened
+(translation_unit
+  "}") @rainbow.scope
+
 [
   "(" ")"
   "{" "}"

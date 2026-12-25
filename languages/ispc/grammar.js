@@ -9,7 +9,7 @@ const OPERATORS = [
 
 const listed = rule => seq(rule, repeat(seq(",", rule)));
 
-module.exports = grammar(with_macros(upstream), {
+module.exports = with_last(grammar(with_macros(upstream), {
   name: "ispc",
 
   externals: ($, original) => [...original, $._start_of_range],
@@ -167,4 +167,4 @@ module.exports = grammar(with_macros(upstream), {
         alias(token(prec(1, ">")), ">"),
       ),
   },
-});
+}));

@@ -2,7 +2,7 @@ files = [
     "*.c", "*.cats", "*.idc", "*.h.in", "*.h.cmake", "*.xpm", "*.xbm",
     { glob = "*.pm", contains = '/\* XPM \*/' },
     # One with nothing yet is of C++, which reads what C has
-    { glob = "*.h", contains = '[;#]', lacks = '(?m)^\s*((class|namespace|friend|virtual|explicit)\s+\w+[^;,.]*[<({:]|template\s*<|using\s+[\w:]+\s*[=;]|using\s+namespace\b|(public|private|protected)\s*:)|\bstd::\w|#include\s*<\w+>|\b(noexcept|static_cast)\b|\boperator\s*(\W{1,3}|bool|delete|new)\s*\(|\bconst\s+[\w:]+\s*&\s*\w' },
+    { glob = "*.h", contains = '[;#]', lacks = '(?m)^\s*((class|namespace|friend|virtual|explicit)\s+\w+[^;,.]*[<({:]|template\s*<|using\s+[\w:]+\s*[=;]|using\s+namespace\b|(public|private|protected)\s*:)|\bstd::\w|(?m)(^|[\s(!])::\w+::\w|#include\s*<\w+>|\b(noexcept|static_cast)\b|\boperator\s*(\W{1,3}|bool|delete|new)\s*\(|\bconst\s+[\w:]+\s*&\s*\w' },
 ]
 after = ["objc"]
 shebangs = ["tcc"]
