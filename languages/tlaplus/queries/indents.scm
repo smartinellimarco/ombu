@@ -363,10 +363,18 @@
   (_) @anchor
   "," .) @align @extend
 
-((identifier_ref)
-  .
+[
+  (_
+    (identifier_ref) @_name
+    .
+    (ERROR
+      "(" @opener @anchor) @align @indent.always @extend)
   (ERROR
-    "(" @opener @anchor) @align @indent.always @extend)
+    (identifier_ref) @_name
+    .
+    (ERROR
+      "(" @opener @anchor) @align @indent.always @extend)
+]
 
 (ERROR
   [
@@ -382,8 +390,17 @@
 (qed_step
   "QED" @extend .)
 
-((_
-  (identifier_ref) .)
-  .
+[
+  (_
+    (_
+      (identifier_ref) @_name .)
+    .
+    (ERROR
+      "(" @opener @anchor) @align @indent.always @extend)
   (ERROR
-    "(" @opener @anchor) @align @indent.always @extend)
+    (_
+      (identifier_ref) @_name .)
+    .
+    (ERROR
+      "(" @opener @anchor) @align @indent.always @extend)
+]

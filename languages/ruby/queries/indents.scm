@@ -171,12 +171,22 @@
 
 ; f a,
 ;   b
-((call
-  (argument_list) @anchor)
-  .
+[
+  (_
+    (call
+      (argument_list) @anchor)
+    .
+    (ERROR
+      ","
+      .) @align @extend)
   (ERROR
-    ","
-    .) @align @extend)
+    (call
+      (argument_list) @anchor)
+    .
+    (ERROR
+      ","
+      .) @align @extend)
+]
 
 ((ERROR
   "elsif" @_before

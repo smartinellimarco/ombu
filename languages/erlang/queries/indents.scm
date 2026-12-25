@@ -75,12 +75,22 @@
     "when"
   ] @indent @extend)
 
-((_) @anchor
-  .
-  (ERROR
+[
+  (_
+    (_) @anchor
     .
-    ","
-    .) @indent @extend)
+    (ERROR
+      .
+      ","
+      .) @indent @extend)
+  (ERROR
+    (_) @anchor
+    .
+    (ERROR
+      .
+      ","
+      .) @indent @extend)
+]
 
 [
   (comment)

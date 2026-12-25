@@ -75,8 +75,8 @@ pub fn queries(tests: &Tests, language: &str) -> Result<Vec<String>> {
             wrong.push(format!("{language}: {kind} is no kind of query"));
         }
 
-        for step in steps::steps(library, &query)? {
-            wrong.push(format!("{language}/{kind}: {step} is before a step in an error, and has no capture"));
+        for said in steps::steps(library, &query)? {
+            wrong.push(format!("{language}/{kind}: {said}"));
         }
 
         for said in query.split("#set! injection.language \"").skip(1) {
