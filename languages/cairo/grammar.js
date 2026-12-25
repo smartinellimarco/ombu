@@ -8,12 +8,35 @@ const repetition = rule => seq("$", "(", repeat(rule), ")", optional(","), choic
 
 const suffix = /_([ui](8|16|32|64|128)|usize|u256|felt252)/;
 
+const change_names = (rule, change) => {
+  const { content, members, name, type } = rule;
+
+  return type === "FIELD" && name === "name"
+    ? { ...rule, content: change(content) }
+    : {
+        ...rule,
+        ...(content && { content: change_names(content, change) }),
+        ...(members && { members: members.map(it => change_names(it, change)) }),
+      };
+};
+
+// fn $name() {}
+const with_variable_as_name = names =>
+  Object.fromEntries(
+    names.map(name => [name, ($, original) => change_names(original, it => choice(it, $.metavariable))]),
+  );
+
 module.exports = grammar(upstream, {
   name: "cairo",
 
   word: $ => $.identifier,
 
   rules: {
+    // The last expression needs no `;`, as the one of a block: what a macro has is just that.
+    // expose!(let a = 1;)
+    source_file: ($, original) => seq(original, optional(choice($.expression, alias($.block_of_macro, $.block)))),
+    block_of_macro: $ => seq("(", repeat1($.let_declaration), ")"),
+
     _declaration_statement: ($, original) => choice(original, $.macro_definition),
 
     // let Some(x) = next() else { return; };
@@ -26,6 +49,13 @@ module.exports = grammar(upstream, {
         optional(seq("=", field("value", $.expression), optional(seq("else", field("alternative", $.block))))),
         ";",
       ),
+
+    ...with_variable_as_name([
+      "const_item", "enum_item", "field_declaration", "function", "mod_item", "struct_item", "trait_item", "type_item",
+    ]),
+
+    impl_item: ($, original) =>
+      seq(...original.members.map(it => (it.name === "identifier" ? choice(it, $.metavariable) : it))),
 
     // if x && let Some(y) = z && y > 0 {}
     _condition: ($, original) => choice(original, $.let_chain),
