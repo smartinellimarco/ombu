@@ -59,4 +59,7 @@
   .
   (tag_name)) @indent @extend
 
+(ERROR
+  "<%=" @opener) @indent @extend
+
 (comment) @opaque

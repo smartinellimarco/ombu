@@ -22,6 +22,30 @@
 
 ((ERROR
   (start_tag
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @_type)))
+  .
+  (raw_text) @injection.content)
+  (#eq? @_name "type")
+  (#any-of? @_type "" "application/ecmascript" "module" "text/babel" "text/ecmascript" "text/jsx")
+  (#set! injection.language "javascript"))
+
+((ERROR
+  (start_tag
+    (attribute
+      (attribute_name) @_name
+      (quoted_attribute_value
+        (attribute_value) @_type)))
+  .
+  (raw_text) @injection.content)
+  (#eq? @_name "type")
+  (#match? @_type "^(importmap|speculationrules|.*\\+json)$")
+  (#set! injection.language "json"))
+
+((ERROR
+  (start_tag
     (tag_name) @_tag) @_start
   .
   (raw_text) @injection.content)

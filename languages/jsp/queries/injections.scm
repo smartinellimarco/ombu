@@ -1,12 +1,22 @@
 ; inherits: _pages
 
-((scriptlet
-  (code) @injection.content)
+([
+  (ERROR
+    "<%" @_before
+    .
+    (code) @injection.content)
+  (scriptlet
+    (code) @injection.content)
+]
   (#set! injection.combined)
   (#set! injection.language "java"))
 
 ([
   (declaration
+    (code) @injection.content)
+  (ERROR
+    "<%=" @_before
+    .
     (code) @injection.content)
   (output
     (code) @injection.content)

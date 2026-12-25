@@ -1,0 +1,21 @@
+{% stylesheet %}
+  .a {
+    @media (b: c) {
+      d: e;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  a(() => {
+    b(
+      c,
+    );
+  });
+{% endjavascript %}
+
+{% style %}
+  .a-{{ b }}-c {
+    d: {{ e }};
+  }
+{% endstyle %}

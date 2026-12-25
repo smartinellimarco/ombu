@@ -5,8 +5,12 @@
   (frontmatter_js_block) @injection.content)
   (#set! injection.language "typescript"))
 
-((attribute_interpolation
-  (attribute_js_expr) @injection.content) @_whole
+([
+  (attribute_interpolation
+    (attribute_js_expr) @injection.content)
+  (ERROR
+    (attribute_js_expr) @injection.content)
+] @_whole
   (#not-has-ancestor? @_whole "html_interpolation")
   (#set! injection.language "tsx"))
 

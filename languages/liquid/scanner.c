@@ -123,7 +123,8 @@ static bool scan_tag_start(TSLexer *lexer) {
     return found(lexer, is_one_of(word, CLAUSES) ? CLAUSE_START : TAG_START);
 }
 
-// Up to the tag that ends it, or the `{%` of that tag when there is nothing. A comment has others inside.
+// Up to the tag that ends it, or the `{%` of that tag when there is nothing. With no tag yet, it is all the text left. A
+// comment has others inside.
 static bool scan_body(TSLexer *lexer, enum TokenType token) {
     static const char *const RAW[] = {"endraw", NULL};
     static const char *const COMMENT[] = {"endcomment", NULL};
@@ -156,7 +157,9 @@ static bool scan_body(TSLexer *lexer, enum TokenType token) {
         has_text = true;
     }
 
-    return false;
+    lexer->mark_end(lexer);
+
+    return has_text && found(lexer, token);
 }
 
 // In {% liquid %}, up to the line of `endcomment`.

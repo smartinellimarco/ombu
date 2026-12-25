@@ -8,19 +8,64 @@
   (#set! injection.combined)
   (#set! injection.language "html"))
 
+((ERROR
+  "style" @_before
+  [
+    (style_content)
+    (template_content)
+  ] @injection.content)
+  (#set! injection.combined "parent")
+  (#set! injection.language "css"))
+
 ((style_statement
   (style_content) @injection.content)
   (#set! injection.combined "parent")
   (#set! injection.language "css"))
 
-((stylesheet_statement
-  (style_content) @injection.content)
+; With no end yet, what its body is says its tag
+([
+  (ERROR
+    "stylesheet" @_before
+    .
+    [
+      "%}"
+      "-%}"
+    ] @_end
+    .
+    (_) @injection.content)
+  (stylesheet_statement
+    (style_content) @injection.content)
+]
   (#set! injection.language "css"))
 
-((js_content) @injection.content
+([
+  (ERROR
+    "javascript" @_before
+    .
+    [
+      "%}"
+      "-%}"
+    ] @_end
+    .
+    (_) @injection.content)
+  (javascript_statement
+    (js_content) @injection.content)
+]
   (#set! injection.language "javascript"))
 
-((json_content) @injection.content
+([
+  (ERROR
+    "schema" @_before
+    .
+    [
+      "%}"
+      "-%}"
+    ] @_end
+    .
+    (_) @injection.content)
+  (schema_statement
+    (json_content) @injection.content)
+]
   (#set! injection.language "json"))
 
 ((highlight_statement

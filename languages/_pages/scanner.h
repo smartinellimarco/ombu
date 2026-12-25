@@ -113,7 +113,7 @@ static bool scan_text(TSLexer *lexer) {
     return has_text;
 }
 
-// Up to the `%>`, wherever it is
+// Up to the `%>`, wherever it is. With none yet, it is all the text left
 static bool scan_code(TSLexer *lexer) {
     bool has_code = false;
 
@@ -124,7 +124,9 @@ static bool scan_code(TSLexer *lexer) {
         if (c == '%' && lexer->lookahead == '>') return has_code;
     }
 
-    return false;
+    lexer->mark_end(lexer);
+
+    return has_code;
 }
 
 // Up to the `}` of the interpolation, over the ones of its code and its strings. In an attribute of JSP a string can be
@@ -185,7 +187,9 @@ static bool scan_script(TSLexer *lexer) {
         if (lexer->lookahead != '<') advance(lexer);
     }
 
-    return false;
+    lexer->mark_end(lexer);
+
+    return has_code;
 }
 
 static bool scan(TSLexer *lexer, const bool *valid_symbols) {
