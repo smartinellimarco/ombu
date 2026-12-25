@@ -38,3 +38,5 @@
   "]"
   "}"
 ] @outdent @extend.prevent-once
+
+(string) @opaque

@@ -32,6 +32,11 @@
   right: (_) @_right) @indent
   (#not-same-line? @_operator @_right))
 
+[
+  (charlist)
+  (string)
+] @opaque
+
 ; What is left open
 (ERROR
   [

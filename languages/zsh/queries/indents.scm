@@ -32,6 +32,13 @@
   "} else"
 ] @outdent
 
+[
+  (ansi_c_string)
+  (heredoc_body)
+  (raw_string)
+  (string)
+] @opaque
+
 ; What is left open
 (ERROR
   [

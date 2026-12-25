@@ -23,6 +23,8 @@
 
 (line_continuation) @indent.always
 
+(multiline_string) @opaque
+
 ; What is left open
 (ERROR
   "\"\"\"" @indent @extend .)

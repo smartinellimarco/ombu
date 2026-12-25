@@ -35,6 +35,8 @@
   "}"
 ] @outdent
 
+(string) @opaque
+
 ; What is left open
 (property_list
   ";" @extend .)

@@ -77,6 +77,11 @@
   (comment)) @align
   (#offset! @anchor 0 1 0 1))
 
+[
+  (regex_lit)
+  (str_lit)
+] @opaque
+
 ; What is left open
 ((ERROR
   "(" @opener

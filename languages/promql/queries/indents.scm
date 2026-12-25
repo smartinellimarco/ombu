@@ -22,3 +22,5 @@
   (_) @indent
   .
   ")")
+
+(string_literal) @opaque

@@ -153,6 +153,8 @@
   (comment)) @align
   (#offset! @anchor 0 1 0 1))
 
+(string) @opaque
+
 ; What is left open
 (ERROR
   "(" @opener

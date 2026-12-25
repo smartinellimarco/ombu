@@ -9,3 +9,5 @@
   "]"
   "}"
 ] @outdent
+
+(string) @opaque

@@ -24,6 +24,8 @@
   "}"
 ] @outdent
 
+(string) @opaque
+
 ; What is left open
 (ERROR
   [

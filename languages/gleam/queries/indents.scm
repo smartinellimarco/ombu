@@ -46,6 +46,8 @@
   value: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
+(string) @opaque
+
 ; What is left open
 (ERROR
   [
