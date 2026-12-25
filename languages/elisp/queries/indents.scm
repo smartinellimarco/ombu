@@ -1,3 +1,53 @@
+; (if a
+;     b
+;   c)
+((special_form
+  "if" @anchor
+  .
+  (_)
+  .
+  (comment)*
+  .
+  (_) @_then
+  [
+    (_)
+    ")"
+  ] @align)
+  (#not-kind-eq? @_then "comment")
+  (#offset! @anchor 0 1 0 1))
+
+((list
+  .
+  (symbol) @anchor
+  .
+  (_)
+  .
+  (_) @align)
+  (#any-of? @anchor "cl-destructuring-bind" "cl-multiple-value-bind" "if-let" "if-let*")
+  (#offset! @anchor 0 3 0 3))
+
+; (unwind-protect
+;     a
+;   b)
+((special_form
+  [
+    "catch"
+    "condition-case"
+    "unwind-protect"
+    "while"
+  ] @anchor
+  .
+  (_) @align)
+  (#offset! @anchor 0 3 0 3))
+
+((special_form
+  "condition-case" @anchor
+  .
+  (_)
+  .
+  (_) @align)
+  (#offset! @anchor 0 3 0 3))
+
 ; (head
 ;  argument
 (list
@@ -20,7 +70,7 @@
 ((list
   .
   (symbol) @_head @anchor) @align
-  (#match? @_head "^(cl-(defun|defmacro|defmethod|defgeneric|block|flet|labels|letf|case|dolist|dotimes)|def[a-z]+|define-[a-z-]+|with-[a-z-]+|when(-let\\*?)?|unless|dolist|dotimes|pcase(-let\\*?)?|(if|and)-let\\*?|save-[a-z-]+|eval-[a-z-]+|condition-case-unless-debug|use-package|declare|dlet|let-alist|ignore-errors)\\s*$"
+  (#match? @_head "^(cl-(defun|defmacro|defmethod|defgeneric|block|flet|labels|letf|case|dolist|dotimes)|def[a-z-]+|([a-z0-9-]*-)?(define|with|without)-[a-z-]+|([a-z-]+-)?lambda|when(-let\\*?)?|unless|(pcase-)?(dolist|dotimes)|pcase(-let\\*?)?|(if|and)-let\\*?|save-[a-z-]+|eval-[a-z-]+|condition-case-unless-debug|use-package|declare|dlet|let-alist|ignore-errors)\\s*$"
 )
   (#offset! @anchor 0 1 0 1))
 
@@ -31,8 +81,16 @@
 
 ; The forms the grammar knows
 (special_form
-  .
-  (_) @anchor) @align
+  [
+    "and"
+    "cond"
+    "function"
+    "if"
+    "or"
+    "quote"
+    "setq"
+    "setq-default"
+  ] @anchor) @align
 
 ((special_form
   .
@@ -93,7 +151,49 @@
   (comment)) @align
   (#offset! @anchor 0 1 0 1))
 
+(string) @opaque
+
 ; What is left open
+((special_form
+  "if" @anchor
+  .
+  (_)
+  .
+  (comment)*
+  .
+  (_) @_then
+  ")" @_nothing) @align
+  (#not-kind-eq? @_then "comment")
+  (#eq? @_nothing "")
+  (#offset! @anchor 0 1 0 1))
+
+((list
+  .
+  (symbol) @anchor
+  .
+  (_)
+  .
+  ")" @_nothing) @align
+  (#any-of? @anchor "cl-destructuring-bind" "cl-multiple-value-bind" "if-let" "if-let*")
+  (#eq? @_nothing "")
+  (#offset! @anchor 0 3 0 3))
+
+((special_form
+  "unwind-protect" @anchor
+  .
+  ")" @_nothing) @align
+  (#eq? @_nothing "")
+  (#offset! @anchor 0 3 0 3))
+
+((special_form
+  "condition-case" @anchor
+  .
+  (_)
+  .
+  ")" @_nothing) @align
+  (#eq? @_nothing "")
+  (#offset! @anchor 0 3 0 3))
+
 (ERROR
   "(" @opener
   .
@@ -111,7 +211,7 @@
   "(" @opener
   .
   (symbol) @_head @anchor) @align @extend
-  (#match? @_head "^(cl-(defun|defmacro|defmethod|defgeneric|block|flet|labels|letf|case|dolist|dotimes)|def[a-z]+|define-[a-z-]+|with-[a-z-]+|when(-let\\*?)?|unless|dolist|dotimes|pcase(-let\\*?)?|(if|and)-let\\*?|save-[a-z-]+|eval-[a-z-]+|condition-case-unless-debug|use-package|declare|dlet|let-alist|ignore-errors)\\s*$"
+  (#match? @_head "^(cl-(defun|defmacro|defmethod|defgeneric|block|flet|labels|letf|case|dolist|dotimes)|def[a-z-]+|([a-z0-9-]*-)?(define|with|without)-[a-z-]+|([a-z-]+-)?lambda|when(-let\\*?)?|unless|(pcase-)?(dolist|dotimes)|pcase(-let\\*?)?|(if|and)-let\\*?|save-[a-z-]+|eval-[a-z-]+|condition-case-unless-debug|use-package|declare|dlet|let-alist|ignore-errors)\\s*$"
 )
   (#offset! @anchor 0 1 0 1))
 
@@ -147,3 +247,26 @@
   ] @_head @anchor) @align @extend
   (#match? @_head "^(catch|condition-case|def.*|lambda|let[*]?|prog[12n]|save-.*|unwind-protect|while)\\s*$")
   (#offset! @anchor 0 1 0 1))
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @anchor
+  .
+  (_) .) @align @extend
+  (#any-of? @anchor "cl-destructuring-bind" "cl-multiple-value-bind" "if-let" "if-let*")
+  (#offset! @anchor 0 3 0 3))
+
+((ERROR
+  "(" @opener
+  .
+  "unwind-protect" @anchor .) @align @extend
+  (#offset! @anchor 0 3 0 3))
+
+((ERROR
+  "(" @opener
+  .
+  "condition-case" @anchor
+  .
+  (_) .) @align @extend
+  (#offset! @anchor 0 3 0 3))
