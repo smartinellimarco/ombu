@@ -3,16 +3,19 @@ module.exports = grammar(upstream, {
   name: "printf",
 
   rules: {
-    // A `%` with no format is just that.
-    format_string: $ => seq(repeat(choice($._text, $.format, "%%")), optional("%")),
+    // A `%` with no format is just that, and the type of the `%10` of `"%10" PRIu64` is in another string
+    format_string: $ =>
+      seq(repeat(choice($._text, $.format, "%%")), optional(choice("%", alias($._before_type, $.format)))),
+
+    _before_type: $ => seq("%", $._options),
+    _options: $ => choice(seq($.argument, optional($._after_argument)), $._after_argument),
+    _after_argument: $ => choice(seq($.flags, optional($._size)), $._size),
+    _size: $ => choice(seq($.width, optional($.precision)), $.precision),
 
     format: $ =>
       seq(
         "%",
-        optional($.argument),
-        optional($.flags),
-        optional($.width),
-        optional($.precision),
+        optional($._options),
         // The `q` of `%qd` is a size, and the one of `%q` what it writes
         choice($.type, seq($.size, alias(token.immediate(prec(1, /[a-zA-Z]/)), $.type)), alias($.size, $.type)),
       ),
