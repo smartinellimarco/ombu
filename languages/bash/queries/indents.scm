@@ -30,6 +30,10 @@
   "esac"
 ] @outdent
 
+; `a &&` goes on below, and what an `elif` asks is already in its `if`
+((list) @indent
+  (#not-has-parent? @indent "elif_clause" "list"))
+
 ; What is quoted is as it is
 [
   (ansi_c_string)
