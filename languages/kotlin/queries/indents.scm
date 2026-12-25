@@ -389,7 +389,7 @@
     (type_constraints)
   ] @_last
   .
-  "{" @opener) @indent.none
+  "{" @opener)
 
 ((ERROR
   [

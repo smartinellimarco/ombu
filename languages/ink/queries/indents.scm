@@ -18,3 +18,8 @@
 ] @indent
 
 (block_comment) @opaque
+
+; { a:
+; - else:
+(cond_block
+  "{" @opener)

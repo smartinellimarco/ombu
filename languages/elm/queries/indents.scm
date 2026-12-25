@@ -104,6 +104,6 @@
   [
     "["
     "{"
-  ] @opener) @indent.none
+  ] @opener)
 
 (block_comment) @opaque

@@ -19,7 +19,6 @@ impl<T: A, const N: u8> Trait<T>
         ]
         .into_iter()
         .map(|x| {
-//                ^ 16 eof
             x + 1
         });
         let sum = self

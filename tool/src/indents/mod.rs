@@ -1,3 +1,4 @@
+mod brackets;
 mod open;
 
 use std::cell::RefCell;
@@ -9,6 +10,8 @@ use std::sync::Arc;
 use ombu::{Capture, Node, Syntax};
 use ropey::{LineType, Rope};
 
+use brackets::{Key, Pair};
+
 // How far in the lines of a text go, as the `indents` query of its language says: the reference of what
 // its captures mean, which `languages/README.md` tells in words. Columns count a tab as `tab`.
 pub struct Indents<'a> {
@@ -17,6 +20,9 @@ pub struct Indents<'a> {
     tab: usize,
     // A line asks for the ones above it until one tells, which may be the first of the file.
     places: RefCell<HashMap<usize, Rc<Place>>>,
+    in_the_tree: RefCell<HashMap<usize, Rc<Place>>>,
+    said: RefCell<HashMap<usize, Rc<Vec<Capture<'a>>>>>,
+    pairs: RefCell<HashMap<Key, Rc<Vec<Pair>>>>,
 }
 
 // Where a line goes: in the first column of its text whatever is around it, as the text of a long string
@@ -38,17 +44,18 @@ pub struct Depth {
     pub levels: isize,
     pub aligned: Option<Aligned>,
     openers: Vec<Opener>,
-    closes: bool,
+    pub closes: bool,
     joined: Option<usize>,
     is_head: bool,
 }
 
-// A line that opened a level, and what did it: where it starts, and whether it has a closer.
+// A line that opened a level, and what did it: where it starts, and whether it is all of what it is in, as brackets and
+// the body of a function are.
 #[derive(Clone, Copy)]
 struct Opener {
     row: usize,
     from: usize,
-    is_closed: bool,
+    is_whole: bool,
 }
 
 // The column of an alignment, and the line that opened it.
@@ -77,12 +84,13 @@ impl Depth {
     }
 
     // The line that opened the outermost of the levels it is in and `other` isn't. One same line opens the parameters of
-    // a function and its body.
+    // a function and its body, and a `throws` that goes on below the parameters is as far in as they are.
     fn opener_out_of(&self, other: &Depth) -> Option<usize> {
         let mut others = other.levels_from_outside();
 
         for opener in self.levels_from_outside() {
-            let is_in_it = |it: Opener| it.row == opener.row && (it.from == opener.from || !opener.is_closed);
+            let is_apart = |it: Opener| it.from != opener.from && it.is_whole && opener.is_whole;
+            let is_in_it = |it: Opener| it.row == opener.row && !is_apart(it);
 
             if !others.next().is_some_and(is_in_it) {
                 return Some(opener.row);
@@ -95,7 +103,15 @@ impl Depth {
 
 impl<'a> Indents<'a> {
     pub fn new(text: &'a Rope, syntax: &'a Arc<Syntax>, tab: usize) -> Self {
-        Indents { text, syntax, tab, places: RefCell::default() }
+        Indents {
+            text,
+            syntax,
+            tab,
+            places: RefCell::default(),
+            in_the_tree: RefCell::default(),
+            said: RefCell::default(),
+            pairs: RefCell::default(),
+        }
     }
 
     // The columns the line `row` goes in. `size` is a level, in columns.
@@ -213,7 +229,7 @@ impl<'a> Indents<'a> {
         let known = self.places.borrow().get(&row).cloned();
 
         known.unwrap_or_else(|| {
-            let place = Rc::new(self.find_place(row));
+            let place = self.find_place(row);
 
             self.places.borrow_mut().insert(row, place.clone());
 
@@ -222,19 +238,31 @@ impl<'a> Indents<'a> {
     }
 
     // A comment and a directive go with what they are over, but for what closes, which they can be the last thing before.
-    fn find_place(&self, row: usize) -> Place {
+    fn find_place(&self, row: usize) -> Rc<Place> {
         let place = self.place_in_the_tree(row);
 
         let Some(below) = self.commented(row).map(|below| self.place(below)) else { return place };
 
-        match (&place, &*below) {
-            (Place::Code(_), Place::Code(depth)) if !depth.closes => Place::Code(depth.clone()),
-            (Place::Aside(_), Place::Code(depth)) if !depth.closes => Place::Aside(depth.clone()),
+        match (&*place, &*below) {
+            (Place::Code(_), Place::Code(depth)) if !depth.closes => Rc::new(Place::Code(depth.clone())),
+            (Place::Aside(_), Place::Code(depth)) if !depth.closes => Rc::new(Place::Aside(depth.clone())),
             _ => place,
         }
     }
 
-    fn place_in_the_tree(&self, row: usize) -> Place {
+    fn place_in_the_tree(&self, row: usize) -> Rc<Place> {
+        let known = self.in_the_tree.borrow().get(&row).cloned();
+
+        known.unwrap_or_else(|| {
+            let place = Rc::new(self.find_in_the_tree(row));
+
+            self.in_the_tree.borrow_mut().insert(row, place.clone());
+
+            place
+        })
+    }
+
+    fn find_in_the_tree(&self, row: usize) -> Place {
         let at = self.first(row);
         let ahead = self.text_after(at);
         let is_blank = at == self.end(row);
@@ -245,6 +273,7 @@ impl<'a> Indents<'a> {
         let mut found = self.syntax.captures(self.text, "indents", above, self.right(ahead));
 
         found.retain(|c| self.is_line_of(c.layer, at));
+        self.add_brackets(&mut found, last, at);
         self.add_left_open(&mut found, last, at);
         self.add_left_open_by_templates(&mut found, at);
         end_at_closers(&mut found);
@@ -305,7 +334,8 @@ impl<'a> Indents<'a> {
                 continue;
             }
 
-            let opener = Opener { row: top, from: c.from, is_closed: open::is_closed(&found, c) };
+            let is_whole = is_blank || self.is_bracket(c.from) || self.ends_in_its_closer(c.from, c.to);
+            let opener = Opener { row: top, from: c.from, is_whole };
 
             if c.name == "indent.always" {
                 depth.open(opener);
@@ -331,7 +361,7 @@ impl<'a> Indents<'a> {
         depth.joined = self.joined_to(&found, row);
 
         for first in self.joined(&depth) {
-            let opener = Opener { row: first, from: self.first(first), is_closed: false };
+            let opener = Opener { row: first, from: self.first(first), is_whole: false };
 
             if opened.insert(first) {
                 depth.open(opener);
@@ -416,6 +446,34 @@ impl<'a> Indents<'a> {
         Some(0)
     }
 
+    fn is_bracket(&self, at: usize) -> bool {
+        at < self.text.len() && b"([{".contains(&self.text.byte(at))
+    }
+
+    // What the query says of the character at `at`. What it says of only a bracket isn't in what it says around a line
+    // further below.
+    fn said(&self, at: usize) -> Rc<Vec<Capture<'a>>> {
+        let known = self.said.borrow().get(&at).cloned();
+
+        known.unwrap_or_else(|| {
+            let said = Rc::new(self.syntax.captures(self.text, "indents", at, self.right(at)));
+
+            self.said.borrow_mut().insert(at, said.clone());
+
+            said
+        })
+    }
+
+    // Whether what goes from `from` to `to` ends in a closer, which isn't the one of something in it.
+    fn ends_in_its_closer(&self, from: usize, to: usize) -> bool {
+        let to = to.min(self.text.len());
+        let found = self.said(self.left(to));
+        let Some(closer) = found.iter().find(|c| c.name == "outdent" && c.to == to) else { return false };
+        let around = self.around(to).find(|node| node.from() < closer.from);
+
+        around.is_some_and(|node| node.from() == from)
+    }
+
     // Whether the line whose text starts at `at` is of a layer.
     fn is_line_of(&self, layer: usize, at: usize) -> bool {
         let row = self.line(at);
@@ -431,8 +489,9 @@ impl<'a> Indents<'a> {
         std::iter::successors(node, Node::parent)
     }
 
-    // The line `row` opened a level, and so did the ones where what it starts by closing was opened: what
-    // is below `}, function () {` counts from there once. The end of a long string is of the line it started in.
+    // The line `row` opened a level, and so did the ones where what it starts by leaving was opened: what is below
+    // `}, function () {` counts from there once, and so does what is below `elsif a(`. The end of a long string is of
+    // the line it started in.
     fn open(&self, row: usize, opened: &mut HashSet<usize>) {
         opened.insert(row);
 
@@ -444,23 +503,11 @@ impl<'a> Indents<'a> {
     }
 
     fn opened_at(&self, row: usize) -> Option<usize> {
-        let at = self.first(row);
-        let captures = self.syntax.captures(self.text, "indents", at, self.right(at));
-
-        if let Some(string) = captures.iter().find(|c| c.name == "opaque" && self.line(c.from) < row && c.to > at) {
-            return Some(self.line(string.from));
+        match &*self.place_in_the_tree(row) {
+            Place::Text { opener } => Some(*opener),
+            Place::Code(depth) | Place::Aside(depth) if depth.closes => depth.openers.first().map(|opener| opener.row),
+            _ => None,
         }
-
-        let closer = Node::at(self.syntax, at, self.right(at)).filter(|node| is_closer(node.kind()))?;
-        let mut opener = None;
-
-        for child in closer.parent()?.children() {
-            if child.from() < at && child.kind().ends_with(OPENERS) {
-                opener = Some(self.line(child.from()));
-            }
-        }
-
-        opener
     }
 
     pub fn line(&self, at: usize) -> usize {
@@ -522,8 +569,7 @@ impl<'a> Indents<'a> {
 }
 
 fn end_at_closers(found: &mut [Capture]) {
-    let closers: HashMap<usize, usize> =
-        found.iter().filter(|c| c.name == "closer").map(|c| (c.group, c.to)).collect();
+    let closers: HashMap<usize, usize> = found.iter().filter(|c| c.name == "closer").map(|c| (c.group, c.to)).collect();
 
     for c in found {
         c.to = closers.get(&c.group).map_or(c.to, |to| c.to.min(*to));

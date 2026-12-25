@@ -37,6 +37,13 @@
   "}"
 ] @outdent
 
+; is (a
+; | b)
+(parenthesized_pattern
+  "(" @opener
+  .
+  (or_pattern))
+
 ; What comes before a definition, as its attributes, stays in its column
 (enum_definition
   "{" @anchor) @indent

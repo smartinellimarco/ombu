@@ -42,7 +42,6 @@ impl Indents<'_> {
         let openers: HashMap<usize, usize> =
             found.iter().filter(|c| c.name == "opener").map(|c| (c.group, c.from)).collect();
         let is_closed = |from: usize| brackets.iter().any(|it| it.from == from && it.is_closed);
-        let is_said = |from: usize| openers.values().any(|opener| *opener == from);
 
         found.retain(|c| openers.get(&c.group).is_none_or(|opener| !is_closed(*opener)));
 
@@ -55,7 +54,7 @@ impl Indents<'_> {
         };
         let mut closes = false;
 
-        for bracket in brackets.iter().filter(|it| !it.is_closed && !is_said(it.from)) {
+        for bracket in brackets.iter().filter(|it| !it.is_closed && !self.says("opener", it.from)) {
             add("indent", bracket.from);
             closes = closes || errors.iter().any(|error| self.closes_at(error, at));
         }
@@ -94,6 +93,7 @@ impl Indents<'_> {
         let mut found = self.syntax.captures(self.text, "indents", self.first(row), end);
 
         found.retain(|c| within.start <= c.from && c.to <= within.end);
+        self.add_brackets(&mut found, end, end);
         self.add_left_open(&mut found, end, end);
 
         let goes_on = self.goes_on(&found, row + 1, end, within.end);
@@ -168,11 +168,15 @@ impl Indents<'_> {
                 return Some((opener.from, last));
             }
 
-            if let Some(closer) = node.children().pop()
+            let mut children = node.children();
+
+            if let Some(closer) = children.pop()
                 && closer.from() == closer.to()
                 && closer.to() <= self.right(at)
             {
-                return Some((node.from(), closer.to().min(at)));
+                let opener = children.iter().rfind(|it| is_closer(closer.kind()) && it.kind().ends_with(OPENERS));
+
+                return Some((opener.unwrap_or(&node).from(), closer.to().min(at)));
             }
         }
 
@@ -295,6 +299,21 @@ impl Indents<'_> {
     // Whether there is only a comment from `at` on: the `&` a line of Fortran goes on with has code after it.
     pub(super) fn is_comment(&self, at: usize) -> bool {
         self.around(self.right(at)).any(|node| node.from() == at && is_beside(&node) && self.ends_its_line(&node))
+    }
+
+    // Whether what is before `to` on its line is only comments.
+    pub(super) fn is_first(&self, to: usize) -> bool {
+        let mut at = self.first(self.line(to));
+
+        while at < to {
+            let Some(comment) = self.around(self.right(at)).find(|node| node.from() == at && is_beside(node)) else {
+                return false;
+            };
+
+            at = self.text_after(comment.to());
+        }
+
+        at == to
     }
 
     // What comes after an `#else` can be all of a comment, code or not.

@@ -13,15 +13,14 @@
   (return_statement)
 ] @indent
 
-; The cases of a switch are at its level
-((compound_statement) @indent
-  (#not-has-parent? @indent "switch_statement"))
-
-; What is in a `namespace` or in an `extern "C"` stays at its level
-((_
-  "}" @outdent) @_block
-  (#not-kind-eq? @_block "declaration_list")
-  (#not-has-parent? @_block "switch_statement"))
+; The cases of a switch are at its level, and so is what is in a `namespace` or in an `extern "C"`
+[
+  (declaration_list
+    "{" @opener)
+  (switch_statement
+    body: (compound_statement
+      "{" @opener))
+]
 
 [
   ")"
@@ -164,7 +163,15 @@
   (preproc_directive)
 ] @margin
 
-; A macro of several lines
+; A macro of several lines goes in from its `#define`, which can be in the first column of a function
+([
+  (preproc_def
+    "#define" @anchor)
+  (preproc_function_def
+    "#define" @anchor)
+] @align
+  (#match? @align "\\\\\r?\n"))
+
 ([
   (preproc_def)
   (preproc_function_def)
@@ -227,7 +234,7 @@
   .
   (parenthesized_expression)
   .
-  "{" @opener) @indent.none
+  "{" @opener)
 
 (ERROR
   "(" @opener

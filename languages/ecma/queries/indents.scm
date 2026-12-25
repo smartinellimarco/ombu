@@ -84,25 +84,28 @@
 (class_body
   "{" @outdent)
 
-; (
-;   a
-; )
-((parenthesized_expression
-  (_) @_value) @indent
-  (#first-on-line? @_value))
-
-((parenthesized_expression
-  (_) @_value) @indent
-  (#not-kind-eq? @_value "ternary_expression"))
-
-; but for what is asked beside its bracket
 ; (a
 ;   ? b
 ;   : c)
 ((parenthesized_expression
-  (ternary_expression)
-  ")" @_end) @indent
-  (#first-on-line? @_end))
+  "(" @opener
+  (ternary_expression) @_value
+  ")" @_end)
+  (#not-first-on-line? @_value)
+  (#not-first-on-line? @_end))
+
+; ? a
+; : (b &&
+;     c)
+((ternary_expression
+  (parenthesized_expression
+    (_) @_value) @indent)
+  (#not-kind-eq? @_value "ternary_expression"))
+
+((ternary_expression
+  (parenthesized_expression
+    (ternary_expression) @_value) @indent)
+  (#first-on-line? @_value))
 
 ; a[
 ;   b

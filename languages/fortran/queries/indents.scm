@@ -81,6 +81,13 @@
   (type_statement)
 ] @extend
 
+; What is in brackets goes on below only by its &
+[
+  "("
+  "(/"
+  "["
+] @opener
+
 ; What is left open
 (ERROR
   [
@@ -99,11 +106,3 @@
     (subroutine_statement)
   ] @opener) @indent @extend
 
-; The cases are where the select is, and a bracket goes on below only by its &
-(ERROR
-  [
-    "("
-    "(/"
-    "["
-    "select"
-  ] @opener) @indent.none

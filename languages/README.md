@@ -149,7 +149,10 @@ by them the `<div{{ attributes }}>` of a `<div>`. The rest says what the stretch
 ### indents
 
 A line is as many levels in as there are lines above it where a node that holds it opens, and the end of a long
-string counts as the line it starts in:
+string counts as the line it starts in. A bracket opens a level up to its closer, and a line that starts with the closer
+is out of it, unless the query says that its node is an `indent` or an `align`, or something with the bracket as an
+`opener`: what it says, or nothing, as `(switch_statement "{" @opener)` where the cases are at the level of the `switch`.
+The rest the query says:
 
 | Capture | What |
 |---|---|
@@ -167,7 +170,6 @@ string counts as the line it starts in:
 | `join.twice` | the ones joined to a line that starts with it go two levels in, so that they aren't where its body goes |
 | `opener` | where what the match says starts, when that is further in than its node, and in an error the piece that opens it, until one closes it |
 | `closer` | where what the match says ends, as `(for_statement "(" @opener ")" @closer) @indent` does |
-| `indent.none` | with an `opener`, that the bracket opens nothing |
 | `opaque` | its lines are text, as those of a long string or of a block comment: they stay as they are |
 
 Where an `extend` has an `anchor` further out, it goes on from there. For a same node, the later pattern says.

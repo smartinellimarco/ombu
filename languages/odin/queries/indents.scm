@@ -61,10 +61,9 @@
   "]"
 ] @outdent
 
-; The cases of a `switch` are at its margin, and so is its `}`
-((_
-  "}" @outdent) @_outer
-  (#not-kind-eq? @_outer "switch_statement"))
+; The cases of a `switch` are at its margin
+(switch_statement
+  "{" @opener)
 
 (switch_case
   "case" @anchor
@@ -87,7 +86,7 @@
   .
   (_)
   .
-  "{" @opener) @indent.none
+  "{" @opener)
 
 [
   (block_comment)

@@ -21,6 +21,10 @@
 (block
   "}" @outdent)
 
+; The cases of a switch are at its level
+(switch_body
+  "{" @opener)
+
 [
   (switch_case)
   (switch_default)
@@ -117,7 +121,7 @@
 
 (ERROR
   "switch"
-  "{" @opener) @indent.none
+  "{" @opener)
 
 ((ERROR
   "(" @opener

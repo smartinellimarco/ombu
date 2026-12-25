@@ -37,8 +37,9 @@
   (raw_string_literal)
 ] @opaque
 
-("}" @outdent
-  (#not-has-parent? @outdent "switch_statement"))
+; The cases of a `switch` are at its level
+(switch_statement
+  "{" @opener)
 
 ; What goes below a `case`, before it has anything
 (switch_entry
@@ -343,4 +344,4 @@
   .
   (_)
   .
-  "{" @opener) @indent.none
+  "{" @opener)

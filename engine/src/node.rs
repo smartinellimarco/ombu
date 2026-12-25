@@ -55,6 +55,11 @@ impl Node {
         self.layer
     }
 
+    // Whether its language has a kind of query.
+    pub fn has_query(&self, kind: &str) -> bool {
+        self.syntax.layers[self.layer].language.query(kind).is_some()
+    }
+
     pub fn parent(&self) -> Option<Node> {
         if let Some(parent) = self.node().parent() {
             return Some(self.with(self.layer, parent));

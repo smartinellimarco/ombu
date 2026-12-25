@@ -101,7 +101,7 @@
   .
   (condition_clause)
   .
-  "{" @opener) @indent.none
+  "{" @opener)
 
 (ERROR
   (function_declarator)

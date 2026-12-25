@@ -26,9 +26,12 @@
 ; The cases of a switch are at its level
 (case) @indent @extend
 
-((_
-  "}" @outdent) @_block
-  (#not-kind-eq? @_block "match_expression" "switch_expression"))
+[
+  (match_expression
+    "{" @opener)
+  (switch_expression
+    "{" @opener)
+]
 
 ((_
   "=" @_sign
@@ -45,7 +48,7 @@
   .
   (_)
   .
-  "{" @opener) @indent.none
+  "{" @opener)
 
 (ERROR
   [

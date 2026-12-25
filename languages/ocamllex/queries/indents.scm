@@ -32,7 +32,7 @@
 (ERROR
   "{" @opener
   .
-  (ocaml)) @indent.none
+  (ocaml))
 
 (ERROR
   [
@@ -47,3 +47,7 @@
   .)
 
 (comment) @opaque
+
+(lexer_definition
+  (action
+    "{" @opener))

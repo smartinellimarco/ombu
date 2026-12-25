@@ -63,14 +63,15 @@
   ")"
 ] @outdent
 
-; Switches and selects aren't indented, only their case bodies are.
-; Outdent all closing braces except those closing switches or selects.
-(
-    (_ "}" @outdent) @outer
-    (#not-kind-eq? @outer "select_statement")
-    (#not-kind-eq? @outer "type_switch_statement")
-    (#not-kind-eq? @outer "expression_switch_statement")
-)
+; The cases of a switch are at its level
+[
+  (expression_switch_statement
+    "{" @opener)
+  (select_statement
+    "{" @opener)
+  (type_switch_statement
+    "{" @opener)
+]
 
 ; Handle partially typed code.
 (communication_case
@@ -114,7 +115,7 @@
     "select"
     "switch"
   ] @_head
-  "{" @opener) @indent.none
+  "{" @opener)
   (#same-line? @_head @opener))
 
 (ERROR

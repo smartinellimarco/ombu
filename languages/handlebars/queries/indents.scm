@@ -12,6 +12,13 @@
   (else_tag)
 ] @outdent
 
+; What goes on below in an `{{else if` is at the level of the block
+(else_tag
+  [
+    "{{"
+    "{{~"
+  ] @opener)
+
 [
   (block_start)
   (mustache)

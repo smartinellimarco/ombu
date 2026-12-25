@@ -119,8 +119,11 @@ impl Report<'_> {
 
         let at = indents.first(next);
         let starts = indents.columns(at);
-        let captures = syntax.captures(text, "indents", at, at + 1);
-        let closes = captures.iter().any(|c| (c.name == "outdent" || c.name == "margin") && c.from == at);
+        let closes = match &*indents.place(next) {
+            Place::Code(depth) => depth.closes,
+            Place::Margin { .. } => true,
+            _ => false,
+        };
         let said = self.file.said_at_the_end(line, false);
         let place = self.file.places[line];
         let found = enter(text, syntax, line, usize::MAX, size);
