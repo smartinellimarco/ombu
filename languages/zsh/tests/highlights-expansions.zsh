@@ -1,0 +1,151 @@
+a ${(s.:.)b} ${(@)c[1,-2]} ${(%):-%x} ${(M)d:#e*}
+^ @function
+    ^^^^^^ @attribute
+          ^ @variable
+               ^^^ @attribute
+                  ^ @variable
+                    ^ @constant.numeric.integer
+                     ^^ @operator
+                       ^ @constant.numeric.integer
+                             ^^^ @attribute
+                                  ^^ @string
+                                        ^^^ @attribute
+                                           ^ @variable
+                                              ^^ @string.regexp
+a $#b ${#b} $+c ${+c} ${^d} ${=e} ${~f} $^g $=h $~i
+^ @function
+   ^ @punctuation.special
+    ^ @variable
+         ^ @variable
+            ^^^ @variable.parameter
+                   ^ @variable
+                         ^ @variable
+                               ^ @variable
+                                     ^ @variable
+                                        ^^^ @variable.parameter
+                                            ^^^ @variable.parameter
+                                                ^^^ @variable.parameter
+a $b[1] $b[-1,$c] $b[(r)[xy]*] ${b[(I)x]} ${b[key]}
+^ @function
+   ^ @variable
+     ^ @constant.numeric.integer
+         ^ @variable
+           ^ @operator
+            ^ @constant.numeric.integer
+             ^ @operator
+               ^ @variable
+                   ^ @variable
+                     ^^^^^^^^ @string
+                                 ^ @variable
+                                   ^^^^ @string
+                                            ^ @variable
+                                              ^^^ @variable
+a ${b:h:t} ${b:s/x/y/} $b:t ${b:-c} ${b:=c} ${b:+c}
+^ @function
+    ^ @variable
+     ^^^^ @attribute
+             ^ @variable
+              ^^^ @attribute
+                 ^^^^ @string.regexp
+                        ^ @variable
+                         ^^ @attribute
+                              ^ @variable
+                                 ^ @string
+                                      ^ @variable
+                                         ^ @string
+                                              ^ @variable
+                                                 ^ @string
+a ${b//x/y} ${b/#x/y} ${b#x} ${b%%x*} ${b:|c} ${b:^c}
+^ @function
+    ^ @variable
+       ^ @string.regexp
+         ^ @string
+              ^ @variable
+                 ^ @string.regexp
+                   ^ @string
+                        ^ @variable
+                          ^ @string.regexp
+                               ^ @variable
+                                  ^^ @string.regexp
+                                        ^ @variable
+                                           ^ @variable
+                                                ^ @variable
+                                                   ^ @variable
+a ${${b}#c} ${$(d)[1]} ${"$(e)"%f}
+^ @function
+      ^ @variable
+         ^ @string.regexp
+                ^ @function
+                   ^ @constant.numeric.integer
+                         ^ @string
+                            ^ @function
+                              ^ @string
+                                ^ @string.regexp
+a *.c(.N) **/*(om[1]) a<1-9> (x|y)z ^a a~b
+^ @function
+  ^^^ @variable.parameter
+     ^^^^ @string.regexp
+          ^^^^ @variable.parameter
+              ^^^^^^^ @string.regexp
+                      ^^^^^^ @variable.parameter
+                             ^^^^^ @string.regexp
+                                  ^ @variable.parameter
+                                    ^^ @variable.parameter
+                                       ^^^ @variable.parameter
+a b(#q.) (#i)c (#b)(*)
+^ @function
+  ^ @variable.parameter
+   ^^^^^ @string.regexp
+         ^^^^ @string.regexp
+             ^ @variable.parameter
+               ^^^^^^^ @string.regexp
+a =ls ~b =(c) <(d) >(e)
+^ @function
+  ^^^ @variable.parameter
+      ^^ @variable.parameter
+           ^ @function
+                ^ @function
+                     ^ @function
+b[x]=1 b[$c]+=2 b=(x y) b[1,2]=() b=([k]=v)
+^ @variable
+  ^ @variable
+    ^ @operator
+     ^ @constant.numeric.integer
+       ^ @variable
+          ^ @variable
+            ^^ @operator
+              ^ @constant.numeric.integer
+                ^ @variable
+                 ^ @operator
+                   ^ @string
+                     ^ @string
+                        ^ @variable
+                          ^ @constant.numeric.integer
+                           ^ @operator
+                            ^ @constant.numeric.integer
+                              ^ @operator
+                                  ^ @variable
+                                   ^ @operator
+                                     ^^^^^ @string
+a $'\n' "$b[1]" "${(j:,:)c}" "a\"b"
+^ @function
+  ^^^^^ @string
+        ^ @string
+          ^ @variable
+            ^ @constant.numeric.integer
+              ^ @string
+                ^ @string
+                   ^^^^^^ @attribute
+                         ^ @variable
+                           ^ @string
+                             ^^ @string
+                               ^^ @constant.character.escape
+                                 ^^ @string
+a $(( 8#17 )) $[ 1 + 2 ] $(<b)
+^ @function
+      ^^^^ @constant.numeric.integer
+                 ^ @constant.numeric.integer
+                   ^ @operator
+                     ^ @constant.numeric.integer
+                           ^ @operator
+                            ^ @string.special.path

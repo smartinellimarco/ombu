@@ -12,6 +12,4 @@ formatter = { command = "shfmt", args = ["--language-dialect", "zsh", "-"] }
 
 [grammar]
 name = "zsh"
-git = "https://github.com/georgeharker/tree-sitter-zsh"
-rev = "77eee01fa3226133e7ae49c2297de558ebb75df0"
 license = "MIT"

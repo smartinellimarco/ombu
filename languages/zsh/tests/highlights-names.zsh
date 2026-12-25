@@ -16,7 +16,7 @@ autoload -Uz compinit && compinit
 typeset -A colors
 ^^^^^^^ @keyword.storage.type
         ^^ @variable.parameter
-           ^^^^^^ @variable.parameter
+           ^^^^^^ @variable
 local -a names=(one two)
 ^^^^^ @keyword.storage.type
       ^^ @variable.parameter
@@ -64,7 +64,7 @@ for name in $names; do
                      ^^ @attribute
                            ^^^ @attribute
                               ^^^^ @variable
-                                      ^ @attribute
+                                      ^ @punctuation.special
                                        ^^^^^ @variable
                                                 ^^^^^ @variable
                                                       ^ @constant.numeric.integer
@@ -97,7 +97,8 @@ if [[ $name == (#i)a* && -f ~/.zshrc ]]; then
 ^^ @keyword.control.conditional
        ^^^^ @variable
             ^^ @operator
-               ^^^^^^ @string.regexp
+               ^^^^ @string.regexp
+                   ^^ @string
                       ^^ @operator
                          ^^ @operator
                             ^^^^^^^^ @string
@@ -124,7 +125,7 @@ function hello() {
          ^^^^^ @function
   echo ${1:-you} $'a\n' | cat > out.txt &!
   ^^^^ @function.builtin
-         ^ @variable.builtin
+         ^ @variable
                  ^^^^^^ @string
                         ^ @operator
                           ^^^ @function
@@ -136,15 +137,15 @@ case $x in
       ^ @variable
         ^^ @keyword.control.conditional
   a|b) echo ${x//a/b} ;;
-  ^ @string.regexp
+  ^ @string
    ^ @operator
-    ^ @string.regexp
+    ^ @string
        ^^^^ @function.builtin
               ^ @variable
                  ^ @string.regexp
-                   ^ @string.regexp
+                   ^ @string
   *) echo `date` ;|
-  ^ @string.regexp
+  ^ @string
      ^^^^ @function.builtin
            ^^^^ @function
 esac
