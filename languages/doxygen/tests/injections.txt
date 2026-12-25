@@ -76,3 +76,22 @@
  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ @doxygen
  */
  ^^ @doxygen
+/// \code
+^^^^^^^^^ @doxygen
+/// /* a */ b();
+^^^^ @doxygen
+    ^^^^^^^ @comment
+            ^^^^ @cpp
+/// \endcode
+^^^^^^^^^^^^ @doxygen
+/**
+^^^ @doxygen
+ * @code {.py}
+ ^^^^^^^^^^^^^ @doxygen
+ * a = 1
+ ^^ @doxygen
+   ^^^^^ @python
+ * @endcode
+ ^^^^^^^^^^ @doxygen
+ */
+ ^^ @doxygen

@@ -207,6 +207,7 @@ module.exports = grammar({
       choice(
         seq(
           alias(command("code"), $.command_name),
+          optional($._blank_in_code),
           optional(alias(token.immediate(prec(1, /\{\.?[\w+#-]+\}/)), $.options)),
           optional($._lines),
           alias(command("endcode"), $.command_name),
@@ -247,8 +248,21 @@ module.exports = grammar({
         seq(alias(command("f\\{[^{}\\n]*\\}\\{?"), $.command_name), optional($._lines), alias(command("f\\}"), $.command_name)),
       ),
 
-    // The lines with no star before them, so they can be read as what they are
-    _lines: $ => repeat1(choice($.source, seq(alias($._newline, $.source), optional($._star)))),
+    // `\code {.cpp}`
+    _blank_in_code: _ => token.immediate(prec(1, /[ \t]+/)),
+
+    // The lines with no star before them, so they can be read as what they are. In those of `///` a comment
+    // of the code can end.
+    _lines: $ =>
+      repeat1(
+        choice(
+          $.source,
+          alias($._comment_end, $.source),
+          seq(alias($._newline, $.source), optional($._star)),
+        ),
+      ),
+
+    _comment_end: _ => token(prec(1, /\*+\//)),
 
     _newline: _ => token(prec(1, /\r?\n/)),
 
