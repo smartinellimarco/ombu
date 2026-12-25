@@ -28,8 +28,8 @@ struct Bracket {
 const MARKS: &[&str] = &["\\", "`"];
 
 impl Indents<'_> {
-    // What the query says of an error with an `opener` starts at it, and counts while nothing closes it. A bracket the
-    // query says nothing of is an `indent`.
+    // What the query says with an `opener` starts at it, and in an error counts while nothing closes it. A bracket of one
+    // the query says nothing of is an `indent`.
     pub(super) fn add_left_open(&self, found: &mut Vec<Capture>, last: usize, at: usize) {
         let errors: Vec<Node> =
             self.around(last).filter(|node| is_error(node) && self.is_line_of(node.layer(), at)).collect();
@@ -260,7 +260,7 @@ impl Indents<'_> {
                 break;
             };
 
-            if self.is_mark(comment.from(), comment.to()) {
+            if self.is_mark(comment.from(), comment.to()) || self.joins(comment.from(), comment.to()) {
                 break;
             }
 
@@ -343,6 +343,10 @@ impl Indents<'_> {
         before
             .filter(|node| is_error(node) || self.is_mark(node.to(), last))
             .map_or(last, |node| self.text_before(node.to()))
+    }
+
+    fn joins(&self, from: usize, to: usize) -> bool {
+        self.syntax.captures(self.text, "indents", from, to).iter().any(|c| c.name == "join")
     }
 
     fn is_mark(&self, from: usize, to: usize) -> bool {

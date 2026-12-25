@@ -120,25 +120,14 @@
 ;   a;
 ;   b
 ; ) {}
-((for_statement
-  "(" @anchor
-  [
-    condition: (_)
-    increment: (_)
-    initializer: (_)
-    ")"
-  ] @indent)
-  (#not-same-line? @anchor @indent))
-
-((for_in_statement
-  "(" @anchor
-  [
-    kind: _
-    left: (_)
-    right: (_)
-    ")"
-  ] @indent)
-  (#not-same-line? @anchor @indent))
+([
+  (for_in_statement
+    "(" @opener
+    ")" @closer)
+  (for_statement
+    "(" @opener
+    ")" @closer)
+] @indent)
 
 ; a
 ;   .b()

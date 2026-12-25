@@ -247,6 +247,7 @@ impl<'a> Indents<'a> {
         found.retain(|c| self.is_line_of(c.layer, at));
         self.add_left_open(&mut found, last, at);
         self.add_left_open_by_templates(&mut found, at);
+        end_at_closers(&mut found);
         found.sort_by_key(|c| (c.from, Reverse(c.to)));
 
         let mut anchors = HashMap::new();
@@ -368,7 +369,12 @@ impl<'a> Indents<'a> {
         c.name == "join" && c.from < end && end <= c.to
     }
 
+    // A comment goes with what is below it, which can ask this of it.
     fn first_joined(&self, row: usize) -> Option<usize> {
+        if self.commented(row).is_some() {
+            return None;
+        }
+
         match &*self.place(row) {
             Place::Code(depth) | Place::Aside(depth) => depth.joined,
             _ => None,
@@ -438,11 +444,13 @@ impl<'a> Indents<'a> {
     }
 
     fn opened_at(&self, row: usize) -> Option<usize> {
-        if let Place::Text { opener } = &*self.place(row) {
-            return Some(*opener);
+        let at = self.first(row);
+        let captures = self.syntax.captures(self.text, "indents", at, self.right(at));
+
+        if let Some(string) = captures.iter().find(|c| c.name == "opaque" && self.line(c.from) < row && c.to > at) {
+            return Some(self.line(string.from));
         }
 
-        let at = self.first(row);
         let closer = Node::at(self.syntax, at, self.right(at)).filter(|node| is_closer(node.kind()))?;
         let mut opener = None;
 
@@ -510,6 +518,15 @@ impl<'a> Indents<'a> {
         let to = self.text.ceil_char_boundary(at + 1);
 
         if self.text.byte(at) == b'\r' && to < self.text.len() && self.text.byte(to) == b'\n' { to + 1 } else { to }
+    }
+}
+
+fn end_at_closers(found: &mut [Capture]) {
+    let closers: HashMap<usize, usize> =
+        found.iter().filter(|c| c.name == "closer").map(|c| (c.group, c.to)).collect();
+
+    for c in found {
+        c.to = closers.get(&c.group).map_or(c.to, |to| c.to.min(*to));
     }
 }
 
