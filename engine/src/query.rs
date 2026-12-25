@@ -16,6 +16,9 @@ enum Test {
     Kind(Vec<String>),
     Parent(Vec<String>),
     Ancestor(Vec<String>),
+    HeldBy(Vec<String>),
+    BreaksIn(Vec<String>),
+    BreaksFirstIn(Vec<String>),
     SameLine(u32),
     OneLine,
     FirstOnLine,
@@ -204,6 +207,9 @@ impl Filter {
             ("kind-eq?", kinds) => Test::Kind(strings(name, kinds)?),
             ("has-parent?", kinds) => Test::Parent(strings(name, kinds)?),
             ("has-ancestor?", kinds) => Test::Ancestor(strings(name, kinds)?),
+            ("held-by?", kinds) => Test::HeldBy(strings(name, kinds)?),
+            ("breaks-in?", kinds) => Test::BreaksIn(strings(name, kinds)?),
+            ("breaks-first-in?", kinds) => Test::BreaksFirstIn(strings(name, kinds)?),
             ("same-line?", [QueryPredicateArg::Capture(other)]) => Test::SameLine(*other),
             ("one-line?", []) => Test::OneLine,
             ("first-on-line?", []) => Test::FirstOnLine,
@@ -225,20 +231,18 @@ impl Test {
         match self {
             Test::Kind(kinds) => is(node, kinds),
             Test::Parent(kinds) => node.parent().is_some_and(|parent| is(parent, kinds)),
-            // From the root down: a node doesn't know its parent, and `parent` goes down to it each time.
-            Test::Ancestor(kinds) => {
-                let mut at = Some(root);
+            Test::Ancestor(kinds) => around(node, root).iter().any(|ancestor| is(*ancestor, kinds)),
+            Test::HeldBy(kinds) => {
+                let holder = around(node, root).into_iter().rfind(|ancestor| ancestor.start_byte() < node.start_byte());
 
-                while let Some(ancestor) = at.filter(|ancestor| *ancestor != node) {
-                    if is(ancestor, kinds) {
-                        return true;
-                    }
-
-                    at = ancestor.child_with_descendant(node);
-                }
-
-                false
+                holder.is_some_and(|holder| is(holder, kinds))
             }
+            Test::BreaksIn(kinds) => {
+                let mut edge = std::iter::successors(Some(node), |node| node.child(0));
+
+                edge.any(|node| is(node, kinds) && has_break(node))
+            }
+            Test::BreaksFirstIn(kinds) => first_break(node, text).is_some_and(|holder| is(holder, kinds)),
             Test::SameLine(other) => {
                 let Some(other) = found.iter().find(|f| f.capture == *other) else { return false };
 
@@ -258,6 +262,44 @@ impl Test {
             }
         }
     }
+}
+
+// The nodes a node is in, from the root down: it doesn't know its parent, and `parent` goes down to it each time.
+fn around<'t>(node: Node<'t>, root: Node<'t>) -> Vec<Node<'t>> {
+    let mut nodes = Vec::new();
+    let mut at = Some(root);
+
+    while let Some(ancestor) = at.filter(|ancestor| *ancestor != node) {
+        nodes.push(ancestor);
+        at = ancestor.child_with_descendant(node);
+    }
+
+    nodes
+}
+
+// Whether two children of a node are in lines of their own.
+fn has_break(node: Node) -> bool {
+    let mut cursor = node.walk();
+    let children: Vec<_> = node.children(&mut cursor).collect();
+
+    children.windows(2).any(|pair| pair[0].end_position().row < pair[1].start_position().row)
+}
+
+// The innermost node that is on both sides of the first line break of another.
+fn first_break<'t>(node: Node<'t>, text: &Rope) -> Option<Node<'t>> {
+    let (from, to) = (node.start_position().row, node.end_position().row);
+
+    if from == to {
+        return None;
+    }
+
+    let below = text.line_to_byte_idx(from + 1, LineType::LF);
+    let above = text.slice(node.start_byte()..below);
+    let before = below - above.chars_at(above.len()).reversed().take_while(|c| c.is_whitespace()).count();
+    let after =
+        below + text.slice(below..).chars().take_while(|c| c.is_whitespace()).map(char::len_utf8).sum::<usize>();
+
+    if after < node.end_byte() { node.descendant_for_byte_range(before - 1, after + 1) } else { None }
 }
 
 impl Offset {

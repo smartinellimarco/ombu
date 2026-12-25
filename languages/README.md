@@ -79,6 +79,9 @@ All have a `not-` too, and when a capture has many nodes, it is true when it is 
 | `(#kind-eq? @a "x" "y")` | `@a` is one of those kinds of node |
 | `(#has-parent? @a "x" "y")` | the parent of `@a` is one of them |
 | `(#has-ancestor? @a "x" "y")` | something around `@a` is one of them |
+| `(#held-by? @a "x" "y")` | the innermost node that has `@a` and starts before it is one of them: `if (a && b && c)` holds `a && b` |
+| `(#breaks-in? @a "x" "y")` | one of them starts where `@a` does and has two children in lines of their own: a chain that is cut at a dot, with a call `f(⏎a)⏎.b()` first or not |
+| `(#breaks-first-in? @a "x" "y")` | the first line break of `@a` is right in one of them: `a⏎.b()` breaks in the chain, and `f(⏎a)⏎.b()` in the arguments |
 | `(#same-line? @a @b)` | the two start on the same line |
 | `(#one-line? @a)` | `@a` starts and ends on the same line |
 | `(#first-on-line? @a)` | `@a` is the first thing on its line |
