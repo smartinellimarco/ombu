@@ -87,6 +87,33 @@ impl Node {
         self.syntax.host(self.layer)
     }
 
+    // It and all the ones that it is in, from the innermost out. A parent is looked for from the root down, so one by one
+    // they take the square of how deep it is.
+    pub fn with_parents(&self) -> Vec<Node> {
+        let mut nodes = Vec::new();
+        let mut inner = Some(self.with(self.layer, self.node()));
+
+        while let Some(node) = inner {
+            let root = self.syntax.layers[node.layer].tree.root_node();
+            let its = nodes.len();
+            let mut at = root;
+
+            while at != node.node() {
+                nodes.push(self.with(node.layer, at));
+
+                let Some(child) = at.child_with_descendant(node.node()) else { break };
+
+                at = child;
+            }
+
+            inner = self.syntax.host(node.layer);
+            nodes.push(node);
+            nodes[its..].reverse();
+        }
+
+        nodes
+    }
+
     // The ones of its own layer.
     pub fn own_children(&self) -> Vec<Node> {
         let node = self.node();

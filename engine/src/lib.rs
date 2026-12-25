@@ -1,6 +1,7 @@
 #![doc = include_str!("../README.md")]
 
 mod diff;
+mod parents;
 mod parsers;
 mod query;
 mod stretches;

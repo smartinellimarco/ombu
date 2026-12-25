@@ -141,58 +141,27 @@
 ; a &&
 ;   b ===
 ;     c
-(binary_expression
-  (binary_expression
-    operator: [
-      "!="
-      "!=="
-      "<"
-      "<="
-      "=="
-      "==="
-      ">"
-      ">="
-    ]) @indent)
+((binary_expression
+  operator: _ @_operator) @indent
+  (#has-parent? @indent "binary_expression")
+  (#kind-eq? @_operator "!=" "!==" "<" "<=" "==" "===" ">" ">="))
 
 ; a &&
 ;   b +
 ;     c
-(binary_expression
-  operator: [
-    "!="
-    "!=="
-    "&&"
-    "<"
-    "<="
-    "=="
-    "==="
-    ">"
-    ">="
-    "??"
-    "||"
-  ]
+((binary_expression
+  operator: _ @_above
   (binary_expression
-    operator: [
-      "%"
-      "*"
-      "**"
-      "+"
-      "-"
-      "/"
-    ]) @indent)
+    operator: _ @_operator) @indent)
+  (#kind-eq? @_above "!=" "!==" "&&" "<" "<=" "==" "===" ">" ">=" "??" "||")
+  (#kind-eq? @_operator "%" "*" "**" "+" "-" "/"))
 
-(binary_expression
-  operator: [
-    "+"
-    "-"
-  ]
+((binary_expression
+  operator: _ @_above
   (binary_expression
-    operator: [
-      "%"
-      "*"
-      "**"
-      "/"
-    ]) @indent)
+    operator: _ @_operator) @indent)
+  (#kind-eq? @_above "+" "-")
+  (#kind-eq? @_operator "%" "*" "**" "/"))
 
 (_
   [

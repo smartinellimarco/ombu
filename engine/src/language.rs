@@ -18,13 +18,20 @@ impl Language {
         let bytes = std::fs::read(path)?;
         let name = path.file_stem().and_then(|stem| stem.to_str()).context("a grammar is named by its file")?;
         let grammar = parsers::store()?.load_language(name, &bytes).map_err(|e| anyhow!(e.message))?;
-        let mut queries = HashMap::new();
 
-        for (kind, source) in sources {
-            let query = Query::new(&grammar, &source).with_context(|| kind.clone())?;
+        // A big query takes more to compile than its grammar to load, so they do it at the same time.
+        let queries = std::thread::scope(|scope| {
+            let mut compiling = Vec::new();
 
-            queries.insert(kind, query);
-        }
+            for (kind, source) in &sources {
+                let grammar = &grammar;
+                let compile = move || Query::new(grammar, source).with_context(|| kind.clone());
+
+                compiling.push((kind.clone(), scope.spawn(compile)));
+            }
+
+            compiling.into_iter().map(|(kind, query)| Ok((kind, query.join().unwrap()?))).collect::<anyhow::Result<_>>()
+        })?;
 
         Ok(Language { name: name.to_string(), grammar, queries })
     }

@@ -6,6 +6,7 @@ use ropey::{LineType, Rope};
 use streaming_iterator::StreamingIterator;
 use tree_sitter::{Language, Node, QueryCursor, QueryPredicate, QueryPredicateArg};
 
+use crate::parents::Parents;
 use crate::text::Text;
 
 // Matches of one cursor that are open at a time. Past it the oldest is dropped, so a file made to
@@ -120,6 +121,7 @@ impl Query {
     // a row starts at the parent of them.
     pub(crate) fn matches<'t>(&self, root: Node<'t>, text: &Rope, range: Range<usize>) -> Vec<Match<'t>> {
         let mut cursor = QueryCursor::new();
+        let parents = Parents::new(root, range.clone());
         let mut out = Vec::new();
 
         cursor.set_match_limit(OPEN);
@@ -135,7 +137,7 @@ impl Query {
                 found.push(Found { capture: c.index, node: c.node, from: c.node.start_byte(), to: c.node.end_byte() });
             }
 
-            if !pattern.filters.iter().all(|filter| filter.passes(&found, root, text)) {
+            if !pattern.filters.iter().all(|filter| filter.passes(&found, &parents, text)) {
                 continue;
             }
 
@@ -221,21 +223,21 @@ impl Filter {
         Ok(Filter { capture: *capture, test, wanted })
     }
 
-    fn passes(&self, found: &[Found], root: Node, text: &Rope) -> bool {
+    fn passes<'t>(&self, found: &[Found<'t>], parents: &Parents<'t>, text: &Rope) -> bool {
         let mut asked = found.iter().filter(|f| f.capture == self.capture);
 
-        asked.all(|f| self.test.holds(f.node, found, root, text) == self.wanted)
+        asked.all(|f| self.test.holds(f.node, found, parents, text) == self.wanted)
     }
 }
 
 impl Test {
-    fn holds(&self, node: Node, found: &[Found], root: Node, text: &Rope) -> bool {
+    fn holds<'t>(&self, node: Node<'t>, found: &[Found<'t>], parents: &Parents<'t>, text: &Rope) -> bool {
         match self {
             Test::Kind(kinds) => is(node, kinds),
-            Test::Parent(kinds) => node.parent().is_some_and(|parent| is(parent, kinds)),
-            Test::Ancestor(kinds) => around(node, root).iter().any(|ancestor| is(*ancestor, kinds)),
+            Test::Parent(kinds) => parents.of(node).is_some_and(|parent| is(parent, kinds)),
+            Test::Ancestor(kinds) => parents.around(node).any(|ancestor| is(ancestor, kinds)),
             Test::HeldBy(kinds) => {
-                let holder = around(node, root).into_iter().rfind(|ancestor| ancestor.start_byte() < node.start_byte());
+                let holder = parents.around(node).find(|ancestor| ancestor.start_byte() < node.start_byte());
 
                 holder.is_some_and(|holder| is(holder, kinds))
             }
@@ -258,7 +260,7 @@ impl Test {
 
                 row(node.start_byte(), text) == row(node.end_byte(), text) - blanks
             }
-            Test::Outermost => node.parent().is_none_or(|parent| parent.kind() != node.kind()),
+            Test::Outermost => parents.of(node).is_none_or(|parent| parent.kind() != node.kind()),
             Test::FirstOnLine => {
                 let line = text.line_to_byte_idx(row(node.start_byte(), text), LineType::LF);
 
@@ -266,19 +268,6 @@ impl Test {
             }
         }
     }
-}
-
-// The nodes a node is in, from the root down: it doesn't know its parent, and `parent` goes down to it each time.
-fn around<'t>(node: Node<'t>, root: Node<'t>) -> Vec<Node<'t>> {
-    let mut nodes = Vec::new();
-    let mut at = Some(root);
-
-    while let Some(ancestor) = at.filter(|ancestor| *ancestor != node) {
-        nodes.push(ancestor);
-        at = ancestor.child_with_descendant(node);
-    }
-
-    nodes
 }
 
 // The line of `at`. The one tree-sitter has of a node counts the line breaks that are only in what the parser reads.

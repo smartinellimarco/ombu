@@ -74,7 +74,7 @@ impl Indents<'_> {
         for node in Node::in_each_layer(self.syntax, self.left(at), at) {
             let layer = node.layer();
 
-            for node in std::iter::successors(Some(node), Node::parent).take_while(|it| it.layer() == layer) {
+            for node in node.with_parents().into_iter().take_while(|it| it.layer() == layer) {
                 if nodes.contains(&node) {
                     break;
                 }
