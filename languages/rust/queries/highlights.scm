@@ -118,6 +118,7 @@
 
 (shebang) @comment
 (line_comment) @comment.line
+(hidden_line_marker) @comment.line
 (block_comment) @comment.block
 
 ; Doc Comments
@@ -260,9 +261,11 @@
 (continue_expression "continue" @keyword.control.repeat)
 
 [
+  "become"
   "return"
   "yield"
 ] @keyword.control.return
+(yeet_expression ["do" "yeet"] @keyword.control.return)
 
 "await" @keyword.control
 
@@ -291,10 +294,17 @@
 
 [
   "async"
+  "auto"
   "default"
   "extern"
+  "final"
+  "pin"
   "pub"
+  "safe"
 ] @keyword.storage.modifier
+"in" @keyword.control.repeat
+(visibility_modifier "in" @keyword.storage.modifier)
+(impl_restriction ["impl" "in"] @keyword.storage.modifier)
 
 (for_expression
   [
@@ -302,6 +312,8 @@
     "in"
   ] @keyword.control.repeat)
 (gen_block "gen" @keyword.control)
+(function_modifiers "gen" @keyword.storage.modifier)
+(builtin_expression "builtin" @keyword)
 
 [
   "struct"
@@ -313,7 +325,7 @@
 "let" @keyword.storage.type
 "fn" @keyword.function
 "unsafe" @keyword.storage.modifier
-"macro_rules!" @function.macro
+["macro" "macro_rules!"] @function.macro
 
 (mutable_specifier) @keyword.storage.modifier.mut
 
@@ -509,9 +521,23 @@
   (#eq? @attribute "derive")
 )
 
+; In what isn't read as Rust
+(token_tree
+  (identifier) @function
+  .
+  (token_tree "("))
+(metavariable
+  "${"
+  .
+  (identifier) @function.builtin)
+
 (token_repetition_pattern) @punctuation.delimiter
 (token_repetition_pattern [")" "(" "$"] @punctuation.special)
 (token_repetition_pattern "?" @operator)
+(token_repetition ["$" "#"] @punctuation.special)
+(token_repetition ["*" "+" "++" "+*"] @operator)
+(metavariable ["${" "}"] @punctuation.special)
+"$$" @punctuation.special
 
 ; ---
 ; Prelude

@@ -22,6 +22,9 @@
   (unit_type)
   (unit_expression)
   (visibility_modifier "(")
+  (impl_restriction)
+  (metavariable "${")
+  (modified_bound "[")
   (parenthesized_expression)
   (token_repetition_pattern)
 
@@ -56,7 +59,7 @@
   "#"
   "[" "]"
   "(" ")"
-  "{" "}"
+  "{" "}" "${"
 ] @rainbow.bracket
 
 (type_parameters ["<" ">"] @rainbow.bracket)

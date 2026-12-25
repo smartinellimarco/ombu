@@ -3,7 +3,15 @@
 ([(line_comment !doc) (block_comment !doc)] @injection.content
  (#set! injection.language "comment"))
 
-((doc_comment) @injection.content
+; An attribute that writes a line of the documentation goes on with it, and nothing of it is read.
+([
+  (doc_comment)
+  (attribute_item
+    (attribute
+      .
+      (identifier) @_doc
+      (#eq? @_doc "doc")))
+ ] @injection.content
  (#set! injection.language "markdown-rustdoc")
  (#set! injection.combined "lines"))
 
@@ -14,6 +22,24 @@
 
 ((macro_rule
   (token_tree) @injection.content)
+ (#set! injection.language "rust")
+ (#set! injection.include-children))
+
+; What it repeats. The one that is in a tree is read with it.
+((token_repetition
+  (token_tree) @injection.content)
+ (#not-has-ancestor? @injection.content "token_tree")
+ (#set! injection.language "rust")
+ (#set! injection.include-children))
+
+; What isn't Rust can have Rust in its brackets: `select! { a = b => { c() } }`
+((source_file
+  (token_tree
+    [
+      (token_tree) @injection.content
+      (token_repetition
+        (token_tree) @injection.content)
+    ]))
  (#set! injection.language "rust")
  (#set! injection.include-children))
 
@@ -132,68 +158,80 @@
   (#set! injection.language "sql")
   (#set! injection.combined "parent"))
 
-; Special language `tree-sitter-rust-format-args` for Rust macros,
-; which use `format_args!` under the hood and therefore have
-; the `format_args!` syntax.
-;
-; This language is injected into a hard-coded set of macros.
-(
-  (macro_invocation
-    macro:
-      [
-        (scoped_identifier
-          name: (_) @_macro_name)
-        (identifier) @_macro_name
-      ]
-    (token_tree) @injection.content
-  )
-  (#any-of? @_macro_name
-    ; 1st argument is `format_args!`
-
+; What `format_args!` reads: the first string of some macros,
+((macro_invocation
+  macro: [
+    (scoped_identifier name: (_) @_macro)
+    (identifier) @_macro
+  ]
+  (token_tree
+    .
+    _
+    .
+    (_ (string_content) @injection.content)))
+  (#any-of? @_macro
     ; std
-    "print" "println" "eprint" "eprintln"
-    "format" "format_args" "todo" "panic"
-    "unreachable" "unimplemented" "compile_error"
-    ; log
-    "crit" "trace" "debug" "info" "warn" "error"
-    ; anyhow
-    "anyhow" "bail"
-    ; syn
-    "format_ident"
-    ; indoc
-    "formatdoc" "printdoc" "eprintdoc" "writedoc"
-    ; iced
-    "text"
-    ; ratatui
-    "span"
-    ; eyre
-    "eyre"
-    ; miette
-    "miette"
+    "print" "println" "eprint" "eprintln" "format" "format_args" "todo" "panic" "unreachable" "unimplemented"
+    "compile_error"
+    ; anyhow, eyre, miette
+    "anyhow" "bail" "eyre" "miette"
+    ; indoc, syn
+    "formatdoc" "printdoc" "eprintdoc" "format_ident"
+    ; iced, ratatui
+    "text" "span"
+    ; log, tracing
+    "crit" "trace" "debug" "info" "warn" "error")
+  (#set! injection.language "rust-format-args")
+  (#set! injection.include-children)
+  (#set! injection.combined "parent"))
 
-    ; 2nd argument is `format_args!`
-
+; the one after a comma of others: `info!(target: "a", b = 1, "{c}")`,
+((macro_invocation
+  macro: [
+    (scoped_identifier name: (_) @_macro)
+    (identifier) @_macro
+  ]
+  (token_tree
+    ","
+    .
+    (_ (string_content) @injection.content)))
+  (#any-of? @_macro
     ; std
     "write" "writeln" "assert" "debug_assert"
-    ; anyhow
-    "ensure"
-    ; defmt
-    "expect" "unwrap"
-    ; ratatui
-    "span"
-
-    ; 3rd argument is `format_args!`
-
-    ; std
-    "assert_eq" "debug_assert_eq" "assert_ne" "debug_assert_ne"
-
-    ; Dioxus's rsx! macro accepts string interpolation in all
-    ; strings, across the entire token tree
-    "rsx"
-  )
-  (#set! injection.language "rust-format-args-macro")
+    ; anyhow, defmt, indoc
+    "ensure" "expect" "unwrap" "writedoc"
+    ; ratatui, log, tracing
+    "span" "crit" "trace" "debug" "info" "warn" "error")
+  (#set! injection.language "rust-format-args")
   (#set! injection.include-children)
-)
+  (#set! injection.combined "parent"))
+
+; the third,
+((macro_invocation
+  macro: [
+    (scoped_identifier name: (_) @_macro)
+    (identifier) @_macro
+  ]
+  (token_tree
+    ","
+    ","
+    .
+    (_ (string_content) @injection.content)))
+  (#any-of? @_macro "assert_eq" "debug_assert_eq" "assert_ne" "debug_assert_ne")
+  (#set! injection.language "rust-format-args")
+  (#set! injection.include-children)
+  (#set! injection.combined "parent"))
+
+; and any string of the `rsx!` of Dioxus.
+((macro_invocation
+  macro: [
+    (scoped_identifier name: (_) @_macro)
+    (identifier) @_macro
+  ]
+  (token_tree) @injection.content)
+  (#eq? @_macro "rsx")
+  (#set! injection.language "rust-format-args-macro")
+  (#set! injection.include-children))
 
 ; for some queries (e.g. when you have generic table names) you need to wrap it in `AssertSqlSafe`
 ; after `format!` so it can overwrite `format!` formatting correctly.

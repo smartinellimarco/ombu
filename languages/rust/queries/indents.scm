@@ -1,165 +1,210 @@
-; From Helix (MPL-2.0).
+; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (use_list)
-  (block)
-  (match_block)
   (arguments)
-  (parameters)
-  (declaration_list)
-  (field_declaration_list)
-  (ordered_field_declaration_list)
-  (field_initializer_list)
-  (struct_pattern)
-  (tuple_pattern)
-  (unit_expression)
-  (enum_variant_list)
-  (call_expression)
-  (binary_expression)
-  (field_expression)
-  (await_expression)
-  (tuple_expression)
   (array_expression)
-  (where_clause)
-  (type_cast_expression)
-
-  (token_tree)
+  (array_type)
+  (binary_expression)
+  (bounded_type)
+  (declaration_list)
+  (enum_variant_list)
+  (field_declaration_list)
+  (field_initializer_list)
+  (let_chain)
   (macro_definition)
+  (match_block)
+  (ordered_field_declaration_list)
+  (parameters)
+  (parenthesized_expression)
+  (range_expression)
+  (slice_pattern)
+  (struct_pattern)
+  (token_tree)
   (token_tree_pattern)
-  (token_repetition)
+  (trait_bounds)
+  (tuple_expression)
+  (tuple_pattern)
+  (tuple_struct_pattern)
+  (tuple_type)
+  (type_arguments)
+  (type_cast_expression)
+  (type_parameters)
+  (unit_expression)
+  (use_list)
+  (where_clause)
 ] @indent
 
 [
-  "}"
-  "]"
   ")"
+  "]"
+  "}"
 ] @outdent
 
-; Indent the right side of assignments.
-; The #not-same-line? predicate is required to prevent an extra indent for e.g.
-; an else-clause where the previous if-clause starts on the same line as the assignment.
-(assignment_expression
-  .
-  (_) @expr-start
-  right: (_) @indent
-  (#not-same-line? @indent @expr-start)
+([
+  (type_arguments
+    ">" @outdent)
+  (type_parameters
+    ">" @outdent)
+])
 
-)
-(compound_assignment_expr
-  .
-  (_) @expr-start
-  right: (_) @indent
-  (#not-same-line? @indent @expr-start)
+[
+  (block_comment)
+  (raw_string_literal)
+  (string_literal)
+] @opaque
 
-)
-(let_declaration
-  "let" @expr-start
-  value: (_) @indent
-  alternative: (_)? @indent
-  (#not-same-line? @indent @expr-start)
+(index_expression
+  "[" @anchor) @indent
 
-)
-(let_condition
-  .
-  (_) @expr-start
-  value: (_) @indent
-  (#not-same-line? @indent @expr-start)
+; impl A
+;     for B
+(impl_item
+  "impl" @anchor
+  "for" @indent)
 
-)
-(if_expression
-  .
-  (_) @expr-start
-  condition: (_) @indent
-  (#not-same-line? @indent @expr-start)
+((impl_item
+  "impl" @anchor
+  type: (_) @indent)
+  (#not-same-line? @anchor @indent))
 
-)
-(static_item
-  .
-  (_) @expr-start
-  value: (_) @indent
-  (#not-same-line? @indent @expr-start)
-
-)
-(field_pattern
-  .
-  (_) @expr-start
-  pattern: (_) @indent
-  (#not-same-line? @indent @expr-start)
-
-)
-; Indent type aliases that span multiple lines, similar to
-; regular assignment expressions
 (type_item
+  "type" @anchor
+  "=" @indent)
+
+; a =
+;     b
+([
+  (assignment_expression
+    "=" @anchor
+    right: (_) @indent)
+  (compound_assignment_expr
+    operator: _ @anchor
+    right: (_) @indent)
+  (const_item
+    "=" @anchor
+    value: (_) @indent)
+  (field_declaration
+    ":" @anchor
+    type: (_) @indent)
+  (field_initializer
+    ":" @anchor
+    value: (_) @indent)
+  (field_pattern
+    ":" @anchor
+    pattern: (_) @indent)
+  (for_expression
+    "in" @anchor
+    value: (_) @indent)
+  (if_expression
+    "if" @anchor
+    condition: (_) @indent)
+  (let_condition
+    "=" @anchor
+    value: (_) @indent)
+  (let_declaration
+    "=" @anchor
+    value: (_) @indent)
+  (match_arm
+    "=>" @anchor
+    value: (_) @indent)
+  (parameter
+    ":" @anchor
+    type: (_) @indent)
+  (static_item
+    "=" @anchor
+    value: (_) @indent)
+  (trait_alias
+    "=" @anchor
+    bounds: (_) @indent)
+  (type_binding
+    "=" @anchor
+    type: (_) @indent)
+  (type_item
+    "=" @anchor
+    type: (_) @indent)
+  (while_expression
+    "while" @anchor
+    condition: (_) @indent)
+]
+  (#not-same-line? @anchor @indent)
+  (#not-kind-eq? @indent "block"))
+
+; |a|
+;     b
+((closure_expression
+  parameters: (closure_parameters
+    "|" @anchor
+    .)
+  body: (_) @indent)
+  (#not-same-line? @anchor @indent)
+  (#not-kind-eq? @indent "block"))
+
+((block) @indent
+  (#not-has-parent? @indent "closure_expression"))
+
+; a(|b,
+;    c| {
+;     d
+; })
+(closure_expression
+  body: (block) @indent) @anchor
+
+; A(b)
+;     if c =>
+((match_pattern
   .
-  (_) @expr-start
-  type: (_) @indent
-  (#not-same-line? @indent @expr-start)
+  (_) @anchor
+  "if" @indent)
+  (#not-same-line? @anchor @indent))
 
-)
+; a
+;     .b()
+([
+  (await_expression
+    .
+    (_) @_object
+    "." @_dot)
+  (field_expression
+    value: (_) @_object
+    "." @_dot)
+  (call_expression
+    function: (field_expression
+      value: (_) @_object
+      "." @_dot))
+  (call_expression
+    function: (generic_function
+      function: (field_expression
+        value: (_) @_object
+        "." @_dot)))
+] @indent
+  (#not-same-line? @_object @_dot)
+  (#not-match? @_object "\\A[^\\n\\r]*[({\\[][\\t ]*[\\n\\r]"))
 
-; Some field expressions where the left part is a multiline expression are not
-; indented by cargo fmt.
-; Because this multiline expression might be nested in an arbitrary number of
-; field expressions, this can only be matched using a Regex.
-(field_expression
-  value: (_) @val
-  "." @outdent
-  ; Check whether the first line ends with `(`, `{` or `[` (up to whitespace).
-  (#match? @val "(\\A[^\\n\\r]+(\\(|\\{|\\[)[\\t ]*(\\n|\\r))")
-)
-; Same as above, but with an additional `call_expression`. This is required since otherwise
-; the arguments of the function call won't be outdented.
-(call_expression
-  function: (field_expression
-    value: (_) @val
-    "." @outdent
-    (#match? @val "(\\A[^\\n\\r]+(\\(|\\{|\\[)[\\t ]*(\\n|\\r))")
-  )
-  arguments: (_) @outdent
-)
-; Same again for `.await` off a multiline receiver, so it lines up with the
-; other links in the chain instead of indenting a level deeper.
-(await_expression
-  (_) @val
-  "." @outdent
-  (#match? @val "(\\A[^\\n\\r]+(\\(|\\{|\\[)[\\t ]*(\\n|\\r))")
-)
+; c(a(
+;     d
+; )
+; .b())
+([
+  (await_expression
+    .
+    (_) @_object
+    "." @outdent)
+  (field_expression
+    value: (_) @_object
+    "." @outdent)
+] @indent
+  (#not-same-line? @_object @outdent)
+  (#match? @_object "\\A[^\\n\\r]*[({\\[][\\t ]*[\\n\\r]"))
 
-; Indent if guards in patterns.
-; Since the tree-sitter grammar doesn't create a node for the if expression,
-; it's not possible to do this correctly in all cases. Indenting the tail of the
-; whole pattern whenever it contains an `if` only fails if the `if` appears after
-; the second line of the pattern (which should only rarely be the case)
-(match_pattern
-  .
-  (_) @expr-start
-  "if" @pattern-guard
-  (#not-same-line? @expr-start @pattern-guard)
-) @indent
-
-; Align closure parameters if they span more than one line
-(closure_parameters
+; |a,
+;  b|
+((closure_parameters
   "|"
   .
   (_) @anchor
-  (_) @expr-end
-  .
-  (#not-same-line? @anchor @expr-end)
-) @align
-
-(for_expression
-  "in" @in
-  .
-  (_) @indent
-  (#not-same-line? @in @indent)
-
-)
-
-; Multi-line string / raw-string bodies are literal content: preserve them.
-[
-  (string_literal)
-  (raw_string_literal)
-] @opaque
+  (_) @_last
+  .) @align
+  (#not-same-line? @anchor @_last))
 
 ; What is left open
 (ERROR
@@ -177,10 +222,10 @@
     "*"
     "+"
     "-"
+    "->"
     "/"
+    "<"
     "="
     "=>"
     "||"
   ] @indent @extend)
-
-(block_comment) @opaque
