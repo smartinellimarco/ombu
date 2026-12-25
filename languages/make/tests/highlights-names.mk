@@ -10,7 +10,7 @@ SRC = $(wildcard *.c) $(CC:%=a)
         ^^^^^^^^ @function.builtin
                  ^^^ @string
                     ^ @punctuation.bracket
-                        ^^ @variable
+                        ^^ @variable.builtin
                            ^ @string.regexp
                              ^ @string
 include a.mk

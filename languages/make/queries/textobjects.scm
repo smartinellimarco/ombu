@@ -7,6 +7,11 @@
 (conditional
   consequence: _* @class.inside) @class.around
 
+[
+  (bsd_conditional)
+  (bsd_for)
+] @class.around
+
 (prerequisites
   (_) @parameter.inside @parameter.around)
 

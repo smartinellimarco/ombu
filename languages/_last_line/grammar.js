@@ -1,7 +1,7 @@
 // The last line of a file can have no end, and many grammars want one. With `...last_line(upstream)` in its
 // rules, a grammar takes `_file_end` too where something is before the end of a line. It is an external, which
 // `scanner.h` knows how to find. A grammar can have its own ones for the end of a line and of the file.
-const LINE_ENDS = ["\\n", "\\r?\\n", "\\r\\n", "\n", "\r", "\r\n", "\0"];
+const LINE_ENDS = ["\\n", "\\r?\\n", "\\r\\n", "[\\r\\n]+", "\n", "\r", "\r\n", "\0"];
 
 const last_line = ({ grammar: { rules } }, its = { line_end: "_line_end", file_end: "_file_end" }) => {
   const file_end = { type: "SYMBOL", name: its.file_end };

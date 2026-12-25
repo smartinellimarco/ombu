@@ -1,6 +1,8 @@
 [
   (archive)
   (automatic_variable ["(" "{"])
+  (condition "(")
+  (condition_call)
   (function_call)
   (ifeq_directive "(")
   (ifneq_directive "(")
