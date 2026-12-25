@@ -25,9 +25,9 @@
 ((list_lit
   .
   (sym_lit) @_head @anchor) @align
-  (#match? @_head "^((clojure.core/)?(def[a-z-]*|with-[a-z-]*|(cond|if|when)(-[a-z]+|->>?)?|alt!!?|are|as->|binding|bound-fn|case|catch|comment|condp|delay|do|doseq|dosync|dotimes|doto|extend|extend-protocol|extend-type|finally|fn|for|future|go|go-loop|let|letfn|locking|loop|ns|proxy|reify|testing|thread|try|while))\\s*$"
+  (#match? @_head "^(([a-zA-Z0-9.-]+/)?(def[a-z-]*|with-[a-z-]*|(cond|if|when)(-[a-z]+|->>?)?|[a-z-]+-case|alt!!?|are|as->|async|binding|bound-fn|case|catch|comment|condp|delay|do|doseq|dosync|dotimes|doto|extend|extend-protocol|extend-type|fdef|finally|fn|for|future|go|go-loop|let|letfn|locking|loop|ns|proxy|reify|testing|thread|try|while))\\s*$"
 )
-  (#not-match? @_head "^(default|deflate|defer)\\s*$")
+  (#not-match? @_head "^([a-zA-Z0-9.-]+/)?(default|deflate|defer)\\s*$")
   (#offset! @anchor 0 1 0 1))
 
 ; The rest is aligned to what comes first
@@ -105,9 +105,9 @@
   "(" @opener
   .
   (sym_lit) @_head @anchor) @align @extend
-  (#match? @_head "^((clojure.core/)?(def[a-z-]*|with-[a-z-]*|(cond|if|when)(-[a-z]+|->>?)?|alt!!?|are|as->|binding|bound-fn|case|catch|comment|condp|delay|do|doseq|dosync|dotimes|doto|extend|extend-protocol|extend-type|finally|fn|for|future|go|go-loop|let|letfn|locking|loop|ns|proxy|reify|testing|thread|try|while))\\s*$"
+  (#match? @_head "^(([a-zA-Z0-9.-]+/)?(def[a-z-]*|with-[a-z-]*|(cond|if|when)(-[a-z]+|->>?)?|[a-z-]+-case|alt!!?|are|as->|async|binding|bound-fn|case|catch|comment|condp|delay|do|doseq|dosync|dotimes|doto|extend|extend-protocol|extend-type|fdef|finally|fn|for|future|go|go-loop|let|letfn|locking|loop|ns|proxy|reify|testing|thread|try|while))\\s*$"
 )
-  (#not-match? @_head "^(default|deflate|defer)\\s*$")
+  (#not-match? @_head "^([a-zA-Z0-9.-]+/)?(default|deflate|defer)\\s*$")
   (#offset! @anchor 0 1 0 1))
 
 (ERROR

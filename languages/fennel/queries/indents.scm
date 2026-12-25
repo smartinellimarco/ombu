@@ -153,7 +153,10 @@
   (comment)) @align
   (#offset! @anchor 0 1 0 1))
 
-(string) @opaque
+[
+  (docstring)
+  (string)
+] @opaque
 
 ; What is left open
 (ERROR
