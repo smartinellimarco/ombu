@@ -243,24 +243,24 @@ impl Test {
                 let mut edge = std::iter::successors(Some(node), |node| node.child(0));
                 let is_asked = |it: Node| if kinds.is_empty() { it.kind() == node.kind() } else { is(it, kinds) };
 
-                edge.any(|it| is_asked(it) && has_break(it))
+                edge.any(|it| is_asked(it) && has_break(it, text))
             }
             Test::BreaksFirstIn(kinds) => first_break(node, text).is_some_and(|holder| is(holder, kinds)),
             Test::SameLine(other) => {
                 let Some(other) = found.iter().find(|f| f.capture == *other) else { return false };
 
-                node.start_position().row == other.node.start_position().row
+                row(node.start_byte(), text) == row(other.node.start_byte(), text)
             }
             // A node can end after the line break that closes it.
             Test::OneLine => {
                 let blanks = text.slice(node.byte_range()).chars_at(node.byte_range().len()).reversed();
                 let blanks = blanks.take_while(|c| c.is_whitespace()).filter(|&c| c == '\n').count();
 
-                node.start_position().row == node.end_position().row - blanks
+                row(node.start_byte(), text) == row(node.end_byte(), text) - blanks
             }
             Test::Outermost => node.parent().is_none_or(|parent| parent.kind() != node.kind()),
             Test::FirstOnLine => {
-                let line = text.line_to_byte_idx(node.start_position().row, LineType::LF);
+                let line = text.line_to_byte_idx(row(node.start_byte(), text), LineType::LF);
 
                 text.slice(line..node.start_byte()).chars().all(char::is_whitespace)
             }
@@ -281,17 +281,22 @@ fn around<'t>(node: Node<'t>, root: Node<'t>) -> Vec<Node<'t>> {
     nodes
 }
 
+// The line of `at`. The one tree-sitter has of a node counts the line breaks that are only in what the parser reads.
+fn row(at: usize, text: &Rope) -> usize {
+    text.byte_to_line_idx(at, LineType::LF)
+}
+
 // Whether two children of a node are in lines of their own.
-fn has_break(node: Node) -> bool {
+fn has_break(node: Node, text: &Rope) -> bool {
     let mut cursor = node.walk();
     let children: Vec<_> = node.children(&mut cursor).collect();
 
-    children.windows(2).any(|pair| pair[0].end_position().row < pair[1].start_position().row)
+    children.windows(2).any(|pair| row(pair[0].end_byte(), text) < row(pair[1].start_byte(), text))
 }
 
 // The innermost node that is on both sides of the first line break of another.
 fn first_break<'t>(node: Node<'t>, text: &Rope) -> Option<Node<'t>> {
-    let (from, to) = (node.start_position().row, node.end_position().row);
+    let (from, to) = (row(node.start_byte(), text), row(node.end_byte(), text));
 
     if from == to {
         return None;

@@ -270,6 +270,18 @@ fn a_break_starts_a_line_of_the_text_it_is_before() {
 }
 
 #[test]
+fn a_break_is_no_line_for_a_filter() {
+    let source = r#"
+(string start: _ @injection.break)
+((string_content) @injection.content (#set! injection.language "lua") (#set! injection.combined))"#;
+    let filtered = "((function_call) @call (#not-first-on-line? @call) (#one-line? @call))";
+    let lua = language("lua", &[("injections", source), ("folds", filtered)]);
+    let (text, syntax) = fresh("t = { 'x = 1 --', 'f(2)' }", "lua", &languages(&[&lua]));
+
+    assert_eq!(captures(&syntax, &text, "folds"), ["call:f(2)"]);
+}
+
+#[test]
 fn a_word_alone_on_its_line_is_a_break_where_the_language_says_so() {
     let source = r#"
 (entity) @injection.word
