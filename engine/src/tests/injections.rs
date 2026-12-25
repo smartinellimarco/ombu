@@ -97,6 +97,18 @@ fn inside_a_stretch_only_its_language_speaks_and_the_holes_are_of_the_one_above(
 }
 
 #[test]
+fn what_a_recovery_made_up_right_after_a_stretch_is_out_of_it() {
+    let queries = [
+        ("injections", r#"((number) @injection.content (#set! injection.language "lua"))"#),
+        ("highlights", r#"(array "]" @end)"#),
+    ];
+    let lua = language("lua", &[("highlights", "(number) @number")]);
+    let (text, syntax) = fresh("[1\n", "json", &languages(&[&language("json", &queries), &lua]));
+
+    assert_eq!(captures(&syntax, &text, "highlights"), ["number:1", "end:"]);
+}
+
+#[test]
 fn where_two_stretches_meet_the_later_pattern_wins_and_the_other_keeps_the_rest() {
     let json = r#"((string_content) @injection.content (#set! injection.language "json"))"#;
     let html = r#"((string_content) @injection.content (#set! injection.language "html"))"#;

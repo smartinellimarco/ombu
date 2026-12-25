@@ -160,14 +160,14 @@ impl Layer {
     }
 
     // Inside a stretch of another language only that language speaks. What spans the whole stretch is
-    // about it, and stays under.
+    // about it, and stays under. What the parser made up can be at either end of it, with no width.
     fn is_covered(&self, inside: &[(usize, usize)], text: &Rope, from: usize, to: usize) -> bool {
         let (from, to) = self.stretches.without_breaks(from, to);
         let next = inside.partition_point(|&(start, _)| start <= from);
         let Some(&(start, end)) = next.checked_sub(1).and_then(|i| inside.get(i)) else { return false };
         let is_whole = from == start && text::after_break(text, to) >= end;
 
-        to <= end && !is_whole
+        from < end && start < to && to <= end && !is_whole
     }
 }
 
