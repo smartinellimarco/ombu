@@ -190,7 +190,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
         let word = if reads("injection.word", "capital") { Word::Capital } else { Word::Name };
         let alone_breaks = reads("injection.alone", "break");
 
-        let Neighbours { stands, blanks } = beside.of(&written, text);
+        let Neighbours { stands, blanks } = beside.of(&written, &layer.stretches, text);
 
         for (from, to) in blanks {
             for (from, to) in left(&taken, from, to) {
@@ -321,28 +321,24 @@ impl Beside {
 
     // The ones that are of a text, those it goes on into and those that go on into it, and the blanks there
     // are between them, which many grammars give to nobody.
-    fn of(&self, ranges: &[Range], text: &Rope) -> Neighbours {
+    fn of(&self, ranges: &[Range], layer: &Stretches, text: &Rope) -> Neighbours {
         let mut found = Neighbours::default();
 
         for range in ranges {
-            let mut at = range.end_byte;
-            let mut next = text::after_blanks(text, at);
+            let (mut next, mut blanks) = after(range.end_byte, layer, text);
 
             while let Some(&(to, kind)) = self.by_start.get(&next) {
                 found.stands.insert((next, to, kind));
-                found.blanks.insert((at, next));
-                at = to;
-                next = text::after_blanks(text, at);
+                found.blanks.extend(blanks);
+                (next, blanks) = after(to, layer, text);
             }
 
-            at = range.start_byte;
-            next = text::before_blanks(text, at);
+            (next, blanks) = before(range.start_byte, layer, text);
 
             while let Some(&(from, kind)) = self.by_end.get(&next) {
                 found.stands.insert((from, next, kind));
-                found.blanks.insert((next, at));
-                at = from;
-                next = text::before_blanks(text, at);
+                found.blanks.extend(blanks);
+                (next, blanks) = before(from, layer, text);
 
                 if kind == As::Break {
                     break;
@@ -351,6 +347,39 @@ impl Beside {
         }
 
         found
+    }
+}
+
+// Where the text goes on past some blanks, and which ones. What isn't of the layer isn't there for it.
+fn after(mut at: usize, layer: &Stretches, text: &Rope) -> (usize, Vec<(usize, usize)>) {
+    let mut blanks = Vec::new();
+
+    loop {
+        let from = layer.after_gap(at);
+        let to = text::after_blanks(text, from).min(layer.end_from(from));
+
+        if from == to {
+            return (to, blanks);
+        }
+
+        blanks.push((from, to));
+        at = to;
+    }
+}
+
+fn before(mut at: usize, layer: &Stretches, text: &Rope) -> (usize, Vec<(usize, usize)>) {
+    let mut blanks = Vec::new();
+
+    loop {
+        let to = layer.before_gap(at);
+        let from = text::before_blanks(text, to).max(layer.start_to(to));
+
+        if from == to {
+            return (from, blanks);
+        }
+
+        blanks.push((from, to));
+        at = from;
     }
 }
 

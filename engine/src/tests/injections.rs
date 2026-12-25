@@ -193,6 +193,24 @@ fn a_pattern_combined_by_a_kind_reads_what_a_node_of_that_kind_has_as_one_text()
 }
 
 #[test]
+fn what_stands_for_a_word_is_beside_a_text_over_what_an_escape_around_leaves_out() {
+    let outer = r#"
+((string_content) @injection.content (#set! injection.language "inner"))
+(escape_sequence) @injection.escape"#;
+    let inner = r#"
+((string_content) @injection.content (#set! injection.language "last"))
+(escape_sequence) @injection.word"#;
+    let mut known = languages(&[&language("lua", &[("injections", outer)])]);
+
+    known.insert("inner".into(), Some(language("lua", &[("injections", inner)])));
+    known.insert("last".into(), Some(language("lua", &[("folds", "(assignment_statement) @a")])));
+
+    let (text, syntax) = fresh(r#"a = "b = 'c = \\n'""#, "lua", &known);
+
+    assert_eq!(captures(&syntax, &text, "folds"), [r"a:c = \\n"]);
+}
+
+#[test]
 fn an_escape_is_what_it_stands_for() {
     let source = r#"
 (escape_sequence) @injection.escape

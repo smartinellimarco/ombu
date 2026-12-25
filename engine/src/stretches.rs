@@ -75,6 +75,32 @@ impl Stretches {
         (range.start_byte <= from && to <= range.end_byte).then(|| self.kinds[i])
     }
 
+    // Where the text goes on from a place, which can be in none of the stretches, and where that one ends.
+    pub(crate) fn after_gap(&self, at: usize) -> usize {
+        self.from(at).map_or(at, |range| at.max(range.start_byte))
+    }
+
+    pub(crate) fn end_from(&self, at: usize) -> usize {
+        self.from(at).map_or(at, |range| range.end_byte)
+    }
+
+    // And the same towards the start.
+    pub(crate) fn before_gap(&self, at: usize) -> usize {
+        self.to(at).map_or(at, |range| at.min(range.end_byte))
+    }
+
+    pub(crate) fn start_to(&self, at: usize) -> usize {
+        self.to(at).map_or(at, |range| range.start_byte)
+    }
+
+    fn from(&self, at: usize) -> Option<&Range> {
+        self.ranges.get(self.ranges.partition_point(|range| range.end_byte <= at))
+    }
+
+    fn to(&self, at: usize) -> Option<&Range> {
+        self.ranges[..self.ranges.partition_point(|range| range.start_byte < at)].last()
+    }
+
     // A node with no break where it starts nor where it ends: they are of the language around.
     pub(crate) fn without_breaks(&self, mut from: usize, mut to: usize) -> (usize, usize) {
         let breaks = |at| matches!(self.kind(at, at + 1), Some(As::Break | As::Word(Word::Break)));
@@ -93,7 +119,7 @@ impl Stretches {
     // What tree-sitter reads at a place, up to the end of the stretch at most.
     pub(crate) fn read<'a>(&self, text: &'a Rope, at: usize) -> &'a [u8] {
         let i = self.ranges.partition_point(|range| range.end_byte <= at);
-        let Some(range) = self.ranges.get(i).filter(|range| range.start_byte <= at) else { return chunk_at(text, at) };
+        let Some(range) = self.from(at).filter(|range| range.start_byte <= at) else { return chunk_at(text, at) };
         let chunk = match self.kinds[i] {
             As::Text => chunk_at(text, at),
             As::Word(Word::Name) => NAME,
