@@ -19,14 +19,12 @@
 
 ; What is left open
 [
+  (check_block)
   (schema_statement)
   (protocol_statement)
   (mixin_statement)
   (rule_statement)
 ] @extend
-
-(check_block
-  ":" @extend .)
 
 (ERROR
   [
