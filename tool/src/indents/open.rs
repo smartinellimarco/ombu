@@ -88,7 +88,8 @@ impl Indents<'_> {
 
     fn left_open_by_a_template(&self, end: usize) -> Vec<Capture<'_>> {
         let row = self.line(end);
-        let whole = self.around(end).take_while(|node| node.to() <= self.right(end)).last();
+        let code = Node::at(self.syntax, self.left(end), end).map_or(Vec::new(), |node| node.with_own_parents());
+        let whole = code.iter().take_while(|node| node.to() <= self.right(end)).last();
         let within = whole.map_or(end..end, |node| node.from()..node.to().max(end + 1));
         let mut found = self.syntax.captures(self.text, "indents", self.first(row), end);
 

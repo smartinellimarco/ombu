@@ -72,9 +72,7 @@ impl Indents<'_> {
         let mut nodes: Vec<Node> = self.around(last).collect();
 
         for node in Node::in_each_layer(self.syntax, self.left(at), at) {
-            let layer = node.layer();
-
-            for node in node.with_parents().into_iter().take_while(|it| it.layer() == layer) {
+            for node in node.with_own_parents() {
                 if nodes.contains(&node) {
                     break;
                 }

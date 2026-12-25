@@ -534,9 +534,9 @@ impl<'a> Indents<'a> {
 
     // The nodes the text that ends at `last` is in, from the innermost out.
     fn around(&self, last: usize) -> impl Iterator<Item = Node> {
-        let node = if last > 0 { Node::at(self.syntax, self.left(last), last) } else { None };
+        let nodes = if last > 0 { Node::around(self.syntax, self.left(last), last) } else { Vec::new() };
 
-        node.map_or(Vec::new(), |node| node.with_parents()).into_iter()
+        nodes.into_iter()
     }
 
     // The line `row` opened a level, and so did the ones where what it starts by leaving was opened: what is below

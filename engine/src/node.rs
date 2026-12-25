@@ -20,10 +20,22 @@ impl Node {
     pub fn at(syntax: &Arc<Syntax>, from: usize, to: usize) -> Option<Node> {
         let holds = |&i: &usize| syntax.layers[i].holds(from, to);
         let layer = (0..syntax.layers.len()).filter(holds).max_by_key(|&i| syntax.layers[i].depth)?;
-        let root = syntax.layers[layer].tree.root_node();
-        let node = root.descendant_for_byte_range(from, to).unwrap_or(root);
 
-        Some(Node { syntax: syntax.clone(), layer, raw: node.into_raw() })
+        Some(syntax.smallest(layer, from, to))
+    }
+
+    // The nodes over a range, from the innermost out, in the layer it is in and in the ones that layer is in. The root of
+    // a layer can go over more than the range, as the one of the text of many comments does.
+    pub fn around(syntax: &Arc<Syntax>, from: usize, to: usize) -> Vec<Node> {
+        let mut nodes = Vec::new();
+        let mut inner = Node::at(syntax, from, to);
+
+        while let Some(node) = inner {
+            nodes.extend(node.with_own_parents());
+            inner = syntax.layers[node.layer].parent.map(|above| syntax.smallest(above, from, to));
+        }
+
+        nodes
     }
 
     // The smallest node over a range in each layer that goes over it, also between the pieces of one.
@@ -87,29 +99,23 @@ impl Node {
         self.syntax.host(self.layer)
     }
 
-    // It and all the ones that it is in, from the innermost out. A parent is looked for from the root down, so one by one
-    // they take the square of how deep it is.
-    pub fn with_parents(&self) -> Vec<Node> {
+    // It and the ones of its layer that it is in, from the innermost out. A parent is looked for from the root down, so
+    // one by one they take the square of how deep it is.
+    pub fn with_own_parents(&self) -> Vec<Node> {
+        let node = self.node();
         let mut nodes = Vec::new();
-        let mut inner = Some(self.with(self.layer, self.node()));
+        let mut at = self.syntax.layers[self.layer].tree.root_node();
 
-        while let Some(node) = inner {
-            let root = self.syntax.layers[node.layer].tree.root_node();
-            let its = nodes.len();
-            let mut at = root;
+        while at != node {
+            nodes.push(self.with(self.layer, at));
 
-            while at != node.node() {
-                nodes.push(self.with(node.layer, at));
+            let Some(child) = at.child_with_descendant(node) else { break };
 
-                let Some(child) = at.child_with_descendant(node.node()) else { break };
-
-                at = child;
-            }
-
-            inner = self.syntax.host(node.layer);
-            nodes.push(node);
-            nodes[its..].reverse();
+            at = child;
         }
+
+        nodes.push(self.with(self.layer, node));
+        nodes.reverse();
 
         nodes
     }
@@ -168,9 +174,15 @@ impl Syntax {
     fn host(self: &Arc<Syntax>, layer: usize) -> Option<Node> {
         let parent = self.layers[layer].parent?;
         let span = self.layers[layer].tree.root_node().byte_range();
-        let root = self.layers[parent].tree.root_node();
-        let node = root.descendant_for_byte_range(span.start, span.end).unwrap_or(root);
 
-        Some(Node { syntax: self.clone(), layer: parent, raw: node.into_raw() })
+        Some(self.smallest(parent, span.start, span.end))
+    }
+
+    // The smallest node of a layer over a range.
+    fn smallest(self: &Arc<Syntax>, layer: usize, from: usize, to: usize) -> Node {
+        let root = self.layers[layer].tree.root_node();
+        let node = root.descendant_for_byte_range(from, to).unwrap_or(root);
+
+        Node { syntax: self.clone(), layer, raw: node.into_raw() }
     }
 }

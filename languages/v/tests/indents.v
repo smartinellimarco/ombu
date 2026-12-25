@@ -48,7 +48,7 @@ fn b(a int,
 	}
 	$if windows {
 		#include "a.h"
-                      ^ 0 eof
+                      ^ 8 eof
 		#flag -lb
 	}
 	p := '
