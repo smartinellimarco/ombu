@@ -124,6 +124,14 @@
 
 (preproc_directive) @aside
 
+; An {$endif} goes where its {$ifdef} is
+((preproc_directive) @opener
+  (#match? @opener "^(\\{|\\(\\*)\\$([iI][fF]|[eE][lL][sS][eE])")
+  (#not-match? @opener "[iI][fF][eE][nN][dD]"))
+
+((preproc_directive) @closer
+  (#match? @closer "^(\\{|\\(\\*)\\$([eE][lL][sS][eE]|[eE][nN][dD][iI][fF]|[iI][fF][eE][nN][dD])"))
+
 ; What is left open
 (ERROR
   [

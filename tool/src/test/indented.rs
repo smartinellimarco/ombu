@@ -85,7 +85,9 @@ impl Report<'_> {
 
         let found = match &*indents.place(line) {
             Place::Margin { column } => *column as isize,
-            Place::Text { .. } | Place::Aside(_) => return,
+            Place::Text { .. } => return,
+            Place::Aside(_) if indents.row_it_ends(line).is_none() => return,
+            Place::Aside(_) => indents.columns_of(line, size) as isize,
             Place::Code(depth) => {
                 depth.aligned.map_or(0, |aligned| aligned.column) as isize + depth.levels * size as isize
             }

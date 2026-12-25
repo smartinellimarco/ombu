@@ -76,6 +76,18 @@
   (preproc_include)
 ] @aside
 
+; An #endif goes where its #ifdef is
+[
+  (preproc_ifdef)
+  (preproc_ifndef)
+  (preproc_else)
+] @opener
+
+[
+  (preproc_else)
+  (preproc_endif)
+] @closer
+
 ; What is left open
 (ERROR
   [

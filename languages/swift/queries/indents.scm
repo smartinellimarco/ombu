@@ -5,8 +5,6 @@
   (parameters)
   (switch_entry)
   (tuple_type)
-  (type_arguments)
-  (type_parameters)
   (value_arguments)
 ] @indent
 
@@ -142,6 +140,21 @@
 
 ; Some have them with the code and some in the first column
 (directive) @aside
+
+; An #endif goes where its #if is
+(directive
+  [
+    "#if"
+    "#elseif"
+    "#else"
+  ] @opener)
+
+(directive
+  [
+    "#elseif"
+    "#else"
+    "#endif"
+  ] @closer)
 
 ; a:
 ;   b

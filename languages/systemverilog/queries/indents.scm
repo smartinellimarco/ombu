@@ -174,6 +174,22 @@
   (undefine_compiler_directive)
 ] @aside
 
+; An `endif goes where its `ifdef is
+(conditional_compilation_directive
+  [
+    "`ifdef"
+    "`ifndef"
+    "`elsif"
+    "`else"
+  ] @opener)
+
+(conditional_compilation_directive
+  [
+    "`elsif"
+    "`else"
+    "`endif"
+  ] @closer)
+
 ; What is left open
 (ERROR
   [

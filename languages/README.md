@@ -149,11 +149,12 @@ by them the `<div{{ attributes }}>` of a `<div>`. The rest says what the stretch
 
 ### indents
 
-A line is as many levels in as there are lines above it where a node that holds it opens, and the end of a long
-string counts as the line it starts in. A bracket opens a level up to its closer, and a line that starts with the closer
-is out of it, unless the query says that its node is an `indent` or an `align`, or something with the bracket as an
-`opener`: what it says, or nothing, as `(switch_statement "{" @opener)` where the cases are at the level of the `switch`.
-What a query says is the rest, and a language whose levels are all of brackets has an empty one:
+A line is as many levels in as there are lines above it where a node that holds it opens, and the end of a long string
+counts as the line it starts in. A bracket (`(`, `${`, `{{-`, `[|`, and a `<` with its `>` in the same node) opens a
+level up to its closer, and a line that starts with the closer is out of it, unless the query says that its node is an
+`indent` or an `align`, or something with the bracket as an `opener`: what it says, or nothing, as
+`(switch_statement "{" @opener)` where the cases are at the level of the `switch`. What a query says is the rest, and a
+language whose levels are all of brackets has an empty one:
 
 | Capture | What |
 |---|---|
@@ -169,7 +170,7 @@ What a query says is the rest, and a language whose levels are all of brackets h
 | `align.always` | the same, also when something further in opens on its line, whose levels count from there |
 | `anchor` | where an `align` aligns, and where an `indent` opens when it isn't on its own first line |
 | `margin` | a line that starts with it goes in the first column of its text, as a `#if` of C: the one of the file, or of the first line of what is inside of another language |
-| `aside` | a line that starts with it goes as far from the code as the last one is, or in the first column if that one does, and the ones below don't count from where it is, unless it is an `outdent` too, whole levels in |
+| `aside` | a line that starts with it goes as far from the code as the last one is, or in the first column if that one does, and one that is a `closer` where its `opener` is, as an `#endif`. The ones below don't count from where it is, unless it is an `outdent` too, whole levels in |
 | `join` | it makes one line of its own and the one below, as a `\` at the end does: all the ones after the first go one level in from it |
 | `join.twice` | the ones joined to a line that starts with it go two levels in, so that they aren't where its body goes |
 | `opener` | where what the match says starts, when that is further in than its node, and in an error the piece that opens it, until one closes it |

@@ -132,45 +132,80 @@ impl<'a> Indents<'a> {
         }
     }
 
-    // A file has its directives with the code or out of it, all of them, and its `public:` some columns further in. A
-    // line whose code goes in `column` is as far from it as the last one above is from its own. One with the code in
-    // the first column says nothing.
+    // An `#endif` goes where its `#if` is. A file has the rest of its directives with the code or out of it, all of them,
+    // and its `public:` some columns further in: a line whose code goes in `column` is as far from it as the last one above
+    // is from its own. One with the code in the first column says nothing.
     fn aside_above(&self, row: usize, column: usize, size: usize) -> Option<usize> {
-        let mut to = row;
-        let mut lines = 32;
+        if let Some(opener) = self.row_it_ends(row) {
+            return Some(self.columns(self.first(opener)));
+        }
 
-        while to > 0 {
-            let from = to.saturating_sub(lines);
+        let mut above = row;
 
-            for above in self.asides(from, to) {
-                let Place::Aside(depth) = &*self.place(above) else { continue };
-                let (its, code) = (self.columns(self.first(above)), self.columns_from_above(above, depth, size));
+        while let Some(last) = self.asides_above(above).next() {
+            above = self.line(last);
 
-                if its > 0 || code > 0 {
-                    return Some(if its == 0 { 0 } else { (column + its).saturating_sub(code) });
-                }
+            while let Some(opener) = self.row_it_ends(above) {
+                above = opener;
             }
 
-            to = from;
-            lines *= 2;
+            let Place::Aside(depth) = &*self.place(above) else { continue };
+            let (its, code) = (self.columns(self.first(above)), self.columns_from_above(above, depth, size));
+
+            if its > 0 || code > 0 {
+                return Some(if its == 0 { 0 } else { (column + its).saturating_sub(code) });
+            }
         }
 
         None
     }
 
-    // The lines that start with an `aside`, from the last one up.
-    fn asides(&self, from: usize, to: usize) -> Vec<usize> {
-        let mut rows = Vec::new();
+    // The line that starts with the `#if`, or with its last `#else`, that an `#endif` is of.
+    pub fn row_it_ends(&self, row: usize) -> Option<usize> {
+        if !self.says("closer", self.first(row)) {
+            return None;
+        }
 
-        for c in self.syntax.captures(self.text, "indents", self.start(from), self.start(to)).iter().rev() {
-            let row = self.line(c.from);
+        let mut ended = 0;
 
-            if c.name == "aside" && (from..to).contains(&row) && self.first(row) == c.from {
-                rows.push(row);
+        for above in self.asides_above(row) {
+            let opens = self.says("opener", above);
+            let closes = self.says("closer", above);
+
+            if opens && ended == 0 {
+                return Some(self.line(above)).filter(|&row| self.first(row) == above);
+            }
+
+            if opens && !closes {
+                ended -= 1;
+            }
+
+            if closes && !opens {
+                ended += 1;
             }
         }
 
-        rows
+        None
+    }
+
+    // Where the `aside`s above a line start, from the last one up, asked by pieces that grow.
+    fn asides_above(&self, row: usize) -> impl Iterator<Item = usize> {
+        let first = (row.saturating_sub(32), row);
+        let next = |&(from, to): &(usize, usize)| (from > 0).then(|| (from.saturating_sub((to - from) * 2), from));
+
+        std::iter::successors(Some(first), next).flat_map(|(from, to)| self.asides(from, to))
+    }
+
+    fn asides(&self, from: usize, to: usize) -> Vec<usize> {
+        let mut asides = Vec::new();
+
+        for c in self.syntax.captures(self.text, "indents", self.start(from), self.start(to)).iter().rev() {
+            if c.name == "aside" && (from..to).contains(&self.line(c.from)) {
+                asides.push(c.from);
+            }
+        }
+
+        asides
     }
 
     fn columns_above(&self, row: usize) -> usize {
