@@ -53,8 +53,8 @@
   "]" @outdent)
 
 ((for_loop_parts
-  "in" @indent.twice) @anchor
-  (#first-on-line? @indent.twice))
+  "in" @indent.always.twice) @anchor
+  (#first-on-line? @indent.always.twice))
 
 ; Types in lines of their own
 [
@@ -147,66 +147,66 @@
 ([
   (assignment_expression
     left: (_) @anchor
-    right: (_) @indent.twice)
+    right: (_) @indent.always.twice)
   (assignment_expression_without_cascade
     left: (_) @anchor
-    right: (_) @indent.twice)
+    right: (_) @indent.always.twice)
   (cascade_section
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (field_initializer
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (function_body
     "=>" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (function_expression_body
     "=>" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (initialized_identifier
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (initialized_variable_definition
     "=" @anchor
-    value: (_) @indent.twice)
+    value: (_) @indent.always.twice)
   (named_argument
     (label) @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (pair
     ":" @anchor
-    value: (_) @indent.twice)
+    value: (_) @indent.always.twice)
   (pattern_assignment
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (pattern_variable_declaration
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (record_field
     (label) @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (redirecting_factory_constructor_signature
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (static_final_declaration
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
   (type_alias
     "=" @anchor
     .
-    (_) @indent.twice)
+    (_) @indent.always.twice)
 ]
-  (#not-same-line? @anchor @indent.twice))
+  (#not-same-line? @anchor @indent.always.twice))
 
 ((switch_expression_case
   "=>" @anchor
@@ -230,10 +230,10 @@
   (shift_expression)
   (type_cast_expression)
   (type_test_expression)
-] @indent.twice
-  (#outermost? @indent.twice)
-  (#breaks-in? @indent.twice)
-  (#not-has-parent? @indent.twice
+] @indent.always.twice
+  (#outermost? @indent.always.twice)
+  (#breaks-in? @indent.always.twice)
+  (#not-has-parent? @indent.always.twice
     "assignment_expression" "assignment_expression_without_cascade" "cascade_section" "field_initializer" "function_body"
     "function_expression_body" "initialized_identifier" "initialized_variable_definition" "named_argument" "pair"
     "pattern_assignment" "pattern_variable_declaration" "record_field" "static_final_declaration"))
@@ -253,10 +253,10 @@
   (shift_expression)
   (type_cast_expression)
   (type_test_expression)
-] @indent.twice
-  (#breaks-in? @indent.twice)
-  (#not-first-on-line? @indent.twice)
-  (#has-parent? @indent.twice
+] @indent.always.twice
+  (#breaks-in? @indent.always.twice)
+  (#not-first-on-line? @indent.always.twice)
+  (#has-parent? @indent.always.twice
     "assignment_expression" "assignment_expression_without_cascade" "cascade_section" "field_initializer" "function_body"
     "function_expression_body" "initialized_identifier" "initialized_variable_definition" "named_argument" "pair"
     "pattern_assignment" "pattern_variable_declaration" "record_field" "static_final_declaration"))
@@ -273,9 +273,9 @@
 
 ; a
 ;     .b()
-((selector_expression) @indent.twice
-  (#outermost? @indent.twice)
-  (#breaks-in? @indent.twice))
+((selector_expression) @indent.always.twice
+  (#outermost? @indent.always.twice)
+  (#breaks-in? @indent.always.twice))
 
 ; a
 ;   ..b()
@@ -290,43 +290,43 @@
   (interfaces)
   (mixins)
   (on_clause)
-] @indent.twice
+] @indent.always.twice
 
 ([
   (class_definition
     [
-      interfaces: (_) @indent.twice
-      superclass: (_) @indent.twice
+      interfaces: (_) @indent.always.twice
+      superclass: (_) @indent.always.twice
     ])
   (enum_declaration
     [
-      (interfaces) @indent.twice
-      (mixins) @indent.twice
+      (interfaces) @indent.always.twice
+      (mixins) @indent.always.twice
     ])
   (mixin_declaration
     [
-      (interfaces) @indent.twice
-      (on_clause) @indent.twice
+      (interfaces) @indent.always.twice
+      (on_clause) @indent.always.twice
     ])
 ] @anchor
-  (#first-on-line? @indent.twice))
+  (#first-on-line? @indent.always.twice))
 
 ((class_definition
   superclass: (superclass
-    (mixins) @indent.twice) @_superclass) @anchor
-  (#first-on-line? @indent.twice)
+    (mixins) @indent.always.twice) @_superclass) @anchor
+  (#first-on-line? @indent.always.twice)
   (#not-first-on-line? @_superclass))
 
 ((initialized_variable_definition
-  (initialized_identifier) @indent.twice) @anchor
-  (#first-on-line? @indent.twice))
+  (initialized_identifier) @indent.always.twice) @anchor
+  (#first-on-line? @indent.always.twice))
 
 ((initialized_identifier_list
-  (initialized_identifier) @indent.twice) @anchor
-  (#first-on-line? @indent.twice))
+  (initialized_identifier) @indent.always.twice) @anchor
+  (#first-on-line? @indent.always.twice))
 
-((string_literal) @indent.twice
-  (#not-first-on-line? @indent.twice))
+((string_literal) @indent.always.twice
+  (#not-first-on-line? @indent.always.twice))
 
 ; A(this.a)
 ;   : b = a,
@@ -376,7 +376,7 @@
     "=>"
     "?"
     (label)
-  ] @indent.twice @extend)
+  ] @indent.always.twice @extend)
 
 ((ERROR
   (_) @_left
@@ -386,7 +386,7 @@
     (additive_operator)
     (logical_and_operator)
     (logical_or_operator)
-  ] @indent.twice @extend)
+  ] @indent.always.twice @extend)
   (#not-first-on-line? @_left))
 
 [

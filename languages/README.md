@@ -159,8 +159,10 @@ The rest the query says:
 |---|---|
 | `indent` | its lines after the first go one level in |
 | `indent.always` | the same, and it counts apart from the others that open on its line |
-| `indent.twice` | the same as `indent.always`, two levels: what goes on of an expression in Dart |
+| `indent.twice` | two levels in, one when something else that opens on its line already says one: the arguments of GDScript |
+| `indent.always.twice` | the same as `indent.always`, two levels: what goes on of an expression in Dart |
 | `outdent` | a line that starts with it goes one level out |
+| `outdent.twice` | the same, two levels: the `):` of an `if (` of GDScript |
 | `extend` | it goes on after its end, as a Python function does |
 | `extend.prevent-once` | nothing comes after it in the block, as after a `return` |
 | `align` | its lines below the `anchor` of the match go under it |

@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use ombu::{Capture, Node};
 use ropey::LineType;
 
-use super::{CLOSERS, Indents, OPENERS, is_closer};
+use super::{CLOSERS, Indents, OPENERS, is_closer, is_outdent};
 
 // What code still being written leaves open, and so what a line below it is in: a call with no `)` yet, an `if` with
 // no body, the `while` of a template. The parser says it in two ways: it makes up a closer of no width, or when it
@@ -385,7 +385,7 @@ impl GoesOn {
 pub(super) fn is_closed(found: &[Capture], c: &Capture) -> bool {
     let mut there = found.iter().filter(|it| it.to == c.to);
 
-    there.clone().any(|it| it.name == "outdent") && !there.any(|it| it.name.starts_with("indent") && it.from > c.from)
+    there.clone().any(is_outdent) && !there.any(|it| it.name.starts_with("indent") && it.from > c.from)
 }
 
 fn is_error(node: &Node) -> bool {

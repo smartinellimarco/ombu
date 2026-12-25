@@ -295,8 +295,10 @@ impl<'a> Indents<'a> {
         let is_after = is_blank || comment.is_some();
         let goes_on = if is_after { self.goes_on(&found, row, last, from) } else { None };
         let mut opened = HashSet::new();
+        let mut opened_twice = HashSet::new();
         let mut depth = Depth::default();
         let mut is_aside = false;
+        let mut closed = 0;
 
         // From the innermost out: the first alignment replaces what is outside it.
         for c in found.iter().rev() {
@@ -322,8 +324,9 @@ impl<'a> Indents<'a> {
                 is_aside = true;
             }
 
-            if c.name == "outdent" && is_first {
+            if is_outdent(c) && is_first {
                 depth.closes = true;
+                closed = closed.max(if c.name == "outdent.twice" { 2 } else { 1 });
             }
 
             if c.name == "join.twice" && is_first {
@@ -337,11 +340,16 @@ impl<'a> Indents<'a> {
             let is_whole = is_blank || self.is_bracket(c.from) || self.ends_in_its_closer(c.from, c.to);
             let opener = Opener { row: top, from: c.from, is_whole };
 
-            if c.name == "indent.always" || c.name == "indent.twice" {
+            if c.name == "indent.always" || c.name == "indent.always.twice" {
                 depth.open(opener);
             }
 
-            if c.name == "indent.twice" {
+            if c.name == "indent.always.twice" {
+                depth.open(opener);
+            }
+
+            // Two levels are one more than what opens on its line further in.
+            if c.name == "indent.twice" && opened_twice.insert(top) {
                 depth.open(opener);
             }
 
@@ -356,7 +364,7 @@ impl<'a> Indents<'a> {
 
             if is_align && let Some((first, _)) = first {
                 depth.aligned = Some(Aligned { column: self.columns(first), opener: top });
-            } else if is_align || c.name == "indent" {
+            } else if is_align || c.name == "indent" || c.name == "indent.twice" {
                 self.open(top, &mut opened);
                 depth.open(opener);
             }
@@ -378,7 +386,7 @@ impl<'a> Indents<'a> {
 
         // What closes something aligned stays aligned.
         if depth.closes && (depth.levels > 0 || depth.aligned.is_none()) {
-            depth.levels -= 1;
+            depth.levels -= closed;
         }
 
         if is_aside { Place::Aside(depth) } else { Place::Code(depth) }
@@ -472,7 +480,7 @@ impl<'a> Indents<'a> {
     fn ends_in_its_closer(&self, from: usize, to: usize) -> bool {
         let to = to.min(self.text.len());
         let found = self.said(self.left(to));
-        let Some(closer) = found.iter().find(|c| c.name == "outdent" && c.to == to) else { return false };
+        let Some(closer) = found.iter().find(|c| is_outdent(c) && c.to == to) else { return false };
         let around = self.around(to).find(|node| node.from() < closer.from);
 
         around.is_some_and(|node| node.from() == from)
@@ -578,6 +586,10 @@ fn end_at_closers(found: &mut [Capture]) {
     for c in found {
         c.to = closers.get(&c.group).map_or(c.to, |to| c.to.min(*to));
     }
+}
+
+fn is_outdent(c: &Capture) -> bool {
+    c.name == "outdent" || c.name == "outdent.twice"
 }
 
 fn is_closer(kind: &str) -> bool {

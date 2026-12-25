@@ -2,7 +2,7 @@ use std::rc::Rc;
 
 use ombu::{Capture, Node};
 
-use super::{Indents, OPENERS, is_closer};
+use super::{Indents, OPENERS, is_closer, is_outdent};
 
 // A node: its layer, from where to where it goes, and its kind.
 pub(super) type Key = (usize, usize, usize, String);
@@ -42,7 +42,7 @@ impl Indents<'_> {
                 }
 
                 if let Some(closer) = pair.closer
-                    && !found.iter().any(|c| c.name == "outdent" && c.from == closer)
+                    && !found.iter().any(|c| is_outdent(c) && c.from == closer)
                 {
                     added.push(("outdent", closer, pair.to));
                 }
@@ -59,7 +59,7 @@ impl Indents<'_> {
         let row = self.line(c.from);
         let is_above = found.iter().any(|it| it.name == "anchor" && it.group == c.group && self.line(it.from) < row);
 
-        is_above && self.is_first(c.from) && !self.says("outdent", c.from)
+        is_above && self.is_first(c.from) && !self.said(c.from).iter().any(|it| is_outdent(it) && it.from == c.from)
     }
 
     pub(super) fn says(&self, name: &str, from: usize) -> bool {
