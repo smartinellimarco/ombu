@@ -1,8 +1,6 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (argument_list)
-  (array_literal)
   (associate_statement)
   (block_construct)
   (block_data)
@@ -13,10 +11,10 @@
   (enumeration_type)
   (forall_statement)
   (function)
+  (if_statement)
   (interface)
   (module)
   (module_procedure)
-  (parameters)
   (program)
   (rank_statement)
   (submodule)
@@ -25,16 +23,21 @@
   (where_statement)
 ] @indent
 
-(if_statement
-  "then") @indent
+; A line that goes on after &, whatever it starts with. The & it can start with is made up when it isn't there
+("&" @anchor
+  .
+  (comment)*
+  .
+  "&" @indent @extend
+  (#offset! @indent 0 0 0 1))
 
-; A line that goes on after &
-[
-  (assignment_statement)
-  (included_items)
-  (subroutine_call)
-  (variable_declaration)
-] @indent
+(ERROR
+  "&" @anchor
+  .
+  (comment)*
+  .
+  "&" @indent @extend
+  (#offset! @indent 0 0 0 1))
 
 [
   (contains_statement)
@@ -58,9 +61,6 @@
   (end_subroutine_statement)
   (end_type_statement)
   (end_where_statement)
-  ")"
-  "]"
-  "/)"
 ] @outdent
 
 [
@@ -99,5 +99,11 @@
     (subroutine_statement)
   ] @opener) @indent @extend
 
+; The cases are where the select is, and a bracket goes on below only by its &
 (ERROR
-  "select" @opener) @indent.none
+  [
+    "("
+    "(/"
+    "["
+    "select"
+  ] @opener) @indent.none
