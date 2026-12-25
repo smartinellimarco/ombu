@@ -37,10 +37,18 @@ pub enum Place {
 pub struct Depth {
     pub levels: isize,
     pub aligned: Option<Aligned>,
-    openers: Vec<usize>,
+    openers: Vec<Opener>,
     closes: bool,
     joined: Option<usize>,
     is_head: bool,
+}
+
+// A line that opened a level, and what did it: where it starts, and whether it has a closer.
+#[derive(Clone, Copy)]
+struct Opener {
+    row: usize,
+    from: usize,
+    is_closed: bool,
 }
 
 // The column of an alignment, and the line that opened it.
@@ -55,24 +63,33 @@ const OPENERS: &[char] = &['(', '[', '{'];
 const CLOSERS: &[char] = &[')', ']', '}'];
 
 impl Depth {
-    fn open(&mut self, row: usize) {
+    fn open(&mut self, opener: Opener) {
         self.levels += 1;
-        self.openers.push(row);
+        self.openers.push(opener);
     }
 
     // The lines that opened the levels it is in, from the outermost in.
-    fn levels_from_outside(&self) -> impl Iterator<Item = usize> {
+    fn levels_from_outside(&self) -> impl Iterator<Item = Opener> {
         let mut openers = self.openers.clone();
 
-        openers.sort();
+        openers.sort_by_key(|opener| opener.row);
         openers.into_iter().take(self.levels.max(0) as usize)
     }
 
-    // The line that opened the outermost of the levels it is in and `other` isn't.
+    // The line that opened the outermost of the levels it is in and `other` isn't. One same line opens the parameters of
+    // a function and its body.
     fn opener_out_of(&self, other: &Depth) -> Option<usize> {
         let mut others = other.levels_from_outside();
 
-        self.levels_from_outside().find(|&opener| others.next() != Some(opener))
+        for opener in self.levels_from_outside() {
+            let is_in_it = |it: Opener| it.row == opener.row && (it.from == opener.from || !opener.is_closed);
+
+            if !others.next().is_some_and(is_in_it) {
+                return Some(opener.row);
+            }
+        }
+
+        None
     }
 }
 
@@ -287,8 +304,10 @@ impl<'a> Indents<'a> {
                 continue;
             }
 
+            let opener = Opener { row: top, from: c.from, is_closed: open::is_closed(&found, c) };
+
             if c.name == "indent.always" {
-                depth.open(top);
+                depth.open(opener);
             }
 
             // What opens on the same line, further in, already says how far to go.
@@ -304,19 +323,21 @@ impl<'a> Indents<'a> {
                 depth.aligned = Some(Aligned { column: self.columns(first), opener: top });
             } else if is_align || c.name == "indent" {
                 self.open(top, &mut opened);
-                depth.open(top);
+                depth.open(opener);
             }
         }
 
         depth.joined = self.joined_to(&found, row);
 
         for first in self.joined(&depth) {
+            let opener = Opener { row: first, from: self.first(first), is_closed: false };
+
             if opened.insert(first) {
-                depth.open(first);
+                depth.open(opener);
             }
 
             if self.is_head(first) {
-                depth.open(first);
+                depth.open(opener);
             }
         }
 
@@ -361,7 +382,7 @@ impl<'a> Indents<'a> {
     // The first lines of the joined ones that a line is in: its own, and the ones of what it is in.
     fn joined(&self, depth: &Depth) -> Vec<usize> {
         let last = depth.aligned.map(|aligned| aligned.opener);
-        let openers = depth.openers.iter().filter_map(|&opener| self.first_joined(opener));
+        let openers = depth.openers.iter().filter_map(|opener| self.first_joined(opener.row));
 
         depth.joined.into_iter().chain(openers).filter(|&first| last.is_none_or(|last| first > last)).collect()
     }

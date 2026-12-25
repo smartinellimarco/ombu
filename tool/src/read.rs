@@ -147,7 +147,7 @@ impl Reading {
         }
 
         let indents = Indents::new(text, syntax, TAB);
-        let found = units(&indents, self.lines).into_iter().map(|size| self.lines_elsewhere(&indents, size));
+        let found = units(text, &indents, self.lines).into_iter().map(|size| self.lines_elsewhere(&indents, size));
 
         self.elsewhere = found.min_by_key(BTreeMap::len).unwrap_or_default();
     }
@@ -205,11 +205,13 @@ fn line_of(text: &Rope, at: usize) -> usize {
     text.byte_to_line_idx(at, LineType::LF)
 }
 
-// How many columns a file goes in each time: the two most of its lines that go in do. In one of long
-// signatures more of them go in twice than once.
-fn units(indents: &Indents, lines: usize) -> Vec<usize> {
+// How many columns a file goes in each time: a tab if it has them, or the two most of its lines that go in do. In one
+// of long signatures more of them go in twice than once.
+fn units(text: &Rope, indents: &Indents, lines: usize) -> Vec<usize> {
     let mut times: BTreeMap<usize, usize> = BTreeMap::new();
     let mut above = 0;
+    let mut tabs = 0;
+    let mut blanks = 0;
 
     for line in 0..lines {
         let at = indents.first(line);
@@ -220,11 +222,21 @@ fn units(indents: &Indents, lines: usize) -> Vec<usize> {
 
         let columns = indents.columns(at);
 
+        match text.byte(indents.start(line)) {
+            b'\t' => tabs += 1,
+            b' ' => blanks += 1,
+            _ => {}
+        }
+
         if columns > above {
             *times.entry(columns - above).or_default() += 1;
         }
 
         above = columns;
+    }
+
+    if tabs > blanks {
+        return vec![TAB];
     }
 
     let mut sizes: Vec<usize> = times.keys().copied().collect();

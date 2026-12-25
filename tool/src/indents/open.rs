@@ -357,7 +357,7 @@ impl GoesOn {
 }
 
 // Whether a node has a closer of its own where it ends, and not the one of something further in.
-fn is_closed(found: &[Capture], c: &Capture) -> bool {
+pub(super) fn is_closed(found: &[Capture], c: &Capture) -> bool {
     let mut there = found.iter().filter(|it| it.to == c.to);
 
     there.clone().any(|it| it.name == "outdent") && !there.any(|it| it.name.starts_with("indent") && it.from > c.from)
