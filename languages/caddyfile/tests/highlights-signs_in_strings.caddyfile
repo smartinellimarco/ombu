@@ -1,0 +1,13 @@
+a {
+^ @markup.heading
+	respond "#b {c} #d \"#e\"" 200
+ ^^^^^^^ @variable.other.member
+         ^^^^ @string
+             ^^^ @variable.builtin
+                 ^^^ @string
+                    ^^ @constant.character.escape
+                      ^^ @string
+                        ^^ @constant.character.escape
+                          ^ @string
+                            ^^^ @constant.numeric
+}

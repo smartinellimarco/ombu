@@ -4,6 +4,18 @@ module.exports = grammar(upstream, {
   name: "bpftrace",
 
   rules: {
+    string_literal: $ =>
+      seq(
+        '"',
+        repeat(
+          choice(
+            alias(token.immediate(prec(1, /[^"\\\n]+/)), $.string_content),
+            alias(token.immediate(/\\[^\n]/), $.escape_sequence),
+          ),
+        ),
+        token.immediate('"'),
+      ),
+
     // kprobe:0xffffffff81000000, kprobe:nf_tables@net/nft.c:42
     _kprobe: ($, original) =>
       choice(

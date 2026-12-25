@@ -4,7 +4,7 @@
 // `#`, `@` and `;` start a comment in some processors, and in others they are a number, the type of a
 // symbol and the end of a statement. Nothing says which processor a file is for, but how they are
 // written does.
-enum Token { COMMENT, BLOCK_COMMENT, HASH, LINE_START };
+enum Token { COMMENT, BLOCK_COMMENT, HASH, LINE_START, STRING_TEXT };
 
 static const char *const DIRECTIVES[] = {"define", "elif", "else",    "endif",  "error", "if",     "ifdef",
                                          "ifndef", "include", "line", "pragma", "undef", "warning"};
@@ -134,7 +134,27 @@ static bool at(TSLexer *lexer, const bool *valid, bool is_apart) {
   return comment(lexer);
 }
 
+// It starts no comment, whatever it has.
+static bool string_text(TSLexer *lexer) {
+  bool has_text = false;
+
+  while (!is_end(lexer) && lexer->lookahead != '"' && lexer->lookahead != '\\') {
+    has_text = true;
+    next(lexer);
+  }
+
+  lexer->mark_end(lexer);
+  lexer->result_symbol = STRING_TEXT;
+
+  return has_text;
+}
+
 bool tree_sitter_gas_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid) {
+  // Both are valid only after an error
+  if (valid[STRING_TEXT] && !valid[LINE_START]) {
+    return string_text(lexer);
+  }
+
   unsigned blanks = 0;
 
   while (is_blank(lexer->lookahead)) {

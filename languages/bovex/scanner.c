@@ -1,6 +1,6 @@
 #include "tree_sitter/parser.h"
 
-enum Token { COMMENT, LAYOUT_COMMENT, TEXT, RECOVERING };
+enum Token { COMMENT, LAYOUT_COMMENT, TEXT, STRING_TEXT, RECOVERING };
 
 static bool is_blank(int32_t c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
 
@@ -56,7 +56,27 @@ static bool layout(TSLexer *lexer, const bool *valid) {
   return valid[LAYOUT_COMMENT] && nested(lexer, '[', ']');
 }
 
+// It starts no comment, whatever it has.
+static bool string_text(TSLexer *lexer) {
+  bool has_text = false;
+
+  while (!lexer->eof(lexer) && lexer->lookahead != '"' && lexer->lookahead != '\\' && lexer->lookahead != '\r' &&
+         lexer->lookahead != '\n') {
+    has_text = true;
+    next(lexer);
+  }
+
+  lexer->mark_end(lexer);
+  lexer->result_symbol = STRING_TEXT;
+
+  return has_text;
+}
+
 bool tree_sitter_bovex_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid) {
+  if (valid[STRING_TEXT] && !valid[RECOVERING]) {
+    return string_text(lexer);
+  }
+
   if (valid[TEXT] && !valid[RECOVERING]) {
     return layout(lexer, valid);
   }

@@ -92,7 +92,8 @@ const caddyfile_rows = {
       '"',
       repeat(
         choice(
-          token.immediate(/[^"\\{]+|[\\{]/),
+          token.immediate(prec(1, /[^"\\{]+/)),
+          token.immediate(/[\\{]/),
           alias($._replaced_inside, $.placeholder),
           $._variable_inside,
           alias($._escape, $.escape_sequence),
@@ -104,7 +105,7 @@ const caddyfile_rows = {
   raw_string: $ =>
     seq(
       "`",
-      repeat(choice(token.immediate(/[^`{]+|\{/), alias($._replaced_inside, $.placeholder), $._variable_inside)),
+      repeat(choice(token.immediate(prec(1, /[^`{]+|\{/)), alias($._replaced_inside, $.placeholder), $._variable_inside)),
       token.immediate("`"),
     ),
 

@@ -7,7 +7,7 @@ const SYMBOL = /([A-Za-z_.]|\\[A-Za-z_]\w*|\\\(\)|\\@|[^\x00-\x7f])([\w.$?]|\\[A
 module.exports = grammar({
   name: "gas",
 
-  externals: $ => [$.comment, $.block_comment, "#", $._line_start],
+  externals: $ => [$.comment, $.block_comment, "#", $._line_start, $._string_text],
 
   extras: $ => [/[ \t\r\f]/, /\\\r?\n/, $.comment, $.block_comment],
 
@@ -115,7 +115,7 @@ module.exports = grammar({
 
     local_reference: _ => token(prec(1, /[0-9]+[bf]/)),
 
-    string: $ => seq('"', repeat(choice($.escape_sequence, token.immediate(prec(1, /[^"\\\n]+/)))), '"'),
+    string: $ => seq('"', repeat(choice($.escape_sequence, $._string_text)), token.immediate('"')),
 
     escape_sequence: _ => token.immediate(/\\([0-7]{1,3}|x[0-9a-fA-F]+|.|\r?\n)/),
 

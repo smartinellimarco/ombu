@@ -1,0 +1,7 @@
+{
+  "//a": "//b\n//c"
+  ^^^^^ @variable.other.member
+         ^^^^ @string
+             ^^ @constant.character.escape
+               ^^^^ @string
+}

@@ -3,7 +3,7 @@ const double = ($, start) =>
     start,
     repeat(
       choice(
-        token.immediate(/[^"\n\\$]+/),
+        token.immediate(prec(1, /[^"\n\\$]+/)),
         alias($.double_quoted_escape_sequence, $.escape_sequence),
         "\\",
         $._immediate_expansion,
@@ -16,7 +16,7 @@ const single = ($, start) =>
   seq(
     start,
     repeat(
-      choice(token.immediate(/[^'\n\\]+/), alias($.single_quoted_escape_sequence, $.escape_sequence), "\\"),
+      choice(token.immediate(prec(1, /[^'\n\\]+/)), alias($.single_quoted_escape_sequence, $.escape_sequence), "\\"),
     ),
     "'",
   );
@@ -69,6 +69,9 @@ module.exports = grammar(upstream, {
     env_pair: $ =>
       seq(field("name", $._env_key), token.immediate("="), optional(field("value", string($)))),
 
+    double_quoted_string: $ => double($, '"'),
+    single_quoted_string: $ => single($, "'"),
+
     _immediate_double_quoted_string: $ => double($, token.immediate('"')),
 
     _immediate_single_quoted_string: $ => single($, token.immediate("'")),
@@ -101,6 +104,13 @@ module.exports = grammar(upstream, {
       ),
 
     // COPY ["a b", "c"]
+    json_string: $ =>
+      seq(
+        '"',
+        repeat(choice(token.immediate(prec(1, /[^"\\]+/)), alias($.json_escape_sequence, $.escape_sequence))),
+        token.immediate('"'),
+      ),
+
     add_instruction: ($, original) => choice(original, seq(alias(/[aA][dD][dD]/, "ADD"), repeat($.param), $.json_string_array)),
 
     copy_instruction: ($, original) =>

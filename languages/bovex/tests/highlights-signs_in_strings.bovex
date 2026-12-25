@@ -1,0 +1,7 @@
+val a = "(*b\n(*c"
+^^^ @keyword.storage
+    ^ @variable
+      ^ @operator
+        ^^^^ @string
+            ^^ @constant.character.escape
+              ^^^^ @string

@@ -24,7 +24,7 @@ const APPLICATION = 20;
 module.exports = grammar({
   name: "bovex",
 
-  externals: $ => [$.comment, $.layout_comment, $.text, $._recovering],
+  externals: $ => [$.comment, $.layout_comment, $.text, $._string_text, $._recovering],
 
   extras: $ => [/\s/, $.comment],
 
@@ -324,7 +324,7 @@ module.exports = grammar({
         ),
       ),
 
-    string: $ => seq('"', repeat(choice($.escape_sequence, token.immediate(prec(1, /[^"\\\r\n]+/)))), '"'),
+    string: $ => seq('"', repeat(choice($.escape_sequence, $._string_text)), token.immediate('"')),
 
     escape_sequence: _ => token.immediate(prec(1, /\\./)),
   },

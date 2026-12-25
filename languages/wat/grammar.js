@@ -343,7 +343,7 @@ module.exports = grammar({
       ),
 
     string: $ =>
-      seq('"', repeat(choice(token.immediate(prec(1, /[^"\\\n]+/)), $.escape_sequence)), token.immediate('"')),
+      seq('"', repeat(choice(token.immediate(prec(4, /[^"\\\n]+/)), $.escape_sequence)), token.immediate('"')),
 
     escape_sequence: _ => token.immediate(/\\([0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}|[^0-9a-fu])/),
 

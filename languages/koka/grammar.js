@@ -7,6 +7,12 @@ module.exports = grammar(upstream, {
   conflicts: ($, original) => original.concat([[$.fipmod, $.varid], [$.tailmod, $.varid], [$.inlinemod, $.varid]]),
 
   rules: {
+    string: $ =>
+      choice(
+        $._raw_string,
+        seq('"', repeat(choice(token.immediate(prec(1, /[^\\"]+/)), $.escape)), token.immediate('"')),
+      ),
+
     // `import async/api/evloop` with, below, the module of each host
     import: ($, original) => seq(original, optional($.importbody)),
 

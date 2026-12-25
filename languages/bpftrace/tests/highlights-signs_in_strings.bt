@@ -1,0 +1,6 @@
+BEGIN { printf("//a\n//b"); }
+^^^^^ @type.builtin
+        ^^^^^^ @function.builtin
+               ^^^^ @string
+                   ^^ @constant.character.escape
+                     ^^^^ @string

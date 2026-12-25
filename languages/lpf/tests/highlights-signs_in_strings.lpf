@@ -1,0 +1,6 @@
+FREQUENCY PORT "#a" 25 MHZ;
+^^^^^^^^^ @keyword
+          ^^^^ @keyword.storage.type
+               ^^^^ @string
+                    ^^ @constant.numeric.integer
+                       ^^^ @type

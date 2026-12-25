@@ -1,0 +1,9 @@
+@theme "//a"
+^^^^^^ @keyword.control.import
+       ^^^^^ @string.special.path
+* {
+^ @tag
+  b: "/*c\"//d";
+  ^ @variable.other.member
+     ^^^^^^^^^^ @string
+}

@@ -209,12 +209,12 @@ module.exports = grammar({
 
     _text: $ => choice($.string, $.multiline_string),
 
-    string: $ => seq('"', repeat(choice(token.immediate(prec(1, /[^"\\]+/)), $.escape_sequence)), token.immediate('"')),
+    string: $ => seq('"', repeat(choice(token.immediate(prec(2, /[^"\\]+/)), $.escape_sequence)), token.immediate('"')),
 
     multiline_string: $ =>
       seq(
         token(prec(1, '"""')),
-        repeat(choice(token.immediate(prec(1, /[^"\\]+/)), $.escape_sequence, token.immediate('"'), token.immediate('""'))),
+        repeat(choice(token.immediate(prec(2, /[^"\\]+/)), $.escape_sequence, token.immediate('"'), token.immediate('""'))),
         token.immediate(prec(1, '"""')),
       ),
 
