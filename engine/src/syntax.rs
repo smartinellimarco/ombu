@@ -95,10 +95,14 @@ impl Syntax {
     // its first character.
     pub fn is_line_of(&self, layer: usize, start: usize, at: usize) -> bool {
         let layer = &self.layers[layer];
-        let is_around = layer.spread == Spread::Pieces && layer.parent.is_some_and(|it| self.is_line_of(it, start, at));
         let goes_through = layer.holds(start, start + 1) && layer.touches(at, at + 1);
 
-        is_around || goes_through || layer.holds(at, at + 1)
+        layer.holds(at, at + 1)
+            || match layer.spread {
+                Spread::Place => goes_through,
+                Spread::Lines => false,
+                Spread::Pieces => goes_through || layer.parent.is_some_and(|it| self.is_line_of(it, start, at)),
+            }
     }
 
     // Whether a line with nothing yet, below the last one of a layer, is of it.

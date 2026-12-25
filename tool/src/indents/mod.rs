@@ -56,9 +56,19 @@ impl Depth {
         self.openers.push(row);
     }
 
-    // The line that opened the first level after so many.
-    fn opener_after(&self, levels: isize) -> Option<usize> {
-        self.openers.iter().rev().nth(levels.max(0) as usize).copied().filter(|_| levels < self.levels)
+    // The lines that opened the levels it is in, from the outermost in.
+    fn levels_from_outside(&self) -> impl Iterator<Item = usize> {
+        let mut openers = self.openers.clone();
+
+        openers.sort();
+        openers.into_iter().take(self.levels.max(0) as usize)
+    }
+
+    // The line that opened the outermost of the levels it is in and `other` isn't.
+    fn opener_out_of(&self, other: &Depth) -> Option<usize> {
+        let mut others = other.levels_from_outside();
+
+        self.levels_from_outside().find(|&opener| others.next() != Some(opener))
     }
 }
 
@@ -159,7 +169,7 @@ impl<'a> Indents<'a> {
                 Place::Code(its) if (is_out || its.levels != depth.levels) && self.is_comment(text) => {}
                 Place::Text { opener } => above = opener + 1,
                 Place::Code(its) | Place::Aside(its) if its.aligned.map(|aligned| aligned.column) == column => {
-                    match its.opener_after(depth.levels) {
+                    match its.opener_out_of(depth) {
                         Some(opener) if opener < above => above = opener + 1,
                         _ => return add(self.columns(text), depth.levels - its.levels, size),
                     }
