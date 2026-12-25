@@ -1,38 +1,53 @@
-; From Helix (MPL-2.0).
+; Started from Helix's (MPL-2.0).
 
 [
-  (additive_expression)
-  (anonymous_initializer)
-  (assignment)
   (catch_block)
-  (check_expression)
-  (class_body)
-  (comparison_expression)
-  (conjunction_expression)
-  (control_structure_body)
-  (disjunction_expression)
-  (elvis_expression)
-  (enum_class_body)
-  (equality_expression)
+  (collection_literal)
+  (context_receiver)
   (finally_block)
-  (function_body)
+  (function_type_parameters)
   (function_value_parameters)
-  (infix_expression)
+  (indexing_suffix)
   (lambda_literal)
-  (multiplicative_expression)
-  (range_expression)
-  (secondary_constructor)
-  (try_expression)
+  (multi_variable_declaration)
+  (parenthesized_expression)
+  (parenthesized_type)
+  (type_arguments)
+  (type_parameters)
   (value_arguments)
   (when_expression)
 ] @indent
 
-; An annotation can be in the lines above
-(property_declaration
-  (binding_pattern_kind) @anchor) @indent
+[
+  ">"
+  "]"
+  "}"
+] @outdent
 
-(function_declaration
-  "fun" @anchor) @indent
+; The parentheses of a condition are of no node
+(")" @outdent
+  (#not-has-parent? @outdent "do_while_statement" "for_statement" "if_expression" "while_statement"))
+
+; A brace in a line of its own
+("{" @outdent
+  (#first-on-line? @outdent)
+  (#has-parent? @outdent
+    "anonymous_initializer" "class_body" "control_structure_body" "enum_class_body" "function_body"
+    "secondary_constructor"))
+
+[
+  (multiline_comment)
+  (string_literal)
+] @opaque
+
+; What a head has goes from where the head starts, and an annotation can be in the lines above
+(anonymous_function
+  "fun" @anchor
+  (function_body
+    "{") @indent)
+
+(anonymous_initializer
+  "init" @anchor) @indent
 
 (class_declaration
   [
@@ -40,31 +55,85 @@
     "interface"
   ] @anchor
   [
+    ":"
+    (class_body)
     (delegation_specifier)
+    (enum_class_body)
     (primary_constructor)
+    (type_constraints)
   ] @indent)
+
+(companion_object
+  "companion" @anchor
+  [
+    ":"
+    (class_body)
+    (delegation_specifier)
+  ] @indent)
+
+(enum_entry
+  (simple_identifier) @anchor
+  (class_body) @indent)
+
+(function_declaration
+  "fun" @anchor
+  [
+    ":"
+    (function_body
+      "{")
+    (type_constraints)
+  ] @indent)
+
+; fun
+;     A.b()
+((function_declaration
+  "fun" @anchor
+  receiver: (_) @_receiver) @indent
+  (#not-same-line? @anchor @_receiver))
+
+(getter
+  "get" @anchor
+  (function_body
+    "{") @indent)
 
 (object_declaration
   "object" @anchor
-  (delegation_specifier) @indent)
+  [
+    ":"
+    (class_body)
+    (delegation_specifier)
+  ] @indent)
+
+(object_literal
+  "object" @anchor
+  [
+    ":"
+    (class_body)
+    (delegation_specifier)
+  ] @indent)
 
 (primary_constructor
   "(" @anchor) @indent
 
-; The parser leaves these after the property they are of
-((property_declaration) @anchor
-  .
+(property_declaration
+  (binding_pattern_kind) @anchor
   [
     (getter)
     (setter)
-  ]*
-  .
-  [
-    (getter)
-    (setter)
+    (type_constraints)
   ] @indent)
 
-; The parentheses of a condition are of no node
+(secondary_constructor
+  "constructor" @anchor) @indent
+
+(setter
+  "set" @anchor
+  (function_body
+    "{") @indent)
+
+; if (
+;     a
+; )
 ([
   (do_while_statement
     "(" @anchor
@@ -81,105 +150,252 @@
 ]
   (#not-same-line? @anchor @indent))
 
+; if (a)
+;     b
+(if_expression
+  "if" @anchor
+  consequence: (control_structure_body) @indent)
+
+(if_expression
+  "else" @anchor
+  alternative: (control_structure_body
+    "{") @indent)
+
+((if_expression
+  "else" @anchor
+  alternative: (control_structure_body
+    .
+    (_) @_body) @indent)
+  (#not-kind-eq? @_body "if_expression"))
+
+(do_while_statement
+  "do" @anchor
+  (control_structure_body) @indent)
+
+(for_statement
+  "for" @anchor
+  (control_structure_body) @indent)
+
+(try_expression
+  "try" @anchor
+  (control_structure_body) @indent)
+
+(when_entry
+  "->" @anchor
+  (control_structure_body) @indent)
+
+(while_statement
+  "while" @anchor
+  (control_structure_body) @indent)
+
+; What goes below its sign
 ([
+  (assignment
+    [
+      "%="
+      "*="
+      "+="
+      "-="
+      "/="
+      "="
+    ] @anchor
+    .
+    [
+      (line_comment)
+      (multiline_comment)
+    ]*
+    .
+    (_) @indent)
   (class_parameter
     "=" @anchor
     .
+    [
+      (line_comment)
+      (multiline_comment)
+    ]*
+    .
+    (_) @indent)
+  (function_body
+    "=" @anchor
+    .
+    [
+      (line_comment)
+      (multiline_comment)
+    ]*
+    .
+    (_) @indent)
+  (function_type
+    "->" @anchor
+    .
     (_) @indent)
   (function_value_parameters
+    "=" @anchor
+    .
+    [
+      (line_comment)
+      (multiline_comment)
+    ]*
+    .
+    (_) @indent)
+  (property_declaration
+    "=" @anchor
+    .
+    [
+      (line_comment)
+      (multiline_comment)
+    ]*
+    .
+    (_) @indent)
+  (type_alias
     "=" @anchor
     .
     (_) @indent)
   (value_argument
     "=" @anchor
     .
-    (_) @indent)
-  (when_entry
-    "->" @anchor
+    [
+      (line_comment)
+      (multiline_comment)
+    ]*
     .
     (_) @indent)
 ]
   (#not-same-line? @anchor @indent))
 
-[
-  "]"
-  "}"
-] @outdent
-
-((_
-  ")" @outdent) @_in
-  (#not-kind-eq? @_in "do_while_statement" "if_expression" "while_statement"))
-
-[
-  (multiline_comment)
-  (string_literal)
-] @opaque
-
-; A chain that goes on in the next line
+; a ||
+;     b
 ([
-  (navigation_expression
-    .
-    (_) @_object
-    (navigation_suffix
-      [
-        "."
-        "?."
-      ] @_dot))
-  (call_expression
-    .
-    (navigation_expression
-      .
-      (_) @_object
-      (navigation_suffix
-        [
-          "."
-          "?."
-        ] @_dot)))
+  (additive_expression)
+  (as_expression)
+  (check_expression)
+  (comparison_expression)
+  (conjunction_expression)
+  (disjunction_expression)
+  (elvis_expression)
+  (equality_expression)
+  (infix_expression)
+  (multiplicative_expression)
+  (range_expression)
 ] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
+  (#not-held-by? @indent "do_while_statement" "if_expression" "while_statement"))
 
-((navigation_expression
-  .
-  (call_expression
-    (call_suffix
-      [
-        (value_arguments
-          ")" @_end)
-        (annotated_lambda
-          (lambda_literal
-            "}" @_end))
-      ]))
-  (navigation_suffix
-    [
-      "."
-      "?."
-    ] @_dot)) @indent
-  (#not-same-line? @_end @_dot))
+([
+  (additive_expression)
+  (as_expression)
+  (check_expression)
+  (comparison_expression)
+  (conjunction_expression)
+  (disjunction_expression)
+  (elvis_expression)
+  (equality_expression)
+  (infix_expression)
+  (multiplicative_expression)
+  (range_expression)
+] @indent
+  (#not-first-on-line? @indent))
 
-((call_expression
-  .
-  (navigation_expression
-    .
-    (call_expression
-      (call_suffix
-        [
-          (value_arguments
-            ")" @_end)
-          (annotated_lambda
-            (lambda_literal
-              "}" @_end))
-        ]))
-    (navigation_suffix
-      [
-        "."
-        "?."
-      ] @_dot))) @indent
-  (#not-same-line? @_end @_dot))
+; a
+;     .b()
+([
+  (call_expression)
+  (indexing_expression)
+  (navigation_expression)
+  (postfix_expression)
+] @indent
+  (#breaks-in? @indent "navigation_expression"))
 
 ; What is left open
 (ERROR
   [
+    (class_body)
+    (control_structure_body
+      "{")
+    (enum_class_body)
+    (function_body
+      "{")
+  ] @indent)
+
+(ERROR
+  [
+    "%="
+    "*="
+    "+="
+    "-="
+    "->"
+    "/="
+    ":"
     "="
+    "do"
     "else"
   ] @indent @extend)
+
+(ERROR
+  [
+    "for"
+    "if"
+    "while"
+  ] @opener
+  "("
+  ")" @indent @extend)
+
+; a ||
+;     b
+(ERROR
+  (_) @anchor
+  .
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "?:"
+    "||"
+  ] @indent @extend)
+
+((ERROR
+  [
+    "if"
+    "while"
+  ]
+  "("
+  .
+  (_) @anchor
+  .
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "?:"
+    "||"
+  ] @align @extend)
+  (#first-on-line? @anchor))
+
+; class A :
+;     B {
+(ERROR
+  [
+    "class"
+    "interface"
+    "object"
+  ] @opener
+  ":") @indent @extend
+
+(ERROR
+  [
+    (delegation_specifier)
+    (type_constraints)
+  ] @_last
+  .
+  "{" @opener) @indent.none
+
+((ERROR
+  [
+    (delegation_specifier)
+    (type_constraints)
+  ] @_last
+  .
+  "{" @outdent)
+  (#first-on-line? @outdent))
