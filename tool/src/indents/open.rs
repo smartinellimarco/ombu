@@ -145,11 +145,8 @@ impl Indents<'_> {
 
             let anchor = found.iter().find(|it| it.name == "anchor" && it.group == c.group);
             let from = anchor.map_or(c.from, |anchor| anchor.from.min(c.from));
-            // A comment is of it only when it is deeper.
-            let column = self.columns(self.first(self.line(from)));
-            let is_of_it = above == self.line(last) || self.columns(self.first(above)) > column;
-            let is_under = at == self.end(row) && above + 1 == row && is_of_it;
-            let is_deeper = self.columns(at) > column;
+            let is_under = at == self.end(row) && above + 1 == row && self.has_comment(from, last, above);
+            let is_deeper = self.columns(at) > self.columns(self.first(self.line(from)));
 
             if is_under || is_deeper {
                 let from = unfinished.as_ref().map_or(from, |it| it.from.max(from));
@@ -160,6 +157,14 @@ impl Indents<'_> {
         }
 
         unfinished.map(|Unfinished { from, to, waits }| GoesOn { from, to, group: None, is_error, waits })
+    }
+
+    // Whether the line `above`, where there is only a comment when the code ended before it, is of what starts at `from`.
+    // Only one that is deeper is.
+    fn has_comment(&self, from: usize, last: usize, above: usize) -> bool {
+        let column = self.columns(self.first(self.line(from)));
+
+        above == self.line(last) || self.columns(self.first(above)) > column
     }
 
     // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
@@ -186,6 +191,11 @@ impl Indents<'_> {
             {
                 let opener = children.iter().rfind(|it| is_closer(closer.kind()) && is_opener(it.kind()));
                 let from = opener.unwrap_or(&node).from();
+                let is_by_columns = opener.is_some_and(|it| it.from() == it.to());
+
+                if is_by_columns && !self.has_comment(from, last, self.line(self.text_before(at))) {
+                    return None;
+                }
 
                 return Some(Unfinished { from, to: closer.to().min(at), waits: opener.is_none() });
             }

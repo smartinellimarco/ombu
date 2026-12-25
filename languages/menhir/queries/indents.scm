@@ -1,8 +1,31 @@
 [
   (new_rule)
   (old_rule)
-  (production_group)
 ] @indent
+
+; a:
+;     B
+;   | C
+;     D
+;       { ... }
+((old_rule
+  .
+  (_) @anchor
+  (production_group) @indent.always)
+  (#not-same-line? @anchor @indent.always)
+  (#not-match? @indent.always "^\\|"))
+
+(production_group
+  .
+  "|") @indent.always
+
+((production_group
+  .
+  "|"?
+  .
+  (producer) @anchor
+  (action) @indent.always)
+  (#first-on-line? @indent.always))
 
 (declaration
   [
@@ -17,6 +40,10 @@
 
 (expression
   (seq_expression) @indent)
+
+; The code of a header is in the first column
+(header
+  "%{" @opener)
 
 [
   (action
@@ -38,6 +65,9 @@
   "|" @outdent)
 
 ; What is left open
+(ERROR
+  "%{" @opener)
+
 (ERROR
   [
     "%token"

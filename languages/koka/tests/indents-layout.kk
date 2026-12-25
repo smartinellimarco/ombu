@@ -7,7 +7,7 @@ extern import
   c[host=libc,os=windows] { syslib="user32"; library="uv" }
 
 pub value type result<a>
-                        ^ 0 eof
+                        ^ 2 eof
   con Error( error : a )
  // Read as if it was where the others are
   con Ok

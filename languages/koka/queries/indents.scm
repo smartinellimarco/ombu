@@ -153,8 +153,14 @@
   ] @opener) @indent @extend
 
 (typedecl
-  "type"
-  (typeid) .) @indent @extend
+  [
+    "struct"
+    "type"
+  ]
+  [
+    (typeid)
+    (typeparams)
+  ] .) @indent @extend
 
 (ERROR
   [

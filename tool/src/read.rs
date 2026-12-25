@@ -205,8 +205,8 @@ fn line_of(text: &Rope, at: usize) -> usize {
     text.byte_to_line_idx(at, LineType::LF)
 }
 
-// How many columns a file goes in each time: a tab if it has them, or the two most of its lines that go in do. In one
-// of long signatures more of them go in twice than once.
+// How many columns a file goes in each time: a tab if it has them, or the two most of its lines that go in do, or half
+// of the first. In one of long signatures more of them go in twice than once, and in some all do.
 fn units(text: &Rope, indents: &Indents, lines: usize) -> Vec<usize> {
     let mut times: BTreeMap<usize, usize> = BTreeMap::new();
     let mut above = 0;
@@ -243,6 +243,13 @@ fn units(text: &Rope, indents: &Indents, lines: usize) -> Vec<usize> {
 
     sizes.sort_by_key(|size| std::cmp::Reverse(times[size]));
     sizes.truncate(2);
+
+    if let Some(half) = sizes.first().filter(|size| **size > 2 && size.is_multiple_of(2)).map(|size| size / 2)
+        && !sizes.contains(&half)
+    {
+        sizes.push(half);
+    }
+
     sizes
 }
 
