@@ -1,13 +1,17 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
+; What goes on of an expression goes two levels in, and what a list has, one
 [
   (arguments)
-  (array)
-  (dictionary)
-  (enumerator_list)
   (parameters)
   (parenthesized_expression)
   (subscript_arguments)
+] @indent.twice
+
+[
+  (array)
+  (dictionary)
+  (enumerator_list)
   (class_definition)
   (constructor_definition)
   (for_statement)
@@ -52,6 +56,30 @@
   (else_clause)
 ] @outdent
 
+; if (
+;		a
+; ):
+[
+  (parameters
+    ")" @outdent.twice)
+  (parenthesized_expression
+    ")" @outdent.twice)
+]
+
+; (
+;		a
+;				.b()
+; )
+((attribute) @indent.twice
+  (#breaks-in? @indent.twice)
+  (#has-ancestor? @indent.twice "arguments" "array" "dictionary" "parenthesized_expression"))
+
+; a = b and \
+;		c
+(line_continuation) @join
+
+_ @join.twice
+
 ; What is left open
 (ERROR
   [
@@ -65,5 +93,8 @@
     "var"
     "while"
   ] @opener) @indent @extend
+
+(ERROR
+  "(" @opener) @indent.twice
 
 (string) @opaque
