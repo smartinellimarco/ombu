@@ -403,3 +403,20 @@
   (quoted_text)
   (string_scon)
 ] @opaque
+
+; A clause that leaves something out has another one below
+; fun f [] = a
+;   | f b = c
+((fvalbind
+  .
+  (fmrule
+    (_) @_pattern
+    "=") .) @extend
+  (#match? @_pattern "\\[\\]|::|\\([A-Z][\\w.]*\\s|\"|\\b(NONE|SOME|false|nil|true)\\b|(^|[(, ])~?[0-9]"))
+
+; val a = if b then c
+;         else d
+(cond_exp
+  "then"
+  .
+  (_) .) @extend
