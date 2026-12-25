@@ -10,17 +10,18 @@ use super::{CLOSERS, Indents, OPENERS, is_closer};
 // can't, it leaves an error with the pieces of what it couldn't end.
 
 // What ended above a line and goes on in it: from where to where, and the group of the capture that said so, whose
-// others can start further in. `error` is the start of the line of an error, which can cut what the line is in.
+// others can start further in. An error can cut what the line is in.
 pub(super) struct GoesOn {
     from: usize,
     to: usize,
     group: Option<usize>,
-    error: Option<usize>,
+    is_error: bool,
 }
 
 struct Bracket {
     from: usize,
     is_closed: bool,
+    is_brace: bool,
 }
 
 // What a line ends in to go on below, when no token is made of it.
@@ -32,6 +33,11 @@ impl Indents<'_> {
     pub(super) fn add_left_open(&self, found: &mut Vec<Capture>, last: usize, at: usize) {
         let errors: Vec<Node> =
             self.around(last).filter(|node| is_error(node) && self.is_line_of(node.layer(), at)).collect();
+
+        for error in &errors {
+            self.drop_what_a_brace_has(found, error, at);
+        }
+
         let brackets: Vec<Bracket> = errors.iter().flat_map(|error| self.brackets(error, at)).collect();
         let openers: HashMap<usize, usize> =
             found.iter().filter(|c| c.name == "opener").map(|c| (c.group, c.from)).collect();
@@ -57,6 +63,16 @@ impl Indents<'_> {
         if closes {
             add("outdent", at);
         }
+    }
+
+    // The body that an `if (a)` or an `else` was waiting for is the `{` after it.
+    fn drop_what_a_brace_has(&self, found: &mut Vec<Capture>, error: &Node, at: usize) {
+        let braces: Vec<usize> =
+            self.brackets(error, at).iter().filter(|it| it.is_brace && !it.is_closed).map(|it| it.from).collect();
+        let waits = |c: &Capture| c.from >= error.from() && braces.contains(&self.text_after(c.to));
+        let waiting: Vec<usize> = found.iter().filter(|c| c.name == "extend" && waits(c)).map(|c| c.group).collect();
+
+        found.retain(|c| !waiting.contains(&c.group));
     }
 
     // The code of a template is in pieces, and what is open in the last one above is around what comes after it,
@@ -94,7 +110,7 @@ impl Indents<'_> {
     // What ended above goes on in a line when it is unfinished, or when it extends: to the line right under it, or to
     // one deeper than it.
     pub(super) fn goes_on(&self, found: &[Capture], row: usize, last: usize, at: usize) -> Option<GoesOn> {
-        let error = self.around(last).any(|node| is_error(&node)).then(|| self.first(self.line(last)));
+        let is_error = self.around(last).any(|node| is_error(&node));
         let unfinished = self.unfinished(last, at);
         let above = self.line(self.text_before(at));
         let mut ended = false;
@@ -128,11 +144,11 @@ impl Indents<'_> {
                 let from = anchor.map_or(c.from, |anchor| anchor.from.min(c.from));
                 let from = unfinished.map_or(from, |(opener, _)| opener.max(from));
 
-                return Some(GoesOn { from, to: last, group: Some(c.group), error });
+                return Some(GoesOn { from, to: last, group: Some(c.group), is_error });
             }
         }
 
-        unfinished.map(|(from, to)| GoesOn { from, to, group: None, error })
+        unfinished.map(|(from, to)| GoesOn { from, to, group: None, is_error })
     }
 
     // From where to where goes what the text that ends at `last` left open. A line break typed there pushes a closer of
@@ -164,11 +180,22 @@ impl Indents<'_> {
 
     // Whether what a capture is of, which ended above, is around the line too.
     pub(super) fn is_left_open(&self, found: &[Capture], c: &Capture, goes_on: &GoesOn) -> bool {
-        // The error cut the `a.b` of `a` and `.b(function () {` below.
-        let is_cut = goes_on.error.is_some_and(|line| c.from < line && c.to > line);
+        let is_cut = goes_on.is_error && self.is_cut(c, goes_on.to);
         let is_whole = goes_on.group.is_none() && self.is_between_brackets(c);
 
         goes_on.holds(c) && (c.to >= goes_on.to && !(is_whole && is_closed(found, c)) || is_cut && !is_closed(found, c))
+    }
+
+    // An error cuts the `a.b` of `a` and `.b(function () {` below, but nothing in brackets that closed.
+    fn is_cut(&self, c: &Capture, last: usize) -> bool {
+        let line = self.first(self.line(last));
+        let is_closer = |it: Node| c.to <= it.from() && it.from() < it.to() && is_closer(it.kind());
+
+        if c.from >= line || c.to <= line || c.to > last {
+            return false;
+        }
+
+        !self.around(c.to).any(|node| node.children().pop().is_some_and(is_closer))
     }
 
     fn is_between_brackets(&self, c: &Capture) -> bool {
@@ -184,7 +211,7 @@ impl Indents<'_> {
 
         for (from, said) in self.pieces(error, at) {
             if said.ends_with(OPENERS) {
-                brackets.push(Bracket { from, is_closed: false });
+                brackets.push(Bracket { from, is_closed: false, is_brace: said.ends_with('{') });
             } else if is_closer(&said)
                 && let Some(opener) = brackets.iter_mut().rfind(|it| !it.is_closed)
             {
