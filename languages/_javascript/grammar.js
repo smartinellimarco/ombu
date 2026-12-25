@@ -105,6 +105,8 @@ const jsx = {
   _jsx_string: $ => choice(jsx_string($, '"', /[^"&]+/), jsx_string($, "'", /[^'&]+/)),
 };
 
+const RESERVED = Object.values(upstream.grammar.reserved.global ?? {}).filter(word => word.value !== "default");
+
 const javascript = dialect =>
   grammar(upstream, {
     name: dialect,
@@ -134,10 +136,16 @@ const javascript = dialect =>
           seq(name($), optional(seq(",", choice($.namespace_import, $.named_imports)))),
         ),
 
-      // `<this.a/>`
+      // `<label class="a" for="b">` and `import {default as a, if as b} from "c"`
+      _jsx_attribute_name: ($, original) => choice(original, alias(choice(...RESERVED), $.property_identifier)),
+      jsx_namespace_name: $ =>
+        seq($._jsx_identifier, ":", choice($._jsx_identifier, alias(choice(...RESERVED), $.identifier))),
+      _module_export_name: ($, original) => choice(original, alias(choice(...RESERVED), $.identifier)),
+
+      // `<this.a/>` and `<a.default/>`
       nested_identifier: ($, original) =>
         choice(
-          original,
+          reserved("properties", original),
           prec(
             "member",
             seq(field("object", $.this), ".", field("property", alias($.identifier, $.property_identifier))),
