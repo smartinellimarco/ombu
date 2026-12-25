@@ -294,7 +294,7 @@ impl Indents<'_> {
 
         while below < self.text.len_lines(LineType::LF) {
             let at = self.first(below);
-            let Some(comment) = self.around(self.right(at)).find(|node| node.from() == at && is_beside(node)) else {
+            let Some(comment) = self.beside(self.right(at)).find(|node| node.from() == at) else {
                 break;
             };
 
@@ -325,14 +325,14 @@ impl Indents<'_> {
         }
 
         let (code, end) = (self.first(above), self.end(above));
-        let is_after_code = |node: Node| node.from() > code && is_beside(&node);
+        let is_after_code = |node: Node| node.from() > code;
 
-        above < row && code < end && self.columns(at) > self.columns(code) && self.around(end).any(is_after_code)
+        above < row && code < end && self.columns(at) > self.columns(code) && self.beside(end).any(is_after_code)
     }
 
     // Whether there is only a comment from `at` on: the `&` a line of Fortran goes on with has code after it.
     pub(super) fn is_comment(&self, at: usize) -> bool {
-        self.around(self.right(at)).any(|node| node.from() == at && is_beside(&node) && self.ends_its_line(&node))
+        self.beside(self.right(at)).any(|node| node.from() == at && self.ends_its_line(&node))
     }
 
     // Whether what is before `to` on its line is only comments.
@@ -340,7 +340,7 @@ impl Indents<'_> {
         let mut at = self.first(self.line(to));
 
         while at < to {
-            let Some(comment) = self.around(self.right(at)).find(|node| node.from() == at && is_beside(node)) else {
+            let Some(comment) = self.beside(self.right(at)).find(|node| node.from() == at) else {
                 return false;
             };
 
@@ -352,7 +352,25 @@ impl Indents<'_> {
 
     // What comes after an `#else` can be all of a comment, code or not.
     pub(super) fn comment_around(&self, at: usize) -> Option<Node> {
-        self.around(self.right(at)).find(|node| is_beside(node) && (node.from() < at || self.ends_its_line(node)))
+        self.beside(self.right(at)).find(|node| node.from() < at || self.ends_its_line(node))
+    }
+
+    // What is of nothing around it where the text ends at `last`: a comment, or the `\` a line ends in. A branch of an
+    // `#if` is of no node either, but it has a layer of the same language, and its code goes as any other.
+    fn beside(&self, last: usize) -> impl Iterator<Item = Node> {
+        let around: Vec<Node> = self.around(last).collect();
+        let mut beside = Vec::new();
+
+        for (i, node) in around.iter().enumerate() {
+            let injected = around[..i].iter().rfind(|it| it.layer() != node.layer());
+            let is_code = injected.is_some_and(|it| it.language() == node.language());
+
+            if node.is_extra() && !is_error(node) && !is_code {
+                beside.push(node.clone());
+            }
+        }
+
+        beside.into_iter()
     }
 
     fn ends_its_line(&self, node: &Node) -> bool {
@@ -362,7 +380,7 @@ impl Indents<'_> {
     }
 
     pub(super) fn is_a_comment(&self, from: usize, to: usize) -> bool {
-        self.around(self.right(from)).any(|node| (node.from(), node.to()) == (from, to) && is_beside(&node))
+        self.beside(self.right(from)).any(|node| (node.from(), node.to()) == (from, to))
     }
 
     // Whether a comment is right below another one, which can be at the end of a line of code, and in its column: it goes
@@ -375,10 +393,9 @@ impl Indents<'_> {
         }
 
         let above = self.start(row - 1);
-        let is_above =
-            |node: Node| is_beside(&node) && node.from() >= above && self.columns(node.from()) == self.columns(at);
+        let is_above = |node: Node| node.from() >= above && self.columns(node.from()) == self.columns(at);
 
-        self.around(self.end(row - 1)).any(is_above)
+        self.beside(self.end(row - 1)).any(is_above)
     }
 
     // Where the code above `at` ends: the comments after it, and the mark of a line that goes on below, are in no node
@@ -387,7 +404,7 @@ impl Indents<'_> {
         let last = self.text_before(at);
         let ends = |node: &Node| node.from() < last && self.text_before(node.to()) == last;
 
-        if let Some(node) = self.around(last).find(|node| is_beside(node) && ends(node)) {
+        if let Some(node) = self.beside(last).find(ends) {
             return self.code_before(node.from());
         }
 
@@ -432,9 +449,4 @@ fn waits_for_more(pieces: &[(usize, String)]) -> bool {
 
 pub(super) fn is_error(node: &Node) -> bool {
     node.kind() == "ERROR"
-}
-
-// Whether it is of nothing around it, as a comment is, or the `\` a line ends in.
-fn is_beside(node: &Node) -> bool {
-    node.is_extra() && !is_error(node)
 }

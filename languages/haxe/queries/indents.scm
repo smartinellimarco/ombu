@@ -58,6 +58,14 @@
   "("
   ")" @indent @extend)
 
+; function a():B
+;   return c;
+(ERROR
+  [
+    (parameters)
+    (type)
+  ] @indent @extend .)
+
 (ERROR
   [
     "="
