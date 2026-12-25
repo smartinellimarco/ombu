@@ -106,13 +106,28 @@
 
 ((list
   call: (symbol) @_head @anchor) @align
-  (#match? @_head "^(do|doto|when|while|with-open|eval-compiler|macros|tail!)\\s*$")
+  (#match? @_head "^(doto|when|while|with-open|eval-compiler|macros|tail!)\\s*$")
+  (#offset! @anchor 0 1 0 1))
+
+; (do
+;   a)
+((list
+  call: (symbol) @anchor
+  .
+  (_) @_first) @align
+  (#match? @anchor "^do\\s*$")
+  (#not-same-line? @anchor @_first)
   (#offset! @anchor 0 1 0 1))
 
 ; The rest is aligned to what comes first
-(iter_body
-  .
-  (_) @anchor) @align
+([
+  (for_iter_body
+    .
+    (_) @anchor)
+  (iter_body
+    .
+    (_) @anchor)
+] @align)
 
 (let_vars
   .
@@ -181,7 +196,7 @@
   "(" @opener
   .
   (symbol) @_head @anchor) @align @extend
-  (#match? @_head "^(do|doto|when|while|with-open|eval-compiler|macros|tail!)\\s*$")
+  (#match? @_head "^(doto|when|while|with-open|eval-compiler|macros|tail!)\\s*$")
   (#offset! @anchor 0 1 0 1))
 
 (ERROR
@@ -198,4 +213,11 @@
   .
   (symbol) @_head @anchor) @align @extend
   (#match? @_head "^(accumulate|case|case-try|collect|each|faccumulate|fcollect|fn|for|icollect|lambda|let|macro|match|match-try|λ)\\s*$")
+  (#offset! @anchor 0 1 0 1))
+
+((ERROR
+  "(" @opener
+  .
+  (symbol) @anchor .) @align @extend
+  (#match? @anchor "^do\\s*$")
   (#offset! @anchor 0 1 0 1))

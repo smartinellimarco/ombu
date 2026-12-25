@@ -25,6 +25,19 @@
   (rest_binding
     rhs: (symbol_binding) @local.definition.variable.parameter))
 
+; What a pattern takes apart: [a [b] {:c d} &as e]
+(sequence_binding
+  (symbol_binding) @local.definition.variable)
+(list_binding
+  (symbol_binding) @local.definition.variable)
+(table_binding_pair
+  value: (symbol_binding) @local.definition.variable)
+(sequence_binding
+  (rest_binding
+    rhs: (symbol_binding) @local.definition.variable))
+(as_binding
+  rhs: (symbol_binding) @local.definition.variable)
+
 ; (let [x ...] ...)
 (let_vars
   (binding_pair

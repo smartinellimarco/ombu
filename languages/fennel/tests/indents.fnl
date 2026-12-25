@@ -13,3 +13,9 @@
     (print i))
   {:a 1
    :b 2})
+(for [i 1
+      (length a)]
+  (do
+    (b i))
+  (do (c)
+      (d i)))
