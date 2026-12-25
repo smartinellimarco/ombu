@@ -136,26 +136,11 @@
 ;   .b()
 ;   .c()
 ([
-  (member_expression
-    [
-      "."
-      (optional_chain)
-    ] @_dot)
-  (call_expression
-    function: (member_expression
-      [
-        "."
-        (optional_chain)
-      ] @_dot))
-  (call_expression
-    function: (member_expression
-      object: (member_expression
-        [
-          "."
-          (optional_chain)
-        ] @_dot)))
+  (call_expression)
+  (member_expression)
+  (subscript_expression)
 ] @indent
-  (#first-on-line? @_dot))
+  (#breaks-in? @indent "member_expression"))
 
 ; The operands of `a && b` go one level into the first, and under it in parentheses and below a sign
 ((binary_expression) @indent

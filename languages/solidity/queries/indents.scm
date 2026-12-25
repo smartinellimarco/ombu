@@ -46,6 +46,17 @@
 
 (return_statement) @indent
 
+; a
+;   .b()
+;   .c()
+([
+  (array_access)
+  (call_expression)
+  (member_expression)
+  (slice_access)
+] @indent
+  (#breaks-in? @indent "member_expression"))
+
 [
   ")"
   "]"

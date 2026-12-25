@@ -86,37 +86,15 @@
   body: (_) @_value) @indent
   (#not-same-line? @_sign @_value))
 
-; A chain that goes on in the next line
+; a
+;   ->b()
+;   ->c()
 ([
-  (call_expression
-    function: (selection_expression
-      .
-      (_) @_object
-      selection_operator: _ @_dot))
-  (selection_expression
-    .
-    (_) @_object
-    selection_operator: _ @_dot)
+  (call_expression)
+  (selection_expression)
+  (subscript_expression)
 ] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-([
-  (call_expression
-    function: (selection_expression
-      .
-      (call_expression
-        (arguments
-          ")" @_end))
-      selection_operator: _ @_dot))
-  (selection_expression
-    .
-    (call_expression
-      (arguments
-        ")" @_end))
-    selection_operator: _ @_dot)
-] @indent
-  (#not-same-line? @_end @_dot))
+  (#breaks-in? @indent "selection_expression"))
 
 ; What comes after a case is still in it, until something leaves it
 [

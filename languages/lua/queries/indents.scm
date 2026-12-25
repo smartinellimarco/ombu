@@ -8,7 +8,6 @@
   (function_declaration)
   (function_definition)
   (if_statement)
-  (method_index_expression)
   (parameters)
   (parenthesized_expression)
   (repeat_statement)
@@ -24,6 +23,17 @@
   "}"
   ")"
 ] @outdent
+
+; a
+;   :b()
+;   :c()
+([
+  (bracket_index_expression)
+  (dot_index_expression)
+  (function_call)
+  (method_index_expression)
+] @indent
+  (#breaks-in? @indent "dot_index_expression" "method_index_expression"))
 
 ; What is left open
 (ERROR

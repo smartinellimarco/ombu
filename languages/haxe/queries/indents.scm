@@ -13,6 +13,15 @@
   (switch_body)
 ] @indent
 
+; a
+;   .b()
+;   .c()
+([
+  (call_expression)
+  (member_expression)
+] @indent
+  (#breaks-in? @indent "member_expression"))
+
 [
   ")"
   "]"

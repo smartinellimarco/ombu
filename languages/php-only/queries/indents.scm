@@ -21,6 +21,19 @@
   (use_list)
 ] @indent
 
+; a
+;     ->b()
+;     ->c()
+([
+  (function_call_expression)
+  (member_access_expression)
+  (member_call_expression)
+  (nullsafe_member_access_expression)
+  (nullsafe_member_call_expression)
+  (subscript_expression)
+] @indent
+  (#breaks-in? @indent "member_access_expression" "member_call_expression" "nullsafe_member_access_expression" "nullsafe_member_call_expression"))
+
 [
   ")"
   "]"
@@ -47,42 +60,6 @@
   (_) @_value) @indent
   (#not-kind-eq? @_value
     "anonymous_function" "arrow_function" "match_expression" "object_creation_expression"))
-
-([
-  (member_access_expression
-    object: (_) @_object
-    "->" @_dot)
-  (member_call_expression
-    object: (_) @_object
-    "->" @_dot)
-  (nullsafe_member_call_expression
-    object: (_) @_object
-    "?->" @_dot)
-] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-(([
-  (member_call_expression
-    object: [
-      (member_call_expression
-        arguments: (arguments
-          ")" @_end))
-      (scoped_call_expression
-        arguments: (arguments
-          ")" @_end))
-      (function_call_expression
-        arguments: (arguments
-          ")" @_end))
-    ]
-    "->" @_dot)
-  (nullsafe_member_call_expression
-    object: (member_call_expression
-      arguments: (arguments
-        ")" @_end))
-    "?->" @_dot)
-] @indent)
-  (#not-same-line? @_end @_dot))
 
 ((assignment_expression
   "=" @_sign

@@ -14,6 +14,16 @@
   (struct_literal)
 ] @indent
 
+; a
+;   .b()
+;   .c()
+([
+  (call)
+  (reference)
+  (structured_access_expression)
+] @indent
+  (#breaks-in? @indent "nested_identifier"))
+
 [
   ")"
   "]"

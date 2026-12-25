@@ -32,10 +32,17 @@
 
 ; a
 ;	&& b
-[
-  (binary_expression)
+(binary_expression) @indent
+
+; a
+;	.b()
+;	.c()
+([
+  (call_expression)
+  (index_expression)
   (selector_expression)
 ] @indent
+  (#breaks-in? @indent "selector_expression"))
 
 ; a =
 ;	b

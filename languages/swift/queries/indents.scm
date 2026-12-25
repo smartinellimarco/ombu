@@ -214,71 +214,15 @@
     (_) @_type)) @indent
   (#not-same-line? @_sign @_type))
 
-; a.b
+; a
+;   .b()
 ;   .c()
 ([
-  (navigation_expression
-    target: (_) @_object
-    suffix: (navigation_suffix
-      "." @_dot))
-  (call_expression
-    .
-    (navigation_expression
-      target: (_) @_object
-      suffix: (navigation_suffix
-        "." @_dot)))
+  (call_expression)
+  (navigation_expression)
+  (postfix_expression)
 ] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-((call_expression
-  .
-  (navigation_expression
-    target: (call_expression
-      (call_suffix
-        [
-          (lambda_literal
-            "}" @_end)
-          (value_arguments
-            ")" @_end)
-        ]
-        .))
-    suffix: (navigation_suffix
-      "." @_dot))) @indent
-  (#not-same-line? @_end @_dot)
-  (#not-first-on-line? @_end))
-
-;   .c()
-;   .d()
-((call_expression
-  .
-  (navigation_expression
-    target: (call_expression
-      .
-      (navigation_expression
-        suffix: (navigation_suffix
-          "." @anchor)))
-    suffix: (navigation_suffix
-      "." @_dot))) @align
-  (#first-on-line? @anchor)
-  (#first-on-line? @_dot))
-
-; a {
-; }
-; .b()
-((call_expression
-  .
-  (navigation_expression
-    target: (call_expression
-      (call_suffix
-        [
-          (lambda_literal
-            "}" @anchor)
-          (value_arguments
-            ")" @anchor)
-        ]
-        .)))) @align
-  (#first-on-line? @anchor))
+  (#breaks-first-in? @indent "navigation_expression"))
 
 ((assignment
   "=" @_sign

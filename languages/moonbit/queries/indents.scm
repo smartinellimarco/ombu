@@ -103,15 +103,10 @@
 ; let a = b
 ;   .c()
 ([
-  (dot_apply_expression
-    (_) @_object
-    .
-    (dot_identifier) @_dot)
-  (is_expression
-    (_) @_object
-    "is" @_dot)
+  (dot_apply_expression)
+  (is_expression)
 ] @indent
-  (#not-same-line? @_object @_dot)
+  (#breaks-in? @indent)
   (#not-has-parent? @indent
     "block_expression" "dot_apply_expression" "dot_dot_apply_expression"))
 

@@ -15,6 +15,16 @@
   (union_declaration)
 ] @indent
 
+; a
+;   .b()
+;   .c()
+([
+  (call_expression)
+  (field_expression)
+  (index_expression)
+] @indent
+  (#breaks-in? @indent "field_expression"))
+
 [
   ")"
   "]"

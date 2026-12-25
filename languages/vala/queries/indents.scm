@@ -59,12 +59,15 @@
   (_) @indent) @anchor
   (#not-kind-eq? @indent "block" "if_statement"))
 
-; A chain that goes on in the next line
-((member_access_expression
-  (_) @_object
-  "." @_dot) @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
+; a
+;   .b()
+;   .c()
+([
+  (element_access_expression)
+  (member_access_expression)
+  (method_call_expression)
+] @indent
+  (#breaks-in? @indent "member_access_expression"))
 
 ((local_declaration
   (assignment

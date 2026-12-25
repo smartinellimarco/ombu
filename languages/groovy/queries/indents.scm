@@ -60,63 +60,15 @@
   body: (_) @indent
   (#not-kind-eq? @indent "block")) @anchor
 
-; A chain that goes on in the next line
+; a
+;   .b()
+;   .c()
 ([
-  (member_expression
-    object: (_) @_object
-    .
-    _ @_dot)
-  (call_expression
-    function: (member_expression
-      object: (_) @_object
-      .
-      _ @_dot))
-  (call_expression
-    function: (call_expression
-      function: (member_expression
-        object: (_) @_object
-        .
-        _ @_dot)))
+  (call_expression)
+  (index_expression)
+  (member_expression)
 ] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-([
-  (member_expression
-    object: (call_expression
-      [
-        (arguments
-          ")" @_end)
-        (closure
-          "}" @_end)
-      ])
-    .
-    _ @_dot)
-  (call_expression
-    function: (member_expression
-      object: (call_expression
-        [
-          (arguments
-            ")" @_end)
-          (closure
-            "}" @_end)
-        ])
-      .
-      _ @_dot))
-  (call_expression
-    function: (call_expression
-      function: (member_expression
-        object: (call_expression
-          [
-            (arguments
-              ")" @_end)
-            (closure
-              "}" @_end)
-          ])
-        .
-        _ @_dot)))
-] @indent
-  (#not-same-line? @_end @_dot))
+  (#breaks-in? @indent "member_expression"))
 
 ; What goes below its sign
 ((variable

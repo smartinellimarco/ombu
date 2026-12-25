@@ -10,6 +10,30 @@
   (parenthesizedExpr)
 ] @indent
 
+; a
+;   .b()
+;   .c()
+([
+  (qualifiedAccessExpr)
+  (subscriptExpr)
+] @indent
+  (#breaks-in? @indent "qualifiedAccessExpr"))
+
+([
+  (additiveExpr)
+  (comparisonExpr)
+  (equalityExpr)
+  (logicalAndExpr)
+  (logicalOrExpr)
+  (multiplicativeExpr)
+  (nullCoalesceExpr)
+  (pipeExpr)
+  (typeCastExpr)
+  (typeTestExpr)
+] @indent
+  (#breaks-in? @indent)
+  (#outermost? @indent))
+
 [
   ")"
   "}"

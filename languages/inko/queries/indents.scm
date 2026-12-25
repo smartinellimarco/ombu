@@ -42,25 +42,11 @@
 ((binary) @indent
   (#not-has-ancestor? @indent "grouped_expression"))
 
-((call
-  receiver: (_) @_object
-  "." @_dot) @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-((call
-  receiver: (call
-    name: (_) @_end
-    !arguments)
-  "." @_dot) @indent
-  (#not-same-line? @_end @_dot))
-
-((call
-  receiver: (call
-    arguments: (arguments
-      ")" @_end))
-  "." @_dot) @indent
-  (#not-same-line? @_end @_dot))
+; a
+;   .b
+;   .c(d)
+((call) @indent
+  (#breaks-in? @indent))
 
 ; What goes below the arrow of a case
 ((case

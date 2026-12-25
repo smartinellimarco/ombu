@@ -275,32 +275,17 @@
 ((binary_expression) @indent
   (#not-first-on-line? @indent))
 
+; a
+;   .b()
+;   .c()
 ([
-  (member_access_expression
-    expression: (_) @_object
-    "." @_dot)
-  (invocation_expression
-    function: (member_access_expression
-      expression: (_) @_object
-      "." @_dot))
+  (conditional_access_expression)
+  (element_access_expression)
+  (invocation_expression)
+  (member_access_expression)
+  (postfix_unary_expression)
 ] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-([
-  (member_access_expression
-    expression: (invocation_expression
-      arguments: (argument_list
-        ")" @_end))
-    "." @_dot)
-  (invocation_expression
-    function: (member_access_expression
-      expression: (invocation_expression
-        arguments: (argument_list
-          ")" @_end))
-      "." @_dot))
-] @indent
-  (#not-same-line? @_end @_dot))
+  (#breaks-first-in? @indent "conditional_access_expression" "member_access_expression"))
 
 ((variable_declarator
   "=" @_sign

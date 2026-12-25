@@ -88,41 +88,15 @@
   body: (_) @indent
   (#not-kind-eq? @indent "block")) @anchor
 
-; A chain that goes on in the next line
+; a
+;   .b()
+;   .c()
 ([
-  (field_expression
-    value: (_) @_object
-    "." @_dot)
-  (call_expression
-    function: (field_expression
-      value: (_) @_object
-      "." @_dot))
+  (call_expression)
+  (field_expression)
+  (generic_function)
 ] @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-((call_expression
-  function: (field_expression
-    value: (call_expression
-      [
-        (arguments
-          ")" @_end)
-        (block
-          "}" @_end)
-      ])
-    "." @_dot)) @indent
-  (#not-same-line? @_end @_dot))
-
-((field_expression
-  value: (call_expression
-    [
-      (arguments
-        ")" @_end)
-      (block
-        "}" @_end)
-    ])
-  "." @_dot) @indent
-  (#not-same-line? @_end @_dot))
+  (#breaks-in? @indent "field_expression"))
 
 ; What is left open
 (ERROR

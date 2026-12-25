@@ -19,6 +19,18 @@
   (type_arguments)
 ] @indent
 
+; a(b
+;   ->c
+;   ->d())
+([
+  (call_expression)
+  (member_expression)
+  (pipe_expression)
+  (subscript_expression)
+] @indent
+  (#breaks-in? @indent "member_expression" "pipe_expression")
+  (#not-first-on-line? @indent))
+
 [
   ")"
   "]"
