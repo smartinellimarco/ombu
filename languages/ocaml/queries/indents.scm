@@ -56,6 +56,12 @@
   argument: (_) @align @indent.always)
   (#not-same-line? @anchor @align))
 
+; and more can come below
+((application_expression
+  function: (_) @anchor
+  argument: (_) @align @indent.always @extend .)
+  (#first-on-line? @align))
+
 ; let long
 ;     (a : int)
 ;     b

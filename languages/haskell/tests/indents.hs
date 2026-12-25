@@ -40,6 +40,7 @@ run :: (MonadIO m) => Text -> m Text
 run path = do
   contents <- liftIO (read path)
   let x = 1
+           ^ 2 eof
       y = 2
            ^ 6
   case contents of
@@ -61,11 +62,11 @@ run path = do
   foo a
        ^ 2 eof
     b
-     ^ 2 eof
     ( \c ->
            ^ 6 eof
         d
     )
+     ^ 4
   where
     q = 1
     r c
@@ -93,10 +94,10 @@ area =
   a
    ^ 0 eof
     <> b
-        ^ 0 eof
     <> f
-        ^ 0 eof
+        ^ 4 eof
       c
+       ^ 6
   where
     s (Just x) = x
     s Nothing =

@@ -63,7 +63,63 @@
     .
     (_) @outdent))
   (#not-same-line? @_sign @_first)
-  (#match? @_end "⟩$"))
+  (#not-match? @_first "^begin")
+  (#match? @_end "[⟨⟩]$"))
+
+; f
+;   a
+((expr
+  (_) @_first
+  (atom) @_last .) @extend
+  (#not-same-line? @_first @_last)
+  (#first-on-line? @_last))
+
+; g x ≡⟨ h ⟩
+; y
+((expr
+  .
+  (_) @anchor
+  (atom
+    (qid) @_end) .) @align @extend
+  (#not-match? @anchor "^begin")
+  (#match? @_end "[⟨⟩]$"))
+
+; begin
+;   g x ≡⟨ h ⟩
+;   y
+((expr
+  .
+  (_) @_first
+  (atom
+    (qid) @_end) .) @extend
+  (#match? @_first "^begin")
+  (#match? @_end "[⟨⟩]$"))
+
+((expr
+  .
+  (atom) @_first .) @extend
+  (#match? @_first "^begin"))
+
+; a ∙
+; b
+((expr
+  .
+  (_) @anchor
+  (atom
+    (qid) @_sign) .) @align @extend
+  (#first-on-line? @anchor)
+  (#match? @_sign "^[-+*/<>=&^|$∙∘·≡≢≤≥∧∨×⊎∷⋆⊕⊗∪∩⊓⊔]+$"))
+
+((expr
+  .
+  (_) @anchor
+  (atom
+    (qid) @_sign)
+  .
+  (_) @_next) @align
+  (#first-on-line? @anchor)
+  (#first-on-line? @_next)
+  (#match? @_sign "^[-+*/<>=&^|$∙∘·≡≢≤≥∧∨×⊎∷⋆⊕⊗∪∩⊓⊔]+$"))
 
 (ERROR
   "=" @indent @extend

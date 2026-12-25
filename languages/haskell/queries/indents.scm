@@ -320,17 +320,38 @@
     (alternatives))
   (class
     (class_declarations))
+  (data_type
+    (gadt_constructors))
   (do)
   (instance
     (instance_declarations))
   (lambda_case)
   (lambda_cases)
+  (type_family
+    (equations))
 ] @extend
 
-(let
+; f
+;   a
+((apply
+  argument: (_) @_last) @extend
+  (#first-on-line? @_last)
+  (#not-has-parent? @extend "apply"))
+
+; a
+;   <$> b
+((infix
+  operator: (_) @_sign) @extend
+  (#first-on-line? @_sign))
+
+; let a = 1
+;     b = 2
+((let
   (local_binds
     .
-    (_) @anchor)) @align @extend
+    (_) @anchor
+    (_) @_last .)) @align @extend
+  (#not-same-line? @anchor @_last))
 
 ; What is left open
 (ERROR
@@ -395,6 +416,8 @@
   (class
     "where" @indent @extend .)
   (data_type
+    "where" @indent @extend .)
+  (type_family
     "where" @indent @extend .)
   (function
     "where" @indent @extend .)

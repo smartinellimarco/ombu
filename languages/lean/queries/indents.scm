@@ -285,7 +285,6 @@
   (fun)
   (if)
   (inductive)
-  (let)
   (match)
   (repeat)
   (structure)
@@ -295,6 +294,10 @@
   (while)
 ] @extend
   (#not-one-line? @extend))
+
+((let) @extend
+  (#not-one-line? @extend)
+  (#not-match? @extend "\n\\s*[}\\])⟩]+\\s*$"))
 
 (type
   ":" @extend
@@ -331,18 +334,26 @@
   (declaration
     [
       (braces)
+      (list)
       (parens)
       (type)
     ] @extend .)
   (structure
     [
       (braces)
+      (list)
       (parens)
       (type)
     ] @extend .)
 ]
 
 (calc) @extend
+
+; f
+;   a
+((application
+  (_) @_last .) @extend
+  (#first-on-line? @_last))
 
 (ERROR
   [

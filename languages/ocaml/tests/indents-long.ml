@@ -6,7 +6,6 @@ let link_env =
     Env.flags
              ^ 2 eof
       ~name:"link-env"
-                      ^ 4 eof
       ~root:
             ^ 6 eof
         (Path.root
@@ -18,6 +17,7 @@ let link_env =
       [ "a", 1
       ; "b", 2
       ]
+       ^ 6
   in
   fun ~dir -> f dir
 ;;
@@ -94,6 +94,7 @@ let h xs =
   |> List.map
              ^ 0 eof
        ~f:succ
+              ^ 7
   |> List.iter ~f:(fun x ->
     print x)
 
