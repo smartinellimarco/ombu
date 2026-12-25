@@ -519,6 +519,73 @@
   ] @indent @extend) @_error
   (#same-line? @_error @anchor))
 
+; f(
+;   a +
+;     b,
+;   c +
+;     d
+((ERROR
+  (_) @_callee
+  .
+  "(" @_open
+  .
+  (_) @anchor
+  .
+  [
+    "!="
+    "!=="
+    "&&"
+    "*"
+    "+"
+    "-"
+    "<"
+    "<="
+    "=="
+    "==="
+    ">"
+    ">="
+    "??"
+    "||"
+  ] @indent @extend)
+  (#next-to? @_callee @_open)
+  (#not-eq? @_callee "Boolean"))
+
+(ERROR
+  [
+    ","
+    "["
+  ] @_before
+  .
+  (_) @anchor
+  .
+  [
+    "!="
+    "!=="
+    "&&"
+    "*"
+    "+"
+    "-"
+    "<"
+    "<="
+    "=="
+    "==="
+    ">"
+    ">="
+    "??"
+    "||"
+  ] @indent @extend)
+
+; a ?
+;   b :
+;   c
+((ERROR
+  "?" @_before
+  .
+  (_) @anchor
+  .
+  ":" @align @extend)
+  (#not-same-line? @_before @anchor))
+
 ; `? {` under what it asks
 (ERROR
   (_) @_before

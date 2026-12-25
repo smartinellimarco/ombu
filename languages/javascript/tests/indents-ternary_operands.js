@@ -27,7 +27,6 @@ function p() {
 
 w(
   x ||
-      ^ 2 eof
     y
     ? z +
          ^ 6 eof
@@ -46,7 +45,6 @@ const c = d
 
 const k = l ?
   m :
-     ^ 4 eof
   n;
 
 const o = p

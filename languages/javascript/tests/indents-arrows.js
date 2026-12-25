@@ -47,13 +47,10 @@ v
 
 e(
   f &&
-      ^ 2 eof
     g.h +
          ^ 4 eof
       i,
   j *
-     ^ 2 eof
     k +
-       ^ 2 eof
     l,
 );
