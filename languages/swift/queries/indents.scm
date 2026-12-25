@@ -42,7 +42,13 @@
 
 ; What goes below a `case`, before it has anything
 (switch_entry
+  "case" @anchor
   ":" @indent @extend)
+
+; case let .a(b)
+; where c:
+(switch_entry
+  (where_keyword) @outdent)
 
 ; if
 ;   a,
