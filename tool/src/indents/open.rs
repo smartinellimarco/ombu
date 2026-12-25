@@ -187,7 +187,9 @@ impl Indents<'_> {
     // Whether what a capture is of, which ended above, is around the line too.
     pub(super) fn is_left_open(&self, c: &Capture, goes_on: &GoesOn) -> bool {
         let is_cut = goes_on.is_error && self.is_cut(c, goes_on.to);
-        let is_whole = goes_on.group.is_none() && self.is_between_brackets(c);
+        // Its lines were in a column, and it closed.
+        let is_list = c.name.starts_with("align") && goes_on.group != Some(c.group);
+        let is_whole = is_list || goes_on.group.is_none() && self.is_between_brackets(c);
 
         let is_closed = self.ends_in_its_closer(c.from, c.to);
 

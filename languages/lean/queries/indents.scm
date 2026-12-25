@@ -107,6 +107,7 @@
 ((command
   name: (_) @anchor
   !command) @indent
+  (#not-eq? @anchor "")
   (#not-match? @indent "@\\[[^]]*\\]\\s*$"))
 
 ; A statement opens a level where it starts, unless what it is the body of starts there. The `|` of a
@@ -248,12 +249,6 @@
 ((term) @indent
   (#not-has-parent? @indent "body"))
 
-[
-  (anonymous)
-  (parens)
-  (splice)
-] @indent
-
 ; `| a` and `| b => c` are one
 (alternative
   "|"
@@ -350,7 +345,17 @@
 (calc) @extend
 
 (ERROR
-  "·" @opener) @indent @extend
+  [
+    "·"
+    "⟨"
+  ] @opener) @indent @extend
+
+; a <|
+((term
+  (_)
+  .
+  (operator) @_sign .) @extend
+  (#match? @_sign "^([-+*/<>=&^%|$∧∨∣≤≥≠≫≪∘→←↔↦≃≅≡≈∈∉⊆⊂⊔⊓∪∩×⊗⊕•∙▸◁▷⟶⟹⥤]+|<.+>)$"))
 
 ((fun
   "=>" @indent @extend

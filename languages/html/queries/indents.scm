@@ -97,8 +97,11 @@
   .) @extend
   (#not-kind-eq? @_last "end_tag"))
 
-(ERROR
-  (start_tag) @opener) @indent @extend
+((ERROR
+  (start_tag
+    (tag_name) @_tag) @opener) @indent @extend
+  (#not-any-of? @_tag
+    "area" "base" "br" "col" "embed" "hr" "img" "input" "link" "meta" "param" "source" "track" "wbr"))
 
 ; The blanks of these are of their text
 ((element
