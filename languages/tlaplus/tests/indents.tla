@@ -42,13 +42,14 @@ J == [K EXCEPT !.a = 1,
 THEOREM L == ASSUME NEW x \in S,
                     NEW y
              PROVE  x = y
-  <1>1. x = y
-    BY F, G
-       DEF H,
-           I
+<1>1. x = y
+  BY F, G
+         ^ 2 eof
+     DEF H,
+         I
 
-  <1>. QED
-    BY <1>1
+<1>. QED
+  BY <1>1
 
 (* --algorithm h
 variables
@@ -62,5 +63,4 @@ begin
     end if;
   end while;
 end algorithm; *)
-                 ^ 2 eof
 ====

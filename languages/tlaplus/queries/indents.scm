@@ -21,7 +21,6 @@
   (set_map)
   (set_of_functions)
   (set_of_records)
-  (theorem)
   (tuple_literal)
   (variable_declaration)
 ] @indent
@@ -85,6 +84,24 @@
 
 (assume_prove) @align @anchor
 
+; A proof goes where its theorem is
+((theorem
+  [
+    "COROLLARY"
+    "LEMMA"
+    "PROPOSITION"
+    "THEOREM"
+    (def_eq)
+  ] @anchor
+  .
+  [
+    (block_comment)
+    (comment)
+  ]*
+  .
+  (_) @indent)
+  (#not-same-line? @anchor @indent))
+
 ; What a sign gives goes one level into its line when it isn't on it
 ((_
   [
@@ -114,19 +131,102 @@
 
 (use_body
   .
-  (_) @anchor) @align @extend
+  (_) @anchor) @align
 
 (use_body_def
   .
   _
   .
-  (_) @anchor) @align @extend
+  (_) @anchor) @align
+
+; A step whose proof isn't written yet
+([
+  (case_proof_step
+    (_) @_last .)
+  (pick_proof_step
+    (_) @_last .)
+  (suffices_proof_step
+    (_) @_last .)
+] @extend
+  (#not-kind-eq? @_last "non_terminal_proof" "terminal_proof"))
 
 ; IF and CASE can start anywhere in a line, and what is of them is one level into them
 [
   (if_then_else)
   (case)
 ] @align @anchor @indent.always
+
+; IF a THEN b
+;      ELSE c
+((if_then_else
+  "THEN" @anchor
+  .
+  (_) @_then
+  "ELSE" @align)
+  (#same-line? @anchor @_then))
+
+; IF a
+;   THEN
+;     b
+;   ELSE
+;     c
+((if_then_else
+  "IF" @_if
+  "THEN" @anchor
+  "ELSE" @align)
+  (#not-same-line? @_if @anchor))
+
+((if_then_else
+  "IF" @_if
+  [
+    "ELSE"
+    "THEN"
+  ] @anchor
+  .
+  (_) @align @indent.always)
+  (#not-same-line? @_if @anchor)
+  (#not-same-line? @anchor @align))
+
+; IF a THEN
+;   b
+; ELSE
+((if_then_else
+  "IF" @anchor
+  "THEN" @_then
+  .
+  (_) @_first
+  "ELSE" @align)
+  (#same-line? @anchor @_then)
+  (#not-same-line? @_then @_first))
+
+; IF a THEN b
+; ELSE IF c THEN d
+; ELSE e
+((if_then_else
+  "IF" @anchor
+  "THEN" @_then
+  "ELSE" @align
+  .
+  (if_then_else) @_else)
+  (#same-line? @anchor @_then)
+  (#same-line? @align @_else))
+
+((if_then_else
+  "ELSE" @anchor
+  .
+  (if_then_else
+    "IF" @_if
+    "THEN" @_then
+    "ELSE" @align))
+  (#same-line? @anchor @_if)
+  (#same-line? @_if @_then))
+
+; What THEN gives has the ELSE below it
+((if_then_else
+  "THEN" @anchor
+  .
+  (_) @align @extend)
+  (#same-line? @anchor @align))
 
 (let_in) @align @anchor @indent.always
 
@@ -248,6 +348,28 @@
     "IF"
     "LET"
   ] @opener @anchor) @align @indent.always @extend
+
+(ERROR
+  "IF" @opener
+  "THEN" @anchor
+  .
+  (_)) @align @extend
+
+((ERROR
+  "IF" @_if
+  "ELSE" @opener @anchor .) @align @indent.always @extend
+  (#not-same-line? @_if @anchor))
+
+((ERROR
+  "IF" @opener @anchor
+  "ELSE" @_else .) @align @indent.always @extend
+  (#same-line? @anchor @_else))
+
+(ERROR
+  "BY" @opener
+  .
+  (_) @anchor
+  "," .) @align @extend
 
 ((identifier_ref)
   .

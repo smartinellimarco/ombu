@@ -60,15 +60,15 @@ THEOREM L == ASSUME NEW x \in S,
                     \* below
                     NEW y
              PROVE  x = y
-  <1>1. x = y \* after
-    BY F, G
-       \* below
-       DEF H, \* after
-           I
+<1>1. x = y \* after
+  BY F, G
+     \* below
+     DEF H, \* after
+         I
 
-  <1>. QED
-    \* below
-    BY <1>1
+<1>. QED
+  \* below
+  BY <1>1
 
 (* --algorithm h
 variables \* after
@@ -84,5 +84,4 @@ begin
     end if;
   end while;
 end algorithm; *)
-                 ^ 2 eof
 ====
