@@ -38,6 +38,15 @@ pub(crate) fn speak(parser: &mut Parser, grammar: &Language) -> anyhow::Result<(
     Ok(())
 }
 
+// A reset leaves a parser where its first range starts, with the row and the column that place had, and a parse that
+// starts to read there takes them for its own. With no ranges it goes to the start of the text.
+pub(crate) fn rewind(parser: &mut Parser) -> anyhow::Result<()> {
+    parser.set_included_ranges(&[])?;
+    parser.reset();
+
+    Ok(())
+}
+
 pub(crate) fn give(mut parser: Parser) {
     parser.reset();
     IDLE.lock().unwrap_or_else(PoisonError::into_inner).push(parser);

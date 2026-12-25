@@ -112,6 +112,37 @@ fn what_was_kept_of_the_queries_is_what_they_say_of_the_whole_tree() {
 }
 
 #[test]
+fn a_parse_takes_nothing_from_the_last_one_of_its_parser() {
+    let known = known();
+    let mut buf = Typed::new(Rope::from_str(LUA));
+    let mut syntax = parse(buf.text(), "lua", &Syntax::default(), &known);
+
+    let middle = LUA.find("return").unwrap();
+
+    edit(&mut buf, middle, middle, "local x ");
+    buf.shift(&mut syntax, 0);
+
+    let places = |syntax: &Syntax| {
+        let mut out = Vec::new();
+        let mut cursor = syntax.layers[0].tree.walk();
+
+        for i in 0..syntax.layers[0].tree.root_node().descendant_count() {
+            cursor.goto_descendant(i);
+            out.push(cursor.node().range());
+        }
+
+        out
+    };
+    let whole = places(&fresh(&buf.text().to_string(), "lua", &known).1);
+
+    for at in 3..buf.text().len() {
+        fresh(&format!("{}f('[1]')", "\n".repeat(at - 3)), "lua", &known);
+
+        assert_eq!(places(&parse(buf.text(), "lua", &syntax, &known)), whole, "after one that ended at {at}");
+    }
+}
+
+#[test]
 fn a_parse_that_is_cancelled_stops_and_the_next_one_is_whole() {
     let known = known();
     let text = Rope::from_str(&"local a = { 1, 2, 'x' }\n".repeat(20_000));

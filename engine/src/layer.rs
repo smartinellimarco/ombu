@@ -57,6 +57,7 @@ impl Layer {
         }
 
         parsers::speak(parser, &language.grammar)?;
+        parsers::rewind(parser)?;
         parser.set_included_ranges(&stretches.ranges)?;
 
         let mut check = |_: &_| match stop.load(Ordering::Relaxed) {
