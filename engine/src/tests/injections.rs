@@ -211,6 +211,20 @@ fn what_stands_for_a_word_is_beside_a_text_over_what_an_escape_around_leaves_out
 }
 
 #[test]
+fn an_escape_of_an_escape_is_what_both_stand_for() {
+    let source = r#"
+((string_content) @injection.content (#set! injection.language "inner"))
+(escape_sequence) @injection.escape"#;
+    let mut known = languages(&[&language("lua", &[("injections", source)])]);
+
+    known.insert("inner".into(), Some(language("lua", &[("injections", source), ("folds", "(string) @a")])));
+
+    let (text, syntax) = fresh(r#"a = "b = 'c = \\\"x\\\"'""#, "lua", &known);
+
+    assert_eq!(captures(&syntax, &text, "folds"), [r#"a:'c = \\\"x\\\"'"#, r#"a:"x\\\""#]);
+}
+
+#[test]
 fn an_escape_is_what_it_stands_for() {
     let source = r#"
 (escape_sequence) @injection.escape

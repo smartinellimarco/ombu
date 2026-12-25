@@ -201,7 +201,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
 
         for (from, to, kind) in stands {
             let free = match kind {
-                As::Text => left(&taken, from + 1, to),
+                As::Text => left(&taken, layer.stretches.after_gap(from + 1), to),
                 _ => left(&own, from, to),
             };
 
