@@ -92,19 +92,15 @@
   body: (_) @indent
   (#not-kind-eq? @indent "block")) @anchor
 
-; A chain that goes on in the next line
-((method_invocation
-  object: (_) @_object
-  "." @_dot) @indent
-  (#one-line? @_object)
-  (#not-same-line? @_object @_dot))
-
-((method_invocation
-  object: (method_invocation
-    arguments: (argument_list
-      ")" @_end))
-  "." @_dot) @indent
-  (#not-same-line? @_end @_dot))
+; a
+;     .b()
+([
+  (array_access)
+  (field_access)
+  (method_invocation)
+  (method_reference)
+] @indent
+  (#breaks-in? @indent "field_access" "method_invocation"))
 
 ; What goes below its sign
 ((variable_declarator
