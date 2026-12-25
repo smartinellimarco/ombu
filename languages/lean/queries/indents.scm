@@ -273,7 +273,6 @@
 ([
   (alternative)
   (assignment)
-  (bullet)
   (by)
   (calc)
   (combined)
@@ -297,7 +296,7 @@
 
 ((let) @extend
   (#not-one-line? @extend)
-  (#not-match? @extend "\n\\s*[}\\])⟩]+\\s*$"))
+  (#not-match? @extend "\n\\s*([}\\])⟩]+|[|][^\n]*)\\s*$"))
 
 (type
   ":" @extend
@@ -347,7 +346,10 @@
     ] @extend .)
 ]
 
-(calc) @extend
+[
+  (bullet)
+  (calc)
+] @extend
 
 ; f
 ;   a
@@ -373,3 +375,72 @@
   .
   (body) @_body)
   (#match? @_body "^\\s*$"))
+
+; theorem a
+;     (b : c)
+(declaration
+  [
+    "abbrev"
+    "axiom"
+    "def"
+    "example"
+    "instance"
+    "lemma"
+    "opaque"
+    "theorem"
+  ] @anchor
+  .
+  (identifier) @indent.always @extend .)
+
+; let a ← match b with
+;   | c
+((match
+  "match" @_start
+  "with" @indent @extend .)
+  (#not-first-on-line? @_start))
+
+; simpa [a] using
+;   b
+(tactic
+  "using" @indent @extend .)
+
+; macro_rules
+;   | a
+((command
+  .
+  (identifier) @indent @extend .)
+  (#any-of? @indent "deprecated_module" "elab_rules" "initialize" "macro_rules"))
+
+((command
+  .
+  (identifier) @_name
+  .
+  (type) @indent @extend .)
+  (#any-of? @_name "elab_rules" "macro_rules"))
+
+; attribute [simp]
+;   a
+((command
+  .
+  (command_name) @_name
+  .
+  (term
+    (list)) @indent @extend .)
+  (#eq? @_name "attribute"))
+
+; let some a ← b
+;   | c
+((let
+  "let"
+  .
+  [
+    (dot_identifier)
+    (identifier)
+    (list)
+    (quotation)
+  ] @_pattern) @indent @extend
+  (#match? @_pattern "^(some$|[.`\\[])")
+  (#not-match? @indent "\\||^let some\\s*(:|←|$)"))
+
+(ERROR
+  "fun" @indent @extend .)
