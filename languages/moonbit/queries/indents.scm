@@ -132,12 +132,25 @@
 ; What is left open
 (ERROR
   [
-    "&&"
     "->"
     "="
     "=>"
     "|>"
+  ] @indent @extend)
+
+; let a = b ||
+;   c ||
+((ERROR
+  (_) @anchor
+  .
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
     "||"
   ] @indent @extend)
+  (#not-first-on-line? @anchor))
 
 (block_comment) @opaque

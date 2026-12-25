@@ -19,6 +19,7 @@ implementation
 function Add(A: Integer): Integer;
 var
   I: Integer;
+             ^ 2
 begin
   if A > 1 then
     I := 1

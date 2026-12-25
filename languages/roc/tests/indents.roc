@@ -95,3 +95,14 @@ expect
 	total = old [1, 2]
                       ^ 0 eof
 	total == 3
+
+run = |form|
+	form.a
+
+Page := [].{
+	render = |a, b|
+		draw(a)
+
+	empty = ||
+		draw({})
+}

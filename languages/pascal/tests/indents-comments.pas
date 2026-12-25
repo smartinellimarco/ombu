@@ -22,6 +22,7 @@ function Add(A: Integer): Integer;
 var
   // below
   I: Integer;
+             ^ 2
 begin // after
   if A > 1 then
     // below

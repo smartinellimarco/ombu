@@ -110,15 +110,35 @@
   "{" @opener)
   (#same-line? @_head @opener))
 
+; if a &&
+;     b {
 (ERROR
+  [
+    "for"
+    "if"
+  ] @anchor
+  .
+  (_) @_condition
+  .
+  "{" @opener @indent @extend)
+
+(ERROR
+  [
+    ":="
+    "="
+  ] @indent @extend)
+
+; a ||
+;     b ||
+(ERROR
+  (_) @anchor
+  .
   [
     "&&"
     "*"
     "+"
     "-"
     "/"
-    ":="
-    "="
     "||"
   ] @indent @extend)
 

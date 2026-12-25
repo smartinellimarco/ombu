@@ -143,6 +143,18 @@
 (ERROR
   "is" @indent @extend)
 
+; a = |b|
+;     c
+(ERROR
+  "|" @_before
+  .
+  (argument_patterns)
+  .
+  "|" @indent @extend .)
+
+(ERROR
+  "||" @indent @extend .)
+
 (annotation_type_def
   ":" @indent @extend
   .

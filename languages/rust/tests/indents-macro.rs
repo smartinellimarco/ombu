@@ -11,3 +11,12 @@ macro_rules! foo {
 foo! {
     A
 }
+
+cfg_rt! {
+    pub fn a() {
+        let b = c();
+        let d =
+            b.e();
+        b.f(d)
+    }
+}

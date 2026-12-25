@@ -179,8 +179,9 @@
   (#not-same-line? @anchor @_last))
 
 ; What is left open
-(ERROR
+((ERROR
   "let" @opener) @indent @extend
+  (#not-match? @indent ";\\s*$"))
 
 ; Nothing says yet that it goes on in a block
 (_

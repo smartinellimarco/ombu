@@ -161,6 +161,9 @@
   ] @indent @extend)
 
 (ERROR
+  (binary_expression) @align @anchor)
+
+(ERROR
   (_) @opener @anchor
   .
   [
@@ -176,6 +179,10 @@
 [
   (class_type
     "class" @indent @extend .)
+  (class_type
+    (ancestors) @indent @extend .)
+  (interface_type
+    (ancestors) @indent @extend .)
   (for_statement
     "do" @indent @extend .)
   (if_statement
@@ -200,9 +207,13 @@
     "var"
   ] @extend .)
 
+; What comes after a line of a section is still in it
 [
+  (const_section)
   (finalization_section)
   (initialization_section)
+  (type_section)
+  (var_section)
 ] @extend
 
 (ERROR

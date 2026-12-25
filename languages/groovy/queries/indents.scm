@@ -109,6 +109,7 @@
   [
     "("
     "->"
+    ":"
     "="
     "["
     "do"
@@ -116,13 +117,39 @@
     "{"
   ] @indent @extend)
 
-; `println a,`, and not `Map<A,`
-((ERROR
-  (_) @_last
-  .
-  "," @indent @extend)
-  (#not-kind-eq? @_last "type_identifier"))
-
 (ERROR
+  "for" @opener
+  "("
+  ")" @indent @extend)
+
+; a ||
+;     b ||
+(ERROR
+  (_) @anchor
   .
-  "," @indent @extend)
+  [
+    "&&"
+    "*"
+    "+"
+    "-"
+    "/"
+    "||"
+  ] @indent @extend)
+
+; println a,
+;     b
+((ERROR
+  (identifier) @_name
+  .
+  (_) @_first
+  "," @indent @extend .)
+  (#next-to? @_name @_first)
+  (#same-line? @_name @_first)
+  (#same-line? @_first @indent))
+
+(_
+  (expression_statement) @anchor
+  .
+  (ERROR
+    .
+    "," @indent @extend))
