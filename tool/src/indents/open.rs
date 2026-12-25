@@ -134,10 +134,10 @@ impl Indents<'_> {
                 continue;
             }
 
-            // A comment below is of it when it is deeper.
+            // A comment is of it only when it is deeper.
             let column = self.columns(self.first(self.line(c.from)));
             let is_of_it = above == self.line(last) || self.columns(self.first(above)) > column;
-            let is_under = above + 1 == row && is_of_it;
+            let is_under = at == self.end(row) && above + 1 == row && is_of_it;
             let is_deeper = self.columns(at) > column;
 
             if is_under || is_deeper {
@@ -249,11 +249,6 @@ impl Indents<'_> {
         text.char_indices().filter(|(_, c)| !c.is_whitespace()).map(move |(i, c)| (from + i, c.to_string()))
     }
 
-    // An error ends before the comments after it, and what it left open holds them.
-    pub(super) fn is_comment_after_an_error(&self, at: usize, last: usize) -> bool {
-        self.is_comment(at) && self.around(last).any(|node| is_error(&node))
-    }
-
     // The line right below the comments that `row` starts with, if there is only them up to it. A comment further in than
     // what is below is of what it is in.
     pub(super) fn commented(&self, row: usize) -> Option<usize> {
@@ -300,6 +295,11 @@ impl Indents<'_> {
     // Whether there is only a comment from `at` on: the `&` a line of Fortran goes on with has code after it.
     pub(super) fn is_comment(&self, at: usize) -> bool {
         self.around(self.right(at)).any(|node| node.from() == at && is_beside(&node) && self.ends_its_line(&node))
+    }
+
+    // What comes after an `#else` can be all of a comment, code or not.
+    pub(super) fn comment_around(&self, at: usize) -> Option<Node> {
+        self.around(self.right(at)).find(|node| is_beside(node) && (node.from() < at || self.ends_its_line(node)))
     }
 
     fn ends_its_line(&self, node: &Node) -> bool {

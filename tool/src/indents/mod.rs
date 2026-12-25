@@ -219,9 +219,11 @@ impl<'a> Indents<'a> {
 
     fn place_in_the_tree(&self, row: usize) -> Place {
         let at = self.first(row);
-        let last = self.code_before(at);
         let ahead = self.text_after(at);
         let is_blank = at == self.end(row);
+        let comment = self.comment_around(at).filter(|_| !is_blank);
+        let from = comment.as_ref().map_or(at, Node::from);
+        let last = self.code_before(from);
         let above = self.first(self.line(last));
         let mut found = self.syntax.captures(self.text, "indents", above, self.right(ahead));
 
@@ -243,8 +245,8 @@ impl<'a> Indents<'a> {
             }
         }
 
-        let is_after = is_blank || self.is_comment_after_an_error(at, last);
-        let goes_on = if is_after { self.goes_on(&found, row, last, at) } else { None };
+        let is_after = is_blank || comment.is_some();
+        let goes_on = if is_after { self.goes_on(&found, row, last, from) } else { None };
         let mut opened = HashSet::new();
         let mut depth = Depth::default();
         let mut is_aside = false;
@@ -403,7 +405,7 @@ impl<'a> Indents<'a> {
     }
 
     // The line `row` opened a level, and so did the ones where what it starts by closing was opened: what
-    // is below `}, function () {` counts from there once.
+    // is below `}, function () {` counts from there once. The end of a long string is of the line it started in.
     fn open(&self, row: usize, opened: &mut HashSet<usize>) {
         opened.insert(row);
 
@@ -415,6 +417,10 @@ impl<'a> Indents<'a> {
     }
 
     fn opened_at(&self, row: usize) -> Option<usize> {
+        if let Place::Text { opener } = &*self.place(row) {
+            return Some(*opener);
+        }
+
         let at = self.first(row);
         let closer = Node::at(self.syntax, at, self.right(at)).filter(|node| is_closer(node.kind()))?;
         let mut opener = None;

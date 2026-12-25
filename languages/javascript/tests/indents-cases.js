@@ -12,3 +12,24 @@ function g() {
       f();
   }
 }
+
+function h() {
+  switch (a) {
+    case 1:
+      // b
+    case 2:
+      c();
+      // d
+    default:
+      f();
+      // g
+  }
+}
+
+b(`c
+d`, {
+  e,
+  f: [
+    g,
+  ],
+});

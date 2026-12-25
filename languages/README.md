@@ -148,7 +148,8 @@ by them the `<div{{ attributes }}>` of a `<div>`. The rest says what the stretch
 
 ### indents
 
-A line is as many levels in as there are lines above it where a node that holds it opens:
+A line is as many levels in as there are lines above it where a node that holds it opens, and the end of a long
+string counts as the line it starts in:
 
 | Capture | What |
 |---|---|
@@ -171,10 +172,11 @@ A line is as many levels in as there are lines above it where a node that holds 
 Where an `extend` has an `anchor` further out, it goes on from there. For a same node, the later pattern says.
 
 A comment goes where the line below it does, unless that one closes something or is further out, and one right below
-another, in its column, stays under it: `a = 1 # b`, and `# c` under the `#`. One in the first column of a file, as
-code commented out is, doesn't move what is below it. Nothing is aligned to a comment, so what `f( # why` has in the
-lines below goes one level in. The parser puts a comment between any two nodes, and a `.` of a query doesn't look past
-it: name the one after a sign by its field, or write the comments between them.
+another, in its column, stays under it: `a = 1 # b`, and `# c` under the `#`. The last one of a `case` is of it when it
+is deeper than the `case`. One in the first column of a file, as code commented out is, doesn't move what is below it.
+Nothing is aligned to a comment, so what `f( # why` has in the lines below goes one level in. The parser puts a comment
+between any two nodes, and a `.` of a query doesn't look past it: name the one after a sign by its field, or write the
+comments between them.
 
 Enter is typed in code that isn't finished, and the parser leaves what it can't end in an error with its pieces
 loose. A loose bracket opens a level by itself, and the rest of the language says what it leaves open in
