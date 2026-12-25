@@ -1,5 +1,5 @@
 [
-  (actual_argument "[")
+  (actual_argument ["(" "["])
   (ansi_port_declaration "(")
   (array_manipulation_call "(")
   (array_or_queue_method_call "(")
@@ -156,6 +156,7 @@
   (simple_immediate_assume_statement)
   (simple_immediate_cover_statement)
   (simulation_control_task "(")
+  (source_file "(")
   (specify_input_terminal_descriptor "[")
   (specify_output_terminal_descriptor "[")
   (state_dependent_path_declaration "(")
