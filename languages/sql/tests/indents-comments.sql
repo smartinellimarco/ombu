@@ -26,7 +26,6 @@ GROUP BY
     c
 ORDER BY c;
 ALTER TABLE a -- after
-                      ^ 0 eof
     ADD CONSTRAINT b PRIMARY KEY (c);
 INSERT INTO a (b)
 VALUES

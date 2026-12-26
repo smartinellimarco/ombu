@@ -256,6 +256,28 @@
     "order by"
   ] @indent @extend)
 
+; What says only the name of what it is about has the rest one level in
+((create_statement) @extend
+  (#match? @extend "^(?i)create\\s+(or\\s+replace\\s+)?(policy|role|rule|schema|sequence|stage|type|user)\\b"))
+
+((alter_statement) @extend
+  (#match? @extend "^(?i)alter\\s+table\\b"))
+
+((command) @extend
+  (#match? @extend "^(?i)(declare|exec(ute)?\\s+[^\\s@]+)$"))
+
+((insert_clause) @extend
+  (#match? @extend "^(?i)insert(\\s+into)?\\s+\\S+$"))
+
+((join_clause) @extend
+  (#match? @extend "(?i)\\bjoin\\b")
+  (#not-match? @extend "(?i)\\b(cross|natural|on|using)\\b"))
+
+(ERROR
+  "index" @opener
+  .
+  (_) .) @indent @extend
+
 [
   (comment)
   (copy_data)

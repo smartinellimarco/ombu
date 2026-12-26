@@ -12,7 +12,6 @@ SELECT
     c
 FROM a
 LEFT JOIN b
-           ^ 0 eof
     ON a.id = b.id
                   ^ 0 eof
     AND a.c = 1
@@ -23,7 +22,6 @@ GROUP BY
     c
 ORDER BY c;
 ALTER TABLE a
-             ^ 0 eof
     ADD CONSTRAINT b PRIMARY KEY (c);
 INSERT INTO a (b)
 VALUES
