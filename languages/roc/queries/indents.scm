@@ -164,3 +164,18 @@
   ":" @extend
   .
   "*") @indent
+
+; platform "a"
+;     requires
+(ERROR
+  [
+    "app"
+    "interface"
+    "package"
+    "platform"
+  ] @opener
+  .
+  [
+    (import_ident)
+    (string)
+  ]) @indent @extend

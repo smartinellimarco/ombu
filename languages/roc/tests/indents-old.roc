@@ -1,5 +1,4 @@
 package "shapes"
-                ^ 0 eof
     exposes [
         Shape,
         area,
