@@ -26,7 +26,7 @@
   (pat_record)
   (record_literal)
   (record_type_literal)
-  (record_update "{")
+  (record_updates)
   (row_type)
   (signature "(")
   (type_import "(")

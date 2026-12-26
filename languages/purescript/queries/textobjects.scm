@@ -25,6 +25,8 @@
 
 (record_field) @entry.inside @entry.around
 
+(data_constructor) @entry.inside @entry.around
+
 (alt) @entry.inside @entry.around
 
 (comment) @comment.inside

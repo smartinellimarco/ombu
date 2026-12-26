@@ -1,0 +1,20 @@
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -936,8 +936,7 @@
+ }
+ 
+ /**
+- * Parse an inline comment if the next chars are two or more minuses and the char after the last minus is not
+- * symbolic.
++ * Parse an inline comment if the next chars are two or more minuses, whatever comes after them.
+  *
+  * To be called when it is certain that two minuses cannot succeed as a symbolic operator.
+  * Those cases are:
+@@ -947,7 +946,6 @@
+ static Result minus(State *state) {
+   if (!seq("--", state)) return res_cont;
+   while (PEEK == '-')  S_ADVANCE;
+-  if (symbolic(PEEK)) return res_fail;
+   return inline_comment(state);
+ }
+ 

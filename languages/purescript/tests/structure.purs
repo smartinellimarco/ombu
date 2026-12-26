@@ -9,6 +9,10 @@ data B = C | D Int
 ^^^^^^^^^^^^^^^^^^ @class.around
 ^^^^^^^^^^^^^^^^^^ @definition.type
      ^ @name
+         ^ @entry.around
+         ^ @entry.inside
+             ^^^^^ @entry.around
+             ^^^^^ @entry.inside
 
 f x y = g x [1, 2]
 ^ @name
