@@ -41,7 +41,6 @@ class A {
 }
 
 val r: Int
-          ^ 0 eof
     get() {
         return 1
     }

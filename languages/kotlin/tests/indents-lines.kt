@@ -43,7 +43,7 @@ class A(
         when {
             a -> b
             is C ->
-                d
+                d()
             e &&
                 f -> {
                       ^ 20 eof
@@ -65,16 +65,16 @@ typealias C = (a: B) ->
 
 fun d(a: B) {
     if (a)
-        b
+        b()
     else
         c
 
     val x =
         // Why
         if (a)
-            b
+            b()
         else if (c)
-            d
+            d()
         else {
             e
         }
@@ -114,7 +114,7 @@ fun d(a: B) {
         c
 
     do
-        a
+        a()
     while (b)
 
     do {
@@ -151,8 +151,8 @@ fun e() {
     a
         .b()
         .c().d { e ->
-            f
-            g
+            f()
+            g()
         }.h {
             i
         }

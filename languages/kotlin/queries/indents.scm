@@ -385,3 +385,35 @@
   .
   "{" @outdent)
   (#first-on-line? @outdent))
+
+; a
+;     .b()
+((simple_identifier) @indent @extend
+  (#not-has-parent? @indent enum_entry)
+  (#first-on-line? @indent))
+
+; val a: B
+;     get() = c
+([
+  (class_body
+    (property_declaration
+      (variable_declaration
+        (_)
+        (_)) .) @indent @extend)
+  (source_file
+    (property_declaration
+      (variable_declaration
+        (_)
+        (_)) .) @indent @extend)
+]
+  (#not-match? @indent "\\b(abstract|expect|lateinit)\\b"))
+
+((ERROR
+  (modifiers) @_before
+  .
+  (binding_pattern_kind) @opener
+  .
+  (variable_declaration
+    (_)
+    (_)) .) @indent @extend
+  (#not-match? @_before "\\b(abstract|expect|lateinit)\\b"))
