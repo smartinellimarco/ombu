@@ -138,3 +138,8 @@ module Kemal
 end
 # note
 ^^^^^^ @comment.line
+b = c[d || return nil]
+           ^^^^^^ @keyword.control.return
+                  ^^^ @constant.builtin
+e && next
+     ^^^^ @keyword.control.repeat
