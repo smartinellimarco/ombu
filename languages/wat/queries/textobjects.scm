@@ -4,6 +4,12 @@
 (module
   (_)+ @class.inside) @class.around
 
+(component
+  (_)+ @class.inside) @class.around
+
+(composite_type
+  (type_member) @entry.inside @entry.around)
+
 (type_definition
   (_) @class.inside .) @class.around
 

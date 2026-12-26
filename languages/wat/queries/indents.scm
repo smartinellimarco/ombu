@@ -21,6 +21,7 @@
 (ERROR
   [
     "block"
+    "component"
     "func"
     "if"
     "loop"

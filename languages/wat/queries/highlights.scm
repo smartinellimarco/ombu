@@ -38,8 +38,65 @@
   "type"
   (identifier) @type)
 
-(module
+[
+  (component
+    (identifier) @namespace)
+  (instance
+    name: (identifier) @namespace)
+  (instantiation
+    (identifier) @namespace)
+  (module
+    (identifier) @namespace)
+]
+
+; (func $a), and the one that is in $a in (func $a "b")
+((reference
+  [
+    "component"
+    "instance"
+    "module"
+  ]
+  (identifier) @namespace))
+
+((declaration
+  [
+    "component"
+    "instance"
+    "module"
+  ]
+  name: (identifier) @namespace))
+
+(reference
+  (identifier) @namespace
+  .
+  (string))
+
+(alias
   (identifier) @namespace)
+
+((declaration
+  "func"
+  name: (identifier) @function))
+
+((declaration
+  "type"
+  name: (identifier) @type))
+
+[
+  (composite_type
+    (identifier) @type)
+  (parameters
+    !name
+    (identifier) @type)
+  (results
+    (identifier) @type)
+  (type_bound
+    (identifier) @type)
+  (type_member
+    (identifier) @type)
+  (canon
+    (identifier) @type)
+]
 
 (command
   (identifier) @namespace)
@@ -104,19 +161,34 @@
   "struct"
 ] @type.builtin
 
+(primitive_type) @type.builtin
+
+(resource_type
+  "resource" @type.builtin)
+
+(type_bound
+  "resource" @type.builtin)
+
 ; Instructions
 (opcode) @keyword.operator
 
 ; What a module has
 [
+  "alias"
   "binary"
+  "canon"
+  "case"
+  "component"
+  "core"
   "data"
   "declare"
   "definition"
   "elem"
+  "eq"
   "field"
   "global"
   "instance"
+  "instantiate"
   "item"
   "local"
   "memory"
@@ -130,7 +202,17 @@
   "table"
   "tag"
   "type"
+  "value"
+  "with"
 ] @keyword.storage.type
+
+(type_member
+  "error" @keyword.storage.type)
+
+[
+  "dtor"
+  "rep"
+] @keyword
 
 [
   "func"
@@ -141,9 +223,43 @@
 (heap_type
   "func" @type.builtin)
 
+(composite_type
+  [
+    "borrow"
+    "enum"
+    "flags"
+    "future"
+    "list"
+    "map"
+    "option"
+    "own"
+    "record"
+    "result"
+    "stream"
+    "tuple"
+    "variant"
+  ] @type.builtin)
+
+(composite_value
+  [
+    "binary"
+    "entry"
+    "enum"
+    "flags"
+    "list"
+    "map"
+    "record"
+    "some"
+    "tuple"
+    "variant"
+  ] @type.builtin)
+
 [
+  "async"
+  "cancellable"
   "exact"
   "final"
+  "gc"
   "mut"
   "null"
   "shared"
@@ -152,7 +268,25 @@
 [
   "export"
   "import"
+  "outer"
 ] @keyword.control.import
+
+; Between a component and its modules
+(builtin) @function.builtin
+
+[
+  "callback"
+  "core-type"
+  "external-id"
+  "implements"
+  "interface"
+  "post-return"
+  "realloc"
+  "string-encoding"
+  "version-suffix"
+] @variable.parameter
+
+(encoding) @constant
 
 [
   "block"
@@ -227,6 +361,22 @@
 (string) @string
 
 (escape_sequence) @constant.character.escape
+
+(boolean) @constant.builtin.boolean
+
+(value
+  [
+    "error"
+    "none"
+    "ok"
+  ] @constant.builtin)
+
+(composite_value
+  [
+    "error"
+    "none"
+    "ok"
+  ] @constant.builtin)
 
 (integer) @constant.numeric.integer
 

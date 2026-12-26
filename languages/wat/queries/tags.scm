@@ -9,3 +9,9 @@
 
 (module
   name: (identifier) @name) @definition.module
+
+(component
+  name: (identifier) @name) @definition.module
+
+(instance
+  name: (identifier) @name) @definition.module
