@@ -165,6 +165,7 @@
   "linksection"
   "noalias"
   "noinline"
+  "bitpack"
   "packed"
   "pub"
   "threadlocal"
