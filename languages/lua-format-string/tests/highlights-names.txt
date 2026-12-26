@@ -1,9 +1,0 @@
-a %-5.2f%%
-^^ @string
-  ^ @punctuation.special
-   ^ @operator
-    ^ @constant.numeric.integer
-     ^ @punctuation.delimiter
-      ^ @constant.numeric.integer
-       ^ @type
-        ^^ @constant.character.escape

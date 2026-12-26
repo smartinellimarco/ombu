@@ -10,11 +10,11 @@ local n = string.gsub(m, "^%s+", "")
                               ^^^^^^ @lua
 local s = string.format("%5.2f", 1)
 ^^^^^^^^^^^^^^^^^^^^^^^^^ @lua
-                         ^^^^^ @lua_format_string
+                         ^^^^^ @printf
                               ^^^^^ @lua
 local z = ("%d"):format(1)
 ^^^^^^^^^^^^ @lua
-            ^^ @lua_format_string
+            ^^ @printf
               ^^^^^^^^^^^^ @lua
 ffi.cdef [[
 ^^^^^^^^^^^ @lua

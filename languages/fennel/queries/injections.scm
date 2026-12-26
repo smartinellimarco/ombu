@@ -57,7 +57,7 @@
   item: (string
     (string_content) @injection.content))
   (#eq? @_call "string.format")
-  (#set! injection.language "lua-format-string"))
+  (#set! injection.language "printf"))
 
 ; `\"` is a `"` in what is of another language
 ((escape_sequence) @injection.escape

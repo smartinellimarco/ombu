@@ -43,7 +43,7 @@
   (#eq? @_table "string")
   (#eq? @_name "format")
   (#offset! @injection.content 0 1 0 -1)
-  (#set! injection.language "lua-format-string"))
+  (#set! injection.language "printf"))
 
 ; ("%d"):format(n)
 ((call_stmt
@@ -52,7 +52,7 @@
   method_name: (name) @_name)
   (#eq? @_name "format")
   (#offset! @injection.content 0 1 0 -1)
-  (#set! injection.language "lua-format-string"))
+  (#set! injection.language "printf"))
 
 ; `\"` is a `"` in what is of another language
 ((simple_escape) @injection.escape

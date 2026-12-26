@@ -1,0 +1,5 @@
+%.02f %q %* of Luau
+ ^^^ @constant.numeric.integer
+    ^ @type
+       ^ @type
+          ^ @type

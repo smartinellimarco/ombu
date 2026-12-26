@@ -1,7 +1,7 @@
 -- TODO
    ^^^^ @comment
 string.format("%d", 1)
-               ^^ @lua_format_string
+               ^^ @printf
 s:match("%a+")
          ^^ @luap
 string.gsub(s, "%s", "")

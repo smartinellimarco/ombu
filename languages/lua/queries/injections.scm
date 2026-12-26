@@ -56,7 +56,7 @@
       content: (string_content) @injection.content)))
   (#eq? @_table "string")
   (#eq? @_name "format")
-  (#set! injection.language "lua-format-string"))
+  (#set! injection.language "printf"))
 
 ; ("%d"):format(n)
 ((function_call
@@ -66,7 +66,7 @@
         content: (string_content) @injection.content))
     method: (identifier) @_name))
   (#eq? @_name "format")
-  (#set! injection.language "lua-format-string"))
+  (#set! injection.language "printf"))
 
 ; Neovim's api
 ((function_call
