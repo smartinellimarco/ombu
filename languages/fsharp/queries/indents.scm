@@ -327,8 +327,10 @@
     "->"
     "="
     "do"
+    "elif"
     "else"
     "finally"
+    "if"
     "of"
     "then"
     "try"
@@ -346,6 +348,45 @@
   (_) @anchor)
   @align @extend
   (#same-line? @opener @anchor))
+
+; type A() =
+;     interface B with
+;         member
+(ERROR
+  "interface" @opener
+  .
+  (_)
+  .
+  "with" .) @indent @extend
+
+; exception A of B with
+;     member
+(_
+  (exception_definition)
+  .
+  (ERROR
+    .
+    "with" @indent @extend .))
+
+(_
+  (named_module
+    (exception_definition) .)
+  .
+  (ERROR
+    .
+    "with" @indent @extend .))
+
+; sprintf
+;     "a"
+((long_identifier_or_op) @indent @extend
+  (#match? @indent "^(failwithf?|(e|k|ks|s)?printfn?)$"))
+
+; { a with
+;     b = c
+((ERROR
+  "{" @anchor
+  "with" @align @indent.always @extend)
+  (#same-line? @anchor @align))
 
 [
   (block_comment)
