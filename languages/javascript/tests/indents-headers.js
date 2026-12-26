@@ -14,7 +14,6 @@ for (
 }
 
 class G
-       ^ 0 eof
   extends H {
   i = 1;
   j =

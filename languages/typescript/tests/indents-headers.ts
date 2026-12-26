@@ -7,7 +7,6 @@ class A<T>
 }
 
 export class F
-              ^ 0 eof
   extends G {
   @a()
   h: I =
@@ -17,7 +16,6 @@ export class F
 }
 
 export abstract class J
-                       ^ 0 eof
   implements
     K,
     L

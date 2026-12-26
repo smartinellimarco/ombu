@@ -637,3 +637,77 @@
   (while_statement
     !body)
 ] @indent @extend
+
+; What does nothing alone goes on:
+; a.b
+;   .c()
+([
+  (identifier)
+  (member_expression)
+] @indent @extend
+  (#first-on-line? @indent)
+  (#match? @indent "^[\\w$.]+$")
+  (#not-has-parent? @indent "ERROR" "binary_expression"))
+
+((ERROR
+  _ @_before
+  .
+  [
+    (identifier)
+    (member_expression)
+  ] @indent @extend .)
+  (#first-on-line? @indent)
+  (#match? @indent "^[\\w$.]+$")
+  (#not-kind-eq? @_before "identifier" "jsx_attribute" "jsx_expression" "member_expression" "type_parameter"))
+
+; a === b
+;   ? c
+([
+  (binary_expression
+    operator: _ @_operator)
+  (unary_expression
+    operator: _ @_operator)
+] @indent @extend
+  (#first-on-line? @indent)
+  (#one-line? @indent)
+  (#not-has-parent? @indent "binary_expression")
+  (#kind-eq? @_operator "!" "!=" "!==" "<" "<=" "==" "===" ">" ">=" "in" "instanceof" "typeof"))
+
+((binary_expression
+  operator: [
+    "&&"
+    "??"
+    "||"
+  ]
+  right: (_) @_right) @indent @extend
+  (#first-on-line? @indent)
+  (#one-line? @indent)
+  (#not-has-parent? @indent "binary_expression")
+  (#not-kind-eq? @_right "assignment_expression" "await_expression" "call_expression" "parenthesized_expression"))
+
+; : a === b
+;   ? c
+((ternary_expression
+  alternative: (binary_expression
+    operator: _ @_operator) @indent @extend)
+  (#one-line? @indent)
+  (#kind-eq? @_operator "!=" "!==" "&&" "<" "<=" "==" "===" ">" ">=" "in" "instanceof" "||"))
+
+; return a
+;   .b()
+((return_statement
+  (_)) @extend
+  (#not-has-parent? @extend if_statement else_clause)
+  (#not-match? @extend ";\\s*$"))
+
+(ERROR
+  "return" @opener
+  .
+  (_) .) @indent @extend
+
+; class A
+;   extends B {}
+(ERROR
+  "class" @opener
+  .
+  (_) .) @indent @extend
