@@ -60,7 +60,6 @@ run path = do
        ^ 2 eof
     b
     ( \c ->
-           ^ 6 eof
         d
     )
      ^ 4

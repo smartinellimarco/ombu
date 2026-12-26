@@ -72,6 +72,20 @@
 ]
   (#not-same-line? @anchor @indent))
 
+; then
+;   a
+([
+  (conditional
+    "then" @anchor
+    .
+    then: (_) @indent @extend)
+  (conditional
+    "else" @anchor
+    .
+    else: (_) @indent @extend)
+]
+  (#not-same-line? @anchor @indent))
+
 ; do a
 ;    b
 ((do
@@ -82,7 +96,7 @@
 
 (local_binds
   .
-  (_) @anchor) @align
+  (_) @anchor) @align.always
 
 ; if | a = b
 ;    | c = d
@@ -271,6 +285,57 @@
   (_) @align @anchor)
   (#kind-eq? @anchor "apply" "infix"))
 
+; [ a
+;     b
+; , c $
+;     d
+; ]
+((_
+  [
+    "("
+    ","
+    "["
+    "in"
+    "{"
+  ] @_open
+  .
+  (_) @align.always @anchor @indent)
+  (#first-on-line? @_open)
+  (#same-line? @_open @anchor)
+  (#kind-eq? @anchor "apply" "case" "conditional" "field" "field_update" "infix" "lambda" "lambda_case" "signature"))
+
+; [ do
+;     a
+; ]
+((_
+  [
+    "("
+    ","
+    "["
+    "in"
+    "{"
+  ] @_open
+  .
+  (do
+    "do" @_do
+    .
+    (_) @_first) @align.always @anchor @indent)
+  (#first-on-line? @_open)
+  (#same-line? @_open @anchor)
+  (#not-same-line? @_do @_first))
+
+; ( a
+;     b
+; )
+((parens
+  "("
+  .
+  (apply
+    function: (_) @_function
+    argument: (_) @_argument) @align.always @anchor @indent) @_parens
+  (#match? @_parens "^\\(\\s")
+  (#not-same-line? @_function @_argument))
+
 ((apply
   function: (_) @_function
   argument: (parens
@@ -375,6 +440,84 @@
     (constructor_operator)
     (operator)
   ] @indent @extend .)
+
+; [ a +
+;     b
+; , c +
+;     d
+((ERROR
+  [
+    "("
+    ","
+    "["
+    "{"
+  ] @_open
+  .
+  [
+    "\\"
+    "case"
+    (_)
+  ] @anchor
+  [
+    "->"
+    "::"
+    "="
+    "do"
+    "of"
+    (constructor_operator)
+    (operator)
+  ] @align.always @indent @extend .)
+  (#first-on-line? @_open)
+  (#next-to? @_open @anchor)
+  (#same-line? @_open @align.always))
+
+((ERROR
+  [
+    "("
+    ","
+    "["
+    "{"
+  ] @_open
+  .
+  (_) @align.always @anchor @extend .)
+  (#first-on-line? @_open)
+  (#one-line? @anchor)
+  (#match? @anchor "(\\bdo|\\bof|->)\\s*$"))
+
+((ERROR
+  [
+    "("
+    ","
+    "["
+    "{"
+  ] @_open
+  "do" @align.always @anchor @extend .)
+  (#first-on-line? @_open)
+  (#next-to? @_open @anchor))
+
+((ERROR
+  [
+    "("
+    ","
+    "["
+    "{"
+  ] @_open
+  .
+  (do
+    "do" @anchor .) @align.always @indent @extend .)
+  (#first-on-line? @_open))
+
+; let a = b $
+;       c
+((local_binds
+  .
+  [
+    (ERROR
+      .
+      (_) @anchor)
+    (_) @anchor
+  ]) @align.always @extend
+  (#match? @align.always "(\\bdo|\\bof|->|[=$])\\s*$"))
 
 ; a +
 ;   b +
