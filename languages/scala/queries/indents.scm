@@ -1,15 +1,66 @@
 ; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
 
 [
-  (case_clause)
-  (class_parameters)
   (enum_body)
-  (enumerators)
   (template_body)
-  (with_template_body)
 ] @indent
 
-(end_marker) @outdent
+; A block without braces goes one level in from what has it, and what is deeper goes on
+((_
+  [
+    (enumerators)
+    (indented_block)
+    (indented_cases)
+    (with_template_body)
+  ] @indent) @anchor
+  (#not-kind-eq? @anchor "colon_argument"))
+
+(call_expression
+  (colon_argument
+    [
+      (indented_block)
+      (indented_cases)
+    ] @indent)) @anchor
+
+([
+  (indented_block)
+  (indented_cases)
+  (with_template_body)
+] @extend
+  (#not-has-parent? @extend "lambda_expression"))
+
+[
+  (enum_body
+    .
+    ":")
+  (template_body
+    .
+    ":")
+] @extend
+
+((extension_definition) @indent @extend
+  (#not-match? @extend "\\}$"))
+
+(template_body
+  (end_marker) @outdent @extend.prevent-once)
+
+(extension_definition
+  (end_marker) @outdent @extend.prevent-once)
+
+; def f(
+;     a: A
+; ): B
+[
+  (class_parameters)
+  (parameters)
+] @indent.twice
+
+[
+  (class_parameters
+    ")" @outdent.twice)
+  (parameters
+    ")" @outdent.twice)
+]
 
 [
   (block_comment)
@@ -17,63 +68,50 @@
   (string)
 ] @opaque
 
-; Without braces, what is deeper goes on
-((indented_block) @extend
-  (#not-has-parent? @extend "lambda_expression"))
-
-(indented_cases) @extend
-
-(template_body
-  .
-  ":") @extend
-
 ; What goes below a `case`, before it has anything
 (case_clause
-  "=>" @indent @extend)
+  "=>" @indent @extend .)
 
-(match_expression
-  body: (indented_cases) @indent) @anchor
+((case_clause) @indent @extend
+  (#not-one-line? @extend))
 
+; val a =
+;   {
 ([
   (function_definition
-    "=" @_sign
-    body: (_) @_value)
+    body: (block) @indent)
   (given_definition
-    "=" @_sign
-    body: (_) @_value)
+    body: (block) @indent)
   (val_definition
-    "=" @_sign
-    value: (_) @_value)
+    value: (block) @indent)
   (var_definition
-    "=" @_sign
-    value: (_) @_value)
-] @indent
-  (#not-same-line? @_sign @_value))
+    value: (block) @indent)
+] @anchor
+  (#first-on-line? @indent))
 
-; A body of one statement, without braces
-(if_expression
-  consequence: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
+; f(
+;   a =
+;     b,
+;   c +
+;     d
+; )
+((assignment_expression
+  left: (_) @anchor
+  right: (_) @_value) @indent
+  (#not-same-line? @anchor @_value))
 
-(if_expression
-  alternative: (_) @indent
-  (#not-kind-eq? @indent "block" "if_expression")) @anchor
+((infix_expression
+  operator: (_) @_sign
+  right: (_) @_value) @indent
+  (#not-same-line? @_sign @_value)
+  (#held-by? @indent "arguments" "assignment_expression" "function_definition" "infix_expression" "val_definition" "var_definition"))
 
-(while_expression
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
-
-(for_expression
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
-
-(try_expression
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
-
-(extension_definition
-  body: (_) @indent
-  (#not-kind-eq? @indent "block")) @anchor
+; val a = b +
+;   c
+((postfix_expression
+  (_) @anchor
+  (operator_identifier) .) @indent @extend
+  (#held-by? @indent "arguments" "assignment_expression" "function_definition" "val_definition" "var_definition"))
 
 ; a
 ;   .b()
@@ -106,12 +144,53 @@
     "="
     "=>"
     "catch"
+    "do"
     "else"
+    "finally"
+    "for"
     "match"
     "then"
     "try"
+    "while"
     "yield"
   ] @indent @extend)
+
+((ERROR
+  ":" @indent @extend .) @_head
+  (#not-match? @_head "\\b(class|def|val|var)\\b[^\\n]*$"))
+
+; def f(
+;     a: A
+((_
+  [
+    (class_definition)
+    (function_declaration)
+  ] @_head
+  .
+  (ERROR
+    .
+    "(" @opener) @indent.twice @extend)
+  (#not-match? @_head "\\bextends\\b"))
+
+(ERROR
+  [
+    "class"
+    "def"
+  ] @_before
+  .
+  (_)?
+  .
+  "(" @opener) @indent.twice @extend
+
+; extension (a: B)
+;   def c
+((call_expression
+  function: (identifier
+    "extension")
+  arguments: (arguments
+    .
+    (ascription_expression)
+    .)) @indent @extend)
 
 ; trait A
 ;     extends B
@@ -145,8 +224,13 @@
 ] @indent.twice @extend
   (#not-match? @indent.twice "^case\\b"))
 
-(ERROR
+((ERROR
   [
     "extends"
     "with"
-  ] @indent.twice @extend .)
+  ] @indent.twice @extend .) @_head
+  (#match? @_head "^(extends|with)\\b|\\b(class|object|trait)\\b"))
+
+((ERROR
+  "with" @indent @extend .) @_head
+  (#not-match? @_head "^(extends|with)\\b|\\b(class|object|trait)\\b"))
