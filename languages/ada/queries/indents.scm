@@ -243,9 +243,20 @@
   (quantified_expression)
 ] @align @anchor @indent.always
 
+; The `begin` of a block with no `declare` starts it
+[
+  (ERROR
+    "begin" @outdent)
+  (_
+    (_)
+    "begin" @outdent)
+  (block_statement
+    "declare"
+    "begin" @outdent)
+]
+
 [
   ")"
-  "begin"
   "else"
   "elsif"
   "end"
