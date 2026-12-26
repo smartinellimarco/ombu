@@ -351,6 +351,11 @@ impl<'a> Indents<'a> {
             if is_blank && c.from < c.to && c.to == self.right(at) {
                 c.to = at;
             }
+
+            // One that takes the comments after it ends before them.
+            if from == at && comment.is_some() && c.from < last && c.to > last && self.code_before(c.to) <= last {
+                c.to = last;
+            }
         }
 
         let is_after = is_blank || comment.is_some();
