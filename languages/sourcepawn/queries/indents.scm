@@ -102,6 +102,13 @@
   (#match? @_value "\\\\\r?\n"))
 
 ; What is left open
+((for_statement
+  "for" @anchor
+  ")" @indent @extend
+  .
+  (empty_statement) @_nothing)
+  (#match? @_nothing "^\\s*$"))
+
 (ERROR
   [
     "if"

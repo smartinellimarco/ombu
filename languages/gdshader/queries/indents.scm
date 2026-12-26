@@ -1,10 +1,11 @@
 ; inherits: _semicolon
-[
+([
   (case_statement)
   (expression_statement)
   (return_statement)
   (variable_declaration)
 ] @indent
+  (#not-match? @indent "^\\s*$"))
 
 (comment) @opaque
 
@@ -35,6 +36,7 @@
     consequence: (_) @indent)
 ]
   (#first-on-line? @indent)
+  (#not-match? @indent "^\\s*$")
   (#not-kind-eq? @indent "compound_statement"))
 
 ((else_clause
@@ -55,15 +57,24 @@
 
 ; What is left open
 ([
+  (else_clause
+    "else" @indent @extend
+    (expression_statement) @_nothing)
   (for_statement
+    "for" @anchor
+    ")" @indent @extend
     consequence: (expression_statement) @_nothing)
   (if_statement
+    "if" @anchor
+    (parenthical_expression
+      ")" @indent @extend)
     consequence: (expression_statement) @_nothing)
   (while_statement
+    "while" @anchor
+    (parenthical_expression
+      ")" @indent @extend)
     consequence: (expression_statement) @_nothing)
-  (else_clause
-    (expression_statement) @_nothing)
-] @indent @extend
+]
   (#match? @_nothing "^\\s*$"))
 
 (ERROR

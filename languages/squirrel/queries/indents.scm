@@ -119,17 +119,23 @@
 ([
   (else_statement
     alternative: (identifier) @_nothing)
-  (for_statement
-    ")"
-    .
-    (identifier) @_nothing)
-  (foreach_statement
-    ")"
-    .
-    (identifier) @_nothing)
   (if_statement
     consequence: (identifier) @_nothing)
 ] @indent @extend
+  (#match? @_nothing "^\\s*$"))
+
+([
+  (for_statement
+    "for" @anchor
+    ")" @indent @extend
+    .
+    (identifier) @_nothing)
+  (foreach_statement
+    "foreach" @anchor
+    ")" @indent @extend
+    .
+    (identifier) @_nothing)
+]
   (#match? @_nothing "^\\s*$"))
 
 (ERROR
@@ -150,6 +156,7 @@
   ")" @indent @extend)
 
 (while_statement
+  "while" @anchor
   ")" @indent @extend .)
 
 (ERROR

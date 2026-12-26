@@ -12,8 +12,8 @@
   (#not-match? @extend "([,:;(<{}\\[]|\\bend\\w*)\\s*$|^([\\[<@#]|//|/[*]|(const|final|late|var)$|\\s*$)|<\\n[^>]*$")
   (#not-kind-eq? @_before "from_clause")
   (#not-kind-eq? @extend
-    "initialized_variable_definition" "or_pattern" "yul_assignment" "yul_function_call" "yul_variable_declaration"
-    "visibility"))
+    "for_statement" "foreach_statement" "if_statement" "initialized_variable_definition" "or_pattern" "visibility"
+    "while_statement" "yul_assignment" "yul_function_call" "yul_variable_declaration"))
 
 ((ERROR
   .
@@ -26,10 +26,20 @@
   _ @_before
   .
   (_) @indent @extend .)
-  (#match? @_before "^(await|echo|if|in|match|print|return|throw|while|yield)$")
+  (#match? @_before "^(await|echo|in|match|print|return|throw|yield)$")
   (#next-to? @_before @indent)
   (#same-line? @_before @indent)
   (#not-match? @extend "([,:;(<{}\\[]|\\bend\\w*)\\s*$|^\\s*$"))
+
+; if (a)
+;     b
+((ERROR
+  _ @anchor
+  .
+  (_
+    _ @indent @extend .) .)
+  (#eq? @indent ")")
+  (#match? @anchor "^(else_?if|for|foreach|if|switch|while)$"))
 
 ((ERROR
   _ @_before
@@ -92,4 +102,4 @@
     "property_declaration" "return_statement" "revert_statement" "state_variable_declaration" "statement_expression"
     "static_item" "throw_statement" "type_item" "uniform_declaration" "var_statement" "variable_declaration"
     "variable_declaration_statement" "yield_statement")
-  (#not-match? @extend "[{}]\\s*$"))
+  (#not-match? @extend "[{}]\\s*$|^\\s*$"))

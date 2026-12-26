@@ -95,3 +95,30 @@
     "~"
     "special"
   ] @indent @extend .)
+
+; if (a)
+;   b
+(ERROR
+  [
+    "for"
+    "if"
+    "while"
+  ] @anchor
+  .
+  "("
+  ")" @indent @extend .)
+
+(ERROR
+  [
+    "else"
+    "repeat"
+  ] @indent @extend .)
+
+(ERROR
+  [
+    "\\"
+    "function"
+  ] @anchor
+  .
+  (parameters
+    ")" @indent @extend .) .)

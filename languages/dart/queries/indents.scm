@@ -366,6 +366,7 @@
 (ERROR
   [
     ":"
+    "do"
     "else"
   ] @indent @extend)
 

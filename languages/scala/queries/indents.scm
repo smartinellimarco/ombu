@@ -88,6 +88,21 @@
 ; What is left open
 (ERROR
   [
+    "if"
+    "while"
+  ] @anchor
+  .
+  (parenthesized_expression
+    ")" @indent @extend .) .)
+
+(ERROR
+  "for" @anchor
+  .
+  "("
+  ")" @indent @extend .)
+
+(ERROR
+  [
     "="
     "=>"
     "catch"

@@ -166,7 +166,7 @@ impl Indents<'_> {
         unfinished.map(|Unfinished { from, to, waits }| GoesOn { from, to, group: None, is_error, waits })
     }
 
-    fn is_ended(&self, last: usize) -> bool {
+    pub(super) fn is_ended(&self, last: usize) -> bool {
         last > 0 && b";{}".contains(&self.text.byte(last - 1))
     }
 
@@ -268,7 +268,7 @@ impl Indents<'_> {
     // `(a)`, and `$(a)` too.
     fn is_between_brackets(&self, c: &Capture) -> bool {
         let text = self.text.slice(c.from..c.to.min(self.text.len())).to_string();
-        let brackets = text.trim_start_matches(|c: char| c.is_ascii_punctuation() && !OPENERS.contains(&c));
+        let brackets = text.trim_end().trim_start_matches(|c: char| c.is_ascii_punctuation() && !OPENERS.contains(&c));
         let opener = OPENERS.iter().position(|bracket| brackets.starts_with(*bracket));
 
         opener.is_some_and(|i| brackets.ends_with(CLOSERS[i]))

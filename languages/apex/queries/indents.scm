@@ -86,6 +86,13 @@
   (#not-same-line? @_sign @_value))
 
 ; What is left open
+((for_statement
+  "for" @anchor
+  ")" @indent @extend
+  .
+  ";" @_nothing)
+  (#eq? @_nothing ""))
+
 (ERROR
   [
     "if"

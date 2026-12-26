@@ -228,11 +228,14 @@
   (else_clause
     "else" @indent @extend .)
   (for_statement
+    "for" @anchor
     ")" @indent @extend .)
   (if_statement
+    "if" @anchor
     condition: (_
       ")" @indent @extend) .)
   (while_statement
+    "while" @anchor
     condition: (_
       ")" @indent @extend) .)
 ]

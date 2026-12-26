@@ -14,7 +14,7 @@ pub(super) struct Pair {
     opener: usize,
     closer: Option<usize>,
     pub(super) to: usize,
-    // Whether nothing of the node is after the closer.
+    // Whether it has a closer with nothing of the node after it.
     pub(super) is_last: bool,
 }
 
@@ -42,15 +42,17 @@ impl Indents<'_> {
 
             for pair in self.pairs(node).iter() {
                 let goes_on = is_cut && pair.closer.is_none();
-                let to = if goes_on { at + 1 } else { pair.to };
+                let to = if goes_on { usize::MAX } else { pair.to };
                 let holds = if pair.closer.is_some() { to > at } else { to >= last };
 
                 if is_aligned || !holds || self.says("opener", pair.opener) && !self.opens_a_range(pair.opener) {
                     continue;
                 }
 
-                if (goes_on || !is_level) && !self.says("opener", pair.opener) {
-                    added.push(("indent", pair.opener, to, node.layer()));
+                if !self.says("opener", pair.opener) {
+                    let name = if goes_on || !is_level { "indent" } else { "bracket" };
+
+                    added.push((name, pair.opener, to, node.layer()));
                 }
 
                 if let Some(closer) = pair.closer
@@ -174,7 +176,7 @@ fn find_pairs(node: &Node) -> Vec<Pair> {
         }
     }
 
-    pairs.extend(open.into_iter().map(|opener| Pair { opener, closer: None, to: node.to(), is_last: true }));
+    pairs.extend(open.into_iter().map(|opener| Pair { opener, closer: None, to: node.to(), is_last: false }));
 
     pairs
 }

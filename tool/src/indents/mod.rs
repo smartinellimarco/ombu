@@ -53,13 +53,13 @@ pub struct Depth {
     ends: Option<usize>,
 }
 
-// A line that opened a level, and what did it: where it starts, and whether it is all of what it is in, as brackets and
-// the body of a function are.
+// A line that opened a level, and what did it: where it starts, and where the innermost of what opens there and is whole
+// does, as brackets and the body of a function are.
 #[derive(Clone, Copy)]
 struct Opener {
     row: usize,
     from: usize,
-    is_whole: bool,
+    whole: Option<usize>,
 }
 
 // The column of an alignment, and the line that opened it.
@@ -93,7 +93,7 @@ impl Depth {
         let mut others = other.levels_from_outside();
 
         for opener in self.levels_from_outside() {
-            let is_apart = |it: Opener| it.from != opener.from && it.is_whole && opener.is_whole;
+            let is_apart = |it: Opener| it.whole == Some(it.from) && opener.whole.is_some_and(|from| from != it.from);
             let is_in_it = |it: Opener| it.row == opener.row && !is_apart(it);
 
             if !others.next().is_some_and(is_in_it) {
@@ -374,6 +374,7 @@ impl<'a> Indents<'a> {
 
         let mut opened = HashSet::new();
         let mut opened_twice = HashSet::new();
+        let mut wholes = HashMap::new();
         let mut depth = Depth::default();
         let mut is_aside = tag.is_some();
         let mut closed = 0;
@@ -415,8 +416,17 @@ impl<'a> Indents<'a> {
                 continue;
             }
 
-            let is_whole = is_blank || self.is_bracket(c.from) || self.ends_in_its_closer(c.from, c.to);
-            let opener = Opener { row: top, from: c.from, is_whole };
+            let is_statement = c.from == at && self.is_ended(c.to);
+            let is_closed = self.ends_in_its_closer(c.from, c.to);
+            let is_bracket = self.is_bracket(c.from);
+            let is_whole = is_statement || is_closed || is_bracket;
+            // What goes on after the brackets of an `if` isn't in them.
+            let from = if is_left_open && is_bracket && is_closed { c.to } else { c.from };
+            let opener = Opener { row: top, from, whole: None };
+
+            if is_whole && ["align", "bracket", "indent"].iter().any(|name| c.name.starts_with(name)) {
+                wholes.entry(top).or_insert(from);
+            }
 
             if c.name == "indent.always" || c.name == "indent.always.twice" {
                 depth.open(opener);
@@ -452,7 +462,7 @@ impl<'a> Indents<'a> {
         depth.joined = self.joined_to(&found, row);
 
         for first in self.joined(&depth) {
-            let opener = Opener { row: first, from: self.first(first), is_whole: false };
+            let opener = Opener { row: first, from: self.first(first), whole: None };
 
             if opened.insert(first) {
                 depth.open(opener);
@@ -460,6 +470,16 @@ impl<'a> Indents<'a> {
 
             if self.is_head(first) {
                 depth.open(opener);
+            }
+        }
+
+        // Nothing of what a line with nothing yet is in goes on in it.
+        for opener in &mut depth.openers {
+            opener.whole = wholes.get(&opener.row).copied();
+
+            if is_blank {
+                opener.from = opener.whole.unwrap_or(opener.from);
+                opener.whole = Some(opener.from);
             }
         }
 
