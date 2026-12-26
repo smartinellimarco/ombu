@@ -386,9 +386,13 @@
   "{" @outdent)
   (#first-on-line? @outdent))
 
-; a
-;     .b()
-((simple_identifier) @indent @extend
+; a.b
+;     .c()
+([
+  (navigation_expression)
+  (simple_identifier)
+] @indent @extend
+  (#match? @indent "^[\\w.?]+$")
   (#not-has-parent? @indent enum_entry)
   (#first-on-line? @indent))
 
