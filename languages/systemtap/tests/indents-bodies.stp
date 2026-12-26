@@ -1,0 +1,15 @@
+function a(b) {
+  if (b > 1)
+    c();
+  else if (b < 1)
+    d();
+  else
+    e();
+  while (b > 1)
+    c();
+  for (d = 1; d < b; d++)
+    c();
+  foreach (d in b)
+    c();
+  return b;
+}
