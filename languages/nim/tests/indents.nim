@@ -22,3 +22,19 @@ of 2:
 #           ^ 2
 else:
   echo "many"
+#            ^ 2
+{.push a: off.}
+proc b(c: d) {.importc.}
+proc e() {.f.} =
+  case g
+  of h: i
+  else:
+    j
+#    ^ 4
+{.emit: "k".}
+type
+  L = object
+    case m: N
+    of o: p: q
+    else:
+      r: s

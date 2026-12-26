@@ -41,10 +41,19 @@
 
 [
   (exp_do)
-  (class_instance)
   (class_declaration)
+  (class_instance
+    (where))
   (exp_case)
 ] @extend
+
+; a = b
+;   where
+;   c = d
+(_
+  (where) @anchor
+  .
+  (declarations) @extend)
 
 (alt
   "->" @anchor
@@ -86,8 +95,12 @@
     "do"
     "let"
     "of"
-    (where)
   ] @indent @extend)
+
+; One that starts a line has below it what is in its column
+((ERROR
+  (where) @indent @extend)
+  (#not-first-on-line? @indent))
 
 (ERROR
   [

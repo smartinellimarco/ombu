@@ -8,3 +8,6 @@ run a = do
   i [ a
     , b
     ]
+
+instance o :: P Q
+derive instance r :: S T

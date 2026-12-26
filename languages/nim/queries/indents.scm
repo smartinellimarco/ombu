@@ -5,7 +5,8 @@
   (assignment)
   (block)
   (call)
-  (case)
+  (case
+    (of_branch))
   (cast)
   (concept_declaration)
   (conditional_declaration)
@@ -30,14 +31,16 @@
   (try)
   (tuple_type)
   (variable_declaration)
-  (variant_declaration)
+  (variant_declaration
+    (of_branch))
   (when)
   (while)
 ] @indent
 
 [
   (block)
-  (case)
+  (case
+    (of_branch))
   (concept_declaration)
   (conditional_declaration)
   (converter_declaration)
@@ -59,7 +62,8 @@
   (static_statement)
   (template_declaration)
   (try)
-  (variant_declaration)
+  (variant_declaration
+    (of_branch))
   (when)
   (while)
 ] @extend
@@ -135,6 +139,11 @@
     "var"
   ] @indent
   .) @extend
+
+; `proc a() {.importc.}` is all there is of it
+((_
+  (pragma_list) @extend.prevent-once .)
+  (#not-has-parent? @extend.prevent-once "ERROR"))
 
 ; What is on the line of its head ends there
 ((_

@@ -19,8 +19,9 @@ k = do
   if f then g
   else h
   where
-       ^ 4 eof
   l = m
+  n = o :: P -> Q
+  p = q
 
 l a =
   if a then
