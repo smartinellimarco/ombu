@@ -245,3 +245,35 @@
   "where") @extend
 
 (do) @extend
+
+; module A
+;   (b : C) where
+(ERROR
+  "module" @opener
+  .
+  (module_name) .) @indent @extend
+
+; module A (b : C)
+;          (d : E) where
+((ERROR
+  "module" @opener
+  .
+  (module_name)
+  .
+  (_) @anchor) @align @extend
+  (#same-line? @opener @anchor))
+
+(ERROR
+  "let" @indent @extend .)
+
+; renaming ( a to b
+;          ; c to d
+((ERROR
+  [
+    "hiding"
+    "renaming"
+    "using"
+  ] @_word
+  .
+  "(" @opener @anchor) @align @extend
+  (#same-line? @_word @anchor))

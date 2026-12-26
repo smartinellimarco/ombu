@@ -3,11 +3,9 @@ module A where
 open import B
              ^ 0 eof
   using (C; D
-             ^ 4 eof
         ; E)
 
 module _ {a} {A : Set a}
-                        ^ 0 eof
          {b} where
 
   private variable

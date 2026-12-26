@@ -3,7 +3,6 @@ module A where
 open import B
   -- below
   using (C; D -- after
-                      ^ 4 eof
         ; E)
 
 module _ {a} {A : Set a}

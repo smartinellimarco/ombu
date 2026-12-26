@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-enum Token { OPEN, OPEN_LET, NEXT, CLOSE, OPEN_IDIOM, RECOVERING };
+enum Token { OPEN, OPEN_LET, OPEN_BELOW, NEXT, CLOSE, OPEN_IDIOM, RECOVERING };
 
 // `is_open` is a block that starts in the line of its keyword: until it has a second line, the blocks inside of it can
 // start before its column
@@ -60,8 +60,21 @@ static bool is_in_let(Blocks *blocks) {
   return false;
 }
 
-// What ends a block before its line does: `(let a = b)` and `let a = b in c`, that isn't the one of `with a in b`
-static bool is_end(TSLexer *lexer, Blocks *blocks) {
+static bool scan_word(TSLexer *lexer, const char *word) {
+  for (; *word != 0 && lexer->lookahead == *word; word++) {
+    lexer->advance(lexer, false);
+  }
+
+  return *word == 0 && !is_name(lexer->lookahead);
+}
+
+// What ends a block before its line does: `(let a = b)` and `let a = b in c`, that isn't the one of `with a in b`. A
+// `where` in the column of a block is of what the block is in:
+//
+//   a = do
+//     b
+//     where
+static bool is_end(TSLexer *lexer, Blocks *blocks, bool is_in_column) {
   switch (lexer->lookahead) {
   case ')':
   case '}':
@@ -75,15 +88,10 @@ static bool is_end(TSLexer *lexer, Blocks *blocks) {
     return lexer->lookahead == ')';
 
   case 'i':
-    lexer->advance(lexer, false);
+    return scan_word(lexer, "in") && is_in_let(blocks);
 
-    if (lexer->lookahead != 'n') {
-      return false;
-    }
-
-    lexer->advance(lexer, false);
-
-    return !is_name(lexer->lookahead) && is_in_let(blocks);
+  case 'w':
+    return is_in_column && scan_word(lexer, "where");
 
   default:
     return false;
@@ -141,7 +149,7 @@ bool tree_sitter_agda_external_scanner_scan(void *payload, TSLexer *lexer, const
     return false;
   }
 
-  if (!(valid[OPEN] || valid[OPEN_LET] || valid[NEXT] || valid[CLOSE])) {
+  if (!(valid[OPEN] || valid[OPEN_LET] || valid[OPEN_BELOW] || valid[NEXT] || valid[CLOSE])) {
     return valid[OPEN_IDIOM] && scan_idiom(lexer);
   }
 
@@ -191,12 +199,12 @@ bool tree_sitter_agda_external_scanner_scan(void *payload, TSLexer *lexer, const
   }
 
   uint16_t around = blocks->size > 0 ? array_back(blocks)->column : 0;
-  bool ends = is_end(lexer, blocks);
-  bool opens = valid[OPEN] || valid[OPEN_LET];
+  bool ends = is_end(lexer, blocks, has_line && column == around);
+  bool opens = valid[OPEN] || valid[OPEN_LET] || (valid[OPEN_BELOW] && has_line);
 
   if (opens && !ends && (blocks->size == 0 || column > (has_line ? closed_column(blocks) : around))) {
     open_block(blocks, column, has_line, valid[OPEN_LET]);
-    lexer->result_symbol = valid[OPEN_LET] ? OPEN_LET : OPEN;
+    lexer->result_symbol = valid[OPEN_LET] ? OPEN_LET : valid[OPEN_BELOW] ? OPEN_BELOW : OPEN;
 
     return true;
   }

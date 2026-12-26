@@ -57,11 +57,45 @@ const goal = depth => {
 module.exports = grammar({
   name: "agda",
 
-  externals: $ => [$._open, $._open_let, $._next, $._close, $._open_idiom, $._recovering],
+  externals: $ => [$._open, $._open_let, $._open_below, $._next, $._close, $._open_idiom, $._recovering],
 
   extras: $ => [/\s/, $.comment, $.pragma],
 
   word: $ => $.id,
+
+  // The words that are no name anywhere
+  reserved: {
+    global: _ => [
+      "abstract",
+      "constructor",
+      "data",
+      "do",
+      "field",
+      "forall",
+      "import",
+      "in",
+      "infix",
+      "infixl",
+      "infixr",
+      "instance",
+      "let",
+      "macro",
+      "module",
+      "mutual",
+      "open",
+      "pattern",
+      "postulate",
+      "primitive",
+      "private",
+      "record",
+      "syntax",
+      "unquoteDecl",
+      "unquoteDef",
+      "variable",
+      "where",
+      "with",
+    ],
+  },
 
   conflicts: $ => [
     [$.module_name, $.atom],
@@ -184,8 +218,11 @@ module.exports = grammar({
         ),
       ),
 
+    // `constructor a; field` has no block
     record_constructor: $ =>
-      seq("constructor", block($, seq(repeat1($._name), optional(seq(":", $.expr))))),
+      seq("constructor", choice($._constructor, block($, $._constructor, $._open_below))),
+
+    _constructor: $ => seq(repeat1($._name), optional(seq(":", $.expr))),
 
     record_directive: _ =>
       choice("inductive", "coinductive", "eta-equality", "no-eta-equality", "pattern"),
