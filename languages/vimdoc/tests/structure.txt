@@ -12,15 +12,16 @@
                ^^^^^^^^^^^ @name
 
 :Store {name}					*:Store*
-^ @fold +4
+^ @fold +5
                   ^^^^^^^^ @definition.constant
                    ^^^^^^ @name
 			Keeps {name}. >vim
-                 ^ @fold +2
-                 ^ @function.around +2
+                 ^ @fold +3
+                 ^ @function.around +3
 	:Store a
-^ @function.inside +1
+^ @function.inside +2
 	:Store b
+	vim: tw=78
 <
 - One of them,
 ^ @entry.around +1
