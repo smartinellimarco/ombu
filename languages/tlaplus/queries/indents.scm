@@ -319,12 +319,17 @@
 
 (ERROR
   [
-    "ASSUME"
     "DEF"
     "EXCEPT"
   ] @opener
   .
   (_) @anchor) @align @extend
+
+((ERROR
+  "ASSUME" @opener
+  .
+  (_) @anchor) @align @extend
+  (#match? @align ",\\s*$"))
 
 (ERROR
   [
@@ -404,3 +409,34 @@
     (ERROR
       "(" @opener @anchor) @align @indent.always @extend)
 ]
+
+; VARIABLES
+;   a
+(ERROR
+  [
+    "ASSUME"
+    "ASSUMPTION"
+    "AXIOM"
+    "BY"
+    "CONSTANT"
+    "CONSTANTS"
+    "COROLLARY"
+    "EXTENDS"
+    "LEMMA"
+    "PROPOSITION"
+    "THEOREM"
+    "VARIABLE"
+    "VARIABLES"
+  ] @indent @extend .)
+
+; ASSUME a
+; PROVE  b
+((ERROR
+  [
+    "SUFFICES"
+    (def_eq)
+    (proof_step_id)
+  ] @_before
+  .
+  "ASSUME" @opener @anchor) @align @extend
+  (#not-match? @align ",\\s*$"))
