@@ -7,7 +7,7 @@ use crate::layer::Layer;
 use crate::query::Setting;
 use crate::stretches::As;
 use crate::syntax::Syntax;
-use crate::text;
+use crate::text::{self, Text};
 
 // `layer` is the one of its node.
 pub struct Capture<'a> {
@@ -32,10 +32,11 @@ impl Syntax {
             }
 
             let inside = self.injected(i);
-            let mut captures = layer.captures(text, kind, from, to, &inside, &mut groups);
+            let mut captures =
+                layer.captures(Text { rope: text, put: &self.put }, kind, from, to, &inside, &mut groups);
 
             if kind == "highlights" {
-                captures.extend(layer.references(text, from, to, &inside, &mut groups));
+                captures.extend(layer.references(Text { rope: text, put: &self.put }, from, to, &inside, &mut groups));
             }
 
             for (order, mut capture) in captures.into_iter().enumerate() {
@@ -75,7 +76,7 @@ impl Syntax {
 impl Layer {
     fn captures<'a>(
         &'a self,
-        text: &Rope,
+        text: Text,
         kind: &str,
         from: usize,
         to: usize,
@@ -90,7 +91,7 @@ impl Layer {
         matches.sort_by_key(|m| m.pattern);
 
         for m in matches {
-            let is_local = |from: usize, to: usize| self.locals.find(&text.slice(from..to).to_string(), from).is_some();
+            let is_local = |from: usize, to: usize| self.locals.find(&text.read(from, to), from).is_some();
 
             if query.not_local(m.pattern) && m.found.iter().any(|f| is_local(f.from, f.to)) {
                 continue;
@@ -102,7 +103,7 @@ impl Layer {
                 let name = query.name(f.capture);
 
                 // One with an `#offset!` can start inside of a stretch its node isn't in.
-                if name.starts_with('_') || self.is_covered(inside, text, f.node.start_byte(), f.node.end_byte()) {
+                if name.starts_with('_') || self.is_covered(inside, text.rope, f.node.start_byte(), f.node.end_byte()) {
                     continue;
                 }
 
@@ -119,7 +120,7 @@ impl Layer {
     // last pattern of `locals` on a node decides whether it is one, so a later capture takes it back.
     fn references<'a>(
         &'a self,
-        text: &Rope,
+        text: Text,
         from: usize,
         to: usize,
         inside: &[(usize, usize)],
@@ -144,11 +145,11 @@ impl Layer {
         }
 
         for ((from, to), is_reference) in last {
-            if !is_reference || self.is_covered(inside, text, from, to) {
+            if !is_reference || self.is_covered(inside, text.rope, from, to) {
                 continue;
             }
 
-            if let Some(definition) = self.locals.find(&text.slice(from..to).to_string(), from) {
+            if let Some(definition) = self.locals.find(&text.read(from, to), from) {
                 let name = query.name(definition).trim_start_matches("local.definition.");
 
                 *groups += 1;

@@ -151,3 +151,43 @@ fn a_parse_that_is_cancelled_stops_and_the_next_one_is_whole() {
     assert_eq!(failed.to_string(), "cancelled");
     assert!(!parse(&text, "lua", &Syntax::default(), &known).layers[0].tree.root_node().has_error());
 }
+
+#[test]
+fn what_is_put_after_a_node_is_not_what_it_says_until_a_parse_does() {
+    let known = known();
+    let mut buf = Typed::new(Rope::from_str("local a = 1\nf(a)\nb = a"));
+    let mut syntax = parse(buf.text(), "lua", &Syntax::default(), &known);
+    let names = |syntax: &Syntax, text: &Rope| -> Vec<String> {
+        syntax.captures(text, "highlights", 0, text.len()).iter().map(|c| c.name.to_string()).collect()
+    };
+    let before = names(&syntax, buf.text());
+
+    for (i, put) in ["\n", " ", "x"].iter().enumerate() {
+        let end = buf.text().len();
+
+        edit(&mut buf, end, end, put);
+        buf.shift(&mut syntax, i);
+
+        assert_eq!(names(&syntax, buf.text()), before);
+    }
+}
+
+#[test]
+fn a_filter_reads_a_node_without_what_was_put_after_it() {
+    let source = r#"
+((identifier) @is_a (#eq? @is_a "a"))
+((arguments) @is_one (#one-line? @is_one))
+((function_call name: (_) @_f arguments: (_) @is_next) (#next-to? @_f @is_next))"#;
+    let known = languages(&[&language("lua", &[("highlights", source)])]);
+
+    for (code, at) in [("a", 1), ("f(b)", 4), ("f(b)", 1)] {
+        let mut buf = Typed::new(Rope::from_str(code));
+        let mut syntax = parse(buf.text(), "lua", &Syntax::default(), &known);
+        let before = syntax.captures(buf.text(), "highlights", 0, 9).len();
+
+        edit(&mut buf, at, at, "\n    ");
+        buf.shift(&mut syntax, 0);
+
+        assert_eq!(syntax.captures(buf.text(), "highlights", 0, 9).len(), before, "{code}");
+    }
+}

@@ -8,6 +8,7 @@ use crate::injections::Injection;
 use crate::kept::{Fact, Kept, Side};
 use crate::layer::Layer;
 use crate::locals::Local;
+use crate::text::Text;
 
 impl Syntax {
     // The layers where what was kept of the queries, edit after edit, isn't what they say of the whole
@@ -92,5 +93,6 @@ fn is_whole<T: Fact>(layer: &Layer, kind: &str, kept: &Kept<T>, text: &Rope) -> 
     let Some(query) = layer.language.query(kind) else { return true };
     let whole = Side { tree: &layer.tree, text, stretch: 0..usize::MAX };
 
-    query.is_cut(layer.tree.root_node(), text) || Kept::<T>::read(query, &whole).facts() == kept.facts()
+    query.is_cut(layer.tree.root_node(), Text { rope: text, put: &[] })
+        || Kept::<T>::read(query, &whole).facts() == kept.facts()
 }

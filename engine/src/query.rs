@@ -120,7 +120,7 @@ impl Query {
 
     // Every match whose pattern starts at a node that reaches the range, whole. One of several nodes in
     // a row starts at the parent of them.
-    pub(crate) fn matches<'t>(&self, root: Node<'t>, text: &Rope, range: Range<usize>) -> Vec<Match<'t>> {
+    pub(crate) fn matches<'t>(&self, root: Node<'t>, text: Text, range: Range<usize>) -> Vec<Match<'t>> {
         let mut cursor = QueryCursor::new();
         let parents = Parents::new(root, range.clone());
         let mut out = Vec::new();
@@ -128,7 +128,7 @@ impl Query {
         cursor.set_match_limit(OPEN);
         cursor.set_byte_range(range);
 
-        let mut matches = cursor.matches(&self.inner, root, Text(text));
+        let mut matches = cursor.matches(&self.inner, root, text);
 
         while let Some(m) = matches.next() {
             let pattern = &self.patterns[m.pattern_index];
@@ -143,7 +143,7 @@ impl Query {
             }
 
             for offset in &pattern.offsets {
-                offset.apply(&mut found, text);
+                offset.apply(&mut found, text.rope);
             }
 
             out.push(Match { pattern: m.pattern_index, found });
@@ -152,12 +152,12 @@ impl Query {
         out
     }
 
-    pub(crate) fn is_cut(&self, root: Node, text: &Rope) -> bool {
+    pub(crate) fn is_cut(&self, root: Node, text: Text) -> bool {
         let mut cursor = QueryCursor::new();
 
         cursor.set_match_limit(OPEN);
 
-        let mut matches = cursor.matches(&self.inner, root, Text(text));
+        let mut matches = cursor.matches(&self.inner, root, text);
 
         while matches.next().is_some() {}
 
@@ -225,7 +225,7 @@ impl Filter {
         Ok(Filter { capture: *capture, test, wanted })
     }
 
-    fn passes<'t>(&self, found: &[Found<'t>], parents: &Parents<'t>, text: &Rope) -> bool {
+    fn passes<'t>(&self, found: &[Found<'t>], parents: &Parents<'t>, text: Text) -> bool {
         let mut asked = found.iter().filter(|f| f.capture == self.capture);
 
         asked.all(|f| self.test.holds(f.node, found, parents, text) == self.wanted)
@@ -233,7 +233,7 @@ impl Filter {
 }
 
 impl Test {
-    fn holds<'t>(&self, node: Node<'t>, found: &[Found<'t>], parents: &Parents<'t>, text: &Rope) -> bool {
+    fn holds<'t>(&self, node: Node<'t>, found: &[Found<'t>], parents: &Parents<'t>, text: Text) -> bool {
         match self {
             Test::Kind(kinds) => is(node, kinds),
             Test::Parent(kinds) => parents.of(node).is_some_and(|parent| is(parent, kinds)),
@@ -252,27 +252,28 @@ impl Test {
             Test::BreaksFirstIn(kinds) => first_break(node, text).is_some_and(|holder| is(holder, kinds)),
             Test::NextTo(other) => {
                 let Some(other) = found.iter().find(|f| f.capture == *other) else { return false };
-                let between = node.end_byte()..other.node.start_byte();
+                let between = text.end_of(node)..other.node.start_byte();
 
-                between.start <= between.end && text.slice(between).chars().all(char::is_whitespace)
+                between.start <= between.end && text.rope.slice(between).chars().all(char::is_whitespace)
             }
             Test::SameLine(other) => {
                 let Some(other) = found.iter().find(|f| f.capture == *other) else { return false };
 
-                row(node.start_byte(), text) == row(other.node.start_byte(), text)
+                row(node.start_byte(), text.rope) == row(other.node.start_byte(), text.rope)
             }
             // A node can end after the line break that closes it.
             Test::OneLine => {
-                let blanks = text.slice(node.byte_range()).chars_at(node.byte_range().len()).reversed();
+                let (from, to) = (node.start_byte(), text.end_of(node));
+                let blanks = text.rope.slice(from..to).chars_at(to - from).reversed();
                 let blanks = blanks.take_while(|c| c.is_whitespace()).filter(|&c| c == '\n').count();
 
-                row(node.start_byte(), text) == row(node.end_byte(), text) - blanks
+                row(from, text.rope) == row(to, text.rope) - blanks
             }
             Test::Outermost => parents.of(node).is_none_or(|parent| parent.kind() != node.kind()),
             Test::FirstOnLine => {
-                let line = text.line_to_byte_idx(row(node.start_byte(), text), LineType::LF);
+                let line = text.rope.line_to_byte_idx(row(node.start_byte(), text.rope), LineType::LF);
 
-                text.slice(line..node.start_byte()).chars().all(char::is_whitespace)
+                text.rope.slice(line..node.start_byte()).chars().all(char::is_whitespace)
             }
         }
     }
@@ -284,16 +285,18 @@ fn row(at: usize, text: &Rope) -> usize {
 }
 
 // Whether two children of a node are in lines of their own.
-fn has_break(node: Node, text: &Rope) -> bool {
+fn has_break(node: Node, text: Text) -> bool {
     let mut cursor = node.walk();
     let children: Vec<_> = node.children(&mut cursor).collect();
 
-    children.windows(2).any(|pair| row(pair[0].end_byte(), text) < row(pair[1].start_byte(), text))
+    children.windows(2).any(|pair| row(text.end_of(pair[0]), text.rope) < row(pair[1].start_byte(), text.rope))
 }
 
 // The innermost node that is on both sides of the first line break of another.
-fn first_break<'t>(node: Node<'t>, text: &Rope) -> Option<Node<'t>> {
-    let (from, to) = (row(node.start_byte(), text), row(node.end_byte(), text));
+fn first_break<'t>(node: Node<'t>, text: Text) -> Option<Node<'t>> {
+    let end = text.end_of(node);
+    let text = text.rope;
+    let (from, to) = (row(node.start_byte(), text), row(end, text));
 
     if from == to {
         return None;
@@ -305,7 +308,7 @@ fn first_break<'t>(node: Node<'t>, text: &Rope) -> Option<Node<'t>> {
     let after =
         below + text.slice(below..).chars().take_while(|c| c.is_whitespace()).map(char::len_utf8).sum::<usize>();
 
-    if after < node.end_byte() { node.descendant_for_byte_range(before - 1, after + 1) } else { None }
+    if after < end { node.descendant_for_byte_range(before - 1, after + 1) } else { None }
 }
 
 impl Offset {

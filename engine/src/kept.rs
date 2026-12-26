@@ -5,6 +5,7 @@ use ropey::Rope;
 use tree_sitter::{InputEdit, Tree};
 
 use crate::query::{Match, Query};
+use crate::text::Text;
 
 pub(crate) trait Fact: Clone + Ord {
     fn read(query: &Query, found: &Match, text: &Rope, out: &mut Vec<Self>);
@@ -87,7 +88,7 @@ fn shift<T: Fact>(facts: &mut [T], edits: &[InputEdit]) {
 fn said<T: Fact>(query: &Query, side: &Side) -> Vec<T> {
     let mut out = Vec::new();
 
-    for found in query.matches(side.tree.root_node(), side.text, side.stretch.clone()) {
+    for found in query.matches(side.tree.root_node(), Text { rope: side.text, put: &[] }, side.stretch.clone()) {
         T::read(query, &found, side.text, &mut out);
     }
 

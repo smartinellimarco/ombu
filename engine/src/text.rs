@@ -11,7 +11,12 @@ pub struct Edit {
     pub new_to: usize,
 }
 
-pub(crate) struct Text<'a>(pub(crate) &'a Rope);
+// The text as the trees have it. `put` is what went in since they were parsed.
+#[derive(Clone, Copy)]
+pub(crate) struct Text<'a> {
+    pub(crate) rope: &'a Rope,
+    pub(crate) put: &'a [Range<usize>],
+}
 
 pub(crate) struct Chunks<'a> {
     rope: &'a Rope,
@@ -37,11 +42,28 @@ impl<'a> Iterator for Chunks<'a> {
     }
 }
 
+impl Text<'_> {
+    // Where a stretch ended when it was read: tree-sitter gives the node before an insertion what was put.
+    pub(crate) fn end(&self, from: usize, to: usize) -> usize {
+        let put = self.put.iter().find(|put| from < put.start && put.start < to && to <= put.end);
+
+        put.map_or(to, |put| put.start)
+    }
+
+    pub(crate) fn end_of(&self, node: Node) -> usize {
+        self.end(node.start_byte(), node.end_byte())
+    }
+
+    pub(crate) fn read(&self, from: usize, to: usize) -> String {
+        self.rope.slice(from..self.end(from, to)).to_string()
+    }
+}
+
 impl<'a> TextProvider<&'a [u8]> for Text<'a> {
     type I = Chunks<'a>;
 
     fn text(&mut self, node: Node) -> Chunks<'a> {
-        Chunks { rope: self.0, at: node.start_byte(), to: node.end_byte() }
+        Chunks { rope: self.rope, at: node.start_byte(), to: self.end_of(node) }
     }
 }
 
@@ -107,6 +129,22 @@ pub(crate) fn moved(at: usize, edit: &InputEdit) -> usize {
     }
 
     at.min(edit.new_end_byte.max(edit.start_byte))
+}
+
+// What was put in a text, after one edit more. What is typed next to it is one stretch with it.
+pub(crate) fn put_by(put: &mut Vec<Range<usize>>, edit: &InputEdit) {
+    let new = edit.start_byte..edit.new_end_byte;
+
+    for it in put.iter_mut() {
+        it.start = if it.start <= new.start { it.start } else { moved(it.start, edit) };
+        it.end = moved(it.end, edit);
+    }
+
+    let is_insertion = edit.start_byte == edit.old_end_byte;
+
+    if is_insertion && !put.iter().any(|it| it.start <= new.start && new.end <= it.end) {
+        put.push(new);
+    }
 }
 
 // Where the break of a line that ends at `at` does. What has it already ends where it does.

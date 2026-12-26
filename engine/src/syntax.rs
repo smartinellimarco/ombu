@@ -1,4 +1,5 @@
 use std::collections::{BTreeSet, HashMap, VecDeque};
+use std::ops::Range;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
@@ -11,18 +12,20 @@ use crate::injections::{Part, Spread, parts};
 use crate::layer::{Layer, Past};
 use crate::parsers;
 use crate::stretches::Stretches;
-use crate::text::{Edit, input_edit};
+use crate::text::{self, Edit, input_edit};
 
 // A name and the language it is, or none when there is no such one.
 pub type Languages = HashMap<String, Option<Arc<Language>>>;
 
 // The trees of a text: the one of the file first, and after each the ones of what it has in other
-// languages. `text` is what was parsed, and `edits` what moved the trees since.
+// languages. `text` is what was parsed, `edits` what moved the trees since, and
+// `put` what they put in the text.
 #[derive(Clone, Default)]
 pub struct Syntax {
     pub(crate) layers: Vec<Layer>,
     text: Rope,
     edits: Vec<InputEdit>,
+    pub(crate) put: Vec<Range<usize>>,
 }
 
 pub struct Parsed {
@@ -69,6 +72,10 @@ impl Syntax {
 
         for layer in &mut self.layers {
             layer.shift(&moves);
+        }
+
+        for edit in &moves {
+            text::put_by(&mut self.put, edit);
         }
 
         self.edits.extend(moves);
@@ -175,7 +182,7 @@ impl Syntax {
             }
         }
 
-        let syntax = Syntax { layers, text: text.clone(), edits: Vec::new() };
+        let syntax = Syntax { layers, text: text.clone(), edits: Vec::new(), put: Vec::new() };
 
         Ok(Parsed { syntax, missing: missing.into_iter().collect() })
     }
