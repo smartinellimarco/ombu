@@ -1,0 +1,52 @@
+@source not "./a/**/*.ts";
+^^^^^^^ @keyword.directive
+        ^^^ @keyword.operator
+            ^^^^^^^^^^^^^ @string
+@custom-variant dark (&:where(.dark, .dark *), @media print);
+^^^^^^^^^^^^^^^ @keyword.directive
+                ^^^^ @constant.builtin
+                      ^ @variable.builtin
+                        ^^^^^ @attribute
+                               ^^^^ @label
+                                      ^^^^ @label
+                                           ^ @operator
+                                               ^^^^^^ @keyword.directive
+                                                      ^^^^^ @constant.builtin
+@custom-variant from (@scope (.b) to (.c));
+^^^^^^^^^^^^^^^ @keyword.directive
+                ^^^^ @constant.builtin
+                      ^^^^^^ @keyword.directive
+                               ^ @label
+                                  ^^ @keyword
+                                       ^ @label
+
+.d {
+ ^ @label
+  @apply --e({ 1px, red }, 3px);
+  ^^^^^^ @keyword.directive
+         ^^^ @function
+               ^ @constant.numeric.integer
+                ^^ @type
+                    ^^^ @constant.builtin
+                           ^ @constant.numeric.integer
+                            ^^ @type
+  @apply --f { color: red; }
+  ^^^^^^ @keyword.directive
+         ^^^ @variable
+               ^^^^^ @variable.other.member
+                      ^^^ @constant.builtin
+  width: theme(g.h[1].i);
+  ^^^^^ @variable.other.member
+         ^^^^^ @function
+               ^^^^^^^^ @constant.builtin
+  &&:hover { content: "{"; }
+  ^^ @variable.builtin
+     ^^^^^ @attribute
+             ^^^^^^^ @variable.other.member
+                      ^^^ @string
+  .j& { top: 0; }
+   ^ @label
+    ^ @variable.builtin
+        ^^^ @variable.other.member
+             ^ @constant.numeric.integer
+}

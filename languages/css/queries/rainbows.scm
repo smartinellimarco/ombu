@@ -7,6 +7,8 @@
   (feature_query)
   (parenthesized_query)
   (selector_query)
+  (braced_value)
+  (grid_value)
   (parenthesized_value)
   (arguments)
   (scope_statement "(")
@@ -15,4 +17,5 @@
 [
   "{" "}"
   "(" ")"
+  "[" "]"
 ] @rainbow.bracket

@@ -1,0 +1,112 @@
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -12,6 +12,42 @@
+ 
+ static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
+ 
++// Whether what is after a `:` is of a selector. A `{` or the `)` of an `:is(` comes after one, and a `;` or a `}` after
++// the value of a property. At the end of the file it can be of any, and the tree of an unfinished one is better so.
++static bool is_in_a_selector(TSLexer *lexer) {
++    unsigned depth = 0;
++
++    while (!lexer->eof(lexer)) {
++        int32_t sign = lexer->lookahead;
++
++        advance(lexer);
++
++        if (sign == '/' && lexer->lookahead == '*') {
++            advance(lexer);
++
++            for (int32_t last = 0; !lexer->eof(lexer) && !(last == '*' && lexer->lookahead == '/'); advance(lexer)) {
++                last = lexer->lookahead;
++            }
++        } else if (sign == '"' || sign == '\'') {
++            while (!lexer->eof(lexer) && lexer->lookahead != sign && lexer->lookahead != '\n') {
++                advance(lexer);
++            }
++
++            advance(lexer);
++        } else if (sign == '{' || (sign == ')' && depth == 0)) {
++            return true;
++        } else if (sign == ';' || sign == '}') {
++            return false;
++        } else if (sign == '(') {
++            depth++;
++        } else if (sign == ')') {
++            depth--;
++        }
++    }
++
++    return true;
++}
++
+ void *tree_sitter_css_external_scanner_create() { return NULL; }
+ 
+ void tree_sitter_css_external_scanner_destroy(void *payload) {}
+@@ -35,7 +71,8 @@
+         lexer->mark_end(lexer);
+ 
+         if (lexer->lookahead == '#' || lexer->lookahead == '.' || lexer->lookahead == '[' || lexer->lookahead == '-' ||
+-            lexer->lookahead == '*' || iswalnum(lexer->lookahead)) {
++            lexer->lookahead == '*' || lexer->lookahead == '&' || lexer->lookahead == '|' ||
++            lexer->lookahead == '\\' || iswalnum(lexer->lookahead)) {
+             return true;
+         }
+ 
+@@ -44,15 +81,7 @@
+             if (iswspace(lexer->lookahead)) {
+                 return false;
+             }
+-            for (;;) {
+-                if (lexer->lookahead == ';' || lexer->lookahead == '}' || lexer->eof(lexer)) {
+-                    return false;
+-                }
+-                if (lexer->lookahead == '{') {
+-                    return true;
+-                }
+-                advance(lexer);
+-            }
++            return is_in_a_selector(lexer);
+         }
+     }
+ 
+@@ -62,37 +91,13 @@
+         }
+         if (lexer->lookahead == ':') {
+             advance(lexer);
+-            if (lexer->lookahead == ':') {
++            if (lexer->lookahead == ':' || iswspace(lexer->lookahead)) {
+                 return false;
+             }
+             lexer->mark_end(lexer);
+             lexer->result_symbol = PSEUDO_CLASS_SELECTOR_COLON;
+ 
+-            // We need a `{` to be a pseudo class selector, a `;` indicates a property.
+-            // This does not apply if we're in a comment, however.
+-            bool in_comment = false;
+-            while (lexer->lookahead != ';' && lexer->lookahead != '}' && !lexer->eof(lexer)) {
+-                advance(lexer);
+-                if (lexer->lookahead == '{' && !in_comment) {
+-                    return true;
+-                }
+-                if (lexer->lookahead == '/' && !in_comment) {
+-                    advance(lexer);
+-                    if (lexer->lookahead == '*') {
+-                        in_comment = true;
+-                    }
+-                } else if (lexer->lookahead == '*' && in_comment) {
+-                    advance(lexer);
+-                    if (lexer->lookahead == '/') {
+-                        in_comment = false;
+-                    }
+-                }
+-            }
+-
+-            // If we're at eof, and we happened to *not* find an opening brace to indicate we have a pseudo class
+-            // selector, we should *still* return one at EOF. This will improve error recovery, and the malformed code
+-            // can be parsed as an erroneous pseudo-class selector, rather than an erroneous property.
+-            return lexer->eof(lexer);
++            return is_in_a_selector(lexer);
+         }
+     }
+ 

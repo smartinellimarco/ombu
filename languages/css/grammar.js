@@ -37,7 +37,18 @@ module.exports = grammar(upstream, {
 
     import_statement: $ => seq("@import", $._value, optional(prelude($)), ";"),
 
-    at_rule: $ => seq($.at_keyword, optional(prelude($)), choice(";", $.block)),
+    at_rule: $ =>
+      choice(
+        seq($.at_keyword, optional(prelude($)), choice(";", $.block)),
+        // @apply --mixin(1px) { color: red }
+        seq(alias("@apply", $.at_keyword), choice($._mixin_name, $._mixin_call), optional($.block)),
+        seq(alias("@custom-variant", $.at_keyword), $._value, choice(seq(alias($._variants, $.selector_query), ";"), ";", $.block)),
+      ),
+
+    _mixin_name: $ => alias($._custom_name, $.plain_value),
+    _mixin_call: $ => alias($.mixin_call, $.call_expression),
+    mixin_call: $ => seq(alias($._custom_name, $.function_name), $.arguments),
+    _custom_name: _ => token(prec(1, /--[a-zA-Z_][a-zA-Z0-9_-]*/)),
 
     // @apply hover:bg-[#fff] !w-1/2;
     postcss_statement: ($, original) =>
@@ -61,22 +72,21 @@ module.exports = grammar(upstream, {
         $.important,
         $.important_value,
         $.page_selector,
-        alias($._parenthesized_selector, $.selector_query),
+        // @source not "a"
+        seq("not", $.string_value),
         alias(choice($._any, $._syntax), $.plain_value),
       ),
 
     // @page :first
     page_selector: $ => seq(":", alias($.identifier, $.class_name)),
 
-    // @custom-variant dark (&:where(.dark, .dark *))
-    _parenthesized_selector: $ => seq("(", sep1(",", alias($._nested_pseudo_class, $.pseudo_class_selector)), ")"),
+    // @custom-variant dark (&:where(.dark, .dark *), @media print)
+    _variants: $ => seq("(", sep1(",", choice($._selector, $._variant)), ")"),
 
-    _nested_pseudo_class: $ =>
-      seq(
-        $.nesting_selector,
-        ":",
-        $.class_name,
-        optional(alias($.pseudo_class_arguments, $.arguments)),
+    _variant: $ =>
+      choice(
+        seq(alias(choice("@container", "@media", "@supports"), $.at_keyword), repeat1($._query)),
+        seq(alias("@scope", $.at_keyword), $._scope),
       ),
 
     // <length>, <color>#
@@ -91,13 +101,13 @@ module.exports = grammar(upstream, {
         $.block,
       ),
 
-    scope_statement: $ =>
-      seq(
-        "@scope",
-        optional(seq("(", sep1(",", $._selector), ")")),
-        optional(seq("to", "(", sep1(",", $._selector), ")")),
-        $.block,
-      ),
+    scope_statement: $ => seq("@scope", optional($._scope), $.block),
+
+    _scope: $ => {
+      const selectors = seq("(", sep1(",", $._selector), ")");
+
+      return choice(seq(selectors, optional(seq("to", selectors))), seq("to", selectors));
+    },
 
     // Queries
 
@@ -161,8 +171,8 @@ module.exports = grammar(upstream, {
         ),
       ),
 
-    // `&-b`, in what isn't of the standard
-    nesting_selector: _ => seq("&", optional(token.immediate(/[a-zA-Z0-9_-]+/))),
+    // `.a&` and `&&`, and `&-b` in what isn't of the standard
+    nesting_selector: $ => seq(optional($._selector), "&", optional(token.immediate(/[a-zA-Z0-9_-]+/))),
 
     // Declarations. The value of a `--name` can be nothing, or a block.
 
@@ -207,7 +217,11 @@ module.exports = grammar(upstream, {
         prec(-1, alias("url", $.plain_value)),
         prec(-1, alias(/\\0\//, $.escape_sequence)),
         prec(-1, alias($._syntax, $.plain_value)),
+        prec(-1, alias($._path, $.plain_value)),
       ),
+
+    // theme(fontSize.xs[1].lineHeight)
+    _path: _ => /[a-zA-Z][a-zA-Z0-9_-]*(\.[a-zA-Z0-9_-]+)+(\[[^\]\s]*\][a-zA-Z0-9_.-]*)+/,
 
     parenthesized_value: $ => seq("(", repeat1(choice($._value, ":", ",")), ")"),
 
@@ -232,7 +246,11 @@ module.exports = grammar(upstream, {
         ")",
       ),
 
-    arguments: $ => seq(token.immediate("("), sep(choice(",", ";"), repeat(choice($._value, ":"))), ")"),
+    arguments: $ =>
+      seq(token.immediate("("), sep(choice(",", ";"), repeat(choice($._value, $.braced_value, ":"))), ")"),
+
+    // --a({ b, c }, d)
+    braced_value: $ => seq("{", sep(",", repeat1($._value)), "}"),
 
     float_value: $ =>
       seq(token(/[-+]?(\d*\.\d+([eE][-+]?\d+)?|\d+[eE][-+]?\d+)/), optional($.unit)),
