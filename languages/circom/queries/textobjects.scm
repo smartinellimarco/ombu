@@ -1,6 +1,9 @@
 (template_definition
   body: (_) @class.inside) @class.around
 
+(bus_definition
+  body: (_) @class.inside) @class.around
+
 (function_definition
   body: (_) @function.inside) @function.around
 

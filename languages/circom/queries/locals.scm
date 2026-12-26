@@ -2,6 +2,7 @@
 
 [
   (block_statement)
+  (bus_definition)
   (for_statement)
   (function_definition)
   (template_definition)
@@ -15,8 +16,17 @@
     (parameter
       name: (identifier) @local.definition.constant)))
 
+(bus_definition
+  (parameter_list
+    (parameter
+      name: (identifier) @local.definition.constant)))
+
 (variable_declaration_statement
   name: (identifier) @local.definition.variable)
+
+(variable_declaration_statement
+  (name_list
+    name: (identifier) @local.definition.variable))
 
 (identifier) @local.reference
 

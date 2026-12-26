@@ -9,6 +9,7 @@
   (function_body)
   (if_statement)
   (main_component_public_signals)
+  (name_list)
   (parameter_list)
   (parenthesized_expression)
   (signal_tags)

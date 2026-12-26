@@ -12,10 +12,29 @@
 (template_definition
   name: (identifier) @type)
 
+(bus_definition
+  name: (identifier) @type)
+
+(bus_declaration_statement
+  type: (identifier) @type)
+
+(bus_declaration_statement
+  type: (call_expression
+    .
+    (identifier) @type))
+
+((identifier) @variable.builtin
+  (#eq? @variable.builtin "_"))
+
 (parameter
   name: (identifier) @variable.parameter)
 
 (template_definition
+  (parameter_list
+    (parameter
+      name: (identifier) @constant)))
+
+(bus_definition
   (parameter_list
     (parameter
       name: (identifier) @constant)))
@@ -59,6 +78,7 @@
 ] @keyword.directive
 
 [
+  "bus"
   "component"
   "signal"
   "template"
@@ -67,6 +87,7 @@
 
 [
   (custom)
+  (extern_c)
   (parallel)
   (signal_visibility)
   "input"
