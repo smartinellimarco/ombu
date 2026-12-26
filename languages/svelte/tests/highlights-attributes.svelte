@@ -1,0 +1,51 @@
+<script lang="ts"></script>
+ ^^^^^^ @tag
+        ^^^^ @attribute
+             ^^^^ @string
+                    ^^^^^^ @tag
+<input {value} {...rest} bind:value={a} />
+ ^^^^^ @tag
+        ^^^^^ @variable
+                ^^^ @operator
+                   ^^^^ @variable
+                         ^^^^ @keyword
+                              ^^^^^ @attribute
+                                     ^ @variable
+{@const { a, b = c / 2 } = d}
+  ^^^^^ @keyword.directive
+          ^ @variable
+             ^ @variable
+               ^ @operator
+                 ^ @variable
+                   ^ @operator
+                     ^ @constant.numeric.integer
+                         ^ @operator
+                           ^ @variable
+{#each items as { a, b }: Item, i (a)}{/each}
+  ^^^^ @keyword.control.repeat
+       ^^^^^ @variable
+             ^^ @keyword.control.repeat
+                  ^ @variable
+                     ^ @variable
+                          ^^^^ @type
+                                ^ @variable
+                                   ^ @variable
+                                        ^^^^ @keyword.control.repeat
+{#snippet row<T extends () => void, U = "/* > */">(item: T, { a }: { a: U }, b?: string)}{/snippet}
+  ^^^^^^^ @keyword.function
+          ^^^ @function
+              ^ @type.parameter
+                ^^^^^^^ @keyword
+                           ^^ @operator
+                              ^^^^ @type.builtin
+                                    ^ @type.parameter
+                                      ^ @operator
+                                        ^^^^^^^^^ @string
+                                                   ^^^^ @variable.parameter
+                                                         ^ @type
+                                                              ^ @variable
+                                                                     ^ @variable.other.member
+                                                                        ^ @type
+                                                                             ^ @variable.parameter
+                                                                                 ^^^^^^ @type.builtin
+                                                                                           ^^^^^^^ @keyword.function

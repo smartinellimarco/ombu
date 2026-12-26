@@ -11,6 +11,9 @@ const typescript = dialect =>
   grammar(upstream, {
     name: dialect,
 
+    // Never there: what the scanner knows a pattern alone by
+    externals: ($, original) => [...original, $._pattern_alone_here],
+
     precedences: ($, original) => [
       ...original.filter(
         names =>
@@ -36,6 +39,19 @@ const typescript = dialect =>
       [$.primary_expression, $._modifier],
       [$.primary_expression, $._object_method],
       ...UNKNOWN_YET.map(names => names.map(name => $[name])),
+      [$._property_name, $._parameter_alone],
+      [$.export_statement, $.object_assignment_pattern, $.assignment_expression, $._shorthand_pattern],
+      [$.lexical_declaration, $.primary_type],
+      [$.assignment_expression, $.primary_type],
+      [$.assignment_expression, $.literal_type],
+      [$.assignment_expression, $.predefined_type],
+      [$.statement_block, $.object, $.object_type],
+      [$.empty_statement, $.object_type],
+      [$.primary_expression, $.method_signature, $._object_method],
+      [$.primary_expression, $.method_signature, $.property_signature, $.index_signature],
+      [$.method_signature, $.ambient_declaration, $.property_signature, $.index_signature],
+      [$.statement, $.object_type],
+      [$.primary_expression, $.index_signature],
     ],
 
     // So that a word before a name is one of these or the name by what follows it
@@ -43,6 +59,30 @@ const typescript = dialect =>
 
     rules: {
       ...modern,
+
+      // Besides, what a template declares: `{a}: T = b`, `a?: T`, `<T extends A>`
+      _object_pattern: $ =>
+        seq(
+          "{",
+          optional($._pattern_member),
+          repeat(seq(",", optional($._pattern_member))),
+          optional($._pattern_alone_here),
+          "}",
+        ),
+      program: ($, original) =>
+        choice(
+          modern.program($, original),
+          seq(choice(alias($._parameter_alone, $.required_parameter), $.type_parameters), $._semicolon),
+        ),
+      _parameter_alone: $ =>
+        prec.dynamic(
+          1,
+          seq(
+            field("pattern", choice($.identifier, alias($._object_pattern, $.object_pattern), $.array_pattern)),
+            choice(seq("?", field("type", optional($.type_annotation))), field("type", $.type_annotation)),
+            optional($._initializer),
+          ),
+        ),
 
       _reserved_identifier: ($, original) => choice(modern._reserved_identifier($, original), "abstract", "out"),
 

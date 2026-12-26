@@ -2,7 +2,7 @@
 
 #include "_gjs.h"
 
-enum { RAW_TEXT = ERROR_RECOVERY + 1 };
+enum { RAW_TEXT = PATTERN_ALONE + 1 };
 
 void *tree_sitter_glimmer_typescript_external_scanner_create() { return NULL; }
 

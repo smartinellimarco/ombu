@@ -52,13 +52,49 @@ const alone = $ => [
   [$.object, $._member],
   [$.object, $.object_pattern, $._object],
   [$.statement_block, $._object],
+  [$.object, $._object_pattern],
+  [$.assignment_expression, $._pattern_with_default],
+  [$.primary_expression, $._shorthand_pattern, $._shorthand],
+  [$.object, $.object_pattern, $._shorthand_pattern, $._shorthand],
+  [$.object, $.object_pattern, $._object_pattern, $._object],
+  [$.object_pattern, $._object_pattern],
+  [$.object_pattern, $._pattern_member],
+  [$.object_assignment_pattern, $.assignment_expression, $._shorthand_pattern],
+  [$._destructuring_pattern, $._pattern_with_default],
+  [$.object_assignment_pattern, $._shorthand_pattern],
 ];
 
 const modern = {
-  // An attribute of a page has an object alone, an example the methods of a class with no class, and a
-  // template a header whose body is of the page
+  // An attribute of a page has an object alone, or `...a`, an example the methods of a class with no class, and a
+  // template a header whose body is of the page, or what a `const` of its own says: `{a} = b`
   program: ($, original) =>
-    choice(original, prec.dynamic(1, alias($._object, $.object)), repeat1($._member_alone), $._header_alone),
+    choice(
+      original,
+      prec.dynamic(1, alias($._object, $.object)),
+      seq(choice($.spread_element, alias($._pattern_alone, $.assignment_expression)), $._semicolon),
+      repeat1($._member_alone),
+      $._header_alone,
+    ),
+  _pattern_alone: $ =>
+    seq(field("left", alias($._object_pattern, $.object_pattern)), "=", field("right", $.expression)),
+  _object_pattern: $ => seq("{", optional($._pattern_member), repeat(seq(",", optional($._pattern_member))), "}"),
+  _pattern_member: $ =>
+    choice(
+      $.pair_pattern,
+      $.rest_pattern,
+      alias($._pattern_with_default, $.object_assignment_pattern),
+      alias($._shorthand_pattern, $.shorthand_property_identifier_pattern),
+    ),
+  _pattern_with_default: $ =>
+    prec.right(
+      "assign",
+      seq(
+        field("left", choice(alias($._shorthand_pattern, $.shorthand_property_identifier_pattern), $.array_pattern)),
+        "=",
+        field("right", $.expression),
+      ),
+    ),
+  _shorthand_pattern: $ => choice($.identifier, $._reserved_identifier),
   _member_alone: $ => $.method_definition,
   _header_alone: $ =>
     choice(

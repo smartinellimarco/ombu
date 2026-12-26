@@ -1,0 +1,27 @@
+--- a/crates/tree-sitter-svelte/src/scanner.c
++++ b/crates/tree-sitter-svelte/src/scanner.c
+@@ -649,6 +649,24 @@
+             continue;
+         }
+ 
++        // The `>` of a `=>` closes nothing
++        if (c == '=') {
++            PROFILE_ADVANCE(scan_snippet_type_params_bytes, lexer);
++            if (lexer->lookahead == '>') PROFILE_ADVANCE(scan_snippet_type_params_bytes, lexer);
++            continue;
++        }
++
++        if (c == '/') {
++            PROFILE_ADVANCE(scan_snippet_type_params_bytes, lexer);
++            if (lexer->lookahead != '*') continue;
++
++            for (int32_t before = 0; lexer->lookahead && !(before == '*' && lexer->lookahead == '/');) {
++                before = lexer->lookahead;
++                PROFILE_ADVANCE(scan_snippet_type_params_bytes, lexer);
++            }
++            continue;
++        }
++
+         if (c == '>') {
+             depth--;
+             PROFILE_ADVANCE(scan_snippet_type_params_bytes, lexer);

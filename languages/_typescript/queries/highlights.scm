@@ -63,10 +63,10 @@
   "global" @namespace)
 
 (required_parameter
-  (identifier) @variable.parameter)
+  pattern: (identifier) @variable.parameter)
 
 (optional_parameter
-  (identifier) @variable.parameter)
+  pattern: (identifier) @variable.parameter)
 
 (index_signature
   name: (identifier) @variable.parameter)

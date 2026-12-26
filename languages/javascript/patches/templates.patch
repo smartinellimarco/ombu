@@ -1,0 +1,36 @@
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -107,6 +107,15 @@
+     }
+ }
+ 
++// `{a} = b`, that a template declares
++static bool closes_pattern(TSLexer *lexer) {
++    do {
++        skip(lexer);
++    } while (iswspace(lexer->lookahead));
++
++    return lexer->lookahead == '=';
++}
++
+ static bool scan_automatic_semicolon(TSLexer *lexer, bool comment_condition, bool *scanned_comment) {
+     lexer->result_symbol = AUTOMATIC_SEMICOLON;
+     lexer->mark_end(lexer);
+@@ -128,7 +137,7 @@
+         }
+ 
+         if (lexer->lookahead == '}') {
+-            return true;
++            return !closes_pattern(lexer);
+         }
+ 
+ 
+@@ -150,6 +159,8 @@
+     }
+ 
+     switch (lexer->lookahead) {
++        case '}':
++            return !closes_pattern(lexer);
+         case '`':
+         case ',':
+         case ':':

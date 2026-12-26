@@ -72,6 +72,14 @@
   "as"
   pattern: (identifier) @variable.parameter)
 
+(required_parameter
+  name: (identifier) @variable.parameter
+  !pattern)
+
+(optional_parameter
+  name: (identifier) @variable.parameter
+  !pattern)
+
 ; Keywords
 
 [
