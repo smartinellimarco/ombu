@@ -1,0 +1,27 @@
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -51,14 +51,10 @@
+ 
+ static bool is_inline_whitespace(int32_t c) {
+   return c == ' ' || c == '\t';
+-}
+-
+-static bool is_identifier_start(char c) {
+-  return c == '_' || (c >= 'a' && c <= 'z');
+ }
+ 
+ static bool is_identifier_continue(int32_t c) {
+-  return c == '_' || c == '\'' ||
++  return c == '_' || c == '\'' || c == '$' ||
+     (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+     (c >= '0' && c <= '9');
+ }
+@@ -172,7 +168,7 @@
+           return false;
+         case '$':
+           advance(lexer);
+-          if (lexer->lookahead == '{' || is_identifier_start(lexer->lookahead)) {
++          if (lexer->lookahead == '{') {
+             return has_content;
+           }
+           break;

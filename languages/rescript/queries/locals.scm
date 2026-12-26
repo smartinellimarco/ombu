@@ -20,6 +20,12 @@
 (let_binding
   pattern: (value_identifier) @local.definition.variable)
 
+(for_expression
+  pattern: (value_identifier) @local.definition.variable)
+
+(record_rest
+  (value_identifier) @local.definition.variable .)
+
 (let_binding
   pattern: (value_identifier) @local.definition.function
   body: (function))

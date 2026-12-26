@@ -8,6 +8,7 @@
   (dict)
   (dict_pattern)
   (extension_expression "(")
+  (for_expression "(")
   (formal_parameters)
   (function_type_parameters "(")
   (functor_parameters)

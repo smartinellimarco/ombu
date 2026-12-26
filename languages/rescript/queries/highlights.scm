@@ -31,6 +31,9 @@
 (record_pattern
   (value_identifier) @variable)
 
+(record_rest
+  (value_identifier) @variable)
+
 (record_pattern
   (value_identifier_path
     (value_identifier) @variable.other.member))
@@ -164,6 +167,7 @@
   "exception"
   "external"
   "let"
+  "let?"
   "module"
   "type"
 ] @keyword.storage.type
@@ -192,13 +196,17 @@
   "downto"
   "for"
   "in"
+  "of"
   "to"
   "while"
+  (break_expression)
+  (continue_expression)
 ] @keyword.control.repeat
 
 [
   "assert"
   "catch"
+  "finally"
   "try"
 ] @keyword.control.exception
 

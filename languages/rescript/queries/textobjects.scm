@@ -61,6 +61,11 @@
     .
     ","? @entry.around) @entry.around)
 
+(dict
+  ((_) @entry.inside
+    .
+    ","? @entry.around) @entry.around)
+
 (list
   ((_) @entry.inside
     .
