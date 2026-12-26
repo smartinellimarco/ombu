@@ -106,7 +106,8 @@ fn wrong_language(library: &Library, language: &str, path: &Path) -> Result<Opti
     let extension = path.extension().unwrap_or_default().to_string_lossy();
     let is_its_own = library.table.entries[language].files.iter().any(|file| file.glob() == format!("*.{extension}"));
     let text = std::fs::read_to_string(path)?;
-    let found = library.table.of_file(&format!("a.{extension}"), &text);
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let found = library.table.of_file(&name, &text);
 
     if !is_its_own || found == Some(language) {
         return Ok(None);
