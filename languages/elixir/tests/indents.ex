@@ -49,6 +49,7 @@ defmodule Greeter do
     cond do
       x > 10 ->
         :high
+             ^ 8
       true ->
         :low
     end

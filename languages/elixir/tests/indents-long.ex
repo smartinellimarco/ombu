@@ -2,7 +2,6 @@ defmodule A do
   @spec a(b) ::
           c
   def a(b)
-          ^ 2 eof
       when is_nil(b) do
     raise ArgumentError,
           "one " <>

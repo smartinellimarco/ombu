@@ -222,6 +222,16 @@
 (ERROR
   "->" @indent @extend)
 
+; a ->
+;   b
+;   c
+((stab_clause
+  "->"
+  (body
+    .
+    (_) @_first)) @extend
+  (#first-on-line? @_first))
+
 ((ERROR
   (identifier) @_before
   .
@@ -248,6 +258,16 @@
   .
   "," @align @extend .)
   (#same-line? @opener @anchor))
+
+((tuple
+  "{" @_open
+  .
+  (_) @anchor
+  "," @align @extend
+  .
+  "}" @_close)
+  (#same-line? @_open @anchor)
+  (#eq? @_close ""))
 
 ; @type a :: %{
 ;         b: c
@@ -286,7 +306,7 @@
   (#any-of? @_name "for" "raise" "with"))
 
 ; a ==
-(ERROR
+((ERROR
   (_) @anchor
   .
   [
@@ -314,7 +334,154 @@
     "++"
     "--"
     "<>"
+    (operator_identifier)
   ] @align @indent.always @extend .)
+  (#not-eq? @align "->"))
+
+; a = b +
+((_
+  (_) @anchor
+  .
+  (ERROR
+    .
+    [
+      "!="
+      "!=="
+      "&&"
+      "*"
+      "+"
+      "-"
+      "/"
+      "::"
+      "<"
+      "<-"
+      "<="
+      "="
+      "=="
+      "==="
+      "=~"
+      ">"
+      ">="
+      "and"
+      "in"
+      "or"
+      "||"
+      "++"
+      "--"
+      "<>"
+      (operator_identifier)
+    ] @align @indent.always @extend .))
+  (#not-eq? @align "->"))
+
+((ERROR
+  (_) @anchor
+  .
+  (ERROR
+    .
+    [
+      "!="
+      "!=="
+      "&&"
+      "*"
+      "+"
+      "-"
+      "/"
+      "::"
+      "<"
+      "<-"
+      "<="
+      "="
+      "=="
+      "==="
+      "=~"
+      ">"
+      ">="
+      "and"
+      "in"
+      "or"
+      "||"
+      "++"
+      "--"
+      "<>"
+      (operator_identifier)
+    ] @align @indent.always @extend .))
+  (#not-eq? @align "->"))
+
+; assert a ==
+;          b
+((_
+  (call
+    target: (identifier)
+    (arguments
+      (_) @anchor .) .)
+  .
+  (ERROR
+    .
+    [
+      "!="
+      "!=="
+      "&&"
+      "*"
+      "+"
+      "-"
+      "/"
+      "::"
+      "<"
+      "<-"
+      "<="
+      "="
+      "=="
+      "==="
+      "=~"
+      ">"
+      ">="
+      "and"
+      "in"
+      "or"
+      "||"
+      "++"
+      "--"
+      "<>"
+      (operator_identifier)
+    ] @align @indent.always @extend .))
+  (#not-eq? @align "->"))
+
+((ERROR
+  (call
+    target: (identifier)
+    (arguments
+      (_) @anchor .) .)
+  .
+  (ERROR
+    .
+    [
+      "!="
+      "!=="
+      "&&"
+      "*"
+      "+"
+      "-"
+      "/"
+      "::"
+      "<"
+      "<-"
+      "<="
+      "="
+      "=="
+      "==="
+      "=~"
+      ">"
+      ">="
+      "and"
+      "in"
+      "or"
+      "||"
+      "++"
+      "--"
+      "<>"
+      (operator_identifier)
+    ] @align @indent.always @extend .))
+  (#not-eq? @align "->"))
 
 ; a <>
 ;   b <>
@@ -378,6 +545,15 @@
   (_) @anchor
   "," @align @extend .)
   (#any-of? @_name "for" "raise" "with"))
+
+; def a(b)
+;     when c
+((call
+  target: (identifier) @_name
+  (arguments
+    .
+    (call) @anchor .) @align @extend .)
+  (#any-of? @_name "def" "defguard" "defguardp" "defmacro" "defmacrop" "defp"))
 
 ; defp a(
 ((ERROR
