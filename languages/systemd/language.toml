@@ -7,4 +7,5 @@ comments = { line = ["#"] }
 servers = ["systemd-lsp"]
 
 [grammar]
-of = "ini"
+name = "systemd"
+license = "MIT"
