@@ -200,3 +200,17 @@
 
 (ERROR
   "where" @indent @extend .)
+
+; if a
+;     || b {
+(ERROR
+  [
+    "if"
+    "in"
+    "match"
+    "while"
+  ] @opener
+  .
+  (_) @_condition
+  .
+  "{" @closer)

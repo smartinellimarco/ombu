@@ -15,3 +15,14 @@ fn f() {
     let a = b == c
         && d;
 }
+
+fn heads() {
+    match a
+        .b() {
+        c => d,
+    }
+    for e in f
+        .g() {
+        h();
+    }
+}

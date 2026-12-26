@@ -49,7 +49,9 @@ impl Indents<'_> {
         let brackets: Vec<Bracket> = errors.iter().flat_map(|error| self.brackets(error, at)).collect();
         let openers: HashMap<usize, usize> =
             found.iter().filter(|c| c.name == "opener").map(|c| (c.group, c.from)).collect();
-        let is_closed = |from: usize| brackets.iter().any(|it| it.from == from && it.closer.is_some());
+        let heads: Vec<usize> = brackets.iter().filter_map(|it| self.head_of(it.from)).collect();
+        let is_closed =
+            |from: usize| heads.contains(&from) || brackets.iter().any(|it| it.from == from && it.closer.is_some());
 
         found.retain(|c| openers.get(&c.group).is_none_or(|opener| !is_closed(*opener)));
 
@@ -246,10 +248,20 @@ impl Indents<'_> {
             return false;
         }
 
-        let is_in = |it: Bracket| it.from < c.from && it.closer.is_some_and(|closer| c.to <= closer);
+        let holds = |from: usize, closer: usize| from < c.from && c.to <= closer;
+        let is_head = |it: &Bracket| self.head_of(it.from).is_some_and(|head| holds(head, it.from));
+        let is_in = |it: Bracket| is_head(&it) || it.closer.is_some_and(|closer| holds(it.from, closer));
         let is_closed = |node: Node| is_error(&node) && self.brackets(&node, last).into_iter().any(is_in);
 
         !self.around(c.to).any(|node| node.own_children().pop().is_some_and(is_closer) || is_closed(node))
+    }
+
+    // Where the `if` starts that the query says a `{` closes, as a bracket closes another.
+    fn head_of(&self, brace: usize) -> Option<usize> {
+        let said = self.said(brace);
+        let closer = said.iter().find(|c| c.name == "closer" && c.from == brace)?;
+
+        said.iter().find(|c| c.name == "opener" && c.group == closer.group).map(|c| c.from)
     }
 
     // `(a)`, and `$(a)` too.

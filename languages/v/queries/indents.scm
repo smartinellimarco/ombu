@@ -70,3 +70,27 @@
   (interpreted_string_literal)
   (raw_string_literal)
 ] @opaque
+
+; if a
+;     || b {
+(ERROR
+  [
+    "for"
+    "if"
+  ] @_before
+  .
+  (_) @indent @extend .)
+
+; if a
+;     || b {
+(ERROR
+  [
+    "for"
+    "if"
+    "in"
+    "match"
+  ] @opener
+  .
+  (_) @_condition
+  .
+  "{" @closer)

@@ -141,3 +141,17 @@
   (string_literal)
   (raw_string_literal)
 ] @opaque
+
+; if a
+;     || b {
+(ERROR
+  [
+    "if"
+    "in"
+    "match"
+    "while"
+  ] @opener
+  .
+  (_) @_condition
+  .
+  "{" @closer)

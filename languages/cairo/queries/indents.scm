@@ -134,3 +134,17 @@
 ; What is left open
 (ERROR
   "<" @opener) @indent @extend
+
+; if a
+;     || b {
+(ERROR
+  [
+    "if"
+    "in"
+    "match"
+    "while"
+  ] @opener
+  .
+  (_) @_condition
+  .
+  "{" @closer)

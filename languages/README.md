@@ -175,7 +175,7 @@ language whose levels are all of brackets has an empty one:
 | `join` | it makes one line of its own and the one below, as a `\` at the end does: all the ones after the first go one level in from it |
 | `join.twice` | the ones joined to a line that starts with it go two levels in, so that they aren't where its body goes |
 | `opener` | where what the match says starts, when that is further in than its node, and in an error the piece that opens it, until one closes it |
-| `closer` | where what the match says ends, as `(for_statement "(" @opener ")" @closer) @indent` does |
+| `closer` | where what the match says ends, as `(for_statement "(" @opener ")" @closer) @indent` does. In an error, `"if" @opener` and the `"{" @closer` after its condition say that the head ends there |
 | `opaque` | its lines are text, as those of a long string or of a block comment: they stay as they are |
 
 Where an `extend` has an `anchor` further out, it goes on from there. For a same node, the later pattern says.

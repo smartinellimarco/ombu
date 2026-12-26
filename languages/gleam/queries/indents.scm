@@ -53,3 +53,14 @@
     "|>"
     "||"
   ] @indent @extend)
+
+; if a
+;     || b {
+(ERROR
+  [
+    "case"
+  ] @opener
+  .
+  (_) @_condition
+  .
+  "{" @closer)

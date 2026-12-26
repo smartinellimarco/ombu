@@ -52,7 +52,6 @@ struct A {
     }
     guard let a = b,
       let c = d else {
-                      ^ 8 eof
       return
     }
     while a,

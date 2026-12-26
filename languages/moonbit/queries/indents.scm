@@ -173,8 +173,25 @@
 ((guard_expression) @indent @extend
   (#match? @indent "^guard!?\\s+[\\w.]+$"))
 
+((guard_expression) @indent @extend
+  (#not-match? @indent "^guard!|\\s(is|else)\\s"))
+
 ; #|a
 ; #|b
 (multiline_string_literal) @extend
 
 (block_comment) @opaque
+
+; if a
+;     || b {
+(ERROR
+  [
+    "if"
+    "in"
+    "match"
+    "while"
+  ] @opener
+  .
+  (_) @_condition
+  .
+  "{" @closer)

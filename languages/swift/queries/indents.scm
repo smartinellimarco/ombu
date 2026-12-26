@@ -272,15 +272,6 @@
     "while"
   ] @opener) @indent @extend
 
-; Its `{` opens the level the conditions had
-(ERROR
-  [
-    "guard"
-    "if"
-    "while"
-  ]
-  "{" @opener) @indent @extend
-
 (ERROR
   "switch" @_before
   .
@@ -295,3 +286,24 @@
   .
   (inheritance_specifier)
   "," .) @indent @extend
+
+; if a
+;     || b {
+(ERROR
+  [
+    "guard"
+    "if"
+    "in"
+    "switch"
+    "while"
+  ] @opener
+  .
+  [
+    (_)
+    "&&"
+    ","
+    "="
+    "||"
+  ]* @_condition
+  .
+  "{" @closer)

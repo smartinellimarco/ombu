@@ -38,3 +38,16 @@
   "->" @_arrow
   body: (_) @_body) @indent
   (#not-same-line? @_arrow @_body))
+
+; if a
+;     || b {
+(ERROR
+  [
+    "if"
+    "match"
+    "while"
+  ] @opener
+  .
+  (_) @_condition
+  .
+  "{" @closer)
