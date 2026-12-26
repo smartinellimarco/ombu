@@ -46,3 +46,13 @@
     "else"
     "then"
   ] @indent @extend)
+
+; function(a)
+;   b
+(ERROR
+  "function" @opener
+  .
+  "("
+  (params)? @_params
+  .
+  ")" .) @indent @extend
