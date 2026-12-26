@@ -5,8 +5,16 @@
 
 ; [html|...|]
 (quasiquote
-  quoter: (quoter) @injection.language
+  quoter: (quoter . (variable) @injection.language .)
   body: (quasiquote_body) @injection.content)
+
+; [Library.html|...|]
+((quasiquote
+  quoter: (quoter
+    (qualified
+      id: (variable) @injection.language))
+  body: (quasiquote_body) @injection.content)
+  (#not-eq? @injection.language "builder"))
 
 ((quasiquote
   quoter: (quoter) @_quoter

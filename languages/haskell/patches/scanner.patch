@@ -1,0 +1,188 @@
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -162,6 +162,7 @@
+   VARSYM,
+   CONSYM,
+   UPDATE,
++  PROC,
+ } Symbol;
+ 
+ #ifdef TREE_SITTER_DEBUG
+@@ -216,6 +217,7 @@
+   "varsym",
+   "consym",
+   "update",
++  "proc",
+ };
+ 
+ #endif
+@@ -1988,8 +1990,11 @@
+  */
+ static bool layouts_in_texp(Env *env) {
+   if (is_layout_context(env) && (env->state->contexts.size > 1)) {
++    // The declarations of a quote end at its `|]`: `f ([d| a = b |])`
++    if (current_context(env) == QuoteLayout) return false;
+     for (int32_t i = (int32_t) env->state->contexts.size - 2; i >= 0; i--) {
+ 	  Context *cur = array_get(&env->state->contexts, i);
++      if (cur->sort == QuoteLayout) return false;
+       if (cur->sort == TExp || cur->sort == Braces) return true;
+       else if (cur->sort > Braces) break;
+     }
+@@ -2117,9 +2122,12 @@
+         // A `?` can be the head of an implicit parameter, if followed by a varid.
+         return varid_start_char(peek1(env)) ? LNothing : LSymop;
+       case '#':
++        // A label: `#name`
++        if (is_id_char(peek1(env)) || char1(env, '"')) return LNothing;
+         return char1(env, ')') ? LUnboxedClose : LHash;
+       case '|':
+-        return char1(env, ']') ? LQuoteClose : LBar;
++        // `|)` closes the `(|` of arrows
++        return char1(env, ']') || char1(env, ')') ? LQuoteClose : LBar;
+       case '!':
+         return lex_prefix(env, LBang);
+       case '~':
+@@ -2400,6 +2408,9 @@
+       return try_end_token(env, "then", LThen);
+     case 'e':
+       return try_end_token(env, "else", LElse);
++    // `case do a of`
++    case 'o':
++      return try_end_token(env, "of", LThen);
+     case 'd':
+       return try_end_token(env, "deriving", LDeriving);
+     case 'm':
+@@ -2496,39 +2507,49 @@
+   return sym;
+ }
+ 
++// What has been looked at already is in the buffer, and what comes after it isn't.
++static int32_t comment_char(Env *env, uint32_t index) {
++  uint32_t seen = env->state->lookahead.size - env->state->lookahead.offset;
++  return index < seen ? unsafe_peek(env, index) : PEEK;
++}
++
++static uint32_t comment_advance(Env *env, uint32_t index) {
++  uint32_t seen = env->state->lookahead.size - env->state->lookahead.offset;
++  if (index >= seen) S_ADVANCE;
++  return index < seen ? index + 1 : index;
++}
++
+ static uint32_t consume_block_comment(Env *env, uint32_t col) {
+   uint32_t level = 0;
++  uint32_t index = 2;
+   for (;;) {
+-    if (is_eof(env)) return col;
++    int32_t c = comment_char(env, index);
++    if (c == 0 && is_eof(env)) return col;
+     col++;
+-    switch (PEEK) {
++    index = comment_advance(env, index);
++    switch (c) {
+       case '{':
+-        S_ADVANCE;
+-        if (PEEK == '-') {
+-          S_ADVANCE;
++        if (comment_char(env, index) == '-') {
++          index = comment_advance(env, index);
+           col++;
+           level++;
+         }
+         break;
+       case '-':
+-        S_ADVANCE;
+-        if (PEEK == '}') {
+-          S_ADVANCE;
++        if (comment_char(env, index) == '}') {
++          index = comment_advance(env, index);
+           col++;
+           if (level == 0) return col;
+           level--;
+         }
+         break;
+       NEWLINE_CASES:
+-        S_ADVANCE;
+         col = 0;
+         break;
+       case '\t':
+-        S_ADVANCE;
+         col += 7;
+         break;
+       default:
+-        S_ADVANCE;
+         break;
+     }
+   }
+@@ -2540,7 +2561,7 @@
+  */
+ static Symbol block_comment(Env *env) {
+   Symbol sym = comment_type(env);
+-  consume_block_comment(env, env->state->lookahead.size);
++  consume_block_comment(env, 2);
+   return finish_marked(env, sym, "block_comment");
+ }
+ 
+@@ -2942,6 +2963,7 @@
+           case LThen:
+           case LElse:
+           case LSemi:
++          case LQuoteClose:
+             newline->no_semi = true;
+             return;
+           case LBlockComment:
+@@ -3308,6 +3330,47 @@
+   return FAIL;
+ }
+ 
++static uint32_t blanks_from(Env *env, uint32_t i) {
++  while (is_space_char(peek(env, i)) || is_newline(peek(env, i))) i++;
++  return i;
++}
++
++/**
++ * `proc` is a keyword when a pattern and its `->` come after it: `proc (a, b) -> f -< a`.
++ * It's a name everywhere else: `createProcess (proc "ls" [])`.
++ */
++static Symbol process_token_proc(Env *env) {
++  if (!valid(env, PROC) || !token(env, "proc")) return FAIL;
++  uint32_t brackets = 0;
++  uint32_t i = blanks_from(env, 4);
++  if (seq_from(env, "->", i)) return FAIL;
++  for (;;) {
++    int32_t c = peek(env, i);
++    if (c == 0) return FAIL;
++    if (varid_start_char(c)) {
++      if (token_from(env, "of", i) || token_from(env, "then", i)) return FAIL;
++      i = advance_while(env, i + 1, is_id_char);
++      continue;
++    }
++    if (c == '(' || c == '[' || c == '{') brackets++;
++    else if (c == ')' || c == ']' || c == '}') {
++      if (brackets == 0) return FAIL;
++      brackets--;
++    }
++    else if (c == '"') {
++      i++;
++      while (peek(env, i) != '"' && peek(env, i) != 0) i += peek(env, i) == '\\' ? 2 : 1;
++    }
++    else if (brackets == 0) {
++      if (seq_from(env, "->", i) || c == 0x2192) return finish(PROC, "proc");
++      if (is_newline(c)) return seq_from(env, "->", blanks_from(env, i)) ? finish(PROC, "proc") : FAIL;
++      if (c == ';' || c == ',' || seq_from(env, "::", i)) return FAIL;
++      if (symop_char(c) && c != '~' && c != '!' && c != '@' && c != ':' && c != '-') return FAIL;
++    }
++    i++;
++  }
++}
++
+ static Symbol interior(Env *env, bool whitespace) {
+   Lexed next = lex(env, false);
+   dbg("interior, column %d, ws %d, token %s\n", column(env), whitespace, token_names[next]);
+@@ -3316,6 +3379,7 @@
+   SEQ(process_token_symop(env, whitespace, next));
+   SEQ(process_token_constraint(env));
+   SEQ(process_token_splice(env, next));
++  SEQ(process_token_proc(env));
+   return FAIL;
+ }
+ 

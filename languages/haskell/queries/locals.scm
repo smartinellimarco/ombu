@@ -6,6 +6,7 @@
   (lambda)
   (let_in)
   (do)
+  (proc)
 ] @local.scope
 
 (patterns

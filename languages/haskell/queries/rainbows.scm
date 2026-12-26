@@ -26,6 +26,7 @@
   (list)
   (list_comprehension)
   (local_binds "{")
+  (control)
   (parens)
   (prefix_id)
   (prefix_list)

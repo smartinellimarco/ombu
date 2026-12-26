@@ -48,6 +48,9 @@
 (patterns
   (pattern/variable) @variable.parameter)
 
+(proc
+  pattern: (variable) @variable.parameter)
+
 (function
   (infix
     [
@@ -244,8 +247,12 @@
   "in"
   "let"
   "mdo"
+  "proc"
+  "quote"
   "rec"
   "role"
+  "safe"
+  "splice"
   "stock"
   "using"
   "via"
