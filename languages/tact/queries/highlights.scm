@@ -42,8 +42,8 @@
 
 ; Functions
 [
+  (asm_word)
   (func_identifier)
-  (tvm_instruction)
 ] @function
 
 (tvm_instruction) @function.builtin

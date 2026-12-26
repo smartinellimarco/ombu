@@ -1,6 +1,7 @@
 [
   (argument_list)
   (asm_arrangement)
+  (asm_block)
   (asm_function_body)
   (asm_sequence)
   (block_statement)
