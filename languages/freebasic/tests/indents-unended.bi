@@ -16,3 +16,26 @@ private function d _
 		+ i
 
 end function
+
+#macro j( k )
+	scope
+		if k then
+			l( k )
+		end if
+	end scope
+#endmacro
+
+extern "C"
+	declare sub m
+end extern
+
+sub n
+	if o then
+		p()
+#ifdef q
+		r()
+#else
+		s()
+#endif
+	end if
+end sub

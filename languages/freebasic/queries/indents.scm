@@ -5,11 +5,15 @@
   (enum_definition)
   (extern_block)
   (namespace)
+  (preproc_macro)
   (scope_block)
   (with_block)
 ] @indent
 
-(access_label) @outdent
+[
+  "#endmacro"
+  (access_label)
+] @outdent
 
 ; What is left open
 (ERROR
@@ -19,6 +23,7 @@
     "constructor"
     "destructor"
     "enum"
+    "extern"
     "function"
     "namespace"
     "operator"
@@ -36,3 +41,10 @@
   ] @opener) @indent @extend
 
 (comment) @opaque
+
+; An #endif goes where its #if is
+((preproc_condition) @opener @aside
+  (#match? @opener "^#[ \\t]*([iI][fF]|[eE][lL][sS][eE])"))
+
+((preproc_condition) @closer @aside
+  (#match? @closer "^#[ \\t]*([eE][lL][sS][eE]|[eE][nN][dD])"))
