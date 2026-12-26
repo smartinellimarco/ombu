@@ -31,20 +31,22 @@ enum Token {
 
 enum { MAX_HEREDOCS = 8, MAX_NAME = 100 };
 
-// What closes it, and how its lines are read.
+// What closes it, and how its lines are read. One of a `$(…)` in the lines of another is a level further in.
 typedef struct {
   bool is_raw;
   bool has_tabs;
+  uint8_t level;
   uint8_t length;
   char name[MAX_NAME];
 } Heredoc;
 
-// The heredocs whose lines are still to come, the first one first.
+// The heredocs whose lines are still to end, the first one first. `open` is how many are in theirs, one in another.
 typedef struct {
   bool in_backticks;
   bool has_tabs;
   // The `{` of a word of zsh that its `}` is still to close
   uint8_t braces;
+  uint8_t open;
   uint8_t count;
   Heredoc heredocs[MAX_HEREDOCS];
 } Scanner;
@@ -279,6 +281,20 @@ static bool arrow(Scanner *scanner, TSLexer *lexer) {
   return found(lexer, scanner->has_tabs ? HEREDOC_ARROW_DASH : HEREDOC_ARROW);
 }
 
+// The first one of a level.
+static Heredoc *heredoc_of(Scanner *scanner, int level) {
+  for (int i = 0; i < scanner->count; i++) {
+    if (scanner->heredocs[i].level == level) {
+      return &scanner->heredocs[i];
+    }
+  }
+
+  return NULL;
+}
+
+// The one whose lines begin at the next line end.
+static Heredoc *waiting(Scanner *scanner) { return heredoc_of(scanner, scanner->open); }
+
 // EOF, 'EOF', "EOF" and \EOF. With any quote its lines have no expansions.
 static bool heredoc_start(Scanner *scanner, TSLexer *lexer) {
   if (scanner->count == MAX_HEREDOCS) {
@@ -290,6 +306,7 @@ static bool heredoc_start(Scanner *scanner, TSLexer *lexer) {
 
   memset(heredoc, 0, sizeof(Heredoc));
   heredoc->has_tabs = scanner->has_tabs;
+  heredoc->level = scanner->open;
 
   while (!lexer->eof(lexer) && lexer->lookahead != '\n') {
     int32_t c = lexer->lookahead;
@@ -339,18 +356,20 @@ static bool closes(Heredoc *heredoc, TSLexer *lexer) {
   return lexer->eof(lexer) || is_in(lexer->lookahead, "\r\n)`");
 }
 
-static bool heredoc_end(Scanner *scanner, TSLexer *lexer) {
-  bool has_tabs = scanner->heredocs[0].has_tabs;
+static bool heredoc_end(Scanner *scanner, TSLexer *lexer, Heredoc *heredoc) {
+  bool has_tabs = heredoc->has_tabs;
+  Heredoc *end = &scanner->heredocs[scanner->count];
 
   lexer->mark_end(lexer);
+  memmove(heredoc, heredoc + 1, (size_t)(end - heredoc - 1) * sizeof(Heredoc));
   scanner->count--;
-  memmove(&scanner->heredocs[0], &scanner->heredocs[1], scanner->count * sizeof(Heredoc));
+  scanner->open--;
 
   return found(lexer, has_tabs ? HEREDOC_END_WITH_TABS : HEREDOC_END);
 }
 
 static bool heredoc_lines(Scanner *scanner, TSLexer *lexer) {
-  Heredoc *heredoc = &scanner->heredocs[0];
+  Heredoc *heredoc = heredoc_of(scanner, scanner->open - 1);
   bool has_text = false;
   bool is_start = lexer->get_column(lexer) == 0;
 
@@ -359,7 +378,7 @@ static bool heredoc_lines(Scanner *scanner, TSLexer *lexer) {
       lexer->mark_end(lexer);
 
       if (closes(heredoc, lexer)) {
-        return has_text ? found(lexer, HEREDOC_TEXT) : heredoc_end(scanner, lexer);
+        return has_text ? found(lexer, HEREDOC_TEXT) : heredoc_end(scanner, lexer, heredoc);
       }
 
       has_text |= lexer->get_column(lexer) > 0;
@@ -401,7 +420,7 @@ static bool heredoc_lines(Scanner *scanner, TSLexer *lexer) {
     return found(lexer, HEREDOC_TEXT);
   }
 
-  return heredoc_end(scanner, lexer);
+  return heredoc_end(scanner, lexer, heredoc);
 }
 
 static bool backtick(Scanner *scanner, TSLexer *lexer, const bool *valid) {
@@ -419,7 +438,7 @@ static bool backtick(Scanner *scanner, TSLexer *lexer, const bool *valid) {
 // The blanks before what comes next, and the lines when they end nothing.
 static bool blanks(Scanner *scanner, TSLexer *lexer, const bool *valid, bool *is_continued) {
   for (;;) {
-    if (lexer->lookahead == '\n' && (scanner->count > 0 || valid[NEWLINE])) {
+    if (lexer->lookahead == '\n' && (waiting(scanner) || valid[NEWLINE])) {
       return false;
     }
 
@@ -448,7 +467,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid) {
   bool is_found = false;
 
   if (!is_recovering) {
-    if (valid[HEREDOC_TEXT] && scanner->count > 0) {
+    if (valid[HEREDOC_TEXT] && scanner->open > 0) {
       return heredoc_lines(scanner, lexer);
     }
 
@@ -502,9 +521,10 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid) {
     return found(lexer, CONTINUED_END);
   }
 
-  if (lexer->lookahead == '\n' && scanner->count > 0 && valid[HEREDOC_BODY_START]) {
+  if (lexer->lookahead == '\n' && waiting(scanner) && valid[HEREDOC_BODY_START]) {
     skip(lexer);
     lexer->mark_end(lexer);
+    scanner->open++;
 
     return found(lexer, HEREDOC_BODY_START);
   }
@@ -568,6 +588,7 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
   buffer[size++] = (char)scanner->in_backticks;
   buffer[size++] = (char)scanner->has_tabs;
   buffer[size++] = (char)scanner->braces;
+  buffer[size++] = (char)scanner->open;
   buffer[size++] = (char)scanner->count;
 
   for (int i = 0; i < scanner->count; i++) {
@@ -575,6 +596,7 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
 
     buffer[size++] = (char)heredoc->is_raw;
     buffer[size++] = (char)heredoc->has_tabs;
+    buffer[size++] = (char)heredoc->level;
     buffer[size++] = (char)heredoc->length;
     memcpy(&buffer[size], heredoc->name, heredoc->length);
     size += heredoc->length;
@@ -595,6 +617,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->in_backticks = buffer[size++];
   scanner->has_tabs = buffer[size++];
   scanner->braces = (uint8_t)buffer[size++];
+  scanner->open = (uint8_t)buffer[size++];
   scanner->count = (uint8_t)buffer[size++];
 
   for (int i = 0; i < scanner->count; i++) {
@@ -602,6 +625,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
 
     heredoc->is_raw = buffer[size++];
     heredoc->has_tabs = buffer[size++];
+    heredoc->level = (uint8_t)buffer[size++];
     heredoc->length = (uint8_t)buffer[size++];
     memcpy(heredoc->name, &buffer[size], heredoc->length);
     size += heredoc->length;
