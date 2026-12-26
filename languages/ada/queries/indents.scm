@@ -20,7 +20,6 @@
   (formal_object_declaration)
   (formal_package_declaration)
   (full_type_declaration)
-  (function_specification)
   (generic_instantiation)
   (generic_renaming_declaration)
   (goto_statement)
@@ -33,7 +32,6 @@
   (private_extension_declaration)
   (private_type_declaration)
   (procedure_call_statement)
-  (procedure_specification)
   (raise_expression)
   (raise_statement)
   (simple_return_statement)
@@ -41,6 +39,23 @@
   (use_clause)
   (with_clause)
 ] @align @anchor
+  (#offset! @anchor 0 2 0 2))
+
+; function A
+;   (B : C)
+;   return D
+; is
+((function_specification
+  "function" @anchor
+  [
+    (formal_part)
+    (result_profile)
+  ] @align)
+  (#offset! @anchor 0 2 0 2))
+
+((procedure_specification
+  "procedure" @anchor
+  (formal_part) @align)
   (#offset! @anchor 0 2 0 2))
 
 ([
@@ -274,9 +289,65 @@
     "record"
     "select"
     "task"
+  ] @opener) @indent @extend
+
+(ERROR
+  [
     (function_specification)
     (procedure_specification)
-  ] @opener) @indent @extend
+  ] @opener
+  .
+  "is") @indent @extend
+
+((procedure_specification
+  "procedure" @anchor
+  .
+  (_) @align @extend .)
+  (#offset! @anchor 0 2 0 2))
+
+; function A return B with
+;   Pre => C
+((ERROR
+  [
+    "subtype"
+    "type"
+    (function_specification)
+    (procedure_specification)
+  ] @anchor
+  "with" @align @extend .)
+  (#same-line? @anchor @align)
+  (#offset! @anchor 0 2 0 2))
+
+; function A (B : C)
+;             return D
+(ERROR
+  "function" @_before
+  .
+  (_) @_name
+  .
+  (formal_part
+    .
+    "("
+    .
+    (_) @anchor) @align @extend .)
+
+(ERROR
+  [
+    "do"
+    "generic"
+  ] @indent @extend)
+
+(generic_formal_part) @extend
+
+; raise A with
+;   "b"
+((ERROR
+  "raise" @anchor
+  .
+  (_)
+  .
+  "with" @align @extend .)
+  (#offset! @anchor 0 2 0 2))
 
 (ERROR
   "procedure" @opener

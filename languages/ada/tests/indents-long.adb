@@ -7,7 +7,6 @@ package body Files is
    function Image
      (This : State;
       That : Integer)
-                     ^ 5 eof
       return String
    is
      ^ 6 eof
@@ -73,7 +72,6 @@ package body Files is
                     "a",
                  when Two => "b");
       raise Program_Error with
-                              ^ 6 eof
         "no";
    exception
       when E : others =>
