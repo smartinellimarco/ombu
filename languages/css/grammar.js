@@ -239,6 +239,12 @@ module.exports = grammar(upstream, {
 
     escape_sequence: _ => token(seq("\\", choice(/[0-9a-fA-F]{1,6}\s?/, /[^0-9a-fA-F\r\n]/, /\r?\n/))),
 
+    // #\31 0, #a\:b
+    id_selector: ($, original) =>
+      choice(original, seq(optional($._selector), "#", alias($._name_with_escapes, $.id_name))),
+    _name_with_escapes: _ =>
+      /[a-zA-Z0-9-_\u{A0}-\u{10FFFF}]*(\\([0-9a-fA-F]{1,6}\s?|[^0-9a-fA-F\r\n])[a-zA-Z0-9-_\u{A0}-\u{10FFFF}]*)+/u,
+
     // A `:` with a blank after it divides, and `hover:underline` is one word
     plain_value: _ =>
       token(

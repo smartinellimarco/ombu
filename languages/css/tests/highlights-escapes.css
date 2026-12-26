@@ -1,0 +1,9 @@
+#\31\32 3, .\@a\:b, #a\/b { color: red }
+ ^^^^^^^^ @label
+            ^^ @constant.character.escape
+              ^ @label
+               ^^ @constant.character.escape
+                 ^ @label
+                     ^^^^ @label
+                            ^^^^^ @variable.other.member
+                                   ^^^ @constant.builtin
