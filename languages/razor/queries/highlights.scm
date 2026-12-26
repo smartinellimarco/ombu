@@ -95,3 +95,12 @@
   (self_closing_tag
     "<" @punctuation.bracket)
 ]
+
+; @true
+((razor_implicit_expression
+  (identifier) @constant.builtin.boolean)
+  (#any-of? @constant.builtin.boolean "false" "true"))
+
+((razor_implicit_expression
+  (identifier) @constant.builtin)
+  (#eq? @constant.builtin "null"))

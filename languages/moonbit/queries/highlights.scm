@@ -391,3 +391,8 @@
   (#match? @comment.line.documentation "^///"))
 
 (block_comment) @comment.block
+
+; #a(b=true)
+((attribute_expression
+  (lowercase_identifier) @constant.builtin.boolean)
+  (#any-of? @constant.builtin.boolean "false" "true"))
