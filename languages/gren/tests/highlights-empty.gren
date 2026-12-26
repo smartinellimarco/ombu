@@ -1,0 +1,18 @@
+run : {} -> Int
+^^^ @function
+    ^ @operator
+         ^^ @operator
+            ^^^ @type.builtin
+run {} =
+^^^ @function
+       ^ @operator
+    when read {} is
+    ^^^^ @keyword.control.conditional
+         ^^^^ @function
+                 ^^ @keyword.control.conditional
+        {} -> map (\{} -> 1) {}
+           ^^ @operator
+              ^^^ @function
+                   ^ @operator
+                       ^^ @operator
+                          ^ @constant.numeric
