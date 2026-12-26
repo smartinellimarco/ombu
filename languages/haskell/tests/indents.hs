@@ -12,16 +12,14 @@ import Data.List
 
 data Config region
   = Config
-          ^ 0 eof
+          ^ 2 eof
       { cfgDebug :: !Bool,
         cfgRegion :: !region
       }
   | Other Int
-             ^ 0 eof
   deriving (Eq, Show)
 
 data Mode = Mode
-                ^ 0 eof
   { a :: Int,
     b :: Int
   }
@@ -51,7 +49,6 @@ run path = do
       pure ()
              ^ 4
   if x
-      ^ 2 eof
     then y
     else do
       z

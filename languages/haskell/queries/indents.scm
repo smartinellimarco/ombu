@@ -460,3 +460,24 @@
     "where"
     "|"
   ] @indent @extend)
+
+; data A = B
+;   deriving C
+((declarations
+  (data_type) @extend)
+  (#not-match? @extend "\\bderiving\\b"))
+
+((declarations
+  (newtype) @extend)
+  (#not-match? @extend "\\bderiving\\b"))
+
+(let
+  "let" @extend .)
+
+(ERROR
+  "let" @indent @extend .)
+
+(ERROR
+  "if" @opener
+  .
+  (_) .) @indent @extend
