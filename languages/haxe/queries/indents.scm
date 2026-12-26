@@ -73,6 +73,13 @@
   ] @indent @extend .)
 
 (ERROR
+  (parameters) @opener
+  .
+  ":"
+  .
+  (identifier) .) @indent @extend
+
+(ERROR
   [
     "="
     "=>"

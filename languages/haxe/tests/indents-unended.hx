@@ -17,3 +17,14 @@ class A {
 			&& d;
 	}
 }
+
+class K {
+	static public inline function b(c:D):E
+		return c.f();
+
+	function g(h:Array<D>):Array<E>
+		return h;
+
+	function i()
+		j();
+}
