@@ -29,8 +29,28 @@
   (field
     (field_name) @variable.parameter))
 
-(line
-  "|" @punctuation.special)
+; -a, --long=argument
+(option
+  (name) @variable.parameter)
+
+(option
+  "=" @operator)
+
+(option
+  (argument) @markup.italic)
+
+(option_group
+  "," @punctuation.delimiter)
+
+; Tables
+[
+  "|"
+  "border"
+] @punctuation.special
+
+(header
+  (row
+    (cell) @markup.heading))
 
 ; Text
 (emphasis) @markup.italic

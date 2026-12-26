@@ -1,0 +1,1335 @@
+diff --git a/src/tree_sitter_rst/chars.c b/src/tree_sitter_rst/chars.c
+index c5a7e99..7cf7da4 100644
+--- a/src/tree_sitter_rst/chars.c
++++ b/src/tree_sitter_rst/chars.c
+@@ -328,3 +328,29 @@ static bool is_invalid_uri_char(int32_t c)
+       return false;
+   }
+ }
++
++/// The indent of what goes with the current line is the one of the next line that isn't blank.
++///
++/// Returns whether the next line is blank.
++static bool push_indent_of_next_line(RSTScanner* scanner)
++{
++  // The blanks before the text aren't an indent.
++  get_indent_level(scanner);
++  scanner->lexer->mark_end(scanner->lexer);
++
++  while (!is_newline(scanner->lookahead)) {
++    scanner->advance(scanner);
++  }
++  scanner->advance(scanner);
++
++  int indent = get_indent_level(scanner);
++  bool is_blank_line = is_newline(scanner->lookahead);
++
++  while (is_newline(scanner->lookahead) && scanner->lookahead != CHAR_EOF) {
++    scanner->advance(scanner);
++    indent = get_indent_level(scanner);
++  }
++
++  scanner->push(scanner, indent > scanner->back(scanner) ? indent : scanner->back(scanner) + 1);
++  return is_blank_line;
++}
+diff --git a/src/tree_sitter_rst/chars.h b/src/tree_sitter_rst/chars.h
+index 3664c7a..5e41b6b 100644
+--- a/src/tree_sitter_rst/chars.h
++++ b/src/tree_sitter_rst/chars.h
+@@ -19,6 +19,9 @@
+ // number of spaces to expand a tab to
+ #define TAB_STOP 8
+ 
++// The indent of what ends at the next line
++#define RST_NO_INDENT (1 << 20)
++
+ static bool is_newline(int32_t c);
+ static bool is_space(int32_t c);
+ static bool is_number(int32_t c);
+@@ -51,5 +54,6 @@ static bool is_invalid_uri_char(int32_t c);
+ static bool is_attribution_mark(int32_t c);
+ 
+ static int get_indent_level(RSTScanner* scanner);
++static bool push_indent_of_next_line(RSTScanner* scanner);
+ 
+ #endif /* ifndef TREE_SITTER_RST_CHARS_H_ */
+diff --git a/src/tree_sitter_rst/options.c b/src/tree_sitter_rst/options.c
+new file mode 100644
+index 0000000..b9cd84d
+--- /dev/null
++++ b/src/tree_sitter_rst/options.c
+@@ -0,0 +1,180 @@
++#include "chars.h"
++#include "scanner.h"
++#include "tokens.h"
++
++// Option lists: `-a`, `-b file`, `--long=file, /V`
++// https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#option-lists
++
++static bool is_option_char(int32_t c)
++{
++  return c < 0x80 && (is_alphanumeric(c) || c == '-' || c == '_');
++}
++
++/// The signs an option starts with: how many, or 0 when none does.
++static int read_option_signs(TSLexer* lexer)
++{
++  int32_t sign = lexer->lookahead;
++  int signs = 0;
++
++  if (sign != '-' && sign != '+' && sign != '/') {
++    return 0;
++  }
++  while (lexer->lookahead == sign && signs < 3) {
++    signs++;
++    lexer->advance(lexer, false);
++  }
++
++  return signs == 1 || (signs == 2 && sign == '-') ? signs : 0;
++}
++
++/// The name after the signs: a letter, or a word when it is a long one.
++static bool read_option_name(TSLexer* lexer, bool is_long)
++{
++  if (!is_option_char(lexer->lookahead) || lexer->lookahead == '-' || lexer->lookahead == '_') {
++    return false;
++  }
++
++  lexer->advance(lexer, false);
++  while (is_long && is_option_char(lexer->lookahead)) {
++    lexer->advance(lexer, false);
++  }
++  return true;
++}
++
++/// `file` or `<a file>`
++static bool read_option_argument(TSLexer* lexer)
++{
++  if (lexer->lookahead == '<') {
++    while (lexer->lookahead != '>' && !is_newline(lexer->lookahead)) {
++      lexer->advance(lexer, false);
++    }
++    if (lexer->lookahead != '>') {
++      return false;
++    }
++    lexer->advance(lexer, false);
++    return true;
++  }
++  if (!is_abc(lexer->lookahead)) {
++    return false;
++  }
++  while (is_option_char(lexer->lookahead)) {
++    lexer->advance(lexer, false);
++  }
++  return true;
++}
++
++/// Whether what comes after an option group is what it does: after two blanks, or below and further in.
++static bool has_description(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++
++  skip_blanks(lexer);
++  if (!is_newline(lexer->lookahead)) {
++    return true;
++  }
++  while (is_space(lexer->lookahead) && !lexer->eof(lexer)) {
++    lexer->advance(lexer, false);
++  }
++  return !lexer->eof(lexer) && (int)lexer->get_column(lexer) > scanner->back(scanner);
++}
++
++/// The first option of a group, after its signs, when all of the group is one.
++static bool parse_first_option(RSTScanner* scanner, int32_t sign, int signs)
++{
++  TSLexer* lexer = scanner->lexer;
++  bool is_first = true;
++
++  while (true) {
++    bool is_long = signs == 2 || sign == '/';
++
++    if (!read_option_name(lexer, is_long)) {
++      return false;
++    }
++    if (is_first) {
++      lexer->mark_end(lexer);
++      is_first = false;
++    }
++
++    bool is_after_blank = lexer->lookahead == ' ';
++
++    if (is_after_blank || (is_long && lexer->lookahead == '=')) {
++      lexer->advance(lexer, false);
++    }
++    if (is_after_blank && is_space(lexer->lookahead)) {
++      break;
++    }
++    if (lexer->lookahead != ',' && !is_newline(lexer->lookahead)) {
++      if (!read_option_argument(lexer)) {
++        return false;
++      }
++      if (lexer->lookahead == ' ') {
++        lexer->advance(lexer, false);
++        if (!is_space(lexer->lookahead)) {
++          return false;
++        }
++        break;
++      }
++    }
++    if (is_newline(lexer->lookahead)) {
++      break;
++    }
++    if (lexer->lookahead != ',') {
++      return false;
++    }
++
++    lexer->advance(lexer, false);
++    skip_blanks(lexer);
++    sign = lexer->lookahead;
++    signs = read_option_signs(lexer);
++    if (!signs) {
++      return false;
++    }
++  }
++
++  lexer->result_symbol = T_OPTION_NAME;
++  return has_description(scanner);
++}
++
++/// An option after a `,`
++static bool parse_next_option(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++
++  while (is_blank(lexer->lookahead)) {
++    lexer->advance(lexer, true);
++  }
++
++  int32_t sign = lexer->lookahead;
++  int signs = read_option_signs(lexer);
++
++  if (!signs || !read_option_name(lexer, signs == 2 || sign == '/')) {
++    return false;
++  }
++
++  lexer->mark_end(lexer);
++  lexer->result_symbol = T_OPTION_NAME;
++  return true;
++}
++
++/// What comes after the name of an option: its argument, or the end of the group.
++static bool parse_after_option(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++
++  lexer->mark_end(lexer);
++  if (lexer->lookahead == ' ') {
++    scanner->skip(scanner);
++  }
++
++  if (is_space(lexer->lookahead) && scanner->valid_symbols[T_OPTION_GROUP_END]) {
++    push_indent_of_next_line(scanner);
++    lexer->result_symbol = T_OPTION_GROUP_END;
++    return true;
++  }
++  if (scanner->valid_symbols[T_OPTION_ARGUMENT] && read_option_argument(lexer)) {
++    lexer->mark_end(lexer);
++    lexer->result_symbol = T_OPTION_ARGUMENT;
++    return true;
++  }
++  return false;
++}
+diff --git a/src/tree_sitter_rst/parser.c b/src/tree_sitter_rst/parser.c
+index 3d5ba0d..a7c7e49 100644
+--- a/src/tree_sitter_rst/parser.c
++++ b/src/tree_sitter_rst/parser.c
+@@ -8,6 +8,10 @@ static bool parse_indent(RSTScanner* scanner)
+ {
+   const bool* valid_symbols = scanner->valid_symbols;
+   TSLexer* lexer = scanner->lexer;
++  bool is_after_table = scanner->table.has_ended;
++  int width = (int)lexer->get_column(lexer) - scanner->back(scanner);
++
++  scanner->table.has_ended = false;
+ 
+   lexer->mark_end(lexer);
+ 
+@@ -49,7 +53,7 @@ static bool parse_indent(RSTScanner* scanner)
+       return true;
+     }
+ 
+-    if ((newlines > 1 || scanner->lookahead == CHAR_EOF) && valid_symbols[T_BLANKLINE]) {
++    if ((newlines > 1 || is_after_table || scanner->lookahead == CHAR_EOF) && valid_symbols[T_BLANKLINE]) {
+       lexer->result_symbol = T_BLANKLINE;
+       return true;
+     }
+@@ -61,6 +65,7 @@ static bool parse_indent(RSTScanner* scanner)
+     }
+ 
+     if (valid_symbols[T_NEWLINE]) {
++      scanner->width = width;
+       lexer->result_symbol = T_NEWLINE;
+       return true;
+     }
+@@ -74,10 +79,7 @@ static bool parse_overline(RSTScanner* scanner)
+   TSLexer* lexer = scanner->lexer;
+   int32_t adornment = scanner->lookahead;
+ 
+-  if (!is_adornment_char(scanner->lookahead)
+-      || (!valid_symbols[T_OVERLINE] && !valid_symbols[T_TRANSITION])) {
+-    return false;
+-  }
++  int left = (int)lexer->get_column(lexer);
+ 
+   scanner->advance(scanner);
+   lexer->mark_end(lexer);
+@@ -85,6 +87,10 @@ static bool parse_overline(RSTScanner* scanner)
+ 
+   while (true) {
+     if (scanner->lookahead != adornment) {
++      if (valid_symbols[T_TABLE_TOP] && adornment == '+' && overline_length == 1 && scanner->lookahead == '-') {
++        return parse_grid_table_top(scanner) || parse_text(scanner, false);
++      }
++
+       bool ok = fallback_adornment(scanner, adornment, overline_length);
+       if (ok) {
+         return true;
+@@ -106,7 +112,11 @@ static bool parse_overline(RSTScanner* scanner)
+     scanner->advance(scanner);
+   }
+ 
+-  if (!is_newline(scanner->lookahead)) {
++  if (valid_symbols[T_TABLE_TOP] && adornment == '=' && scanner->lookahead == '=') {
++    return parse_simple_table_top(scanner, (int)lexer->get_column(lexer) - left) || parse_text(scanner, false);
++  }
++
++  if (!is_newline(scanner->lookahead) || (!valid_symbols[T_OVERLINE] && !valid_symbols[T_TRANSITION])) {
+     return parse_text(scanner, false);
+   }
+ 
+@@ -154,7 +164,7 @@ static bool parse_overline(RSTScanner* scanner)
+   }
+ 
+   // The overline_length and the underline_length length must match
+-  if (overline_length >= 1 && overline_length == underline_length) {
++  if (overline_length >= 1 && overline_length == underline_length && valid_symbols[T_OVERLINE]) {
+     lexer->result_symbol = T_OVERLINE;
+     return true;
+   }
+@@ -162,7 +172,8 @@ static bool parse_overline(RSTScanner* scanner)
+   return parse_text(scanner, false);
+ }
+ 
+-static bool parse_underline(RSTScanner* scanner)
++/// The line above is `width` long, and what is shorter than it is an underline only from 4 signs on.
++static bool parse_underline(RSTScanner* scanner, int width)
+ {
+   const bool* valid_symbols = scanner->valid_symbols;
+   TSLexer* lexer = scanner->lexer;
+@@ -210,6 +221,12 @@ static bool parse_underline(RSTScanner* scanner)
+     return true;
+   }
+ 
++  if (underline_length < 4 && underline_length < width) {
++    bool is_mark = adornment == ':' && underline_length == 2;
++
++    return (is_mark && parse_innner_literal_block_mark(scanner)) || parse_text(scanner, false);
++  }
++
+   if (underline_length >= 1 && valid_symbols[T_UNDERLINE]) {
+     lexer->result_symbol = T_UNDERLINE;
+     return true;
+@@ -225,6 +242,18 @@ static bool fallback_adornment(RSTScanner* scanner, int32_t adornment, int adorn
+ {
+   const bool* valid_symbols = scanner->valid_symbols;
+   TSLexer* lexer = scanner->lexer;
++  bool is_option = adornment == '-' ? adornment_length <= 2 : adornment_length == 1 && (adornment == '+' || adornment == '/');
++
++  if (is_option && !is_space(scanner->lookahead) && valid_symbols[T_OPTION_NAME]) {
++    return parse_first_option(scanner, adornment, adornment_length) || parse_text(scanner, false);
++  }
++
++  if (adornment == '-'
++      && (adornment_length == 2 || adornment_length == 3)
++      && is_space(scanner->lookahead)
++      && valid_symbols[T_ATTRIBUTION_MARK]) {
++    return parse_inner_list_element(scanner, adornment_length, T_ATTRIBUTION_MARK);
++  }
+ 
+   if (adornment_length == 1) {
+     if (is_space(scanner->lookahead)) {
+@@ -446,6 +475,22 @@ static bool parse_explict_markup_start(RSTScanner* scanner)
+   return false;
+ }
+ 
++/// Whether a line starts as an item of a numbered list does.
++static bool is_enumerator(RSTScanner* scanner)
++{
++  if (scanner->lookahead == '(') {
++    scanner->advance(scanner);
++  }
++  while (is_alphanumeric(scanner->lookahead) || scanner->lookahead == '#') {
++    scanner->advance(scanner);
++  }
++  if (scanner->lookahead != '.' && scanner->lookahead != ')') {
++    return false;
++  }
++  scanner->advance(scanner);
++  return is_space(scanner->lookahead);
++}
++
+ static bool parse_inner_list_element(RSTScanner* scanner, int consumed_chars, enum TokenType token_type)
+ {
+   const bool* valid_symbols = scanner->valid_symbols;
+@@ -479,12 +524,30 @@ static bool parse_inner_list_element(RSTScanner* scanner, int consumed_chars, en
+         return true;
+       }
+     } else if (token_type == T_EXPLICIT_MARKUP_START) {
++      bool is_target = scanner->lookahead == '_';
++      bool is_note = scanner->lookahead == '[';
++
+       // Go to the next line.
+       while (!is_newline(scanner->lookahead)) {
+         scanner->advance(scanner);
+       }
+       scanner->advance(scanner);
+ 
++      // A target ends at a blank line.
++      if (is_target) {
++        indent = get_indent_level(scanner);
++        bool goes_on = !is_newline(scanner->lookahead) && indent > scanner->back(scanner);
++
++        scanner->push(scanner, goes_on ? indent : RST_NO_INDENT);
++        return true;
++      }
++
++      // What a directive or a comment has inside is text, and all that is further in is in it.
++      if (!is_note) {
++        scanner->push(scanner, scanner->back(scanner) + 1);
++        return true;
++      }
++
+       // The first non-empty line after the marker
+       // determines the indentation of the body.
+       while (true) {
+@@ -498,36 +561,16 @@ static bool parse_inner_list_element(RSTScanner* scanner, int consumed_chars, en
+         indent = scanner->back(scanner) + 1;
+       }
+     } else if (token_type == T_NUMERIC_BULLET) {
+-      // Check if the next line is an underline.
+-      // In that case, the list item is just a normal text from a title,
+-      // the underline must be at least as long as the title
+-      // https://github.com/stsewd/tree-sitter-rst/issues/30.
+-
+-      // Go to the next line.
+-      consumed_chars = indent;
++      // What goes on right below, no further in, is the same paragraph or the underline of a title, unless it is
++      // another item.
+       while (!is_newline(scanner->lookahead)) {
+-        consumed_chars++;
+         scanner->advance(scanner);
+       }
+       scanner->advance(scanner);
+ 
+-      // Check if that line is a valid underline.
+-      int32_t adornment = scanner->lookahead;
+-      int adornment_length = 0;
+-      if (is_adornment_char(adornment)) {
+-        while (true) {
+-          if (is_newline(scanner->lookahead)) {
+-            break;
+-          }
+-          if (scanner->lookahead != adornment) {
+-            adornment_length = -1;
+-            break;
+-          }
+-          adornment_length++;
+-          scanner->advance(scanner);
+-        }
+-      }
+-      if (adornment_length > 0 && adornment_length >= consumed_chars) {
++      if (get_indent_level(scanner) == scanner->back(scanner)
++          && !is_newline(scanner->lookahead)
++          && !is_enumerator(scanner)) {
+         return parse_text(scanner, false);
+       }
+     }
+@@ -597,12 +640,46 @@ static bool parse_inner_field_mark(RSTScanner* scanner)
+   return false;
+ }
+ 
++/// The body of a field is what is further in than its name. The options of a directive end at a blank line, whatever is
++/// below.
++static void parse_field_body_indent(RSTScanner* scanner)
++{
++  const bool is_setting = scanner->valid_symbols[T_SETTING_MARK_END];
++  bool is_last = push_indent_of_next_line(scanner) || scanner->lookahead == ':';
++
++  if (is_setting && is_last) {
++    scanner->pop(scanner);
++    scanner->push(scanner, RST_NO_INDENT);
++  }
++  scanner->lexer->result_symbol = is_setting ? T_SETTING_MARK_END : T_FIELD_MARK_END;
++}
++
++/// The mark of a classifier, ` : `, which is one only when a definition comes below.
++static bool parse_classifier_mark(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++
++  scanner->advance(scanner);
++  lexer->mark_end(lexer);
++  if (!is_blank(scanner->lookahead)) {
++    return false;
++  }
++
++  while (!is_newline(scanner->lookahead)) {
++    scanner->advance(scanner);
++  }
++  scanner->advance(scanner);
++
++  lexer->result_symbol = T_CLASSIFIER_MARK;
++  return get_indent_level(scanner) > scanner->back(scanner) && !is_newline(scanner->lookahead);
++}
++
+ static bool parse_field_mark_end(RSTScanner* scanner)
+ {
+   const bool* valid_symbols = scanner->valid_symbols;
+   TSLexer* lexer = scanner->lexer;
+ 
+-  if (scanner->lookahead != ':' || !valid_symbols[T_FIELD_MARK_END]) {
++  if (scanner->lookahead != ':' || !(valid_symbols[T_FIELD_MARK_END] || valid_symbols[T_SETTING_MARK_END])) {
+     return false;
+   }
+ 
+@@ -610,31 +687,7 @@ static bool parse_field_mark_end(RSTScanner* scanner)
+   lexer->mark_end(lexer);
+ 
+   if (is_space(scanner->lookahead)) {
+-    // Consume all whitespaces.
+-    get_indent_level(scanner);
+-    // Go to the next line.
+-    while (!is_newline(scanner->lookahead)) {
+-      scanner->advance(scanner);
+-    }
+-    scanner->advance(scanner);
+-
+-    // The first non-empty line after the field name marker
+-    // determines the indentation of the field body.
+-    int indent = 0;
+-    while (true) {
+-      indent = get_indent_level(scanner);
+-      if (!is_newline(scanner->lookahead) || scanner->lookahead == CHAR_EOF) {
+-        break;
+-      }
+-      scanner->advance(scanner);
+-    }
+-    if (indent > scanner->back(scanner)) {
+-      scanner->push(scanner, indent);
+-    } else {
+-      scanner->push(scanner, scanner->back(scanner) + 1);
+-    }
+-
+-    lexer->result_symbol = T_FIELD_MARK_END;
++    parse_field_body_indent(scanner);
+     return true;
+   }
+ 
+@@ -905,6 +958,7 @@ static bool parse_substitution_mark(RSTScanner* scanner)
+ static bool parse_literal_block_mark(RSTScanner* scanner)
+ {
+   const bool* valid_symbols = scanner->valid_symbols;
++  TSLexer* lexer = scanner->lexer;
+ 
+   if (scanner->lookahead != ':'
+       || !(valid_symbols[T_LITERAL_INDENTED_BLOCK_MARK] || valid_symbols[T_LITERAL_QUOTED_BLOCK_MARK])) {
+@@ -912,17 +966,17 @@ static bool parse_literal_block_mark(RSTScanner* scanner)
+   }
+ 
+   scanner->advance(scanner);
++  lexer->mark_end(lexer);
+ 
+   if (scanner->lookahead != ':') {
+-    if (valid_symbols[T_ROLE_NAME_PREFIX] || valid_symbols[T_ROLE_NAME_SUFFIX]) {
+-      return parse_inner_role(scanner);
+-    }
+-    return false;
++    bool is_role = valid_symbols[T_ROLE_NAME_PREFIX] || valid_symbols[T_ROLE_NAME_SUFFIX];
++
++    return (is_role && parse_inner_role(scanner)) || parse_text(scanner, false);
+   }
+ 
+   scanner->advance(scanner);
+ 
+-  return parse_innner_literal_block_mark(scanner);
++  return parse_innner_literal_block_mark(scanner) || parse_text(scanner, false);
+ }
+ 
+ static bool parse_innner_literal_block_mark(RSTScanner* scanner)
+@@ -1183,7 +1237,7 @@ static bool parse_inner_inline_markup(RSTScanner* scanner, unsigned type)
+       is_escaped = true;
+       scanner->advance(scanner);
+       if (is_newline(scanner->lookahead)) {
+-        break;
++        continue;
+       }
+     } else {
+       is_escaped = false;
+@@ -1453,33 +1507,8 @@ static bool parse_role(RSTScanner* scanner)
+   // Mark the end of the word before going deeper.
+   lexer->mark_end(lexer);
+ 
+-  if (is_space(scanner->lookahead) && valid_symbols[T_FIELD_MARK_END]) {
+-    // Consume all whitespaces.
+-    get_indent_level(scanner);
+-    lexer->mark_end(lexer);
+-    // Go to the next line
+-    while (!is_newline(scanner->lookahead)) {
+-      scanner->advance(scanner);
+-    }
+-    scanner->advance(scanner);
+-
+-    // The first non-empty line after the field name marker
+-    // determines the indentation of the field body.
+-    int indent = 0;
+-    while (true) {
+-      indent = get_indent_level(scanner);
+-      if (!is_newline(scanner->lookahead) || scanner->lookahead == CHAR_EOF) {
+-        break;
+-      }
+-      scanner->advance(scanner);
+-    }
+-    if (indent > scanner->back(scanner)) {
+-      scanner->push(scanner, indent);
+-    } else {
+-      scanner->push(scanner, scanner->back(scanner) + 1);
+-    }
+-
+-    lexer->result_symbol = T_FIELD_MARK_END;
++  if (is_space(scanner->lookahead) && (valid_symbols[T_FIELD_MARK_END] || valid_symbols[T_SETTING_MARK_END])) {
++    parse_field_body_indent(scanner);
+     return true;
+   }
+ 
+@@ -1493,6 +1522,38 @@ static bool parse_role(RSTScanner* scanner)
+   return parse_text(scanner, false);
+ }
+ 
++/// Whether the text after a role gets to its closing sign.
++static bool is_interpreted_text(RSTScanner* scanner)
++{
++  scanner->advance(scanner);
++  if (is_space(scanner->lookahead)) {
++    return false;
++  }
++
++  while (scanner->lookahead != CHAR_EOF) {
++    if (is_newline(scanner->lookahead)) {
++      scanner->advance(scanner);
++      if (get_indent_level(scanner) != scanner->back(scanner) || is_newline(scanner->lookahead)) {
++        return false;
++      }
++    }
++
++    int32_t c = scanner->lookahead;
++    bool is_after_space = is_space(scanner->previous);
++
++    scanner->advance(scanner);
++    if (c == '\\') {
++      if (!is_newline(scanner->lookahead)) {
++        scanner->advance(scanner);
++      }
++    } else if (c == '`' && !is_after_space && (is_space(scanner->lookahead) || is_end_char(scanner->lookahead))) {
++      return true;
++    }
++  }
++
++  return false;
++}
++
+ static bool parse_inner_role(RSTScanner* scanner)
+ {
+   const bool* valid_symbols = scanner->valid_symbols;
+@@ -1509,6 +1570,9 @@ static bool parse_inner_role(RSTScanner* scanner)
+   if (ok) {
+     if (scanner->lookahead == '`' && valid_symbols[T_ROLE_NAME_PREFIX]) {
+       lexer->mark_end(lexer);
++      if (!is_interpreted_text(scanner)) {
++        return false;
++      }
+       lexer->result_symbol = T_ROLE_NAME_PREFIX;
+       return true;
+     }
+diff --git a/src/tree_sitter_rst/parser.h b/src/tree_sitter_rst/parser.h
+index 655626f..46aa82e 100644
+--- a/src/tree_sitter_rst/parser.h
++++ b/src/tree_sitter_rst/parser.h
+@@ -17,7 +17,7 @@
+ 
+ static bool parse_indent(RSTScanner* scanner);
+ static bool parse_overline(RSTScanner* scanner);
+-static bool parse_underline(RSTScanner* scanner);
++static bool parse_underline(RSTScanner* scanner, int width);
+ static bool fallback_adornment(RSTScanner* scanner, int32_t adornment, int adornment_length);
+ 
+ static bool parse_char_bullet(RSTScanner* scanner);
+diff --git a/src/tree_sitter_rst/scanner.c b/src/tree_sitter_rst/scanner.c
+index 0a21045..a41bd3f 100644
+--- a/src/tree_sitter_rst/scanner.c
++++ b/src/tree_sitter_rst/scanner.c
+@@ -4,6 +4,8 @@
+ #include <string.h>
+ 
+ #include "chars.c"
++#include "tables.c"
++#include "options.c"
+ #include "parser.c"
+ #include "tokens.h"
+ 
+@@ -19,6 +21,8 @@ static RSTScanner* new_rst_scanner()
+ 
+   scanner->indent_stack = malloc(sizeof(int) * RST_SCANNER_STACK_MAX_CAPACITY);
+   scanner->length = 0;
++  scanner->width = 0;
++  memset(&scanner->table, 0, sizeof(RSTTable));
+ 
+   scanner->push = rst_scanner_push;
+   scanner->pop = rst_scanner_pop;
+@@ -41,12 +45,19 @@ static void rst_scanner_advance(RSTScanner* scanner)
+ {
+   TSLexer* lexer = scanner->lexer;
+   scanner->previous = scanner->lookahead;
++  if (scanner->is_cell_end) {
++    return;
++  }
+   lexer->advance(lexer, false);
+   // Skip over the \r char in \r\n.
+   if (lexer->lookahead == CHAR_CARRIAGE_RETURN) {
+     lexer->advance(lexer, false);
+   }
+   scanner->lookahead = lexer->lookahead;
++  if (scanner->table.kind && is_at_cell_end(scanner)) {
++    scanner->is_cell_end = true;
++    scanner->lookahead = CHAR_EOF;
++  }
+ }
+ 
+ static void rst_scanner_skip(RSTScanner* scanner)
+@@ -83,21 +94,34 @@ static int rst_scanner_back(const RSTScanner* scanner)
+ 
+ static unsigned rst_scanner_serialize(RSTScanner* scanner, char* buffer)
+ {
+-  unsigned bytes = scanner->length * sizeof(int);
+-  if (bytes > TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
+-    bytes = TREE_SITTER_SERIALIZATION_BUFFER_SIZE;
++  unsigned stack = scanner->length * sizeof(int);
++  unsigned table = scanner->table.kind || scanner->table.has_ended ? sizeof(RSTTable) : 0;
++
++  if (stack + table == 0 && !scanner->width) {
++    return 0;
+   }
+-  memcpy(buffer, scanner->indent_stack, bytes);
+-  return bytes;
++
++  memcpy(buffer, &scanner->width, sizeof(int));
++  buffer[sizeof(int)] = table > 0;
++  memcpy(buffer + RST_STATE_HEAD, &scanner->table, table);
++  memcpy(buffer + RST_STATE_HEAD + table, scanner->indent_stack, stack);
++  return RST_STATE_HEAD + table + stack;
+ }
+ 
+ static void rst_scanner_deserialize(RSTScanner* scanner, const char* buffer, unsigned length)
+ {
++  scanner->length = 0;
++  scanner->width = 0;
++  memset(&scanner->table, 0, sizeof(RSTTable));
++
+   if (buffer != NULL && length > 0) {
+-    memcpy(scanner->indent_stack, buffer, length);
+-    scanner->length = length / sizeof(int);
+-  } else {
+-    scanner->length = 0;
++    unsigned table = buffer[sizeof(int)] ? sizeof(RSTTable) : 0;
++    unsigned stack = length - RST_STATE_HEAD - table;
++
++    memcpy(&scanner->width, buffer, sizeof(int));
++    memcpy(&scanner->table, buffer + RST_STATE_HEAD, table);
++    memcpy(scanner->indent_stack, buffer + RST_STATE_HEAD + table, stack);
++    scanner->length = stack / sizeof(int);
+   }
+ }
+ 
+@@ -107,25 +131,62 @@ static bool rst_scanner_scan(RSTScanner* scanner)
+   const bool* valid_symbols = scanner->valid_symbols;
+   int32_t current = lexer->lookahead;
+ 
++  int width = scanner->width;
++
++  scanner->width = 0;
++  scanner->is_cell_end = false;
++
+   // If all valid symbols are true, tree-sitter is in correction mode,
+   // we fallback to parse the content as a text node.
+   // TODO: We don't want to parse anything in this case,
+   // we should move the text node parsing to JS.
+   if (valid_symbols[T_INVALID_TOKEN]) {
++    memset(&scanner->table, 0, sizeof(RSTTable));
+     if (!is_space(current) && valid_symbols[T_TEXT]) {
+       return parse_text(scanner, true);
+     }
+     return false;
+   }
+ 
++  if (scanner->table.kind) {
++    if (parse_table(scanner)) {
++      return true;
++    }
++    if (is_space(current) || valid_symbols[T_TABLE_ROW_START]) {
++      return false;
++    }
++  }
++
++  if (valid_symbols[T_OPTION_GROUP_END] || valid_symbols[T_OPTION_ARGUMENT]) {
++    return parse_after_option(scanner);
++  }
++
++  if (valid_symbols[T_OPTION_NAME] && !valid_symbols[T_TEXT] && !valid_symbols[T_BLANKLINE]) {
++    return parse_next_option(scanner);
++  }
++
++  if (is_space(current) && valid_symbols[T_CLASSIFIER_MARK]) {
++    while (is_blank(scanner->lookahead)) {
++      scanner->skip(scanner);
++    }
++    if (scanner->lookahead == ':') {
++      return parse_classifier_mark(scanner);
++    }
++  }
++
+   if (is_adornment_char(current)
+       && (valid_symbols[T_OVERLINE] || valid_symbols[T_TRANSITION])) {
+     return parse_overline(scanner);
+   }
+ 
++  if ((valid_symbols[T_TABLE_TOP] && (current == '+' || current == '='))
++      || (valid_symbols[T_OPTION_NAME] && (current == '+' || current == '-' || current == '/'))) {
++    return parse_overline(scanner);
++  }
++
+   if (is_adornment_char(current)
+       && (valid_symbols[T_UNDERLINE] || valid_symbols[T_TRANSITION])) {
+-    return parse_underline(scanner);
++    return parse_underline(scanner, width);
+   }
+ 
+   if (is_adornment_char(current) && valid_symbols[T_QUOTED_LITERAL_BLOCK]) {
+@@ -204,7 +265,7 @@ static bool rst_scanner_scan(RSTScanner* scanner)
+     return parse_field_mark(scanner);
+   }
+ 
+-  if (current == ':' && valid_symbols[T_FIELD_MARK_END]) {
++  if (current == ':' && (valid_symbols[T_FIELD_MARK_END] || valid_symbols[T_SETTING_MARK_END])) {
+     return parse_field_mark_end(scanner);
+   }
+ 
+@@ -224,7 +285,7 @@ static bool rst_scanner_scan(RSTScanner* scanner)
+     return parse_text(scanner, true);
+   }
+ 
+-  if (is_space(current)) {
++  if (is_space(scanner->lookahead)) {
+     return parse_indent(scanner);
+   }
+ 
+diff --git a/src/tree_sitter_rst/scanner.h b/src/tree_sitter_rst/scanner.h
+index cf22fec..9235585 100644
+--- a/src/tree_sitter_rst/scanner.h
++++ b/src/tree_sitter_rst/scanner.h
+@@ -2,11 +2,37 @@
+ #define TREE_SITTER_RST_SCANNER_H
+ 
+ #define RST_SCANNER_STACK_MAX_CAPACITY 99
++#define RST_TABLE_MAX_EDGES 64
++#define RST_STATE_HEAD (sizeof(int) + 1)
+ 
+ #include <tree_sitter/parser.h>
+ 
+ typedef struct RSTScanner RSTScanner;
+ 
++/// The table the scanner is in.
++typedef struct {
++  // `+` for a grid, `=` for a simple table, and 0 out of tables.
++  char kind;
++  // The table has just ended, with a blank line below or without it.
++  bool has_ended;
++  // A simple table with no border below ends at a blank line.
++  bool is_open;
++  bool is_closed;
++  bool has_header;
++  // The line above is in a row.
++  bool is_row;
++  // The column it starts at.
++  uint16_t left;
++  // The columns its cells can start and end at, from its left.
++  uint8_t edges;
++  uint16_t edge[RST_TABLE_MAX_EDGES];
++  // The characters of this line that are in one of them.
++  uint8_t marks;
++  uint16_t mark[RST_TABLE_MAX_EDGES];
++  // The last mark of a simple table that has been passed.
++  uint8_t cell;
++} RSTTable;
++
+ /// Wrapper struct around ``TSLexer`` to track indentation levels.
+ ///
+ /// TODO: track consumed_chars?
+@@ -25,6 +51,12 @@ struct RSTScanner {
+   int* indent_stack;
+   unsigned length;
+ 
++  RSTTable table;
++  // How long the line that has just ended is.
++  int width;
++  // The inline markup of a cell can't go on.
++  bool is_cell_end;
++
+   void (*push)(RSTScanner* scanner, int value);
+   int (*pop)(RSTScanner* scanner);
+   int (*back)(const RSTScanner* scanner);
+diff --git a/src/tree_sitter_rst/tables.c b/src/tree_sitter_rst/tables.c
+new file mode 100644
+index 0000000..1417b52
+--- /dev/null
++++ b/src/tree_sitter_rst/tables.c
+@@ -0,0 +1,399 @@
++#include "chars.h"
++#include "scanner.h"
++#include "tokens.h"
++
++// Tables, by what the spec says of them:
++// https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#tables
++//
++// The top of a table says where its cells are. Each line of a row is looked at whole when it starts, to know where in it
++// its cells end, and the inline markup of a cell sees the end of the text there.
++
++/// How many columns a character takes at a column.
++static int rst_width(int32_t c, int column)
++{
++  if (c == CHAR_TAB) {
++    return TAB_STOP - column % TAB_STOP;
++  }
++  if ((c >= 0x300 && c <= 0x36F) || (c >= 0x200B && c <= 0x200F) || (c >= 0xFE00 && c <= 0xFE0F)) {
++    return 0;
++  }
++  if ((c >= 0x1100 && c <= 0x115F)
++      || (c >= 0x2E80 && c <= 0xA4CF && c != 0x303F)
++      || (c >= 0xAC00 && c <= 0xD7A3)
++      || (c >= 0xF900 && c <= 0xFAFF)
++      || (c >= 0xFE30 && c <= 0xFE6F)
++      || (c >= 0xFF00 && c <= 0xFF60)
++      || (c >= 0xFFE0 && c <= 0xFFE6)
++      || (c >= 0x1F300 && c <= 0x1F64F)
++      || (c >= 0x1F900 && c <= 0x1F9FF)
++      || (c >= 0x20000 && c <= 0x3FFFD)) {
++    return 2;
++  }
++  return 1;
++}
++
++static bool is_blank(int32_t c)
++{
++  return is_space(c) && !is_newline(c);
++}
++
++static void skip_blanks(TSLexer* lexer)
++{
++  while (is_blank(lexer->lookahead)) {
++    lexer->advance(lexer, false);
++  }
++}
++
++/// Goes to the next text, and says what column it is at.
++static int go_to_text(TSLexer* lexer, bool is_skipped, int* newlines)
++{
++  int column = (int)lexer->get_column(lexer);
++
++  while (is_space(lexer->lookahead) && !lexer->eof(lexer)) {
++    bool is_line_end = is_newline(lexer->lookahead);
++
++    *newlines += lexer->lookahead == CHAR_NEWLINE;
++    column = is_line_end ? 0 : column + rst_width(lexer->lookahead, column);
++    lexer->advance(lexer, is_skipped);
++  }
++
++  return column;
++}
++
++static bool table_has_edge(const RSTTable* table, int column)
++{
++  for (int i = 0; i < table->edges; i++) {
++    if (table->edge[i] == column) {
++      return true;
++    }
++  }
++  return false;
++}
++
++static void table_add_edge(RSTTable* table, int column)
++{
++  if (table->edges < RST_TABLE_MAX_EDGES && !table_has_edge(table, column)) {
++    table->edge[table->edges++] = (uint16_t)column;
++  }
++}
++
++static void table_add_mark(RSTTable* table, uint32_t column)
++{
++  if (table->marks < RST_TABLE_MAX_EDGES) {
++    table->mark[table->marks++] = (uint16_t)column;
++  }
++}
++
++/// `+---+---+`, with its first sign read.
++static bool parse_grid_table_top(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++  RSTTable table = { .kind = '+', .edges = 1 };
++  int column = 1;
++  int32_t previous = '+';
++
++  while (lexer->lookahead == '-' || lexer->lookahead == '+') {
++    if (lexer->lookahead == '+') {
++      table_add_edge(&table, column);
++    }
++    previous = lexer->lookahead;
++    column++;
++    lexer->advance(lexer, false);
++  }
++
++  table.left = (uint16_t)scanner->back(scanner);
++  lexer->mark_end(lexer);
++  skip_blanks(lexer);
++
++  if (previous != '+' || table.edges < 2 || !is_newline(lexer->lookahead)) {
++    return false;
++  }
++
++  scanner->table = table;
++  lexer->result_symbol = T_TABLE_TOP;
++  return true;
++}
++
++/// Whether a line is all `===  ===`, and how long it is.
++static int parse_simple_border(TSLexer* lexer)
++{
++  int length = 0;
++  int column = 0;
++
++  while (lexer->lookahead == '=' || is_blank(lexer->lookahead)) {
++    column++;
++    if (lexer->lookahead == '=') {
++      length = column;
++    }
++    lexer->advance(lexer, false);
++  }
++
++  return is_newline(lexer->lookahead) ? length : 0;
++}
++
++/// `===  ===`, from its second column on.
++static bool parse_simple_table_top(RSTScanner* scanner, int column)
++{
++  TSLexer* lexer = scanner->lexer;
++  RSTTable table = { .kind = '=', .edges = 1 };
++  bool is_out = true;
++  int length = 0;
++
++  while (lexer->lookahead == '=' || is_blank(lexer->lookahead)) {
++    if (is_out && lexer->lookahead == '=') {
++      table_add_edge(&table, column);
++    }
++    is_out = lexer->lookahead != '=';
++    column++;
++    lexer->advance(lexer, false);
++    if (!is_out) {
++      length = column;
++      lexer->mark_end(lexer);
++    }
++  }
++
++  if (table.edges < 2 || !is_newline(lexer->lookahead)) {
++    return false;
++  }
++
++  table.left = (uint16_t)scanner->back(scanner);
++  table.is_open = true;
++
++  // This is slow in a long table: without a border below, it ends at the first blank line.
++  while (!lexer->eof(lexer)) {
++    int newlines = 0;
++    int left = go_to_text(lexer, false, &newlines);
++
++    if (left < table.left) {
++      break;
++    }
++    if (left == table.left && parse_simple_border(lexer) == length) {
++      table.is_open = false;
++      break;
++    }
++    while (!is_newline(lexer->lookahead)) {
++      lexer->advance(lexer, false);
++    }
++  }
++
++  scanner->table = table;
++  lexer->result_symbol = T_TABLE_TOP;
++  return true;
++}
++
++/// The end of a line of a table, which is the end of the table when what is below isn't in it.
++static bool parse_table_newline(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++  RSTTable* table = &scanner->table;
++  int newlines = 0;
++
++  lexer->mark_end(lexer);
++
++  int column = go_to_text(lexer, true, &newlines);
++
++  if (!newlines && !lexer->eof(lexer)) {
++    return false;
++  }
++
++  bool is_in_grid = newlines == 1 && column == table->left && (lexer->lookahead == '+' || lexer->lookahead == '|');
++  bool is_in_simple = column >= table->left && !table->is_closed && (newlines == 1 || !table->is_open);
++
++  if (lexer->eof(lexer) || !(table->kind == '+' ? is_in_grid : is_in_simple)) {
++    memset(table, 0, sizeof(RSTTable));
++    table->has_ended = true;
++  }
++
++  table->marks = 0;
++  table->cell = 0;
++  lexer->result_symbol = T_NEWLINE;
++  return true;
++}
++
++/// What a line of a grid is, and where its cells end.
++static enum TokenType parse_grid_table_line(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++  RSTTable* table = &scanner->table;
++  bool is_border = lexer->lookahead == '+';
++  bool is_header = false;
++  // In the signs after a `+`, which go up to the next one
++  bool is_in_border = false;
++  int32_t previous = 0;
++  int column = 0;
++
++  while (!is_newline(lexer->lookahead)) {
++    int32_t c = lexer->lookahead;
++
++    if (is_in_border && c == '+') {
++      table_add_edge(table, column);
++    }
++    if ((c == '|' || c == '+') && table_has_edge(table, column)) {
++      table_add_mark(table, lexer->get_column(lexer));
++      is_in_border = c == '+';
++    }
++
++    is_header |= c == '=';
++    is_in_border &= c == '+' || c == '-' || c == '=';
++    is_border &= is_blank(c) || ((c == '+' || c == '-' || c == '=') && !is_blank(previous));
++    column += rst_width(c, column + table->left);
++    previous = c;
++    lexer->advance(lexer, false);
++  }
++
++  if (is_border) {
++    table->is_row = false;
++    return is_header ? T_TABLE_HEADER_END : T_TABLE_BORDER_START;
++  }
++  if (table->is_row) {
++    return T_TABLE_ROW_CONTINUES;
++  }
++  table->is_row = true;
++  return T_TABLE_ROW_START;
++}
++
++/// What a line of a simple table is, and where its cells start.
++static enum TokenType parse_simple_table_line(RSTScanner* scanner, int column)
++{
++  TSLexer* lexer = scanner->lexer;
++  RSTTable* table = &scanner->table;
++  int32_t sign = lexer->lookahead;
++  bool is_first = column == 0;
++  bool is_border = is_first && (sign == '=' || sign == '-');
++  bool is_after_blank = true;
++
++  while (!is_newline(lexer->lookahead)) {
++    int32_t c = lexer->lookahead;
++
++    if (column > 0 && is_after_blank && table_has_edge(table, column)) {
++      table_add_mark(table, lexer->get_column(lexer));
++    }
++
++    is_border &= c == sign || is_blank(c);
++    is_after_blank = is_blank(c);
++    column += rst_width(c, column + table->left);
++    lexer->advance(lexer, false);
++  }
++
++  if (is_border) {
++    table->marks = 0;
++    table->is_row = false;
++
++    if (sign == '-') {
++      return T_TABLE_BORDER_START;
++    }
++
++    lexer->advance(lexer, false);
++    skip_blanks(lexer);
++    table->is_closed = table->has_header || is_newline(lexer->lookahead);
++    table->has_header = true;
++    return table->is_closed ? T_TABLE_BORDER_START : T_TABLE_HEADER_END;
++  }
++  if (table->is_row && !is_first) {
++    return T_TABLE_ROW_CONTINUES;
++  }
++  table->is_row = true;
++  return T_TABLE_ROW_START;
++}
++
++/// What a line is, before any of it.
++static bool parse_table_line(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++  RSTTable* table = &scanner->table;
++
++  int newlines = 0;
++  int column = go_to_text(lexer, true, &newlines);
++
++  lexer->mark_end(lexer);
++
++  enum TokenType type =
++      table->kind == '+' ? parse_grid_table_line(scanner) : parse_simple_table_line(scanner, column - table->left);
++
++  // A second `===` is one more border.
++  if (type == T_TABLE_HEADER_END && !scanner->valid_symbols[type]) {
++    type = T_TABLE_BORDER_START;
++  }
++
++  lexer->result_symbol = type;
++  return scanner->valid_symbols[type];
++}
++
++/// The signs of a border: up to the last `+` of a grid, or to the last sign of a simple table.
++static bool parse_table_border(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++  bool is_grid = scanner->table.kind == '+';
++
++  while (lexer->lookahead == '-' || lexer->lookahead == '='
++      || (is_grid ? lexer->lookahead == '+' : is_blank(lexer->lookahead))) {
++    int32_t c = lexer->lookahead;
++
++    lexer->advance(lexer, false);
++    if (is_grid ? c == '+' : !is_blank(c)) {
++      lexer->mark_end(lexer);
++    }
++  }
++
++  lexer->result_symbol = T_TABLE_BORDER;
++  return true;
++}
++
++/// The mark in the line that is where the scanner is, counted from 1.
++static int table_mark_at(const RSTScanner* scanner, uint32_t column)
++{
++  const RSTTable* table = &scanner->table;
++
++  for (int i = 0; i < table->marks; i++) {
++    if (table->mark[i] == column) {
++      return i + 1;
++    }
++  }
++  return 0;
++}
++
++/// What isn't the text of a cell.
++static bool parse_table(RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++  RSTTable* table = &scanner->table;
++  const bool* valid_symbols = scanner->valid_symbols;
++
++  if (valid_symbols[T_TABLE_ROW_START] || valid_symbols[T_TABLE_BORDER_START]) {
++    return parse_table_line(scanner);
++  }
++  if (is_space(lexer->lookahead) && valid_symbols[T_NEWLINE]) {
++    return parse_table_newline(scanner);
++  }
++  if (is_space(lexer->lookahead)) {
++    return false;
++  }
++
++  int mark = table_mark_at(scanner, lexer->get_column(lexer));
++
++  if (table->kind == '+' && mark && lexer->lookahead == '|' && valid_symbols[T_TABLE_CELL_MARK]) {
++    lexer->advance(lexer, false);
++    lexer->mark_end(lexer);
++    lexer->result_symbol = T_TABLE_CELL_MARK;
++    return true;
++  }
++  if (valid_symbols[T_TABLE_BORDER] && (!valid_symbols[T_TEXT] || (table->kind == '+' && mark))) {
++    return parse_table_border(scanner);
++  }
++  if (table->kind == '=' && mark > table->cell && valid_symbols[T_TABLE_CELL_START]) {
++    table->cell = (uint8_t)mark;
++    lexer->mark_end(lexer);
++    lexer->result_symbol = T_TABLE_CELL_START;
++    return true;
++  }
++
++  return false;
++}
++
++/// Whether the inline markup of a cell ends where the scanner is.
++static bool is_at_cell_end(const RSTScanner* scanner)
++{
++  TSLexer* lexer = scanner->lexer;
++
++  return is_newline(lexer->lookahead) || table_mark_at(scanner, lexer->get_column(lexer));
++}
+diff --git a/src/tree_sitter_rst/tokens.h b/src/tree_sitter_rst/tokens.h
+index 1e62b00..6630fd9 100644
+--- a/src/tree_sitter_rst/tokens.h
++++ b/src/tree_sitter_rst/tokens.h
+@@ -63,6 +63,27 @@ enum TokenType {
+   T_EMPTY_COMMENT,
+ 
+   T_INVALID_TOKEN,
++
++  // Definition lists
++  T_CLASSIFIER_MARK,
++
++  // Options of a directive
++  T_SETTING_MARK_END,
++
++  // Option lists
++  T_OPTION_NAME,
++  T_OPTION_ARGUMENT,
++  T_OPTION_GROUP_END,
++
++  // Tables
++  T_TABLE_TOP,
++  T_TABLE_HEADER_END,
++  T_TABLE_BORDER_START,
++  T_TABLE_BORDER,
++  T_TABLE_ROW_START,
++  T_TABLE_ROW_CONTINUES,
++  T_TABLE_CELL_MARK,
++  T_TABLE_CELL_START,
+ };
+ 
+ #endif /* TREE_SITTER_RST_TOKENS_H_ */

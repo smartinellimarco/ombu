@@ -17,6 +17,12 @@
   (field
     (field_body) @entry.inside) @entry.around)
 
+(option_list
+  (list_item
+    (body) @entry.inside) @entry.around)
+
+(cell) @entry.inside @entry.around
+
 (comment) @comment.inside
 
 (comment)+ @comment.around
