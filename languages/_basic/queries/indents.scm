@@ -14,14 +14,10 @@
 
 (case_clause) @outdent
 
-; What goes on after a `_`
-[
-  (assignment)
-  (call_statement)
-  (declaration)
-  (print_statement)
-  (procedure_declaration)
-] @indent
+; a = b _
+;     + c
+((line_continuation) @join
+  (#not-has-ancestor? @join "arguments" "parameters" "parenthesized"))
 
 [
   (else_clause)

@@ -356,3 +356,5 @@
 ] @punctuation.bracket
 
 (comment) @comment.line
+
+(line_continuation) @punctuation.special

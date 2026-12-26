@@ -51,7 +51,7 @@ const basic_externals = $ => [
   $._recovery,
 ];
 
-const basic_extras = $ => [/[ \t\f\r\ufeff\u001a]/, $._continuation, $.comment];
+const basic_extras = $ => [/[ \t\f\r\ufeff\u001a]/, $.line_continuation, $.comment];
 
 const basic_inline = $ => [$._callee, $._field_name, $._postfix, $._target];
 
@@ -109,7 +109,7 @@ const basic = ({
 
     // Lines
 
-    _continuation: _ => continuation,
+    line_continuation: _ => continuation,
 
     _end: $ => choice($._end_of_line, $._colon),
 
