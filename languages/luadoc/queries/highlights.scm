@@ -7,10 +7,10 @@
   (visibility)
 ] @keyword.storage.modifier
 
-[
-  (diagnostic_mode)
-  "async"
-] @keyword
+(diagnostic_mode) @keyword
+
+(function_type
+  "async" @keyword)
 
 (diagnostic) @constant
 

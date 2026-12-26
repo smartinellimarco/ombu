@@ -173,7 +173,7 @@ module.exports = grammar({
 
     parenthesized_type: $ => seq("(", list(choice($._result, $._named_result)), ")"),
 
-    tuple_type: $ => seq("[", list($._result), "]"),
+    tuple_type: $ => seq("[", optional(list($._result)), "]"),
 
     // What it has can go on in the comments below, and each one is read alone
     table_type: $ =>
@@ -259,16 +259,19 @@ module.exports = grammar({
 
     version: _ => /[<>]?=? *([0-9]+\.[0-9]+|JIT)/,
 
-    identifier: $ => $._name,
+    identifier: $ => choice($._name, "async"),
 
     type_name: $ => $._name,
 
     _name: $ =>
       prec.right(
-        seq(
-          /[\p{L}_][\p{L}\p{N}_]*/,
-          repeat(token.immediate(/[.-][\p{L}\p{N}_]+/)),
-          optional(token.immediate(/\.?\*/)),
+        choice(
+          seq(
+            /[\p{L}_][\p{L}\p{N}_]*/,
+            repeat(token.immediate(/[.-][\p{L}\p{N}_]+/)),
+            optional(token.immediate(/\.?\*/)),
+          ),
+          seq("async", repeat1(token.immediate(/[.-][\p{L}\p{N}_]+/))),
         ),
       ),
 

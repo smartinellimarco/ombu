@@ -1,0 +1,18 @@
+@field close fun(self: async.Handle, callback?: fun())
+^^^^^^ @keyword
+       ^^^^^ @variable.other.member
+             ^^^ @keyword.function
+                 ^^^^ @variable.builtin
+                       ^^^^^^^^^^^^ @type
+                                     ^^^^^^^^ @variable.parameter
+                                             ^ @operator
+                                                ^^^ @keyword.function
+@param async boolean
+^^^^^^ @keyword
+       ^^^^^ @variable.parameter
+             ^^^^^^^ @type.builtin
+@type async.Task<[], T...>[]
+^^^^^ @keyword
+      ^^^^^^^^^^ @type
+                     ^ @type
+                      ^^^ @operator
