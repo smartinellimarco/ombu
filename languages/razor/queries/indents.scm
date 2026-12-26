@@ -54,7 +54,10 @@
   .
   (tag_name)
   .
-  (attribute) @anchor) @align @extend
+  [
+    (attribute)
+    (attribute_name)
+  ] @anchor) @align @extend
   (#same-line? @opener @anchor))
 
 (ERROR
