@@ -31,3 +31,10 @@
   (directive_start) @opener) @indent @extend
 
 (php_only) @opaque
+
+; <a
+;     b="c"
+(ERROR
+  "<" @opener
+  .
+  (tag_name)) @indent @extend
