@@ -26,6 +26,9 @@
 
 (self_closing_tag) @indent
 
+((start_tag) @indent @extend
+  (#not-match? @extend ">\\s*$"))
+
 [
   (await_branch)
   (block_end)

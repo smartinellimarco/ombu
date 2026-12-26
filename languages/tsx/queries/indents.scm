@@ -3,4 +3,7 @@
 (ERROR
   "<" @opener
   .
-  (type_parameter)) @indent @extend
+  [
+    (nested_identifier)
+    (type_parameter)
+  ]) @indent @extend

@@ -39,3 +39,8 @@
   "match" @opener
   .
   (arguments) @indent @extend)
+
+(ERROR
+  "<" @opener
+  .
+  (nested_identifier)) @indent @extend

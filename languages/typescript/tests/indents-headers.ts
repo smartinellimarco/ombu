@@ -30,7 +30,6 @@ class N extends O<
 }
 
 interface S
-           ^ 0 eof
   extends Omit<T, "u">,
                        ^ 2 eof
     V {

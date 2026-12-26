@@ -205,3 +205,10 @@
     "{"
   ] @opener
   (#not-same-line? @_before @_sign)) @indent @indent.always
+
+; interface A
+;   extends B {}
+(ERROR
+  "interface" @opener
+  .
+  (_) .) @indent @extend

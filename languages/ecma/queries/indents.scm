@@ -658,7 +658,7 @@
   ] @indent @extend .)
   (#first-on-line? @indent)
   (#match? @indent "^[\\w$.]+$")
-  (#not-kind-eq? @_before "identifier" "jsx_attribute" "jsx_expression" "member_expression" "type_parameter"))
+  (#not-kind-eq? @_before "identifier" "jsx_attribute" "jsx_expression" "member_expression" "nested_identifier" "type_parameter"))
 
 ; a === b
 ;   ? c
