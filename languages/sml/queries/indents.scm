@@ -420,3 +420,21 @@
   "then"
   .
   (_) .) @extend
+
+; case a
+;   of b => c
+(ERROR
+  "case" @anchor
+  .
+  (_) @align.always @indent.always @extend .)
+
+; datatype a
+;   = B
+(ERROR
+  [
+    "datatype"
+    "exception"
+    "type"
+  ] @opener
+  .
+  (_) .) @indent @extend

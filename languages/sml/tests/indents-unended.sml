@@ -10,3 +10,14 @@ fun h a = if b then c
 val a =
   if b then c
   else d
+
+datatype p
+  = Q
+     ^ 0 eof
+  | R of int
+
+fun s t =
+  case t
+    of Q => 1
+             ^ 0 eof
+     | R u => u
