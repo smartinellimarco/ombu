@@ -1,0 +1,18 @@
+message A {
+  oneof b {
+    int32 c = 1
+        [d = e];
+  }
+}
+enum B {
+  C = 1
+      [d = e];
+}
+service D {
+  rpc E(F)
+      returns (G) {
+    option h = 1;
+  }
+  rpc E(F)
+      returns (G) {}
+}
