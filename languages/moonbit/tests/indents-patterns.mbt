@@ -8,7 +8,6 @@ pub fn Char::is_whitespace(self : Self) -> Bool {
 
 fn b() -> Unit {
   if self
-         ^ 2 eof
     is ('\u{00AD}'
                   ^ 6 eof
     | '\u{0600}'..<='\u{0605}'

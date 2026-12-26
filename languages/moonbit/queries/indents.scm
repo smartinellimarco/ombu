@@ -78,7 +78,8 @@
   ] @_sign
   (_) @_right) @indent
   (#not-same-line? @_sign @_right)
-  (#not-has-parent? @indent "binary_expression" "block_expression" "parenthesized_expression"))
+  (#not-first-on-line? @indent)
+  (#not-has-parent? @indent "binary_expression" "parenthesized_expression"))
 
 ; let a = b
 ;   .c()
@@ -125,8 +126,22 @@
     "->"
     "="
     "=>"
+    "match"
+    "return"
     "|>"
+    (assign_operator)
   ] @indent @extend)
+
+; guard a
+;   is B(c)
+(ERROR
+  [
+    "guard"
+    "guard!"
+    "if"
+  ] @opener
+  .
+  (_) .) @indent @extend
 
 ; let a = b ||
 ;   c ||
@@ -134,13 +149,32 @@
   (_) @anchor
   .
   [
+    "!="
+    "%"
+    "&"
     "&&"
     "*"
     "+"
     "-"
     "/"
+    "<"
+    "<<"
+    "<="
+    "=="
+    ">"
+    ">="
+    ">>"
+    "^"
+    "|"
     "||"
   ] @indent @extend)
   (#not-first-on-line? @anchor))
+
+((guard_expression) @indent @extend
+  (#match? @indent "^guard!?\\s+[\\w.]+$"))
+
+; #|a
+; #|b
+(multiline_string_literal) @extend
 
 (block_comment) @opaque
