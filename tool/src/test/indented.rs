@@ -93,10 +93,11 @@ impl Report<'_> {
                 depth.aligned.map_or(0, |aligned| aligned.column) as isize + depth.levels * size as isize
             }
         };
-        let want = indents.columns(indents.first(line));
+        let columns = indents.columns(indents.first(line));
+        let elsewhere = line.checked_sub(1).and_then(|above| self.file.said_at_the_end(above, false));
 
-        if found != want as isize {
-            self.wrong.push(format!("{}: the line goes in {found}, and not {want}", self.file.places[line]));
+        if found != columns as isize && elsewhere.is_none() {
+            self.wrong.push(format!("{}: the line goes in {found}, and not {columns}", self.file.places[line]));
         }
     }
 

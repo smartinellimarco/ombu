@@ -189,6 +189,9 @@ language whose levels are all of brackets has an empty one:
 
 Where an `extend` has an `anchor` further out, it goes on from there. For a same node, the later pattern says.
 
+What is below an `end` counts from the line that opened what it ends, when that one is where its code goes: some write
+the `where` of a `module` further in, and the `end` of `a = if b` under the `if`.
+
 A comment goes where the line below it does, unless that one closes something or is further out, and one right below
 another, in its column, stays under it: `a = 1 # b`, and `# c` under the `#`. The last one of a `case` is of it when it
 is deeper than the `case`. One in the first column of a file, as code commented out is, doesn't move what is below it.

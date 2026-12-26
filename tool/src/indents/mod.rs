@@ -87,6 +87,18 @@ impl Depth {
         openers.into_iter().take(self.levels.max(0) as usize)
     }
 
+    // The line that opened what it starts by closing.
+    fn closed(&self) -> Option<usize> {
+        let mut openers = self.openers.clone();
+
+        openers.sort_by_key(|opener| opener.row);
+
+        openers
+            .get(self.levels.max(0) as usize)
+            .map(|opener| opener.row)
+            .filter(|_| self.closes && self.aligned.is_none())
+    }
+
     // The line that opened the outermost of the levels it is in and `other` isn't. One same line opens the parameters of
     // a function and its body, and a `throws` that goes on below the parameters is as far in as they are.
     fn opener_out_of(&self, other: &Depth) -> Option<usize> {
@@ -240,11 +252,39 @@ impl<'a> Indents<'a> {
         text.map_or(0, |above| self.columns(self.first(above)))
     }
 
-    // As many levels from a line above as the syntax says. A line above that is inside of something this
+    // As many levels from a line above as the syntax says. What is below an `end` goes as deep as what it ends, which some
+    // write in another column, and what is below an `else`, as the `else` says.
+    fn columns_from_above(&self, row: usize, depth: &Depth, size: usize) -> usize {
+        let Some((above, levels)) = self.levels_from_above(row, depth, size) else {
+            return add(depth.aligned.map_or(0, |aligned| aligned.column), depth.levels, size);
+        };
+
+        let opener = if levels > 0 { None } else { self.opener_of(above, depth.closed(), size) };
+
+        add(self.columns(self.first(opener.unwrap_or(above))), levels, size)
+    }
+
+    // The line that opened what the line `row` starts by closing, which goes where its code does and isn't `other`.
+    fn opener_of(&self, row: usize, other: Option<usize>, size: usize) -> Option<usize> {
+        let Place::Code(its) = &*self.place(row) else { return None };
+        let opener = its.closed().filter(|&opener| Some(opener) != other)?;
+        let Place::Code(depth) = &*self.place(opener) else { return None };
+
+        if depth.levels != its.levels || depth.aligned.is_some() || depth.closes {
+            return None;
+        }
+
+        let (above, levels) = self.levels_from_above(opener, depth, size).unwrap_or((opener, 0));
+        let columns = add(self.columns(self.first(above)), levels, size);
+
+        (self.columns(self.first(opener)) == columns).then_some(opener)
+    }
+
+    // A line above, and how many more levels than that one `row` goes in. One that is inside of something this
     // one isn't in doesn't tell, and neither do the ones up to where that opened. A comment
     // can be in the end of what is above it and be of what is below, and code commented out can be in the first column
     // wherever it is.
-    fn columns_from_above(&self, row: usize, depth: &Depth, size: usize) -> usize {
+    fn levels_from_above(&self, row: usize, depth: &Depth, size: usize) -> Option<(usize, isize)> {
         let last = depth.aligned.map_or(0, |aligned| aligned.opener);
         let column = depth.aligned.map(|aligned| aligned.column);
         let is_inside = depth.levels > 0 || column.is_some();
@@ -269,14 +309,14 @@ impl<'a> Indents<'a> {
                 Place::Code(its) | Place::Aside(its) if its.aligned.map(|aligned| aligned.column) == column => {
                     match its.opener_out_of(depth) {
                         Some(opener) if opener < above => above = opener + 1,
-                        _ => return add(self.columns(text), depth.levels - its.levels, size),
+                        _ => return Some((above, depth.levels - its.levels)),
                     }
                 }
                 Place::Code(its) | Place::Aside(its) => above = its.aligned.map_or(above, |aligned| aligned.opener + 1),
             }
         }
 
-        add(column.unwrap_or(0), depth.levels, size)
+        None
     }
 
     // If a line is where its code goes, or whole levels further in. A `public:` with a blank before it isn't.
