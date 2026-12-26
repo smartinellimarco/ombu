@@ -4,12 +4,9 @@ module Files =
 let link_env =
   let f =
     Env.flags
-             ^ 2 eof
       ~name:"link-env"
       ~root:
-            ^ 6 eof
         (Path.root
-                  ^ 10 eof
            "a")
       ~load:(fun ctx ->
         let x = 1 in

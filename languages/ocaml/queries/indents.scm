@@ -302,6 +302,7 @@
     "="
     "do"
     "else"
+    "if"
     "let"
     "match"
     "then"
@@ -343,6 +344,81 @@
 ; a;
 (sequence_expression
   ";" @extend .)
+
+; f ~a:
+;   b
+(ERROR
+  ":" @indent @extend .)
+
+; let a = function
+;   | b
+((ERROR
+  _ @_before
+  .
+  "function" @indent @extend .)
+  (#not-first-on-line? @_before))
+
+;   [ a (function
+;       | b
+((ERROR
+  [
+    "("
+    ";"
+    "["
+  ] @_open
+  .
+  (_) @anchor
+  "function" @align @indent.always @extend .)
+  (#same-line? @anchor @align))
+
+; >>= function
+; | a
+((ERROR
+  _ @_before
+  .
+  "function" @extend .)
+  (#first-on-line? @_before))
+
+; A name of a module that is all a line has is a function, and what it takes is below it
+((value_path
+  (module_path) @anchor) @align @indent.always @extend
+  (#first-on-line? @anchor))
+
+((list_expression
+  .
+  "[" @_open
+  .
+  (value_path
+    (module_path) @anchor) @align @indent.always @extend)
+  (#first-on-line? @_open)
+  (#same-line? @_open @anchor))
+
+((parenthesized_expression
+  .
+  "(" @_open
+  .
+  (value_path
+    (module_path) @anchor) @align @indent.always @extend)
+  (#first-on-line? @_open)
+  (#same-line? @_open @anchor))
+
+((ERROR
+  [
+    "("
+    "["
+  ] @_open
+  .
+  (value_path
+    (module_path) @anchor) @align @indent.always @extend .)
+  (#first-on-line? @_open)
+  (#same-line? @_open @anchor))
+
+((ERROR
+  "(" @anchor
+  .
+  "try" @align @indent.always @extend .)
+  (#same-line? @anchor @align)
+  (#offset! @anchor 0 1 0 1))
 
 ; What a binding has goes on in the error
 (_
