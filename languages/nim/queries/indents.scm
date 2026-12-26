@@ -184,3 +184,8 @@
 
 (object_type
   "object" @indent @extend .)
+
+; var
+;   a = b
+((var_type) @indent @extend
+  (#eq? @indent "var"))

@@ -647,7 +647,7 @@
 ] @indent @extend
   (#first-on-line? @indent)
   (#match? @indent "^[\\w$.]+$")
-  (#not-has-parent? @indent "ERROR" "binary_expression"))
+  (#not-has-parent? @indent "ERROR" "binary_expression" "ternary_expression"))
 
 ((ERROR
   _ @_before

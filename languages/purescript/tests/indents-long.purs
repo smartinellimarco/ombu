@@ -1,5 +1,4 @@
 module A
-        ^ 0 eof
   ( class B
   , c
   ) where

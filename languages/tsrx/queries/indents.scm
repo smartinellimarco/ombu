@@ -294,4 +294,7 @@
 (ERROR
   "<" @opener
   .
-  (identifier)) @indent @extend
+  [
+    (identifier)
+    (jsx_element_name)
+  ]) @indent @extend

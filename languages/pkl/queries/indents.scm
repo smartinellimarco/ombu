@@ -107,3 +107,19 @@
     "import"
     "import*"
   ] @indent @extend)
+
+; a.b
+;   .c()
+([
+  (qualifiedAccessExpr)
+  (unqualifiedAccessExpr)
+] @indent @extend
+  (#match? @indent "^[a-z][\\w.]*$")
+  (#not-has-parent? @indent "ifExpr")
+  (#first-on-line? @indent))
+
+(ERROR
+  [
+    "="
+    "else"
+  ] @indent @extend .)

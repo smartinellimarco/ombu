@@ -109,3 +109,13 @@
   "(" @opener @anchor) @align @extend
 
 (comment) @opaque
+
+; module A
+;   (b) where
+((purescript
+  "module"
+  .
+  (qualified_module)
+  .
+  (where) @_end) @indent @extend
+  (#eq? @_end ""))

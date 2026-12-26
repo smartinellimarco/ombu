@@ -107,6 +107,41 @@
   ] @align)
   (#first-on-line? @align))
 
+; (   a
+; ->  b
+((ERROR
+  "(" @opener @anchor
+  (_) @extend .) @align
+  (#not-kind-eq? @extend "comment"))
+
+; (   a,
+;     b
+((ERROR
+  "(" @opener
+  .
+  (_) @anchor
+  [
+    "("
+    ","
+    "->"
+    "["
+    "{"
+  ] @extend .) @align
+  (#same-line? @opener @anchor))
+
+((ERROR
+  [
+    "("
+    "->"
+    ";"
+  ] @opener
+  .
+  (_) @anchor
+  "," @extend
+  .
+  (comment) .) @align
+  (#same-line? @opener @anchor))
+
 ; ;   a,
 ;     b
 ((ERROR
@@ -116,12 +151,16 @@
   ] @opener
   .
   (_) @anchor
-  ",") @align @extend
+  [
+    "("
+    ","
+    "["
+    "{"
+  ] @extend .) @align
   (#same-line? @opener @anchor))
 
 ((ERROR
   [
-    "("
     "["
     "{"
   ] @opener
@@ -131,3 +170,12 @@
 
 ((comment) @opaque
   (#match? @opaque "^/[*]"))
+
+; ;
+;     a
+((ERROR
+  [
+    "->"
+    ";"
+  ] @indent.always @extend .)
+  (#first-on-line? @indent.always))
