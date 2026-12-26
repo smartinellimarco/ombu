@@ -1,0 +1,13 @@
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -642,6 +642,10 @@
+ // `inline` also prefixes the scrutinee of `inline 1 match`, and it can end a
+ // modifier line whose definition is on the next one.
+ static bool inline_modifier_follows(TSLexer *lexer) {
++  // A method of Scala 2, and an interpolator: `inline(a)`, `inline"a"`
++  if (lexer->lookahead == '(' || lexer->lookahead == '"') {
++    return false;
++  }
+   if (name_follows_word(lexer)) {
+     return modifier_word_allowed(lexer);
+   }
