@@ -86,6 +86,7 @@ impl Report<'_> {
         let found = match &*indents.place(line) {
             Place::Margin { column } => *column as isize,
             Place::Text { .. } => return,
+            Place::Continued { .. } => indents.columns_of(line, size) as isize,
             Place::Aside(_) if indents.row_it_ends(line).is_none() => return,
             Place::Aside(_) => indents.columns_of(line, size) as isize,
             Place::Code(depth) => {
@@ -114,7 +115,7 @@ impl Report<'_> {
         if next == self.file.code.len()
             || !self.file.is_code(next, entry)
             || indents.is_under_a_comment(next)
-            || matches!(*indents.place(next), Place::Text { .. } | Place::Aside(_))
+            || matches!(*indents.place(next), Place::Text { .. } | Place::Continued { .. } | Place::Aside(_))
         {
             return Ok(());
         }

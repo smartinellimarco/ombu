@@ -28,10 +28,12 @@ pub struct Indents<'a> {
 
 // Where a line goes: in the first column of its text whatever is around it, as the text of a long string
 // says, or as deep as its code. `opener` is the line that opened the string. One that is aside goes as deep as the
-// code, or where the others like it are, and it tells nothing to the ones that aren't.
+// code, or where the others like it are, and it tells nothing to the ones that aren't. One that starts with the sign that
+// goes on with the ones above counts from the one `above`, whatever it opens.
 pub enum Place {
     Margin { column: usize },
     Text { opener: usize },
+    Continued { above: usize, levels: usize },
     Code(Depth),
     Aside(Depth),
 }
@@ -127,6 +129,7 @@ impl<'a> Indents<'a> {
         match &*self.place(row) {
             Place::Margin { column } => *column,
             Place::Text { .. } => self.columns_above(row),
+            Place::Continued { above, levels } => self.columns(self.first(*above)) + levels * size,
             Place::Code(depth) => self.columns_from_above(row, depth, size),
             Place::Aside(depth) => {
                 let column = self.columns_from_above(row, depth, size);
@@ -259,7 +262,7 @@ impl<'a> Indents<'a> {
             let is_out = is_inside && self.columns(text) == 0;
 
             match &*self.place(above) {
-                Place::Margin { .. } => {}
+                Place::Margin { .. } | Place::Continued { .. } => {}
                 Place::Aside(its) if !(its.closes && self.is_levels_in(above, its, size)) => {}
                 Place::Code(its) if (is_out || its.levels != depth.levels) && self.is_comment(text) => {}
                 Place::Text { opener } => above = opener + 1,
@@ -321,6 +324,10 @@ impl<'a> Indents<'a> {
     }
 
     fn find_in_the_tree(&self, row: usize) -> Place {
+        if let Some(place) = self.continued(row) {
+            return place;
+        }
+
         let at = self.first(row);
         let ahead = self.text_after(at);
         let is_blank = at == self.end(row);
@@ -360,6 +367,11 @@ impl<'a> Indents<'a> {
 
         let is_after = is_blank || comment.is_some();
         let goes_on = if is_after { self.goes_on(&found, row, last, from) } else { None };
+
+        if is_blank && goes_on.is_some() && self.continued(self.line(last)).is_some() {
+            return Place::Continued { above: self.line(last), levels: 0 };
+        }
+
         let mut opened = HashSet::new();
         let mut opened_twice = HashSet::new();
         let mut depth = Depth::default();
@@ -471,6 +483,15 @@ impl<'a> Indents<'a> {
         let opener = self.opened_at(above).unwrap_or(above);
 
         Some(self.first_joined(above).or(self.first_joined(opener)).unwrap_or(opener))
+    }
+
+    // A line that starts with the sign that goes on with the ones above goes three levels in from the first of them, and
+    // under the last one that starts with it too, whatever they open.
+    fn continued(&self, row: usize) -> Option<Place> {
+        let is_continued = |row: usize| row > 0 && self.says("continued.thrice", self.start(row) - 1);
+        let levels = if row > 0 && is_continued(row - 1) { 0 } else { 3 };
+
+        is_continued(row).then(|| Place::Continued { above: row - 1, levels })
     }
 
     // Whether it is what joins the line that ends at `end` to the one below.
