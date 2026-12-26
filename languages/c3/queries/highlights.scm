@@ -38,6 +38,9 @@
     (type_ident)
   ] @type.parameter)
 
+(generic_param_list
+  group: _ @type.parameter)
+
 (enum_constant
   name: (const_ident) @type.enum.variant)
 
