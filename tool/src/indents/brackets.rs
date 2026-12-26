@@ -50,19 +50,19 @@ impl Indents<'_> {
                 }
 
                 if (goes_on || !is_level) && !self.says("opener", pair.opener) {
-                    added.push(("indent", pair.opener, to));
+                    added.push(("indent", pair.opener, to, node.layer()));
                 }
 
                 if let Some(closer) = pair.closer
                     && !found.iter().any(|c| is_outdent(c) && c.from == closer)
                 {
-                    added.push(("outdent", closer, to));
+                    added.push(("outdent", closer, to, node.layer()));
                 }
             }
         }
 
-        for (name, from, to) in added {
-            found.push(Capture { name, from, to, group: 0, layer: 0, settings: Vec::new() });
+        for (name, from, to, layer) in added {
+            found.push(Capture { name, from, to, group: 0, layer, settings: Vec::new() });
         }
     }
 

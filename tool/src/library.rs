@@ -42,7 +42,7 @@ impl Library {
     }
 
     pub fn parse(&self, text: &Rope, name: &str, old: &Syntax) -> Result<Syntax> {
-        let mut languages = HashMap::from([(name.to_string(), self.load(name)?)]);
+        let mut languages = HashMap::new();
 
         loop {
             let parsed = Syntax::parse(text, name, old, &languages, &AtomicBool::new(false))?;

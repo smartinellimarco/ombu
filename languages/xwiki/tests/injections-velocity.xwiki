@@ -1,0 +1,11 @@
+{{velocity}}
+^^^^^^^^^^^^ @xwiki
+#if ($a)
+^^^^^^^^ @velocity
+  **b** $c
+  ^^^^^^ @xwiki
+        ^^ @velocity
+#end
+^^^^ @velocity
+{{/velocity}}
+^^^^^^^^^^^^^ @xwiki

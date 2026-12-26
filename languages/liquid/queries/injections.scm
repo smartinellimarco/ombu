@@ -6,7 +6,8 @@
 
 ((template_content) @injection.content
   (#set! injection.combined)
-  (#set! injection.language "html"))
+  (#set! injection.language "html")
+  (#set! injection.written))
 
 ((ERROR
   "style" @_before

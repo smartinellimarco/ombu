@@ -8,13 +8,13 @@ use ropey::Rope;
 use tree_sitter::{InputEdit, Parser};
 
 use crate::Language;
-use crate::injections::{Part, Spread, parts};
+use crate::injections::{Spread, parts};
 use crate::layer::{Layer, Past};
 use crate::parsers;
-use crate::stretches::Stretches;
+use crate::stretches::{As, Stretches};
 use crate::text::{self, Edit, input_edit};
 
-// A name and the language it is, or none when there is no such one.
+// A name and the language it is, or none when there is no such one. `yaml+jinja` is asked as `jinja`.
 pub type Languages = HashMap<String, Option<Arc<Language>>>;
 
 // The trees of a text: the one of the file first, and after each the ones of what it has in other
@@ -35,6 +35,8 @@ pub struct Parsed {
 
 struct Todo {
     name: String,
+    written: Option<String>,
+    is_written: bool,
     language: Arc<Language>,
     stretches: Stretches,
     parent: Option<usize>,
@@ -96,6 +98,55 @@ impl Syntax {
         ends
     }
 
+    // Whether a layer is of the code of a template, and there is text that the template writes in a stretch.
+    pub fn writes(&self, layer: usize, from: usize, to: usize) -> bool {
+        self.written().any(|written| {
+            let parent = written.parent;
+
+            parent.is_some_and(|template| self.is_code_of(layer, template)) && written.has_text(from, to)
+        })
+    }
+
+    // Whether a template is around a text of elements, or there is one at a place, as the HTML in a string: a block of
+    // the template is one more.
+    pub fn is_among_elements(&self, at: usize) -> bool {
+        let elements = self.layers.iter().filter(|layer| layer.language.says("injection.block", "element"));
+
+        elements.into_iter().any(|layer| layer.is_written || layer.touches(at, at + 1))
+    }
+
+    // Whether a tag of a template starts at a place, right after some of the text it writes.
+    pub fn starts_a_tag(&self, at: usize) -> bool {
+        let is_text = |at| self.written().any(|layer| layer.holds(at, at + 1));
+
+        self.written().next().is_some() && !is_text(at) && (at == 0 || is_text(at - 1))
+    }
+
+    // Whether what is at a place is read as a word of the text around it, as what a template puts in.
+    pub fn is_put_in(&self, at: usize) -> bool {
+        self.written().any(|layer| matches!(layer.stretches.kind(at, at + 1), Some(As::Word(_))))
+    }
+
+    fn written(&self) -> impl Iterator<Item = &Layer> {
+        self.layers.iter().filter(|layer| layer.is_written)
+    }
+
+    fn is_code_of(&self, layer: usize, template: usize) -> bool {
+        let mut at = layer;
+
+        while at != template {
+            let Some(parent) = self.layers[at].parent else { return false };
+
+            if parent == template && self.layers[at].is_written {
+                return false;
+            }
+
+            at = parent;
+        }
+
+        true
+    }
+
     // Whether one of its languages has a kind of query.
     pub fn has_query(&self, kind: &str) -> bool {
         self.layers.iter().any(|layer| layer.language.query(kind).is_some())
@@ -134,10 +185,14 @@ impl Syntax {
         let mut missing = BTreeSet::new();
         let mut todo = VecDeque::new();
 
+        let (name, written) = split(name);
+
         match languages.get(name) {
             Some(Some(language)) => {
                 todo.push_back(Todo {
                     name: name.to_string(),
+                    written: written.map(str::to_string),
+                    is_written: false,
                     language: language.clone(),
                     stretches: Stretches::whole(),
                     parent: None,
@@ -156,7 +211,7 @@ impl Syntax {
             before.insert((Arc::as_ptr(&layer.language), layer.stretches.ranges[0].start_byte), layer);
         }
 
-        while let Some(Todo { name, language, stretches, parent, spread }) = todo.pop_front() {
+        while let Some(Todo { name, written, is_written, language, stretches, parent, spread }) = todo.pop_front() {
             let past = before.get(&(Arc::as_ptr(&language), stretches.ranges[0].start_byte)).map(|layer| Past {
                 layer,
                 text: &old.text,
@@ -164,6 +219,8 @@ impl Syntax {
             });
             let mut layer = Layer::parse(parser, &name, &language, stretches, past, text, stop)?;
 
+            layer.written = written;
+            layer.is_written = is_written;
             layer.parent = parent;
             layer.depth = parent.map_or(0, |parent| layers[parent].depth + 1);
             layer.spread = spread;
@@ -172,12 +229,19 @@ impl Syntax {
             let made = layers.len() - 1;
 
             for part in parts(&layers[made], text, languages, &mut missing) {
-                let Some(Some(language)) = languages.get(&part.name) else { continue };
+                let (name, written) = split(&part.name);
+                let Some(Some(language)) = languages.get(name) else { continue };
 
                 if !is_inside_itself(&layers, made, language, &part.stretches) {
-                    let Part { name, stretches, spread } = part;
-
-                    todo.push_back(Todo { name, language: language.clone(), stretches, parent: Some(made), spread });
+                    todo.push_back(Todo {
+                        name: name.to_string(),
+                        written: written.map(str::to_string),
+                        is_written: part.is_written,
+                        language: language.clone(),
+                        stretches: part.stretches,
+                        parent: Some(made),
+                        spread: part.spread,
+                    });
                 }
             }
         }
@@ -185,6 +249,15 @@ impl Syntax {
         let syntax = Syntax { layers, text: text.clone(), edits: Vec::new(), put: Vec::new() };
 
         Ok(Parsed { syntax, missing: missing.into_iter().collect() })
+    }
+}
+
+// `yaml+jinja`, as Pygments and GitHub call it, is a template and what it writes, which can be another one:
+// `html+erb+jinja`.
+pub(crate) fn split(name: &str) -> (&str, Option<&str>) {
+    match name.rsplit_once('+') {
+        Some((written, template)) if !written.is_empty() && !template.is_empty() => (template, Some(written)),
+        _ => (name, None),
     }
 }
 

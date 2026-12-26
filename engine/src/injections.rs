@@ -9,11 +9,12 @@ use crate::kept::Fact;
 use crate::layer::Layer;
 use crate::query::{Match, Query};
 use crate::stretches::{As, Stretches, Word};
-use crate::syntax::Languages;
+use crate::syntax::{Languages, split};
 use crate::text::{self, moved};
 
 pub(crate) struct Part {
     pub(crate) name: String,
+    pub(crate) is_written: bool,
     pub(crate) stretches: Stretches,
     pub(crate) spread: Spread,
 }
@@ -65,6 +66,7 @@ struct Stretch<'a> {
     pattern: usize,
     group: Group,
     name: &'a str,
+    is_written: bool,
     content: &'a Content,
 }
 
@@ -129,13 +131,18 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     for (i, injection) in layer.injections.facts().iter().enumerate() {
         match injection {
             Injection::Stands { from, to, kind, .. } => beside.put(*from, *to, *kind),
-            Injection::Text(said) => match languages.get(&*said.name) {
-                Some(Some(_)) => stretches.extend(stretches_of(query, root, i, said)),
-                Some(None) => {}
-                None => {
-                    missing.insert(said.name.to_string());
+            Injection::Text(said) => {
+                let is_written = query.setting(said.pattern, "injection.written").is_some();
+                let name = layer.written.as_deref().filter(|_| is_written).unwrap_or(&said.name);
+
+                match languages.get(split(name).0) {
+                    Some(Some(_)) => stretches.extend(stretches_of(query, root, i, said, name, is_written)),
+                    Some(None) => {}
+                    None => {
+                        missing.insert(split(name).0.to_string());
+                    }
                 }
-            },
+            }
         }
     }
 
@@ -145,7 +152,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     let mut taken: BTreeMap<usize, usize> = BTreeMap::new();
     let mut parts: BTreeMap<Group, Part> = BTreeMap::new();
 
-    for Stretch { group, name, content, .. } in stretches {
+    for Stretch { group, name, is_written, content, .. } in stretches {
         let mut free = Vec::new();
 
         // A comment has the break of its line or doesn't, as each grammar likes. What is read with others
@@ -170,6 +177,7 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
         };
         let part = parts.entry(group).or_insert_with(|| Part {
             name: name.to_string(),
+            is_written,
             stretches: Stretches::default(),
             spread,
         });
@@ -185,9 +193,13 @@ pub(crate) fn parts(layer: &Layer, text: &Rope, languages: &Languages, missing: 
     for part in &mut parts {
         let mut own: BTreeMap<_, _> = part.stretches.ranges.iter().map(|r| (r.start_byte, r.end_byte)).collect();
         let written = part.stretches.ranges.clone();
-        let language = languages.get(&*part.name).and_then(|language| language.as_ref());
+        let language = languages.get(split(&part.name).0).and_then(|language| language.as_ref());
         let reads = |key, value| language.is_some_and(|language| language.says(key, value));
-        let word = if reads("injection.word", "capital") { Word::Capital } else { Word::Name };
+        let word = match () {
+            _ if reads("injection.word", "capital") => Word::Capital,
+            _ if reads("injection.word", "number") => Word::Number,
+            _ => Word::Name,
+        };
         let alone_breaks = reads("injection.alone", "break");
 
         let Neighbours { stands, blanks } = beside.of(&written, &layer.stretches, text);
@@ -257,20 +269,27 @@ fn named(query: &Query, m: &Match, text: &Rope) -> Option<String> {
     query.setting(m.pattern, "injection.language")?.value.clone()
 }
 
-fn stretches_of<'a>(query: &Query, root: Node, i: usize, said: &'a Said) -> Vec<Stretch<'a>> {
-    let Said { contents, pattern, name } = said;
+fn stretches_of<'a>(
+    query: &Query,
+    root: Node,
+    i: usize,
+    said: &'a Said,
+    name: &'a str,
+    is_written: bool,
+) -> Vec<Stretch<'a>> {
+    let Said { contents, pattern, .. } = said;
     let combined = query.setting(*pattern, "injection.combined").map(|setting| setting.value.as_deref());
     let mut out = Vec::new();
 
     for content in contents {
         let group = match combined {
-            Some(Some("lines")) => Group::Lines(*pattern, name.clone(), content.from),
-            Some(Some(kind)) => Group::Inside(*pattern, name.clone(), content.inside(root, kind)),
-            Some(None) => Group::Pattern(*pattern, name.clone()),
+            Some(Some("lines")) => Group::Lines(*pattern, name.into(), content.from),
+            Some(Some(kind)) => Group::Inside(*pattern, name.into(), content.inside(root, kind)),
+            Some(None) => Group::Pattern(*pattern, name.into()),
             None => Group::Match(i),
         };
 
-        out.push(Stretch { pattern: *pattern, group, name, content });
+        out.push(Stretch { pattern: *pattern, group, name, is_written, content });
     }
 
     out

@@ -4,7 +4,8 @@
 ; All that is outside of the tags is one text
 ((text) @injection.content
   (#set! injection.combined)
-  (#set! injection.language "html"))
+  (#set! injection.language "html")
+  (#set! injection.written))
 
 ; What is put in reads as a word: `<a class=<?= $x ?>>`
 ((php_tag) @injection.word

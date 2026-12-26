@@ -51,3 +51,7 @@
     (attribute_value) @injection.content))
   (#eq? @_name "style")
   (#set! injection.language "css"))
+
+; A block of a template is one more element: what it holds goes one level in
+((document)
+  (#set! injection.block "element"))

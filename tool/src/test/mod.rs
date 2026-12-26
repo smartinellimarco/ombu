@@ -32,6 +32,8 @@ const KINDS: &[&str] = &["highlights", "injections", "locals", "indents", "folds
 
 impl Tests {
     fn reading(&self, language: &str, text: &Rope) {
+        let language = language.rsplit('+').next().unwrap_or(language);
+
         self.reading.lock().unwrap().insert(language.to_string(), text.clone());
     }
 }
@@ -80,11 +82,17 @@ pub fn queries(tests: &Tests, language: &str) -> Result<Vec<String>> {
         }
 
         for said in query.split("#set! injection.language \"").skip(1) {
-            let name = said.split('"').next().unwrap_or_default();
-
-            if !library.table.entries.contains_key(name) {
-                wrong.push(format!("{language}/{kind}: {name} is no language"));
+            for name in said.split('"').next().unwrap_or_default().split('+') {
+                if !library.table.entries.contains_key(name) {
+                    wrong.push(format!("{language}/{kind}: {name} is no language"));
+                }
             }
+        }
+
+        let is_template = query.contains("(#set! injection.written)");
+
+        if kind == "injections" && is_template != library.table.entries[language].template {
+            wrong.push(format!("{language}: a template says so in its language.toml and in its injections"));
         }
     }
 
@@ -93,7 +101,7 @@ pub fn queries(tests: &Tests, language: &str) -> Result<Vec<String>> {
 
         wrong.extend(wrong_language(library, language, &path)?);
 
-        for said in of_file(tests, language, &path, &name)? {
+        for said in of_file(tests, &with_what_it_writes(library, language, &path)?, &path, &name)? {
             wrong.push(format!("{language}/{name}:{said}"));
         }
     }
@@ -109,11 +117,19 @@ fn wrong_language(library: &Library, language: &str, path: &Path) -> Result<Opti
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let found = library.table.of_file(&name, &text);
 
-    if !is_its_own || found == Some(language) {
+    if !is_its_own || found.as_deref().is_some_and(|found| found.rsplit('+').next() == Some(language)) {
         return Ok(None);
     }
 
-    Ok(Some(format!("{} is of {}", path.display(), found.unwrap_or("no language"))))
+    Ok(Some(format!("{} is of {}", path.display(), found.as_deref().unwrap_or("no language"))))
+}
+
+// A test of a template is of what it writes too: `indents.yml.j2`.
+fn with_what_it_writes(library: &Library, language: &str, path: &Path) -> Result<String> {
+    let text = std::fs::read_to_string(path)?;
+    let found = library.table.of_file(&path.file_name().unwrap_or_default().to_string_lossy(), &text);
+
+    Ok(found.filter(|found| found.ends_with(&format!("+{language}"))).unwrap_or(language.to_string()))
 }
 
 fn of_file(tests: &Tests, language: &str, path: &Path, name: &str) -> Result<Vec<String>> {
@@ -177,7 +193,7 @@ pub fn typed(tests: &Tests, language: &str) -> Result<Vec<String>> {
     let mut wrong = Vec::new();
 
     for path in files(&tests.library, language) {
-        if let Some(said) = typed::at_random(tests, language, &path)? {
+        if let Some(said) = typed::at_random(tests, &with_what_it_writes(&tests.library, language, &path)?, &path)? {
             wrong.push(format!("{}: {said}", path.display()));
         }
     }

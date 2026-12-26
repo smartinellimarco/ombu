@@ -9,7 +9,8 @@
   (text)
 ] @injection.content
   (#set! injection.combined)
-  (#set! injection.language "html"))
+  (#set! injection.language "html")
+  (#set! injection.written))
 
 ; What is written reads as a word: `<a class=$x>`
 (document

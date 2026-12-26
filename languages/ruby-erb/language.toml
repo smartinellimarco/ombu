@@ -1,9 +1,0 @@
-files = [
-    "*.rb.erb", "*.rb.tt", "*.rake.tt", "*.ru.tt", "Gemfile.tt", "Rakefile.tt", "gemfile.tt",
-    "*.gemspec.tt",
-]
-comments = { line = ["#"] }
-indent = { width = 2, unit = "  " }
-
-[grammar]
-of = "erb"

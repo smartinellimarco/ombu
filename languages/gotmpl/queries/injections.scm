@@ -4,6 +4,7 @@
  (#set! injection.language "comment"))
 ((text) @injection.content
  (#set! injection.language "html")
+ (#set! injection.written)
  (#set! injection.combined))
 
 ((function_call

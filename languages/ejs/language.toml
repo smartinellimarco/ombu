@@ -1,4 +1,5 @@
 files = ["*.ejs", "*.ect", "*.ejs.t", "*.jst"]
+template = true
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 

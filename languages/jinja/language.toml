@@ -1,8 +1,9 @@
-names = ["jinja2", "j2", "html+jinja"]
+names = ["jinja2", "j2"]
 files = [
     "*.jinja", "*.jinja2", "*.j2",
     { glob = "*.html", contains = '''\{%-?\s*(macro|set|call|from|do|endtrans)\b|\{%\s*trans\s*%\}|\{%-|-%\}|\{%-?\s*import\b|\{%\s*(extends|include)\s+"[^"]*"\s+(ignore|with(out)?\s+context)|\{[{%][^}%"']*[A-Za-z0-9]\(''' },
 ]
+template = true
 after = ["tera"]
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }

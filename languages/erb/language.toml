@@ -1,5 +1,9 @@
-names = ["rhtml", "html+erb", "eruby"]
-files = ["*.erb", "*.rhtml", "*.erb.deface"]
+names = ["rhtml", "eruby"]
+files = [
+    "*.erb", "*.rhtml", "*.erb.deface", "*.erb.tt", "*.rb.tt", "*.rake.tt", "*.ru.tt", "*.gemspec.tt", "Gemfile.tt",
+    "Rakefile.tt", "gemfile.tt",
+]
+template = true
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 servers = ["ruby-lsp", "herb-language-server"]

@@ -4,6 +4,7 @@ files = [
     { glob = "*.tpl", contains = '\{\{-?\s*(define|template|block|range|if|with|end|include|\.|\$|/\*)' },
     { glob = "*.html", contains = '\{\{-?\s*((define|template|block|partial)\s+"|(if|range|with)\s|end\s*-?\}\})' },
 ]
+template = true
 comments = { line = ["//"], block = [["/*", "*/"]] }
 indent = { width = 2, unit = "  " }
 roots = ["go.work", "go.mod"]

@@ -15,10 +15,9 @@ const WIDTH: usize = 60;
 pub fn tree(table: Table, path: &str, language: Option<&String>, kind: &str) -> Result<()> {
     let text = std::fs::read_to_string(path)?;
     let name = match language {
-        Some(said) => table.named(said).with_context(|| format!("{said} is no language"))?,
+        Some(said) => said.clone(),
         None => table.of_file(path, &text).context("no language has this file")?,
     };
-    let name = name.to_string();
     let library = Library::new(table, root().join("grammars"));
     let text = Rope::from_str(&text);
     let syntax = Arc::new(library.parse(&text, &name, &Syntax::default())?);

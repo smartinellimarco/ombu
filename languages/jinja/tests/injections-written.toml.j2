@@ -1,0 +1,11 @@
+a = {{ b }}
+^^^^ @toml
+    ^^^^^^^ @jinja
+[c.{{ d }}]
+^^^ @toml
+   ^^^^^^^ @jinja
+          ^ @toml
+e = "{{ f }}"
+^^^^^ @toml
+     ^^^^^^^ @jinja
+            ^ @toml

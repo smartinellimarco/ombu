@@ -1,4 +1,5 @@
 files = ["*.vto"]
+template = true
 comments = { block = [["{{#", "#}}"]] }
 indent = { width = 4, unit = "    " }
 

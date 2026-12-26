@@ -3,6 +3,7 @@ files = [
     "*.hbs", "*.handlebars", "*.mustache",
     { glob = "*.tmpl", contains = '\{\{#(each|if|unless|with)\b' },
 ]
+template = true
 comments = { block = [["{{!", "}}"]] }
 indent = { width = 2, unit = "  " }
 pairs = [["\"", "\""], ["{", "}"], ["(", ")"], ["<", ">"], ["'", "'"]]

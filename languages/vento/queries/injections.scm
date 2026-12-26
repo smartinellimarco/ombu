@@ -5,6 +5,7 @@
 
 ((content) @injection.content
   (#set! injection.language "html")
+  (#set! injection.written)
   (#set! injection.combined))
 
 ((code) @injection.content

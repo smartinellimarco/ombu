@@ -42,7 +42,7 @@ struct Report<'a> {
 
 pub fn indents(library: &Library, language: &str, path: &Path, name: &str) -> Result<Vec<String>> {
     let file = File::read(path)?;
-    let entry = &library.table.entries[language];
+    let entry = &library.table.entries[language.split('+').next().unwrap_or(language)];
     let size = match &entry.indent {
         Some(indent) if indent.unit == "\t" => TAB,
         Some(indent) => indent.unit.len(),

@@ -1,5 +1,6 @@
 names = ["njk"]
 files = ["*.njk"]
+template = true
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }
 

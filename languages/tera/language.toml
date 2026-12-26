@@ -2,6 +2,7 @@ files = [
     "*.tera",
     { glob = "*.html", contains = '\{\{-?\s*<\s*\w|\{%-?\s*(</?\w|set_global\b|component\s+[\w.]+\()|\w::\w+\(|\b(get_env|get_image_metadata|get_page|get_random|get_section|get_taxonomy\w*|get_url|load_data|resize_image)\(\s*\w+\s*=|\bdefault\(value\s*=|\b(page|section)\.(extra|permalink)\b|\bconfig\.base_url\b|\{[{%][^}]*\w\?\.\w' },
 ]
+template = true
 after = ["liquid"]
 comments = { block = [["{#", "#}"], ["{#-", "-#}"], ["{#", "-#}"], ["{#-", "#}"]] }
 indent = { width = 4, unit = "    " }

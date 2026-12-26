@@ -17,6 +17,8 @@ pub struct Entry {
     pub files: Vec<Files>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub after: Vec<String>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub template: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub shebangs: Vec<String>,
     #[serde(default, skip_serializing_if = "Comments::is_empty")]
@@ -283,7 +285,7 @@ impl Table {
         [word.as_str(), program, extension].iter().find_map(|name| self.known.get(*name)).map(String::as_str)
     }
 
-    pub fn of_file(&self, path: &str, text: &str) -> Option<&str> {
+    pub fn of_file(&self, path: &str, text: &str) -> Option<String> {
         self.files.of(path, text)
     }
 

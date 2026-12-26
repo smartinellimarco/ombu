@@ -18,7 +18,14 @@
   (raw_text) @injection.content)
   (#any-of? @injection.language
     "asciidoc" "css" "groovy" "html" "javascript" "markdown" "mermaid" "php" "plantuml" "python"
-    "ruby" "sql" "velocity"))
+    "ruby" "sql"))
+
+; It writes wiki text
+((macro
+  name: (macro_name) @_name
+  (raw_text) @injection.content)
+  (#eq? @_name "velocity")
+  (#set! injection.language "xwiki+velocity"))
 
 ((macro
   name: (macro_name) @_name

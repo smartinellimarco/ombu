@@ -21,6 +21,9 @@ use crate::text::{moved, unmoved};
 #[derive(Clone)]
 pub(crate) struct Layer {
     pub(crate) name: String,
+    // What it writes, when it is a template, and whether it is what one writes
+    pub(crate) written: Option<String>,
+    pub(crate) is_written: bool,
     pub(crate) language: Arc<Language>,
     pub(crate) parent: Option<usize>,
     pub(crate) depth: usize,
@@ -86,6 +89,8 @@ impl Layer {
 
         Ok(Layer {
             name: name.to_string(),
+            written: None,
+            is_written: false,
             language: language.clone(),
             parent: None,
             depth: 0,
@@ -132,6 +137,10 @@ impl Layer {
         };
 
         first.start_byte < to && from < last.end_byte
+    }
+
+    pub(crate) fn has_text(&self, from: usize, to: usize) -> bool {
+        self.stretches.text().any(|range| range.start_byte < to && from < range.end_byte)
     }
 
     pub(crate) fn holds(&self, from: usize, to: usize) -> bool {

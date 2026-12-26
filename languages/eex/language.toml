@@ -1,4 +1,8 @@
-files = ["*.eex", "*.leex"]
+files = [
+    "*.eex", "*.leex",
+    { glob = "*.ex", contains = '(?m)^\s*(alias|defmodule|import|use) [^"\n]*<%=' },
+]
+template = true
 comments = { block = [["<!--", "-->"]] }
 indent = { width = 2, unit = "  " }
 roots = ["mix.exs", "mix.lock"]

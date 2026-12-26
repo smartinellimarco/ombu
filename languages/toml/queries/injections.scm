@@ -11,6 +11,10 @@
 ((escape_sequence) @injection.break
   (#match? @injection.break "^\\\\[nr]$"))
 
+; `a = {{ b }}`: a word alone is no value, and a number is one and a key too
+((document)
+  (#set! injection.word "number"))
+
 ; What a template puts in on a line of its own is no name here
 ((document)
   (#set! injection.alone "break"))

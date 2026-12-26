@@ -1,4 +1,5 @@
-files = ["*.ep", "*.html.ep"]
+files = ["*.ep"]
+template = true
 comments = { line = ["%#"] }
 indent = { width = 2, unit = "  " }
 

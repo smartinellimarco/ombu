@@ -3,6 +3,7 @@ files = [
     "*.php8", ".php_cs", ".php_cs.dist", "Phakefile",
     { glob = "*.inc", contains = '\A\s*<\?(php)?|(?m)^<\?php' },
 ]
+template = true
 shebangs = ["php"]
 comments = { line = ["//"], block = [["/**", "*/"], ["/*", "*/"]] }
 indent = { width = 4, unit = "    " }

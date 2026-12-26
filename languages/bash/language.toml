@@ -9,7 +9,8 @@ files = [
     "xinitrc", ".xserverrc", "xserverrc", "direnvrc", ".envrc", ".envrc.*", "*.bats", "*.command",
     "*.sbatch", "*.slurm", "*.tmux", "*.sh.in", ".bash_functions", ".kshrc",
     "9fs", "bash_aliases", "bash_logout", "bash_profile", "bashrc", "gradlew", "kshrc",
-    "mvnw", "xsession", "*.pacscript", "profile",
+    "mvnw", "xsession", "*.pacscript", 
+    { glob = "profile", lacks = '<\w' },
 ]
 shebangs = ["sh", "bash", "dash", "ash", "ksh", "mksh", "pdksh"]
 comments = { line = ["#"] }

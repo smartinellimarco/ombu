@@ -5,6 +5,7 @@ use crate::text::chunk_at;
 
 const NAME: &[u8] = &[b'a'; 256];
 const CAPITAL: &[u8] = &[b'A'; 256];
+const NUMBER: &[u8] = &[b'1'; 256];
 const BREAKS: &[u8] = &[b'\n'; 256];
 
 // What a stretch is read as: its own text, or one as long that stands for it. The `{x}` of a string is a
@@ -22,6 +23,7 @@ pub(crate) enum Word {
     #[default]
     Name,
     Capital,
+    Number,
     Break,
 }
 
@@ -124,6 +126,7 @@ impl Stretches {
             As::Text => chunk_at(text, at),
             As::Word(Word::Name) => NAME,
             As::Word(Word::Capital) => CAPITAL,
+            As::Word(Word::Number) => NUMBER,
             As::Break | As::Word(Word::Break) => BREAKS,
         };
 

@@ -1,0 +1,14 @@
+<% if a %>
+^^ @embedded_template
+   ^^^^^ @ruby
+        ^^ @embedded_template
+f("<%= b %>");
+^^^ @javascript
+   ^^^ @embedded_template
+       ^^ @ruby
+         ^^ @embedded_template
+           ^^^ @javascript
+<% end %>
+^^ @embedded_template
+   ^^^^ @ruby
+       ^^ @embedded_template

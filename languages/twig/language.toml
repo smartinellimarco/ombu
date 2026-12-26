@@ -1,4 +1,5 @@
 files = ["*.twig"]
+template = true
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }
 servers = ["twiggy-language-server"]

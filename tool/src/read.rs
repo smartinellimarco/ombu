@@ -85,7 +85,7 @@ pub fn which(table: &Table, folder: &str) -> Result<()> {
     for path in paths {
         let text = String::from_utf8_lossy(&std::fs::read(&path)?).to_string();
 
-        println!("{path}: {}", table.of_file(&path, &text).unwrap_or("none"));
+        println!("{path}: {}", table.of_file(&path, &text).as_deref().unwrap_or("none"));
     }
 
     Ok(())
@@ -110,7 +110,9 @@ fn files(folder: &Path, out: &mut Vec<String>) -> Result<()> {
 
 fn of_file(library: &Library, path: &str, wanted: &BTreeSet<String>) -> Result<Option<Reading>> {
     let Ok(text) = String::from_utf8(std::fs::read(path)?) else { return Ok(None) };
-    let Some(language) = library.table.of_file(path, &text) else { return Ok(None) };
+    let Some(name) = library.table.of_file(path, &text) else { return Ok(None) };
+    // A template counts as itself, whatever it writes.
+    let language = name.rsplit('+').next().unwrap_or(&name);
 
     if (!wanted.is_empty() && !wanted.contains(language)) || library.load(language)?.is_none() {
         return Ok(None);
@@ -119,10 +121,10 @@ fn of_file(library: &Library, path: &str, wanted: &BTreeSet<String>) -> Result<O
     let text = Rope::from_str(&text);
 
     // The first time it loads the languages that are inside.
-    library.parse(&text, language, &Syntax::default())?;
+    library.parse(&text, &name, &Syntax::default())?;
 
     let start = Instant::now();
-    let syntax = Arc::new(library.parse(&text, language, &Syntax::default())?);
+    let syntax = Arc::new(library.parse(&text, &name, &Syntax::default())?);
     let mut reading = Reading {
         path: path.to_string(),
         language: language.to_string(),

@@ -27,6 +27,7 @@ struct Unfinished {
 }
 
 struct Bracket {
+    layer: usize,
     from: usize,
     closer: Option<usize>,
     kind: String,
@@ -59,18 +60,18 @@ impl Indents<'_> {
             c.from = openers.get(&c.group).map_or(c.from, |opener| c.from.max(*opener));
         }
 
-        let mut add = |name, from| {
-            found.push(Capture { name, from, to: at + 1, group: 0, layer: 0, settings: Vec::new() });
+        let mut add = |name, from, layer| {
+            found.push(Capture { name, from, to: at + 1, group: 0, layer, settings: Vec::new() });
         };
-        let mut closes = false;
+        let mut closed = None;
 
         for bracket in brackets.iter().filter(|it| it.closer.is_none() && !self.says("opener", it.from)) {
-            add("indent", bracket.from);
-            closes = closes || errors.iter().any(|error| self.closes_at(error, at));
+            add("indent", bracket.from, bracket.layer);
+            closed = closed.or(errors.iter().find(|error| self.closes_at(error, at)));
         }
 
-        if closes {
-            add("outdent", at);
+        if let Some(error) = closed {
+            add("outdent", at, error.layer());
         }
     }
 
@@ -280,7 +281,7 @@ impl Indents<'_> {
 
         for (i, (from, said)) in pieces.iter().enumerate() {
             if is_opener(said) || said == "<" && waits_for_more(&pieces[i..]) {
-                brackets.push(Bracket { from: *from, closer: None, kind: said.clone() });
+                brackets.push(Bracket { layer: error.layer(), from: *from, closer: None, kind: said.clone() });
                 continue;
             }
 

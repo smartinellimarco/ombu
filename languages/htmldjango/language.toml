@@ -1,7 +1,8 @@
-names = ["django", "html+django"]
+names = ["django"]
 files = [
         { glob = "*.html", contains = '\{%\s*(autoescape|block|comment|csrf_token|cycle|extends|filter|for|if|include|load|now|spaceless|trans|url|verbatim|with)\b|\{#.*?#\}' },
 ]
+template = true
 after = ["jinja"]
 comments = { block = [["{#", "#}"]] }
 indent = { width = 2, unit = "  " }

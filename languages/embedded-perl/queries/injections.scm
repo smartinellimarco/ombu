@@ -14,7 +14,8 @@
     (newline) @injection.content)
 ]
   (#set! injection.combined)
-  (#set! injection.language "html"))
+  (#set! injection.language "html")
+  (#set! injection.written))
 
 ; All the code is one program, and each piece of it a line
 ([

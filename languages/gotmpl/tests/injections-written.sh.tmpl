@@ -1,0 +1,10 @@
+if [ {{ .a }} = b ]; then
+^^^^^ @bash
+     ^^^^^^^^ @gotmpl
+              ^^^^^^^^^^^ @bash
+  echo "{{ .c }}"
+  ^^^^^^ @bash
+        ^^^^^^^^ @gotmpl
+                ^ @bash
+fi
+^^ @bash

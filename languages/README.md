@@ -22,6 +22,7 @@ A folder with no `language.toml` has what others inherit: its queries, its gramm
 | `names` | what else the language is called, in lower case: `rs` for `rust` |
 | `files` | globs of its files, from the end of their path. `{ glob = "*.v", contains = "..." }` is only the ones with that regex in their text, and `lacks` the ones without it |
 | `after` | the languages that go first in a file whose `contains` are of both |
+| `template` | its files are a text in another language with code in it |
 | `shebangs` | the programs of a `#!` line that run it, with no version: `python` is `python3.12` too |
 | `comments` | `line`, the signs of a line comment, the usual one first, and `block`, pairs of signs |
 | `indent` | the `unit` of a level and the `width` of a tab |
@@ -40,6 +41,11 @@ A name, a shebang, the name of a grammar or a glob with no `contains` is of one 
 Of the globs that match a file the longest wins, and of the ones as long, the one whose `contains` is in the
 first 50 KB of the file goes before the one with none. When it is the one of several, a language goes after the ones of its `after`.
 A file no glob knows is what its `#!` says.
+
+A template is of two languages, and it is called as [Pygments](https://pygments.org/docs/lexers/) does: `yaml+jinja` is
+Jinja that writes YAML. What it writes is what the rest of its name says, `a.yml` in `a.yml.j2`, and can be another
+template: `x.html.erb.j2` is `html+erb+jinja`. When it says nothing, the language has its own answer, most of the times HTML. The
+`indent` of such a file is the one of what it writes.
 `../tool/src/detector.rs` is this rule in code.
 
 `servers.toml` has how each server is started, and what it is told in `config`. It has a few more than the
@@ -137,7 +143,8 @@ before, as the `<%` of a template does with its code, and as a `\n`. A language 
 line is nothing, as the `{{ labels }}` between two keys of YAML, has a pattern with
 `(#set! injection.alone "break")`, and there such a word is a break. One where the name of a class has to
 start with a capital, as Ruby, has `(#set! injection.word "capital")`, and so has HTML, whose scanner knows
-by them the `<div{{ attributes }}>` of a `<div>`. The rest says what the stretch is:
+by them the `<div{{ attributes }}>` of a `<div>`. In TOML, where a word alone is no value, it is `"number"`. The
+rest says what the stretch is:
 
 | Setting | What |
 |---|---|
@@ -145,6 +152,7 @@ by them the `<div{{ attributes }}>` of a `<div>`. The rest says what the stretch
 | `injection.combined "parent"` | the ones in one same node are, as the pieces of a string with an interpolation |
 | `injection.combined "x"` | the ones in one same `x` are, and outside of one it is as `"parent"`: the strings one after the other that Python joins |
 | `injection.combined "lines"` | the ones whose lines follow one another are, as those of a `///` comment |
+| `injection.written` | they are what a template writes: the language that the name of the file says goes before `injection.language` |
 | `injection.include-children` | the text of its children is of it too |
 | `injection.include-unnamed-children` | the one of the children with no name is |
 
@@ -207,6 +215,19 @@ the last section of its query:
 ```
 
 The first are words that open until the error ends, and the second signs that open only when they are the last thing.
+
+A block of a template goes by what is around it. Among elements it is one more, and what it holds goes one level in. In
+any other text its tags are as an `aside`, and what is in it goes where that text says:
+
+```yaml
+a:
+  b: c
+{% if d %}
+  e: f
+{% endif %}
+```
+
+The language that is written says which: one of elements has `(#set! injection.block "element")` in its `injections`.
 
 A language whose statements end in a `;` inherits `_semicolon`, where one that has none yet goes on below.
 

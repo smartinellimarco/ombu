@@ -132,3 +132,7 @@
   (raw_text) @injection.content)
   (#eq? @_tag "style")
   (#set! injection.language "css"))
+
+; A block of a template is one more element: what it holds goes one level in
+((fragment)
+  (#set! injection.block "element"))

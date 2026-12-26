@@ -1,4 +1,5 @@
 files = ["templates/*.yaml", "templates/*.yml", "templates/_*.tpl", "templates/NOTES.txt"]
+template = true
 comments = { line = ["#"] }
 indent = { width = 2, unit = "  " }
 roots = ["Chart.yaml"]

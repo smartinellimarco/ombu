@@ -1,4 +1,4 @@
-files = ["passwd"]
+files = [{ glob = "passwd", lacks = '<' }]
 
 [grammar]
 name = "passwd"

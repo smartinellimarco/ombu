@@ -9,14 +9,16 @@
 
 ((text) @injection.content
   (#set! injection.combined)
-  (#set! injection.language "html"))
+  (#set! injection.language "html")
+  (#set! injection.written))
 
 ((raw_statement
   name: (tag_name) @_name
   body: (raw_text) @injection.content)
   (#not-eq? @_name "comment")
   (#set! injection.combined)
-  (#set! injection.language "html"))
+  (#set! injection.language "html")
+  (#set! injection.written))
 
 ((regex) @injection.content
   (#offset! @injection.content 0 2 0 -1)

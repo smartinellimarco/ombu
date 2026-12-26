@@ -1,5 +1,6 @@
 mod brackets;
 mod open;
+mod templates;
 
 use std::cell::RefCell;
 use std::cmp::Reverse;
@@ -38,7 +39,7 @@ pub enum Place {
 // The levels a line is in, and what they count from when it is aligned to something. `openers` are the
 // lines that opened them, from the innermost out. `closes` is whether the line starts by closing one. `joined` is the
 // first of the lines it is one with, as the ones that end in a `\` are, and `is_head` whether the ones joined to it go
-// two levels in.
+// two levels in. `ends` is the line of the tag of a template it ends.
 #[derive(Clone, Default)]
 pub struct Depth {
     pub levels: isize,
@@ -47,6 +48,7 @@ pub struct Depth {
     pub closes: bool,
     joined: Option<usize>,
     is_head: bool,
+    ends: Option<usize>,
 }
 
 // A line that opened a level, and what did it: where it starts, and whether it is all of what it is in, as brackets and
@@ -176,6 +178,10 @@ impl<'a> Indents<'a> {
 
     // The line that starts with the `#if`, or with its last `#else`, that an `#endif` is of.
     pub fn row_it_ends(&self, row: usize) -> Option<usize> {
+        if let Place::Aside(Depth { ends: Some(opener), .. }) = *self.place_in_the_tree(row) {
+            return Some(opener).filter(|&row| self.is_a_tag(row));
+        }
+
         if !self.says("closer", self.first(row)) {
             return None;
         }
@@ -218,6 +224,9 @@ impl<'a> Indents<'a> {
                 asides.push(c.from);
             }
         }
+
+        asides.extend((from..to).filter(|&row| self.is_a_tag(row)).map(|row| self.first(row)));
+        asides.sort_by_key(|&at| Reverse(at));
 
         asides
     }
@@ -325,6 +334,9 @@ impl<'a> Indents<'a> {
         self.add_brackets(&mut found, last, at);
         self.add_left_open(&mut found, last, at);
         self.add_left_open_by_templates(&mut found, at);
+
+        let tag = self.tag(&mut found, at);
+
         end_at_closers(&mut found);
         found.sort_by_key(|c| (c.from, Reverse(c.to)));
 
@@ -346,7 +358,7 @@ impl<'a> Indents<'a> {
         let mut opened = HashSet::new();
         let mut opened_twice = HashSet::new();
         let mut depth = Depth::default();
-        let mut is_aside = false;
+        let mut is_aside = tag.is_some();
         let mut closed = 0;
 
         // From the innermost out: the first alignment replaces what is outside it.
@@ -419,6 +431,7 @@ impl<'a> Indents<'a> {
             }
         }
 
+        depth.ends = tag.and_then(|tag| tag.opener);
         depth.joined = self.joined_to(&found, row);
 
         for first in self.joined(&depth) {

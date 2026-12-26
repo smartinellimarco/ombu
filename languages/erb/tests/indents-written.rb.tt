@@ -1,0 +1,8 @@
+<% module_namespacing do -%>
+class A
+<% if b -%>
+  <%= c %>
+<% end -%>
+  d
+end
+<% end -%>

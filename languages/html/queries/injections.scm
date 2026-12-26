@@ -111,3 +111,7 @@
 ; `<div{{ attributes }}>`
 ((document)
   (#set! injection.word "capital"))
+
+; A block of a template is one more element: what it holds goes one level in
+((document)
+  (#set! injection.block "element"))

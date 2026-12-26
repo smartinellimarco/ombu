@@ -413,3 +413,57 @@ fn a_layer_has_layers_and_a_language_inside_itself_ends() {
 
     assert_eq!(syntax.layers.len(), 2);
 }
+
+#[test]
+fn a_template_is_read_with_what_it_writes() {
+    let source = r#"
+((string_content) @injection.content (#set! injection.language "html") (#set! injection.written))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let known = languages(&[&lua, &language("html", &[]), &language("json", &[])]);
+    let names = |name: &str| -> Vec<String> {
+        let (_, syntax) = fresh("x = '[1]'", name, &known);
+
+        syntax.layers.iter().map(|layer| layer.name.clone()).collect()
+    };
+
+    assert_eq!(names("lua"), ["lua", "html"]);
+    assert_eq!(names("json+lua"), ["lua", "json"]);
+}
+
+#[test]
+fn a_word_is_a_number_where_the_language_says_so() {
+    let source = r#"
+(escape_sequence) @injection.word
+((string_content) @injection.content (#set! injection.language "json"))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let json = language("json", &[("injections", r#"((document) (#set! injection.word "number"))"#)]);
+    let (_, syntax) = fresh(r"x = '1\n2'", "lua", &languages(&[&lua, &json]));
+
+    assert!(syntax.layers[1].stretches.kind(6, 8) == Some(As::Word(Word::Number)));
+}
+
+#[test]
+fn a_block_of_a_template_is_around_what_it_writes() {
+    let source = r#"
+((string_content) @injection.content
+  (#set! injection.combined)
+  (#set! injection.language "json")
+  (#set! injection.written))"#;
+    let lua = language("lua", &[("injections", source)]);
+    let html = language("html", &[("injections", r#"((document) (#set! injection.block "element"))"#)]);
+    let known = languages(&[&lua, &language("json", &[]), &html]);
+    let text = "x = '[1]' y = '[2]'";
+    let (_, syntax) = fresh(text, "lua", &known);
+
+    assert!(syntax.writes(0, 4, 6));
+    assert!(!syntax.writes(0, 0, 4));
+    assert!(!syntax.writes(1, 4, 6));
+    assert!(syntax.starts_a_tag(8));
+    assert!(!syntax.starts_a_tag(9));
+    assert!(!syntax.starts_a_tag(5));
+    assert!(!syntax.is_among_elements(0));
+
+    let (_, syntax) = fresh(text, "html+lua", &known);
+
+    assert!(syntax.is_among_elements(0));
+}
