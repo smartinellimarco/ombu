@@ -1,0 +1,35 @@
+module a {
+^^^^^^ @keyword.storage.type
+       ^ @namespace
+  typedef b {
+  ^^^^^^^ @keyword.storage.type
+          ^ @type
+    type string {
+    ^^^^ @keyword
+         ^^^^^^ @type.builtin
+      length "1..64" {
+      ^^^^^^ @keyword
+             ^ @string
+              ^ @constant.numeric.integer
+               ^^ @operator
+                 ^^ @constant.numeric.integer
+                   ^ @string
+        description "A \*c";
+        ^^^^^^^^^^^ @keyword
+                    ^^^ @comment.block.documentation
+                       ^^ @constant.character.escape
+                         ^^ @comment.block.documentation
+      }
+      pattern "[^\*].*\n";
+      ^^^^^^^ @keyword
+              ^ @string.regexp
+                ^ @operator
+                 ^ @constant.character.escape
+                  ^ @constant.character
+                    ^ @constant.character
+                     ^ @operator
+                      ^^ @constant.character.escape
+                        ^ @string.regexp
+    }
+  }
+}
