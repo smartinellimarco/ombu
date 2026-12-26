@@ -56,12 +56,12 @@ pub fn indents(library: &Library, language: &str, path: &Path, name: &str) -> Re
 
     for caret in &file.carets {
         let found = match caret.ends {
-            true => report.typed(caret.line, size)?,
-            false => enter(&text, &syntax, caret.line, caret.column, size),
+            true => report.typed(caret.line, size)?.to_vec(),
+            false => vec![("enter at the caret", enter(&text, &syntax, caret.line, caret.column, size))],
         };
 
-        if found != caret.want {
-            report.wrong.push(format!("{}: enter at the caret goes to {found}, and not {}", caret.place, caret.want));
+        for (when, found) in found.into_iter().filter(|(_, found)| *found != caret.want) {
+            report.wrong.push(format!("{}: {when} goes to {found}, and not {}", caret.place, caret.want));
         }
     }
 
@@ -146,24 +146,34 @@ impl Report<'_> {
             return Ok(());
         }
 
-        let found = self.typed(line, size)?;
         let opens = self.file.code[next].trim_start();
         let goes_on = GOES_ON.iter().any(|sign| opens.starts_with(sign));
         let goes_back = closes || opens.starts_with('{') || opens == "(" || opens.eq_ignore_ascii_case("begin");
 
-        if found != want && !(goes_back && found > want) && !(goes_on && found < want) {
-            self.wrong.push(format!("{place}: with nothing below, enter at the end goes to {found}, and not {want}"));
+        for (when, found) in self.typed(line, size)? {
+            if found != want && !(goes_back && found > want) && !(goes_on && found < want) {
+                self.wrong.push(format!("{place}: with nothing below, {when} goes to {found}, and not {want}"));
+            }
         }
 
         Ok(())
     }
 
-    // Where enter goes at the end of a line that is the last one yet.
-    fn typed(&self, line: usize, size: usize) -> Result<usize> {
-        let text = Rope::from_str(&(self.file.code[..=line].join("\n") + "\n"));
-        let syntax = Arc::new(self.library.parse(&text, self.language, &Syntax::default())?);
+    // Where enter goes at the end of a line that is the last one yet: when it is typed, once the text is read again, and
+    // where the line break of the last line is the one of the blank.
+    fn typed(&self, line: usize, size: usize) -> Result<[(&'static str, usize); 3]> {
+        let last = self.file.code[..=line].join("\n") + "\n";
+        let columns = |text: &Rope, syntax| Indents::new(text, &Arc::new(syntax), TAB).columns_of(line + 1, size);
+        let parse = |text: &Rope| self.library.parse(text, self.language, &Syntax::default());
+        let (text, longer) = (Rope::from_str(&last), Rope::from_str(&(last + "\n")));
+        let syntax = parse(&text)?;
+        let typed = enter(&text, &Arc::new(syntax.clone()), line, usize::MAX, size);
 
-        Ok(Indents::new(&text, &syntax, TAB).columns_of(line + 1, size))
+        Ok([
+            ("enter at the end", columns(&text, syntax)),
+            ("enter as it is typed", typed),
+            ("enter with a line break after it", columns(&longer, parse(&longer)?)),
+        ])
     }
 }
 
