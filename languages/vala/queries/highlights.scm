@@ -64,6 +64,9 @@
 (symbol
   "global::" @namespace)
 
+(member_access_expression
+  "global::" @namespace)
+
 ((member_access_expression
   .
   (identifier) @type)
@@ -240,6 +243,7 @@
   "protected"
   "public"
   "ref"
+  "sealed"
   "static"
   "unowned"
   "virtual"
@@ -254,6 +258,7 @@
   "get"
   "lock"
   "requires"
+  "unlock"
   "set"
   "with"
 ] @keyword
@@ -323,6 +328,14 @@
 
 (if_directive
   "if" @keyword.directive)
+
+(directive
+  "#" @keyword.directive)
+
+(shebang) @keyword.directive
+
+(lambda_parameter
+  (identifier) @variable.parameter)
 
 ; Signs
 [

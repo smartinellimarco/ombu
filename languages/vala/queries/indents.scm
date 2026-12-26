@@ -92,6 +92,23 @@
     "else"
   ] @indent @extend)
 
+; Some have them with the code and some in the first column
+(directive) @aside
+
+(directive
+  [
+    (if_directive)
+    (elif_directive)
+    (else_directive)
+  ]) @opener
+
+(directive
+  [
+    (elif_directive)
+    (else_directive)
+    (endif_directive)
+  ]) @closer
+
 ((comment) @opaque
   (#match? @opaque "^/[*]"))
 
