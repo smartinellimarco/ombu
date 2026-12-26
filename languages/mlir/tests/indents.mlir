@@ -1,6 +1,5 @@
 module @store {
   func.func @count(
-                   ^ 4 eof
       %items: tensor<4xf32>,
       %n: index) -> f32 {
     %zero = arith.constant 0.0 : f32

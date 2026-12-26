@@ -4,5 +4,10 @@ module.exports = grammar(upstream, {
 
   externals: $ => [$._file_end],
 
-  rules: last_line(upstream),
+  rules: {
+    ...last_line(upstream),
+
+    // A `\` goes on with one line, which can be blank.
+    command: _ => choice(/[^;\n].*/, seq(repeat1(/[^;\n].*\\\n[ \t]*/), optional(/[^;\n].*/))),
+  },
 });

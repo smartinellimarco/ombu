@@ -43,6 +43,7 @@
     .
     (_) @indent)
 ] @anchor
+  (#not-eq? @indent "")
   (#not-same-line? @_sign @indent))
 
 ([
@@ -71,6 +72,7 @@
     .
     (_) @indent)
 ]
+  (#not-eq? @indent "")
   (#not-same-line? @anchor @indent))
 
 [

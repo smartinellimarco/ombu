@@ -141,6 +141,19 @@
 ] @opaque
 
 ; What is left open
+((_
+  [
+    "->"
+    ":="
+    "="
+    "else"
+    "in"
+    "then"
+  ] @indent @extend
+  .
+  (expr) @_nothing)
+  (#eq? @_nothing ""))
+
 (ERROR
   [
     "effect"

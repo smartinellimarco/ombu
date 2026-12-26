@@ -61,3 +61,15 @@
 ]
   (#match? @extend "^\\s*$")
   (#not-match? @_open "[(][^)]*$"))
+
+; a | \
+;   b
+(ERROR
+  [
+    "&&"
+    "|"
+    "|&"
+    "||"
+  ] @indent @extend
+  .
+  "\n"? .)

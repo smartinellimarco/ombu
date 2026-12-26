@@ -34,3 +34,12 @@
 ; The labels go where the `{` of their region is
 (block
   label: (block_name) @outdent)
+
+; What is left open
+((ERROR
+  (operation_name) @_name
+  .
+  (symbol)? @_symbol
+  .
+  "(" @opener) @indent.twice @extend
+  (#match? @_name "(func|sequence)$"))

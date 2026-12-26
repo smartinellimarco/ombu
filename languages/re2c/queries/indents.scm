@@ -17,6 +17,14 @@
 
 ; What is left open
 (ERROR
+  (block_start) @opener @anchor) @align @indent.always @extend
+
+(ERROR
+  (name) @_before
+  .
+  "=" @opener) @indent @extend
+
+(ERROR
   "=" @indent @extend)
 
 (comment) @opaque
