@@ -18,6 +18,11 @@
       .
       (identifier) @type)))
 
+(object
+  (block
+    .
+    (identifier) @type))
+
 (block
   (identifier)
   (identifier) @label)
