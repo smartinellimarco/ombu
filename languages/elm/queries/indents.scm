@@ -22,7 +22,8 @@
   (_) @indent)
 
 (if_else_expr
-  "else" @anchor
+  "if" @anchor
+  "else"
   .
   [
     (block_comment)
@@ -41,21 +42,46 @@
   .
   (_) @indent)
 
+; a :
+;     b
+;     ->
+;         c
+(field_type
+  (colon) @anchor
+  typeExpression: (_) @indent)
+
+((type_expression
+  (arrow) @anchor
+  .
+  (_) @indent)
+  (#first-on-line? @indent))
+
 (let_in_expr
   "let" @anchor
-  valueDeclaration: (_) @indent)
+  [
+    (type_annotation)
+    (value_declaration)
+  ] @indent)
 
 (case_of_expr
   (of) @anchor
   branch: (_) @indent)
 
+((case_of_expr
+  (case) @anchor
+  expr: (_) @indent)
+  (#first-on-line? @indent))
+
 [
   (bin_op_expr)
   (function_call_expr)
+  (module_declaration)
   (port_annotation)
   (type_alias_declaration)
   (type_annotation)
   (type_declaration)
+  (type_ref)
+  (union_variant)
 ] @indent
 
 ; [ a
@@ -68,7 +94,34 @@
   "(" @anchor) @align
 
 (record_expr
-  "{" @anchor) @align
+  "{" @anchor
+  .
+  (field)) @align
+
+; ( { a
+;     | b = c
+;   }
+(record_expr
+  baseRecord: (_)) @indent
+
+(record_expr
+  "{" @anchor
+  baseRecord: (_)
+  "}" @align.always)
+
+; (if a then
+;     b
+;
+;  else
+;     c
+; )
+(if_else_expr
+  "if" @anchor
+  "else" @align.always)
+
+(parenthesized_expr
+  "(" @anchor
+  ")" @align.always)
 
 (record_type
   "{" @anchor) @align
@@ -92,6 +145,13 @@
     (eq)
     (of)
   ] @indent @extend)
+
+(ERROR
+  [
+    (case)
+    (colon)
+    (exposing)
+  ] @indent @extend .)
 
 (ERROR
   (type) @opener
