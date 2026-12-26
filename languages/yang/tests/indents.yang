@@ -16,5 +16,10 @@ module a {
     }
   }
   contact "one" +
-    "two";
+          "two";
+  augment "/a:b/"
+        + "a:c" {
+    when "d"
+       + "e";
+  }
 }
