@@ -25,6 +25,7 @@
   "!"
   "!="
   "%"
+  "**"
   "%="
   "&"
   "&="
@@ -99,6 +100,12 @@
 
 (escape_sequence) @constant.character.escape
 (primitive_type) @type.builtin
+
+(slice_type
+  [
+    "__slice"
+    "__ptr"
+  ] @type.builtin)
 (boolean_literal) @constant.builtin.boolean
 (integer_literal) @constant.numeric.integer
 (float_literal) @constant.numeric.float
@@ -267,6 +274,8 @@
     "for"
     "in"
   ] @keyword.control.repeat)
+
+(field_declaration "in" @keyword)
 
 [
   "struct"
@@ -523,6 +532,14 @@
 
 "storage" @keyword.storage.type
 
+"panic" @keyword.control.exception
+
+(storage_namespace
+  name: (identifier) @namespace)
+
+(storage
+  namespace: (identifier) @namespace)
+
 [
   "abi"
   "asm"
@@ -534,6 +551,7 @@
   "abi" @keyword.storage.type)
 
 (storage
+  "."
   (identifier) @variable.other.member)
 
 ((storage_content

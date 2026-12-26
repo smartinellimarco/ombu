@@ -31,6 +31,7 @@
 
   ; [/]
   (array_type)
+  (slice_type)
   (array_expression)
   (index_expression)
   (slice_pattern)
