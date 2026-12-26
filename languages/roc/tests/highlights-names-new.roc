@@ -62,3 +62,12 @@ label = |{ name } as whole, _| {
                   ^^^^ @variable
                        ^ @string
 }
+g! = |s| {
+	for! i in s {
+ ^^^^ @keyword.control.repeat
+      ^ @variable
+        ^^ @keyword.control.repeat
+           ^ @variable.parameter
+		h!(i)
+	}
+}

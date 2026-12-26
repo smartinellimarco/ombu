@@ -290,6 +290,7 @@
 
 [
   "for"
+  "for!"
   "in"
   "while"
   (break_expr)

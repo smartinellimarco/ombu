@@ -29,9 +29,9 @@ module.exports = grammar(upstream, {
   extras: $ => [/[\s\ufeff\u2060\u200b]/, $.line_comment, $.doc_comment],
 
   conflicts: ($, original) => original.concat([
-      [$.spread_pattern, $.long_identifier],
-      [$._tuple_body, $.line],
-      [$.function_type, $.static_dispatch],
+    [$.spread_pattern, $.long_identifier],
+    [$._tuple_body, $.line],
+    [$.function_type, $.static_dispatch],
     [$.record_field_expr, $.long_identifier],
     [$.disjunct_pattern, $._pattern_args],
     [$.record_field_expr, $.record_field_pattern, $.long_identifier],
@@ -138,6 +138,7 @@ module.exports = grammar(upstream, {
     _match_start: ($, original) => seq(original, optional($._header_end)),
 
     for_expr: ($, original) => {
+      original.members[0] = choice("for", alias(token(prec(102, "for!")), "for!"));
       original.members[3] = seq(original.members[3], optional($._header_end));
       return original;
     },
