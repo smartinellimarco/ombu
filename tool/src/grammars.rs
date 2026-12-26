@@ -188,6 +188,7 @@ fn fetch(upstream: &Upstream, folder: &Path, patches: &[PathBuf]) -> Result<()> 
     }
 
     git(folder, &["checkout", "-qf", "FETCH_HEAD"])?;
+    git(folder, &["clean", "-qfd"])?;
 
     for patch in patches {
         git(folder, &["apply", patch.to_str().context("a path is text")?])?;
