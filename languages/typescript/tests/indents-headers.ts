@@ -31,7 +31,6 @@ class N extends O<
 
 interface S
   extends Omit<T, "u">,
-                       ^ 2 eof
     V {
   w: X;
 }

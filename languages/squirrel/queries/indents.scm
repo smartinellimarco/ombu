@@ -160,3 +160,6 @@
     "do"
     "else"
   ] @indent @extend)
+
+(ERROR
+  "extends" @indent @extend .)

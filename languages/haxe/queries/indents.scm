@@ -86,3 +86,20 @@
     "do"
     "else"
   ] @indent @extend)
+
+; class A
+;     extends B {}
+(class_declaration
+  "class" @anchor
+  (heritage) @indent)
+
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @indent @extend .)
+
+((ERROR
+  "class" @opener
+  (heritage) @extend .) @indent
+  (#first-on-line? @extend))

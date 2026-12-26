@@ -28,3 +28,10 @@ class K {
 	function i()
 		j();
 }
+
+class V
+       ^ 0 eof
+    extends W
+    implements X {
+    var y = 1;
+}

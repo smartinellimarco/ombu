@@ -153,3 +153,26 @@
   (ERROR
     .
     "," @indent @extend))
+
+; class A implements
+;     B,
+;     C {}
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @indent @extend .)
+
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @opener
+  "," .) @indent @extend
+
+(class_declaration
+  "class" @anchor
+  [
+    (extends_clause)
+    (implements_clause)
+  ] @indent)

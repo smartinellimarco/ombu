@@ -94,3 +94,26 @@
 
 ((comment) @opaque
   (#match? @opaque "^/[*]"))
+
+; class A : B,
+;     C {}
+(ERROR
+  [
+    "class"
+    "interface"
+  ] @_before
+  .
+  (unqualified_type)
+  .
+  ":" @indent @extend .)
+
+(ERROR
+  [
+    "class"
+    "interface"
+  ] @_before
+  .
+  (unqualified_type)
+  .
+  ":" @opener
+  "," .) @indent @extend

@@ -204,3 +204,10 @@
   (_)
   ","
   .) @indent @extend
+
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @opener
+  "," .) @indent @extend

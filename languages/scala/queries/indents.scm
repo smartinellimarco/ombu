@@ -97,3 +97,41 @@
     "try"
     "yield"
   ] @indent @extend)
+
+; trait A
+;     extends B
+;     with C {
+;   def d: E
+; }
+(_
+  [
+    "class"
+    "object"
+    "trait"
+  ] @anchor
+  (extends_clause) @indent.twice)
+
+((_
+  [
+    "class"
+    "object"
+    "trait"
+  ] @anchor
+  (extends_clause) @indent.twice @extend .)
+  (#first-on-line? @extend))
+
+([
+  (class_definition
+    name: (_) .)
+  (object_definition
+    name: (_) .)
+  (trait_definition
+    name: (_) .)
+] @indent.twice @extend
+  (#not-match? @indent.twice "^case\\b"))
+
+(ERROR
+  [
+    "extends"
+    "with"
+  ] @indent.twice @extend .)

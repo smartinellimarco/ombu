@@ -148,3 +148,32 @@
   (#offset! @anchor 0 2 0 2))
 
 (raw_string_literal) @opaque
+
+; class A :
+;     B
+(ERROR
+  [
+    (class_specifier)
+    (struct_specifier)
+  ] @opener
+  .
+  (ERROR
+    ":") @indent @extend)
+
+(declaration_list
+  [
+    (class_specifier)
+    (struct_specifier)
+  ] @opener
+  .
+  (ERROR
+    ":") @indent @extend)
+
+(translation_unit
+  [
+    (class_specifier)
+    (struct_specifier)
+  ] @opener
+  .
+  (ERROR
+    ":") @indent @extend)

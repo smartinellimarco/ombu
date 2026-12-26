@@ -287,3 +287,11 @@
   (_)
   .
   "{" @opener)
+
+; class A: B,
+;     C {}
+(ERROR
+  ":" @opener
+  .
+  (inheritance_specifier)
+  "," .) @indent @extend

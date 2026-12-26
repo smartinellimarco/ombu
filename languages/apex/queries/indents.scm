@@ -119,3 +119,40 @@
     (object_creation_expression)
     (variable_declarator)
   ] @indent @extend)
+
+; class A implements
+;     B,
+;     C {}
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @indent @extend .)
+
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @opener
+  "," .) @indent @extend
+
+; class A
+;     extends B
+;     implements C,
+;         D {}
+(class_declaration
+  "class" @anchor
+  [
+    (interfaces)
+    (superclass)
+  ] @indent)
+
+(interfaces) @indent
+
+((ERROR
+  "class" @opener
+  [
+    (interfaces)
+    (superclass)
+  ] @extend .) @indent
+  (#first-on-line? @extend))

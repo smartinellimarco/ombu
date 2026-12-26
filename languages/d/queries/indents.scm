@@ -187,3 +187,29 @@
 (ERROR
   (switch)
   "{" @opener)
+
+; class A : B,
+;     C {}
+(ERROR
+  [
+    (class)
+    (interface)
+  ] @_before
+  .
+  (identifier)
+  .
+  ":" @indent @extend .)
+
+(ERROR
+  ":" @opener
+  .
+  (base_class)
+  "," .) @indent @extend
+
+(class_declaration
+  (class) @anchor
+  (base_class) @indent)
+
+(interface_declaration
+  (interface) @anchor
+  (base_class) @indent)

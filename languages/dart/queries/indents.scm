@@ -507,3 +507,21 @@
 ((class_definition
   ";" @_end) @indent.twice @extend
   (#eq? @_end ""))
+
+; class A implements
+;     B,
+;     C {}
+(ERROR
+  [
+    "extends"
+    "implements"
+    "with"
+  ] @indent.always.twice @extend .)
+
+(ERROR
+  [
+    "extends"
+    "implements"
+    "with"
+  ] @opener
+  "," .) @indent.always.twice @extend

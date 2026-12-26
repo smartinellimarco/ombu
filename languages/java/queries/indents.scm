@@ -153,3 +153,45 @@
     (object_creation_expression)
     (variable_declarator)
   ] @indent @extend)
+
+; class A
+;     extends B
+(ERROR
+  [
+    "class"
+    "interface"
+    "record"
+  ] @opener
+  .
+  (identifier) .) @indent @extend
+
+(ERROR
+  "class" @opener
+  .
+  (identifier)
+  .
+  (superclass) @extend .) @indent
+
+; class A implements
+;     B,
+;     C {}
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @indent @extend .)
+
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @opener
+  "," .) @indent @extend
+
+; class A
+;     implements B,
+;         C {}
+[
+  (extends_interfaces)
+  (super_interfaces)
+] @indent

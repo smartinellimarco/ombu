@@ -21,3 +21,11 @@ public class A {
             : d;
     }
 }
+
+public class A
+              ^ 0 eof
+    extends B
+    implements C,
+        D {
+    Integer e;
+}

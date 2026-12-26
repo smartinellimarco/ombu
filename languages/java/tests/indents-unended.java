@@ -21,3 +21,14 @@ class A {
             : d;
     }
 }
+
+class Q
+    extends R
+    implements S,
+        T {
+    int u;
+}
+
+interface V
+    extends W {
+}

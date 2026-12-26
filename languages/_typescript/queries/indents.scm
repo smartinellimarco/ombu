@@ -212,3 +212,12 @@
   "interface" @opener
   .
   (_) .) @indent @extend
+
+; class A implements B,
+;     C {}
+(ERROR
+  [
+    "extends"
+    "implements"
+  ] @opener
+  "," .) @indent @extend
