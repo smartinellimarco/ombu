@@ -37,6 +37,13 @@
 (ERROR
   "{{" @opener) @indent @extend
 
+; {{
+;   "a"
+;     | b
+((ERROR
+  (string) @indent @extend .)
+  (#first-on-line? @indent))
+
 (comment) @opaque
 
 ; <a
