@@ -6,6 +6,8 @@ use ropey::Rope;
 
 use crate::library::Library;
 
+// How many captures a step can have: tree-sitter leaves the rest out and says nothing.
+const MOST_CAPTURES: usize = 3;
 const STEPS: &[&str] = &["anonymous_node", "field_definition", "grouping", "list", "named_node"];
 
 // What tree-sitter doesn't find in an error, as the query is written.
@@ -17,6 +19,7 @@ pub fn steps(library: &Library, query: &str) -> Result<Vec<String>> {
     for root in Node::around(&syntax, 0, text.len()) {
         beside_errors(&text, &root, &mut wrong);
         in_errors(&text, &root, &mut wrong);
+        captures(&text, &root, 0, &mut wrong);
     }
 
     Ok(wrong)
@@ -53,6 +56,20 @@ fn in_errors(text: &Rope, node: &Node, wrong: &mut Vec<String>) {
 
     for child in &children {
         in_errors(text, child, wrong);
+    }
+}
+
+// The captures of a list are of each of its steps too.
+fn captures(text: &Rope, node: &Node, above: usize, wrong: &mut Vec<String>) {
+    let children = node.own_children();
+    let count = above + children.iter().filter(|child| child.kind() == "capture").count();
+
+    if count > MOST_CAPTURES {
+        wrong.push(format!("{} has more than {MOST_CAPTURES} captures", said(text, node)));
+    }
+
+    for child in &children {
+        captures(text, child, if node.kind() == "list" { count } else { 0 }, wrong);
     }
 }
 

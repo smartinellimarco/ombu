@@ -182,7 +182,7 @@
 
 (ERROR
   "let" @anchor
-  (assign_operator) @align @indent.always @indent.always.twice @extend .)
+  (assign_operator) @align @indent.always @indent.always.twice .)
 
 (ERROR
   [
