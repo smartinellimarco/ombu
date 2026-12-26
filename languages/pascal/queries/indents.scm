@@ -162,6 +162,12 @@
   ] @indent @extend)
 
 (ERROR
+  [
+    "except"
+    "finally"
+  ] @outdent)
+
+(ERROR
   (binary_expression) @align @anchor)
 
 (ERROR
@@ -179,9 +185,16 @@
 ; Nothing says yet what they hold
 [
   (class_type
-    "class" @indent @extend .)
+    [
+      "class"
+      "object"
+    ] @indent @extend .)
   (class_type
     (ancestors) @indent @extend .)
+  (exception_handler
+    "do" @indent @extend .)
+  (interface_type
+    "interface" @indent @extend .)
   (interface_type
     (ancestors) @indent @extend .)
   (for_statement
@@ -207,6 +220,20 @@
     "type"
     "var"
   ] @extend .)
+
+; property A: B
+;   read C
+((property_declaration) @indent @extend
+  (#not-match? @indent ";\\s*$"))
+
+(ERROR
+  "property" @opener
+  .
+  (identifier)
+  .
+  ":"
+  .
+  (_) .) @indent @extend
 
 ; What comes after a line of a section is still in it
 [

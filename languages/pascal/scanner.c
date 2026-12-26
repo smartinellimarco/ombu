@@ -322,8 +322,9 @@ static Branches read_branches(TSLexer *lexer) {
     for (int left = MAX_AHEAD; left > 0; left--) {
         Token token = read_token(lexer);
 
+        // The last branch is still being written
         if (token.kind == THE_END) {
-            break;
+            return all;
         }
 
         if (token.kind == A_DIRECTIVE) {
