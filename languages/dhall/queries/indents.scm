@@ -182,7 +182,11 @@
 
 (ERROR
   "let" @anchor
-  (assign_operator) @align @indent.always @indent.always.twice .)
+  (assign_operator) @align @indent.always.twice .)
+
+(ERROR
+  "let"
+  (assign_operator) @indent.always.twice .)
 
 (ERROR
   [
@@ -196,3 +200,67 @@
     (assign_operator)
     (type_operator)
   ] @align @indent.always @extend .)
+
+; let a
+;     : b
+(ERROR
+  "let" @anchor
+  .
+  (label) @align @indent.always.twice @extend .)
+
+; ∀(a : Type) →
+; ∀(b : Type) →
+(ERROR
+  (forall_operator) @anchor
+  .
+  "("
+  .
+  (label)
+  .
+  (type_operator)
+  .
+  (expression)
+  .
+  ")"
+  .
+  (arrow_operator) @align @extend .)
+
+; = λ(a : Type) →
+;   λ(b : Type) →
+;     c
+((ERROR
+  (lambda_operator) @anchor
+  .
+  "("
+  .
+  (label)
+  .
+  (type_operator)
+  .
+  (expression)
+  .
+  ")"
+  .
+  (arrow_operator) @align @extend .)
+  (#not-first-on-line? @anchor))
+
+; a
+;   b
+;   c
+((application_expression
+  (_) @_last .) @extend
+  (#first-on-line? @_last))
+
+; missing
+;   sha256:…
+((import
+  .
+  (missing_import) .) @extend)
+
+; List/fold
+;   a
+((primitive_expression
+  (identifier
+    (builtin) @_name @anchor)) @align @indent.always @extend
+  (#match? @_name "/")
+  (#first-on-line? @anchor))
