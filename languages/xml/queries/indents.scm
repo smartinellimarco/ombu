@@ -46,3 +46,10 @@
 ; What is left open
 (ERROR
   "ATTLIST" @opener) @indent @extend
+
+; <a
+;     b="c"
+(ERROR
+  "<" @opener
+  .
+  (Name)) @indent @extend

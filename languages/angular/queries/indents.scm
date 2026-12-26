@@ -38,3 +38,10 @@
   "{{" @opener) @indent @extend
 
 (comment) @opaque
+
+; <a
+;     b="c"
+(ERROR
+  "<" @opener
+  .
+  (tag_name)) @indent @extend
