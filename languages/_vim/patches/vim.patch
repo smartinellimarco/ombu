@@ -1,0 +1,165 @@
+--- a/src/commands.h
++++ b/src/commands.h
+@@ -44,6 +44,23 @@
+   CLASS_ENDAUGROUP,
+   CLASS_USER,
+   CLASS_UNKNOWN,
++  // The ones that only Vim has
++  CLASS_VAR,
++  CLASS_DEF,
++  CLASS_ENDDEF,
++  CLASS_CLASS,
++  CLASS_ENDCLASS,
++  CLASS_INTERFACE,
++  CLASS_ENDINTERFACE,
++  CLASS_ENUM,
++  CLASS_ENDENUM,
++  CLASS_TYPE,
++  CLASS_IMPORT,
++  CLASS_EXPORT,
++  CLASS_MEMBER,
++  CLASS_ABSTRACT,
++  CLASS_LEGACY,
++  CLASS_VIM9,
+ } CommandClass;
+ 
+ enum {
+--- a/src/scanner.c
++++ b/src/scanner.c
+@@ -33,7 +33,7 @@
+   BANG,
+   // One command name token per argument class, in `CommandClass` order.
+   NAME_BASE,
+-  NAME_END = NAME_BASE + CLASS_UNKNOWN,
++  NAME_END = NAME_BASE + CLASS_VIM9,
+   ARG_BAR_COMMENT,
+   ARG_BAR,
+   ARG_LINE,
+@@ -74,6 +74,7 @@
+   SET_TEXT,
+   SET_INTERPOLATION_OPEN,
+   ERROR_SENTINEL,
++  VIM9_BLOCK,
+ };
+ 
+ // The end marker of a heredoc is stored and compared as a 64-bit FNV-1a hash.
+@@ -403,6 +404,8 @@
+   }
+   return true;
+ }
++
++#include "_vim.h"
+ 
+ // `word` starts with a lowercase letter. The modifiers are sorted by name.
+ static const VimCommand *find_modifier(const char *word, unsigned len) {
+@@ -438,7 +441,7 @@
+       return cmd;
+     }
+   }
+-  return NULL;
++  return find_vim_only_command(word, len);
+ }
+ 
+ // `:k` and `:s` may be followed directly by their argument, see `one_letter_cmd()`.
+@@ -474,38 +477,6 @@
+   s->pending_bang = (flags & CMD_FLAG_BANG) != 0;
+ }
+ 
+-// Consumes a Vim9 `:def` function up to and including its `:enddef`.
+-static void consume_vim9_definition(TSLexer *lexer) {
+-  unsigned depth = 1;
+-  for (;;) {
+-    consume_line(lexer);
+-    if (at_eof(lexer)) {
+-      return;
+-    }
+-    advance(lexer);  // newline
+-    while (is_blank(lexer->lookahead)) {
+-      advance(lexer);
+-    }
+-    char word[8] = {0};
+-    unsigned len = 0;
+-    while (is_alpha(lexer->lookahead)) {
+-      if (len < sizeof(word) - 1) {
+-        word[len] = (char)lexer->lookahead;
+-      }
+-      len++;
+-      advance(lexer);
+-    }
+-    if (len == 6 && memcmp(word, "enddef", 6) == 0) {
+-      if (--depth == 0) {
+-        lexer->mark_end(lexer);
+-        return;
+-      }
+-    } else if (len == 3 && memcmp(word, "def", 3) == 0) {
+-      depth++;
+-    }
+-  }
+-}
+-
+ // Blocks
+ //
+ // The scanner keeps a stack of the open blocks, so that a command like
+@@ -687,7 +658,8 @@
+     lexer->mark_end(lexer);  // an implicit end of a block is an empty token
+   }
+   while (is_alpha(lexer->lookahead) ||
+-         (len >= 2 && word[0] == 'p' && word[1] == 'y' && is_digit(lexer->lookahead))) {
++         (len >= 2 && word[0] == 'p' && word[1] == 'y' && is_digit(lexer->lookahead)) ||
++         (len == 3 && word[0] == 'v' && word[1] == 'i' && word[2] == 'm' && lexer->lookahead == '9')) {
+     if (c == 'd') {
+       lexer->mark_end(lexer);  // trails by one character, for `:dl`
+     }
+@@ -733,7 +705,12 @@
+     } else if (len == 3 && memcmp(word, "def", 3) == 0 && valid[VIM9_DEFINITION]) {
+       // Not a command in Neovim: Vim9 functions are kept as one opaque node.
+       lexer->mark_end(lexer);
+-      consume_vim9_definition(lexer);
++      if (!has_parameters(lexer)) {
++        begin_command(s, 0);
++        lexer->result_symbol = NAME_BASE;
++        return true;
++      }
++      consume_function(lexer, &VIM9_FUNCTION);
+       reset_command(s);
+       lexer->result_symbol = VIM9_DEFINITION;
+       return true;
+@@ -1183,7 +1160,7 @@
+       low = middle + 1;
+     }
+   }
+-  return false;
++  return is_vim_only_event(name, len);
+ }
+ 
+ static inline bool ends_au_word(TSLexer *lexer) {
+@@ -1728,6 +1705,20 @@
+     lexer->result_symbol = INTERPOLATION_START;
+     return true;
+   }
++  if (c == '{' && valid[VIM9_BLOCK]) {
++    if (consume_block(lexer)) {
++      reset_command(s);
++      lexer->result_symbol = VIM9_BLOCK;
++      return true;
++    }
++    if (!valid[ARG_LINE]) {
++      return false;
++    }
++    scan_raw(s, lexer, false, false);
++    s->arg_started = true;
++    lexer->result_symbol = ARG_LINE;
++    return true;
++  }
+   if (c == '{' && valid[LAMBDA_OPEN]) {
+     // A lambda if a parameter list and an arrow follow: `{a, b -> a + b}`
+     advance(lexer);
+@@ -1804,7 +1795,7 @@
+ 
+   // Where a command can start, the arguments of the last one are over.
+   if (c == '"' && valid[COMMENT] && (!s->no_comment || valid[NAME_BASE])) {
+-    consume_line(lexer);
++    consume_comment(lexer);
+     lexer->result_symbol = COMMENT;
+     return true;
+   }

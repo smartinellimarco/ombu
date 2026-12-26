@@ -1,50 +1,19 @@
-; Merged from Helix (MPL-2.0) and nvim-treesitter (Apache-2.0).
+; inherits: _vim
 
 ([
-  (comment)
-  (line_continuation_comment)
+  (vim9_block)
+  (vim9_definition)
 ] @injection.content
-  (#set! injection.language "comment"))
+  (#set! injection.language "vim9"))
 
 ((command
   name: (command_name) @_name
-  [
-    (heredoc
-      (body) @injection.content)
-    (arguments) @injection.content
-  ])
-  (#any-of? @_name "lua" "luado")
-  (#set! injection.language "lua"))
+  arguments: (arguments) @injection.content)
+  (#any-of? @_name "vim9" "vim9c" "vim9cm" "vim9cmd")
+  (#set! injection.language "vim9"))
 
-((command
-  name: (command_name) @_name
-  [
-    (heredoc
-      (body) @injection.content)
-    (arguments) @injection.content
-  ])
-  (#any-of? @_name "py" "py3" "pyt" "pyth" "pytho" "python" "python3" "pyx" "pythonx")
-  (#set! injection.language "python"))
-
-((command
-  name: (command_name) @_name
-  [
-    (heredoc
-      (body) @injection.content)
-    (arguments) @injection.content
-  ])
-  (#any-of? @_name "rub" "ruby")
-  (#set! injection.language "ruby"))
-
-((command
-  name: (command_name) @_name
-  [
-    (heredoc
-      (body) @injection.content)
-    (arguments) @injection.content
-  ])
-  (#any-of? @_name "pe" "per" "perl")
-  (#set! injection.language "perl"))
-
-; What is put in reads as a word
-(interpolation) @injection.word
+; The scripts that the tests of Vim write
+((heredoc
+  (body) @injection.content)
+  (#match? @injection.content "^\\s*vim9script")
+  (#set! injection.language "vim9"))

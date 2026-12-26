@@ -11,6 +11,7 @@ function Foo(a, b)
                 ^ @parameter.around
                 ^ @parameter.inside
   let b = [1, 2]
+  ^ @function.inside +3
            ^ @entry.inside
            ^^ @entry.around
               ^ @entry.around

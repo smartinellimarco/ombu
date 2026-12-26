@@ -1,0 +1,18 @@
+names = ["vim9script", "vim9mix"]
+files = [
+    { glob = "*.vim", contains = '(?m)^\s?vim9s(c(r(i(pt?)?)?)?)?\b' },
+    { glob = "*.vimrc", contains = '(?m)^\s?vim9s(c(r(i(pt?)?)?)?)?\b' },
+    { glob = ".vimrc", contains = '(?m)^\s?vim9s(c(r(i(pt?)?)?)?)?\b' },
+    { glob = ".gvimrc", contains = '(?m)^\s?vim9s(c(r(i(pt?)?)?)?)?\b' },
+    { glob = "vimrc", contains = '(?m)^\s?vim9s(c(r(i(pt?)?)?)?)?\b' },
+    { glob = "gvimrc", contains = '(?m)^\s?vim9s(c(r(i(pt?)?)?)?)?\b' },
+    { glob = "_vimrc", contains = '(?m)^\s?vim9s(c(r(i(pt?)?)?)?)?\b' },
+]
+comments = { line = ["#"] }
+indent = { width = 2, unit = "  " }
+
+[grammar]
+name = "vim9"
+git = "https://github.com/tree-sitter-grammars/tree-sitter-vim"
+rev = "70521bc96d5f09e7ac80effe0d563f45b68cdcfc"
+license = "MIT"
