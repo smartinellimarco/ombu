@@ -75,6 +75,31 @@ static bool starts(TSLexer *lexer) {
     return c == '$' ? is_reference(lexer) : is_directive(lexer);
 }
 
+// The `id` of `$refs.a.init(id)` can't be one, so what is after the `$refs.a.init` is text
+static bool starts_an_argument(TSLexer *lexer) {
+    static const char *const words[] = {"false", "not", "null", "true"};
+    char word[8];
+    unsigned length = 0;
+
+    while (iswspace(lexer->lookahead)) advance(lexer);
+
+    if (!is_letter(lexer->lookahead)) {
+        return lexer->eof(lexer) || (lexer->lookahead < 128 && strchr(")$\"'-0123456789[{(!", lexer->lookahead));
+    }
+
+    for (; is_of_name(lexer->lookahead); advance(lexer)) {
+        if (length < sizeof(word) - 1) word[length++] = (char)lexer->lookahead;
+    }
+
+    word[length] = 0;
+
+    for (unsigned i = 0; i < 4; i++) {
+        if (strcmp(word, words[i]) == 0) return true;
+    }
+
+    return false;
+}
+
 static bool scan_text(TSLexer *lexer, bool has_text) {
     lexer->result_symbol = TEXT;
 
@@ -205,10 +230,19 @@ bool tree_sitter_velocity_external_scanner_scan(void *payload, TSLexer *lexer, c
     Scanner *scanner = payload;
     int32_t c = lexer->lookahead;
 
-    if ((c == '(' && valid_symbols[CALL_START]) || (c == '[' && valid_symbols[INDEX_START])) {
+    if (c == '[' && valid_symbols[INDEX_START]) {
         advance(lexer);
-        lexer->result_symbol = c == '(' ? CALL_START : INDEX_START;
+        lexer->result_symbol = INDEX_START;
         return true;
+    }
+
+    bool has_paren = valid_symbols[CALL_START] && c == '(';
+
+    if (has_paren) {
+        advance(lexer);
+        lexer->mark_end(lexer);
+        lexer->result_symbol = CALL_START;
+        if (starts_an_argument(lexer)) return true;
     }
 
     bool has_dot = valid_symbols[DOT] && c == '.';
@@ -221,8 +255,8 @@ bool tree_sitter_velocity_external_scanner_scan(void *payload, TSLexer *lexer, c
     }
 
     if (valid_symbols[RAW_TEXT]) return scan_raw(lexer);
-    if (valid_symbols[STRING_TEXT] && scanner->depth > 0) return scan_string(scanner, lexer, has_dot);
-    if (valid_symbols[TEXT]) return scan_text(lexer, has_dot);
+    if (valid_symbols[STRING_TEXT] && scanner->depth > 0) return scan_string(scanner, lexer, has_dot || has_paren);
+    if (valid_symbols[TEXT]) return scan_text(lexer, has_dot || has_paren);
 
-    return valid_symbols[STRING_START] && !has_dot && scan_string_start(scanner, lexer);
+    return valid_symbols[STRING_START] && !has_dot && !has_paren && scan_string_start(scanner, lexer);
 }

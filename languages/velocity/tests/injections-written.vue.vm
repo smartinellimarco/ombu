@@ -1,0 +1,18 @@
+<script>
+^^^^^^^^ @vue
+  import a from './${b}-c'
+  ^^^^^^^^^^^^^^^^^ @javascript
+                   ^^^^ @velocity
+                       ^^^ @javascript
+  #[[this.$d(() => {]]#
+  ^^^ @velocity
+     ^^^^^^^^^^^^^^^ @javascript
+                    ^^^ @velocity
+    this.$refs.e.init(f)
+    ^^^^^ @javascript
+         ^^^^^^^^^^^^ @velocity
+                     ^^^ @javascript
+  })
+  ^^ @javascript
+</script>
+^^^^^^^^^ @vue
