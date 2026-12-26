@@ -9,6 +9,7 @@
   (implement_trait_body)
   (interpolation)
   (match)
+  (modifier)
   (reopen_class_body)
   (symbols)
   (tags)

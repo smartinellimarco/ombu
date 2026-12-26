@@ -52,6 +52,10 @@
 (enum_pattern
   name: (constant) @type.enum.variant)
 
+(enum_pattern
+  name: (scoped_type
+    name: (type) @type.enum.variant))
+
 (constant_pattern
   name: (constant) @type.enum.variant)
 
@@ -115,6 +119,12 @@
 ; Modules
 (path
   (identifier) @namespace)
+
+(scoped_type
+  module: (identifier) @namespace)
+
+(modifier
+  (identifier) @attribute)
 
 (tags
   (identifier) @constant)

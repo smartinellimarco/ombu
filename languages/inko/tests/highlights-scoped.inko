@@ -1,0 +1,68 @@
+type extern(packed) A {
+^^^^ @keyword.storage.type
+     ^^^^^^ @keyword.storage.modifier
+            ^^^^^^ @attribute
+                    ^ @type
+  let @b: Pointer[poll.Poll]
+  ^^^ @keyword.storage.type
+      ^^ @variable.other.member
+          ^^^^^^^ @type.builtin
+                  ^^^^ @namespace
+                       ^^^^ @type
+  let @c: InlineArray[Int, 80]
+  ^^^ @keyword.storage.type
+      ^^ @variable.other.member
+          ^^^^^^^^^^^ @type
+                      ^^^ @type.builtin
+                           ^^ @constant.numeric.integer
+}
+impl io.Read for A if T: mut + io.Write {
+^^^^ @keyword
+     ^^ @namespace
+        ^^^^ @type
+             ^^^ @keyword
+                 ^ @type
+                   ^^ @keyword.control.conditional
+                      ^ @type.parameter
+                         ^^^ @keyword.storage.modifier
+                             ^ @operator
+                               ^^ @namespace
+                                  ^^^^^ @type
+  fn mut d(e: mut html.Element) -> io.Error {
+  ^^ @keyword.function
+     ^^^ @keyword.storage.modifier
+         ^ @function.method
+           ^ @variable.parameter
+              ^^^ @keyword.storage.modifier
+                  ^^^^ @namespace
+                       ^^^^^^^ @type
+                                ^^ @operator
+                                   ^^ @namespace
+                                      ^^^^^ @type
+    match f(0x0 as io.G[H]) {
+    ^^^^^ @keyword.control.conditional
+          ^ @function
+            ^^^ @constant.numeric.integer
+                ^^ @keyword.operator
+                   ^^ @namespace
+                      ^ @type
+                        ^ @type
+      case io.I(j) -> 0 as libc.K
+      ^^^^ @keyword.control.conditional
+           ^^ @namespace
+              ^ @type.enum.variant
+                ^ @variable
+                   ^^ @operator
+                      ^ @constant.numeric.integer
+                        ^^ @keyword.operator
+                           ^^^^ @namespace
+                                ^ @type
+      case io.L -> k
+      ^^^^ @keyword.control.conditional
+           ^^ @variable
+              ^ @type.enum.variant
+                ^^ @operator
+                   ^ @variable
+    }
+  }
+}
